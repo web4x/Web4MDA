@@ -20,6 +20,7 @@ Binding rules for all code live in [`spec/`](spec/index.md) — start with [How 
 | `npm run typecheck` | `tsc --noEmit` for `src/` and `test/` |
 | `npm run dev` | run `src/Web4MDA.ts` via tsx |
 | `npm start` | run compiled `dist/Web4MDA.js` |
+| `npm run generate` | M1Catalog writes every class in every language: `gen/ts/*.ts` (identical to `src/`), `gen/js/*.js` (browser-ready ES modules, same semantics) |
 | `npm test` | vitest run |
 | `npm run test:watch` | vitest watch |
 | `npm run clean` | remove `dist/` |

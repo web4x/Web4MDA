@@ -1,7 +1,7 @@
 import { Model } from '../../Model.js';
 import { AttributeModel } from '../AttributeModel.js';
 import { ClassModel } from '../ClassModel.js';
-import { M1Catalog } from '../M1/M1Catalog.js';
+import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
@@ -35,6 +35,11 @@ export class M2ES2020Class {
     return this.model instanceof ClassModel ? this.model.language : '';
   }
 
+  /** The file extension of M1 classes in this language. */
+  get extension(): string {
+    return 'js';
+  }
+
   /** Creates an M1 class (an instance of this metaclass) from its model. */
   create(classModel: ClassModel): M1Class {
     const m1 = new ClassModel();
@@ -45,7 +50,7 @@ export class M2ES2020Class {
   }
 
   /** Creates the classes that currently exist at M1 in this repository. */
-  createExisting(catalog: M1Catalog = new M1Catalog().init()): M1Class[] {
+  createExisting(catalog: M1Catalog): M1Class[] {
     return catalog.classes().map((c) => this.create(c));
   }
 

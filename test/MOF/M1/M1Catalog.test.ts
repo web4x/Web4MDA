@@ -1,9 +1,30 @@
-import { readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { afterAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+
+/** Source with comment lines and blank lines removed — what generated TS is gated against. */
+class NormalizedSource {
+  private text = '';
+  constructor() {}
+  init(text: string): this {
+    this.text = text
+      .split('\n')
+      .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      .join('\n');
+    return this;
+  }
+  toString(): string {
+    return this.text;
+  }
+}
 
 describe('M1Catalog', () => {
+  const root = mkdtempSync(`${tmpdir()}/web4mda-gen-`);
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+
   it('has the radical-OOP shape (spec §3)', () => {
     expect(new RadicalOopGate().init().check(M1Catalog)).toEqual([]);
   });
@@ -21,5 +42,57 @@ describe('M1Catalog', () => {
     const catalog = new M1Catalog().init();
     expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model']);
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Web4MDAModel', 'Web4MDA']);
+  });
+
+  it('generate() writes every class in every language under <root>/ts and <root>/js', () => {
+    const written = new M1Catalog().init().generate(root).map((p) => p.slice(root.length + 1));
+    expect(written).toEqual(['ts/Model.ts', 'ts/Web4MDAModel.ts', 'ts/Web4MDA.ts', 'js/Model.js', 'js/Web4MDAModel.js', 'js/Web4MDA.js']);
+  });
+
+  it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
+    for (const name of ['Model', 'Web4MDAModel', 'Web4MDA']) {
+      const src = new NormalizedSource().init(readFileSync(`src/${name}.ts`, 'utf8')).toString();
+      const gen = new NormalizedSource().init(readFileSync(`${root}/ts/${name}.ts`, 'utf8')).toString();
+      expect(gen, name).toBe(src);
+    }
+  });
+
+  it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
+    for (const name of ['Model', 'Web4MDAModel', 'Web4MDA']) {
+      const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
+      expect(js, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
+      expect(js, name).not.toMatch(/\b(private|abstract|readonly|protected|public)\b/);
+      expect(js, name).not.toMatch(/from 'node:/);
+      expect(js, name).not.toMatch(/(?<![.\w])process\./);
+      expect(js, name).toMatch(/^(import .* from '\.\/\w+\.js';\n)*\n?export class \w+/);
+    }
+  });
+
+  it('generated JS is semantically identical: it executes as ES modules with the same behaviour', async () => {
+    const jsClass = async (name: string): Promise<new () => unknown> => {
+      const module = (await import(pathToFileURL(`${root}/js/${name}.js`).href)) as Record<string, new () => unknown>;
+      const ctor = module[name];
+      if (ctor === undefined) throw new Error(`${name} not exported`);
+      return ctor;
+    };
+    const Model = await jsClass('Model');
+    const Web4MDAModel = await jsClass('Web4MDAModel');
+    const Web4MDA = await jsClass('Web4MDA');
+    const w = new Web4MDA() as { isInitialized: boolean; describe(): string; init(): unknown };
+    expect(w.isInitialized).toBe(false);
+    expect(w.describe()).toBe('Web4MDA (uninitialized)');
+    expect(w.init()).toBe(w);
+    expect(w.isInitialized).toBe(true);
+    expect(w.describe()).toBe('Web4MDA v0.1.0');
+    expect(new Web4MDAModel()).toBeInstanceOf(Model);
+    expect(Web4MDA.length).toBe(0);
+  });
+
+  it('is failable: a seeded node: import in the model breaks the browser gate', () => {
+    const catalog = new M1Catalog().init();
+    const c = catalog.web4MDAClass();
+    c.imports.unshift("import { pathToFileURL } from 'node:url';");
+    const js = catalog.languages()[1]?.create(c).toSource() ?? '';
+    expect(js).toMatch(/from 'node:/);
   });
 });

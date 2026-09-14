@@ -26,13 +26,13 @@ describe('M2TypescriptClass', () => {
   });
 
   it('creates the existing M1 classes of this repository', () => {
-    const m1s = new M2TypescriptClass().init().createExisting();
+    const m1s = new M2TypescriptClass().init().createExisting(new M1Catalog().init());
     expect(m1s.map((c) => c.name)).toEqual(['Model', 'Web4MDAModel', 'Web4MDA']);
     expect(m1s.every((c) => c.isInitialized && c.classModel.level === 'M1' && c.classModel.language === 'TypeScript')).toBe(true);
   });
 
   it('renders each created M1 class to the source that exists on disk (modulo comments/blank lines)', () => {
-    for (const m1 of new M2TypescriptClass().init().createExisting()) {
+    for (const m1 of new M2TypescriptClass().init().createExisting(new M1Catalog().init())) {
       const onDisk = new NormalizedSource().init(readFileSync(`src/${m1.name}.ts`, 'utf8')).toString();
       const generated = new NormalizedSource().init(m1.toSource()).toString();
       expect(generated, m1.name).toBe(onDisk);

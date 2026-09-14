@@ -1,5 +1,5 @@
 import { ClassModel } from '../ClassModel.js';
-import { M1Catalog } from '../M1/M1Catalog.js';
+import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { M2TypescriptClass } from './M2TypescriptClass.js';
 
@@ -19,7 +19,7 @@ export class M2AbstractClass extends M2TypescriptClass {
     return super.create(m1);
   }
 
-  override createExisting(catalog: M1Catalog = new M1Catalog().init()): M1Class[] {
+  override createExisting(catalog: M1Catalog): M1Class[] {
     return catalog.abstractClasses().map((c) => this.create(c));
   }
 

@@ -1,6 +1,9 @@
+import { mkdirSync } from 'node:fs';
 import { Model } from '../../Model.js';
 import { AttributeModel } from '../AttributeModel.js';
 import { ClassModel } from '../ClassModel.js';
+import { M2ES2020Class } from '../M2/M2ES2020Class.js';
+import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
 import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
 
@@ -24,6 +27,33 @@ export class M1Catalog {
 
   get isInitialized(): boolean {
     return this.initialized;
+  }
+
+  /** The languages every M1 class is generated in. */
+  languages(): M2ES2020Class[] {
+    return [new M2TypescriptClass().init(), new M2ES2020Class().init()];
+  }
+
+  /**
+   * Generates every existing M1 class in every language under `<root>/<extension>/<Name>.<extension>`
+   * (`gen/ts/…`, `gen/js/…`). Returns the written paths.
+   */
+  generate(root = 'gen'): string[] {
+    const written: string[] = [];
+    for (const language of this.languages()) {
+      const dir = `${root}/${language.extension}`;
+      mkdirSync(dir, { recursive: true });
+      for (const m1 of language.createExisting(this)) written.push(m1.save(dir));
+    }
+    return written;
+  }
+
+  /** Constructor-of-the-process: `npm run generate` → writes gen/ts and gen/js. No-op on import. */
+  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    const main = argv[1];
+    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+    for (const path of new M1Catalog().init().generate()) console.log(path);
+    return true;
   }
 
   /** All existing M1 classes, in dependency order. */
@@ -59,11 +89,7 @@ export class M1Catalog {
   web4MDAClass(): ClassModel {
     const c = this.classModel('Web4MDA');
     c.isEntry = true;
-    c.imports = [
-      "import { pathToFileURL } from 'node:url';",
-      "import { Model } from './Model.js';",
-      "import { Web4MDAModel } from './Web4MDAModel.js';",
-    ];
+    c.imports = ["import { Model } from './Model.js';", "import { Web4MDAModel } from './Web4MDAModel.js';"];
     c.attributes = [this.attribute('model', 'Model', 'private', '{}'), this.attribute('initialized', '', 'private', 'false')];
     c.methods = [
       this.method('init', [this.parameter('model', 'Model', 'new Web4MDAModel()')], 'this', [
@@ -78,11 +104,11 @@ export class M1Catalog {
       ]),
       this.staticMethod(
         'start',
-        [this.parameter('argv', 'readonly string[]', 'process.argv'), this.parameter('entry', 'string', 'import.meta.url')],
+        [this.parameter('argv', 'readonly string[]', 'globalThis.process?.argv ?? []'), this.parameter('entry', 'string', 'import.meta.url')],
         'boolean',
         [
           'const main = argv[1];',
-          'if (main === undefined || pathToFileURL(main).href !== entry) return false;',
+          'if (main === undefined || new URL(main, \'file:///\').href !== entry) return false;',
           'console.log(new Web4MDA().init().describe());',
           'return true;',
         ],
@@ -136,3 +162,5 @@ export class M1Catalog {
     return m;
   }
 }
+
+M1Catalog.start();

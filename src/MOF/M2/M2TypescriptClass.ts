@@ -13,6 +13,10 @@ export class M2TypescriptClass extends M2ES2020Class {
     super();
   }
 
+  override get extension(): string {
+    return 'ts';
+  }
+
   protected override defaultModel(): ClassModel {
     const c = super.defaultModel();
     c.name = 'M2TypescriptClass';

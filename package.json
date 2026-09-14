@@ -17,7 +17,8 @@
     "start": "node dist/Web4MDA.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "clean": "rm -rf dist"
+    "generate": "tsx src/MOF/M1/M1Catalog.ts",
+    "clean": "rm -rf dist gen"
   },
   "devDependencies": {
     "@types/node": "^26.5.1",

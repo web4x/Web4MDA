@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 import { ClassModel } from '../../../src/MOF/ClassModel.js';
 import { M2AbstractClass } from '../../../src/MOF/M2/M2AbstractClass.js';
@@ -10,7 +11,7 @@ describe('M2AbstractClass', () => {
   });
 
   it('creates the existing abstract M1 class: Model', () => {
-    const m1s = new M2AbstractClass().init().createExisting();
+    const m1s = new M2AbstractClass().init().createExisting(new M1Catalog().init());
     expect(m1s.map((c) => c.name)).toEqual(['Model']);
     const source = m1s[0]?.toSource() ?? '';
     expect(source).toBe('export abstract class Model {\n  constructor() {}\n}\n');
