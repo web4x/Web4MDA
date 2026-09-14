@@ -51,6 +51,8 @@ export class Web4MDA {
   readonly name = 'Web4MDA';
   readonly version = '0.1.0';
 
+  constructor() {}
+
   describe(): string {
     return `${this.name} v${this.version}`;
   }
@@ -67,7 +69,44 @@ export class Web4MDA {
 Web4MDA.start();
 ```
 
-## 3. `static start()` — the process constructor
+## 3. Every class MUST have an empty, parameterless constructor
+
+**Tron, 2026-09-14: "every class MUST have an empty parameterless constructor."**
+
+`new X()` must always succeed and produce a valid, empty instance. State arrives *afterwards* — through `init(...)`, through a scenario unit, through method calls — never through constructor arguments.
+
+```ts
+export class Room {
+  #id = '';
+  readonly #children: Unit[] = [];
+
+  constructor() {}                       // empty, parameterless — always
+
+  init(id: string): this {               // state comes in through a method…
+    this.#id = id;
+    return this;
+  }
+
+  static from(unit: ScenarioUnit): Room { // …or from the unit (the model)
+    return new Room().init(unit.id);
+  }
+}
+```
+
+Why this is law, not style:
+
+- **The scenario unit is the model** (§7). An object must be constructible *empty* and then rehydrated from its unit; constructor arguments would be a second, competing way to build the object — a DRY violation between `new X(a, b)` and `X.from(unit)`.
+- **Generic construction.** Factories, registries, deserializers and the traceability graph (§9) instantiate classes by name — `new (ctor)()` — without knowing their arguments. A class needing arguments cannot participate.
+- **Self-healing by construction** (§10): an empty instance is always a valid starting point to rebuild from.
+
+Rules:
+
+- Write `constructor() {}` explicitly — even when TypeScript would synthesize it — so the guarantee is visible and a later "just add one parameter" shows up in the diff.
+- **No constructor parameters, ever.** No `constructor(readonly id: string)` parameter-properties, no dependency injection through the constructor.
+- Initialisation with data is a method that returns `this` (`init(...)`) or a static factory built on it (`static from(unit)`), so calls chain: `new Room().init('r1')`.
+- Fields get safe empty defaults (`''`, `[]`, `undefined` with an explicit type) so the empty instance is type-valid.
+
+## 4. `static start()` — the process constructor
 
 This is the OOSH `script.start()` pattern carried into TypeScript. Rules:
 
@@ -77,14 +116,14 @@ This is the OOSH `script.start()` pattern carried into TypeScript. Rules:
 - `start()` contains no domain logic. It constructs the root object and asks it to do its job: `new Web4MDA().describe()`. Anything longer than a few lines is domain behaviour that belongs on an instance method.
 - Compare entry paths with `pathToFileURL(argv[1]).href`, never by string-concatenating `file://`.
 
-## 4. The object owns its answer
+## 5. The object owns its answer
 
 Before writing any function, ask: **"What is this a question about?"** The answer names the class the code belongs on.
 
 | You are about to write | It belongs on |
 |------------------------|---------------|
 | `isBinary(mimeType: string)` | `MimeType#isBinary` |
-| `parseUnit(json: string)` | `ScenarioUnit.from(json)` (static factory) |
+| `parseUnit(json: string)` | `ScenarioUnit.from(json)` — a static factory over `new ScenarioUnit().init(...)` (§3) |
 | `renderRoom(room: Room)` | `Room#render()` |
 | `fileSize(path: string)` | `File#size` |
 | `validate(x)` | `X#validate()` |
@@ -93,7 +132,7 @@ Before writing any function, ask: **"What is this a question about?"** The answe
 - **Duplicate smell**: the same behaviour implemented in two places → collapse both into the owning class and **delete** the duplicates. Never shim, never "fix it everywhere" — that is the DRY violation Tron named.
 - **Type-string smell**: `if (contentType === 'image/png')` at a call site → the content-type is a `MimeType` object; ask it (`mimeType.isImage`), never parse the string where it is used.
 
-## 5. Data + behaviour together
+## 6. Data + behaviour together
 
 A class is not a struct with functions next to it.
 
@@ -105,8 +144,15 @@ function render(room: Room): string { … }
 
 // right: the Room knows how to gain a child and how to render itself
 export class Room {
+  #id = '';
   readonly #children: Unit[] = [];
-  constructor(readonly id: string) {}
+
+  constructor() {}
+
+  init(id: string): this {
+    this.#id = id;
+    return this;
+  }
 
   add(unit: Unit): this {
     this.#children.push(unit);
@@ -120,40 +166,41 @@ export class Room {
 - Prefer `readonly` fields and `#private` state; expose behaviour, not setters.
 - `interface`/`type` are allowed for *contracts* (what a class promises) — never as a substitute for the class that fulfils them.
 
-## 6. The scenario unit is the model — and the only transport
+## 7. The scenario unit is the model — and the only transport
 
 - The scenario-unit JSON **is** the model; it is the only thing that crosses a process boundary (REST, files, queues). REST = *REpresentational State Transfer*: the unit is the representation. **There is no invented wire format, no DTO layer, no mapper.**
-- A class that is part of the model can turn itself into a unit and be rebuilt from one: `toUnit(): ScenarioUnit` / `static from(unit: ScenarioUnit): X`. Those two live **on the class**, not in a serializer.
+- A class that is part of the model can turn itself into a unit and be rebuilt from one: `toUnit(): ScenarioUnit` / `static from(unit: ScenarioUnit): X` (= `new X().init(...)`, §3). Those two live **on the class**, not in a serializer.
 - **Ingress exemption**: a native binary (multipart upload) may enter as bytes **only at the edge**, and is converted into a scenario unit immediately by its `MimeType` class. The binary never propagates inward.
 
-## 7. MimeType-class-first
+## 8. MimeType-class-first
 
 A mime type is a class. It owns `isBinary`, `parser`, `load`, `saveAsScenarioUnit`. All content dispatch goes through the `MimeType` object; the natural content classes are `WebItem`, `Image`, `Email`, `Contact`, `CalendarEntry`. If a call site branches on a content-type string, the branch is in the wrong place.
 
-## 8. Every class has traceability + check-before-create
+## 9. Every class has traceability + check-before-create
 
 - A class without a traceability unit does not exist for the graph.
 - **Before minting a class, check it is not already there.** A duplicate class is a traceability defect, not a naming quirk.
 
-## 9. Self-healing emerges by construction
+## 10. Self-healing emerges by construction
 
 If you find yourself writing a recovery protocol, retry-handshake, or "resync" step, the model is wrong: the object that owns the state should own its recovery as an ordinary method. Tron: *"reevaluate it oop, then it cannot not self heal."*
 
-## 10. Review checklist (apply to every diff)
+## 11. Review checklist (apply to every diff)
 
 1. Is every file named after the one class it holds? (§1)
 2. Is there any statement at module level other than imports, the class, and `X.start()`? (§2)
-3. Does `start()` take its environment as parameters and return its outcome? (§3)
-4. Does any function take *the thing* as its first argument instead of being a method on it? (§4)
-5. Is the same behaviour implemented twice? Collapse + delete. (§4)
-6. Is a content-type compared as a string anywhere? (§4, §7)
-7. Is there an interface/type standing in for a class, with the behaviour living elsewhere? (§5)
-8. Does anything cross a boundary that is not a scenario unit (past the ingress edge)? (§6)
-9. Does the new class already exist under another name? (§8)
-10. Is there a bolted-on recovery/handshake? (§9)
+3. Does every class have an explicit `constructor() {}` with **no parameters**? (§3)
+4. Does `start()` take its environment as parameters and return its outcome? (§4)
+5. Does any function take *the thing* as its first argument instead of being a method on it? (§5)
+6. Is the same behaviour implemented twice? Collapse + delete. (§5)
+7. Is a content-type compared as a string anywhere? (§5, §8)
+8. Is there an interface/type standing in for a class, with the behaviour living elsewhere? (§6)
+9. Does anything cross a boundary that is not a scenario unit (past the ingress edge)? (§7)
+10. Does the new class already exist under another name? (§9)
+11. Is there a bolted-on recovery/handshake? (§10)
 
 A "yes" on any line is a defect to fix before the diff is green — tests passing does not override this list.
 
-## 11. Gating this spec
+## 12. Gating this spec
 
-A tester gates the **hazard**, not the actors: count implementations of a behaviour *outside* its owning class and assert **0** (the owning method excepted positionally, never by a self-describing phrase); assert no content-type-as-string; assert no non-unit payload past the ingress edge. Each gate must be **failable** — seed a real violation and watch it go red before trusting the green.
+A tester gates the **hazard**, not the actors: count implementations of a behaviour *outside* its owning class and assert **0** (the owning method excepted positionally, never by a self-describing phrase); assert no content-type-as-string; assert no non-unit payload past the ingress edge; assert **every exported class has a parameterless constructor** (`new X()` succeeds for each class the graph knows). Each gate must be **failable** — seed a real violation and watch it go red before trusting the green.

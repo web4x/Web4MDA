@@ -2,6 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { Web4MDA } from './Web4MDA.js';
 
 describe('Web4MDA', () => {
+  it('has an empty, parameterless constructor (spec §3)', () => {
+    expect(Web4MDA.length).toBe(0);
+    expect(new Web4MDA()).toBeInstanceOf(Web4MDA);
+  });
+
   it('describes itself', () => {
     expect(new Web4MDA().describe()).toBe('Web4MDA v0.1.0');
   });

@@ -9,6 +9,9 @@ export class Web4MDA {
   readonly name = 'Web4MDA';
   readonly version = '0.1.0';
 
+  /** Every class has an empty, parameterless constructor (spec/radical-oop.md §3). */
+  constructor() {}
+
   describe(): string {
     return `${this.name} v${this.version}`;
   }
