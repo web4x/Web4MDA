@@ -11,7 +11,7 @@ describe('Web4MDA', () => {
 
   it('is not initialized after construction; its model is the empty JSON {} (spec §3)', () => {
     const mda = new Web4MDA();
-    expect(mda.initialized).toBe(false);
+    expect(mda.isInitialized).toBe(false);
     expect(mda).toHaveProperty('model', {});
     expect(mda.describe()).toBe('Web4MDA (uninitialized)');
   });
@@ -20,7 +20,7 @@ describe('Web4MDA', () => {
     const mda = new Web4MDA();
     const model = new Web4MDAModel();
     expect(mda.init(model)).toBe(mda);
-    expect(mda.initialized).toBe(true);
+    expect(mda.isInitialized).toBe(true);
     expect(mda).toHaveProperty('model', model);
     expect(model).toBeInstanceOf(Model);
   });
