@@ -14,8 +14,8 @@ Web4 Model-Driven Architecture — TypeScript / Node.js.
 |--------|---------|
 | `npm run build` | compile `src/` → `dist/` (declarations + source maps) |
 | `npm run typecheck` | `tsc --noEmit` |
-| `npm run dev` | run `src/index.ts` via tsx |
-| `npm start` | run compiled `dist/index.js` |
+| `npm run dev` | run `src/Web4MDA.ts` via tsx |
+| `npm start` | run compiled `dist/Web4MDA.js` |
 | `npm test` | vitest run |
 | `npm run test:watch` | vitest watch |
 | `npm run clean` | remove `dist/` |

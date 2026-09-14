@@ -5,16 +5,16 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "dist/Web4MDA.js",
+  "types": "dist/Web4MDA.d.ts",
   "engines": {
     "node": ">=22.12.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "dev": "tsx src/index.ts",
-    "start": "node dist/index.js",
+    "dev": "tsx src/Web4MDA.ts",
+    "start": "node dist/Web4MDA.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "clean": "rm -rf dist"
