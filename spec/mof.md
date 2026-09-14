@@ -8,7 +8,7 @@
 
 | Level | Meaning | Owning class | Instances are… |
 |-------|---------|--------------|----------------|
-| **M3** | the meta-metamodel: `M3Element` (abstract; owns generic construction `instantiate(ctor, model?)`), `M3Class` (the class of classes), `M3Attribute` (the class of attributes) — **depends on nothing in M2** | `src/MOF/M3/` | the M2 class / attribute concepts, which create themselves via `M2X.create()` → `M3X.instantiate` |
+| **M3** | the **minimal** meta-metamodel (Tron): `M3Element` (abstract; owns generic construction `instantiate(ctor, model?)`) ← `M3Class` (the class of classes), `M3Attribute`, `M3Method`, `M3Relationship` (`<source> <kind> <target>`, `RelationshipModel`). The only M3 relationship so far is **contains**: `new M3Class().init().contained` = `M3Class contains M3Attribute`, `M3Class contains M3Method` — relationships are elements with a uuid, not bare arrays; targets are named by the elements themselves, never literals — **depends on nothing in M2** | `src/MOF/M3/` | the M2 class / attribute / method / relationship concepts, which create themselves via `M2X.create()` → `M3X.instantiate` |
 | **M2 attributes** | one `AttributeModel` (uuid, name, type, visibility, initializer, override), rendered per language: `M2AbstractAttribute` (language-independent: `model: Model = {}`) ← `M2TypescriptAttribute` (`private model: Model = {};`) · `M2ES2020Attribute` (`model = {};`) · `M2PlantUmlAttribute` (`-model: Model = {}`) · `M2MermaidAttribute` (`-Model model`). The language classes ask these for every attribute line — **built the right way round** (abstract = language-independent parent). | `src/MOF/M2/M2*Attribute.ts` | — |
 | **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass`; diagram languages `M2PlantUmlClass` (`.puml` + derived `.svg` via `PlantUmlServer`), `M2MermaidClass` (`.mmd`) | M1 classes, rendered in that language |
 | **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
@@ -46,6 +46,7 @@ m1.toSource()   → the class's source, rendered by its metaclass in the metacla
 6. `M2PlantUmlClass` / `M2MermaidClass` output carries each class by name + uuid, abstract/extends/visibility/static/getter in the diagram syntax; the `.svg` is a real rendering (`<svg`, contains the class name, not the server's welcome page) — run only when a PlantUML server is reachable, skipped visibly otherwise.
 7. `PlantUmlServer` encodes like plantuml.com, reports unreachable honestly, throws on a failed render.
 8. The SAME `AttributeModel` renders to five different strings in the five attribute classes, all carrying the model's uuid (`test/MOF/M3/M3Attribute.test.ts`).
+9. `M3Class` contains exactly `M3Attribute` and `M3Method` as `M3Relationship`s of kind `contains`, each with its own uuid; nothing is contained before `init()`; a foreign `RelationshipModel` is not a containment (`test/MOF/M3/M3Relationship.test.ts`).
 
 ## Adding an M1 class
 

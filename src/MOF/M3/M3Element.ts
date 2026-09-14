@@ -10,7 +10,7 @@ export type Instantiable<T> = new () => T & { init(model?: Model): T };
  * to M2 — M2 may use M3 to instantiate itself"); M2 classes ask their M3 element for themselves.
  */
 export abstract class M3Element {
-  private model: Model = {};
+  protected model: Model = {};
   private initialized = false;
 
   constructor() {}

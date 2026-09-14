@@ -79,6 +79,7 @@ ts.toSource() !== es.toSource()                                       // differe
 
 ### inc-2a — attributes modelled per language — ✅ DONE (built the right way round from the start)
 - `M3Element` (abstract, generic `instantiate(ctor, model?)`) ← `M3Class`, `M3Attribute`. `M2AbstractAttribute` (language-independent) ← `M2Typescript/ES2020/PlantUml/MermaidAttribute`; language classes delegate every attribute line. Gate: one `AttributeModel` → 5 distinct renderings, same uuid; M3 still imports nothing from M2.
+- **Minimal M3 (Tron, 2026-09-14: "do minimal M3. there will be a M3 relationship like class contains attributes or methods")**: `M3Method` + `M3Relationship` (`RelationshipModel`: kind/source/target) added; `M3Class.init()` establishes `M3Class contains M3Attribute` and `M3Class contains M3Method`. Keyword/Type/Parameter stay out of M3 until asked (inc-3/4).
 
 ### inc-2 — flip the hierarchy (W1) — classes still pending (attributes done in inc-2a)
 - `M2AbstractClass` becomes the base: `init(json)` → uuid + name + attributes + methods; `get uuid`, `get name`; **no** rendering, **no** language.
