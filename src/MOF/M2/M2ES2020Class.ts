@@ -5,6 +5,7 @@ import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
+import { M3Class } from '../M3/M3Class.js';
 
 /**
  * M2 — the ES2020 class concept: a metaclass whose instances are M1 classes rendered as
@@ -16,6 +17,11 @@ export class M2ES2020Class {
   private initialized = false;
 
   constructor() {}
+
+  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
+  static create(): M2ES2020Class {
+    return new M3Class().init().instantiate(M2ES2020Class);
+  }
 
   init(model: Model = this.defaultModel()): this {
     this.model = model;

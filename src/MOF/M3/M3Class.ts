@@ -1,11 +1,14 @@
 import { Model } from '../../Model.js';
 import { ClassModel } from '../ClassModel.js';
-import { M2AbstractClass } from '../M2/M2AbstractClass.js';
-import { M2ES2020Class } from '../M2/M2ES2020Class.js';
-import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
+
+/** What M3Class can instantiate: anything with the radical-OOP §3 shape (parameterless ctor + init(): this). */
+type Instantiable<T> = new () => T & { init(): T };
 
 /**
- * M3 — the class of classes (MOF meta-metamodel). Its instances are the M2 class concepts.
+ * M3 — the class of classes (MOF meta-metamodel). It owns GENERIC construction: any class with an
+ * empty constructor and an `init()` can be instantiated by M3Class — this is why spec §3 demands
+ * that shape. M3 knows NOTHING of M2 (Tron: "M3 MUST NOT have any dependencies to M2 — M2 may use
+ * M3 to instantiate itself"); the M2 classes ask M3Class for their own instances.
  */
 export class M3Class {
   private model: Model = {};
@@ -27,21 +30,9 @@ export class M3Class {
     return this.model instanceof ClassModel ? this.model.name : '';
   }
 
-  createM2AbstractClass(): M2AbstractClass {
-    return new M2AbstractClass().init();
-  }
-
-  createM2TypescriptClass(): M2TypescriptClass {
-    return new M2TypescriptClass().init();
-  }
-
-  createM2ES2020Class(): M2ES2020Class {
-    return new M2ES2020Class().init();
-  }
-
-  /** All M2 instances of this M3 class. */
-  createInstances(): M2ES2020Class[] {
-    return [this.createM2AbstractClass(), this.createM2TypescriptClass(), this.createM2ES2020Class()];
+  /** Instantiates a class by its constructor: `new ctor().init()` — no arguments, ever (spec §3). */
+  instantiate<T>(ctor: Instantiable<T>): T {
+    return new ctor().init();
   }
 
   private defaultModel(): ClassModel {

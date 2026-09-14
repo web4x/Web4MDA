@@ -8,7 +8,7 @@
 
 | Level | Meaning | Owning class | Instances are… |
 |-------|---------|--------------|----------------|
-| **M3** | the class of classes (meta-metamodel) | `src/MOF/M3/M3Class.ts` | the M2 class concepts |
+| **M3** | the class of classes (meta-metamodel) — owns generic construction `instantiate(ctor)`; **depends on nothing in M2** | `src/MOF/M3/M3Class.ts` | the M2 class concepts, which create themselves via `M2X.create()` → `M3Class.instantiate` |
 | **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass`; diagram languages `M2PlantUmlClass` (`.puml` + derived `.svg` via `PlantUmlServer`), `M2MermaidClass` (`.mmd`) | M1 classes, rendered in that language |
 | **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
 
@@ -17,10 +17,10 @@ Every level's data is a `ClassModel extends Model` (`src/MOF/ClassModel.ts`: nam
 ## What creates what
 
 ```
-new M3Class().init()
-   .createM2AbstractClass()   → M2AbstractClass   (TypeScript, abstract)
-   .createM2TypescriptClass() → M2TypescriptClass (TypeScript)
-   .createM2ES2020Class()     → M2ES2020Class     (ES2020)
+M2AbstractClass.create()   → new M3Class().init().instantiate(M2AbstractClass)   (M2 uses M3; M3 never imports M2)
+M2TypescriptClass.create() → …instantiate(M2TypescriptClass)
+M2ES2020Class.create()     → …instantiate(M2ES2020Class)
+M2PlantUmlClass.create() / M2MermaidClass.create() likewise
 
 new M2TypescriptClass().init().createExisting() → M1Class[]  Model · Web4MDAModel · Web4MDA
 new M2AbstractClass().init().createExisting()   → M1Class[]  Model

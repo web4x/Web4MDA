@@ -34,7 +34,7 @@ export class M1Catalog {
 
   /** The languages every M1 class is generated in. */
   languages(): M2ES2020Class[] {
-    return [new M2TypescriptClass().init(), new M2ES2020Class().init(), new M2PlantUmlClass().init(), new M2MermaidClass().init()];
+    return [M2TypescriptClass.create(), M2ES2020Class.create(), M2PlantUmlClass.create(), M2MermaidClass.create()];
   }
 
   /**

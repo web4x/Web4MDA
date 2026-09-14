@@ -2,6 +2,7 @@ import { AttributeModel } from '../AttributeModel.js';
 import { ClassModel } from '../ClassModel.js';
 import { MethodModel } from '../MethodModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
+import { M3Class } from '../M3/M3Class.js';
 
 /**
  * M2 — the class as a Mermaid `classDiagram`: one `.mmd` per M1 class (GitHub renders it natively).
@@ -10,6 +11,11 @@ import { M2ES2020Class } from './M2ES2020Class.js';
 export class M2MermaidClass extends M2ES2020Class {
   constructor() {
     super();
+  }
+
+  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
+  static override create(): M2MermaidClass {
+    return new M3Class().init().instantiate(M2MermaidClass);
   }
 
   override get extension(): string {

@@ -62,6 +62,7 @@ ts.toSource() !== es.toSource()                                       // differe
 
 ## 3. Invariants (every increment must keep them)
 
+0. **M3 MUST NOT depend on M2 (Tron, 2026-09-14). M2 may use M3 to instantiate itself.** `src/MOF/M3/*` imports nothing from `M2/`; every M2 class has `static create()` = `new M3Class().init().instantiate(M2X)`. Gate: import-line scan of `src/MOF/M3` = 0 references to `/M2/` (failable: the same scan finds `M3Class` in every M2 file). Done `52d8b68`→next commit.
 1. **Every class has a uuid.** `uuid` is a property of the class's model at every level (M3 keyword/type/class, M2 class, M1 class). Minted once (`crypto.randomUUID()` via a `Uuid` class — an object, not a helper), stored in the JSON, never re-minted for an existing name (check-before-create, radical-oop §9).
 2. **The abstract class has a name.** `M2AbstractClass.model = { uuid, name, attributes, methods }`. No keyword, no visibility literal, no language type string may appear in it.
 3. **Keywords and types are objects.** A renderer emits `keyword.render()`, never `'export '`. Gate: `grep -c "'export\|'class \|'abstract\|'private\|'static\|'get '" src/MOF/M2/*.ts` = **0** outside the keyword-instance declarations of the language classes (the owning class excepted positionally, radical-oop §12).

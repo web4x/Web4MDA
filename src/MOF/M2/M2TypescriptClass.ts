@@ -3,6 +3,7 @@ import { ClassModel } from '../ClassModel.js';
 import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
+import { M3Class } from '../M3/M3Class.js';
 
 /**
  * M2 — the TypeScript class concept: an ES2020 class plus types, visibility and `abstract`.
@@ -11,6 +12,11 @@ import { M2ES2020Class } from './M2ES2020Class.js';
 export class M2TypescriptClass extends M2ES2020Class {
   constructor() {
     super();
+  }
+
+  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
+  static override create(): M2TypescriptClass {
+    return new M3Class().init().instantiate(M2TypescriptClass);
   }
 
   override get extension(): string {
