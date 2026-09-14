@@ -1,0 +1,22 @@
+# Web4MDA — Specification Index
+
+Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every class owns its data *and* its behaviour, and the scenario unit is the model's only representation in transport. These specs are the binding rules for every line of code in this repository.
+
+| # | Spec | What it binds |
+|---|------|---------------|
+| 1 | [How to create radical OOP code](radical-oop.md) | The coding law: file = class, no code outside a class, the object owns its answer, `static start()` as the process constructor, MimeType-class-first, scenario unit as the only transport, self-healing by construction. |
+
+## Reading order
+
+1. `radical-oop.md` — before writing or reviewing any TypeScript here.
+
+## Conventions for specs
+
+- One spec per concern; a spec **names the owning class** for every behaviour it introduces.
+- Specs are checked in with the code they bind and evolve with it — a spec that contradicts the code is a defect in one of them; fix it, never let both stand.
+- Examples in a spec are real, compilable TypeScript in this repo's style (ESM, strict, `NodeNext`).
+
+## Lineage
+
+- Tron's RADICAL-OOP doctrine (Web4AI workspace, `session/base-skills/radical-oop-law.md`, 2026-09-06): *"ONLY RADICAL OOP IS ALLOWED FROM NOW ON … A ROOM IS A ROOM CLASS. A FILE IS A FILE CLASS. A UNIT IS A UNIT CLASS."*
+- OOSH (Object-Oriented Shell): the script file IS the class; `script.start()` is the constructor; methods are `script.method()`; discovery is Tab-completion of the class's own self-description.

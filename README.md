@@ -2,6 +2,10 @@
 
 Web4 Model-Driven Architecture — TypeScript / Node.js.
 
+## Specification
+
+Binding rules for all code live in [`spec/`](spec/index.md) — start with [How to create radical OOP code](spec/radical-oop.md).
+
 ## Toolchain
 
 - Node >= 22.12 (`.nvmrc` → 22). On WODA.prod the system `node` is v16; use `/opt/node22/bin` (`node22` / `npm22` on PATH — prepend the real bindir, not the symlink dir).
