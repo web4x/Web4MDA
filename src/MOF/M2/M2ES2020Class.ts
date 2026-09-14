@@ -1,10 +1,10 @@
 import { Model } from '../../Model.js';
-import { AttributeModel } from '../AttributeModel.js';
-import { ClassModel } from '../ClassModel.js';
+import { AttributeModel } from '../../AttributeModel.js';
+import { ClassModel } from '../../ClassModel.js';
 import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
-import { MethodModel } from '../MethodModel.js';
-import { ParameterModel } from '../ParameterModel.js';
+import { MethodModel } from '../../MethodModel.js';
+import { ParameterModel } from '../../ParameterModel.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M2ES2020Attribute } from './M2ES2020Attribute.js';
 

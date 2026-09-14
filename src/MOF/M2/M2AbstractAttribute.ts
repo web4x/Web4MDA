@@ -1,5 +1,5 @@
 import { Model } from '../../Model.js';
-import { AttributeModel } from '../AttributeModel.js';
+import { AttributeModel } from '../../AttributeModel.js';
 import { M3Attribute } from '../M3/M3Attribute.js';
 
 /**

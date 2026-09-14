@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RelationshipModel } from '../../../src/MOF/RelationshipModel.js';
+import { RelationshipModel } from '../../../src/RelationshipModel.js';
 import { M3Attribute } from '../../../src/MOF/M3/M3Attribute.js';
 import { M3Class } from '../../../src/MOF/M3/M3Class.js';
 import { M3Method } from '../../../src/MOF/M3/M3Method.js';

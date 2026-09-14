@@ -1,4 +1,4 @@
-import { TypedModel } from '../TypedModel.js';
+import { TypedModel } from './TypedModel.js';
 import { AttributeModel } from './AttributeModel.js';
 import { MethodModel } from './MethodModel.js';
 

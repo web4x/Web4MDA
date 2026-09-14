@@ -1,4 +1,4 @@
-import { AttributeModel } from '../AttributeModel.js';
+import { AttributeModel } from '../../AttributeModel.js';
 import { M3Element } from './M3Element.js';
 
 /**

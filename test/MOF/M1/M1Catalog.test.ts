@@ -49,10 +49,10 @@ describe('M1Catalog', () => {
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
     expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel']);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Model', 'TypedModel', 'ItemModel', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Model', 'TypedModel', 'ItemModel', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'Web4MDAModel', 'Web4MDA'];
 
   it('generate() writes every class in every language: ts, js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
@@ -97,8 +97,9 @@ describe('M1Catalog', () => {
   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
     for (const name of names) {
       const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
-      expect(js, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
-      expect(js, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
+      const code = js.replace(/'[^']*'/g, "''"); // keywords are gated in CODE, not inside string literals ('public' is a legal value)
+      expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
+      expect(code, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
       expect(js, name).not.toMatch(/from 'node:/);
       expect(js, name).not.toMatch(/(?<![.\w])process\./);
       expect(js, name).toMatch(/^(import .* from '\.\/\w+\.js';\n)*\n?export class \w+/);

@@ -1,6 +1,6 @@
-import { AttributeModel } from '../AttributeModel.js';
-import { ClassModel } from '../ClassModel.js';
-import { MethodModel } from '../MethodModel.js';
+import { AttributeModel } from '../../AttributeModel.js';
+import { ClassModel } from '../../ClassModel.js';
+import { MethodModel } from '../../MethodModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M2MermaidAttribute } from './M2MermaidAttribute.js';

@@ -1,8 +1,8 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { AttributeModel } from '../AttributeModel.js';
-import { ClassModel } from '../ClassModel.js';
+import { AttributeModel } from '../../AttributeModel.js';
+import { ClassModel } from '../../ClassModel.js';
 import { M1Class } from '../M1/M1Class.js';
-import { MethodModel } from '../MethodModel.js';
+import { MethodModel } from '../../MethodModel.js';
 import { PlantUmlServer } from '../PlantUmlServer.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';

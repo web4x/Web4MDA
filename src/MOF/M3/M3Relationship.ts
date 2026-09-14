@@ -1,4 +1,4 @@
-import { RelationshipModel } from '../RelationshipModel.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
 import { M3Element } from './M3Element.js';
 
 /**

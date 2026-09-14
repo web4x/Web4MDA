@@ -1,5 +1,5 @@
-import { ClassModel } from '../ClassModel.js';
-import { RelationshipModel } from '../RelationshipModel.js';
+import { ClassModel } from '../../ClassModel.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
 import { M3Attribute } from './M3Attribute.js';
 import { M3Element } from './M3Element.js';
 import { M3Method } from './M3Method.js';

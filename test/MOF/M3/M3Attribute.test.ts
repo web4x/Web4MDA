@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../../../src/MOF/AttributeModel.js';
+import { AttributeModel } from '../../../src/AttributeModel.js';
 import { M2AbstractAttribute } from '../../../src/MOF/M2/M2AbstractAttribute.js';
 import { M2ES2020Attribute } from '../../../src/MOF/M2/M2ES2020Attribute.js';
 import { M2MermaidAttribute } from '../../../src/MOF/M2/M2MermaidAttribute.js';

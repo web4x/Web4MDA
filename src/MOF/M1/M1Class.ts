@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { Model } from '../../Model.js';
-import { ClassModel } from '../ClassModel.js';
+import { ClassModel } from '../../ClassModel.js';
 import type { M2ES2020Class } from '../M2/M2ES2020Class.js';
 
 /**

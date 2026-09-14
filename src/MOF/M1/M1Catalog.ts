@@ -1,13 +1,13 @@
 import { mkdirSync } from 'node:fs';
 import { Model } from '../../Model.js';
-import { AttributeModel } from '../AttributeModel.js';
-import { ClassModel } from '../ClassModel.js';
+import { AttributeModel } from '../../AttributeModel.js';
+import { ClassModel } from '../../ClassModel.js';
 import { M2ES2020Class } from '../M2/M2ES2020Class.js';
 import { M2MermaidClass } from '../M2/M2MermaidClass.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
-import { MethodModel } from '../MethodModel.js';
-import { ParameterModel } from '../ParameterModel.js';
+import { MethodModel } from '../../MethodModel.js';
+import { ParameterModel } from '../../ParameterModel.js';
 
 /**
  * M1Catalog — the models of the classes that currently exist at M1 in this repository
@@ -68,7 +68,18 @@ export class M1Catalog {
 
   /** All existing M1 classes, in dependency order. */
   classes(): ClassModel[] {
-    return [this.modelClass(), this.typedModelClass(), this.itemModelClass(), this.web4MDAModelClass(), this.web4MDAClass()];
+    return [
+      this.modelClass(),
+      this.typedModelClass(),
+      this.itemModelClass(),
+      this.attributeModelClass(),
+      this.parameterModelClass(),
+      this.methodModelClass(),
+      this.relationshipModelClass(),
+      this.classModelClass(),
+      this.web4MDAModelClass(),
+      this.web4MDAClass(),
+    ];
   }
 
   abstractClasses(): ClassModel[] {
@@ -103,6 +114,67 @@ export class M1Catalog {
     c.superclass = 'TypedModel';
     c.imports = ["import { TypedModel } from './TypedModel.js';"];
     c.attributes = ['displayName', 'icon', 'badge', 'description'].map((n) => this.attribute(n, '', 'public', "''"));
+    return c;
+  }
+
+  /** `src/AttributeModel.ts` */
+  attributeModelClass(): ClassModel {
+    const c = this.typedModelSubclass('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
+    c.attributes = [
+      this.attribute('type', '', 'public', "''"),
+      this.attribute('visibility', "'public' | 'private'", 'public', "'public'"),
+      this.attribute('initializer', '', 'public', "''"),
+      this.attribute('isOverride', '', 'public', 'false'),
+    ];
+    return c;
+  }
+
+  /** `src/ParameterModel.ts` */
+  parameterModelClass(): ClassModel {
+    const c = this.typedModelSubclass('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
+    c.attributes = [this.attribute('type', '', 'public', "''"), this.attribute('defaultValue', '', 'public', "''")];
+    return c;
+  }
+
+  /** `src/MethodModel.ts` */
+  methodModelClass(): ClassModel {
+    const c = this.typedModelSubclass('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
+    c.imports.push("import { ParameterModel } from './ParameterModel.js';");
+    c.attributes = [
+      this.attribute('parameters', 'ParameterModel[]', 'public', '[]'),
+      this.attribute('returnType', '', 'public', "''"),
+      this.attribute('body', 'string[]', 'public', '[]'),
+      this.attribute('isStatic', '', 'public', 'false'),
+      this.attribute('isGetter', '', 'public', 'false'),
+    ];
+    return c;
+  }
+
+  /** `src/RelationshipModel.ts` */
+  relationshipModelClass(): ClassModel {
+    const c = this.typedModelSubclass('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
+    c.attributes = [
+      this.attribute('kind', "'contains' | ''", 'public', "''"),
+      this.attribute('source', '', 'public', "''"),
+      this.attribute('target', '', 'public', "''"),
+    ];
+    return c;
+  }
+
+  /** `src/ClassModel.ts` */
+  classModelClass(): ClassModel {
+    const c = this.typedModelSubclass('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
+    c.imports.push("import { AttributeModel } from './AttributeModel.js';", "import { MethodModel } from './MethodModel.js';");
+    c.attributes = [
+      this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
+      this.attribute('language', "'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
+      this.attribute('isAbstract', '', 'public', 'false'),
+      this.attribute('isEntry', '', 'public', 'false'),
+      this.attribute('superclass', '', 'public', "''"),
+      this.attribute('imports', 'string[]', 'public', '[]'),
+      this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
+      this.attribute('methods', 'MethodModel[]', 'public', '[]'),
+    ];
     return c;
   }
 
@@ -160,6 +232,14 @@ export class M1Catalog {
     c.uuid = uuid;
     c.name = name;
     c.level = 'M1';
+    return c;
+  }
+
+  /** A concrete model class directly under `TypedModel` (the M1 models of MOF elements). */
+  private typedModelSubclass(name: string, uuid: string): ClassModel {
+    const c = this.classModel(name, uuid);
+    c.superclass = 'TypedModel';
+    c.imports = ["import { TypedModel } from './TypedModel.js';"];
     return c;
   }
 

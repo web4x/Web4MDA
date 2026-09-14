@@ -1,4 +1,4 @@
-import { MethodModel } from '../MethodModel.js';
+import { MethodModel } from '../../MethodModel.js';
 import { M3Element } from './M3Element.js';
 
 /**

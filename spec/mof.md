@@ -13,7 +13,7 @@
 | **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass`; diagram languages `M2PlantUmlClass` (`.puml` + derived `.svg` via `PlantUmlServer`), `M2MermaidClass` (`.mmd`) | M1 classes, rendered in that language |
 | **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
 
-Every level's data is a `ClassModel extends Model` (`src/MOF/ClassModel.ts`: name, level, language, isAbstract, isEntry, superclass, imports, `AttributeModel[]`, `MethodModel[]` with `ParameterModel[]`). The class *is* the behaviour; the `ClassModel` *is* its scenario unit.
+Every level's data is a `ClassModel extends TypedModel` (`src/ClassModel.ts` — the model classes `ClassModel`, `AttributeModel`, `MethodModel`, `ParameterModel`, `RelationshipModel` live in `src/` beside `Model`/`TypedModel`/`ItemModel`, NOT under `MOF/` (Tron): they are M1 classes of this repository, catalogued and regenerated like every other; `MOF/` holds only the meta-machinery M3/M2/M1. Fields: name, level, language, isAbstract, isEntry, superclass, imports, `AttributeModel[]`, `MethodModel[]` with `ParameterModel[]`). The class *is* the behaviour; the `ClassModel` *is* its scenario unit.
 
 ## What creates what
 

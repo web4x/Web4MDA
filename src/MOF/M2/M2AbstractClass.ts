@@ -1,4 +1,4 @@
-import { ClassModel } from '../ClassModel.js';
+import { ClassModel } from '../../ClassModel.js';
 import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { M2TypescriptClass } from './M2TypescriptClass.js';

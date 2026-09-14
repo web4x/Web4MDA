@@ -1,4 +1,4 @@
-import { TypedModel } from '../TypedModel.js';
+import { TypedModel } from './TypedModel.js';
 
 /** The model of one attribute of an M1 class. */
 export class AttributeModel extends TypedModel {

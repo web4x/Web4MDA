@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
-import { ClassModel } from '../../../src/MOF/ClassModel.js';
+import { ClassModel } from '../../../src/ClassModel.js';
 import { M2AbstractClass } from '../../../src/MOF/M2/M2AbstractClass.js';
 
 describe('M2AbstractClass', () => {

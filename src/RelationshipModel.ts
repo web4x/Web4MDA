@@ -1,4 +1,4 @@
-import { TypedModel } from '../TypedModel.js';
+import { TypedModel } from './TypedModel.js';
 
 /**
  * The model of one relationship between two elements at any MOF level.
