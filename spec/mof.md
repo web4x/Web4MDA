@@ -1,6 +1,6 @@
 # MOF — the meta-levels of Web4MDA
 
-*Spec 2 — how classes are modelled at M3 / M2 / M1 in `src/MOF/`. Every class here follows [radical-oop.md](radical-oop.md) §3 and is gated by `RadicalOopGate`.*
+*Spec 2 — how classes are modelled at M3 / M2 / M1 in `src/MOF/`. Every class here follows [radical-oop.md](radical-oop.md) §3 and is gated by `RadicalOopGate`. Tests live in `test/`, mirroring `src/`.*
 
 ## The levels
 
@@ -31,7 +31,7 @@ m1.toSource()   → the class's source, rendered by its metaclass in the metacla
 - `M2TypescriptClass extends M2ES2020Class` (a TypeScript class *is* an ES2020 class plus types, visibility, `abstract`); `M2AbstractClass extends M2TypescriptClass` (and forces `isAbstract`).
 - `M1Catalog` holds the models of the classes that **currently exist** at M1 (`src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
 
-## Gates (all failable, in the `*.test.ts` next to each class)
+## Gates (all failable, in `test/` mirroring `src/`)
 
 1. Every MOF class passes `RadicalOopGate` (§3 shape: 0-arity constructor, `model` is `{}` before `init()`, `init()` returns `this` and flips `isInitialized`).
 2. `M1Catalog` lists **exactly** the class files in `src/` — measured with `readdirSync`, not remembered.

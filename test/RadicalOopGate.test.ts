@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Model } from './Model.js';
-import { RadicalOopGate } from './RadicalOopGate.js';
+import { Model } from '../src/Model.js';
+import { RadicalOopGate } from '../src/RadicalOopGate.js';
 
 describe('RadicalOopGate', () => {
   it('passes a class with the spec §3 shape', () => {

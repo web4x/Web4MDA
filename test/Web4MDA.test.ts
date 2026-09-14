@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { Model } from './Model.js';
-import { Web4MDA } from './Web4MDA.js';
-import { Web4MDAModel } from './Web4MDAModel.js';
+import { Model } from '../src/Model.js';
+import { Web4MDA } from '../src/Web4MDA.js';
+import { Web4MDAModel } from '../src/Web4MDAModel.js';
 
 describe('Web4MDA', () => {
   it('has an empty, parameterless constructor (spec §3)', () => {

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { RadicalOopGate } from '../../RadicalOopGate.js';
-import { ClassModel } from '../ClassModel.js';
-import { M2AbstractClass } from './M2AbstractClass.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { ClassModel } from '../../../src/MOF/ClassModel.js';
+import { M2AbstractClass } from '../../../src/MOF/M2/M2AbstractClass.js';
 
 describe('M2AbstractClass', () => {
   it('has the radical-OOP shape (spec §3)', () => {

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { RadicalOopGate } from '../../RadicalOopGate.js';
-import { M1Catalog } from '../M1/M1Catalog.js';
-import { M2TypescriptClass } from './M2TypescriptClass.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 
 /** Source with comment lines and blank lines removed — what the generator is gated against. */
 class NormalizedSource {

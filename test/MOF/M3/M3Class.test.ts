@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { RadicalOopGate } from '../../RadicalOopGate.js';
-import { M2AbstractClass } from '../M2/M2AbstractClass.js';
-import { M2ES2020Class } from '../M2/M2ES2020Class.js';
-import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
-import { M3Class } from './M3Class.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { M2AbstractClass } from '../../../src/MOF/M2/M2AbstractClass.js';
+import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
+import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
+import { M3Class } from '../../../src/MOF/M3/M3Class.js';
 
 describe('M3Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {

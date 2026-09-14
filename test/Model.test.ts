@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Model } from './Model.js';
+import { Model } from '../src/Model.js';
 
 describe('Model', () => {
   it('is abstract with a parameterless constructor; {} is a valid empty Model (spec §3)', () => {

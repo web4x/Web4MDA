@@ -14,12 +14,12 @@ One class per file; the file is named after the class, exactly.
 
 ```
 src/Web4MDA.ts        → export class Web4MDA
-src/Web4MDA.test.ts   → tests for Web4MDA
+test/Web4MDA.test.ts  → tests for Web4MDA
 src/ScenarioUnit.ts   → export class ScenarioUnit
 ```
 
 - **Never `index.ts`, `utils.ts`, `helpers.ts`, `types.ts`, `common.ts`.** Those names announce that the content has no owner.
-- The test file carries the class name too: `<Class>.test.ts`.
+- The test file carries the class name too, in `test/` mirroring `src/`: `test/<same path>/<Class>.test.ts` — never next to the class.
 - Barrel files (`index.ts` re-exporting everything) are not needed: importers name the class they want, `import { Web4MDA } from './Web4MDA.js'`.
 
 ## 2. No code outside a class
@@ -124,7 +124,7 @@ Rules:
 - `model` and `initialized` are **`private`** — the outside world talks to behaviour, not to the model. The private attribute is `initialized`; the public **boolean getter is `isInitialized`** — a boolean getter is named `isX` (Tron). Callers read `obj.isInitialized`; nothing outside can write it.
 - `init()` is idempotent in shape: calling it again replaces the model. It never throws on an empty model.
 
-Reference implementation: `src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts` (tests: `Model.test.ts`, `Web4MDA.test.ts`).
+Reference implementation: `src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts` (tests: `test/Model.test.ts`, `test/Web4MDA.test.ts`).
 
 ## 4. `static start()` — the process constructor
 
