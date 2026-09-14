@@ -38,19 +38,26 @@ describe('M1Catalog', () => {
     expect(catalogued).toEqual(onDisk);
   });
 
+  it('every catalogued class has a distinct, once-minted uuid (D1)', () => {
+    const uuids = new M1Catalog().init().classes().map((c) => c.uuid);
+    expect(uuids.every((u) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(u))).toBe(true);
+    expect(new Set(uuids).size).toBe(uuids.length);
+    expect(new M1Catalog().init().classes().map((c) => c.uuid)).toEqual(uuids);
+  });
+
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model']);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel']);
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Web4MDAModel', 'Web4MDA']);
   });
 
   it('generate() writes every class in every language under <root>/ts and <root>/js', () => {
     const written = new M1Catalog().init().generate(root).map((p) => p.slice(root.length + 1));
-    expect(written).toEqual(['ts/Model.ts', 'ts/Web4MDAModel.ts', 'ts/Web4MDA.ts', 'js/Model.js', 'js/Web4MDAModel.js', 'js/Web4MDA.js']);
+    expect(written).toEqual(['ts/Model.ts', 'ts/TypedModel.ts', 'ts/Web4MDAModel.ts', 'ts/Web4MDA.ts', 'js/Model.js', 'js/TypedModel.js', 'js/Web4MDAModel.js', 'js/Web4MDA.js']);
   });
 
   it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
-    for (const name of ['Model', 'Web4MDAModel', 'Web4MDA']) {
+    for (const name of ['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA']) {
       const src = new NormalizedSource().init(readFileSync(`src/${name}.ts`, 'utf8')).toString();
       const gen = new NormalizedSource().init(readFileSync(`${root}/ts/${name}.ts`, 'utf8')).toString();
       expect(gen, name).toBe(src);
@@ -58,10 +65,10 @@ describe('M1Catalog', () => {
   });
 
   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
-    for (const name of ['Model', 'Web4MDAModel', 'Web4MDA']) {
+    for (const name of ['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA']) {
       const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
       expect(js, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
-      expect(js, name).not.toMatch(/\b(private|abstract|readonly|protected|public)\b/);
+      expect(js, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
       expect(js, name).not.toMatch(/from 'node:/);
       expect(js, name).not.toMatch(/(?<![.\w])process\./);
       expect(js, name).toMatch(/^(import .* from '\.\/\w+\.js';\n)*\n?export class \w+/);
@@ -76,6 +83,7 @@ describe('M1Catalog', () => {
       return ctor;
     };
     const Model = await jsClass('Model');
+    const TypedModel = await jsClass('TypedModel');
     const Web4MDAModel = await jsClass('Web4MDAModel');
     const Web4MDA = await jsClass('Web4MDA');
     const w = new Web4MDA() as { isInitialized: boolean; describe(): string; init(): unknown };
@@ -84,7 +92,11 @@ describe('M1Catalog', () => {
     expect(w.init()).toBe(w);
     expect(w.isInitialized).toBe(true);
     expect(w.describe()).toBe('Web4MDA v0.1.0');
+    const model = new Web4MDAModel() as { uuid: string; name: string };
+    expect(new Web4MDAModel()).toBeInstanceOf(TypedModel);
     expect(new Web4MDAModel()).toBeInstanceOf(Model);
+    expect(model.name).toBe('Web4MDA');
+    expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);
     expect(Web4MDA.length).toBe(0);
   });
 

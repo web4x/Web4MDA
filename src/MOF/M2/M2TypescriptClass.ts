@@ -31,8 +31,9 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   protected override attributeLine(a: AttributeModel): string {
     const visibility = a.visibility === 'public' ? '' : `${a.visibility} `;
+    const override = a.isOverride ? 'override ' : '';
     const type = a.type === '' ? '' : `: ${a.type}`;
-    return `  ${visibility}${a.name}${type} = ${a.initializer};`;
+    return `  ${visibility}${override}${a.name}${type} = ${a.initializer};`;
   }
 
   protected override parameterText(p: ParameterModel): string {

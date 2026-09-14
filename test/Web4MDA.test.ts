@@ -23,6 +23,8 @@ describe('Web4MDA', () => {
     expect(mda.isInitialized).toBe(true);
     expect(mda).toHaveProperty('model', model);
     expect(model).toBeInstanceOf(Model);
+    expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);
+    expect(model.name).toBe('Web4MDA');
   });
 
   it('describes itself from its model', () => {

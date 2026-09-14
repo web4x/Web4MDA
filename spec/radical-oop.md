@@ -109,7 +109,7 @@ export class Room {
 The three parts:
 
 1. **`constructor() {}`** — `new X()` must always succeed and yield a valid, empty instance. **No constructor parameters, ever**: no `constructor(readonly id: string)` parameter-properties, no constructor injection. Write it explicitly even though TypeScript would synthesize it, so a later "just add one parameter" shows up in the diff.
-2. **`private model: Model = {}`** — the model is the object's data, i.e. its scenario unit (§7). Its declared type is the **abstract class `Model`** (`src/Model.ts`); its initial value is the **empty JSON `{}`**. `Model` deliberately has no required members, which is exactly what makes `{}` a legal empty `Model`. A concrete class pairs with a concrete model class, `XModel extends Model`, that carries the typed fields (`Web4MDAModel` → `name`, `version`).
+2. **`private model: Model = {}`** — the model is the object's data, i.e. its scenario unit (§7). Its declared type is the **abstract class `Model`** (`src/Model.ts`); its initial value is the **empty JSON `{}`**. `Model` deliberately has no required members, which is exactly what makes `{}` a legal empty `Model`. **The attributes every model always has — `uuid`, `name` — live on the typed abstract class `TypedModel extends Model`** (`src/TypedModel.ts`; Tron, D1 2026-09-14): `uuid: string = crypto.randomUUID()` (every model is identified at birth; a rehydrated one carries its stored uuid), `name = ''`. A concrete class pairs with a concrete model class, `XModel extends TypedModel`, that carries the class-specific fields and overrides the name (`Web4MDAModel` → `override name = 'Web4MDA'`, `version`). Nothing typed ever goes on `Model` itself.
 3. **`init(model: Model = new XModel()): this`** — assigns the model, sets the private `initialized` to `true` (read via `get isInitialized(): boolean`), returns `this`. All state enters through `init()`; every factory (`static from(unit)`) is `new X().init(...)` underneath. Behaviour that needs the model narrows it (`this.model instanceof XModel`) and answers honestly when uninitialized.
 
 Why this is law, not style:
@@ -124,7 +124,13 @@ Rules:
 - `model` and `initialized` are **`private`** — the outside world talks to behaviour, not to the model. The private attribute is `initialized`; the public **boolean getter is `isInitialized`** — a boolean getter is named `isX` (Tron). Callers read `obj.isInitialized`; nothing outside can write it.
 - `init()` is idempotent in shape: calling it again replaces the model. It never throws on an empty model.
 
-Reference implementation: `src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts` (tests: `test/Model.test.ts`, `test/Web4MDA.test.ts`).
+Reference implementation: `src/Model.ts` → `src/TypedModel.ts` → `src/Web4MDAModel.ts`; `src/Web4MDA.ts` (tests: `test/Model.test.ts`, `test/Web4MDA.test.ts`).
+
+```
+Model            abstract, memberless      — what `{}` is before init()
+└─ TypedModel    abstract, uuid + name     — what every model IS once it exists
+   └─ XModel     concrete, class-specific  — Web4MDAModel, ClassModel, AttributeModel, …
+```
 
 ## 4. `static start()` — the process constructor
 

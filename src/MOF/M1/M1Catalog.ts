@@ -9,7 +9,8 @@ import { ParameterModel } from '../ParameterModel.js';
 
 /**
  * M1Catalog — the models of the classes that currently exist at M1 in this repository
- * (`src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
+ * (`src/Model.ts`, `src/TypedModel.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
+ * No scenario store yet (Tron): the models — and their once-minted uuids — live here in code until then.
  * The catalog owns the knowledge "which M1 classes exist and what they look like";
  * the M2 classes create them from it. Gated against the files on disk in M1Catalog.test.ts.
  */
@@ -58,7 +59,7 @@ export class M1Catalog {
 
   /** All existing M1 classes, in dependency order. */
   classes(): ClassModel[] {
-    return [this.modelClass(), this.web4MDAModelClass(), this.web4MDAClass()];
+    return [this.modelClass(), this.typedModelClass(), this.web4MDAModelClass(), this.web4MDAClass()];
   }
 
   abstractClasses(): ClassModel[] {
@@ -71,23 +72,35 @@ export class M1Catalog {
 
   /** `src/Model.ts` */
   modelClass(): ClassModel {
-    const c = this.classModel('Model');
+    const c = this.classModel('Model', '30f7523f-19b1-4932-b1f5-43465707d6d3');
     c.isAbstract = true;
+    return c;
+  }
+
+  /** `src/TypedModel.ts` */
+  typedModelClass(): ClassModel {
+    const c = this.classModel('TypedModel', 'ece4cf5e-9f2d-4585-a861-79703f71161b');
+    c.isAbstract = true;
+    c.superclass = 'Model';
+    c.imports = ["import { Model } from './Model.js';"];
+    c.attributes = [this.attribute('uuid', 'string', 'public', 'crypto.randomUUID()'), this.attribute('name', '', 'public', "''")];
     return c;
   }
 
   /** `src/Web4MDAModel.ts` */
   web4MDAModelClass(): ClassModel {
-    const c = this.classModel('Web4MDAModel');
-    c.superclass = 'Model';
-    c.imports = ["import { Model } from './Model.js';"];
-    c.attributes = [this.attribute('name', '', 'public', "'Web4MDA'"), this.attribute('version', '', 'public', "'0.1.0'")];
+    const c = this.classModel('Web4MDAModel', 'dd2fc912-075e-4ef3-8d58-823c3e3379ef');
+    c.superclass = 'TypedModel';
+    c.imports = ["import { TypedModel } from './TypedModel.js';"];
+    const name = this.attribute('name', '', 'public', "'Web4MDA'");
+    name.isOverride = true;
+    c.attributes = [name, this.attribute('version', '', 'public', "'0.1.0'")];
     return c;
   }
 
   /** `src/Web4MDA.ts` */
   web4MDAClass(): ClassModel {
-    const c = this.classModel('Web4MDA');
+    const c = this.classModel('Web4MDA', '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0');
     c.isEntry = true;
     c.imports = ["import { Model } from './Model.js';", "import { Web4MDAModel } from './Web4MDAModel.js';"];
     c.attributes = [this.attribute('model', 'Model', 'private', '{}'), this.attribute('initialized', '', 'private', 'false')];
@@ -117,8 +130,10 @@ export class M1Catalog {
     return c;
   }
 
-  private classModel(name: string): ClassModel {
+  /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
+  private classModel(name: string, uuid: string): ClassModel {
     const c = new ClassModel();
+    c.uuid = uuid;
     c.name = name;
     c.level = 'M1';
     return c;
