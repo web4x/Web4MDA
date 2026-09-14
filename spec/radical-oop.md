@@ -212,6 +212,22 @@ A mime type is a class. It owns `isBinary`, `parser`, `load`, `saveAsScenarioUni
 
 If you find yourself writing a recovery protocol, retry-handshake, or "resync" step, the model is wrong: the object that owns the state should own its recovery as an ordinary method. Tron: *"reevaluate it oop, then it cannot not self heal."*
 
+## 10a. Dependencies point upward only — a meta level never knows its instances
+
+**Tron, 2026-09-14: "M3 MUST NOT have any dependencies to M2!!! M2 may use M3 to instantiate itself."**
+
+A level imports the level *above* it, never below: M1 → M2 → M3. The same holds for any base/meta class: it must not import its subclasses or its instances by name. Construction across levels is **generic** — the meta class offers `instantiate(ctor)` = `new ctor().init()` (this is what §3's parameterless constructor is for), and the lower level asks for itself:
+
+```ts
+// M3 — knows nothing of M2
+instantiate<T>(ctor: new () => T & { init(): T }): T { return new ctor().init(); }
+
+// M2 — uses M3 to instantiate itself
+static create(): M2AbstractClass { return new M3Class().init().instantiate(M2AbstractClass); }
+```
+
+Smell: a base or meta class whose `import` lines list its own subclasses/instances (`M3Class` importing `M2AbstractClass`). Gate: scan the import lines of the higher level's folder for the lower level's path and assert 0 (failable by the same scanner finding the upward import in every lower-level file).
+
 ## 11. Review checklist (apply to every diff)
 
 1. Is every file named after the one class it holds? (§1)
@@ -225,6 +241,7 @@ If you find yourself writing a recovery protocol, retry-handshake, or "resync" s
 9. Does anything cross a boundary that is not a scenario unit (past the ingress edge)? (§7)
 10. Does the new class already exist under another name? (§9)
 11. Is there a bolted-on recovery/handshake? (§10)
+12. Does any base/meta class import its subclasses or instances — does any level import a level below it? (§10a)
 
 A "yes" on any line is a defect to fix before the diff is green — tests passing does not override this list.
 
