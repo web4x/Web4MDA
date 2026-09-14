@@ -127,10 +127,14 @@ Rules:
 Reference implementation: `src/Model.ts` → `src/TypedModel.ts` → `src/Web4MDAModel.ts`; `src/Web4MDA.ts` (tests: `test/Model.test.ts`, `test/Web4MDA.test.ts`).
 
 ```
-Model            abstract, memberless      — what `{}` is before init()
-└─ TypedModel    abstract, uuid + name     — what every model IS once it exists
-   └─ XModel     concrete, class-specific  — Web4MDAModel, ClassModel, AttributeModel, …
+Model            abstract, memberless                                 — what `{}` is before init()
+└─ TypedModel    abstract, uuid + name                                — what every model IS once it exists
+   ├─ ItemModel  abstract, + displayName, icon, badge, description    — every model of a thing a user can SEE (Tron 2026-09-14)
+   │  └─ Web4MDAModel                                                — concrete
+   └─ XModel     concrete, class-specific                             — ClassModel, AttributeModel, …
 ```
+
+`ItemModel` (`src/ItemModel.ts`) enforces the presence of `uuid`, `name` (via TypedModel), `displayName`, `icon`, `badge`, `description` on every visible item's model; a concrete model overrides them with its values (`override displayName = 'Web4 MDA'`).
 
 ## 4. `static start()` — the process constructor
 

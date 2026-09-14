@@ -4,6 +4,7 @@ import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
+import { M2TypescriptAttribute } from './M2TypescriptAttribute.js';
 
 /**
  * M2 — the TypeScript class concept: an ES2020 class plus types, visibility and `abstract`.
@@ -36,10 +37,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected override attributeLine(a: AttributeModel): string {
-    const visibility = a.visibility === 'public' ? '' : `${a.visibility} `;
-    const override = a.isOverride ? 'override ' : '';
-    const type = a.type === '' ? '' : `: ${a.type}`;
-    return `  ${visibility}${override}${a.name}${type} = ${a.initializer};`;
+    return `  ${M2TypescriptAttribute.create(a).toSource()}`;
   }
 
   protected override parameterText(p: ParameterModel): string {

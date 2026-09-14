@@ -8,7 +8,8 @@
 
 | Level | Meaning | Owning class | Instances are… |
 |-------|---------|--------------|----------------|
-| **M3** | the class of classes (meta-metamodel) — owns generic construction `instantiate(ctor)`; **depends on nothing in M2** | `src/MOF/M3/M3Class.ts` | the M2 class concepts, which create themselves via `M2X.create()` → `M3Class.instantiate` |
+| **M3** | the meta-metamodel: `M3Element` (abstract; owns generic construction `instantiate(ctor, model?)`), `M3Class` (the class of classes), `M3Attribute` (the class of attributes) — **depends on nothing in M2** | `src/MOF/M3/` | the M2 class / attribute concepts, which create themselves via `M2X.create()` → `M3X.instantiate` |
+| **M2 attributes** | one `AttributeModel` (uuid, name, type, visibility, initializer, override), rendered per language: `M2AbstractAttribute` (language-independent: `model: Model = {}`) ← `M2TypescriptAttribute` (`private model: Model = {};`) · `M2ES2020Attribute` (`model = {};`) · `M2PlantUmlAttribute` (`-model: Model = {}`) · `M2MermaidAttribute` (`-Model model`). The language classes ask these for every attribute line — **built the right way round** (abstract = language-independent parent). | `src/MOF/M2/M2*Attribute.ts` | — |
 | **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass`; diagram languages `M2PlantUmlClass` (`.puml` + derived `.svg` via `PlantUmlServer`), `M2MermaidClass` (`.mmd`) | M1 classes, rendered in that language |
 | **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
 
@@ -44,6 +45,7 @@ m1.toSource()   → the class's source, rendered by its metaclass in the metacla
 5. `M2ES2020Class` output contains no type annotations, no `private`/`abstract`/`readonly`.
 6. `M2PlantUmlClass` / `M2MermaidClass` output carries each class by name + uuid, abstract/extends/visibility/static/getter in the diagram syntax; the `.svg` is a real rendering (`<svg`, contains the class name, not the server's welcome page) — run only when a PlantUML server is reachable, skipped visibly otherwise.
 7. `PlantUmlServer` encodes like plantuml.com, reports unreachable honestly, throws on a failed render.
+8. The SAME `AttributeModel` renders to five different strings in the five attribute classes, all carrying the model's uuid (`test/MOF/M3/M3Attribute.test.ts`).
 
 ## Adding an M1 class
 

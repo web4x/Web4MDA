@@ -77,7 +77,10 @@ ts.toSource() !== es.toSource()                                       // differe
 - `M1Catalog` keeps the once-minted uuids of the four existing classes **in code** (Tron: no scenario store yet); JSON units come with the store.
 - **Gate (green):** every catalogued class has a valid v4 uuid; all distinct; a second catalog yields the *same* uuids; the generated JS model carries a uuid at birth.
 
-### inc-2 — flip the hierarchy (W1)
+### inc-2a — attributes modelled per language — ✅ DONE (built the right way round from the start)
+- `M3Element` (abstract, generic `instantiate(ctor, model?)`) ← `M3Class`, `M3Attribute`. `M2AbstractAttribute` (language-independent) ← `M2Typescript/ES2020/PlantUml/MermaidAttribute`; language classes delegate every attribute line. Gate: one `AttributeModel` → 5 distinct renderings, same uuid; M3 still imports nothing from M2.
+
+### inc-2 — flip the hierarchy (W1) — classes still pending (attributes done in inc-2a)
 - `M2AbstractClass` becomes the base: `init(json)` → uuid + name + attributes + methods; `get uuid`, `get name`; **no** rendering, **no** language.
 - `M2TypescriptClass extends M2AbstractClass`, `M2ES2020Class extends M2AbstractClass`. The TypeScript-`abstract`-keyword concept moves where it belongs: an attribute of the class model (`isAbstract`) that only a language with an `abstract` keyword renders.
 - `M3Class.createM2AbstractClass()` returns the base; `createM2TypescriptClass()` / `createM2ES2020Class()` return the bound subclasses.

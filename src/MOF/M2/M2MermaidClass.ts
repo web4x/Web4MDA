@@ -3,6 +3,7 @@ import { ClassModel } from '../ClassModel.js';
 import { MethodModel } from '../MethodModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
+import { M2MermaidAttribute } from './M2MermaidAttribute.js';
 
 /**
  * M2 — the class as a Mermaid `classDiagram`: one `.mmd` per M1 class (GitHub renders it natively).
@@ -41,17 +42,12 @@ export class M2MermaidClass extends M2ES2020Class {
   }
 
   protected override attributeLine(a: AttributeModel): string {
-    const type = a.type === '' ? '' : `${a.type.replace(/[<>[\]]/g, '~')} `;
-    return `    ${this.visibility(a.visibility)}${type}${a.name}`;
+    return `    ${M2MermaidAttribute.create(a).toSource()}`;
   }
 
   protected override methodLines(m: MethodModel): string[] {
     const params = m.parameters.map((p) => p.name).join(', ');
     const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})${m.isStatic ? '$' : ''}`;
     return [`    +${signature} ${m.returnType}`];
-  }
-
-  private visibility(v: 'public' | 'private'): string {
-    return v === 'private' ? '-' : '+';
   }
 }

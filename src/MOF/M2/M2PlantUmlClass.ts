@@ -6,6 +6,7 @@ import { MethodModel } from '../MethodModel.js';
 import { PlantUmlServer } from '../PlantUmlServer.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
+import { M2PlantUmlAttribute } from './M2PlantUmlAttribute.js';
 
 /**
  * M2 — the class as a PlantUML class diagram: one `.puml` per M1 class, and — derived through a
@@ -56,8 +57,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   protected override attributeLine(a: AttributeModel): string {
-    const type = a.type === '' ? '' : `: ${a.type}`;
-    return `  ${this.visibility(a.visibility)}${a.name}${type} = ${a.initializer}`;
+    return `  ${M2PlantUmlAttribute.create(a).toSource()}`;
   }
 
   protected override methodLines(m: MethodModel): string[] {
@@ -65,9 +65,5 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const params = m.parameters.map((p) => `${p.name}: ${p.type}`).join(', ');
     const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})`;
     return [`  +${modifier}${signature}: ${m.returnType}`];
-  }
-
-  private visibility(v: 'public' | 'private'): string {
-    return v === 'private' ? '-' : '+';
   }
 }

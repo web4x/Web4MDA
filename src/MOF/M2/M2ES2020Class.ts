@@ -6,6 +6,7 @@ import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
 import { M3Class } from '../M3/M3Class.js';
+import { M2ES2020Attribute } from './M2ES2020Attribute.js';
 
 /**
  * M2 — the ES2020 class concept: a metaclass whose instances are M1 classes rendered as
@@ -100,7 +101,7 @@ export class M2ES2020Class {
   }
 
   protected attributeLine(a: AttributeModel): string {
-    return `  ${a.name} = ${a.initializer};`;
+    return `  ${M2ES2020Attribute.create(a).toSource()}`;
   }
 
   protected constructorLines(c: ClassModel): string[] {

@@ -37,7 +37,7 @@ describe('M3Class', () => {
 
   it('is failable: the import gate sees an M2 import when one is present', () => {
     for (const f of readdirSync('src/MOF/M2').filter((n) => n.endsWith('.ts'))) {
-      expect(new Imports().init(`src/MOF/M2/${f}`).referencing('/M3/M3Class.js'), f).toHaveLength(1);
+      expect(new Imports().init(`src/MOF/M2/${f}`).referencing('/M3/'), f).toHaveLength(1);
     }
   });
 

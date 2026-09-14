@@ -11,7 +11,7 @@ import { ParameterModel } from '../ParameterModel.js';
 
 /**
  * M1Catalog — the models of the classes that currently exist at M1 in this repository
- * (`src/Model.ts`, `src/TypedModel.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
+ * (`src/Model.ts`, `src/TypedModel.ts`, `src/ItemModel.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
  * No scenario store yet (Tron): the models — and their once-minted uuids — live here in code until then.
  * The catalog owns the knowledge "which M1 classes exist and what they look like";
  * the M2 classes create them from it. Gated against the files on disk in M1Catalog.test.ts.
@@ -68,7 +68,7 @@ export class M1Catalog {
 
   /** All existing M1 classes, in dependency order. */
   classes(): ClassModel[] {
-    return [this.modelClass(), this.typedModelClass(), this.web4MDAModelClass(), this.web4MDAClass()];
+    return [this.modelClass(), this.typedModelClass(), this.itemModelClass(), this.web4MDAModelClass(), this.web4MDAClass()];
   }
 
   abstractClasses(): ClassModel[] {
@@ -96,14 +96,29 @@ export class M1Catalog {
     return c;
   }
 
+  /** `src/ItemModel.ts` */
+  itemModelClass(): ClassModel {
+    const c = this.classModel('ItemModel', 'f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb');
+    c.isAbstract = true;
+    c.superclass = 'TypedModel';
+    c.imports = ["import { TypedModel } from './TypedModel.js';"];
+    c.attributes = ['displayName', 'icon', 'badge', 'description'].map((n) => this.attribute(n, '', 'public', "''"));
+    return c;
+  }
+
   /** `src/Web4MDAModel.ts` */
   web4MDAModelClass(): ClassModel {
     const c = this.classModel('Web4MDAModel', 'dd2fc912-075e-4ef3-8d58-823c3e3379ef');
-    c.superclass = 'TypedModel';
-    c.imports = ["import { TypedModel } from './TypedModel.js';"];
-    const name = this.attribute('name', '', 'public', "'Web4MDA'");
-    name.isOverride = true;
-    c.attributes = [name, this.attribute('version', '', 'public', "'0.1.0'")];
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.attributes = [
+      this.overridingAttribute('name', "'Web4MDA'"),
+      this.overridingAttribute('displayName', "'Web4 MDA'"),
+      this.overridingAttribute('icon', "'symbol-structure'"),
+      this.overridingAttribute('badge', "'M1'"),
+      this.overridingAttribute('description', "'Web4 Model-Driven Architecture'"),
+      this.attribute('version', '', 'public', "'0.1.0'"),
+    ];
     return c;
   }
 
@@ -154,6 +169,12 @@ export class M1Catalog {
     a.type = type;
     a.visibility = visibility;
     a.initializer = initializer;
+    return a;
+  }
+
+  private overridingAttribute(name: string, initializer: string): AttributeModel {
+    const a = this.attribute(name, '', 'public', initializer);
+    a.isOverride = true;
     return a;
   }
 

@@ -48,11 +48,11 @@ describe('M1Catalog', () => {
 
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel']);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel']);
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Model', 'TypedModel', 'ItemModel', 'Web4MDAModel', 'Web4MDA'];
 
   it('generate() writes every class in every language: ts, js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
@@ -114,6 +114,7 @@ describe('M1Catalog', () => {
     };
     const Model = await jsClass('Model');
     const TypedModel = await jsClass('TypedModel');
+    const ItemModel = await jsClass('ItemModel');
     const Web4MDAModel = await jsClass('Web4MDAModel');
     const Web4MDA = await jsClass('Web4MDA');
     const w = new Web4MDA() as { isInitialized: boolean; describe(): string; init(): unknown };
@@ -122,8 +123,10 @@ describe('M1Catalog', () => {
     expect(w.init()).toBe(w);
     expect(w.isInitialized).toBe(true);
     expect(w.describe()).toBe('Web4MDA v0.1.0');
-    const model = new Web4MDAModel() as { uuid: string; name: string };
+    const model = new Web4MDAModel() as { uuid: string; name: string; displayName: string; icon: string; badge: string; description: string };
+    expect(new Web4MDAModel()).toBeInstanceOf(ItemModel);
     expect(new Web4MDAModel()).toBeInstanceOf(TypedModel);
+    expect([model.displayName, model.icon, model.badge, model.description]).toEqual(['Web4 MDA', 'symbol-structure', 'M1', 'Web4 Model-Driven Architecture']);
     expect(new Web4MDAModel()).toBeInstanceOf(Model);
     expect(model.name).toBe('Web4MDA');
     expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);

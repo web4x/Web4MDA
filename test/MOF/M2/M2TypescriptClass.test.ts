@@ -27,7 +27,7 @@ describe('M2TypescriptClass', () => {
 
   it('creates the existing M1 classes of this repository', () => {
     const m1s = new M2TypescriptClass().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Web4MDAModel', 'Web4MDA']);
     expect(m1s.every((c) => c.isInitialized && c.classModel.level === 'M1' && c.classModel.language === 'TypeScript')).toBe(true);
   });
 
@@ -41,7 +41,7 @@ describe('M2TypescriptClass', () => {
 
   it('is failable: a changed attribute no longer matches disk', () => {
     const c = new M1Catalog().init().web4MDAModelClass();
-    const version = c.attributes[1];
+    const version = c.attributes.find((a) => a.name === 'version');
     if (version === undefined) throw new Error('fixture');
     version.initializer = "'9.9.9'";
     const generated = new M2TypescriptClass().init().create(c).toSource();
