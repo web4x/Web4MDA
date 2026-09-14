@@ -51,13 +51,13 @@ import { Web4MDAModel } from './Web4MDAModel.js';
 
 export class Web4MDA {
   private model: Model = {};
-  #isInitialized = false;
+  private initialized = false;
 
   constructor() {}
 
   init(model: Model = new Web4MDAModel()): this {
     this.model = model;
-    this.#isInitialized = true;
+    this.initialized = true;
     return this;
   }
 
@@ -90,13 +90,13 @@ import { RoomModel } from './RoomModel.js';
 
 export class Room {
   private model: Model = {};           // the model — empty JSON until init()
-  #isInitialized = false;
+  private initialized = false;
 
   constructor() {}                     // empty, parameterless — always
 
   init(model: Model = new RoomModel()): this {
     this.model = model;                // state enters HERE, never through the constructor
-    this.#isInitialized = true;
+    this.initialized = true;
     return this;                       // chainable: new Room().init(...)
   }
 
@@ -110,7 +110,7 @@ The three parts:
 
 1. **`constructor() {}`** — `new X()` must always succeed and yield a valid, empty instance. **No constructor parameters, ever**: no `constructor(readonly id: string)` parameter-properties, no constructor injection. Write it explicitly even though TypeScript would synthesize it, so a later "just add one parameter" shows up in the diff.
 2. **`private model: Model = {}`** — the model is the object's data, i.e. its scenario unit (§7). Its declared type is the **abstract class `Model`** (`src/Model.ts`); its initial value is the **empty JSON `{}`**. `Model` deliberately has no required members, which is exactly what makes `{}` a legal empty `Model`. A concrete class pairs with a concrete model class, `XModel extends Model`, that carries the typed fields (`Web4MDAModel` → `name`, `version`).
-3. **`init(model: Model = new XModel()): this`** — assigns the model, sets the private `#isInitialized` to `true` (read via `get isInitialized(): boolean`), returns `this`. All state enters through `init()`; every factory (`static from(unit)`) is `new X().init(...)` underneath. Behaviour that needs the model narrows it (`this.model instanceof XModel`) and answers honestly when uninitialized.
+3. **`init(model: Model = new XModel()): this`** — assigns the model, sets the private `initialized` to `true` (read via `get isInitialized(): boolean`), returns `this`. All state enters through `init()`; every factory (`static from(unit)`) is `new X().init(...)` underneath. Behaviour that needs the model narrows it (`this.model instanceof XModel`) and answers honestly when uninitialized.
 
 Why this is law, not style:
 
@@ -120,8 +120,8 @@ Why this is law, not style:
 
 Rules:
 
-- Fields other than `model`/`isInitialized` get safe empty defaults (`''`, `[]`, an explicit `undefined` type) so the empty instance is type-valid.
-- `model` and `isInitialized` are **`private`** — the outside world talks to behaviour, not to the model. The private attribute is `#isInitialized` (ES-private) so the public **boolean getter can carry the name `isInitialized`** — a boolean getter is named `isX`, never `x` (Tron). Callers read `obj.isInitialized`; nothing outside can write it.
+- Fields other than `model`/`initialized` get safe empty defaults (`''`, `[]`, an explicit `undefined` type) so the empty instance is type-valid.
+- `model` and `initialized` are **`private`** — the outside world talks to behaviour, not to the model. The private attribute is `initialized`; the public **boolean getter is `isInitialized`** — a boolean getter is named `isX` (Tron). Callers read `obj.isInitialized`; nothing outside can write it.
 - `init()` is idempotent in shape: calling it again replaces the model. It never throws on an empty model.
 
 Reference implementation: `src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts` (tests: `Model.test.ts`, `Web4MDA.test.ts`).
@@ -165,13 +165,13 @@ function render(room: Room): string { … }
 // right: the Room knows how to gain a child and how to render itself
 export class Room {
   private model: Model = {};
-  #isInitialized = false;
+  private initialized = false;
 
   constructor() {}
 
   init(model: Model = new RoomModel()): this {   // RoomModel carries id + children
     this.model = model;
-    this.#isInitialized = true;
+    this.initialized = true;
     return this;
   }
 
@@ -210,7 +210,7 @@ If you find yourself writing a recovery protocol, retry-handshake, or "resync" s
 
 1. Is every file named after the one class it holds? (§1)
 2. Is there any statement at module level other than imports, the class, and `X.start()`? (§2)
-3. Does every class have an explicit `constructor() {}` with **no parameters**, a `private model: Model = {}`, and an `init(): this` that sets the model and flips `#isInitialized` (public getter `isInitialized`)? (§3)
+3. Does every class have an explicit `constructor() {}` with **no parameters**, a `private model: Model = {}`, and an `init(): this` that sets the model and flips `private initialized` (public getter `isInitialized`)? (§3)
 4. Does `start()` take its environment as parameters and return its outcome? (§4)
 5. Does any function take *the thing* as its first argument instead of being a method on it? (§5)
 6. Is the same behaviour implemented twice? Collapse + delete. (§5)

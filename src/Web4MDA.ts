@@ -10,7 +10,7 @@ import { Web4MDAModel } from './Web4MDAModel.js';
 export class Web4MDA {
   /** The model — empty JSON until init() (spec §3). */
   private model: Model = {};
-  #isInitialized = false;
+  private initialized = false;
 
   /** Every class has an empty, parameterless constructor (spec §3). */
   constructor() {}
@@ -18,12 +18,12 @@ export class Web4MDA {
   /** Initializes the model; state enters here, never through the constructor (spec §3). */
   init(model: Model = new Web4MDAModel()): this {
     this.model = model;
-    this.#isInitialized = true;
+    this.initialized = true;
     return this;
   }
 
   get isInitialized(): boolean {
-    return this.#isInitialized;
+    return this.initialized;
   }
 
   describe(): string {
