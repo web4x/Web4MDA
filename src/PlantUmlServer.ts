@@ -1,15 +1,15 @@
-import { deflateRawSync } from 'node:zlib';
-import { Model } from '../Model.js';
+import { Model } from './Model.js';
 import { PlantUmlServerModel } from './PlantUmlServerModel.js';
 
 /**
  * PlantUmlServer — renders PlantUML source to SVG through a plantuml-server (docker `plantuml/plantuml-server`).
- * Owns the PlantUML text encoding (deflate + PlantUML's own base64 alphabet) and the HTTP call.
+ * Owns the PlantUML text encoding (raw deflate + PlantUML's own base64 alphabet) and the HTTP call.
+ * Environment-agnostic (TextEncoder, CompressionStream, fetch): the same class runs in Node 22 and in a browser.
  */
 export class PlantUmlServer {
-  private static readonly alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
   private model: Model = {};
   private initialized = false;
+  private alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
 
   constructor() {}
 
@@ -28,8 +28,8 @@ export class PlantUmlServer {
   }
 
   /** PlantUML's URL encoding of a diagram source. */
-  encode(source: string): string {
-    const bytes = deflateRawSync(Buffer.from(source, 'utf8'), { level: 9 });
+  async encode(source: string): Promise<string> {
+    const bytes = await this.deflate(new TextEncoder().encode(source));
     let out = '';
     for (let i = 0; i < bytes.length; i += 3) {
       const b1 = bytes[i] ?? 0;
@@ -40,14 +40,14 @@ export class PlantUmlServer {
     return out;
   }
 
-  svgUrl(source: string): string {
-    return `${this.url}/svg/${this.encode(source)}`;
+  async svgUrl(source: string): Promise<string> {
+    return `${this.url}/svg/${await this.encode(source)}`;
   }
 
   /** Is the server there? (a probe, so a caller can decide before rendering many diagrams) */
   async isReachable(): Promise<boolean> {
     try {
-      const res = await fetch(this.svgUrl('@startuml\nclass Probe\n@enduml'));
+      const res = await fetch(await this.svgUrl('@startuml\nclass Probe\n@enduml'));
       return res.ok;
     } catch {
       return false;
@@ -55,12 +55,17 @@ export class PlantUmlServer {
   }
 
   async svg(source: string): Promise<string> {
-    const res = await fetch(this.svgUrl(source));
+    const res = await fetch(await this.svgUrl(source));
     if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);
     return res.text();
   }
 
+  private async deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
+    const compressed = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(compressed).arrayBuffer());
+  }
+
   private char(n: number): string {
-    return PlantUmlServer.alphabet.charAt(n & 0x3f);
+    return this.alphabet.charAt(n & 0x3f);
   }
 }

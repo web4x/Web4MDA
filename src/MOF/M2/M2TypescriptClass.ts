@@ -47,4 +47,8 @@ export class M2TypescriptClass extends M2ES2020Class {
   protected override returnTypeText(m: MethodModel): string {
     return m.returnType === '' ? '' : `: ${m.returnType}`;
   }
+
+  protected override visibilityText(m: MethodModel): string {
+    return m.visibility === 'private' ? 'private ' : '';
+  }
 }

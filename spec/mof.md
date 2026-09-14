@@ -13,7 +13,7 @@
 | **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass`; diagram languages `M2PlantUmlClass` (`.puml` + derived `.svg` via `PlantUmlServer`), `M2MermaidClass` (`.mmd`) | M1 classes, rendered in that language |
 | **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
 
-Every level's data is a `ClassModel extends TypedModel` (`src/ClassModel.ts` — the model classes `ClassModel`, `AttributeModel`, `MethodModel`, `ParameterModel`, `RelationshipModel` live in `src/` beside `Model`/`TypedModel`/`ItemModel`, NOT under `MOF/` (Tron): they are M1 classes of this repository, catalogued and regenerated like every other; `MOF/` holds only the meta-machinery M3/M2/M1. Fields: name, level, language, isAbstract, isEntry, superclass, imports, `AttributeModel[]`, `MethodModel[]` with `ParameterModel[]`). The class *is* the behaviour; the `ClassModel` *is* its scenario unit.
+Every level's data is a `ClassModel extends TypedModel` (`src/ClassModel.ts` — the model classes `ClassModel`, `AttributeModel`, `MethodModel`, `ParameterModel`, `RelationshipModel` — and the tooling `PlantUmlServer`/`PlantUmlServerModel`, `RadicalOopGate` — live in `src/`, NOT under `MOF/` (Tron): every `src/` class is an M1 class of this repository, catalogued and regenerated; `MOF/` holds ONLY the meta-machinery `M3/`, `M2/`, `M1/`. Fields: name, level, language, isAbstract, isEntry, superclass, imports, `AttributeModel[]`, `MethodModel[]` with `ParameterModel[]`). The class *is* the behaviour; the `ClassModel` *is* its scenario unit.
 
 ## What creates what
 
@@ -44,7 +44,9 @@ m1.toSource()   → the class's source, rendered by its metaclass in the metacla
 4. `M2AbstractClass.createExisting()` yields only `Model`, rendered `export abstract class Model { constructor() {} }`.
 5. `M2ES2020Class` output contains no type annotations, no `private`/`abstract`/`readonly`.
 6. `M2PlantUmlClass` / `M2MermaidClass` output carries each class by name + uuid, abstract/extends/visibility/static/getter in the diagram syntax; the `.svg` is a real rendering (`<svg`, contains the class name, not the server's welcome page) — run only when a PlantUML server is reachable, skipped visibly otherwise.
-7. `PlantUmlServer` encodes like plantuml.com, reports unreachable honestly, throws on a failed render.
+7. `PlantUmlServer` encodes like plantuml.com, reports unreachable honestly, throws on a failed render. It lives in `src/` (NOT under `MOF/` — Tron): like every `src/` class it is catalogued and regenerated, which forces it to be environment-agnostic (`TextEncoder` + `CompressionStream('deflate-raw')` + `fetch`, no `node:` import) — the generated JS `encode()` is executed and must equal the TS one.
+7a. `RadicalOopGate` is a catalogued `src/` class too (no exclusion by name): no type alias outside the class, method bodies in plain ES2020 — the generated JS gate is executed against the generated `Web4MDA` and against a seeded broken class.
+7b. `MethodModel` carries `visibility` (`public`/`private`) and `isAsync`; TypeScript renders `private `/`async `, ES2020 only `async `, PlantUML/Mermaid `-`/`+`.
 8. The SAME `AttributeModel` renders to five different strings in the five attribute classes, all carrying the model's uuid (`test/MOF/M3/M3Attribute.test.ts`).
 9. `M3Class` contains exactly `M3Attribute` and `M3Method` as `M3Relationship`s of kind `contains`, each with its own uuid; nothing is contained before `init()`; a foreign `RelationshipModel` is not a containment (`test/MOF/M3/M3Relationship.test.ts`).
 

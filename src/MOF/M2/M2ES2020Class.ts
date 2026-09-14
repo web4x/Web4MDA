@@ -109,7 +109,7 @@ export class M2ES2020Class {
   }
 
   protected methodLines(m: MethodModel): string[] {
-    const prefix = `${m.isStatic ? 'static ' : ''}${m.isGetter ? 'get ' : ''}`;
+    const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
     const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
     return [`  ${prefix}${m.name}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${l}`), '  }'];
   }
@@ -119,6 +119,11 @@ export class M2ES2020Class {
   }
 
   protected returnTypeText(_m: MethodModel): string {
+    return '';
+  }
+
+  /** ES2020 has no visibility keywords; a language that has them overrides this. */
+  protected visibilityText(_m: MethodModel): string {
     return '';
   }
 }

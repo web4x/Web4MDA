@@ -3,7 +3,7 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
-import { PlantUmlServer } from '../PlantUmlServer.js';
+import { PlantUmlServer } from '../../PlantUmlServer.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M2PlantUmlAttribute } from './M2PlantUmlAttribute.js';
@@ -64,6 +64,6 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const modifier = m.isStatic ? '{static} ' : '';
     const params = m.parameters.map((p) => `${p.name}: ${p.type}`).join(', ');
     const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})`;
-    return [`  +${modifier}${signature}: ${m.returnType}`];
+    return [`  ${m.visibility === 'private' ? '-' : '+'}${modifier}${signature}: ${m.returnType}`];
   }
 }

@@ -77,6 +77,9 @@ export class M1Catalog {
       this.methodModelClass(),
       this.relationshipModelClass(),
       this.classModelClass(),
+      this.plantUmlServerModelClass(),
+      this.plantUmlServerClass(),
+      this.radicalOopGateClass(),
       this.web4MDAModelClass(),
       this.web4MDAClass(),
     ];
@@ -144,7 +147,9 @@ export class M1Catalog {
       this.attribute('parameters', 'ParameterModel[]', 'public', '[]'),
       this.attribute('returnType', '', 'public', "''"),
       this.attribute('body', 'string[]', 'public', '[]'),
+      this.attribute('visibility', "'public' | 'private'", 'public', "'public'"),
       this.attribute('isStatic', '', 'public', 'false'),
+      this.attribute('isAsync', '', 'public', 'false'),
       this.attribute('isGetter', '', 'public', 'false'),
     ];
     return c;
@@ -178,6 +183,106 @@ export class M1Catalog {
     return c;
   }
 
+  /** `src/PlantUmlServerModel.ts` */
+  plantUmlServerModelClass(): ClassModel {
+    const c = this.typedModelSubclass('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
+    c.attributes = [
+      this.overridingAttribute('name', "'PlantUmlServer'"),
+      this.attribute('url', '', 'public', "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'"),
+    ];
+    return c;
+  }
+
+  /** `src/PlantUmlServer.ts` */
+  plantUmlServerClass(): ClassModel {
+    const c = this.classModel('PlantUmlServer', '303848e9-8a4b-4e13-89f4-9a542f38bbd6');
+    c.imports = ["import { Model } from './Model.js';", "import { PlantUmlServerModel } from './PlantUmlServerModel.js';"];
+    c.attributes = [
+      this.attribute('model', 'Model', 'private', '{}'),
+      this.attribute('initialized', '', 'private', 'false'),
+      this.attribute('alphabet', '', 'private', "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'"),
+    ];
+    c.methods = [
+      this.method('init', [this.parameter('model', 'Model', 'new PlantUmlServerModel()')], 'this', [
+        'this.model = model;',
+        'this.initialized = true;',
+        'return this;',
+      ]),
+      this.getter('isInitialized', 'boolean', [
+        'return this.initialized;',
+      ]),
+      this.getter('url', 'string', [
+        "return this.model instanceof PlantUmlServerModel ? this.model.url : '';",
+      ]),
+      this.method('encode', [this.parameter('source', 'string', '')], 'Promise<string>', [
+        'const bytes = await this.deflate(new TextEncoder().encode(source));',
+        "let out = '';",
+        'for (let i = 0; i < bytes.length; i += 3) {',
+        '  const b1 = bytes[i] ?? 0;',
+        '  const b2 = bytes[i + 1] ?? 0;',
+        '  const b3 = bytes[i + 2] ?? 0;',
+        '  out += this.char(b1 >> 2) + this.char(((b1 & 0x3) << 4) | (b2 >> 4)) + this.char(((b2 & 0xf) << 2) | (b3 >> 6)) + this.char(b3 & 0x3f);',
+        '}',
+        'return out;',
+      ], { isAsync: true }),
+      this.method('svgUrl', [this.parameter('source', 'string', '')], 'Promise<string>', [
+        'return `${this.url}/svg/${await this.encode(source)}`;',
+      ], { isAsync: true }),
+      this.method('isReachable', [], 'Promise<boolean>', [
+        'try {',
+        "  const res = await fetch(await this.svgUrl('@startuml\\nclass Probe\\n@enduml'));",
+        '  return res.ok;',
+        '} catch {',
+        '  return false;',
+        '}',
+      ], { isAsync: true }),
+      this.method('svg', [this.parameter('source', 'string', '')], 'Promise<string>', [
+        'const res = await fetch(await this.svgUrl(source));',
+        'if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);',
+        'return res.text();',
+      ], { isAsync: true }),
+      this.method('deflate', [this.parameter('bytes', 'Uint8Array<ArrayBuffer>', '')], 'Promise<Uint8Array>', [
+        "const compressed = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));",
+        'return new Uint8Array(await new Response(compressed).arrayBuffer());',
+      ], { isPrivate: true, isAsync: true }),
+      this.method('char', [this.parameter('n', 'number', '')], 'string', [
+        'return this.alphabet.charAt(n & 0x3f);',
+      ], { isPrivate: true }),
+    ];
+    return c;
+  }
+
+  /** `src/RadicalOopGate.ts` */
+  radicalOopGateClass(): ClassModel {
+    const c = this.classModel('RadicalOopGate', '8c23ef7a-99c9-486f-9464-a5a44070abd0');
+    c.imports = ["import { Model } from './Model.js';"];
+    c.attributes = [
+      this.attribute('model', 'Model', 'private', '{}'),
+      this.attribute('initialized', '', 'private', 'false'),
+    ];
+    c.methods = [
+      this.method('init', [this.parameter('model', 'Model', '{}')], 'this', [
+        'this.model = model;',
+        'this.initialized = true;',
+        'return this;',
+      ]),
+      this.getter('isInitialized', 'boolean', [
+        'return this.initialized;',
+      ]),
+      this.method('check', [this.parameter('ctor', 'new () => { init(): unknown; isInitialized: boolean }', '')], 'string[]', [
+        'const violations = [];',
+        'if (ctor.length !== 0) violations.push(`${ctor.name}: constructor takes ${ctor.length} parameter(s), must take 0`);',
+        'const instance = new ctor();',
+        "const model = Reflect.get(instance, 'model');",
+        "if (JSON.stringify(model) !== '{}') violations.push(`${ctor.name}: model before init() is ${JSON.stringify(model)}, must be {}`);",
+        'if (instance.isInitialized) violations.push(`${ctor.name}: isInitialized is true before init()`);',
+        'if (instance.init() !== instance) violations.push(`${ctor.name}: init() does not return this`);',
+        'if (!instance.isInitialized) violations.push(`${ctor.name}: isInitialized is false after init()`);',
+        'return violations;',
+      ]),
+    ];
+    return c;
+  }
   /** `src/Web4MDAModel.ts` */
   web4MDAModelClass(): ClassModel {
     const c = this.classModel('Web4MDAModel', 'dd2fc912-075e-4ef3-8d58-823c3e3379ef');
@@ -266,12 +371,21 @@ export class M1Catalog {
     return p;
   }
 
-  private method(name: string, parameters: ParameterModel[], returnType: string, body: string[]): MethodModel {
+  private method(
+    name: string,
+    parameters: ParameterModel[],
+    returnType: string,
+    body: string[],
+    modifiers: { isPrivate?: boolean; isStatic?: boolean; isAsync?: boolean } = {},
+  ): MethodModel {
     const m = new MethodModel();
     m.name = name;
     m.parameters = parameters;
     m.returnType = returnType;
     m.body = body;
+    m.visibility = modifiers.isPrivate === true ? 'private' : 'public';
+    m.isStatic = modifiers.isStatic === true;
+    m.isAsync = modifiers.isAsync === true;
     return m;
   }
 

@@ -48,6 +48,6 @@ export class M2MermaidClass extends M2ES2020Class {
   protected override methodLines(m: MethodModel): string[] {
     const params = m.parameters.map((p) => p.name).join(', ');
     const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})${m.isStatic ? '$' : ''}`;
-    return [`    +${signature} ${m.returnType}`];
+    return [`    ${m.visibility === 'private' ? '-' : '+'}${signature} ${m.returnType}`];
   }
 }

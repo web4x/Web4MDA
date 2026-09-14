@@ -6,7 +6,9 @@ export class MethodModel extends TypedModel {
   parameters: ParameterModel[] = [];
   returnType = '';
   body: string[] = [];
+  visibility: 'public' | 'private' = 'public';
   isStatic = false;
+  isAsync = false;
   isGetter = false;
 
   constructor() {

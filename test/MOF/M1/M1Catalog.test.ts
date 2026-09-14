@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { PlantUmlServer } from '../../../src/MOF/PlantUmlServer.js';
+import { PlantUmlServer as PlantUmlServerTs } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
@@ -32,7 +32,7 @@ describe('M1Catalog', () => {
 
   it('lists exactly the M1 classes that exist as files in src/ (measured on disk)', () => {
     const onDisk = readdirSync('src')
-      .filter((f) => f.endsWith('.ts') && f !== 'RadicalOopGate.ts')
+      .filter((f) => f.endsWith('.ts'))
       .map((f) => f.replace(/\.ts$/, ''))
       .sort();
     const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
@@ -49,14 +49,14 @@ describe('M1Catalog', () => {
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
     expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel']);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Model', 'TypedModel', 'ItemModel', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Model', 'TypedModel', 'ItemModel', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
   it('generate() writes every class in every language: ts, js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
-    const svgReachable = await new PlantUmlServer().init().isReachable();
+    const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const expected = [
       ...names.map((n) => `ts/${n}.ts`),
       ...names.map((n) => `js/${n}.js`),
@@ -77,7 +77,7 @@ describe('M1Catalog', () => {
   });
 
   it('generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)', async (ctx) => {
-    if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
+    if (!(await new PlantUmlServerTs().init().isReachable())) ctx.skip();
     for (const name of names) {
       const svg = readFileSync(`${root}/svg/${name}.svg`, 'utf8');
       expect(svg, name).toMatch(/^<svg /);
@@ -132,6 +132,25 @@ describe('M1Catalog', () => {
     expect(model.name).toBe('Web4MDA');
     expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);
     expect(Web4MDA.length).toBe(0);
+    const RadicalOopGate = await jsClass('RadicalOopGate');
+    const gate = new RadicalOopGate() as { init(): { check(ctor: unknown): string[] } };
+    expect(gate.init().check(Web4MDA)).toEqual([]);
+    class Broken {
+      isInitialized = true;
+      constructor(_a: number) {}
+      init(): this {
+        return this;
+      }
+    }
+    expect(gate.init().check(Broken)).toEqual([
+      'Broken: constructor takes 1 parameter(s), must take 0',
+      'Broken: model before init() is undefined, must be {}',
+      'Broken: isInitialized is true before init()',
+    ]);
+    const PlantUmlServer = await jsClass('PlantUmlServer');
+    const server = new PlantUmlServer() as { init(): { encode(s: string): Promise<string>; url: string } };
+    expect(await server.init().encode('@startuml\nclass A\n@enduml')).toMatch(/^[0-9A-Za-z_-]{10,}$/);
+    expect(await server.init().encode('@startuml\nclass A\n@enduml')).toBe(await new PlantUmlServerTs().init().encode('@startuml\nclass A\n@enduml'));
   });
 
   it('is failable: a seeded node: import in the model breaks the browser gate', () => {

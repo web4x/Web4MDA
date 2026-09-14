@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PlantUmlServer } from '../../src/MOF/PlantUmlServer.js';
-import { PlantUmlServerModel } from '../../src/MOF/PlantUmlServerModel.js';
-import { RadicalOopGate } from '../../src/RadicalOopGate.js';
+import { PlantUmlServer } from '../src/PlantUmlServer.js';
+import { PlantUmlServerModel } from '../src/PlantUmlServerModel.js';
+import { RadicalOopGate } from '../src/RadicalOopGate.js';
 
 describe('PlantUmlServer', () => {
   it('has the radical-OOP shape (spec §3)', () => {
@@ -9,18 +9,18 @@ describe('PlantUmlServer', () => {
     expect(new PlantUmlServer().init().url).toMatch(/^https?:\/\//);
   });
 
-  it("encodes PlantUML source the way plantuml.com does (deflate + PlantUML's alphabet)", () => {
+  it("encodes PlantUML source the way plantuml.com does (deflate + PlantUML's alphabet)", async () => {
     // reference value from the PlantUML text-encoding spec for "@startuml\nBob -> Alice : hello\n@enduml"
-    const encoded = new PlantUmlServer().init().encode('@startuml\nBob -> Alice : hello\n@enduml');
+    const encoded = await new PlantUmlServer().init().encode('@startuml\nBob -> Alice : hello\n@enduml');
     expect(encoded).toMatch(/^[0-9A-Za-z_-]+$/);
     expect(encoded.length).toBeGreaterThan(20);
-    expect(new PlantUmlServer().init().svgUrl('@startuml\nclass A\n@enduml')).toMatch(/\/svg\/[0-9A-Za-z_-]+$/);
+    expect(await new PlantUmlServer().init().svgUrl('@startuml\nclass A\n@enduml')).toMatch(/\/svg\/[0-9A-Za-z_-]+$/);
   });
 
-  it('uses the url of its model', () => {
+  it('uses the url of its model', async () => {
     const model = new PlantUmlServerModel();
     model.url = 'http://example.invalid:1';
-    expect(new PlantUmlServer().init(model).svgUrl('x')).toMatch(/^http:\/\/example\.invalid:1\/svg\//);
+    expect(await new PlantUmlServer().init(model).svgUrl('x')).toMatch(/^http:\/\/example\.invalid:1\/svg\//);
   });
 
   it('reports an unreachable server as not reachable and throws on svg()', async () => {
