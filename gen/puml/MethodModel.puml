@@ -1,0 +1,13 @@
+@startuml
+' MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
+class MethodModel extends TypedModel {
+  +parameters: ParameterModel[] = []
+  +returnType = ''
+  +body: string[] = []
+  +visibility: 'public' | 'private' = 'public'
+  +isStatic = false
+  +isAsync = false
+  +isGetter = false
+  +constructor()
+}
+@enduml

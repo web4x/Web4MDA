@@ -1,0 +1,13 @@
+classDiagram
+  %% MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
+  class MethodModel {
+    +ParameterModel~~ parameters
+    +returnType
+    +string~~ body
+    +'public' | 'private' visibility
+    +isStatic
+    +isAsync
+    +isGetter
+    +constructor()
+  }
+  TypedModel <|-- MethodModel

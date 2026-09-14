@@ -1,0 +1,14 @@
+classDiagram
+  %% ClassModel — M1 class 8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d
+  class ClassModel {
+    +'M1' | 'M2' | 'M3' | '' level
+    +'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' language
+    +isAbstract
+    +isEntry
+    +superclass
+    +string~~ imports
+    +AttributeModel~~ attributes
+    +MethodModel~~ methods
+    +constructor()
+  }
+  TypedModel <|-- ClassModel

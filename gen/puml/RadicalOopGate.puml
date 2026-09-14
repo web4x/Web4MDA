@@ -1,0 +1,11 @@
+@startuml
+' RadicalOopGate — M1 class 8c23ef7a-99c9-486f-9464-a5a44070abd0
+class RadicalOopGate {
+  -model: Model = {}
+  -initialized = false
+  +constructor()
+  +init(model: Model): this
+  +isInitialized: boolean
+  +check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[]
+}
+@enduml

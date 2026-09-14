@@ -25,4 +25,4 @@ Binding rules for all code live in [`spec/`](spec/index.md) — start with [How 
 | `npm run generate` | M1Catalog writes every class in every language: `gen/ts/*.ts` (identical to `src/`), `gen/js/*.js` (browser-ready ES modules, same semantics), `gen/puml/*.puml` (PlantUML class diagrams), `gen/svg/*.svg` (rendered from the puml via a PlantUML server — `PLANTUML_SERVER`, default `http://localhost:8089`), `gen/mmd/*.mmd` (Mermaid classDiagram, rendered natively by GitHub). `gen/` is disposable and git-ignored — regenerate, never edit |
 | `npm test` | vitest run |
 | `npm run test:watch` | vitest watch |
-| `npm run clean` | remove `dist/` and `gen/` (both disposable, git-ignored) |
+| `npm run clean` | remove `dist/` and `gen/` (`gen/` is disposable — regenerate with `npm run generate` — but IS committed (Tron), so the generated output is readable on GitHub and its diff shows what a model change does) |

@@ -1,0 +1,8 @@
+@startuml
+' TypedModel — M1 class ece4cf5e-9f2d-4585-a861-79703f71161b
+abstract class TypedModel extends Model {
+  +uuid: string = crypto.randomUUID()
+  +name = ''
+  +constructor()
+}
+@enduml
