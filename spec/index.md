@@ -5,10 +5,12 @@ Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every
 | # | Spec | What it binds |
 |---|------|---------------|
 | 1 | [How to create radical OOP code](radical-oop.md) | The coding law: file = class, no code outside a class, every class has an empty parameterless constructor + `private model: Model = {}` + `init(): this`, the object owns its answer, `static start()` as the process constructor, MimeType-class-first, scenario unit as the only transport, self-healing by construction. |
+| 2 | [MOF — the meta-levels](mof.md) | M3Class → M2AbstractClass / M2TypescriptClass / M2ES2020Class → the existing M1 classes; ClassModel as the unit of a class; `RadicalOopGate`; generator-reproduces-disk gate. |
 
 ## Reading order
 
 1. `radical-oop.md` — before writing or reviewing any TypeScript here.
+2. `mof.md` — before touching `src/MOF/` or adding an M1 class.
 
 ## Conventions for specs
 

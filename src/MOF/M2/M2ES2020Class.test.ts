@@ -1,0 +1,25 @@
+import { describe, expect, it } from 'vitest';
+import { RadicalOopGate } from '../../RadicalOopGate.js';
+import { M2ES2020Class } from './M2ES2020Class.js';
+
+describe('M2ES2020Class', () => {
+  it('has the radical-OOP shape (spec §3)', () => {
+    expect(new RadicalOopGate().init().check(M2ES2020Class)).toEqual([]);
+    expect(new M2ES2020Class().init().language).toBe('ES2020');
+  });
+
+  it('creates the existing M1 classes as ES2020: no types, no visibility, no abstract', () => {
+    const m1s = new M2ES2020Class().init().createExisting();
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'Web4MDAModel', 'Web4MDA']);
+    const sources = m1s.map((c) => c.toSource());
+    expect(sources[0]).toBe('export class Model {\n  constructor() {}\n}\n');
+    expect(sources[2]).toContain('  model = {};');
+    expect(sources[2]).toContain('  init(model = new Web4MDAModel()) {');
+    expect(sources[2]).toContain('  static start(argv = process.argv, entry = import.meta.url) {');
+    expect(sources[2]).toContain('\nWeb4MDA.start();\n');
+    for (const s of sources) {
+      expect(s).not.toMatch(/: (Model|string|boolean|this)\b/);
+      expect(s).not.toMatch(/\b(private|abstract|readonly)\b/);
+    }
+  });
+});

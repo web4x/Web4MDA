@@ -1,0 +1,15 @@
+import { describe, expect, it } from 'vitest';
+import { RadicalOopGate } from '../../RadicalOopGate.js';
+import { M1Class } from './M1Class.js';
+
+describe('M1Class', () => {
+  it('has the radical-OOP shape (spec §3)', () => {
+    expect(new RadicalOopGate().init().check(M1Class)).toEqual([]);
+  });
+
+  it('answers honestly without a metaclass', () => {
+    const m1 = new M1Class().init();
+    expect(m1.name).toBe('');
+    expect(m1.toSource()).toBe('');
+  });
+});

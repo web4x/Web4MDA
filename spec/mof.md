@@ -1,0 +1,45 @@
+# MOF — the meta-levels of Web4MDA
+
+*Spec 2 — how classes are modelled at M3 / M2 / M1 in `src/MOF/`. Every class here follows [radical-oop.md](radical-oop.md) §3 and is gated by `RadicalOopGate`.*
+
+## The levels
+
+| Level | Meaning | Owning class | Instances are… |
+|-------|---------|--------------|----------------|
+| **M3** | the class of classes (meta-metamodel) | `src/MOF/M3/M3Class.ts` | the M2 class concepts |
+| **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass` | M1 classes, rendered in that language |
+| **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
+
+Every level's data is a `ClassModel extends Model` (`src/MOF/ClassModel.ts`: name, level, language, isAbstract, isEntry, superclass, imports, `AttributeModel[]`, `MethodModel[]` with `ParameterModel[]`). The class *is* the behaviour; the `ClassModel` *is* its scenario unit.
+
+## What creates what
+
+```
+new M3Class().init()
+   .createM2AbstractClass()   → M2AbstractClass   (TypeScript, abstract)
+   .createM2TypescriptClass() → M2TypescriptClass (TypeScript)
+   .createM2ES2020Class()     → M2ES2020Class     (ES2020)
+
+new M2TypescriptClass().init().createExisting() → M1Class[]  Model · Web4MDAModel · Web4MDA
+new M2AbstractClass().init().createExisting()   → M1Class[]  Model
+new M2ES2020Class().init().createExisting()     → M1Class[]  the same three, as plain ECMAScript
+
+m1.toSource()   → the class's source, rendered by its metaclass in the metaclass's language
+```
+
+- An M2 class **creates** an M1 class from a `ClassModel` (`create(classModel): M1Class`) and **owns the rendering** of its language (`sourceOf(classModel): string`). `M1Class.toSource()` asks its metaclass — the object owns its answer, the language belongs to the metaclass.
+- `M2TypescriptClass extends M2ES2020Class` (a TypeScript class *is* an ES2020 class plus types, visibility, `abstract`); `M2AbstractClass extends M2TypescriptClass` (and forces `isAbstract`).
+- `M1Catalog` holds the models of the classes that **currently exist** at M1 (`src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
+
+## Gates (all failable, in the `*.test.ts` next to each class)
+
+1. Every MOF class passes `RadicalOopGate` (§3 shape: 0-arity constructor, `model` is `{}` before `init()`, `init()` returns `this` and flips `isInitialized`).
+2. `M1Catalog` lists **exactly** the class files in `src/` — measured with `readdirSync`, not remembered.
+3. `M2TypescriptClass.createExisting()` renders each M1 class to the source **on disk** (`src/<Name>.ts`, comment and blank lines stripped) — the generator reproduces the repository. A seeded change to a model breaks it (proven).
+4. `M2AbstractClass.createExisting()` yields only `Model`, rendered `export abstract class Model { constructor() {} }`.
+5. `M2ES2020Class` output contains no type annotations, no `private`/`abstract`/`readonly`.
+
+## Adding an M1 class
+
+1. Write `src/<Name>.ts` per radical-oop.md §3.
+2. Add its `ClassModel` to `M1Catalog` (gate 2 fails until you do; gate 3 fails until the model matches the file).

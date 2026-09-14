@@ -1,0 +1,51 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { RadicalOopGate } from '../../RadicalOopGate.js';
+import { M1Catalog } from '../M1/M1Catalog.js';
+import { M2TypescriptClass } from './M2TypescriptClass.js';
+
+/** Source with comment lines and blank lines removed — what the generator is gated against. */
+class NormalizedSource {
+  private text = '';
+  constructor() {}
+  init(text: string): this {
+    this.text = text
+      .split('\n')
+      .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      .join('\n');
+    return this;
+  }
+  toString(): string {
+    return this.text;
+  }
+}
+
+describe('M2TypescriptClass', () => {
+  it('has the radical-OOP shape (spec §3)', () => {
+    expect(new RadicalOopGate().init().check(M2TypescriptClass)).toEqual([]);
+  });
+
+  it('creates the existing M1 classes of this repository', () => {
+    const m1s = new M2TypescriptClass().init().createExisting();
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.every((c) => c.isInitialized && c.classModel.level === 'M1' && c.classModel.language === 'TypeScript')).toBe(true);
+  });
+
+  it('renders each created M1 class to the source that exists on disk (modulo comments/blank lines)', () => {
+    for (const m1 of new M2TypescriptClass().init().createExisting()) {
+      const onDisk = new NormalizedSource().init(readFileSync(`src/${m1.name}.ts`, 'utf8')).toString();
+      const generated = new NormalizedSource().init(m1.toSource()).toString();
+      expect(generated, m1.name).toBe(onDisk);
+    }
+  });
+
+  it('is failable: a changed attribute no longer matches disk', () => {
+    const c = new M1Catalog().init().web4MDAModelClass();
+    const version = c.attributes[1];
+    if (version === undefined) throw new Error('fixture');
+    version.initializer = "'9.9.9'";
+    const generated = new M2TypescriptClass().init().create(c).toSource();
+    expect(generated).not.toBe(readFileSync('src/Web4MDAModel.ts', 'utf8'));
+    expect(generated).toContain("version = '9.9.9';");
+  });
+});
