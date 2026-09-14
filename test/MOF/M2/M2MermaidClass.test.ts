@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+import { M2MermaidClass } from '../../../src/MOF/M2/M2MermaidClass.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+
+describe('M2MermaidClass', () => {
+  it('has the radical-OOP shape (spec §3)', () => {
+    expect(new RadicalOopGate().init().check(M2MermaidClass)).toEqual([]);
+    const m2 = new M2MermaidClass().init();
+    expect(m2.language).toBe('Mermaid');
+    expect(m2.extension).toBe('mmd');
+  });
+
+  it('renders every existing M1 class as a Mermaid classDiagram carrying its uuid', () => {
+    const catalog = new M1Catalog().init();
+    const m1s = new M2MermaidClass().init().createExisting(catalog);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA']);
+    for (const [i, m1] of m1s.entries()) {
+      const mmd = m1.toSource();
+      expect(mmd, m1.name).toMatch(/^classDiagram\n/);
+      expect(mmd, m1.name).toContain(catalog.classes()[i]?.uuid ?? 'no-uuid');
+      expect(mmd, m1.name).toContain(`  class ${m1.name} {`);
+    }
+  });
+
+  it('carries abstract, inheritance, visibility, static and getters in Mermaid syntax', () => {
+    const catalog = new M1Catalog().init();
+    const m2 = new M2MermaidClass().init();
+    const typed = m2.create(catalog.typedModelClass()).toSource();
+    expect(typed).toContain('    <<abstract>>');
+    expect(typed).toContain('  Model <|-- TypedModel');
+    const web4mda = m2.create(catalog.web4MDAClass()).toSource();
+    expect(web4mda).toContain('    -Model model');
+    expect(web4mda).toContain('    +init(model) this');
+    expect(web4mda).toContain('    +isInitialized boolean');
+    expect(web4mda).toContain('    +start(argv, entry)$ boolean');
+    expect(web4mda).not.toContain('<|--');
+  });
+
+  it('derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively)', async () => {
+    const catalog = new M1Catalog().init();
+    const m1 = new M2MermaidClass().init().create(catalog.modelClass());
+    expect(await new M2MermaidClass().init().derived(m1, '/nonexistent')).toEqual([]);
+  });
+});

@@ -1,0 +1,67 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { AttributeModel } from '../AttributeModel.js';
+import { ClassModel } from '../ClassModel.js';
+import { M1Class } from '../M1/M1Class.js';
+import { MethodModel } from '../MethodModel.js';
+import { PlantUmlServer } from '../PlantUmlServer.js';
+import { M2ES2020Class } from './M2ES2020Class.js';
+
+/**
+ * M2 — the class as a PlantUML class diagram: one `.puml` per M1 class, and — derived through a
+ * PlantUML server — its `.svg`. An instance of M3Class.
+ */
+export class M2PlantUmlClass extends M2ES2020Class {
+  constructor() {
+    super();
+  }
+
+  override get extension(): string {
+    return 'puml';
+  }
+
+  override sourceOf(c: ClassModel): string {
+    const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];
+    for (const a of c.attributes) lines.push(this.attributeLine(a));
+    lines.push('  +constructor()');
+    for (const m of c.methods) lines.push(...this.methodLines(m));
+    lines.push('}', '@enduml');
+    return lines.join('\n') + '\n';
+  }
+
+  /** The SVG rendering of an M1 class, next to its `.puml`: `<root>/svg/<Name>.svg`. */
+  override async derived(m1: M1Class, root: string): Promise<string[]> {
+    const dir = `${root}/svg`;
+    mkdirSync(dir, { recursive: true });
+    const path = `${dir}/${m1.name}.svg`;
+    writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
+    return [path];
+  }
+
+  protected override defaultModel(): ClassModel {
+    const c = super.defaultModel();
+    c.name = 'M2PlantUmlClass';
+    c.language = 'PlantUML';
+    return c;
+  }
+
+  protected override classHeader(c: ClassModel): string {
+    const kind = c.isAbstract ? 'abstract class' : 'class';
+    return `${kind} ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`}`;
+  }
+
+  protected override attributeLine(a: AttributeModel): string {
+    const type = a.type === '' ? '' : `: ${a.type}`;
+    return `  ${this.visibility(a.visibility)}${a.name}${type} = ${a.initializer}`;
+  }
+
+  protected override methodLines(m: MethodModel): string[] {
+    const modifier = m.isStatic ? '{static} ' : '';
+    const params = m.parameters.map((p) => `${p.name}: ${p.type}`).join(', ');
+    const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})`;
+    return [`  +${modifier}${signature}: ${m.returnType}`];
+  }
+
+  private visibility(v: 'public' | 'private'): string {
+    return v === 'private' ? '-' : '+';
+  }
+}

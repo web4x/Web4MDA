@@ -9,7 +9,7 @@
 | Level | Meaning | Owning class | Instances are… |
 |-------|---------|--------------|----------------|
 | **M3** | the class of classes (meta-metamodel) | `src/MOF/M3/M3Class.ts` | the M2 class concepts |
-| **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass` | M1 classes, rendered in that language |
+| **M2** | a language's class concept (metamodel) | `src/MOF/M2/M2ES2020Class.ts` → `M2TypescriptClass` → `M2AbstractClass`; diagram languages `M2PlantUmlClass` (`.puml` + derived `.svg` via `PlantUmlServer`), `M2MermaidClass` (`.mmd`) | M1 classes, rendered in that language |
 | **M1** | a concrete class of this repository (model) | `src/MOF/M1/M1Class.ts`; the catalogue of what exists: `src/MOF/M1/M1Catalog.ts` | runtime objects (M0) |
 
 Every level's data is a `ClassModel extends Model` (`src/MOF/ClassModel.ts`: name, level, language, isAbstract, isEntry, superclass, imports, `AttributeModel[]`, `MethodModel[]` with `ParameterModel[]`). The class *is* the behaviour; the `ClassModel` *is* its scenario unit.
@@ -25,6 +25,8 @@ new M3Class().init()
 new M2TypescriptClass().init().createExisting() → M1Class[]  Model · Web4MDAModel · Web4MDA
 new M2AbstractClass().init().createExisting()   → M1Class[]  Model
 new M2ES2020Class().init().createExisting()     → M1Class[]  the same three, as plain ECMAScript
+new M2PlantUmlClass().init().createExisting()   → M1Class[]  as PlantUML class diagrams; language.derived(m1, root) → gen/svg/<Name>.svg
+new M2MermaidClass().init().createExisting()    → M1Class[]  as Mermaid classDiagram
 
 m1.toSource()   → the class's source, rendered by its metaclass in the metaclass's language
 ```
@@ -40,6 +42,8 @@ m1.toSource()   → the class's source, rendered by its metaclass in the metacla
 3. `M2TypescriptClass.createExisting()` renders each M1 class to the source **on disk** (`src/<Name>.ts`, comment and blank lines stripped) — the generator reproduces the repository. A seeded change to a model breaks it (proven).
 4. `M2AbstractClass.createExisting()` yields only `Model`, rendered `export abstract class Model { constructor() {} }`.
 5. `M2ES2020Class` output contains no type annotations, no `private`/`abstract`/`readonly`.
+6. `M2PlantUmlClass` / `M2MermaidClass` output carries each class by name + uuid, abstract/extends/visibility/static/getter in the diagram syntax; the `.svg` is a real rendering (`<svg`, contains the class name, not the server's welcome page) — run only when a PlantUML server is reachable, skipped visibly otherwise.
+7. `PlantUmlServer` encodes like plantuml.com, reports unreachable honestly, throws on a failed render.
 
 ## Adding an M1 class
 

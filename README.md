@@ -8,6 +8,8 @@ Binding rules for all code live in [`spec/`](spec/index.md) — start with [How 
 
 ## Toolchain
 
+- Diagram rendering: a `plantuml/plantuml-server` reachable at `PLANTUML_SERVER` (default `http://localhost:8089`; WODA.prod runs the docker container `plantuml-server` on 8089). Without it `npm run generate` still writes `.puml`/`.mmd`; the `.svg` step and its gates are skipped.
+
 - Node >= 22.12 (`.nvmrc` → 22). On WODA.prod the system `node` is v16; use `/opt/node22/bin` (`node22` / `npm22` on PATH — prepend the real bindir, not the symlink dir).
 - TypeScript 7 · ESM (`"type": "module"`, `NodeNext`) · strict.
 - Tests: vitest, in `test/` mirroring `src/`. Dev runner: tsx.
@@ -20,7 +22,7 @@ Binding rules for all code live in [`spec/`](spec/index.md) — start with [How 
 | `npm run typecheck` | `tsc --noEmit` for `src/` and `test/` |
 | `npm run dev` | run `src/Web4MDA.ts` via tsx |
 | `npm start` | run compiled `dist/Web4MDA.js` |
-| `npm run generate` | M1Catalog writes every class in every language: `gen/ts/*.ts` (identical to `src/`), `gen/js/*.js` (browser-ready ES modules, same semantics). `gen/` is disposable and git-ignored — regenerate, never edit |
+| `npm run generate` | M1Catalog writes every class in every language: `gen/ts/*.ts` (identical to `src/`), `gen/js/*.js` (browser-ready ES modules, same semantics), `gen/puml/*.puml` (PlantUML class diagrams), `gen/svg/*.svg` (rendered from the puml via a PlantUML server — `PLANTUML_SERVER`, default `http://localhost:8089`), `gen/mmd/*.mmd` (Mermaid classDiagram, rendered natively by GitHub). `gen/` is disposable and git-ignored — regenerate, never edit |
 | `npm test` | vitest run |
 | `npm run test:watch` | vitest watch |
 | `npm run clean` | remove `dist/` and `gen/` (both disposable, git-ignored) |

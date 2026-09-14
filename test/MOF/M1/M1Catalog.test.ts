@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+import { PlantUmlServer } from '../../../src/MOF/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
@@ -51,13 +52,42 @@ describe('M1Catalog', () => {
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Web4MDAModel', 'Web4MDA']);
   });
 
-  it('generate() writes every class in every language under <root>/ts and <root>/js', () => {
-    const written = new M1Catalog().init().generate(root).map((p) => p.slice(root.length + 1));
-    expect(written).toEqual(['ts/Model.ts', 'ts/TypedModel.ts', 'ts/Web4MDAModel.ts', 'ts/Web4MDA.ts', 'js/Model.js', 'js/TypedModel.js', 'js/Web4MDAModel.js', 'js/Web4MDA.js']);
+  const names = ['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA'];
+
+  it('generate() writes every class in every language: ts, js, puml (+ derived svg), mmd', async () => {
+    const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
+    const svgReachable = await new PlantUmlServer().init().isReachable();
+    const expected = [
+      ...names.map((n) => `ts/${n}.ts`),
+      ...names.map((n) => `js/${n}.js`),
+      ...names.flatMap((n) => (svgReachable ? [`puml/${n}.puml`, `svg/${n}.svg`] : [`puml/${n}.puml`])),
+      ...names.map((n) => `mmd/${n}.mmd`),
+    ];
+    expect(written).toEqual(expected);
+  });
+
+  it('generated puml + mmd carry each class by name and uuid', () => {
+    const catalog = new M1Catalog().init();
+    for (const c of catalog.classes()) {
+      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(`class ${c.name}`);
+      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(c.uuid);
+      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name} {`);
+      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
+    }
+  });
+
+  it('generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)', async (ctx) => {
+    if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
+    for (const name of names) {
+      const svg = readFileSync(`${root}/svg/${name}.svg`, 'utf8');
+      expect(svg, name).toMatch(/^<svg /);
+      expect(svg, name).toContain(name);
+      expect(svg, name).not.toContain('Welcome to PlantUML');
+    }
   });
 
   it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
-    for (const name of ['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA']) {
+    for (const name of names) {
       const src = new NormalizedSource().init(readFileSync(`src/${name}.ts`, 'utf8')).toString();
       const gen = new NormalizedSource().init(readFileSync(`${root}/ts/${name}.ts`, 'utf8')).toString();
       expect(gen, name).toBe(src);
@@ -65,7 +95,7 @@ describe('M1Catalog', () => {
   });
 
   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
-    for (const name of ['Model', 'TypedModel', 'Web4MDAModel', 'Web4MDA']) {
+    for (const name of names) {
       const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
       expect(js, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
       expect(js, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);

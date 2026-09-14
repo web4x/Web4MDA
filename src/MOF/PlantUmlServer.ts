@@ -1,0 +1,66 @@
+import { deflateRawSync } from 'node:zlib';
+import { Model } from '../Model.js';
+import { PlantUmlServerModel } from './PlantUmlServerModel.js';
+
+/**
+ * PlantUmlServer — renders PlantUML source to SVG through a plantuml-server (docker `plantuml/plantuml-server`).
+ * Owns the PlantUML text encoding (deflate + PlantUML's own base64 alphabet) and the HTTP call.
+ */
+export class PlantUmlServer {
+  private static readonly alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+  private model: Model = {};
+  private initialized = false;
+
+  constructor() {}
+
+  init(model: Model = new PlantUmlServerModel()): this {
+    this.model = model;
+    this.initialized = true;
+    return this;
+  }
+
+  get isInitialized(): boolean {
+    return this.initialized;
+  }
+
+  get url(): string {
+    return this.model instanceof PlantUmlServerModel ? this.model.url : '';
+  }
+
+  /** PlantUML's URL encoding of a diagram source. */
+  encode(source: string): string {
+    const bytes = deflateRawSync(Buffer.from(source, 'utf8'), { level: 9 });
+    let out = '';
+    for (let i = 0; i < bytes.length; i += 3) {
+      const b1 = bytes[i] ?? 0;
+      const b2 = bytes[i + 1] ?? 0;
+      const b3 = bytes[i + 2] ?? 0;
+      out += this.char(b1 >> 2) + this.char(((b1 & 0x3) << 4) | (b2 >> 4)) + this.char(((b2 & 0xf) << 2) | (b3 >> 6)) + this.char(b3 & 0x3f);
+    }
+    return out;
+  }
+
+  svgUrl(source: string): string {
+    return `${this.url}/svg/${this.encode(source)}`;
+  }
+
+  /** Is the server there? (a probe, so a caller can decide before rendering many diagrams) */
+  async isReachable(): Promise<boolean> {
+    try {
+      const res = await fetch(this.svgUrl('@startuml\nclass Probe\n@enduml'));
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async svg(source: string): Promise<string> {
+    const res = await fetch(this.svgUrl(source));
+    if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);
+    return res.text();
+  }
+
+  private char(n: number): string {
+    return PlantUmlServer.alphabet.charAt(n & 0x3f);
+  }
+}

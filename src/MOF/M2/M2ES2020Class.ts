@@ -31,7 +31,7 @@ export class M2ES2020Class {
     return this.model instanceof ClassModel ? this.model.name : '';
   }
 
-  get language(): 'TypeScript' | 'ES2020' | '' {
+  get language(): 'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' {
     return this.model instanceof ClassModel ? this.model.language : '';
   }
 
@@ -52,6 +52,14 @@ export class M2ES2020Class {
   /** Creates the classes that currently exist at M1 in this repository. */
   createExisting(catalog: M1Catalog): M1Class[] {
     return catalog.classes().map((c) => this.create(c));
+  }
+
+  /**
+   * Files derived from an M1 class beyond its source (e.g. an SVG rendering), written under `root`.
+   * Plain code languages derive nothing.
+   */
+  async derived(_m1: M1Class, _root: string): Promise<string[]> {
+    return [];
   }
 
   /** Renders an M1 class model as source in this metaclass's language. */

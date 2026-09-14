@@ -3,6 +3,8 @@ import { Model } from '../../Model.js';
 import { AttributeModel } from '../AttributeModel.js';
 import { ClassModel } from '../ClassModel.js';
 import { M2ES2020Class } from '../M2/M2ES2020Class.js';
+import { M2MermaidClass } from '../M2/M2MermaidClass.js';
+import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
 import { MethodModel } from '../MethodModel.js';
 import { ParameterModel } from '../ParameterModel.js';
@@ -32,28 +34,35 @@ export class M1Catalog {
 
   /** The languages every M1 class is generated in. */
   languages(): M2ES2020Class[] {
-    return [new M2TypescriptClass().init(), new M2ES2020Class().init()];
+    return [new M2TypescriptClass().init(), new M2ES2020Class().init(), new M2PlantUmlClass().init(), new M2MermaidClass().init()];
   }
 
   /**
    * Generates every existing M1 class in every language under `<root>/<extension>/<Name>.<extension>`
-   * (`gen/ts/…`, `gen/js/…`). Returns the written paths.
+   * (`gen/ts/…`, `gen/js/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
+   * (`gen/svg/…` from PlantUML). Returns the written paths.
    */
-  generate(root = 'gen'): string[] {
+  async generate(root = 'gen'): Promise<string[]> {
     const written: string[] = [];
     for (const language of this.languages()) {
       const dir = `${root}/${language.extension}`;
       mkdirSync(dir, { recursive: true });
-      for (const m1 of language.createExisting(this)) written.push(m1.save(dir));
+      for (const m1 of language.createExisting(this)) {
+        written.push(m1.save(dir));
+        written.push(...(await language.derived(m1, root)));
+      }
     }
     return written;
   }
 
-  /** Constructor-of-the-process: `npm run generate` → writes gen/ts and gen/js. No-op on import. */
+  /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     const main = argv[1];
     if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
-    for (const path of new M1Catalog().init().generate()) console.log(path);
+    void new M1Catalog()
+      .init()
+      .generate()
+      .then((paths) => paths.forEach((p) => console.log(p)));
     return true;
   }
 
