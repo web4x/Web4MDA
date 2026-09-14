@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import { Model } from './Model.js';
 import { Web4MDA } from './Web4MDA.js';
+import { Web4MDAModel } from './Web4MDAModel.js';
 
 describe('Web4MDA', () => {
   it('has an empty, parameterless constructor (spec §3)', () => {
@@ -7,8 +9,24 @@ describe('Web4MDA', () => {
     expect(new Web4MDA()).toBeInstanceOf(Web4MDA);
   });
 
-  it('describes itself', () => {
-    expect(new Web4MDA().describe()).toBe('Web4MDA v0.1.0');
+  it('is not initialized after construction; its model is the empty JSON {} (spec §3)', () => {
+    const mda = new Web4MDA();
+    expect(mda.initialized).toBe(false);
+    expect(mda).toHaveProperty('model', {});
+    expect(mda.describe()).toBe('Web4MDA (uninitialized)');
+  });
+
+  it('init() sets the model, marks initialized, and returns this (spec §3)', () => {
+    const mda = new Web4MDA();
+    const model = new Web4MDAModel();
+    expect(mda.init(model)).toBe(mda);
+    expect(mda.initialized).toBe(true);
+    expect(mda).toHaveProperty('model', model);
+    expect(model).toBeInstanceOf(Model);
+  });
+
+  it('describes itself from its model', () => {
+    expect(new Web4MDA().init().describe()).toBe('Web4MDA v0.1.0');
   });
 
   it('start() does nothing when imported (not the entry point)', () => {

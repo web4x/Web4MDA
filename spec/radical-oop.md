@@ -46,22 +46,31 @@ if (import.meta.url === `file://${process.argv[1]}`) {   // rogue: nobody owns t
 
 ```ts
 import { pathToFileURL } from 'node:url';
+import { Model } from './Model.js';
+import { Web4MDAModel } from './Web4MDAModel.js';
 
 export class Web4MDA {
-  readonly name = 'Web4MDA';
-  readonly version = '0.1.0';
+  private model: Model = {};
+  private isInitialized = false;
 
   constructor() {}
 
+  init(model: Model = new Web4MDAModel()): this {
+    this.model = model;
+    this.isInitialized = true;
+    return this;
+  }
+
   describe(): string {
-    return `${this.name} v${this.version}`;
+    if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';
+    return `${this.model.name} v${this.model.version}`;
   }
 
   /** Constructor-of-the-process: runs when this module is the entry, no-op on import. */
   static start(argv: readonly string[] = process.argv, entry: string = import.meta.url): boolean {
     const main = argv[1];
     if (main === undefined || pathToFileURL(main).href !== entry) return false;
-    console.log(new Web4MDA().describe());
+    console.log(new Web4MDA().init().describe());
     return true;
   }
 }
@@ -69,42 +78,53 @@ export class Web4MDA {
 Web4MDA.start();
 ```
 
-## 3. Every class MUST have an empty, parameterless constructor
+## 3. Every class MUST have an empty, parameterless constructor, a private `model: Model = {}`, and `init(): this`
 
-**Tron, 2026-09-14: "every class MUST have an empty parameterless constructor."**
+**Tron, 2026-09-14:** *"every class MUST have an empty parameterless constructor"* and *"every class must have a private attribute `model` of the abstract class `Model` initialized with an empty JSON `{}`. It must have an `init` method returning `this` that initializes the model and sets the private attribute `isInitialized` to true."*
 
-`new X()` must always succeed and produce a valid, empty instance. State arrives *afterwards* — through `init(...)`, through a scenario unit, through method calls — never through constructor arguments.
+This is the shape of **every** class in Web4MDA:
 
 ```ts
+import { Model } from './Model.js';
+import { RoomModel } from './RoomModel.js';
+
 export class Room {
-  #id = '';
-  readonly #children: Unit[] = [];
+  private model: Model = {};           // the model — empty JSON until init()
+  private isInitialized = false;
 
-  constructor() {}                       // empty, parameterless — always
+  constructor() {}                     // empty, parameterless — always
 
-  init(id: string): this {               // state comes in through a method…
-    this.#id = id;
-    return this;
+  init(model: Model = new RoomModel()): this {
+    this.model = model;                // state enters HERE, never through the constructor
+    this.isInitialized = true;
+    return this;                       // chainable: new Room().init(...)
   }
 
-  static from(unit: ScenarioUnit): Room { // …or from the unit (the model)
-    return new Room().init(unit.id);
+  static from(unit: ScenarioUnit): Room {   // a factory is init() over a unit
+    return new Room().init(RoomModel.from(unit));
   }
 }
 ```
 
+The three parts:
+
+1. **`constructor() {}`** — `new X()` must always succeed and yield a valid, empty instance. **No constructor parameters, ever**: no `constructor(readonly id: string)` parameter-properties, no constructor injection. Write it explicitly even though TypeScript would synthesize it, so a later "just add one parameter" shows up in the diff.
+2. **`private model: Model = {}`** — the model is the object's data, i.e. its scenario unit (§7). Its declared type is the **abstract class `Model`** (`src/Model.ts`); its initial value is the **empty JSON `{}`**. `Model` deliberately has no required members, which is exactly what makes `{}` a legal empty `Model`. A concrete class pairs with a concrete model class, `XModel extends Model`, that carries the typed fields (`Web4MDAModel` → `name`, `version`).
+3. **`init(model: Model = new XModel()): this`** — assigns the model, sets `private isInitialized = true`, returns `this`. All state enters through `init()`; every factory (`static from(unit)`) is `new X().init(...)` underneath. Behaviour that needs the model narrows it (`this.model instanceof XModel`) and answers honestly when uninitialized.
+
 Why this is law, not style:
 
 - **The scenario unit is the model** (§7). An object must be constructible *empty* and then rehydrated from its unit; constructor arguments would be a second, competing way to build the object — a DRY violation between `new X(a, b)` and `X.from(unit)`.
-- **Generic construction.** Factories, registries, deserializers and the traceability graph (§9) instantiate classes by name — `new (ctor)()` — without knowing their arguments. A class needing arguments cannot participate.
-- **Self-healing by construction** (§10): an empty instance is always a valid starting point to rebuild from.
+- **Generic construction.** Factories, registries, deserializers and the traceability graph (§9) instantiate classes by name — `new (ctor)().init(model)` — without knowing their arguments. A class needing constructor arguments cannot participate.
+- **Self-healing by construction** (§10): an empty instance with `{}` as its model is always a valid starting point to rebuild from; `isInitialized` tells the object (and its owner) whether it has been rebuilt yet.
 
 Rules:
 
-- Write `constructor() {}` explicitly — even when TypeScript would synthesize it — so the guarantee is visible and a later "just add one parameter" shows up in the diff.
-- **No constructor parameters, ever.** No `constructor(readonly id: string)` parameter-properties, no dependency injection through the constructor.
-- Initialisation with data is a method that returns `this` (`init(...)`) or a static factory built on it (`static from(unit)`), so calls chain: `new Room().init('r1')`.
-- Fields get safe empty defaults (`''`, `[]`, `undefined` with an explicit type) so the empty instance is type-valid.
+- Fields other than `model`/`isInitialized` get safe empty defaults (`''`, `[]`, an explicit `undefined` type) so the empty instance is type-valid.
+- `model` and `isInitialized` are **`private`** — the outside world talks to behaviour, not to the model. Expose `get initialized(): boolean` if a caller legitimately needs to know.
+- `init()` is idempotent in shape: calling it again replaces the model. It never throws on an empty model.
+
+Reference implementation: `src/Model.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts` (tests: `Model.test.ts`, `Web4MDA.test.ts`).
 
 ## 4. `static start()` — the process constructor
 
@@ -113,7 +133,7 @@ This is the OOSH `script.start()` pattern carried into TypeScript. Rules:
 - Exactly one class per executable holds `static start()`. Library classes have none.
 - `start()` takes its environment as **parameters with defaults** (`argv = process.argv`, `entry = import.meta.url`) so a test can call it with fake values — it must be **failable** in a test, not just "runs in prod".
 - `start()` **returns** whether it ran (`boolean`) or the object it built; it never swallows its outcome.
-- `start()` contains no domain logic. It constructs the root object and asks it to do its job: `new Web4MDA().describe()`. Anything longer than a few lines is domain behaviour that belongs on an instance method.
+- `start()` contains no domain logic. It constructs the root object, initializes it, and asks it to do its job: `new Web4MDA().init().describe()`. Anything longer than a few lines is domain behaviour that belongs on an instance method.
 - Compare entry paths with `pathToFileURL(argv[1]).href`, never by string-concatenating `file://`.
 
 ## 5. The object owns its answer
@@ -144,13 +164,14 @@ function render(room: Room): string { … }
 
 // right: the Room knows how to gain a child and how to render itself
 export class Room {
-  #id = '';
-  readonly #children: Unit[] = [];
+  private model: Model = {};
+  private isInitialized = false;
 
   constructor() {}
 
-  init(id: string): this {
-    this.#id = id;
+  init(model: Model = new RoomModel()): this {   // RoomModel carries id + children
+    this.model = model;
+    this.isInitialized = true;
     return this;
   }
 
@@ -189,7 +210,7 @@ If you find yourself writing a recovery protocol, retry-handshake, or "resync" s
 
 1. Is every file named after the one class it holds? (§1)
 2. Is there any statement at module level other than imports, the class, and `X.start()`? (§2)
-3. Does every class have an explicit `constructor() {}` with **no parameters**? (§3)
+3. Does every class have an explicit `constructor() {}` with **no parameters**, a `private model: Model = {}`, and an `init(): this` that sets the model and `isInitialized = true`? (§3)
 4. Does `start()` take its environment as parameters and return its outcome? (§4)
 5. Does any function take *the thing* as its first argument instead of being a method on it? (§5)
 6. Is the same behaviour implemented twice? Collapse + delete. (§5)
@@ -203,4 +224,4 @@ A "yes" on any line is a defect to fix before the diff is green — tests passin
 
 ## 12. Gating this spec
 
-A tester gates the **hazard**, not the actors: count implementations of a behaviour *outside* its owning class and assert **0** (the owning method excepted positionally, never by a self-describing phrase); assert no content-type-as-string; assert no non-unit payload past the ingress edge; assert **every exported class has a parameterless constructor** (`new X()` succeeds for each class the graph knows). Each gate must be **failable** — seed a real violation and watch it go red before trusting the green.
+A tester gates the **hazard**, not the actors: count implementations of a behaviour *outside* its owning class and assert **0** (the owning method excepted positionally, never by a self-describing phrase); assert no content-type-as-string; assert no non-unit payload past the ingress edge; assert **every exported class has a parameterless constructor** (`X.length === 0`, `new X()` succeeds), a `model` property equal to `{}` before `init()`, and an `init()` that returns the same instance and flips `initialized` to `true`. Each gate must be **failable** — seed a real violation and watch it go red before trusting the green.
