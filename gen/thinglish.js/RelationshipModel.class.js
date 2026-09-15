@@ -5,6 +5,7 @@ export class RelationshipModel extends ItemModel {
   source = '';
   target = '';
   multiplicity = '';
+  redefines = '';
   constructor() {
     super();
   }

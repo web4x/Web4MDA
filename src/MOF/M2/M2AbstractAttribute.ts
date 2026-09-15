@@ -22,10 +22,6 @@ export class M2AbstractAttribute extends UcpComponent {
     return this.model instanceof AttributeModel ? this.model : new AttributeModel();
   }
 
-  get uuid(): string {
-    return this.attribute.uuid;
-  }
-
   /** The attribute as a language-independent fact: `name[: type][ = initializer]`. */
   toSource(): string {
     const a = this.attribute;

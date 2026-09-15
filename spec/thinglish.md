@@ -20,15 +20,32 @@ Thinglish is **not** a transpiled language. A Thinglish.js file is a plain ES mo
 
 **Convention 4 — one type per file, named by its kind (Tron).** A class is `<Name>.class.ts` / `.class.js`, an interface is `<Name>.interface.ts` / `.interface.js`; never two types in one file. Imports follow (`./Model.class.js`, `./Displayable.interface.js`); NodeNext resolves `./X.class.js` to `X.class.ts`, so a Thinglish.ts file and its Thinglish.js file carry the *same* import lines. The renderer knows the kind of an imported name from the model: imports are `ImportModel`s (`name`, `from`, `isInterface`), resolved by `M1Catalog.import()`.
 
+**Convention 5 — templates (Tron: "container needs to be a templated class, not supported by neither TypeScript nor JavaScript").** A type parameter exists neither in JavaScript nor at TypeScript runtime, so Thinglish makes templates visible by convention, generated from the model like `implements`:
+
+```ts
+export abstract class Container<T> extends Interface {          // the template
+  static get typeParameters(): string[] { return ['T']; }        //   declares its parameters
+  abstract get children(): T[];
+}
+export abstract class Component extends Container<Unit> {        // a class that BINDS a template
+  static get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { Container: [Unit] };                                //   declares the binding — a VALUE, importable, checkable
+  }
+}
+```
+
+Thinglish.ts keeps the generics (`Container<T>`, `extends Container<Unit>`) *and* the getters; Thinglish.js and plain ES2020 drop the generics (`class Component extends Container`) and keep the getters. `ClassModel.typeParameters` / `ClassModel.typeArguments` are the model; the superclass/interface strings still carry the TypeScript form (`Container<Unit>`), which the JS family strips (`bare()`). A binder may narrow a binding it inherits by **redefining** the end (`RelationshipModel.redefines`, UML redefinition — TypeScript `override children: UcpComponent[]`) and declaring its own `typeArguments`: that is how `Package` is a `Container<UcpComponent>` while `Component` is a `Container<Unit>`. At runtime `Package.typeArguments.Container[0] === UcpComponent`, and `children.every(c => c instanceof that)` is the template check JavaScript never had.
+
 ## 2. The interfaces of this repository
 
 | Interface | Members | Implemented by |
 |---|---|---|
 | `Displayable` | `name`, `displayName`, `icon`, `badge`, `description` (getters) | `UcpComponent` (from its `ItemModel`; `name` defaults to the class name, `displayName` to `name`) |
-| `Component` | `init(model: Model): this`, `isInitialized` — the radical-oop §3 contract | `UcpComponent` |
+| `Component` | `extends Container<Unit>` — a unit container — + `init(model: Model): this`, `isInitialized` (the radical-oop §3 contract) | `UcpComponent` |
 | `View` | marker — members arrive with the first view class | — |
-| `Tree` | `parent` (a relationship, `0..1`), `children` (a collection, `0..n`) — both `Tree`; modelled as `ClassModel.relationships`, not methods | `UcpComponent` (as fields) |
-| `Unit` | `uuid` — a unit enforces its uuid ([ucp.md](ucp.md)) | `Model` (by `extends`; the uuid is minted in `TypedModel`) |
+| `Container<T>` | `children: T[]` (a collection, `0..n`) — the template (convention 5) | bound by `Tree` (`Container<Tree>`), `Component` (`Container<Unit>`), `Package` (`Container<UcpComponent>`, by redefinition) |
+| `Tree` | `extends Container<Tree>` + `parent` (a relationship, `0..1`); modelled as `ClassModel.relationships`, not methods | — (the fundamental homogeneous tree; components are NOT trees) |
+| `Unit` | `uuid` — a unit enforces its uuid ([ucp.md](ucp.md)) | `Model` (by `extends`; the uuid is minted in `TypedModel`), `UcpComponent` (its uuid is its model's) |
 
 ## 3. What Thinglish does NOT change
 

@@ -1,14 +1,20 @@
-import { Interface } from './Interface.js';
+import { Container } from './Container.js';
 import { Model } from './Model.js';
+import { Unit } from './Unit.js';
 
 /**
- * Component — the contract of a thing that has a model (radical-oop §3): it is born empty, receives its
- * model through `init()`, which returns the component itself, and says whether that has happened.
- * A Thinglish interface: an abstract class extending Interface. UcpComponent implements it.
+ * Component — the contract of a thing that has a model (radical-oop §3) and is a UNIT CONTAINER (Tron, spec/ucp.md):
+ * it is born empty, receives its model through `init()`, which returns the component itself, says whether that
+ * has happened, and holds units as `children` — never components; a container of components is a Package.
+ * A Thinglish interface: an abstract class extending Container<Unit>. UcpComponent implements it.
  */
-export abstract class Component extends Interface {
+export abstract class Component extends Container<Unit> {
   constructor() {
     super();
+  }
+
+  static get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { Container: [Unit] };
   }
 
   abstract init(model: Model): this;

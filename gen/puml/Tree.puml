@@ -1,7 +1,6 @@
 @startuml
 ' Tree — M1 interface 9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6
-interface Tree extends Interface {
+interface Tree extends Container {
   +parent: Tree [0..1]
-  +children: Tree [0..n]
 }
 @enduml

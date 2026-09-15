@@ -35,7 +35,8 @@ export class M2TypescriptClass extends M2ES2020Class {
   protected override classHeader(c: ClassModel): string {
     const abstract = c.isAbstract ? 'abstract ' : '';
     const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.join(', ')}`;
-    return `export ${abstract}class ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented} {`;
+    const generic = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;
+    return `export ${abstract}class ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented} {`;
   }
 
   /** TypeScript renders an abstract member as its signature: `abstract get a(): T;` */
@@ -55,7 +56,7 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   /** In a class: a typed field, `parent: Tree | undefined = undefined;`. */
   protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
-    return [`  ${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];
   }
 
   /** In an interface: `abstract get parent(): Tree | undefined;`. */
@@ -65,6 +66,14 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   protected override implementsReturnType(): string {
     return ': Array<typeof Interface>';
+  }
+
+  protected override typeParametersReturnType(): string {
+    return ': string[]';
+  }
+
+  protected override typeArgumentsReturnType(): string {
+    return ': Record<string, Array<abstract new () => object>>';
   }
 
   protected override attributeLine(a: AttributeModel): string {

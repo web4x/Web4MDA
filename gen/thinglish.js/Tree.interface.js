@@ -1,15 +1,15 @@
-import { Interface } from './Interface.class.js';
+import { Container } from './Container.interface.js';
 
-export class Tree extends Interface {
+export class Tree extends Container {
   constructor() {
     super();
   }
 
-  get parent() {
-    throw new Error('Tree.parent: interface member');
+  static get typeArguments() {
+    return { Container: [Tree] };
   }
 
-  get children() {
-    throw new Error('Tree.children: interface member');
+  get parent() {
+    throw new Error('Tree.parent: interface member');
   }
 }

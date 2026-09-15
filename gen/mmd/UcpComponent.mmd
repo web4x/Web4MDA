@@ -5,10 +5,10 @@ classDiagram
     #Partial~Model~ model
     -initialized
     +constructor()
-    +Tree parent
-    +List~Tree~ children
+    +List~Unit~ children
     +init(model) this
     +isInitialized boolean
+    +uuid string
     +name string
     +displayName string
     +icon string
@@ -19,4 +19,4 @@ classDiagram
   }
   Displayable <|.. UcpComponent
   Component <|.. UcpComponent
-  Tree <|.. UcpComponent
+  Unit <|.. UcpComponent

@@ -22,10 +22,6 @@ export class M2AbstractRelationship extends UcpComponent {
     return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();
   }
 
-  get uuid(): string {
-    return this.relationship.uuid;
-  }
-
   get kind(): RelationshipModel['kind'] {
     return this.relationship.kind;
   }
@@ -36,6 +32,11 @@ export class M2AbstractRelationship extends UcpComponent {
 
   get target(): string {
     return this.relationship.target;
+  }
+
+  /** The inherited end this one narrows, or '' (UML redefinition). */
+  get redefines(): string {
+    return this.relationship.redefines;
   }
 
   get multiplicity(): RelationshipModel['multiplicity'] {

@@ -14,7 +14,7 @@ describe('M2PlantUmlClass', () => {
   it('renders every existing M1 class as a PlantUML class diagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2PlantUmlClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const puml = m1.toSource();
       expect(puml, m1.name).toMatch(/^@startuml\n/);
@@ -30,7 +30,7 @@ describe('M2PlantUmlClass', () => {
     const m2 = new M2PlantUmlClass().init();
     expect(m2.create(catalog.typedModelClass()).toSource()).toContain('abstract class TypedModel extends Model {');
     const ucp = m2.create(catalog.ucpComponentClass()).toSource();
-    expect(ucp).toContain('abstract class UcpComponent implements Displayable, Component, Tree {');
+    expect(ucp).toContain('abstract class UcpComponent implements Displayable, Component, Unit {');
     expect(ucp).toContain('  #model: Partial<Model> = {}');
     expect(ucp).toContain('  +init(model: Partial<Model>): this');
     expect(ucp).toContain('  +isInitialized: boolean');

@@ -130,7 +130,7 @@ export class M2ES2020Class extends UcpComponent {
   /** `static get implements() { return [A, B]; }` — Thinglish convention, rendered by the whole JS family. */
   protected implementsLines(c: ClassModel): string[] {
     if (c.interfaces.length === 0) return [];
-    return ['', `  static get implements()${this.implementsReturnType()} {`, `    return [${c.interfaces.join(', ')}];`, '  }'];
+    return ['', `  static get implements()${this.implementsReturnType()} {`, `    return [${c.interfaces.map((i) => this.bare(i)).join(', ')}];`, '  }'];
   }
 
   protected implementsReturnType(): string {
@@ -138,7 +138,37 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   protected classHeader(c: ClassModel): string {
-    return `export class ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`} {`;
+    return `export class ${c.name}${c.superclass === '' ? '' : ` extends ${this.bare(c.superclass)}`} {`;
+  }
+
+  /** `Container<Unit>` → `Container`: a template binding has no runtime form here; Thinglish declares it (typeArguments). */
+  protected bare(type: string): string {
+    return type.replace(/<.*>$/, '');
+  }
+
+  /**
+   * Thinglish convention 5, rendered by the whole JS family: a template declares `static get typeParameters()`,
+   * a class that binds one declares `static get typeArguments()` — `{ Container: [Unit] }`.
+   */
+  protected templateLines(c: ClassModel): string[] {
+    const lines: string[] = [];
+    if (c.typeParameters.length > 0) {
+      lines.push('', `  static get typeParameters()${this.typeParametersReturnType()} {`, `    return [${c.typeParameters.map((t) => `'${t}'`).join(', ')}];`, '  }');
+    }
+    const bindings = Object.entries(c.typeArguments);
+    if (bindings.length > 0) {
+      const record = bindings.map(([template, args]) => `${template}: [${args.join(', ')}]`).join(', ');
+      lines.push('', `  static get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${record} };`, '  }');
+    }
+    return lines;
+  }
+
+  protected typeParametersReturnType(): string {
+    return '';
+  }
+
+  protected typeArgumentsReturnType(): string {
+    return '';
   }
 
   protected attributeLine(a: AttributeModel): string {
@@ -147,7 +177,7 @@ export class M2ES2020Class extends UcpComponent {
 
   protected constructorLines(c: ClassModel): string[] {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.implementsLines(c)];
+    return [...ctor, ...this.implementsLines(c), ...this.templateLines(c)];
   }
 
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {

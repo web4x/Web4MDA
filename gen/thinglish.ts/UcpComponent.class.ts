@@ -3,18 +3,17 @@ import { Displayable } from './Displayable.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
 import { Model } from './Model.class.js';
-import { Tree } from './Tree.interface.js';
 import { TypedModel } from './TypedModel.class.js';
+import { Unit } from './Unit.interface.js';
 
-export abstract class UcpComponent implements Displayable, Component, Tree {
+export abstract class UcpComponent implements Displayable, Component, Unit {
   protected model: Partial<Model> = {};
   private initialized = false;
-  parent: Tree | undefined = undefined;
-  children: Tree[] = [];
+  children: Unit[] = [];
   constructor() {}
 
   static get implements(): Array<typeof Interface> {
-    return [Displayable, Component, Tree];
+    return [Displayable, Component, Unit];
   }
 
   init(model: Partial<Model> = this.defaultModel()): this {
@@ -25,6 +24,10 @@ export abstract class UcpComponent implements Displayable, Component, Tree {
 
   get isInitialized(): boolean {
     return this.initialized;
+  }
+
+  get uuid(): string {
+    return this.model.uuid ?? '';
   }
 
   get name(): string {

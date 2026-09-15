@@ -3,27 +3,27 @@ import { Displayable } from './Displayable.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
 import { Model } from './Model.js';
-import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
+import { Unit } from './Unit.js';
 
 /**
  * UcpComponent — the C of UCP (spec/ucp.md): the base class of every class that has a model (DRY, Tron).
- * A component is composed of units (its model is one) and is a node of the component TREE (parent 0..1,
- * children 0..n). Owns the radical-oop §3 machinery ONCE: `model` is `{}` until `init()` (typed
+ * A component is a UNIT CONTAINER (Component extends Container<Unit>): its model is a unit, its `children`
+ * are units — never components (a container of components is a Package). A component is a unit itself
+ * (its uuid is its model's), which is what lets a Package hold components as units. Owns the radical-oop §3 machinery ONCE: `model` is `{}` until `init()` (typed
  * `Partial<Model>` — a model with nothing yet), `init()` returns this, `isInitialized` — that is the
  * Component interface. Implements Displayable from the model: `name` defaults to the class name (later fully qualified with its package,
  * e.g. `com.google.EAM.layer2.GoogleMapModel`); `displayName` defaults to `name`.
  */
-export abstract class UcpComponent implements Displayable, Component, Tree {
+export abstract class UcpComponent implements Displayable, Component, Unit {
   protected model: Partial<Model> = {};
   private initialized = false;
-  parent: Tree | undefined = undefined;
-  children: Tree[] = [];
+  children: Unit[] = [];
 
   constructor() {}
 
   static get implements(): Array<typeof Interface> {
-    return [Displayable, Component, Tree];
+    return [Displayable, Component, Unit];
   }
 
   init(model: Partial<Model> = this.defaultModel()): this {
@@ -34,6 +34,11 @@ export abstract class UcpComponent implements Displayable, Component, Tree {
 
   get isInitialized(): boolean {
     return this.initialized;
+  }
+
+  /** A component is a unit: its identity is its model's. Empty until init(). */
+  get uuid(): string {
+    return this.model.uuid ?? '';
   }
 
   get name(): string {

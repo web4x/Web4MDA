@@ -12,6 +12,8 @@ export class ClassModel extends ItemModel {
   isEntry = false;
   superclass = '';
   interfaces = [];
+  typeParameters = [];
+  typeArguments = {};
   imports = [];
   attributes = [];
   methods = [];

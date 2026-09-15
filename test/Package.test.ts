@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Component } from '../src/Component.js';
+import { Container } from '../src/Container.js';
 import { Displayable } from '../src/Displayable.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
 import { Model } from '../src/Model.js';
@@ -12,6 +13,7 @@ import { TypedModel } from '../src/TypedModel.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { Unit } from '../src/Unit.js';
 import { Web4MDA } from '../src/Web4MDA.js';
+import { Web4MDAModel } from '../src/Web4MDAModel.js';
 
 describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
   it('U: every model is a Unit and a unit enforces its uuid — every catalogued model class carries one at birth', () => {
@@ -29,16 +31,27 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(new PackageModel().uuid).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('C: a component implements Displayable, Component and Tree — a node with a parent 0..1 and children 0..n', () => {
-    expect(UcpComponent.implements).toEqual([Displayable, Component, Tree]);
-    const mda = new Web4MDA().init();
-    expect(mda.parent).toBeUndefined();
+  it('C: a component is a UNIT CONTAINER — Component extends Container<Unit> — and a unit itself (its uuid is its model\'s)', () => {
+    expect(Object.getPrototypeOf(Component)).toBe(Container);
+    expect(Component.typeArguments).toEqual({ Container: [Unit] });
+    expect(Container.typeParameters).toEqual(['T']);
+    expect(UcpComponent.implements).toEqual([Displayable, Component, Unit]);
+    const mda = new Web4MDA();
+    expect(mda.uuid).toBe('');
+    const model = new Web4MDAModel();
+    expect(mda.init(model).uuid).toBe(model.uuid);
     expect(mda.children).toEqual([]);
-    const server = new PlantUmlServer().init();
-    mda.children.push(server);
-    server.parent = mda;
-    expect(server.parent).toBe(mda);
-    expect(mda.children).toEqual([server]);
+    const unit = new PackageModel();
+    mda.children.push(unit, new PlantUmlServer().init());
+    expect(mda.children).toHaveLength(2);
+    expect(mda.children.every((u) => typeof u.uuid === 'string' && u.uuid !== '')).toBe(true);
+  });
+
+  it('C: a component is NOT a component container and NOT a tree: no parent, no Tree in its implements', () => {
+    expect(UcpComponent.implements).not.toContain(Tree);
+    expect('parent' in new Web4MDA()).toBe(false);
+    expect(Object.getPrototypeOf(Tree)).toBe(Container);
+    expect(Tree.typeArguments).toEqual({ Container: [Tree] });
   });
 
   it('C: before init() a component holds the empty model {} — a model with nothing yet — never a half unit', () => {
@@ -49,23 +62,21 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(p.init().name).toBe('Package');
   });
 
-  it('P: a package is a component composed of components — its components are its children that are components', () => {
+  it('P: a package is the COMPONENT container — a component whose children are components (Container<UcpComponent>)', () => {
+    expect(Package.typeArguments).toEqual({ Container: [UcpComponent] });
+    expect(Package.implements).toEqual([Displayable, Component, Unit]);
     const pkg = new Package().init();
     expect(pkg).toBeInstanceOf(UcpComponent);
-    expect(Package.implements).toEqual([Displayable, Component, Tree]);
     const a = new Web4MDA().init();
     const b = new PlantUmlServer().init();
-    class Leaf extends Tree {
-      get parent(): Tree | undefined {
-        return undefined;
-      }
-      get children(): Tree[] {
-        return [];
-      }
-    }
-    pkg.children.push(a, new Leaf(), b);
-    expect(pkg.components).toEqual([a, b]);
-    expect(pkg.children).toHaveLength(3);
+    const inner = new Package().init();
+    pkg.children.push(a, inner, b);
+    expect(pkg.children).toEqual([a, inner, b]);
+    const bound = Package.typeArguments['Container']?.[0];
+    expect(bound).toBe(UcpComponent);
+    expect(pkg.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
+    expect(new Web4MDA().init().children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
+    new Web4MDA().init().children.push(new PackageModel());
   });
 
   it('P: a package has a PackageModel whose name is the package path', () => {

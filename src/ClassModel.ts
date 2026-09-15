@@ -16,6 +16,8 @@ export class ClassModel extends ItemModel {
   isEntry = false;
   superclass = '';
   interfaces: string[] = [];
+  typeParameters: string[] = [];
+  typeArguments: Record<string, string[]> = {};
   imports: ImportModel[] = [];
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];

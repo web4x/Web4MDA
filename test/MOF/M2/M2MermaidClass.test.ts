@@ -14,12 +14,12 @@ describe('M2MermaidClass', () => {
   it('renders every existing M1 class as a Mermaid classDiagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2MermaidClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const mmd = m1.toSource();
       expect(mmd, m1.name).toMatch(/^classDiagram\n/);
       expect(mmd, m1.name).toContain(catalog.classes()[i]?.uuid ?? 'no-uuid');
-      expect(mmd, m1.name).toContain(`  class ${m1.name} {`);
+      expect(mmd, m1.name).toMatch(new RegExp(`  class ${m1.name}(~[\\w, ]+~)? \\{`));
     }
   });
 

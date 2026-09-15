@@ -49,15 +49,16 @@ describe('M1Catalog', () => {
 
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Displayable', 'Component', 'View', 'Tree']);
-    expect(catalog.interfaceClasses().every((c) => c.isAbstract && c.superclass === 'Interface')).toBe(true);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree']);
+    const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
+    expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Interface', 'Unit', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Interface', 'Unit', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
-  const interfaces = ['Unit', 'Displayable', 'Component', 'View', 'Tree'];
+  const interfaces = ['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree'];
 
   it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
@@ -78,7 +79,7 @@ describe('M1Catalog', () => {
     for (const c of catalog.classes()) {
       expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
       expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(c.uuid);
-      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name} {`);
+      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.join(', ')}~`} {`);
       expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
     }
   });

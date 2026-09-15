@@ -1,11 +1,13 @@
-import { Interface } from './Interface.class.js';
+import { Container } from './Container.interface.js';
 
-export abstract class Tree extends Interface {
+export abstract class Tree extends Container<Tree> {
   constructor() {
     super();
   }
 
-  abstract get parent(): Tree | undefined;
+  static get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { Container: [Tree] };
+  }
 
-  abstract get children(): Tree[];
+  abstract get parent(): Tree | undefined;
 }

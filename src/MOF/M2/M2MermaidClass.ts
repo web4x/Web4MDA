@@ -26,25 +26,25 @@ export class M2MermaidClass extends M2ES2020Class {
 
   override sourceOf(c: ClassModel): string {
     if (c.isInterface) return this.interfaceSource(c);
-    const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name} {`];
+    const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.join(', ')}~`} {`];
     if (c.isAbstract) lines.push('    <<abstract>>');
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('    +constructor()');
     for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');
-    if (c.superclass !== '') lines.push(`  ${c.superclass} <|-- ${c.name}`);
-    for (const i of c.interfaces) lines.push(`  ${i} <|.. ${c.name}`);
+    if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
+    for (const i of c.interfaces) lines.push(`  ${this.bare(i)} <|.. ${c.name}`);
     return lines.join('\n') + '\n';
   }
 
   /** `<<interface>>` stereotype, no constructor. */
   protected interfaceSource(c: ClassModel): string {
-    const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name} {`, '    <<interface>>'];
+    const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.join(', ')}~`} {`, '    <<interface>>'];
     for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');
-    if (c.superclass !== '') lines.push(`  ${c.superclass} <|-- ${c.name}`);
+    if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
     return lines.join('\n') + '\n';
   }
 

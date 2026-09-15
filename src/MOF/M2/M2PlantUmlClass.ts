@@ -56,8 +56,9 @@ export class M2PlantUmlClass extends M2ES2020Class {
 
   protected override classHeader(c: ClassModel): string {
     const kind = c.isInterface ? 'interface' : c.isAbstract ? 'abstract class' : 'class';
-    const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.join(', ')}`;
-    return `${kind} ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented}`;
+    const generic = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;
+    const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.map((i) => this.bare(i)).join(', ')}`;
+    return `${kind} ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${this.bare(c.superclass)}`}${implemented}`;
   }
 
   /** An interface is an `interface` box: its members, no constructor. */

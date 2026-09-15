@@ -1,0 +1,6 @@
+@startuml
+' Container — M1 interface 0bed9d3a-ede7-44bd-8481-323d80b413dc
+interface Container<T> extends Interface {
+  +children: T [0..n]
+}
+@enduml
