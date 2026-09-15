@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
 import { ImportModel } from '../../ImportModel.js';
 import { MethodModel } from '../../MethodModel.js';
@@ -112,11 +112,18 @@ export class M2OoshClass extends M2ES2020Class {
    * through M3 → M2 → M1 (Tron): `M3Class` makes the M2 target, the M2 target makes the M1 class, M1 saves.
    * Returns the written paths.
    */
-  generate(sourceDir = process.env['OOSH_DIR'] ?? '/root/oosh', names: string[] = ['odocker', 'oo'], root = 'gen'): string[] {
+  generate(sourceDir = process.env['OOSH_DIR'] ?? '/root/oosh', names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
     mkdirSync(`${root}/oosh`, { recursive: true });
     const written: string[] = [];
     for (const name of names) {
-      const model = this.parseFile(`${sourceDir}/${name}`);
+      const path = `${sourceDir}/${name}`;
+      if (!existsSync(path)) {
+        const msg = `generate:oosh — SKIPPED ${name}: no source at ${path}`;
+        if (!allowMissing) throw new Error(msg);
+        console.warn(msg); // VISIBLE skip, never silent (spec/oosh-mda.md; a gate/pipeline that skips silently is blind)
+        continue;
+      }
+      const model = this.parseFile(path);
       const m2 = new M3Class().init().instantiate(M2OoshClass); // M3 → M2 (top-down)
       written.push(m2.create(model).save(`${root}/oosh`)); // M2 → M1 → disk
     }
@@ -231,7 +238,8 @@ export class M2OoshClass extends M2ES2020Class {
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     const main = argv[1];
     if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
-    for (const p of M2OoshClass.create().generate()) console.log(p);
+    // Pipeline entry (npm run generate:oosh): allowMissing so a box without /root/oosh is loud-but-non-fatal.
+    for (const p of M2OoshClass.create().generate(process.env['OOSH_DIR'] ?? '/root/oosh', ['odocker', 'oo'], 'gen', true)) console.log(p);
     return true;
   }
 }
