@@ -1,18 +1,19 @@
 import { ItemModel } from './ItemModel.class.js';
 import { AttributeModel } from './AttributeModel.class.js';
+import { ImportModel } from './ImportModel.class.js';
 import { MethodModel } from './MethodModel.class.js';
 
 export class ClassModel extends ItemModel {
-  level = '';
-  language = '';
+  level: 'M1' | 'M2' | 'M3' | '' = '';
+  language: 'TypeScript' | 'ES2020' | 'Thinglish' | 'PlantUML' | 'Mermaid' | '' = '';
   isAbstract = false;
   isInterface = false;
   isEntry = false;
   superclass = '';
-  interfaces = [];
-  imports = [];
-  attributes = [];
-  methods = [];
+  interfaces: string[] = [];
+  imports: ImportModel[] = [];
+  attributes: AttributeModel[] = [];
+  methods: MethodModel[] = [];
   constructor() {
     super();
   }

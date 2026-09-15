@@ -9,6 +9,7 @@ export class MethodModel extends ItemModel {
   visibility: 'public' | 'protected' | 'private' = 'public';
   isStatic = false;
   isOverride = false;
+  isAbstract = false;
   isAsync = false;
   isGetter = false;
 

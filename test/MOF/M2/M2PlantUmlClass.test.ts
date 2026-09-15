@@ -14,7 +14,7 @@ describe('M2PlantUmlClass', () => {
   it('renders every existing M1 class as a PlantUML class diagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2PlantUmlClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const puml = m1.toSource();
       expect(puml, m1.name).toMatch(/^@startuml\n/);
@@ -30,14 +30,14 @@ describe('M2PlantUmlClass', () => {
     const m2 = new M2PlantUmlClass().init();
     expect(m2.create(catalog.typedModelClass()).toSource()).toContain('abstract class TypedModel extends Model {');
     const ucp = m2.create(catalog.ucpComponentClass()).toSource();
-    expect(ucp).toContain('abstract class UcpComponent implements Displayable {');
+    expect(ucp).toContain('abstract class UcpComponent implements Displayable, Component {');
     expect(ucp).toContain('  #model: Model = {}');
     expect(ucp).toContain('  +init(model: Model): this');
     expect(ucp).toContain('  +isInitialized: boolean');
     expect(ucp).toContain('  #defaultModel(): Model');
     const displayable = m2.create(catalog.displayableClass()).toSource();
-    expect(displayable).toContain('interface Displayable {');
-    expect(displayable).toContain('  +displayName: string');
+    expect(displayable).toContain('interface Displayable extends Interface {');
+    expect(displayable).toContain('  +{abstract} displayName: string');
     expect(displayable).not.toContain('constructor');
     const web4mda = m2.create(catalog.web4MDAClass()).toSource();
     expect(web4mda).toContain('class Web4MDA extends UcpComponent {');

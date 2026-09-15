@@ -4,6 +4,8 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { M2ES2020Class } from '../M2/M2ES2020Class.js';
 import { M2ThinglishClass } from '../M2/M2ThinglishClass.js';
+import { M2ThinglishTypescriptClass } from '../M2/M2ThinglishTypescriptClass.js';
+import { ImportModel } from '../../ImportModel.js';
 import { M2MermaidClass } from '../M2/M2MermaidClass.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
@@ -25,12 +27,19 @@ export class M1Catalog extends UcpComponent {
 
   /** The languages every M1 class is generated in. */
   languages(): M2ES2020Class[] {
-    return [M2TypescriptClass.create(), M2ES2020Class.create(), M2ThinglishClass.create(), M2PlantUmlClass.create(), M2MermaidClass.create()];
+    return [
+      M2TypescriptClass.create(),
+      M2ES2020Class.create(),
+      M2ThinglishTypescriptClass.create(),
+      M2ThinglishClass.create(),
+      M2PlantUmlClass.create(),
+      M2MermaidClass.create(),
+    ];
   }
 
   /**
    * Generates every existing M1 class in every language under `<root>/<directory>/<Name>.<extension>`
-   * (`gen/ts/…`, `gen/js/…`, `gen/thinglish/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
+   * (`gen/ts/…`, `gen/js/…`, `gen/thinglish.ts/…`, `gen/thinglish.js/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
    * (`gen/svg/…` from PlantUML). Returns the written paths.
    */
   async generate(root = 'gen'): Promise<string[]> {
@@ -66,9 +75,12 @@ export class M1Catalog extends UcpComponent {
       this.itemModelClass(),
       this.interfaceClass(),
       this.displayableClass(),
+      this.componentClass(),
+      this.viewClass(),
       this.ucpComponentClass(),
       this.attributeModelClass(),
       this.parameterModelClass(),
+      this.importModelClass(),
       this.methodModelClass(),
       this.relationshipModelClass(),
       this.classModelClass(),
@@ -88,6 +100,11 @@ export class M1Catalog extends UcpComponent {
     return this.classes().filter((c) => !c.isAbstract && !c.isInterface);
   }
 
+  /** The Thinglish interfaces among the M1 classes: abstract classes extending `Interface`. */
+  interfaceClasses(): ClassModel[] {
+    return this.classes().filter((c) => c.isInterface);
+  }
+
   /** `src/Model.ts` */
   modelClass(): ClassModel {
     const c = this.classModel('Model', '30f7523f-19b1-4932-b1f5-43465707d6d3');
@@ -100,7 +117,7 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('TypedModel', 'ece4cf5e-9f2d-4585-a861-79703f71161b');
     c.isAbstract = true;
     c.superclass = 'Model';
-    c.imports = ["import { Model } from './Model.js';"];
+    c.imports = [this.import('Model')];
     c.attributes = [
       this.attribute('uuid', 'string', 'public', 'crypto.randomUUID()'),
       this.attribute('name', '', 'public', "''"),
@@ -113,7 +130,7 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('ItemModel', 'f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb');
     c.isAbstract = true;
     c.superclass = 'TypedModel';
-    c.imports = ["import { TypedModel } from './TypedModel.js';"];
+    c.imports = [this.import('TypedModel')];
     c.attributes = [
       this.attribute('displayName', '', 'public', "''"),
       this.attribute('icon', '', 'public', "''"),
@@ -125,20 +142,49 @@ export class M1Catalog extends UcpComponent {
 
   /** `src/Interface.ts` */
   interfaceClass(): ClassModel {
-    return this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
+    const c = this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
+    c.isAbstract = true;
+    return c;
   }
 
   /** `src/Displayable.ts` */
   displayableClass(): ClassModel {
     const c = this.classModel('Displayable', '58ef1bf3-87ea-4ea4-a63c-219958631dca');
+    c.isAbstract = true;
     c.isInterface = true;
+    c.superclass = 'Interface';
+    c.imports = [this.import('Interface')];
     c.methods = [
-      this.getter('name', 'string', []),
-      this.getter('displayName', 'string', []),
-      this.getter('icon', 'string', []),
-      this.getter('badge', 'string', []),
-      this.getter('description', 'string', []),
+      this.getter('name', 'string', [], { isAbstract: true }),
+      this.getter('displayName', 'string', [], { isAbstract: true }),
+      this.getter('icon', 'string', [], { isAbstract: true }),
+      this.getter('badge', 'string', [], { isAbstract: true }),
+      this.getter('description', 'string', [], { isAbstract: true }),
     ];
+    return c;
+  }
+
+  /** `src/Component.ts` */
+  componentClass(): ClassModel {
+    const c = this.classModel('Component', '67f78c3d-5a14-4873-8d83-0ec891144c68');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.superclass = 'Interface';
+    c.imports = [this.import('Interface'), this.import('Model')];
+    c.methods = [
+      this.method('init', [this.parameter('model', 'Model', '')], 'this', [], { isAbstract: true }),
+      this.getter('isInitialized', 'boolean', [], { isAbstract: true }),
+    ];
+    return c;
+  }
+
+  /** `src/View.ts` */
+  viewClass(): ClassModel {
+    const c = this.classModel('View', '1894c3b4-47c4-4642-9a4d-c9803cc90e4d');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.superclass = 'Interface';
+    c.imports = [this.import('Interface')];
     return c;
   }
 
@@ -146,8 +192,8 @@ export class M1Catalog extends UcpComponent {
   ucpComponentClass(): ClassModel {
     const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
     c.isAbstract = true;
-    c.interfaces = ['Displayable'];
-    c.imports = ["import type { Displayable } from './Displayable.js';", "import { ItemModel } from './ItemModel.js';", "import { Model } from './Model.js';", "import { TypedModel } from './TypedModel.js';"];
+    c.interfaces = ['Displayable', 'Component'];
+    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Model'), this.import('TypedModel')];
     c.attributes = [
       this.attribute('model', 'Model', 'protected', '{}'),
       this.attribute('initialized', '', 'private', 'false'),
@@ -192,7 +238,7 @@ export class M1Catalog extends UcpComponent {
   attributeModelClass(): ClassModel {
     const c = this.classModel('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.imports = [this.import('ItemModel')];
     c.attributes = [
       this.attribute('type', '', 'public', "''"),
       this.attribute('visibility', "'public' | 'protected' | 'private'", 'public', "'public'"),
@@ -206,10 +252,22 @@ export class M1Catalog extends UcpComponent {
   parameterModelClass(): ClassModel {
     const c = this.classModel('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.imports = [this.import('ItemModel')];
     c.attributes = [
       this.attribute('type', '', 'public', "''"),
       this.attribute('defaultValue', '', 'public', "''"),
+    ];
+    return c;
+  }
+
+  /** `src/ImportModel.ts` */
+  importModelClass(): ClassModel {
+    const c = this.classModel('ImportModel', 'f3653f34-2e41-4c3b-8ada-afafc75d4d36');
+    c.superclass = 'ItemModel';
+    c.imports = [this.import('ItemModel')];
+    c.attributes = [
+      this.attribute('from', '', 'public', "''"),
+      this.attribute('isInterface', '', 'public', 'false'),
     ];
     return c;
   }
@@ -218,7 +276,7 @@ export class M1Catalog extends UcpComponent {
   methodModelClass(): ClassModel {
     const c = this.classModel('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';", "import { ParameterModel } from './ParameterModel.js';"];
+    c.imports = [this.import('ItemModel'), this.import('ParameterModel')];
     c.attributes = [
       this.attribute('parameters', 'ParameterModel[]', 'public', '[]'),
       this.attribute('returnType', '', 'public', "''"),
@@ -226,6 +284,7 @@ export class M1Catalog extends UcpComponent {
       this.attribute('visibility', "'public' | 'protected' | 'private'", 'public', "'public'"),
       this.attribute('isStatic', '', 'public', 'false'),
       this.attribute('isOverride', '', 'public', 'false'),
+      this.attribute('isAbstract', '', 'public', 'false'),
       this.attribute('isAsync', '', 'public', 'false'),
       this.attribute('isGetter', '', 'public', 'false'),
     ];
@@ -236,7 +295,7 @@ export class M1Catalog extends UcpComponent {
   relationshipModelClass(): ClassModel {
     const c = this.classModel('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.imports = [this.import('ItemModel')];
     c.attributes = [
       this.attribute('kind', "'contains' | ''", 'public', "''"),
       this.attribute('source', '', 'public', "''"),
@@ -249,7 +308,7 @@ export class M1Catalog extends UcpComponent {
   classModelClass(): ClassModel {
     const c = this.classModel('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';", "import { AttributeModel } from './AttributeModel.js';", "import { MethodModel } from './MethodModel.js';"];
+    c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel')];
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
       this.attribute('language', "'TypeScript' | 'ES2020' | 'Thinglish' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
@@ -258,7 +317,7 @@ export class M1Catalog extends UcpComponent {
       this.attribute('isEntry', '', 'public', 'false'),
       this.attribute('superclass', '', 'public', "''"),
       this.attribute('interfaces', 'string[]', 'public', '[]'),
-      this.attribute('imports', 'string[]', 'public', '[]'),
+      this.attribute('imports', 'ImportModel[]', 'public', '[]'),
       this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
       this.attribute('methods', 'MethodModel[]', 'public', '[]'),
     ];
@@ -269,7 +328,7 @@ export class M1Catalog extends UcpComponent {
   plantUmlServerModelClass(): ClassModel {
     const c = this.classModel('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.imports = [this.import('ItemModel')];
     c.attributes = [
       this.attribute('url', '', 'public', "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'"),
     ];
@@ -280,7 +339,7 @@ export class M1Catalog extends UcpComponent {
   plantUmlServerClass(): ClassModel {
     const c = this.classModel('PlantUmlServer', '303848e9-8a4b-4e13-89f4-9a542f38bbd6');
     c.superclass = 'UcpComponent';
-    c.imports = ["import { Model } from './Model.js';", "import { PlantUmlServerModel } from './PlantUmlServerModel.js';", "import { UcpComponent } from './UcpComponent.js';"];
+    c.imports = [this.import('Model'), this.import('PlantUmlServerModel'), this.import('UcpComponent')];
     c.attributes = [
       this.attribute('alphabet', '', 'private', "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'"),
     ];
@@ -333,7 +392,7 @@ export class M1Catalog extends UcpComponent {
   radicalOopGateClass(): ClassModel {
     const c = this.classModel('RadicalOopGate', '8c23ef7a-99c9-486f-9464-a5a44070abd0');
     c.superclass = 'UcpComponent';
-    c.imports = ["import { UcpComponent } from './UcpComponent.js';"];
+    c.imports = [this.import('UcpComponent')];
     c.methods = [
       this.method('check', [this.parameter('ctor', 'new () => { init(): unknown; isInitialized: boolean }', '')], 'string[]', [
         'const violations = [];',
@@ -354,7 +413,7 @@ export class M1Catalog extends UcpComponent {
   web4MDAModelClass(): ClassModel {
     const c = this.classModel('Web4MDAModel', 'dd2fc912-075e-4ef3-8d58-823c3e3379ef');
     c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.imports = [this.import('ItemModel')];
     c.attributes = [
       this.overridingAttribute('displayName', "'Web4 MDA'"),
       this.overridingAttribute('icon', "'symbol-structure'"),
@@ -370,7 +429,7 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('Web4MDA', '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0');
     c.isEntry = true;
     c.superclass = 'UcpComponent';
-    c.imports = ["import { Model } from './Model.js';", "import { UcpComponent } from './UcpComponent.js';", "import { Web4MDAModel } from './Web4MDAModel.js';"];
+    c.imports = [this.import('Model'), this.import('UcpComponent'), this.import('Web4MDAModel')];
     c.methods = [
       this.method('describe', [], 'string', [
         "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
@@ -388,6 +447,18 @@ export class M1Catalog extends UcpComponent {
     ];
     return c;
   }
+  /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
+  private readonly interfaceNames = ['Displayable', 'Component', 'View'];
+
+  /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
+  private import(name: string, from = `./${name}.js`): ImportModel {
+    const i = new ImportModel();
+    i.name = name;
+    i.from = from;
+    i.isInterface = this.interfaceNames.includes(name);
+    return i;
+  }
+
   /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
   private classModel(name: string, uuid: string): ClassModel {
     const c = new ClassModel();
@@ -425,7 +496,7 @@ export class M1Catalog extends UcpComponent {
     parameters: ParameterModel[],
     returnType: string,
     body: string[],
-    modifiers: { visibility?: 'protected' | 'private'; isStatic?: boolean; isOverride?: boolean; isAsync?: boolean } = {},
+    modifiers: { visibility?: 'protected' | 'private'; isStatic?: boolean; isOverride?: boolean; isAsync?: boolean; isAbstract?: boolean } = {},
   ): MethodModel {
     const m = new MethodModel();
     m.name = name;
@@ -436,10 +507,11 @@ export class M1Catalog extends UcpComponent {
     m.isStatic = modifiers.isStatic === true;
     m.isOverride = modifiers.isOverride === true;
     m.isAsync = modifiers.isAsync === true;
+    m.isAbstract = modifiers.isAbstract === true;
     return m;
   }
 
-  private getter(name: string, returnType: string, body: string[], modifiers: { visibility?: 'protected' | 'private'; isOverride?: boolean } = {}): MethodModel {
+  private getter(name: string, returnType: string, body: string[], modifiers: { visibility?: 'protected' | 'private'; isOverride?: boolean; isAbstract?: boolean } = {}): MethodModel {
     const m = this.method(name, [], returnType, body, modifiers);
     m.isGetter = true;
     return m;

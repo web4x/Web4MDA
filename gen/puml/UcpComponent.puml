@@ -1,6 +1,6 @@
 @startuml
 ' UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
-abstract class UcpComponent implements Displayable {
+abstract class UcpComponent implements Displayable, Component {
   #model: Model = {}
   -initialized = false
   +constructor()

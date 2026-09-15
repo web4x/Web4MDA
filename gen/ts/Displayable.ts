@@ -1,7 +1,17 @@
-export interface Displayable {
-  get name(): string;
-  get displayName(): string;
-  get icon(): string;
-  get badge(): string;
-  get description(): string;
+import { Interface } from './Interface.js';
+
+export abstract class Displayable extends Interface {
+  constructor() {
+    super();
+  }
+
+  abstract get name(): string;
+
+  abstract get displayName(): string;
+
+  abstract get icon(): string;
+
+  abstract get badge(): string;
+
+  abstract get description(): string;
 }

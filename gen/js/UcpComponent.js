@@ -1,3 +1,6 @@
+import { Component } from './Component.js';
+import { Displayable } from './Displayable.js';
+import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
 import { Model } from './Model.js';
 import { TypedModel } from './TypedModel.js';
@@ -6,6 +9,10 @@ export class UcpComponent {
   model = {};
   initialized = false;
   constructor() {}
+
+  static get implements() {
+    return [Displayable, Component];
+  }
 
   init(model = this.defaultModel()) {
     this.model = model;

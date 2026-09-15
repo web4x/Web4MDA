@@ -1,46 +1,47 @@
-# Thinglish — JavaScript extended by convention
+# Thinglish — JavaScript (and TypeScript) extended by convention
 
-*Spec 4 — Tron, 2026-09-15: "JavaScript does not support interfaces. That's why we create a 'new' JavaScript dialect named Thinglish. It's pure JavaScript in execution but we extend the language by convention."*
+*Spec 4 — Tron, 2026-09-15: "JavaScript does not support interfaces. That's why we create a 'new' JavaScript dialect named Thinglish. It's pure JavaScript in execution but we extend the language by convention." — and, the same day: "TS interfaces don't survive the build, so like `Model` we make them abstract classes. This is a convention for Thinglish in TypeScript: we abandon pure interfaces."*
 
-Thinglish is **not** a transpiled language. A Thinglish file is a plain ES module, runs unchanged in Node and in a browser, and passes every ES2020 gate. What Thinglish adds is a set of **conventions** — classes and members with an agreed meaning — that give JavaScript what its grammar lacks. The MDA renders M1 classes into Thinglish through `M2ThinglishClass` (`src/MOF/M2/M2ThinglishClass.ts`) into `gen/thinglish/<Name>.js`.
+Thinglish is **not** a transpiled language. A Thinglish.js file is a plain ES module that runs unchanged in Node and in a browser; a Thinglish.ts file is strict TypeScript that `tsc` compiles to exactly that. What Thinglish adds is a set of **conventions** — classes and members with an agreed meaning — that give the language what its grammar lacks or loses at build time. **`src/` of this repository is written in Thinglish.ts.** The MDA renders every M1 class into both dialects: `M2ThinglishTypescriptClass` → `gen/thinglish.ts/`, `M2ThinglishClass` → `gen/thinglish.js/`.
 
 ## 1. Interfaces
 
-| Concept | TypeScript (`gen/ts/`) | ES2020 (`gen/js/`) | **Thinglish** (`gen/thinglish/`) |
-|---|---|---|---|
-| the interface itself | `export interface Displayable { get displayName(): string; … }` | *no artifact* — the file does not exist | `Displayable.interface.js`: `export class Displayable extends Interface { … }` |
-| implementing it | `class UcpComponent implements Displayable` | dropped | `UcpComponent.class.js`: `static get implements() { return [Displayable]; }` |
-| importing it | `import type { Displayable } from './Displayable.js';` | dropped | `import { Displayable } from './Displayable.interface.js';` — a **value** import, the interface IS a class |
+| Concept | plain TypeScript | plain ES2020 (`gen/js/`) | **Thinglish.ts** (`gen/thinglish.ts/`) | **Thinglish.js** (`gen/thinglish.js/`) |
+|---|---|---|---|---|
+| the interface | `interface Displayable { … }` — erased by the build | *nothing* | `Displayable.interface.ts`: `export abstract class Displayable extends Interface { abstract get displayName(): string; … }` | `Displayable.interface.js`: `export class Displayable extends Interface { get displayName() { throw … } … }` |
+| implementing | `class X implements Displayable` — erased | *nothing* | `X.class.ts`: `implements Displayable` (typed) **and** `static get implements(): Array<typeof Interface> { return [Displayable]; }` (runtime) | `X.class.js`: `static get implements() { return [Displayable]; }` |
+| importing | `import type { Displayable }` | *nothing* | `import { Displayable } from './Displayable.interface.js';` — a **value** import | the same line, verbatim |
 
-**Convention 1 — the marker.** `Interface` (`src/Interface.ts`) is an empty class: `export class Interface { constructor() {} }`. It does nothing; it marks. It is a catalogued M1 class like any other, so it exists in every language and every generated `Interface.js` is the same marker.
+**Convention 1 — the marker.** `Interface` (`src/Interface.ts`) is an empty *abstract* class: `export abstract class Interface { constructor() {} }`. It does nothing; it marks. `typeof Interface` is therefore the type of every interface class, which is what `implements` returns. It is a catalogued M1 class, so it exists in every language.
 
-**Convention 2 — an interface is a class that `extends Interface`.** Its members are declared as real members whose bodies **throw** (`throw new Error('Displayable.displayName: interface member')`): an interface is a shape, never an object — if one is ever instantiated and used, it says so loudly instead of returning `undefined`. Interface inheritance is ordinary `extends` between interface classes; the root of every interface chain is `Interface`.
+**Convention 2 — an interface is an abstract class that `extends Interface`.** In TypeScript its members are `abstract` (signatures, no bodies). Because it is a class, it **survives the build**: `tsc` emits `class Displayable extends Interface { constructor() { super(); } }` — the members vanish (that is what plain ES2020 renders), which is why Thinglish.js renders them as members that **throw** (`throw new Error('Displayable.displayName: interface member')`): an interface is a shape, never an object — if one is ever instantiated and used, it says so loudly instead of returning `undefined`. Interface inheritance is ordinary `extends` between interface classes; the root of every interface chain is `Interface`. A class implements an abstract class the same way it implements an interface (`implements Displayable` type-checks against its public shape).
 
-**Convention 3 — `implements` is a static getter.** A class declares what it implements with
+**Convention 3 — `implements` is a static getter.** A class declares what it implements with `static get implements()` returning an array of Interface classes (values, hence the value import). In Thinglish.ts it is typed `Array<typeof Interface>` and the header keeps `implements A, B` so `tsc` checks the shape; in Thinglish.js only the getter remains. It is inherited like any static member: `Web4MDA.implements` is `[Displayable, Component]` because `Web4MDA extends UcpComponent`. A class that implements nothing has no getter. **The getter is generated from the model's `interfaces[]`, never hand-listed twice**: `ClassModel.interfaces` drives the header clause *and* the getter, in every JS-family language.
 
-```js
-static get implements() {
-  return [Displayable];
-}
-```
+**Convention 4 — one type per file, named by its kind (Tron).** A class is `<Name>.class.ts` / `.class.js`, an interface is `<Name>.interface.ts` / `.interface.js`; never two types in one file. Imports follow (`./Model.class.js`, `./Displayable.interface.js`); NodeNext resolves `./X.class.js` to `X.class.ts`, so a Thinglish.ts file and its Thinglish.js file carry the *same* import lines. The renderer knows the kind of an imported name from the model: imports are `ImportModel`s (`name`, `from`, `isInterface`), resolved by `M1Catalog.import()`.
 
-returning an array of Interface classes (values, hence the import). It is inherited like any static member: `Web4MDA.implements` is `[Displayable]` because `Web4MDA extends UcpComponent`. A class that implements nothing has no getter. This is the one place the convention is *introspectable at runtime* — `Object.getPrototypeOf(X) === Interface` tells you X is an interface; `Y.implements.includes(X)` tells you Y claims it.
+## 2. The interfaces of this repository
 
-## 2. What Thinglish does NOT change
+| Interface | Members | Implemented by |
+|---|---|---|
+| `Displayable` | `name`, `displayName`, `icon`, `badge`, `description` (getters) | `UcpComponent` (from its `ItemModel`; `name` defaults to the class name, `displayName` to `name`) |
+| `Component` | `init(model: Model): this`, `isInitialized` — the radical-oop §3 contract | `UcpComponent` |
+| `View` | marker — members arrive with the first view class | — |
 
-Everything else is ES2020 as rendered by `M2ES2020Class`, which `M2ThinglishClass` extends: no types, no `private`/`protected`/`abstract`/`override`/`readonly`, bodies verbatim. The language's `directory` is `thinglish`, so it lives beside `gen/js/` without colliding.
+## 3. What Thinglish does NOT change
 
-**Convention 4 — one type per file, named by its kind (Tron).** A class is `<Name>.class.js`, an interface is `<Name>.interface.js`; never two types in one file. Imports follow: `import { Model } from './Model.class.js'`, `import { Displayable } from './Displayable.interface.js'`. The renderer knows which is which from the TypeScript source: under `verbatimModuleSyntax` an interface can only be imported `import type`, so a type-only import maps to `.interface.js` and a value import to `.class.js` (`M2ThinglishClass.importLines`, `extensionOf`).
+Thinglish.ts is `M2TypescriptClass` (types, visibility, `abstract`, `override`, `async`) plus conventions 1–4; Thinglish.js is `M2ES2020Class` (no types, bodies verbatim) plus conventions 1–4. Directories `thinglish.ts` / `thinglish.js` sit beside `ts` / `js` in `gen/`.
 
-## 3. Gates (`test/MOF/M2/M2ThinglishClass.test.ts`, all executed against generated files)
+## 4. Gates (`test/MOF/M2/M2ThinglishClass.test.ts`, executed against generated files)
 
-1. `M2ThinglishClass` has the §3 shape, creates itself through `M3Class`, `language` = `Thinglish`, `directory` = `thinglish`, `extensionOf` = `class.js` / `interface.js` by kind.
-2. Thinglish renders **every** catalogued class, interfaces included, where ES2020 renders one class fewer.
-3. `Displayable.interface.js` imports `Interface` from `./Interface.class.js`, `extends Interface`, its members throw with the agreed message; loaded as a module, `Object.getPrototypeOf(Displayable) === Interface`, an instance `instanceof Interface`, and `Interface.prototype` owns only `constructor`.
-4. `UcpComponent.class.js` carries the value imports (`./Displayable.interface.js`, `./ItemModel.class.js`, none ending in bare `.js`) and the exact `static get implements()` block; loaded, `UcpComponent.implements` deep-equals `[Displayable]`, every element's prototype is `Interface`, and `Web4MDA.implements` inherits it.
-5. `Model.class.js` has no `implements`; `Web4MDA` loaded from Thinglish behaves exactly as from ES2020 (`describe()`, `name`, `displayName`).
-6. Failable: a seeded second interface appears in the rendered `implements` array.
+1. Both dialects have the §3 shape, create themselves through `M3Class`, `language` = `Thinglish`, `directory` = `thinglish.js` / `thinglish.ts`, `extensionOf` by kind; the catalog's `interfaceClasses()` are exactly `Displayable`, `Component`, `View`, all abstract and extending `Interface`.
+2. `src/` obeys the convention: no `export interface` anywhere; each interface file is `export abstract class X extends Interface`.
+3. Thinglish.js: `Displayable.interface.js` imports `./Interface.class.js`, its members throw with the agreed message, no `interface`/`implements`/`abstract` keyword in code; loaded, `Object.getPrototypeOf(Displayable) === Interface`, `Interface.prototype` owns only `constructor`.
+4. Thinglish.js: `UcpComponent.class.js` carries kind-named value imports (none ending in bare `.js`) and the exact getter; loaded, `UcpComponent.implements` deep-equals `[Displayable, Component]`, each element's prototype is `Interface`, `Web4MDA.implements` inherits it; `Model.class.js` has no getter; `Web4MDA` behaves as in ES2020.
+5. Thinglish.ts: `.class.ts` / `.interface.ts` files keep `abstract` members and the typed getter — and the whole `gen/thinglish.ts/` **type-checks under this repository's strict `tsconfig`** (`tsc --noEmit`, run by the test).
+6. Plain ES2020 renders an interface as its abstract class *without* members; Thinglish keeps them.
+7. Failable: a seeded interface appears in the getter (.js) and the `implements` clause (.ts).
 
-## 4. Lineage
+## 5. Lineage
 
-Thinglish is the Web4x / ONCE ("Thing" + English) convention layer: things are classes, and what a language will not say, a convention says. The MDA makes the convention *generated*, never hand-written.
+Thinglish is the Web4x / ONCE ("Thing" + English) convention layer: things are classes, and what a language will not say — or will not keep — a convention says. The MDA makes the convention *generated*, never hand-written twice.

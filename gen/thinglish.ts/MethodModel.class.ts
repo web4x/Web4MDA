@@ -1,0 +1,17 @@
+import { ItemModel } from './ItemModel.class.js';
+import { ParameterModel } from './ParameterModel.class.js';
+
+export class MethodModel extends ItemModel {
+  parameters: ParameterModel[] = [];
+  returnType = '';
+  body: string[] = [];
+  visibility: 'public' | 'protected' | 'private' = 'public';
+  isStatic = false;
+  isOverride = false;
+  isAbstract = false;
+  isAsync = false;
+  isGetter = false;
+  constructor() {
+    super();
+  }
+}

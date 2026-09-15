@@ -1,3 +1,3 @@
-export class Interface {
+export abstract class Interface {
   constructor() {}
 }

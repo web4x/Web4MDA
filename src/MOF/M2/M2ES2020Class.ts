@@ -1,6 +1,7 @@
 import { Model } from '../../Model.js';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
+import { ImportModel } from '../../ImportModel.js';
 import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
@@ -67,15 +68,14 @@ export class M2ES2020Class extends UcpComponent {
 
   /** Renders an M1 class model as source in this metaclass's language. */
   sourceOf(c: ClassModel): string {
-    if (c.isInterface) return this.interfaceSource(c);
     const lines: string[] = this.importLines(c);
     if (lines.length > 0) lines.push('');
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push(...this.constructorLines(c));
-    for (const m of c.methods) {
+    for (const m of c.methods.filter((m) => this.renders(m))) {
       lines.push('');
-      lines.push(...this.methodLines(m));
+      lines.push(...this.methodLines(m, c));
     }
     lines.push('}');
     if (c.isEntry) {
@@ -93,14 +93,28 @@ export class M2ES2020Class extends UcpComponent {
     return c;
   }
 
-  /** ES2020 has no interfaces: no artifact. A language with them overrides this. */
-  protected interfaceSource(_c: ClassModel): string {
-    return '';
+  protected importLines(c: ClassModel): string[] {
+    return c.imports.map((i) => this.importLine(i));
   }
 
-  /** ES2020 keeps only value imports; `import type` lines are TypeScript-only. */
-  protected importLines(c: ClassModel): string[] {
-    return c.imports.filter((l) => !l.startsWith('import type '));
+  /** `import { X } from './X.js';` — a dialect that files kinds apart rewrites the specifier. */
+  importLine(i: ImportModel): string {
+    return `import { ${i.name} } from '${i.from}';`;
+  }
+
+  /** ES2020 has no abstract members: they do not survive the build, so they are not rendered. */
+  protected renders(m: MethodModel): boolean {
+    return !m.isAbstract;
+  }
+
+  /** `static get implements() { return [A, B]; }` — Thinglish convention, rendered by the whole JS family. */
+  protected implementsLines(c: ClassModel): string[] {
+    if (c.interfaces.length === 0) return [];
+    return ['', `  static get implements()${this.implementsReturnType()} {`, `    return [${c.interfaces.join(', ')}];`, '  }'];
+  }
+
+  protected implementsReturnType(): string {
+    return '';
   }
 
   protected classHeader(c: ClassModel): string {
@@ -112,10 +126,11 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   protected constructorLines(c: ClassModel): string[] {
-    return c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
+    const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
+    return [...ctor, ...this.implementsLines(c)];
   }
 
-  protected methodLines(m: MethodModel): string[] {
+  protected methodLines(m: MethodModel, _c: ClassModel): string[] {
     const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${this.overrideText(m)}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
     const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
     return [`  ${prefix}${m.name}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${l}`), '  }'];

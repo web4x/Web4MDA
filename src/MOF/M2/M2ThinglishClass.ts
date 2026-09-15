@@ -1,12 +1,14 @@
 import { ClassModel } from '../../ClassModel.js';
+import { ImportModel } from '../../ImportModel.js';
+import { MethodModel } from '../../MethodModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 
 /**
- * M2 — the Thinglish class concept (Tron, spec/thinglish.md): pure JavaScript in execution, extended by
- * CONVENTION. An interface is a class that `extends Interface`; `implements` is a static getter returning
- * the Interface classes; `import type` becomes a value import because the interface IS a class.
- * One type per file, named by kind: `gen/thinglish/X.class.js`, `gen/thinglish/X.interface.js`. An instance of M3Class.
+ * M2 — the Thinglish.js class concept (Tron, spec/thinglish.md): pure JavaScript in execution, extended by
+ * CONVENTION. An interface is an abstract class that `extends Interface` — here its abstract members become
+ * members that THROW; `implements` is the static getter every JS-family language renders. One type per
+ * file, named by kind: `gen/thinglish.js/X.class.js`, `gen/thinglish.js/X.interface.js`. An instance of M3Class.
  */
 export class M2ThinglishClass extends M2ES2020Class {
   constructor() {
@@ -19,7 +21,7 @@ export class M2ThinglishClass extends M2ES2020Class {
   }
 
   override get directory(): string {
-    return 'thinglish';
+    return 'thinglish.js';
   }
 
   /** One type per file, named by its kind (Tron): `X.class.js`, `X.interface.js`. */
@@ -27,37 +29,19 @@ export class M2ThinglishClass extends M2ES2020Class {
     return c.isInterface ? 'interface.js' : 'class.js';
   }
 
-  /** `export class X extends Interface { … }` — members throw: an interface is a shape, never an object. */
-  protected override interfaceSource(c: ClassModel): string {
-    const lines: string[] = [...this.importLines(c), "import { Interface } from './Interface.class.js';", ''];
-    lines.push(`export class ${c.name} extends ${c.superclass === '' ? 'Interface' : c.superclass} {`);
-    lines.push('  constructor() {', '    super();', '  }');
-    for (const m of c.methods) {
-      lines.push('');
-      lines.push(`  ${this.signature(m)} {`, `    throw new Error('${c.name}.${m.name}: interface member');`, '  }');
-    }
-    lines.push('}');
-    return lines.join('\n') + '\n';
+  /** Imports point at the kind-named files: `./X.interface.js` for an interface, `./X.class.js` for a class. */
+  override importLine(i: ImportModel): string {
+    return `import { ${i.name} } from '${i.from.replace(/\.js$/, i.isInterface ? '.interface.js' : '.class.js')}';`;
   }
 
-  /**
-   * Imports point at the kind-named files. TypeScript (verbatimModuleSyntax) can only import an interface
-   * type-only, so `import type { X } from './X.js'` → `import { X } from './X.interface.js'` (a value import:
-   * the interface IS a class here) and `import { X } from './X.js'` → `import { X } from './X.class.js'`.
-   */
-  protected override importLines(c: ClassModel): string[] {
-    return c.imports.map((l) =>
-      l.startsWith('import type ')
-        ? l.replace(/^import type /, 'import ').replace(/\.js';$/, ".interface.js';")
-        : l.replace(/\.js';$/, ".class.js';"),
-    );
+  /** An abstract member is rendered — as a member that throws: an interface is a shape, never an object. */
+  protected override renders(_m: MethodModel): boolean {
+    return true;
   }
 
-  /** After the constructor: `static get implements() { return [A, B]; }` when the class implements anything. */
-  protected override constructorLines(c: ClassModel): string[] {
-    const lines = super.constructorLines(c);
-    if (c.interfaces.length === 0) return lines;
-    return [...lines, '', '  static get implements() {', `    return [${c.interfaces.join(', ')}];`, '  }'];
+  protected override methodLines(m: MethodModel, c: ClassModel): string[] {
+    if (!m.isAbstract) return super.methodLines(m, c);
+    return [`  ${this.signature(m)} {`, `    throw new Error('${c.name}.${m.name}: interface member');`, '  }'];
   }
 
   protected override defaultModel(): ClassModel {

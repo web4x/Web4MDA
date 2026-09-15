@@ -8,7 +8,7 @@ class ClassModel extends ItemModel {
   +isEntry = false
   +superclass = ''
   +interfaces: string[] = []
-  +imports: string[] = []
+  +imports: ImportModel[] = []
   +attributes: AttributeModel[] = []
   +methods: MethodModel[] = []
   +constructor()

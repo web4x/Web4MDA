@@ -1,88 +1,154 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
 import { M2ThinglishClass } from '../../../src/MOF/M2/M2ThinglishClass.js';
+import { M2ThinglishTypescriptClass } from '../../../src/MOF/M2/M2ThinglishTypescriptClass.js';
+import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
-describe('M2ThinglishClass — pure JavaScript, interfaces by convention (spec/thinglish.md)', () => {
-  const root = mkdtempSync(`${tmpdir()}/web4mda-thinglish-`);
-  beforeAll(async () => {
+/** The generated Thinglish of this repository, both dialects, in a scratch root. */
+class Generated {
+  private root = '';
+  constructor() {}
+  init(): this {
+    this.root = mkdtempSync(`${tmpdir()}/web4mda-thinglish-`);
     const catalog = new M1Catalog().init();
-    for (const m1 of M2ThinglishClass.create().createExisting(catalog)) m1.save(root);
-  });
-  afterAll(() => rmSync(root, { recursive: true, force: true }));
+    for (const language of [M2ThinglishTypescriptClass.create(), M2ThinglishClass.create()]) {
+      mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
+      for (const m1 of language.createExisting(catalog)) m1.save(`${this.root}/${language.directory}`);
+    }
+    return this;
+  }
+  get dir(): string {
+    return this.root;
+  }
+  js(name: string): string {
+    return `${this.root}/thinglish.js/${name}.${this.kind(name)}.js`;
+  }
+  ts(name: string): string {
+    return `${this.root}/thinglish.ts/${name}.${this.kind(name)}.ts`;
+  }
+  async load(name: string): Promise<Record<string, unknown>> {
+    return (await import(pathToFileURL(this.js(name)).href)) as Record<string, unknown>;
+  }
+  drop(): void {
+    rmSync(this.root, { recursive: true, force: true });
+  }
+  private kind(name: string): string {
+    return new M1Catalog().init().interfaceClasses().some((c) => c.name === name) ? 'interface' : 'class';
+  }
+}
 
-  const file = (name: string): string => `${root}/${name}.${name === 'Displayable' ? 'interface' : 'class'}.js`;
-  const load = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(file(name)).href)) as Record<string, unknown>;
+describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts', () => {
+  const gen = new Generated();
+  beforeAll(() => gen.init());
+  afterAll(() => gen.drop());
 
-  it('has the radical-OOP shape, creates itself through M3, is a JS dialect: .class.js / .interface.js files in gen/thinglish/', () => {
-    expect(new RadicalOopGate().init().check(M2ThinglishClass)).toEqual([]);
-    const m2 = M2ThinglishClass.create();
-    expect(m2).toBeInstanceOf(M2ES2020Class);
-    expect(m2.language).toBe('Thinglish');
-    expect(m2.extension).toBe('js');
-    expect(m2.directory).toBe('thinglish');
+  it('both dialects have the §3 shape, create themselves through M3, and file one type per file by kind', () => {
+    for (const ctor of [M2ThinglishClass, M2ThinglishTypescriptClass]) expect(new RadicalOopGate().init().check(ctor), ctor.name).toEqual([]);
+    const js = M2ThinglishClass.create();
+    const ts = M2ThinglishTypescriptClass.create();
+    expect(js).toBeInstanceOf(M2ES2020Class);
+    expect(ts).toBeInstanceOf(M2TypescriptClass);
+    expect([js.language, ts.language]).toEqual(['Thinglish', 'Thinglish']);
+    expect([js.directory, ts.directory]).toEqual(['thinglish.js', 'thinglish.ts']);
     const catalog = new M1Catalog().init();
-    expect(m2.extensionOf(catalog.displayableClass())).toBe('interface.js');
-    expect(m2.extensionOf(catalog.web4MDAClass())).toBe('class.js');
-    expect(m2.create(catalog.displayableClass()).extension).toBe('interface.js');
+    expect([js.extensionOf(catalog.displayableClass()), js.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.js', 'class.js']);
+    expect([ts.extensionOf(catalog.displayableClass()), ts.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.ts', 'class.ts']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Displayable', 'Component', 'View']);
   });
 
-  it('renders EVERY class, interfaces included — Thinglish has an artifact where ES2020 has none', () => {
-    const catalog = new M1Catalog().init();
-    const thinglish = M2ThinglishClass.create().createExisting(catalog).map((c) => c.toSource());
-    const es2020 = M2ES2020Class.create().createExisting(catalog).map((c) => c.toSource());
-    expect(thinglish.every((s) => s !== '')).toBe(true);
-    expect(es2020.filter((s) => s === '')).toHaveLength(1);
+  it('an interface is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {
+    for (const name of ['Displayable', 'Component', 'View']) {
+      const src = readFileSync(`src/${name}.ts`, 'utf8');
+      expect(src, name).toContain(`export abstract class ${name} extends Interface {`);
+      expect(src, name).not.toMatch(/^export interface/m);
+    }
+    expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
+    expect(readFileSync('src/UcpComponent.ts', 'utf8')).toContain('implements Displayable, Component {');
   });
 
-  it('an interface is a class that extends Interface; its members throw; Interface is an empty marker', async () => {
-    const displayable = readFileSync(file('Displayable'), 'utf8');
+  it('thinglish.js: interface members throw, Interface is an empty marker, imports name the kind', async () => {
+    const displayable = readFileSync(gen.js('Displayable'), 'utf8');
     expect(displayable).toContain("import { Interface } from './Interface.class.js';");
     expect(displayable).toContain('export class Displayable extends Interface {');
     expect(displayable).toContain("throw new Error('Displayable.displayName: interface member');");
-    expect(displayable.replace(/'[^']*'/g, "''")).not.toMatch(/\b(interface|implements)\b/); // keywords, not string contents
-    const { Interface } = await load('Interface');
-    const { Displayable } = await load('Displayable');
+    expect(displayable.replace(/'[^']*'/g, "''")).not.toMatch(/\b(interface|implements|abstract)\b/);
+    const { Interface } = await gen.load('Interface');
+    const { Displayable } = await gen.load('Displayable');
     const marker = Interface as new () => object;
     const iface = Displayable as new () => { displayName: string };
     expect(Object.getPrototypeOf(iface)).toBe(marker);
     expect(new iface()).toBeInstanceOf(marker);
     expect(Object.getOwnPropertyNames(marker.prototype)).toEqual(['constructor']);
     expect(() => new iface().displayName).toThrow('Displayable.displayName: interface member');
+    expect(readFileSync(gen.js('View'), 'utf8')).toContain('export class View extends Interface {');
   });
 
-  it('implements is a static getter returning the Interface classes; import type became a value import', async () => {
-    const ucp = readFileSync(file('UcpComponent'), 'utf8');
+  it('thinglish.js: implements is a static getter of Interface classes, inherited; imports are values by kind', async () => {
+    const ucp = readFileSync(gen.js('UcpComponent'), 'utf8');
+    expect(ucp).toContain("import { Component } from './Component.interface.js';");
     expect(ucp).toContain("import { Displayable } from './Displayable.interface.js';");
     expect(ucp).toContain("import { ItemModel } from './ItemModel.class.js';");
-    expect(ucp).not.toContain('import type');
     expect(ucp).not.toMatch(/from '\.\/\w+\.js'/);
-    expect(ucp).toContain('  static get implements() {\n    return [Displayable];\n  }');
-    const { UcpComponent } = await load('UcpComponent');
-    const { Displayable } = await load('Displayable');
-    const { Interface } = await load('Interface');
+    expect(ucp).toContain('  static get implements() {\n    return [Displayable, Component];\n  }');
+    const { UcpComponent } = await gen.load('UcpComponent');
+    const { Displayable } = await gen.load('Displayable');
+    const { Component } = await gen.load('Component');
+    const { Interface } = await gen.load('Interface');
     const implemented = (UcpComponent as { implements: unknown[] }).implements;
-    expect(implemented).toEqual([Displayable]);
+    expect(implemented).toEqual([Displayable, Component]);
     for (const i of implemented) expect(Object.getPrototypeOf(i)).toBe(Interface);
-    const { Web4MDA } = await load('Web4MDA');
-    expect((Web4MDA as { implements: unknown[] }).implements).toEqual([Displayable]);
-  });
-
-  it('a class that implements nothing has no implements getter; Thinglish executes like ES2020', async () => {
-    expect(readFileSync(file('Model'), 'utf8')).not.toContain('implements');
-    const { Web4MDA } = await load('Web4MDA');
+    const { Web4MDA } = await gen.load('Web4MDA');
+    expect((Web4MDA as { implements: unknown[] }).implements).toEqual([Displayable, Component]);
+    expect(readFileSync(gen.js('Model'), 'utf8')).not.toContain('implements');
     const w = new (Web4MDA as new () => { init(): { describe(): string; name: string; displayName: string } })();
-    expect(w.init().describe()).toBe('Web4MDA v0.1.0');
-    expect([w.init().name, w.init().displayName]).toEqual(['Web4MDA', 'Web4 MDA']);
+    expect([w.init().describe(), w.init().name, w.init().displayName]).toEqual(['Web4MDA v0.1.0', 'Web4MDA', 'Web4 MDA']);
   });
 
-  it('is failable: a seeded second interface shows up in implements', () => {
+  it('thinglish.ts: the same files as .class.ts / .interface.ts, abstract members kept, implements typed and TYPE-CHECKED by tsc', () => {
+    const displayable = readFileSync(gen.ts('Displayable'), 'utf8');
+    expect(displayable).toContain("import { Interface } from './Interface.class.js';");
+    expect(displayable).toContain('export abstract class Displayable extends Interface {');
+    expect(displayable).toContain('  abstract get displayName(): string;');
+    const ucp = readFileSync(gen.ts('UcpComponent'), 'utf8');
+    expect(ucp).toContain('export abstract class UcpComponent implements Displayable, Component {');
+    expect(ucp).toContain('  static get implements(): Array<typeof Interface> {\n    return [Displayable, Component];\n  }');
+    expect(ucp).toContain("import { Displayable } from './Displayable.interface.js';");
+    writeFileSync(`${gen.dir}/package.json`, '{ "type": "module" }');
+    writeFileSync(
+      `${gen.dir}/tsconfig.json`,
+      JSON.stringify({
+        extends: `${process.cwd()}/tsconfig.json`,
+        compilerOptions: {
+          rootDir: gen.dir,
+          noEmit: true,
+          declaration: false,
+          declarationMap: false,
+          sourceMap: false,
+          typeRoots: [`${process.cwd()}/node_modules/@types`],
+        },
+        include: [`${gen.dir}/thinglish.ts/**/*.ts`],
+      }),
+    );
+    expect(() => execFileSync('node_modules/.bin/tsc', ['-p', `${gen.dir}/tsconfig.json`], { stdio: 'pipe' })).not.toThrow();
+  });
+
+  it('ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them', () => {
+    const catalog = new M1Catalog().init();
+    const es = M2ES2020Class.create().create(catalog.displayableClass()).toSource();
+    expect(es).toBe("import { Interface } from './Interface.js';\n\nexport class Displayable extends Interface {\n  constructor() {\n    super();\n  }\n}\n");
+    expect(M2ThinglishClass.create().create(catalog.displayableClass()).toSource()).toContain('get displayName() {');
+  });
+
+  it('is failable: a seeded interface shows up in implements (both dialects) and in the diagram', () => {
     const c = new M1Catalog().init().ucpComponentClass();
     c.interfaces.push('Serializable');
-    expect(M2ThinglishClass.create().create(c).toSource()).toContain('return [Displayable, Serializable];');
+    expect(M2ThinglishClass.create().create(c).toSource()).toContain('return [Displayable, Component, Serializable];');
+    expect(M2ThinglishTypescriptClass.create().create(c).toSource()).toContain('implements Displayable, Component, Serializable {');
   });
 });

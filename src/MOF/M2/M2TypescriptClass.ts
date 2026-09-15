@@ -37,19 +37,18 @@ export class M2TypescriptClass extends M2ES2020Class {
     return `export ${abstract}class ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented} {`;
   }
 
-  /** `export interface X { get a(): T; b(p: P): R; }` — members are signatures, no constructor, no bodies. */
-  protected override interfaceSource(c: ClassModel): string {
-    const lines: string[] = this.importLines(c);
-    if (lines.length > 0) lines.push('');
-    lines.push(`export interface ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`} {`);
-    for (const m of c.methods) lines.push(`  ${this.signature(m)};`);
-    lines.push('}');
-    return lines.join('\n') + '\n';
+  /** TypeScript renders an abstract member as its signature: `abstract get a(): T;` */
+  protected override renders(_m: MethodModel): boolean {
+    return true;
   }
 
-  /** TypeScript keeps `import type` lines (verbatimModuleSyntax). */
-  protected override importLines(c: ClassModel): string[] {
-    return [...c.imports];
+  protected override methodLines(m: MethodModel, c: ClassModel): string[] {
+    if (!m.isAbstract) return super.methodLines(m, c);
+    return [`  ${this.visibilityText(m)}abstract ${this.signature(m)};`];
+  }
+
+  protected override implementsReturnType(): string {
+    return ': Array<typeof Interface>';
   }
 
   protected override attributeLine(a: AttributeModel): string {

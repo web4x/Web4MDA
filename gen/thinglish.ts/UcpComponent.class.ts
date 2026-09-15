@@ -1,54 +1,56 @@
+import { Component } from './Component.interface.js';
 import { Displayable } from './Displayable.interface.js';
+import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
 import { Model } from './Model.class.js';
 import { TypedModel } from './TypedModel.class.js';
 
-export class UcpComponent {
-  model = {};
-  initialized = false;
+export abstract class UcpComponent implements Displayable, Component {
+  protected model: Model = {};
+  private initialized = false;
   constructor() {}
 
-  static get implements() {
-    return [Displayable];
+  static get implements(): Array<typeof Interface> {
+    return [Displayable, Component];
   }
 
-  init(model = this.defaultModel()) {
+  init(model: Model = this.defaultModel()): this {
     this.model = model;
     this.initialized = true;
     return this;
   }
 
-  get isInitialized() {
+  get isInitialized(): boolean {
     return this.initialized;
   }
 
-  get name() {
+  get name(): string {
     const name = this.model instanceof TypedModel ? this.model.name : '';
     return name === '' ? this.constructor.name : name;
   }
 
-  get displayName() {
+  get displayName(): string {
     const displayName = this.display('displayName');
     return displayName === '' ? this.name : displayName;
   }
 
-  get icon() {
+  get icon(): string {
     return this.display('icon');
   }
 
-  get badge() {
+  get badge(): string {
     return this.display('badge');
   }
 
-  get description() {
+  get description(): string {
     return this.display('description');
   }
 
-  defaultModel() {
+  protected defaultModel(): Model {
     return {};
   }
 
-  display(field) {
+  private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {
     return this.model instanceof ItemModel ? this.model[field] : '';
   }
 }

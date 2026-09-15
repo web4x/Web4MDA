@@ -14,7 +14,7 @@ describe('M2MermaidClass', () => {
   it('renders every existing M1 class as a Mermaid classDiagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2MermaidClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const mmd = m1.toSource();
       expect(mmd, m1.name).toMatch(/^classDiagram\n/);
@@ -35,9 +35,11 @@ describe('M2MermaidClass', () => {
     expect(ucp).toContain('    +isInitialized boolean');
     expect(ucp).toContain('    #defaultModel() Model');
     expect(ucp).toContain('  Displayable <|.. UcpComponent');
+    expect(ucp).toContain('  Component <|.. UcpComponent');
     const displayable = m2.create(catalog.displayableClass()).toSource();
     expect(displayable).toContain('    <<interface>>');
-    expect(displayable).toContain('    +displayName string');
+    expect(displayable).toContain('    +displayName* string');
+    expect(displayable).toContain('  Interface <|-- Displayable');
     expect(displayable).not.toContain('constructor');
     const web4mda = m2.create(catalog.web4MDAClass()).toSource();
     expect(web4mda).toContain('  UcpComponent <|-- Web4MDA');

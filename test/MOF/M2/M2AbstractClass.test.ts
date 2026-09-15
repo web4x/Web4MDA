@@ -10,9 +10,9 @@ describe('M2AbstractClass', () => {
     expect(new RadicalOopGate().init().check(M2AbstractClass)).toEqual([]);
   });
 
-  it('creates the existing abstract M1 classes: Model, TypedModel, ItemModel, UcpComponent', () => {
+  it('creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent', () => {
     const m1s = new M2AbstractClass().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'UcpComponent']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'UcpComponent']);
     const source = m1s[0]?.toSource() ?? '';
     expect(source).toBe('export abstract class Model {\n  constructor() {}\n}\n');
     expect(readFileSync('src/Model.ts', 'utf8')).toContain(source.trimEnd());

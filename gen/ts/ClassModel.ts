@@ -1,5 +1,6 @@
 import { ItemModel } from './ItemModel.js';
 import { AttributeModel } from './AttributeModel.js';
+import { ImportModel } from './ImportModel.js';
 import { MethodModel } from './MethodModel.js';
 
 export class ClassModel extends ItemModel {
@@ -10,7 +11,7 @@ export class ClassModel extends ItemModel {
   isEntry = false;
   superclass = '';
   interfaces: string[] = [];
-  imports: string[] = [];
+  imports: ImportModel[] = [];
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];
   constructor() {
