@@ -91,7 +91,7 @@ export class M2OoshClass extends M2ES2020Class {
       const header = line.match(/^([A-Za-z0-9_.]+)\(\)(.*)$/);
       if (header !== null) {
         seenFunction = true;
-        const parsed = this.parseFunction(name, lines, i, header[1] ?? '', header[2] ?? '');
+        const parsed = this.parseFunction(name, c.uuid, lines, i, header[1] ?? '', header[2] ?? '');
         c.methods.push(parsed.method);
         i = parsed.next;
         continue;
@@ -137,7 +137,7 @@ export class M2OoshClass extends M2ES2020Class {
     return i;
   }
 
-  private parseFunction(script: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number } {
+  private parseFunction(script: string, classUuid: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number } {
     const m = new MethodModel();
     let name = fullName;
     if (name.startsWith('private.')) {
@@ -146,11 +146,13 @@ export class M2OoshClass extends M2ES2020Class {
     }
     const prefix = `${script}.`;
     m.name = name.startsWith(prefix) ? name.slice(prefix.length) : name;
+    m.uuid = this.memberUuid(classUuid, m.name); // deterministic (option C): identity-stable round-trip, no crypto.randomUUID
 
     const braceOnHeader = rest.includes('{');
     const doc = (braceOnHeader ? rest.slice(0, rest.indexOf('{')) : rest).trim();
     const parsedDoc = this.parseDoc(doc);
     m.parameters = parsedDoc.parameters;
+    for (const p of m.parameters) p.uuid = this.memberUuid(m.uuid, p.name); // deterministic param uuids
     m.description = parsedDoc.description;
 
     const braceStart = braceOnHeader ? start : this.findBrace(lines, start + 1);
@@ -220,11 +222,25 @@ export class M2OoshClass extends M2ES2020Class {
     return { body, next: lines.length };
   }
 
-  /** A deterministic v4-shaped uuid from the script name (stable across runs; passes the uuid gate). */
-  private stableUuid(name: string): string {
-    const h = createHash('sha1').update(`oosh:${name}`).digest('hex');
+  /** A deterministic v4-shaped uuid from a seed (stable across runs; passes the uuid gate). */
+  private hashUuid(seed: string): string {
+    const h = createHash('sha1').update(seed).digest('hex');
     const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);
     return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+  }
+
+  /** The class uuid of an imported OOSH object (deterministic from its name; only this reaches the output header). */
+  private stableUuid(name: string): string {
+    return this.hashUuid(`oosh:${name}`);
+  }
+
+  /**
+   * The deterministic uuid of a member (method/param) owned by `ownerUuid` (option C): imported OOSH has no
+   * minted member uuids, so we DERIVE them from owner + name — identity-stable across parses, no crypto.randomUUID.
+   * The determinism gate asserts `member.uuid === lang.memberUuid(ownerUuid, member.name)` against THIS function.
+   */
+  memberUuid(ownerUuid: string, memberName: string): string {
+    return this.hashUuid(`${ownerUuid}:${memberName}`);
   }
 
   protected override defaultModel(): ClassModel {
