@@ -28,7 +28,7 @@ export class M2ES2020Class extends UcpComponent {
     return new M3Class().init().instantiate(M2ES2020Class);
   }
 
-  get language(): ClassModel['language'] {
+  get language(): string {
     return this.model instanceof ClassModel ? this.model.language : '';
   }
 

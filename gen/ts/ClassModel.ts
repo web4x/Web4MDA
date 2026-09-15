@@ -6,7 +6,7 @@ import { RelationshipModel } from './RelationshipModel.js';
 
 export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
-  language: 'TypeScript' | 'ES2020' | 'Thinglish' | 'OOSH' | 'PlantUML' | 'Mermaid' | '' = '';
+  language = '';
   isAbstract = false;
   isInterface = false;
   isEntry = false;

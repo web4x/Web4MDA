@@ -364,7 +364,7 @@ export class M1Catalog extends UcpComponent {
     c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel'), this.import('RelationshipModel')];
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
-      this.attribute('language', "'TypeScript' | 'ES2020' | 'Thinglish' | 'OOSH' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
+      this.attribute('language', '', 'public', "''"),
       this.attribute('isAbstract', '', 'public', 'false'),
       this.attribute('isInterface', '', 'public', 'false'),
       this.attribute('isEntry', '', 'public', 'false'),
