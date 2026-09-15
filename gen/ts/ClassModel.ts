@@ -1,8 +1,8 @@
-import { TypedModel } from './TypedModel.js';
+import { ItemModel } from './ItemModel.js';
 import { AttributeModel } from './AttributeModel.js';
 import { MethodModel } from './MethodModel.js';
 
-export class ClassModel extends TypedModel {
+export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
   language: 'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' = '';
   isAbstract = false;

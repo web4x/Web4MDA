@@ -1,6 +1,6 @@
 @startuml
 ' ParameterModel — M1 class dbbdd6f9-e429-4095-a8d6-1a86f42b49c3
-class ParameterModel extends TypedModel {
+class ParameterModel extends ItemModel {
   +type = ''
   +defaultValue = ''
   +constructor()

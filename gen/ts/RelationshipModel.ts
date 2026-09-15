@@ -1,6 +1,6 @@
-import { TypedModel } from './TypedModel.js';
+import { ItemModel } from './ItemModel.js';
 
-export class RelationshipModel extends TypedModel {
+export class RelationshipModel extends ItemModel {
   kind: 'contains' | '' = '';
   source = '';
   target = '';

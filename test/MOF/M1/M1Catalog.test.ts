@@ -127,6 +127,11 @@ describe('M1Catalog', () => {
     const model = new Web4MDAModel() as { uuid: string; name: string; displayName: string; icon: string; badge: string; description: string };
     expect(new Web4MDAModel()).toBeInstanceOf(ItemModel);
     expect(new Web4MDAModel()).toBeInstanceOf(TypedModel);
+    for (const name of ['ClassModel', 'AttributeModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'PlantUmlServerModel']) {
+      const instance = new (await jsClass(name))() as { displayName: string; icon: string; badge: string; description: string };
+      expect(instance, name).toBeInstanceOf(ItemModel);
+      expect([instance.displayName, instance.icon, instance.badge, instance.description], name).toEqual(['', '', '', '']);
+    }
     expect([model.displayName, model.icon, model.badge, model.description]).toEqual(['Web4 MDA', 'symbol-structure', 'M1', 'Web4 Model-Driven Architecture']);
     expect(new Web4MDAModel()).toBeInstanceOf(Model);
     expect(model.name).toBe('Web4MDA');

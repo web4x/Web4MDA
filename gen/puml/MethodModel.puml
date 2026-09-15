@@ -1,6 +1,6 @@
 @startuml
 ' MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
-class MethodModel extends TypedModel {
+class MethodModel extends ItemModel {
   +parameters: ParameterModel[] = []
   +returnType = ''
   +body: string[] = []

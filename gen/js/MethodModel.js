@@ -1,7 +1,7 @@
-import { TypedModel } from './TypedModel.js';
+import { ItemModel } from './ItemModel.js';
 import { ParameterModel } from './ParameterModel.js';
 
-export class MethodModel extends TypedModel {
+export class MethodModel extends ItemModel {
   parameters = [];
   returnType = '';
   body = [];

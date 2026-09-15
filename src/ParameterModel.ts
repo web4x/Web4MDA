@@ -1,7 +1,7 @@
-import { TypedModel } from './TypedModel.js';
+import { ItemModel } from './ItemModel.js';
 
 /** The model of one method parameter of an M1 class. */
-export class ParameterModel extends TypedModel {
+export class ParameterModel extends ItemModel {
   type = '';
   defaultValue = '';
 

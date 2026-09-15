@@ -1,6 +1,6 @@
-import { TypedModel } from './TypedModel.js';
+import { ItemModel } from './ItemModel.js';
 
-export class ParameterModel extends TypedModel {
+export class ParameterModel extends ItemModel {
   type = '';
   defaultValue = '';
   constructor() {

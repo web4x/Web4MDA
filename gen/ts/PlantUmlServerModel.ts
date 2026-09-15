@@ -1,6 +1,6 @@
-import { TypedModel } from './TypedModel.js';
+import { ItemModel } from './ItemModel.js';
 
-export class PlantUmlServerModel extends TypedModel {
+export class PlantUmlServerModel extends ItemModel {
   override name = 'PlantUmlServer';
   url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089';
   constructor() {

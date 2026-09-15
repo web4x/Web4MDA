@@ -122,7 +122,7 @@ export class M1Catalog {
 
   /** `src/AttributeModel.ts` */
   attributeModelClass(): ClassModel {
-    const c = this.typedModelSubclass('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
+    const c = this.itemModelSubclass('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
     c.attributes = [
       this.attribute('type', '', 'public', "''"),
       this.attribute('visibility', "'public' | 'private'", 'public', "'public'"),
@@ -134,14 +134,14 @@ export class M1Catalog {
 
   /** `src/ParameterModel.ts` */
   parameterModelClass(): ClassModel {
-    const c = this.typedModelSubclass('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
+    const c = this.itemModelSubclass('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
     c.attributes = [this.attribute('type', '', 'public', "''"), this.attribute('defaultValue', '', 'public', "''")];
     return c;
   }
 
   /** `src/MethodModel.ts` */
   methodModelClass(): ClassModel {
-    const c = this.typedModelSubclass('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
+    const c = this.itemModelSubclass('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
     c.imports.push("import { ParameterModel } from './ParameterModel.js';");
     c.attributes = [
       this.attribute('parameters', 'ParameterModel[]', 'public', '[]'),
@@ -157,7 +157,7 @@ export class M1Catalog {
 
   /** `src/RelationshipModel.ts` */
   relationshipModelClass(): ClassModel {
-    const c = this.typedModelSubclass('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
+    const c = this.itemModelSubclass('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
     c.attributes = [
       this.attribute('kind', "'contains' | ''", 'public', "''"),
       this.attribute('source', '', 'public', "''"),
@@ -168,7 +168,7 @@ export class M1Catalog {
 
   /** `src/ClassModel.ts` */
   classModelClass(): ClassModel {
-    const c = this.typedModelSubclass('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
+    const c = this.itemModelSubclass('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
     c.imports.push("import { AttributeModel } from './AttributeModel.js';", "import { MethodModel } from './MethodModel.js';");
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
@@ -185,7 +185,7 @@ export class M1Catalog {
 
   /** `src/PlantUmlServerModel.ts` */
   plantUmlServerModelClass(): ClassModel {
-    const c = this.typedModelSubclass('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
+    const c = this.itemModelSubclass('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
     c.attributes = [
       this.overridingAttribute('name', "'PlantUmlServer'"),
       this.attribute('url', '', 'public', "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'"),
@@ -340,11 +340,11 @@ export class M1Catalog {
     return c;
   }
 
-  /** A concrete model class directly under `TypedModel` (the M1 models of MOF elements). */
-  private typedModelSubclass(name: string, uuid: string): ClassModel {
+  /** A concrete model class under `ItemModel` — every model is displayable (Tron): uuid, name, displayName, icon, badge, description. */
+  private itemModelSubclass(name: string, uuid: string): ClassModel {
     const c = this.classModel(name, uuid);
-    c.superclass = 'TypedModel';
-    c.imports = ["import { TypedModel } from './TypedModel.js';"];
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';"];
     return c;
   }
 
