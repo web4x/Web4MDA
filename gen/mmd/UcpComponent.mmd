@@ -2,9 +2,11 @@ classDiagram
   %% UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
   class UcpComponent {
     <<abstract>>
-    #Model model
+    #Partial~Model~ model
     -initialized
     +constructor()
+    +Tree parent
+    +List~Tree~ children
     +init(model) this
     +isInitialized boolean
     +name string
@@ -12,8 +14,9 @@ classDiagram
     +icon string
     +badge string
     +description string
-    #defaultModel() Model
+    #defaultModel() Partial<Model>
     -display(field) string
   }
   Displayable <|.. UcpComponent
   Component <|.. UcpComponent
+  Tree <|.. UcpComponent

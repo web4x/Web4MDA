@@ -40,8 +40,7 @@ export class M2ThinglishClass extends M2ES2020Class {
     return true;
   }
 
-  protected override relationshipLines(end: M2AbstractRelationship, c: ClassModel): string[] {
-    if (!c.isInterface) return super.relationshipLines(end, c);
+  protected override relationshipMemberLines(end: M2AbstractRelationship, c: ClassModel): string[] {
     return ['', `  get ${end.name}() {`, `    throw new Error('${c.name}.${end.name}: interface member');`, '  }'];
   }
 

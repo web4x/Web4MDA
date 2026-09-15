@@ -1,0 +1,6 @@
+@startuml
+' PackageModel — M1 class 9bd00242-8ff0-472a-8fc9-428fa57652d8
+class PackageModel extends ItemModel {
+  +constructor()
+}
+@enduml

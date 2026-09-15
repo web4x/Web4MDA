@@ -71,10 +71,11 @@ export class M1Catalog extends UcpComponent {
   /** All existing M1 classes, in dependency order. */
   classes(): ClassModel[] {
     return [
+      this.interfaceClass(),
+      this.unitClass(),
       this.modelClass(),
       this.typedModelClass(),
       this.itemModelClass(),
-      this.interfaceClass(),
       this.displayableClass(),
       this.componentClass(),
       this.viewClass(),
@@ -86,6 +87,8 @@ export class M1Catalog extends UcpComponent {
       this.methodModelClass(),
       this.relationshipModelClass(),
       this.classModelClass(),
+      this.packageModelClass(),
+      this.packageClass(),
       this.plantUmlServerModelClass(),
       this.plantUmlServerClass(),
       this.radicalOopGateClass(),
@@ -107,10 +110,32 @@ export class M1Catalog extends UcpComponent {
     return this.classes().filter((c) => c.isInterface);
   }
 
+  /** `src/Interface.ts` */
+  interfaceClass(): ClassModel {
+    const c = this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
+    c.isAbstract = true;
+    return c;
+  }
+
+  /** `src/Unit.ts` */
+  unitClass(): ClassModel {
+    const c = this.classModel('Unit', 'ba6a5ee2-f99c-4079-a41c-d32b13b0577b');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.superclass = 'Interface';
+    c.imports = [this.import('Interface')];
+    c.methods = [
+      this.getter('uuid', 'string', [], { isAbstract: true }),
+    ];
+    return c;
+  }
+
   /** `src/Model.ts` */
   modelClass(): ClassModel {
     const c = this.classModel('Model', '30f7523f-19b1-4932-b1f5-43465707d6d3');
     c.isAbstract = true;
+    c.superclass = 'Unit';
+    c.imports = [this.import('Unit')];
     return c;
   }
 
@@ -139,13 +164,6 @@ export class M1Catalog extends UcpComponent {
       this.attribute('badge', '', 'public', "''"),
       this.attribute('description', '', 'public', "''"),
     ];
-    return c;
-  }
-
-  /** `src/Interface.ts` */
-  interfaceClass(): ClassModel {
-    const c = this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
-    c.isAbstract = true;
     return c;
   }
 
@@ -197,7 +215,7 @@ export class M1Catalog extends UcpComponent {
     c.isInterface = true;
     c.superclass = 'Interface';
     c.imports = [this.import('Interface')];
-    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Tree'), this.collection('children', 'Tree', '0..n', 'contains')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Tree'), this.collection('children', 'Tree', '0..n', 'contains', 'Tree')];
     return c;
   }
 
@@ -205,14 +223,15 @@ export class M1Catalog extends UcpComponent {
   ucpComponentClass(): ClassModel {
     const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
     c.isAbstract = true;
-    c.interfaces = ['Displayable', 'Component'];
-    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Model'), this.import('TypedModel')];
+    c.interfaces = ['Displayable', 'Component', 'Tree'];
+    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Model'), this.import('Tree'), this.import('TypedModel')];
     c.attributes = [
-      this.attribute('model', 'Model', 'protected', '{}'),
+      this.attribute('model', 'Partial<Model>', 'protected', '{}'),
       this.attribute('initialized', '', 'private', 'false'),
     ];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'Tree', '0..n', 'contains', 'UcpComponent')];
     c.methods = [
-      this.method('init', [this.parameter('model', 'Model', 'this.defaultModel()')], 'this', [
+      this.method('init', [this.parameter('model', 'Partial<Model>', 'this.defaultModel()')], 'this', [
         'this.model = model;',
         'this.initialized = true;',
         'return this;',
@@ -237,7 +256,7 @@ export class M1Catalog extends UcpComponent {
       this.getter('description', 'string', [
         "return this.display('description');",
       ]),
-      this.method('defaultModel', [], 'Model', [
+      this.method('defaultModel', [], 'Partial<Model>', [
         'return {};',
       ], { visibility: 'protected' }),
       this.method('display', [this.parameter('field', "'displayName' | 'icon' | 'badge' | 'description'", '')], 'string', [
@@ -335,6 +354,30 @@ export class M1Catalog extends UcpComponent {
       this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
       this.attribute('methods', 'MethodModel[]', 'public', '[]'),
       this.attribute('relationships', 'RelationshipModel[]', 'public', '[]'),
+    ];
+    return c;
+  }
+
+  /** `src/PackageModel.ts` */
+  packageModelClass(): ClassModel {
+    const c = this.classModel('PackageModel', '9bd00242-8ff0-472a-8fc9-428fa57652d8');
+    c.superclass = 'ItemModel';
+    c.imports = [this.import('ItemModel')];
+    return c;
+  }
+
+  /** `src/Package.ts` */
+  packageClass(): ClassModel {
+    const c = this.classModel('Package', '08fc43c4-9149-4351-a281-b95aa5fbf31b');
+    c.superclass = 'UcpComponent';
+    c.imports = [this.import('Model'), this.import('PackageModel'), this.import('UcpComponent')];
+    c.methods = [
+      this.getter('components', 'UcpComponent[]', [
+        'return this.children.filter((c) => c instanceof UcpComponent);',
+      ]),
+      this.method('defaultModel', [], 'Model', [
+        'return new PackageModel();',
+      ], { visibility: 'protected', isOverride: true }),
     ];
     return c;
   }
@@ -462,7 +505,28 @@ export class M1Catalog extends UcpComponent {
     ];
     return c;
   }
-  /** A relationship end of an M1 class: `name: target multiplicity` (source = the class, set by `classes()`' owner). */
+  /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
+  private classModel(name: string, uuid: string): ClassModel {
+    const c = new ClassModel();
+    c.uuid = uuid;
+    c.name = name;
+    c.level = 'M1';
+    return c;
+  }
+
+  /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
+  private readonly interfaceNames = ['Unit', 'Displayable', 'Component', 'View', 'Tree'];
+
+  /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
+  private import(name: string, from = `./${name}.js`): ImportModel {
+    const i = new ImportModel();
+    i.name = name;
+    i.from = from;
+    i.isInterface = this.interfaceNames.includes(name);
+    return i;
+  }
+
+  /** A relationship end of an M1 class: `name: target multiplicity`, owned by `source`. */
   private relationship(name: string, target: string, multiplicity: RelationshipModel['multiplicity'], kind: RelationshipModel['kind'], source = ''): RelationshipModel {
     const r = new RelationshipModel();
     r.name = name;
@@ -474,29 +538,8 @@ export class M1Catalog extends UcpComponent {
   }
 
   /** A collection: a relationship end to many (`0..n`, `1..n`). */
-  private collection(name: string, target: string, multiplicity: '0..n' | '1..n', kind: RelationshipModel['kind']): RelationshipModel {
-    return this.relationship(name, target, multiplicity, kind);
-  }
-
-  /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
-  private classModel(name: string, uuid: string): ClassModel {
-    const c = new ClassModel();
-    c.uuid = uuid;
-    c.name = name;
-    c.level = 'M1';
-    return c;
-  }
-
-  /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
-  private readonly interfaceNames = ['Displayable', 'Component', 'View', 'Tree'];
-
-  /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
-  private import(name: string, from = `./${name}.js`): ImportModel {
-    const i = new ImportModel();
-    i.name = name;
-    i.from = from;
-    i.isInterface = this.interfaceNames.includes(name);
-    return i;
+  private collection(name: string, target: string, multiplicity: '0..n' | '1..n', kind: RelationshipModel['kind'], source = ''): RelationshipModel {
+    return this.relationship(name, target, multiplicity, kind, source);
   }
 
   private attribute(name: string, type: string, visibility: 'public' | 'protected' | 'private', initializer: string): AttributeModel {

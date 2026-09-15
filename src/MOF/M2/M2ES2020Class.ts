@@ -75,8 +75,9 @@ export class M2ES2020Class extends UcpComponent {
     if (lines.length > 0) lines.push('');
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
+    if (!c.isInterface) for (const r of c.relationships) lines.push(...this.relationshipFieldLines(this.end(r)));
     lines.push(...this.constructorLines(c));
-    for (const r of c.relationships) lines.push(...this.relationshipLines(this.end(r), c));
+    if (c.isInterface) for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods.filter((m) => this.renders(m))) {
       lines.push('');
       lines.push(...this.methodLines(m, c));
@@ -111,13 +112,14 @@ export class M2ES2020Class extends UcpComponent {
     return r.multiplicity.endsWith('n') ? M2AbstractCollection.create(r) : M2AbstractRelationship.create(r);
   }
 
-  /**
-   * A relationship end as a member. In a class: a field (`parent = undefined;`, `children = [];`).
-   * In an interface: abstract — nothing survives the build, so nothing is rendered.
-   */
-  protected relationshipLines(end: M2AbstractRelationship, c: ClassModel): string[] {
-    if (c.isInterface) return [];
+  /** A relationship end in a CLASS: a field beside the attributes (`parent = undefined;`, `children = [];`). */
+  protected relationshipFieldLines(end: M2AbstractRelationship): string[] {
     return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`];
+  }
+
+  /** A relationship end in an INTERFACE: abstract — nothing survives the build, so ES2020 renders nothing. */
+  protected relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[] {
+    return [];
   }
 
   /** ES2020 has no abstract members: they do not survive the build, so they are not rendered. */

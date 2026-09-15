@@ -1,0 +1,8 @@
+import { ItemModel } from './ItemModel.js';
+
+/** The model of a Package: its identity and how it is shown; the package path (`com.google.EAM.layer2`) is its name. */
+export class PackageModel extends ItemModel {
+  constructor() {
+    super();
+  }
+}

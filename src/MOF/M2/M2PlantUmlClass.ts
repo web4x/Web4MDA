@@ -32,7 +32,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('  +constructor()');
-    for (const r of c.relationships) lines.push(...this.relationshipLines(this.end(r), c));
+    for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('}', '@enduml');
     return lines.join('\n') + '\n';
@@ -63,7 +63,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   /** An interface is an `interface` box: its members, no constructor. */
   protected interfaceSource(c: ClassModel): string {
     const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];
-    for (const r of c.relationships) lines.push(...this.relationshipLines(this.end(r), c));
+    for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('}', '@enduml');
     return lines.join('\n') + '\n';
@@ -73,7 +73,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return `  ${M2PlantUmlAttribute.create(a).toSource()}`;
   }
 
-  protected override relationshipLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
+  protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
     return [`  +${end.name}: ${end.target} [${end.multiplicity}]`];
   }
 

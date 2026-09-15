@@ -53,10 +53,14 @@ export class M2TypescriptClass extends M2ES2020Class {
     return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;
   }
 
-  /** In an interface: `abstract get parent(): Tree | undefined;` — in a class: a typed field. */
-  protected override relationshipLines(end: M2AbstractRelationship, c: ClassModel): string[] {
-    if (c.isInterface) return ['', `  abstract get ${end.name}(): ${this.endType(end)};`];
+  /** In a class: a typed field, `parent: Tree | undefined = undefined;`. */
+  protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
     return [`  ${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];
+  }
+
+  /** In an interface: `abstract get parent(): Tree | undefined;`. */
+  protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
+    return ['', `  abstract get ${end.name}(): ${this.endType(end)};`];
   }
 
   protected override implementsReturnType(): string {

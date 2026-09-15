@@ -3,15 +3,18 @@ import { Displayable } from './Displayable.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
 import { Model } from './Model.class.js';
+import { Tree } from './Tree.interface.js';
 import { TypedModel } from './TypedModel.class.js';
 
 export class UcpComponent {
   model = {};
   initialized = false;
+  parent = undefined;
+  children = [];
   constructor() {}
 
   static get implements() {
-    return [Displayable, Component];
+    return [Displayable, Component, Tree];
   }
 
   init(model = this.defaultModel()) {

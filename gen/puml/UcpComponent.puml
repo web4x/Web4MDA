@@ -1,17 +1,19 @@
 @startuml
 ' UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
-abstract class UcpComponent implements Displayable, Component {
-  #model: Model = {}
+abstract class UcpComponent implements Displayable, Component, Tree {
+  #model: Partial<Model> = {}
   -initialized = false
   +constructor()
-  +init(model: Model): this
+  +parent: Tree [0..1]
+  +children: Tree [0..n]
+  +init(model: Partial<Model>): this
   +isInitialized: boolean
   +name: string
   +displayName: string
   +icon: string
   +badge: string
   +description: string
-  #defaultModel(): Model
+  #defaultModel(): Partial<Model>
   -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
 }
 @enduml

@@ -15,7 +15,7 @@ export class M1Class extends UcpComponent {
     super();
   }
 
-  override init(model: Model = new ClassModel(), metaclass?: M2ES2020Class): this {
+  override init(model: Partial<Model> = new ClassModel(), metaclass?: M2ES2020Class): this {
     super.init(model);
     this.metaclass = metaclass;
     return this;

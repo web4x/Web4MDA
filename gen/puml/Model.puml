@@ -1,6 +1,6 @@
 @startuml
 ' Model — M1 class 30f7523f-19b1-4932-b1f5-43465707d6d3
-abstract class Model {
+abstract class Model extends Unit {
   +constructor()
 }
 @enduml

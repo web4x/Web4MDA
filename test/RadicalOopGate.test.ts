@@ -5,10 +5,10 @@ import { RadicalOopGate } from '../src/RadicalOopGate.js';
 describe('RadicalOopGate', () => {
   it('passes a class with the spec §3 shape', () => {
     class Good {
-      private model: Model = {};
+      private model: Partial<Model> = {};
       private initialized = false;
       constructor() {}
-      init(model: Model = {}): this {
+      init(model: Partial<Model> = {}): this {
         this.model = model;
         this.initialized = true;
         return this;
@@ -22,10 +22,10 @@ describe('RadicalOopGate', () => {
 
   it('is failable: names every violation of a bad class', () => {
     class Bad {
-      private model: Model = { seeded: true } as Model;
+      private model: Partial<Model> = { seeded: true } as Partial<Model>;
       private initialized = true;
       constructor() {}
-      init(model: Model = {}): Bad {
+      init(model: Partial<Model> = {}): Bad {
         this.model = model;
         this.initialized = false;
         return new Bad();
