@@ -181,3 +181,27 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect(M2ThinglishTypescriptClass.create().create(c).toSource()).toContain('implements Displayable, Component, Unit, Serializable {');
   });
 });
+
+describe('thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects a type error', () => {
+  it('is failable: tsc (the gate instrument) FAILS on a .ts referencing an unknown type', () => {
+    const dir = mkdtempSync(`${tmpdir()}/w4mda-tsc-fail-`);
+    writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
+    writeFileSync(
+      `${dir}/tsconfig.json`,
+      JSON.stringify({
+        extends: `${process.cwd()}/tsconfig.json`,
+        compilerOptions: { rootDir: dir, noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] },
+        include: [`${dir}/**/*.ts`],
+      }),
+    );
+    writeFileSync(`${dir}/Bad.class.ts`, 'export class Bad {\n  value: NoSuchType = 1;\n}\n');
+    let threw = false;
+    try {
+      execFileSync('node_modules/.bin/tsc', ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
+    } catch {
+      threw = true;
+    }
+    rmSync(dir, { recursive: true, force: true });
+    expect(threw).toBe(true); // tsc rejects the unknown type -> the thinglish.ts gate CAN go red
+  });
+});

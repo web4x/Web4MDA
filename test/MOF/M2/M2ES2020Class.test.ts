@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
+import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 
 describe('M2ES2020Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {
@@ -31,5 +32,16 @@ describe('M2ES2020Class', () => {
       expect(s).not.toMatch(/: (Model|string|boolean|this)\b/);
       expect(s).not.toMatch(/\b(private|abstract|readonly)\b/);
     }
+  });
+});
+
+describe('M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types', () => {
+  it('is failable: the no-types check catches a TypeScript type annotation, passes clean ES2020', () => {
+    const c = new M1Catalog().init().typedModelClass();
+    const ts = M2TypescriptClass.create().create(c).toSource();
+    const es = M2ES2020Class.create().create(c).toSource();
+    expect(ts).toContain('uuid: string'); // TS carries the type
+    expect(es).toContain('uuid ='); // ES2020 dropped it
+    expect(es).not.toMatch(/: (string|Model|boolean|this)\b/); // ES2020 carries NO type -> gate green + discriminating
   });
 });

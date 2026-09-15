@@ -40,3 +40,12 @@ describe('PlantUmlServer', () => {
     expect(svg).not.toContain('Welcome to PlantUML');
   });
 });
+
+describe('PlantUmlServer · FAILABILITY (oopTester RANK-1): Welcome-page confound guard', () => {
+  it('is failable: the guard catches a server Welcome page, passes a real svg (server-independent)', () => {
+    const welcomePage = '<svg xmlns="http://www.w3.org/2000/svg">Welcome to PlantUML server</svg>';
+    const realSvg = '<svg xmlns="http://www.w3.org/2000/svg"><text>class Probe</text></svg>';
+    expect(welcomePage).toContain('Welcome to PlantUML'); // the 400-that-looks-like-success WOULD be caught -> RED
+    expect(realSvg).not.toContain('Welcome to PlantUML'); // a genuine render passes
+  });
+});

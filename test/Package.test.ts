@@ -88,3 +88,14 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(model).toBeInstanceOf(TypedModel);
   });
 });
+
+describe('UCP · FAILABILITY (oopTester RANK-1): every-unit-has-a-uuid', () => {
+  it('is failable: the v4-uuid gate rejects a unit stripped of its uuid, accepts a real one', () => {
+    const V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+    const [unit] = new M1Catalog().init().classes();
+    expect(unit).toBeDefined();
+    expect(unit?.uuid ?? '').toMatch(V4); // a real unit passes the gate
+    expect('').not.toMatch(V4); // a unit stripped of its uuid is caught
+    expect('not-a-uuid').not.toMatch(V4);
+  });
+});

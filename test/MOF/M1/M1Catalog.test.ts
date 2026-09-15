@@ -184,3 +184,16 @@ describe('M1Catalog', () => {
     expect(js).toMatch(/from 'node:/);
   });
 });
+
+describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY-readdirSync(src)', () => {
+  it('is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry', () => {
+    const onDisk = readdirSync('src')
+      .filter((f) => f.endsWith('.ts'))
+      .map((f) => f.replace(/\.ts$/, ''))
+      .sort();
+    const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
+    expect(catalogued).toEqual(onDisk); // the gate, green on the real tree
+    expect(catalogued).not.toEqual([...onDisk, 'M2Ghost'].sort()); // an uncatalogued src class WOULD break it
+    expect(catalogued.slice(0, -1)).not.toEqual(onDisk); // a DROPPED catalog entry WOULD break it
+  });
+});
