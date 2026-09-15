@@ -6,6 +6,7 @@ Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every
 |---|------|---------------|
 | 1 | [How to create radical OOP code](radical-oop.md) | The coding law: file = class, no code outside a class, every class has an empty parameterless constructor + `private model: Model = {}` + `init(): this`, the object owns its answer, `static start()` as the process constructor, MimeType-class-first, scenario unit as the only transport, self-healing by construction. |
 | 3 | [How to MDA — refactoring plan](howto-mda.md) | **PLAN (not yet executed).** Tron's intent: M2AbstractClass = language-independent PIM (uuid + name); M2TypescriptClass/M2ES2020Class = the same class in a language; every keyword/type is an object (instance of an M3 class), never a string; one JSON → an M1 class per language. Six gated increments + decisions D1–D4. |
+| 4 | [Thinglish — JavaScript extended by convention](thinglish.md) | Pure JS in execution, interfaces by convention: `Interface` marker class, an interface `extends Interface`, `implements` = `static get implements()` returning Interface classes; `M2ThinglishClass` → `gen/thinglish/`. |
 | 2 | [MOF — the meta-levels](mof.md) | M3Class → M2AbstractClass / M2TypescriptClass / M2ES2020Class → the existing M1 classes; ClassModel as the unit of a class; `RadicalOopGate`; generator-reproduces-disk gate. |
 
 ## Reading order

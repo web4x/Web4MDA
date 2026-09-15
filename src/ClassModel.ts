@@ -8,7 +8,7 @@ import { MethodModel } from './MethodModel.js';
  */
 export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
-  language: 'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' = '';
+  language: 'TypeScript' | 'ES2020' | 'Thinglish' | 'PlantUML' | 'Mermaid' | '' = '';
   isAbstract = false;
   isInterface = false;
   isEntry = false;

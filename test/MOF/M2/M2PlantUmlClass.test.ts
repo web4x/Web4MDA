@@ -14,7 +14,7 @@ describe('M2PlantUmlClass', () => {
   it('renders every existing M1 class as a PlantUML class diagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2PlantUmlClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const puml = m1.toSource();
       expect(puml, m1.name).toMatch(/^@startuml\n/);

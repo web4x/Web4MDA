@@ -3,6 +3,7 @@ import { Model } from '../../Model.js';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { M2ES2020Class } from '../M2/M2ES2020Class.js';
+import { M2ThinglishClass } from '../M2/M2ThinglishClass.js';
 import { M2MermaidClass } from '../M2/M2MermaidClass.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
@@ -24,18 +25,18 @@ export class M1Catalog extends UcpComponent {
 
   /** The languages every M1 class is generated in. */
   languages(): M2ES2020Class[] {
-    return [M2TypescriptClass.create(), M2ES2020Class.create(), M2PlantUmlClass.create(), M2MermaidClass.create()];
+    return [M2TypescriptClass.create(), M2ES2020Class.create(), M2ThinglishClass.create(), M2PlantUmlClass.create(), M2MermaidClass.create()];
   }
 
   /**
-   * Generates every existing M1 class in every language under `<root>/<extension>/<Name>.<extension>`
-   * (`gen/ts/…`, `gen/js/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
+   * Generates every existing M1 class in every language under `<root>/<directory>/<Name>.<extension>`
+   * (`gen/ts/…`, `gen/js/…`, `gen/thinglish/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
    * (`gen/svg/…` from PlantUML). Returns the written paths.
    */
   async generate(root = 'gen'): Promise<string[]> {
     const written: string[] = [];
     for (const language of this.languages()) {
-      const dir = `${root}/${language.extension}`;
+      const dir = `${root}/${language.directory}`;
       mkdirSync(dir, { recursive: true });
       for (const m1 of language.createExisting(this)) {
         const path = m1.save(dir);
@@ -63,6 +64,7 @@ export class M1Catalog extends UcpComponent {
       this.modelClass(),
       this.typedModelClass(),
       this.itemModelClass(),
+      this.interfaceClass(),
       this.displayableClass(),
       this.ucpComponentClass(),
       this.attributeModelClass(),
@@ -119,6 +121,11 @@ export class M1Catalog extends UcpComponent {
       this.attribute('description', '', 'public', "''"),
     ];
     return c;
+  }
+
+  /** `src/Interface.ts` */
+  interfaceClass(): ClassModel {
+    return this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
   }
 
   /** `src/Displayable.ts` */
@@ -245,7 +252,7 @@ export class M1Catalog extends UcpComponent {
     c.imports = ["import { ItemModel } from './ItemModel.js';", "import { AttributeModel } from './AttributeModel.js';", "import { MethodModel } from './MethodModel.js';"];
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
-      this.attribute('language', "'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
+      this.attribute('language', "'TypeScript' | 'ES2020' | 'Thinglish' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
       this.attribute('isAbstract', '', 'public', 'false'),
       this.attribute('isInterface', '', 'public', 'false'),
       this.attribute('isEntry', '', 'public', 'false'),

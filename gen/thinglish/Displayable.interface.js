@@ -1,0 +1,27 @@
+import { Interface } from './Interface.class.js';
+
+export class Displayable extends Interface {
+  constructor() {
+    super();
+  }
+
+  get name() {
+    throw new Error('Displayable.name: interface member');
+  }
+
+  get displayName() {
+    throw new Error('Displayable.displayName: interface member');
+  }
+
+  get icon() {
+    throw new Error('Displayable.icon: interface member');
+  }
+
+  get badge() {
+    throw new Error('Displayable.badge: interface member');
+  }
+
+  get description() {
+    throw new Error('Displayable.description: interface member');
+  }
+}

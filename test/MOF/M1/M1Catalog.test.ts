@@ -50,17 +50,18 @@ describe('M1Catalog', () => {
     const catalog = new M1Catalog().init();
     expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'UcpComponent']);
     expect(catalog.classes().filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Displayable']);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Interface', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Model', 'TypedModel', 'ItemModel', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
-  it('generate() writes every class in every language: ts, js, puml (+ derived svg), mmd', async () => {
+  it('generate() writes every class in every language: ts, js, thinglish, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const expected = [
       ...names.map((n) => `ts/${n}.ts`),
       ...names.filter((n) => n !== 'Displayable').map((n) => `js/${n}.js`),
+      ...names.map((n) => `thinglish/${n}.${n === 'Displayable' ? 'interface' : 'class'}.js`),
       ...names.flatMap((n) => (svgReachable ? [`puml/${n}.puml`, `svg/${n}.svg`] : [`puml/${n}.puml`])),
       ...names.map((n) => `mmd/${n}.mmd`),
     ];

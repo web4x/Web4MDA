@@ -24,13 +24,23 @@ export class M2ES2020Class extends UcpComponent {
     return new M3Class().init().instantiate(M2ES2020Class);
   }
 
-  get language(): 'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' {
+  get language(): ClassModel['language'] {
     return this.model instanceof ClassModel ? this.model.language : '';
   }
 
   /** The file extension of M1 classes in this language. */
   get extension(): string {
     return 'js';
+  }
+
+  /** The extension of ONE class's file; the language's extension unless a dialect distinguishes kinds. */
+  extensionOf(_c: ClassModel): string {
+    return this.extension;
+  }
+
+  /** The directory the language generates into (`gen/<directory>/`); the extension unless a dialect says otherwise. */
+  get directory(): string {
+    return this.extension;
   }
 
   /** Creates an M1 class (an instance of this metaclass) from its model. */

@@ -25,9 +25,9 @@ export class M1Class extends UcpComponent {
     return this.model instanceof ClassModel ? this.model : new ClassModel();
   }
 
-  /** The file extension of this class's language (`ts`, `js`); empty without a metaclass. */
+  /** The file extension of this class in its language (`ts`, `js`, `class.js`, `interface.js`); empty without a metaclass. */
   get extension(): string {
-    return this.metaclass === undefined ? '' : this.metaclass.extension;
+    return this.metaclass === undefined ? '' : this.metaclass.extensionOf(this.classModel);
   }
 
   /** The source code of this class — rendered by its metaclass in the metaclass's language. */

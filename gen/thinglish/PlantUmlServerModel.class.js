@@ -1,0 +1,8 @@
+import { ItemModel } from './ItemModel.class.js';
+
+export class PlantUmlServerModel extends ItemModel {
+  url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089';
+  constructor() {
+    super();
+  }
+}
