@@ -51,6 +51,17 @@ m1.toSource()   → the class's source, rendered by its metaclass in the metacla
 8. The SAME `AttributeModel` renders to five different strings in the five attribute classes, all carrying the model's uuid (`test/MOF/M3/M3Attribute.test.ts`).
 9. `M3Class` contains exactly `M3Attribute`, `M3Method` and `M3Relationship` as `M3Relationship`s of kind `contains`, each with its own uuid; nothing is contained before `init()`; a foreign `RelationshipModel` is not a containment (`test/MOF/M3/M3Relationship.test.ts`).
 
+## Adding an M2 target — the wire-in contract (team standing rule, ratified by oopPO 2026-09-15)
+
+Tron flagged that wiring a new language "fights the reproduce gate". It must not, and the gate is never the thing that gives (R1). The contract:
+
+1. **A target is new files under `src/MOF/M2/` only** — `M2<Lang>Class` (+ `M2<Lang>Attribute` / `Method` / `Relationship` as the language needs), each `static create()` through `M3Class`, each importing from `/M3/` (the M2 gate). Nothing under `MOF/` is catalogued, so a target has **zero** reproduce impact by construction.
+2. **A target may enrich shared models only ADDITIVELY**: a new field with a default that leaves every existing rendering unchanged (e.g. `ParameterModel.isOptional = false` for OOSH `<?name>`). Never a semantic change of an existing field, never a removal.
+3. **Every such field is mirrored as ONE line in that model's own catalog entry** (`M1Catalog.<model>Class()`), because the model classes are themselves catalogued M1 classes. The reproduce gate's diff names the exact missing line; that is the gate *working*, bounded and mechanical — not a fight.
+4. **Languages are objects, not an enum.** `ClassModel.language` is a plain string; each `M2<Lang>Class` owns its language name in `defaultModel()`. Adding a target therefore edits no shared model at all in the common case.
+5. **A language reads its own syntax where it writes it**: a parser from `<Lang>` source into `ClassModel` lives with the language (`M2<Lang>Class.parse`), never under `M1/`, and is gated by the round trip `render(parse(x)) == x`.
+6. **The reproduce gate stays** (gate 3): generated TS equals `src/` for every catalogued class. Direction of truth today: `src/` is hand-written Thinglish.ts and the catalog mirrors it. The correct-by-construction endgame — models as scenario units in ONE store, `src/` generated from them, reproduce = generator output == committed `src/` — is surfaced to Tron for a program-level go (sequence recommended by oopPO: OOSH ships first, then the TS reader `M2TypescriptClass.parse` as the bridge, then the store). Until then this contract keeps the sync bounded.
+
 ## Adding an M1 class
 
 1. Write `src/<Name>.ts` per radical-oop.md §3.
