@@ -1,6 +1,7 @@
 import { ClassModel } from '../../ClassModel.js';
 import { ImportModel } from '../../ImportModel.js';
 import { MethodModel } from '../../MethodModel.js';
+import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 
@@ -37,6 +38,11 @@ export class M2ThinglishClass extends M2ES2020Class {
   /** An abstract member is rendered — as a member that throws: an interface is a shape, never an object. */
   protected override renders(_m: MethodModel): boolean {
     return true;
+  }
+
+  protected override relationshipLines(end: M2AbstractRelationship, c: ClassModel): string[] {
+    if (!c.isInterface) return super.relationshipLines(end, c);
+    return ['', `  get ${end.name}() {`, `    throw new Error('${c.name}.${end.name}: interface member');`, '  }'];
   }
 
   protected override methodLines(m: MethodModel, c: ClassModel): string[] {

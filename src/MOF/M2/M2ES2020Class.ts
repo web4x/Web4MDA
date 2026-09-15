@@ -6,8 +6,11 @@ import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 import { M3Class } from '../M3/M3Class.js';
+import { M2AbstractCollection } from './M2AbstractCollection.js';
+import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Attribute } from './M2ES2020Attribute.js';
 
 /**
@@ -73,6 +76,7 @@ export class M2ES2020Class extends UcpComponent {
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push(...this.constructorLines(c));
+    for (const r of c.relationships) lines.push(...this.relationshipLines(this.end(r), c));
     for (const m of c.methods.filter((m) => this.renders(m))) {
       lines.push('');
       lines.push(...this.methodLines(m, c));
@@ -100,6 +104,20 @@ export class M2ES2020Class extends UcpComponent {
   /** `import { X } from './X.js';` — a dialect that files kinds apart rewrites the specifier. */
   importLine(i: ImportModel): string {
     return `import { ${i.name} } from '${i.from}';`;
+  }
+
+  /** The M2 relationship end an M1 relationship is an instance of: a collection when it is to many. */
+  protected end(r: RelationshipModel): M2AbstractRelationship {
+    return r.multiplicity.endsWith('n') ? M2AbstractCollection.create(r) : M2AbstractRelationship.create(r);
+  }
+
+  /**
+   * A relationship end as a member. In a class: a field (`parent = undefined;`, `children = [];`).
+   * In an interface: abstract — nothing survives the build, so nothing is rendered.
+   */
+  protected relationshipLines(end: M2AbstractRelationship, c: ClassModel): string[] {
+    if (c.isInterface) return [];
+    return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`];
   }
 
   /** ES2020 has no abstract members: they do not survive the build, so they are not rendered. */

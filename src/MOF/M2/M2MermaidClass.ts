@@ -1,6 +1,7 @@
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { MethodModel } from '../../MethodModel.js';
+import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M2MermaidAttribute } from './M2MermaidAttribute.js';
@@ -29,6 +30,7 @@ export class M2MermaidClass extends M2ES2020Class {
     if (c.isAbstract) lines.push('    <<abstract>>');
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('    +constructor()');
+    for (const r of c.relationships) lines.push(...this.relationshipLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${c.superclass} <|-- ${c.name}`);
@@ -39,6 +41,7 @@ export class M2MermaidClass extends M2ES2020Class {
   /** `<<interface>>` stereotype, no constructor. */
   protected interfaceSource(c: ClassModel): string {
     const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name} {`, '    <<interface>>'];
+    for (const r of c.relationships) lines.push(...this.relationshipLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${c.superclass} <|-- ${c.name}`);
@@ -54,6 +57,10 @@ export class M2MermaidClass extends M2ES2020Class {
 
   protected override attributeLine(a: AttributeModel): string {
     return `    ${M2MermaidAttribute.create(a).toSource()}`;
+  }
+
+  protected override relationshipLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
+    return [`    +${end.isMany ? `List~${end.target}~` : end.target} ${end.name}`];
   }
 
   protected override methodLines(m: MethodModel, _c: ClassModel): string[] {

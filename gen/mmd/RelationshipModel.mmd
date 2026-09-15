@@ -1,9 +1,10 @@
 classDiagram
   %% RelationshipModel — M1 class 2e178ab2-9874-4947-8497-9143fbda4f23
   class RelationshipModel {
-    +'contains' | '' kind
+    +'contains' | 'containedBy' | 'references' | '' kind
     +source
     +target
+    +'0..1' | '0..n' | '1' | '1..n' | '' multiplicity
     +constructor()
   }
   ItemModel <|-- RelationshipModel

@@ -11,6 +11,7 @@ class ClassModel extends ItemModel {
   +imports: ImportModel[] = []
   +attributes: AttributeModel[] = []
   +methods: MethodModel[] = []
+  +relationships: RelationshipModel[] = []
   +constructor()
 }
 @enduml

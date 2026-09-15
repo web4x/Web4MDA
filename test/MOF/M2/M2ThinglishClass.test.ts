@@ -59,7 +59,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const catalog = new M1Catalog().init();
     expect([js.extensionOf(catalog.displayableClass()), js.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.js', 'class.js']);
     expect([ts.extensionOf(catalog.displayableClass()), ts.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.ts', 'class.ts']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Displayable', 'Component', 'View']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Displayable', 'Component', 'View', 'Tree']);
   });
 
   it('an interface is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {

@@ -11,6 +11,7 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 
 /**
@@ -77,6 +78,7 @@ export class M1Catalog extends UcpComponent {
       this.displayableClass(),
       this.componentClass(),
       this.viewClass(),
+      this.treeClass(),
       this.ucpComponentClass(),
       this.attributeModelClass(),
       this.parameterModelClass(),
@@ -185,6 +187,17 @@ export class M1Catalog extends UcpComponent {
     c.isInterface = true;
     c.superclass = 'Interface';
     c.imports = [this.import('Interface')];
+    return c;
+  }
+
+  /** `src/Tree.ts` */
+  treeClass(): ClassModel {
+    const c = this.classModel('Tree', '9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.superclass = 'Interface';
+    c.imports = [this.import('Interface')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Tree'), this.collection('children', 'Tree', '0..n', 'contains')];
     return c;
   }
 
@@ -297,9 +310,10 @@ export class M1Catalog extends UcpComponent {
     c.superclass = 'ItemModel';
     c.imports = [this.import('ItemModel')];
     c.attributes = [
-      this.attribute('kind', "'contains' | ''", 'public', "''"),
+      this.attribute('kind', "'contains' | 'containedBy' | 'references' | ''", 'public', "''"),
       this.attribute('source', '', 'public', "''"),
       this.attribute('target', '', 'public', "''"),
+      this.attribute('multiplicity', "'0..1' | '0..n' | '1' | '1..n' | ''", 'public', "''"),
     ];
     return c;
   }
@@ -308,7 +322,7 @@ export class M1Catalog extends UcpComponent {
   classModelClass(): ClassModel {
     const c = this.classModel('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
     c.superclass = 'ItemModel';
-    c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel')];
+    c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel'), this.import('RelationshipModel')];
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
       this.attribute('language', "'TypeScript' | 'ES2020' | 'Thinglish' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
@@ -320,6 +334,7 @@ export class M1Catalog extends UcpComponent {
       this.attribute('imports', 'ImportModel[]', 'public', '[]'),
       this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
       this.attribute('methods', 'MethodModel[]', 'public', '[]'),
+      this.attribute('relationships', 'RelationshipModel[]', 'public', '[]'),
     ];
     return c;
   }
@@ -447,16 +462,20 @@ export class M1Catalog extends UcpComponent {
     ];
     return c;
   }
-  /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
-  private readonly interfaceNames = ['Displayable', 'Component', 'View'];
+  /** A relationship end of an M1 class: `name: target multiplicity` (source = the class, set by `classes()`' owner). */
+  private relationship(name: string, target: string, multiplicity: RelationshipModel['multiplicity'], kind: RelationshipModel['kind'], source = ''): RelationshipModel {
+    const r = new RelationshipModel();
+    r.name = name;
+    r.source = source;
+    r.target = target;
+    r.multiplicity = multiplicity;
+    r.kind = kind;
+    return r;
+  }
 
-  /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
-  private import(name: string, from = `./${name}.js`): ImportModel {
-    const i = new ImportModel();
-    i.name = name;
-    i.from = from;
-    i.isInterface = this.interfaceNames.includes(name);
-    return i;
+  /** A collection: a relationship end to many (`0..n`, `1..n`). */
+  private collection(name: string, target: string, multiplicity: '0..n' | '1..n', kind: RelationshipModel['kind']): RelationshipModel {
+    return this.relationship(name, target, multiplicity, kind);
   }
 
   /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
@@ -466,6 +485,18 @@ export class M1Catalog extends UcpComponent {
     c.name = name;
     c.level = 'M1';
     return c;
+  }
+
+  /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
+  private readonly interfaceNames = ['Displayable', 'Component', 'View', 'Tree'];
+
+  /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
+  private import(name: string, from = `./${name}.js`): ImportModel {
+    const i = new ImportModel();
+    i.name = name;
+    i.from = from;
+    i.isInterface = this.interfaceNames.includes(name);
+    return i;
   }
 
   private attribute(name: string, type: string, visibility: 'public' | 'protected' | 'private', initializer: string): AttributeModel {

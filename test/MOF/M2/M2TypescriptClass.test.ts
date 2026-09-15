@@ -27,7 +27,7 @@ describe('M2TypescriptClass', () => {
 
   it('creates the existing M1 classes of this repository', () => {
     const m1s = new M2TypescriptClass().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     expect(m1s.every((c) => c.isInitialized && c.classModel.level === 'M1' && c.classModel.language === 'TypeScript')).toBe(true);
   });
 

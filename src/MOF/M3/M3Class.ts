@@ -8,7 +8,7 @@ import { M3Relationship } from './M3Relationship.js';
 /**
  * M3 — the class of classes (MOF meta-metamodel). Its instances are the M2 class concepts
  * (language-independent and per language), which create themselves through `instantiate`.
- * A class CONTAINS attributes and methods — held as M3 relationships, not as bare arrays.
+ * A class CONTAINS attributes, methods and relationships — held as M3 relationships, not as bare arrays.
  */
 export class M3Class extends M3Element {
   private relationships: M3Relationship[] = [];
@@ -19,7 +19,7 @@ export class M3Class extends M3Element {
 
   override init(model: ClassModel = this.defaultModel()): this {
     super.init(model);
-    this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init())];
+    this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init()), this.contains(new M3Relationship().init())];
     return this;
   }
 

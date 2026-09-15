@@ -2,6 +2,7 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
+import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M2TypescriptAttribute } from './M2TypescriptAttribute.js';
@@ -45,6 +46,17 @@ export class M2TypescriptClass extends M2ES2020Class {
   protected override methodLines(m: MethodModel, c: ClassModel): string[] {
     if (!m.isAbstract) return super.methodLines(m, c);
     return [`  ${this.visibilityText(m)}abstract ${this.signature(m)};`];
+  }
+
+  /** `Tree | undefined` for at most one, `Tree[]` for many. */
+  protected endType(end: M2AbstractRelationship): string {
+    return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;
+  }
+
+  /** In an interface: `abstract get parent(): Tree | undefined;` — in a class: a typed field. */
+  protected override relationshipLines(end: M2AbstractRelationship, c: ClassModel): string[] {
+    if (c.isInterface) return ['', `  abstract get ${end.name}(): ${this.endType(end)};`];
+    return [`  ${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];
   }
 
   protected override implementsReturnType(): string {

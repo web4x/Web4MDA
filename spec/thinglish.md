@@ -27,6 +27,7 @@ Thinglish is **not** a transpiled language. A Thinglish.js file is a plain ES mo
 | `Displayable` | `name`, `displayName`, `icon`, `badge`, `description` (getters) | `UcpComponent` (from its `ItemModel`; `name` defaults to the class name, `displayName` to `name`) |
 | `Component` | `init(model: Model): this`, `isInitialized` — the radical-oop §3 contract | `UcpComponent` |
 | `View` | marker — members arrive with the first view class | — |
+| `Tree` | `parent` (a relationship, `0..1`), `children` (a collection, `0..n`) — both `Tree`; modelled as `ClassModel.relationships`, not methods | — (the fundamental tree; the first tree class implements it) |
 
 ## 3. What Thinglish does NOT change
 

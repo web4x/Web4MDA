@@ -49,15 +49,15 @@ describe('M1Catalog', () => {
 
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'UcpComponent']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Displayable', 'Component', 'View']);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Displayable', 'Component', 'View', 'Tree']);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && c.superclass === 'Interface')).toBe(true);
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Model', 'TypedModel', 'ItemModel', 'Interface', 'Displayable', 'Component', 'View', 'Tree', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
-  const interfaces = ['Displayable', 'Component', 'View'];
+  const interfaces = ['Displayable', 'Component', 'View', 'Tree'];
 
   it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));

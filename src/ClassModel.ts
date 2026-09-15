@@ -2,6 +2,7 @@ import { ItemModel } from './ItemModel.js';
 import { AttributeModel } from './AttributeModel.js';
 import { ImportModel } from './ImportModel.js';
 import { MethodModel } from './MethodModel.js';
+import { RelationshipModel } from './RelationshipModel.js';
 
 /**
  * The model of a class at any MOF level.
@@ -18,6 +19,7 @@ export class ClassModel extends ItemModel {
   imports: ImportModel[] = [];
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];
+  relationships: RelationshipModel[] = [];
 
   constructor() {
     super();
