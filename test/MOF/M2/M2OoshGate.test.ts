@@ -2,6 +2,9 @@ import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
+import { ClassModel } from '../../../src/ClassModel.js';
+import { MethodModel } from '../../../src/MethodModel.js';
+import { ParameterModel } from '../../../src/ParameterModel.js';
 import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
 
 /**
@@ -67,39 +70,84 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('create.result under real oosh: a generated method returns via $RESULT (pure, no domain side effects)', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
-    const src = '#!/usr/bin/env bash\n# greeter — OOSH class\n\ngreeter.hello()\n{\n  RESULT="hi $1"\n}\n';
-    const script = M2OoshClass.create().create(M2OoshClass.create().parse('greeter', src)).toSource();
+  it('create.result under REAL oosh: a GENERATED greeter returns via OOSH create.result (no shim)', (ctx) => {
+    if (!existsSync(`${OOSH_DIR}/this`)) return ctx.skip('no /root/oosh');
+    // A generated OOSH script whose method body calls the REAL create.result (not a bash RESULT= assignment).
+    const c = new ClassModel();
+    c.name = 'greeter';
+    const m = new MethodModel();
+    m.name = 'hello';
+    const param = new ParameterModel();
+    param.name = 'name';
+    m.parameters = [param];
+    m.body = ['  create.result 0 "hi $1"'];
+    c.methods = [m];
+    const script = M2OoshClass.create().create(c).toSource(); // generated OOSH, not hand-written
     const tmp = mkdtempSync(`${tmpdir()}/oosh-result-`);
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
-    const out = bash(`export OOSH_DIR=${OOSH_DIR}; source $OOSH_DIR/this; source ${file}; greeter.hello Tron; echo "$RESULT"`).trim();
+    // source /root/oosh/this -> the REAL create.result; greeter is sourced so it sets $RESULT in-process.
+    const out = bash(`export OOSH_DIR=${OOSH_DIR}; source ${OOSH_DIR}/this; source ${file}; greeter.hello Tron; echo "$RESULT"`).trim();
     expect(out).toBe('hi Tron');
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('round-trip: parse(generate(parse(x))) == parse(x) for the real odocker + oo', (ctx) => {
+  it('create.result RUN is FAILABLE: a generated method that does NOT create.result yields empty $RESULT (seed -> RED)', (ctx) => {
+    if (!existsSync(`${OOSH_DIR}/this`)) return ctx.skip('no /root/oosh');
+    const c = new ClassModel();
+    c.name = 'greeter';
+    const m = new MethodModel();
+    m.name = 'hello';
+    m.body = ['  true # deliberately does not call create.result'];
+    c.methods = [m];
+    const script = M2OoshClass.create().create(c).toSource();
+    const tmp = mkdtempSync(`${tmpdir()}/oosh-result-fail-`);
+    const file = `${tmp}/greeter`;
+    writeFileSync(file, script);
+    const out = bash(`export OOSH_DIR=${OOSH_DIR}; source ${OOSH_DIR}/this; source ${file}; greeter.hello Tron; echo "$RESULT"`).trim();
+    expect(out).not.toBe('hi Tron'); // no create.result -> no RESULT -> the RUN assertion would go RED
+    rmSync(tmp, { recursive: true, force: true });
+  });
+
+  it('round-trip: parse(generate(parse(x))) == parse(x) WITH uuids (deterministic, option C) for real odocker + oo', (ctx) => {
     if (!existsSync(OOSH_DIR)) return ctx.skip();
-    const noUuid = (m: unknown): unknown => JSON.parse(JSON.stringify(m, (k, v) => (k === 'uuid' ? '' : v)));
     for (const name of NAMES) {
       const src = readFileSync(`${OOSH_DIR}/${name}`, 'utf8');
       const model = M2OoshClass.create().parse(name, src);
       const regenerated = M2OoshClass.create().create(model).toSource();
       const model2 = M2OoshClass.create().parse(name, regenerated);
-      // Structural round-trip: the OOSH text serializes the CLASS uuid (header) but NOT per-method uuids,
-      // so parse mints fresh method uuids each read -> round-trip is faithful MODULO uuid (finding surfaced to 1.0/PO).
-      expect(noUuid(model2), name).toEqual(noUuid(model));
+      // FULL identity (option C): member uuids are derived deterministically, so they round-trip WITH the model.
+      expect(model2, name).toEqual(model);
     }
   });
 
   it('round-trip is FAILABLE: a dropped method in the text yields a different model (seed -> RED)', (ctx) => {
     if (!existsSync(OOSH_DIR)) return ctx.skip();
-    const noUuid = (m: unknown): unknown => JSON.parse(JSON.stringify(m, (k, v) => (k === 'uuid' ? '' : v)));
     const src = readFileSync(`${OOSH_DIR}/odocker`, 'utf8');
     const model = M2OoshClass.create().parse('odocker', src);
     const tampered = src.replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
     const tamperedModel = M2OoshClass.create().parse('odocker', tampered);
-    expect(noUuid(tamperedModel)).not.toEqual(noUuid(model)); // a dropped method is a different model -> RED
+    expect(tamperedModel).not.toEqual(model); // a dropped method is a different model -> RED
+  });
+
+  it('determinism sub-gate (option C): member uuids derive from owner+name, stable across parses', (ctx) => {
+    if (!existsSync(OOSH_DIR)) return ctx.skip('no /root/oosh');
+    const lang = M2OoshClass.create();
+    const model = lang.parse('odocker', readFileSync(`${OOSH_DIR}/odocker`, 'utf8'));
+    for (const m of model.methods) {
+      expect(m.uuid, m.name).toBe(lang.memberUuid(model.uuid, m.name)); // method uuid = derive(classUuid, name)
+      for (const param of m.parameters) {
+        expect(param.uuid, `${m.name}/${param.name}`).toBe(lang.memberUuid(m.uuid, param.name)); // param uuid = derive(methodUuid, name)
+      }
+    }
+    const again = M2OoshClass.create().parse('odocker', readFileSync(`${OOSH_DIR}/odocker`, 'utf8'));
+    expect(again.methods.map((m) => m.uuid)).toEqual(model.methods.map((m) => m.uuid)); // stable across independent parses
+  });
+
+  it('determinism is FAILABLE: a perturbed name / owner yields a different derived uuid (seed -> RED)', () => {
+    const lang = M2OoshClass.create();
+    expect(lang.memberUuid('owner-1', 'hello')).toBe(lang.memberUuid('owner-1', 'hello')); // deterministic, not crypto.randomUUID
+    expect(lang.memberUuid('owner-1', 'hello')).not.toBe(lang.memberUuid('owner-1', 'hello2')); // name change -> RED
+    expect(lang.memberUuid('owner-1', 'hello')).not.toBe(lang.memberUuid('owner-2', 'hello')); // owner change -> RED
   });
 });
