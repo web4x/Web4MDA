@@ -1,0 +1,142 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { describe, expect, it } from 'vitest';
+import { ClassModel } from '../../../src/ClassModel.js';
+import { ImportModel } from '../../../src/ImportModel.js';
+import { MethodModel } from '../../../src/MethodModel.js';
+import { ParameterModel } from '../../../src/ParameterModel.js';
+import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
+import { M3Class } from '../../../src/MOF/M3/M3Class.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+
+/** A hand-written OOSH fixture exercising every convention the parser must read (spec/oosh-mda.md). */
+const FIXTURE = `#!/usr/bin/env bash
+source line
+source oo
+
+greeter.hello() # <name> <?loud> # greets a name
+{
+  local name="$1"
+  create.result 0 "hi $name"
+}
+
+private.greeter.secret()
+{
+  echo "shh"
+}
+
+greeter.workspace.set.completion.path() { compgen -d "$1"; }
+`;
+
+describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)', () => {
+  it('has the §3 shape, creates itself through M3Class, is the OOSH language', () => {
+    expect(new RadicalOopGate().init().check(M2OoshClass)).toEqual([]);
+    const m2 = M2OoshClass.create();
+    expect(m2.language).toBe('OOSH');
+    expect(m2.extension).toBe('');
+    expect(m2.directory).toBe('oosh');
+    expect(new M3Class().init().instantiate(M2OoshClass)).toBeInstanceOf(M2OoshClass);
+  });
+
+  it('WRITES a ClassModel as an OOSH script: nouns=objects/verbs=methods, uuid header, source=import, no --flag', () => {
+    const c = new ClassModel();
+    c.name = 'greeter';
+    c.uuid = '11111111-1111-4111-8111-111111111111';
+    c.imports = [Object.assign(new ImportModel(), { name: 'line', from: 'line' })];
+    const hello = new MethodModel();
+    hello.name = 'hello';
+    hello.description = 'greets a name';
+    hello.parameters = [Object.assign(new ParameterModel(), { name: 'name' }), Object.assign(new ParameterModel(), { name: 'loud', isOptional: true })];
+    hello.body = ['  create.result 0 "hi $1"'];
+    const variant = new MethodModel();
+    variant.name = 'run.sshd'; // a VARIANT is a more specific method, never a --flag
+    variant.body = ['  docker run -d sshd'];
+    const secret = new MethodModel();
+    secret.name = 'secret';
+    secret.visibility = 'private';
+    secret.body = ['  echo shh'];
+    c.methods = [hello, variant, secret];
+    const src = M2OoshClass.create().create(c).toSource();
+    expect(src).toContain('# greeter — OOSH class 11111111-1111-4111-8111-111111111111');
+    expect(src).toContain('source line');
+    expect(src).toContain('greeter.hello() # <name> <?loud> # greets a name');
+    expect(src).toContain('greeter.run.sshd()'); // variant is a method
+    expect(src).toContain('private.greeter.secret()');
+    expect(src).not.toContain('--'); // no --flag anywhere
+  });
+
+  it('READS an OOSH script into a ClassModel: methods, params (<req>/<?opt>), private., source=import', () => {
+    const c = M2OoshClass.create().parse('greeter', FIXTURE);
+    expect(c.name).toBe('greeter');
+    expect(c.imports.map((i) => i.from)).toEqual(['line', 'oo']);
+    expect(c.methods.map((m) => m.name)).toEqual(['hello', 'secret', 'workspace.set.completion.path']);
+    const hello = c.methods.find((m) => m.name === 'hello');
+    expect(hello?.description).toBe('greets a name');
+    expect(hello?.parameters.map((p) => [p.name, p.isOptional])).toEqual([
+      ['name', false],
+      ['loud', true],
+    ]);
+    expect(hello?.body.join('\n')).toContain('create.result 0 "hi $name"');
+    expect(c.methods.find((m) => m.name === 'secret')?.visibility).toBe('private');
+    expect(c.methods.find((m) => m.name === 'workspace.set.completion.path')?.body).toEqual(['compgen -d "$1";']);
+  });
+
+  it('ROUND-TRIP: render(parse(x)) is a fixed point — parsing generated OOSH regenerates it identically', () => {
+    const lang = M2OoshClass.create();
+    const g1 = lang.create(lang.parse('greeter', FIXTURE)).toSource();
+    const g2 = lang.create(lang.parse('greeter', g1)).toSource();
+    expect(g2).toBe(g1); // render∘parse is idempotent on its own output
+  });
+
+  it('is failable: a seeded --flag variant in generated OOSH breaks the no-flag assertion', () => {
+    const c = new ClassModel();
+    c.name = 'bad';
+    const m = new MethodModel();
+    m.name = 'run';
+    m.description = 'run --sshd'; // a flag smuggled into the model
+    c.methods = [m];
+    expect(M2OoshClass.create().create(c).toSource()).toContain('--sshd'); // the gate above would catch this
+  });
+
+  it('RUNS under bash: the generated object.verb is callable and returns via the RESULT system (create.result)', () => {
+    const c = new ClassModel();
+    c.name = 'greeter';
+    const hello = new MethodModel();
+    hello.name = 'hello';
+    hello.parameters = [Object.assign(new ParameterModel(), { name: 'name' })];
+    hello.body = ['  create.result 0 "hi $1"'];
+    c.methods = [hello];
+    const script = M2OoshClass.create().create(c).toSource();
+    const dir = mkdtempSync(`${tmpdir()}/web4mda-oosh-`);
+    try {
+      const path = `${dir}/greeter`;
+      writeFileSync(path, script);
+      // minimal RESULT-system shim (create.result per spec §3), then source + call the object.verb
+      const harness = `create.result() { RETURN_VALUE="$1"; RESULT="$2"; }; source "${path}"; greeter.hello Tron; echo "$RESULT"`;
+      const out = execFileSync('bash', ['-c', harness], { encoding: 'utf8' }).trim();
+      expect(out).toBe('hi Tron');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', () => {
+    const dir = process.env['OOSH_DIR'] ?? '/root/oosh';
+    if (!existsSync(`${dir}/odocker`) || !existsSync(`${dir}/oo`)) return;
+    const lang = M2OoshClass.create();
+    const odocker = lang.parseFile(`${dir}/odocker`);
+    const oo = lang.parseFile(`${dir}/oo`);
+    // every parsed method has a name; odocker's object.verb surface is recovered (log + its completion sibling)
+    expect(odocker.methods.every((m) => m.name !== '')).toBe(true);
+    expect(odocker.methods.some((m) => m.name === 'log')).toBe(true);
+    expect(odocker.methods.some((m) => m.name === 'log.completion.container')).toBe(true);
+    expect(oo.methods.some((m) => m.name === 'new')).toBe(true);
+    // round-trip is a fixed point on the real scripts too
+    for (const model of [odocker, oo]) {
+      const g1 = lang.create(model).toSource();
+      const g2 = lang.create(lang.parse(model.name, g1)).toSource();
+      expect(g2, model.name).toBe(g1);
+    }
+  });
+});

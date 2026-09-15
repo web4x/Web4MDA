@@ -3,6 +3,7 @@
 class ParameterModel extends ItemModel {
   +type = ''
   +defaultValue = ''
+  +isOptional = false
   +constructor()
 }
 @enduml

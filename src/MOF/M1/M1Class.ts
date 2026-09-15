@@ -39,7 +39,7 @@ export class M1Class extends UcpComponent {
   save(dir: string): string {
     const source = this.toSource();
     if (source === '') return '';
-    const path = `${dir}/${this.name}.${this.extension}`;
+    const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;
     writeFileSync(path, source);
     return path;
   }

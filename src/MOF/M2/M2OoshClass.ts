@@ -1,0 +1,239 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { ClassModel } from '../../ClassModel.js';
+import { ImportModel } from '../../ImportModel.js';
+import { MethodModel } from '../../MethodModel.js';
+import { ParameterModel } from '../../ParameterModel.js';
+import { M2ES2020Class } from './M2ES2020Class.js';
+import { M3Class } from '../M3/M3Class.js';
+
+/**
+ * M2 — the OOSH class concept (Tron, spec/oosh-mda.md): OOSH (pseudo-OOP Bash) as a Web4MDA generation
+ * TARGET. The OOSH language reads AND writes itself — `sourceOf(model)` renders a ClassModel as an OOSH
+ * script (into `gen/oosh/`, extensionless), and `parse(name, source)` reads a hand-written OOSH script back
+ * into a ClassModel (the c2 interface: each `name.verb() # <params> # desc` method, `<req>`/`<?opt>`/
+ * `<name:default>` parameters, `source` lines as imports; bodies captured verbatim). `generate(...)` drives
+ * the round trip TOP-DOWN M3 → M2 → M1. object.verb = no `--flag`; `source` = extends + import; return =
+ * `create.result <RETURN_VALUE> <RESULT>`. An instance of M3Class. Owner: oopBashExpert@WODA.prod.
+ */
+export class M2OoshClass extends M2ES2020Class {
+  constructor() {
+    super();
+  }
+
+  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
+  static override create(): M2OoshClass {
+    return new M3Class().init().instantiate(M2OoshClass);
+  }
+
+  /** OOSH scripts are extensionless (`odocker`, `oo`, `this`). */
+  override get extension(): string {
+    return '';
+  }
+
+  override get directory(): string {
+    return 'oosh';
+  }
+
+  // ── write: ClassModel → OOSH script ───────────────────────────────────────
+
+  /** Renders an M1 class model as an OOSH script. */
+  override sourceOf(c: ClassModel): string {
+    const lines: string[] = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
+    if (c.description !== '') lines.push(`# ${c.description}`);
+    const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.from)];
+    if (sources.length > 0) {
+      lines.push('');
+      for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
+    }
+    for (const m of c.methods) {
+      lines.push('');
+      lines.push(...this.methodSource(c, m));
+    }
+    return lines.join('\n') + '\n';
+  }
+
+  /** `name.verb() # <params> # desc { body }` — `private.` prefix for a private method. */
+  private methodSource(c: ClassModel, m: MethodModel): string[] {
+    const fq = m.visibility === 'private' ? `private.${c.name}.${m.name}` : `${c.name}.${m.name}`;
+    const params = m.parameters.map((p) => this.paramToken(p)).join(' ');
+    const hasDoc = m.parameters.length > 0 || m.description !== '';
+    const signature = hasDoc ? `${fq}() # ${params} # ${m.description}` : `${fq}()`;
+    return [signature, '{', ...m.body, '}'];
+  }
+
+  /** `<name>` required · `<?name>` optional · `<name:default>` defaulted (spec/oosh-mda.md §2). */
+  private paramToken(p: ParameterModel): string {
+    const inner = p.defaultValue === '' ? p.name : `${p.name}:${p.defaultValue}`;
+    return p.isOptional ? `<?${inner}>` : `<${inner}>`;
+  }
+
+  // ── read: OOSH script → ClassModel ────────────────────────────────────────
+
+  /** Parse an OOSH script's source text into an M1 ClassModel. `name` is the object (the script/noun). */
+  parse(name: string, source: string): ClassModel {
+    const c = new ClassModel();
+    c.name = name;
+    c.uuid = this.stableUuid(name); // deterministic so gen/oosh does not churn (only the class uuid reaches the output)
+    c.level = 'M1';
+    c.language = 'OOSH';
+    const lines = source.split('\n');
+    let seenFunction = false;
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i] ?? '';
+      const sourced = line.match(/^(?:source|\.)\s+(\S+)/);
+      if (sourced !== null && !seenFunction) {
+        c.imports.push(this.importOf(sourced[1] ?? ''));
+        i += 1;
+        continue;
+      }
+      const header = line.match(/^([A-Za-z0-9_.]+)\(\)(.*)$/);
+      if (header !== null) {
+        seenFunction = true;
+        const parsed = this.parseFunction(name, lines, i, header[1] ?? '', header[2] ?? '');
+        c.methods.push(parsed.method);
+        i = parsed.next;
+        continue;
+      }
+      i += 1;
+    }
+    return c;
+  }
+
+  /** Parse the OOSH script at `path` (the file basename is the object name). */
+  parseFile(path: string): ClassModel {
+    const name = path.slice(path.lastIndexOf('/') + 1);
+    return this.parse(name, readFileSync(path, 'utf8'));
+  }
+
+  /**
+   * Parse each named OOSH script under `sourceDir` and regenerate it into `<root>/oosh/<name>`, TOP-DOWN
+   * through M3 → M2 → M1 (Tron): `M3Class` makes the M2 target, the M2 target makes the M1 class, M1 saves.
+   * Returns the written paths.
+   */
+  generate(sourceDir = process.env['OOSH_DIR'] ?? '/root/oosh', names: string[] = ['odocker', 'oo'], root = 'gen'): string[] {
+    mkdirSync(`${root}/oosh`, { recursive: true });
+    const written: string[] = [];
+    for (const name of names) {
+      const model = this.parseFile(`${sourceDir}/${name}`);
+      const m2 = new M3Class().init().instantiate(M2OoshClass); // M3 → M2 (top-down)
+      written.push(m2.create(model).save(`${root}/oosh`)); // M2 → M1 → disk
+    }
+    return written;
+  }
+
+  private importOf(target: string): ImportModel {
+    const i = new ImportModel();
+    i.name = target;
+    i.from = target;
+    return i;
+  }
+
+  private parseFunction(script: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number } {
+    const m = new MethodModel();
+    let name = fullName;
+    if (name.startsWith('private.')) {
+      m.visibility = 'private';
+      name = name.slice('private.'.length);
+    }
+    const prefix = `${script}.`;
+    m.name = name.startsWith(prefix) ? name.slice(prefix.length) : name;
+
+    const braceOnHeader = rest.includes('{');
+    const doc = (braceOnHeader ? rest.slice(0, rest.indexOf('{')) : rest).trim();
+    const parsedDoc = this.parseDoc(doc);
+    m.parameters = parsedDoc.parameters;
+    m.description = parsedDoc.description;
+
+    const braceStart = braceOnHeader ? start : this.findBrace(lines, start + 1);
+    const captured = this.captureBody(lines, braceStart, braceOnHeader ? rest : (lines[braceStart] ?? ''));
+    m.body = captured.body;
+    return { method: m, next: captured.next };
+  }
+
+  /** From `# <params> # description`, extract the ParameterModels and the description. */
+  private parseDoc(doc: string): { parameters: ParameterModel[]; description: string } {
+    const parameters: ParameterModel[] = [];
+    if (!doc.startsWith('#')) return { parameters, description: '' };
+    const parts = doc.replace(/^#\s?/, '').split('#');
+    const paramSection = parts[0] ?? '';
+    const description = parts.length > 1 ? parts.slice(1).join('#').trim() : '';
+    for (const token of paramSection.match(/<[^>]*>/g) ?? []) {
+      const p = new ParameterModel();
+      let inner = token.slice(1, -1);
+      if (inner.startsWith('?')) {
+        p.isOptional = true;
+        inner = inner.slice(1);
+      }
+      const colon = inner.indexOf(':');
+      if (colon >= 0) {
+        p.name = inner.slice(0, colon);
+        p.defaultValue = inner.slice(colon + 1);
+      } else {
+        p.name = inner;
+      }
+      parameters.push(p);
+    }
+    return { parameters, description };
+  }
+
+  private findBrace(lines: string[], from: number): number {
+    for (let k = from; k < lines.length; k += 1) {
+      const l = (lines[k] ?? '').trim();
+      if (l === '' || l.startsWith('#')) continue;
+      return k;
+    }
+    return from;
+  }
+
+  /** Capture the body between matched braces, verbatim. Naive brace counting (best-effort on heredocs/strings). */
+  private captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number } {
+    const body: string[] = [];
+    let depth = 0;
+    for (let k = braceLine; k < lines.length; k += 1) {
+      const text = k === braceLine ? braceLineText : (lines[k] ?? '');
+      const opens = (text.match(/{/g) ?? []).length;
+      const closes = (text.match(/}/g) ?? []).length;
+      if (k === braceLine) {
+        depth = opens - closes;
+        if (depth <= 0) {
+          const open = text.indexOf('{');
+          const close = text.lastIndexOf('}');
+          const inner = close > open ? text.slice(open + 1, close).trim() : '';
+          if (inner !== '') body.push(inner);
+          return { body, next: k + 1 };
+        }
+        continue;
+      }
+      depth += opens - closes;
+      if (depth <= 0) return { body, next: k + 1 };
+      body.push(lines[k] ?? '');
+    }
+    return { body, next: lines.length };
+  }
+
+  /** A deterministic v4-shaped uuid from the script name (stable across runs; passes the uuid gate). */
+  private stableUuid(name: string): string {
+    const h = createHash('sha1').update(`oosh:${name}`).digest('hex');
+    const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+  }
+
+  protected override defaultModel(): ClassModel {
+    const c = super.defaultModel();
+    c.name = 'M2OoshClass';
+    c.language = 'OOSH';
+    return c;
+  }
+
+  /** Constructor-of-the-process: `tsx M2OoshClass.ts` → parse odocker + oo → gen/oosh/. No-op on import. */
+  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    const main = argv[1];
+    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+    for (const p of M2OoshClass.create().generate()) console.log(p);
+    return true;
+  }
+}
+
+M2OoshClass.start();
