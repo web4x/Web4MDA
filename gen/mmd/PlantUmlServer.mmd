@@ -1,12 +1,8 @@
 classDiagram
   %% PlantUmlServer — M1 class 303848e9-8a4b-4e13-89f4-9a542f38bbd6
   class PlantUmlServer {
-    -Model model
-    -initialized
     -alphabet
     +constructor()
-    +init(model) this
-    +isInitialized boolean
     +url string
     +encode(source) Promise<string>
     +svgUrl(source) Promise<string>
@@ -14,4 +10,6 @@ classDiagram
     +svg(source) Promise<string>
     -deflate(bytes) Promise<Uint8Array>
     -char(n) string
+    #defaultModel() Model
   }
+  UcpComponent <|-- PlantUmlServer

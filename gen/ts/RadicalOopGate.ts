@@ -1,18 +1,8 @@
-import { Model } from './Model.js';
+import { UcpComponent } from './UcpComponent.js';
 
-export class RadicalOopGate {
-  private model: Model = {};
-  private initialized = false;
-  constructor() {}
-
-  init(model: Model = {}): this {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
+export class RadicalOopGate extends UcpComponent {
+  constructor() {
+    super();
   }
 
   check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[] {

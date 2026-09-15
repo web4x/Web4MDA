@@ -7,6 +7,7 @@ export class MethodModel extends ItemModel {
   body = [];
   visibility = 'public';
   isStatic = false;
+  isOverride = false;
   isAsync = false;
   isGetter = false;
   constructor() {

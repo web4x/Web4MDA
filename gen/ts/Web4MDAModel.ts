@@ -1,7 +1,6 @@
 import { ItemModel } from './ItemModel.js';
 
 export class Web4MDAModel extends ItemModel {
-  override name = 'Web4MDA';
   override displayName = 'Web4 MDA';
   override icon = 'symbol-structure';
   override badge = 'M1';

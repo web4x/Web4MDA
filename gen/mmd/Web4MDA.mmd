@@ -1,11 +1,9 @@
 classDiagram
   %% Web4MDA — M1 class 19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0
   class Web4MDA {
-    -Model model
-    -initialized
     +constructor()
-    +init(model) this
-    +isInitialized boolean
     +describe() string
     +start(argv, entry)$ boolean
+    #defaultModel() Model
   }
+  UcpComponent <|-- Web4MDA

@@ -1,12 +1,8 @@
 @startuml
 ' PlantUmlServer — M1 class 303848e9-8a4b-4e13-89f4-9a542f38bbd6
-class PlantUmlServer {
-  -model: Model = {}
-  -initialized = false
+class PlantUmlServer extends UcpComponent {
   -alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
   +constructor()
-  +init(model: Model): this
-  +isInitialized: boolean
   +url: string
   +encode(source: string): Promise<string>
   +svgUrl(source: string): Promise<string>
@@ -14,5 +10,6 @@ class PlantUmlServer {
   +svg(source: string): Promise<string>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
+  #defaultModel(): Model
 }
 @enduml

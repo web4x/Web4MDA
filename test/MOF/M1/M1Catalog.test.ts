@@ -48,18 +48,19 @@ describe('M1Catalog', () => {
 
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel']);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'UcpComponent']);
+    expect(catalog.classes().filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Displayable']);
     expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Model', 'TypedModel', 'ItemModel', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Model', 'TypedModel', 'ItemModel', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
   it('generate() writes every class in every language: ts, js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const expected = [
       ...names.map((n) => `ts/${n}.ts`),
-      ...names.map((n) => `js/${n}.js`),
+      ...names.filter((n) => n !== 'Displayable').map((n) => `js/${n}.js`),
       ...names.flatMap((n) => (svgReachable ? [`puml/${n}.puml`, `svg/${n}.svg`] : [`puml/${n}.puml`])),
       ...names.map((n) => `mmd/${n}.mmd`),
     ];
@@ -69,7 +70,7 @@ describe('M1Catalog', () => {
   it('generated puml + mmd carry each class by name and uuid', () => {
     const catalog = new M1Catalog().init();
     for (const c of catalog.classes()) {
-      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(`class ${c.name}`);
+      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
       expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(c.uuid);
       expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name} {`);
       expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
@@ -95,7 +96,7 @@ describe('M1Catalog', () => {
   });
 
   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
-    for (const name of names) {
+    for (const name of names.filter((n) => n !== 'Displayable')) {
       const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated in CODE, not inside string literals ('public' is a legal value)
       expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
@@ -134,9 +135,15 @@ describe('M1Catalog', () => {
     }
     expect([model.displayName, model.icon, model.badge, model.description]).toEqual(['Web4 MDA', 'symbol-structure', 'M1', 'Web4 Model-Driven Architecture']);
     expect(new Web4MDAModel()).toBeInstanceOf(Model);
-    expect(model.name).toBe('Web4MDA');
+    expect(model.name).toBe('');
     expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);
     expect(Web4MDA.length).toBe(0);
+    const UcpComponent = await jsClass('UcpComponent');
+    expect(w).toBeInstanceOf(UcpComponent);
+    const displayable = w as unknown as { name: string; displayName: string; icon: string };
+    expect([displayable.name, displayable.displayName, displayable.icon]).toEqual(['Web4MDA', 'Web4 MDA', 'symbol-structure']);
+    const bare = new (await jsClass('PlantUmlServer'))() as { init(): { name: string; displayName: string } };
+    expect([bare.init().name, bare.init().displayName]).toEqual(['PlantUmlServer', 'PlantUmlServer']);
     const RadicalOopGate = await jsClass('RadicalOopGate');
     const gate = new RadicalOopGate() as { init(): { check(ctor: unknown): string[] } };
     expect(gate.init().check(Web4MDA)).toEqual([]);
@@ -154,6 +161,7 @@ describe('M1Catalog', () => {
     ]);
     const PlantUmlServer = await jsClass('PlantUmlServer');
     const server = new PlantUmlServer() as { init(): { encode(s: string): Promise<string>; url: string } };
+    // (PlantUmlServer class already fetched above as `bare`)
     expect(await server.init().encode('@startuml\nclass A\n@enduml')).toMatch(/^[0-9A-Za-z_-]{10,}$/);
     expect(await server.init().encode('@startuml\nclass A\n@enduml')).toBe(await new PlantUmlServerTs().init().encode('@startuml\nclass A\n@enduml'));
   });

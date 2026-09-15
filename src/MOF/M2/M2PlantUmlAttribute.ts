@@ -15,6 +15,6 @@ export class M2PlantUmlAttribute extends M2AbstractAttribute {
   override toSource(): string {
     const a = this.attribute;
     const type = a.type === '' ? '' : `: ${a.type}`;
-    return `${a.visibility === 'private' ? '-' : '+'}${a.name}${type} = ${a.initializer}`;
+    return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.name}${type} = ${a.initializer}`;
   }
 }

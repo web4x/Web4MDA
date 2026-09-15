@@ -1,7 +1,6 @@
 @startuml
 ' PlantUmlServerModel — M1 class d6712228-0e19-43df-b868-88b08594ced2
 class PlantUmlServerModel extends ItemModel {
-  +name = 'PlantUmlServer'
   +url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'
   +constructor()
 }

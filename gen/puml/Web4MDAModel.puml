@@ -1,7 +1,6 @@
 @startuml
 ' Web4MDAModel — M1 class dd2fc912-075e-4ef3-8d58-823c3e3379ef
 class Web4MDAModel extends ItemModel {
-  +name = 'Web4MDA'
   +displayName = 'Web4 MDA'
   +icon = 'symbol-structure'
   +badge = 'M1'

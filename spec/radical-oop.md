@@ -82,7 +82,25 @@ Web4MDA.start();
 
 **Tron, 2026-09-14:** *"every class MUST have an empty parameterless constructor"* and *"every class must have a private attribute `model` of the abstract class `Model` initialized with an empty JSON `{}`. It must have an `init` method returning `this` that initializes the model and sets the private attribute `isInitialized` to true."*
 
-This is the shape of **every** class in Web4MDA:
+**Tron, 2026-09-15 (DRY):** the shape below is written ONCE, in `src/UcpComponent.ts`. *"We need a Component base class: UcpComponent that classes with models have to extend. It implements Displayable and Model."* Every class with a model `extends UcpComponent` and inherits `model` (protected), `init()`, `isInitialized`, and the `Displayable` getters (`name`, `displayName`, `icon`, `badge`, `description`); it overrides only `protected defaultModel()` to name its model class. `Displayable` is an interface (`src/Displayable.ts`) with `get displayName(): string` etc. **`name` defaults to the class name** (later fully qualified with its package, e.g. `com.google.EAM.layer2.GoogleMapModel`); **`displayName` defaults to `name`**. A class that repeats the machinery instead of extending `UcpComponent` is a DRY violation.
+
+```ts
+import { Model } from './Model.js';
+import { RoomModel } from './RoomModel.js';
+import { UcpComponent } from './UcpComponent.js';
+
+export class Room extends UcpComponent {
+  constructor() {
+    super();                           // empty, parameterless — always
+  }
+
+  protected override defaultModel(): Model {
+    return new RoomModel();            // the only thing a class says about its model's birth
+  }
+}
+```
+
+The machinery that `UcpComponent` carries for it (this is what every class USED to spell out):
 
 ```ts
 import { Model } from './Model.js';

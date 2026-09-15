@@ -1,4 +1,4 @@
-import { Model } from './Model.js';
+import { UcpComponent } from './UcpComponent.js';
 
 /**
  * RadicalOopGate — gates the spec/radical-oop.md §3 shape of a class (§12: gate the hazard):
@@ -6,20 +6,9 @@ import { Model } from './Model.js';
  * instance and flips `isInitialized`. Returns the violations; an empty list is green.
  * Method bodies are plain ES2020 so the generated JS gate runs in a browser too.
  */
-export class RadicalOopGate {
-  private model: Model = {};
-  private initialized = false;
-
-  constructor() {}
-
-  init(model: Model = {}): this {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
+export class RadicalOopGate extends UcpComponent {
+  constructor() {
+    super();
   }
 
   check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[] {

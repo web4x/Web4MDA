@@ -5,6 +5,7 @@ import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
+import { UcpComponent } from '../../UcpComponent.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M2ES2020Attribute } from './M2ES2020Attribute.js';
 
@@ -13,29 +14,14 @@ import { M2ES2020Attribute } from './M2ES2020Attribute.js';
  * plain ECMAScript (no types, no visibility keywords, no `abstract`).
  * An instance of M3Class.
  */
-export class M2ES2020Class {
-  private model: Model = {};
-  private initialized = false;
-
-  constructor() {}
+export class M2ES2020Class extends UcpComponent {
+  constructor() {
+    super();
+  }
 
   /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
   static create(): M2ES2020Class {
     return new M3Class().init().instantiate(M2ES2020Class);
-  }
-
-  init(model: Model = this.defaultModel()): this {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
-  }
-
-  get name(): string {
-    return this.model instanceof ClassModel ? this.model.name : '';
   }
 
   get language(): 'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' {
@@ -71,7 +57,8 @@ export class M2ES2020Class {
 
   /** Renders an M1 class model as source in this metaclass's language. */
   sourceOf(c: ClassModel): string {
-    const lines: string[] = [...c.imports];
+    if (c.isInterface) return this.interfaceSource(c);
+    const lines: string[] = this.importLines(c);
     if (lines.length > 0) lines.push('');
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
@@ -88,12 +75,22 @@ export class M2ES2020Class {
     return lines.join('\n') + '\n';
   }
 
-  protected defaultModel(): ClassModel {
+  protected override defaultModel(): ClassModel {
     const c = new ClassModel();
     c.name = 'M2ES2020Class';
     c.level = 'M2';
     c.language = 'ES2020';
     return c;
+  }
+
+  /** ES2020 has no interfaces: no artifact. A language with them overrides this. */
+  protected interfaceSource(_c: ClassModel): string {
+    return '';
+  }
+
+  /** ES2020 keeps only value imports; `import type` lines are TypeScript-only. */
+  protected importLines(c: ClassModel): string[] {
+    return c.imports.filter((l) => !l.startsWith('import type '));
   }
 
   protected classHeader(c: ClassModel): string {
@@ -109,7 +106,7 @@ export class M2ES2020Class {
   }
 
   protected methodLines(m: MethodModel): string[] {
-    const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
+    const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${this.overrideText(m)}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
     const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
     return [`  ${prefix}${m.name}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${l}`), '  }'];
   }
@@ -125,5 +122,16 @@ export class M2ES2020Class {
   /** ES2020 has no visibility keywords; a language that has them overrides this. */
   protected visibilityText(_m: MethodModel): string {
     return '';
+  }
+
+  /** ES2020 has no `override`; a language that has it overrides this. */
+  protected overrideText(_m: MethodModel): string {
+    return '';
+  }
+
+  /** `name(params): ret` — the signature a method shows in a declaration. */
+  protected signature(m: MethodModel): string {
+    const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
+    return `${m.isGetter ? 'get ' : ''}${m.name}(${params})${this.returnTypeText(m)}`;
   }
 }

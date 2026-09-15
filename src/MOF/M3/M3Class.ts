@@ -37,7 +37,7 @@ export class M3Class extends M3Element {
     return new M3Relationship().init(r);
   }
 
-  protected defaultModel(): ClassModel {
+  protected override defaultModel(): ClassModel {
     const c = new ClassModel();
     c.name = 'M3Class';
     c.level = 'M3';

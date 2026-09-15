@@ -24,6 +24,7 @@ export class M2MermaidClass extends M2ES2020Class {
   }
 
   override sourceOf(c: ClassModel): string {
+    if (c.isInterface) return this.interfaceSource(c);
     const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name} {`];
     if (c.isAbstract) lines.push('    <<abstract>>');
     for (const a of c.attributes) lines.push(this.attributeLine(a));
@@ -31,6 +32,15 @@ export class M2MermaidClass extends M2ES2020Class {
     for (const m of c.methods) lines.push(...this.methodLines(m));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${c.superclass} <|-- ${c.name}`);
+    for (const i of c.interfaces) lines.push(`  ${i} <|.. ${c.name}`);
+    return lines.join('\n') + '\n';
+  }
+
+  /** `<<interface>>` stereotype, no constructor. */
+  protected override interfaceSource(c: ClassModel): string {
+    const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name} {`, '    <<interface>>'];
+    for (const m of c.methods) lines.push(...this.methodLines(m));
+    lines.push('  }');
     return lines.join('\n') + '\n';
   }
 
@@ -48,6 +58,6 @@ export class M2MermaidClass extends M2ES2020Class {
   protected override methodLines(m: MethodModel): string[] {
     const params = m.parameters.map((p) => p.name).join(', ');
     const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})${m.isStatic ? '$' : ''}`;
-    return [`    ${m.visibility === 'private' ? '-' : '+'}${signature} ${m.returnType}`];
+    return [`    ${m.visibility === 'private' ? '-' : m.visibility === 'protected' ? '#' : '+'}${signature} ${m.returnType}`];
   }
 }

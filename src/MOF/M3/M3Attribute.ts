@@ -11,7 +11,7 @@ export class M3Attribute extends M3Element {
     super();
   }
 
-  protected defaultModel(): AttributeModel {
+  protected override defaultModel(): AttributeModel {
     const a = new AttributeModel();
     a.name = 'M3Attribute';
     return a;

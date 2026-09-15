@@ -1,32 +1,24 @@
 import { writeFileSync } from 'node:fs';
 import { Model } from '../../Model.js';
 import { ClassModel } from '../../ClassModel.js';
+import { UcpComponent } from '../../UcpComponent.js';
 import type { M2ES2020Class } from '../M2/M2ES2020Class.js';
 
 /**
  * M1 — a concrete class of this repository, as an object.
  * Created by an M2 class (its metaclass), which owns the language it is rendered in.
  */
-export class M1Class {
-  private model: Model = {};
-  private initialized = false;
+export class M1Class extends UcpComponent {
   private metaclass: M2ES2020Class | undefined = undefined;
 
-  constructor() {}
+  constructor() {
+    super();
+  }
 
-  init(model: Model = new ClassModel(), metaclass?: M2ES2020Class): this {
-    this.model = model;
+  override init(model: Model = new ClassModel(), metaclass?: M2ES2020Class): this {
+    super.init(model);
     this.metaclass = metaclass;
-    this.initialized = true;
     return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
-  }
-
-  get name(): string {
-    return this.model instanceof ClassModel ? this.model.name : '';
   }
 
   get classModel(): ClassModel {
@@ -43,10 +35,12 @@ export class M1Class {
     return this.metaclass === undefined ? '' : this.metaclass.sourceOf(this.classModel);
   }
 
-  /** Writes this class to `<dir>/<name>.<extension>` and returns the path. */
+  /** Writes this class to `<dir>/<name>.<extension>` and returns the path — '' when this language has no artifact for it. */
   save(dir: string): string {
+    const source = this.toSource();
+    if (source === '') return '';
     const path = `${dir}/${this.name}.${this.extension}`;
-    writeFileSync(path, this.toSource());
+    writeFileSync(path, source);
     return path;
   }
 }

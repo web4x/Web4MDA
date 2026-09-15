@@ -1,20 +1,11 @@
 import { Model } from './Model.js';
 import { PlantUmlServerModel } from './PlantUmlServerModel.js';
+import { UcpComponent } from './UcpComponent.js';
 
-export class PlantUmlServer {
-  model = {};
-  initialized = false;
+export class PlantUmlServer extends UcpComponent {
   alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
-  constructor() {}
-
-  init(model = new PlantUmlServerModel()) {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized() {
-    return this.initialized;
+  constructor() {
+    super();
   }
 
   get url() {
@@ -59,5 +50,9 @@ export class PlantUmlServer {
 
   char(n) {
     return this.alphabet.charAt(n & 0x3f);
+  }
+
+  defaultModel() {
+    return new PlantUmlServerModel();
   }
 }

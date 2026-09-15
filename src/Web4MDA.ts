@@ -1,4 +1,5 @@
 import { Model } from './Model.js';
+import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from './Web4MDAModel.js';
 
 /**
@@ -7,28 +8,14 @@ import { Web4MDAModel } from './Web4MDAModel.js';
  * No free functions, no rogue module-level code — the class starts itself.
  * Environment-agnostic: runs under Node and as a browser ES module (no `node:` imports, no bare `process`).
  */
-export class Web4MDA {
-  /** The model — empty JSON until init() (spec §3). */
-  private model: Model = {};
-  private initialized = false;
-
-  /** Every class has an empty, parameterless constructor (spec §3). */
-  constructor() {}
-
-  /** Initializes the model; state enters here, never through the constructor (spec §3). */
-  init(model: Model = new Web4MDAModel()): this {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
+export class Web4MDA extends UcpComponent {
+  constructor() {
+    super();
   }
 
   describe(): string {
     if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';
-    return `${this.model.name} v${this.model.version}`;
+    return `${this.name} v${this.model.version}`;
   }
 
   /**
@@ -40,6 +27,10 @@ export class Web4MDA {
     if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
     console.log(new Web4MDA().init().describe());
     return true;
+  }
+
+  protected override defaultModel(): Model {
+    return new Web4MDAModel();
   }
 }
 

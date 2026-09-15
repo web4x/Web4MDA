@@ -9,7 +9,7 @@ describe('M1Class', () => {
 
   it('answers honestly without a metaclass', () => {
     const m1 = new M1Class().init();
-    expect(m1.name).toBe('');
+    expect(m1.name).toBe('M1Class');
     expect(m1.toSource()).toBe('');
   });
 });

@@ -24,8 +24,10 @@ describe('Web4MDA', () => {
     expect(mda).toHaveProperty('model', model);
     expect(model).toBeInstanceOf(Model);
     expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);
-    expect(model.name).toBe('Web4MDA');
-    expect(model.displayName).toBe('Web4 MDA');
+    expect(model.name).toBe('');
+    expect(mda.name).toBe('Web4MDA');
+    expect(mda.displayName).toBe('Web4 MDA');
+    expect([mda.icon, mda.badge, mda.description]).toEqual(['symbol-structure', 'M1', 'Web4 Model-Driven Architecture']);
     expect(model.icon).toBe('symbol-structure');
     expect(model.badge).toBe('M1');
     expect(model.description).toBe('Web4 Model-Driven Architecture');

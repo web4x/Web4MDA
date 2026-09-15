@@ -1,0 +1,18 @@
+classDiagram
+  %% UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
+  class UcpComponent {
+    <<abstract>>
+    #Model model
+    -initialized
+    +constructor()
+    +init(model) this
+    +isInitialized boolean
+    +name string
+    +displayName string
+    +icon string
+    +badge string
+    +description string
+    #defaultModel() Model
+    -display(field) string
+  }
+  Displayable <|.. UcpComponent

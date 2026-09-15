@@ -1,0 +1,49 @@
+import { ItemModel } from './ItemModel.js';
+import { Model } from './Model.js';
+import { TypedModel } from './TypedModel.js';
+
+export class UcpComponent {
+  model = {};
+  initialized = false;
+  constructor() {}
+
+  init(model = this.defaultModel()) {
+    this.model = model;
+    this.initialized = true;
+    return this;
+  }
+
+  get isInitialized() {
+    return this.initialized;
+  }
+
+  get name() {
+    const name = this.model instanceof TypedModel ? this.model.name : '';
+    return name === '' ? this.constructor.name : name;
+  }
+
+  get displayName() {
+    const displayName = this.display('displayName');
+    return displayName === '' ? this.name : displayName;
+  }
+
+  get icon() {
+    return this.display('icon');
+  }
+
+  get badge() {
+    return this.display('badge');
+  }
+
+  get description() {
+    return this.display('description');
+  }
+
+  defaultModel() {
+    return {};
+  }
+
+  display(field) {
+    return this.model instanceof ItemModel ? this.model[field] : '';
+  }
+}

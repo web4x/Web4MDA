@@ -10,8 +10,10 @@ export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
   language: 'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | '' = '';
   isAbstract = false;
+  isInterface = false;
   isEntry = false;
   superclass = '';
+  interfaces: string[] = [];
   imports: string[] = [];
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];

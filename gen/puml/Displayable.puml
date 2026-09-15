@@ -1,0 +1,10 @@
+@startuml
+' Displayable — M1 interface 58ef1bf3-87ea-4ea4-a63c-219958631dca
+interface Displayable {
+  +name: string
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+}
+@enduml

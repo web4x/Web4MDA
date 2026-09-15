@@ -8,6 +8,7 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
+import { UcpComponent } from '../../UcpComponent.js';
 
 /**
  * M1Catalog — the models of the classes that currently exist at M1 in this repository
@@ -16,20 +17,9 @@ import { ParameterModel } from '../../ParameterModel.js';
  * The catalog owns the knowledge "which M1 classes exist and what they look like";
  * the M2 classes create them from it. Gated against the files on disk in M1Catalog.test.ts.
  */
-export class M1Catalog {
-  private model: Model = {};
-  private initialized = false;
-
-  constructor() {}
-
-  init(model: Model = new ClassModel()): this {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
+export class M1Catalog extends UcpComponent {
+  constructor() {
+    super();
   }
 
   /** The languages every M1 class is generated in. */
@@ -48,7 +38,8 @@ export class M1Catalog {
       const dir = `${root}/${language.extension}`;
       mkdirSync(dir, { recursive: true });
       for (const m1 of language.createExisting(this)) {
-        written.push(m1.save(dir));
+        const path = m1.save(dir);
+        if (path !== '') written.push(path);
         written.push(...(await language.derived(m1, root)));
       }
     }
@@ -72,6 +63,8 @@ export class M1Catalog {
       this.modelClass(),
       this.typedModelClass(),
       this.itemModelClass(),
+      this.displayableClass(),
+      this.ucpComponentClass(),
       this.attributeModelClass(),
       this.parameterModelClass(),
       this.methodModelClass(),
@@ -90,7 +83,7 @@ export class M1Catalog {
   }
 
   concreteClasses(): ClassModel[] {
-    return this.classes().filter((c) => !c.isAbstract);
+    return this.classes().filter((c) => !c.isAbstract && !c.isInterface);
   }
 
   /** `src/Model.ts` */
@@ -106,7 +99,10 @@ export class M1Catalog {
     c.isAbstract = true;
     c.superclass = 'Model';
     c.imports = ["import { Model } from './Model.js';"];
-    c.attributes = [this.attribute('uuid', 'string', 'public', 'crypto.randomUUID()'), this.attribute('name', '', 'public', "''")];
+    c.attributes = [
+      this.attribute('uuid', 'string', 'public', 'crypto.randomUUID()'),
+      this.attribute('name', '', 'public', "''"),
+    ];
     return c;
   }
 
@@ -116,16 +112,83 @@ export class M1Catalog {
     c.isAbstract = true;
     c.superclass = 'TypedModel';
     c.imports = ["import { TypedModel } from './TypedModel.js';"];
-    c.attributes = ['displayName', 'icon', 'badge', 'description'].map((n) => this.attribute(n, '', 'public', "''"));
+    c.attributes = [
+      this.attribute('displayName', '', 'public', "''"),
+      this.attribute('icon', '', 'public', "''"),
+      this.attribute('badge', '', 'public', "''"),
+      this.attribute('description', '', 'public', "''"),
+    ];
+    return c;
+  }
+
+  /** `src/Displayable.ts` */
+  displayableClass(): ClassModel {
+    const c = this.classModel('Displayable', '58ef1bf3-87ea-4ea4-a63c-219958631dca');
+    c.isInterface = true;
+    c.methods = [
+      this.getter('name', 'string', []),
+      this.getter('displayName', 'string', []),
+      this.getter('icon', 'string', []),
+      this.getter('badge', 'string', []),
+      this.getter('description', 'string', []),
+    ];
+    return c;
+  }
+
+  /** `src/UcpComponent.ts` */
+  ucpComponentClass(): ClassModel {
+    const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
+    c.isAbstract = true;
+    c.interfaces = ['Displayable'];
+    c.imports = ["import type { Displayable } from './Displayable.js';", "import { ItemModel } from './ItemModel.js';", "import { Model } from './Model.js';", "import { TypedModel } from './TypedModel.js';"];
+    c.attributes = [
+      this.attribute('model', 'Model', 'protected', '{}'),
+      this.attribute('initialized', '', 'private', 'false'),
+    ];
+    c.methods = [
+      this.method('init', [this.parameter('model', 'Model', 'this.defaultModel()')], 'this', [
+        'this.model = model;',
+        'this.initialized = true;',
+        'return this;',
+      ]),
+      this.getter('isInitialized', 'boolean', [
+        'return this.initialized;',
+      ]),
+      this.getter('name', 'string', [
+        "const name = this.model instanceof TypedModel ? this.model.name : '';",
+        "return name === '' ? this.constructor.name : name;",
+      ]),
+      this.getter('displayName', 'string', [
+        "const displayName = this.display('displayName');",
+        "return displayName === '' ? this.name : displayName;",
+      ]),
+      this.getter('icon', 'string', [
+        "return this.display('icon');",
+      ]),
+      this.getter('badge', 'string', [
+        "return this.display('badge');",
+      ]),
+      this.getter('description', 'string', [
+        "return this.display('description');",
+      ]),
+      this.method('defaultModel', [], 'Model', [
+        'return {};',
+      ], { visibility: 'protected' }),
+      this.method('display', [this.parameter('field', "'displayName' | 'icon' | 'badge' | 'description'", '')], 'string', [
+        "return this.model instanceof ItemModel ? this.model[field] : '';",
+      ], { visibility: 'private' }),
+    ];
     return c;
   }
 
   /** `src/AttributeModel.ts` */
   attributeModelClass(): ClassModel {
-    const c = this.itemModelSubclass('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
+    const c = this.classModel('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';"];
     c.attributes = [
       this.attribute('type', '', 'public', "''"),
-      this.attribute('visibility', "'public' | 'private'", 'public', "'public'"),
+      this.attribute('visibility', "'public' | 'protected' | 'private'", 'public', "'public'"),
       this.attribute('initializer', '', 'public', "''"),
       this.attribute('isOverride', '', 'public', 'false'),
     ];
@@ -134,21 +197,28 @@ export class M1Catalog {
 
   /** `src/ParameterModel.ts` */
   parameterModelClass(): ClassModel {
-    const c = this.itemModelSubclass('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
-    c.attributes = [this.attribute('type', '', 'public', "''"), this.attribute('defaultValue', '', 'public', "''")];
+    const c = this.classModel('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';"];
+    c.attributes = [
+      this.attribute('type', '', 'public', "''"),
+      this.attribute('defaultValue', '', 'public', "''"),
+    ];
     return c;
   }
 
   /** `src/MethodModel.ts` */
   methodModelClass(): ClassModel {
-    const c = this.itemModelSubclass('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
-    c.imports.push("import { ParameterModel } from './ParameterModel.js';");
+    const c = this.classModel('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';", "import { ParameterModel } from './ParameterModel.js';"];
     c.attributes = [
       this.attribute('parameters', 'ParameterModel[]', 'public', '[]'),
       this.attribute('returnType', '', 'public', "''"),
       this.attribute('body', 'string[]', 'public', '[]'),
-      this.attribute('visibility', "'public' | 'private'", 'public', "'public'"),
+      this.attribute('visibility', "'public' | 'protected' | 'private'", 'public', "'public'"),
       this.attribute('isStatic', '', 'public', 'false'),
+      this.attribute('isOverride', '', 'public', 'false'),
       this.attribute('isAsync', '', 'public', 'false'),
       this.attribute('isGetter', '', 'public', 'false'),
     ];
@@ -157,7 +227,9 @@ export class M1Catalog {
 
   /** `src/RelationshipModel.ts` */
   relationshipModelClass(): ClassModel {
-    const c = this.itemModelSubclass('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
+    const c = this.classModel('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';"];
     c.attributes = [
       this.attribute('kind', "'contains' | ''", 'public', "''"),
       this.attribute('source', '', 'public', "''"),
@@ -168,14 +240,17 @@ export class M1Catalog {
 
   /** `src/ClassModel.ts` */
   classModelClass(): ClassModel {
-    const c = this.itemModelSubclass('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
-    c.imports.push("import { AttributeModel } from './AttributeModel.js';", "import { MethodModel } from './MethodModel.js';");
+    const c = this.classModel('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';", "import { AttributeModel } from './AttributeModel.js';", "import { MethodModel } from './MethodModel.js';"];
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
       this.attribute('language', "'TypeScript' | 'ES2020' | 'PlantUML' | 'Mermaid' | ''", 'public', "''"),
       this.attribute('isAbstract', '', 'public', 'false'),
+      this.attribute('isInterface', '', 'public', 'false'),
       this.attribute('isEntry', '', 'public', 'false'),
       this.attribute('superclass', '', 'public', "''"),
+      this.attribute('interfaces', 'string[]', 'public', '[]'),
       this.attribute('imports', 'string[]', 'public', '[]'),
       this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
       this.attribute('methods', 'MethodModel[]', 'public', '[]'),
@@ -185,9 +260,10 @@ export class M1Catalog {
 
   /** `src/PlantUmlServerModel.ts` */
   plantUmlServerModelClass(): ClassModel {
-    const c = this.itemModelSubclass('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
+    const c = this.classModel('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
+    c.superclass = 'ItemModel';
+    c.imports = ["import { ItemModel } from './ItemModel.js';"];
     c.attributes = [
-      this.overridingAttribute('name', "'PlantUmlServer'"),
       this.attribute('url', '', 'public', "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'"),
     ];
     return c;
@@ -196,21 +272,12 @@ export class M1Catalog {
   /** `src/PlantUmlServer.ts` */
   plantUmlServerClass(): ClassModel {
     const c = this.classModel('PlantUmlServer', '303848e9-8a4b-4e13-89f4-9a542f38bbd6');
-    c.imports = ["import { Model } from './Model.js';", "import { PlantUmlServerModel } from './PlantUmlServerModel.js';"];
+    c.superclass = 'UcpComponent';
+    c.imports = ["import { Model } from './Model.js';", "import { PlantUmlServerModel } from './PlantUmlServerModel.js';", "import { UcpComponent } from './UcpComponent.js';"];
     c.attributes = [
-      this.attribute('model', 'Model', 'private', '{}'),
-      this.attribute('initialized', '', 'private', 'false'),
       this.attribute('alphabet', '', 'private', "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'"),
     ];
     c.methods = [
-      this.method('init', [this.parameter('model', 'Model', 'new PlantUmlServerModel()')], 'this', [
-        'this.model = model;',
-        'this.initialized = true;',
-        'return this;',
-      ]),
-      this.getter('isInitialized', 'boolean', [
-        'return this.initialized;',
-      ]),
       this.getter('url', 'string', [
         "return this.model instanceof PlantUmlServerModel ? this.model.url : '';",
       ]),
@@ -244,10 +311,13 @@ export class M1Catalog {
       this.method('deflate', [this.parameter('bytes', 'Uint8Array<ArrayBuffer>', '')], 'Promise<Uint8Array>', [
         "const compressed = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));",
         'return new Uint8Array(await new Response(compressed).arrayBuffer());',
-      ], { isPrivate: true, isAsync: true }),
+      ], { visibility: 'private', isAsync: true }),
       this.method('char', [this.parameter('n', 'number', '')], 'string', [
         'return this.alphabet.charAt(n & 0x3f);',
-      ], { isPrivate: true }),
+      ], { visibility: 'private' }),
+      this.method('defaultModel', [], 'Model', [
+        'return new PlantUmlServerModel();',
+      ], { visibility: 'protected', isOverride: true }),
     ];
     return c;
   }
@@ -255,20 +325,9 @@ export class M1Catalog {
   /** `src/RadicalOopGate.ts` */
   radicalOopGateClass(): ClassModel {
     const c = this.classModel('RadicalOopGate', '8c23ef7a-99c9-486f-9464-a5a44070abd0');
-    c.imports = ["import { Model } from './Model.js';"];
-    c.attributes = [
-      this.attribute('model', 'Model', 'private', '{}'),
-      this.attribute('initialized', '', 'private', 'false'),
-    ];
+    c.superclass = 'UcpComponent';
+    c.imports = ["import { UcpComponent } from './UcpComponent.js';"];
     c.methods = [
-      this.method('init', [this.parameter('model', 'Model', '{}')], 'this', [
-        'this.model = model;',
-        'this.initialized = true;',
-        'return this;',
-      ]),
-      this.getter('isInitialized', 'boolean', [
-        'return this.initialized;',
-      ]),
       this.method('check', [this.parameter('ctor', 'new () => { init(): unknown; isInitialized: boolean }', '')], 'string[]', [
         'const violations = [];',
         'if (ctor.length !== 0) violations.push(`${ctor.name}: constructor takes ${ctor.length} parameter(s), must take 0`);',
@@ -283,13 +342,13 @@ export class M1Catalog {
     ];
     return c;
   }
+
   /** `src/Web4MDAModel.ts` */
   web4MDAModelClass(): ClassModel {
     const c = this.classModel('Web4MDAModel', 'dd2fc912-075e-4ef3-8d58-823c3e3379ef');
     c.superclass = 'ItemModel';
     c.imports = ["import { ItemModel } from './ItemModel.js';"];
     c.attributes = [
-      this.overridingAttribute('name', "'Web4MDA'"),
       this.overridingAttribute('displayName', "'Web4 MDA'"),
       this.overridingAttribute('icon', "'symbol-structure'"),
       this.overridingAttribute('badge', "'M1'"),
@@ -303,34 +362,25 @@ export class M1Catalog {
   web4MDAClass(): ClassModel {
     const c = this.classModel('Web4MDA', '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0');
     c.isEntry = true;
-    c.imports = ["import { Model } from './Model.js';", "import { Web4MDAModel } from './Web4MDAModel.js';"];
-    c.attributes = [this.attribute('model', 'Model', 'private', '{}'), this.attribute('initialized', '', 'private', 'false')];
+    c.superclass = 'UcpComponent';
+    c.imports = ["import { Model } from './Model.js';", "import { UcpComponent } from './UcpComponent.js';", "import { Web4MDAModel } from './Web4MDAModel.js';"];
     c.methods = [
-      this.method('init', [this.parameter('model', 'Model', 'new Web4MDAModel()')], 'this', [
-        'this.model = model;',
-        'this.initialized = true;',
-        'return this;',
-      ]),
-      this.getter('isInitialized', 'boolean', ['return this.initialized;']),
       this.method('describe', [], 'string', [
         "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
-        'return `${this.model.name} v${this.model.version}`;',
+        'return `${this.name} v${this.model.version}`;',
       ]),
-      this.staticMethod(
-        'start',
-        [this.parameter('argv', 'readonly string[]', 'globalThis.process?.argv ?? []'), this.parameter('entry', 'string', 'import.meta.url')],
-        'boolean',
-        [
-          'const main = argv[1];',
-          'if (main === undefined || new URL(main, \'file:///\').href !== entry) return false;',
-          'console.log(new Web4MDA().init().describe());',
-          'return true;',
-        ],
-      ),
+      this.method('start', [this.parameter('argv', 'readonly string[]', 'globalThis.process?.argv ?? []'), this.parameter('entry', 'string', 'import.meta.url')], 'boolean', [
+        'const main = argv[1];',
+        "if (main === undefined || new URL(main, 'file:///').href !== entry) return false;",
+        'console.log(new Web4MDA().init().describe());',
+        'return true;',
+      ], { isStatic: true }),
+      this.method('defaultModel', [], 'Model', [
+        'return new Web4MDAModel();',
+      ], { visibility: 'protected', isOverride: true }),
     ];
     return c;
   }
-
   /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
   private classModel(name: string, uuid: string): ClassModel {
     const c = new ClassModel();
@@ -340,15 +390,7 @@ export class M1Catalog {
     return c;
   }
 
-  /** A concrete model class under `ItemModel` — every model is displayable (Tron): uuid, name, displayName, icon, badge, description. */
-  private itemModelSubclass(name: string, uuid: string): ClassModel {
-    const c = this.classModel(name, uuid);
-    c.superclass = 'ItemModel';
-    c.imports = ["import { ItemModel } from './ItemModel.js';"];
-    return c;
-  }
-
-  private attribute(name: string, type: string, visibility: 'public' | 'private', initializer: string): AttributeModel {
+  private attribute(name: string, type: string, visibility: 'public' | 'protected' | 'private', initializer: string): AttributeModel {
     const a = new AttributeModel();
     a.name = name;
     a.type = type;
@@ -376,30 +418,26 @@ export class M1Catalog {
     parameters: ParameterModel[],
     returnType: string,
     body: string[],
-    modifiers: { isPrivate?: boolean; isStatic?: boolean; isAsync?: boolean } = {},
+    modifiers: { visibility?: 'protected' | 'private'; isStatic?: boolean; isOverride?: boolean; isAsync?: boolean } = {},
   ): MethodModel {
     const m = new MethodModel();
     m.name = name;
     m.parameters = parameters;
     m.returnType = returnType;
     m.body = body;
-    m.visibility = modifiers.isPrivate === true ? 'private' : 'public';
+    m.visibility = modifiers.visibility ?? 'public';
     m.isStatic = modifiers.isStatic === true;
+    m.isOverride = modifiers.isOverride === true;
     m.isAsync = modifiers.isAsync === true;
     return m;
   }
 
-  private getter(name: string, returnType: string, body: string[]): MethodModel {
-    const m = this.method(name, [], returnType, body);
+  private getter(name: string, returnType: string, body: string[], modifiers: { visibility?: 'protected' | 'private'; isOverride?: boolean } = {}): MethodModel {
+    const m = this.method(name, [], returnType, body, modifiers);
     m.isGetter = true;
     return m;
   }
 
-  private staticMethod(name: string, parameters: ParameterModel[], returnType: string, body: string[]): MethodModel {
-    const m = this.method(name, parameters, returnType, body);
-    m.isStatic = true;
-    return m;
-  }
 }
 
 M1Catalog.start();

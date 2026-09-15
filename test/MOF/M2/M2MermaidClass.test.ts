@@ -14,7 +14,7 @@ describe('M2MermaidClass', () => {
   it('renders every existing M1 class as a Mermaid classDiagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2MermaidClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Model', 'TypedModel', 'ItemModel', 'Displayable', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const mmd = m1.toSource();
       expect(mmd, m1.name).toMatch(/^classDiagram\n/);
@@ -29,12 +29,20 @@ describe('M2MermaidClass', () => {
     const typed = m2.create(catalog.typedModelClass()).toSource();
     expect(typed).toContain('    <<abstract>>');
     expect(typed).toContain('  Model <|-- TypedModel');
+    const ucp = m2.create(catalog.ucpComponentClass()).toSource();
+    expect(ucp).toContain('    #Model model');
+    expect(ucp).toContain('    +init(model) this');
+    expect(ucp).toContain('    +isInitialized boolean');
+    expect(ucp).toContain('    #defaultModel() Model');
+    expect(ucp).toContain('  Displayable <|.. UcpComponent');
+    const displayable = m2.create(catalog.displayableClass()).toSource();
+    expect(displayable).toContain('    <<interface>>');
+    expect(displayable).toContain('    +displayName string');
+    expect(displayable).not.toContain('constructor');
     const web4mda = m2.create(catalog.web4MDAClass()).toSource();
-    expect(web4mda).toContain('    -Model model');
-    expect(web4mda).toContain('    +init(model) this');
-    expect(web4mda).toContain('    +isInitialized boolean');
+    expect(web4mda).toContain('  UcpComponent <|-- Web4MDA');
     expect(web4mda).toContain('    +start(argv, entry)$ boolean');
-    expect(web4mda).not.toContain('<|--');
+    expect(web4mda).not.toContain('<|..');
   });
 
   it('derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively)', async () => {

@@ -10,7 +10,7 @@ export class M3Method extends M3Element {
     super();
   }
 
-  protected defaultModel(): MethodModel {
+  protected override defaultModel(): MethodModel {
     const m = new MethodModel();
     m.name = 'M3Method';
     return m;

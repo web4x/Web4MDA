@@ -1,12 +1,9 @@
 @startuml
 ' Web4MDA — M1 class 19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0
-class Web4MDA {
-  -model: Model = {}
-  -initialized = false
+class Web4MDA extends UcpComponent {
   +constructor()
-  +init(model: Model): this
-  +isInitialized: boolean
   +describe(): string
   +{static} start(argv: readonly string[], entry: string): boolean
+  #defaultModel(): Model
 }
 @enduml

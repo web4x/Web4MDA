@@ -6,8 +6,10 @@ export class ClassModel extends ItemModel {
   level = '';
   language = '';
   isAbstract = false;
+  isInterface = false;
   isEntry = false;
   superclass = '';
+  interfaces = [];
   imports = [];
   attributes = [];
   methods = [];

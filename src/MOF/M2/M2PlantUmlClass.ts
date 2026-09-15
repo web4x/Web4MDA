@@ -27,6 +27,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   override sourceOf(c: ClassModel): string {
+    if (c.isInterface) return this.interfaceSource(c);
     const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('  +constructor()');
@@ -52,8 +53,17 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   protected override classHeader(c: ClassModel): string {
-    const kind = c.isAbstract ? 'abstract class' : 'class';
-    return `${kind} ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`}`;
+    const kind = c.isInterface ? 'interface' : c.isAbstract ? 'abstract class' : 'class';
+    const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.join(', ')}`;
+    return `${kind} ${c.name}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented}`;
+  }
+
+  /** An interface is a class box without a constructor. */
+  protected override interfaceSource(c: ClassModel): string {
+    const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];
+    for (const m of c.methods) lines.push(...this.methodLines(m));
+    lines.push('}', '@enduml');
+    return lines.join('\n') + '\n';
   }
 
   protected override attributeLine(a: AttributeModel): string {
@@ -64,6 +74,6 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const modifier = m.isStatic ? '{static} ' : '';
     const params = m.parameters.map((p) => `${p.name}: ${p.type}`).join(', ');
     const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})`;
-    return [`  ${m.visibility === 'private' ? '-' : '+'}${modifier}${signature}: ${m.returnType}`];
+    return [`  ${m.visibility === 'private' ? '-' : m.visibility === 'protected' ? '#' : '+'}${modifier}${signature}: ${m.returnType}`];
   }
 }
