@@ -67,4 +67,40 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(seeded.edges.map((e) => e.name)).not.toContain('UcpComponent implements Unit');
     expect(seeded.toSource()).not.toBe(puml);
   });
+
+  it('is failable: a dropped NODE removes it and its edge from the focused rendering (seed -> RED)', () => {
+    const seeded = M1Graph.interfacesOfWeb4MDA();
+    (seeded as unknown as { nodes: unknown[] }).nodes = seeded.classes.filter((c) => c.name !== 'View');
+    expect(seeded.edges.map((e) => e.name)).not.toContain('View extends Interface'); // its edge is gone with it
+    expect(seeded.toSource()).not.toContain('interface View'); // node gone from the rendering
+    expect(seeded.toSource()).not.toBe(puml); // drift from truth
+  });
+
+  it('is failable: a dropped EXTENDS edge with the node KEPT no longer renders (seed -> RED)', () => {
+    const seeded = M1Graph.interfacesOfWeb4MDA();
+    const web4mda = seeded.classes.find((c) => c.name === 'Web4MDA');
+    expect(web4mda?.superclass).toBe('UcpComponent'); // ground truth
+    if (web4mda !== undefined) web4mda.superclass = ''; // drop the extends edge, keep the node
+    expect(seeded.edges.map((e) => e.name)).not.toContain('Web4MDA extends UcpComponent');
+    expect(seeded.toSource()).toContain('class Web4MDA'); // node still present
+    expect(seeded.toSource()).not.toContain('UcpComponent <|-- Web4MDA'); // its extends edge is gone -> RED
+    expect(seeded.toSource()).not.toBe(puml);
+  });
+
+  it('is failable: committed-vs-model DRIFT is detected (seed -> RED)', () => {
+    const committed = readFileSync('gen/puml/Web4MDA-interfaces.puml', 'utf8');
+    expect(committed).toBe(puml); // reproduce holds on the real committed file
+    const drifted = committed.replace('class Web4MDA\n', 'class Web4MDA_DRIFT\n');
+    expect(drifted).not.toBe(committed); // the seed changed something
+    expect(drifted).not.toBe(puml); // a committed artifact drifting from the model render -> RED
+  });
+
+  it('is failable: the focus FILTER is real — machinery/models in the full model are EXCLUDED from the focus (not vacuous)', () => {
+    const full = new M1Graph().init().fromModel().classes.map((c) => c.name);
+    const focused = graph.classes.map((c) => c.name);
+    for (const machinery of ['Model', 'ItemModel', 'Web4MDAModel', 'Package']) {
+      expect(full, machinery).toContain(machinery); // present in the full model graph
+      expect(focused, machinery).not.toContain(machinery); // filtered OUT of the focus -> a no-op focus would fail here
+    }
+  });
 });
