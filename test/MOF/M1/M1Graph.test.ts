@@ -124,4 +124,17 @@ describe('M1Graph — the whole class graph of src/, generated (never drawn) int
     expect(drifted).not.toBe(committed); // the seed actually changed something
     expect(drifted).not.toBe(puml); // a committed artifact that drifts from a fresh scan -> RED
   });
+
+  it('is failable: a dropped EXTENDS edge with the node KEPT no longer renders + drifts (seed -> RED)', () => {
+    const pkg = graph.classes.find((c) => c.name === 'Package');
+    expect(pkg).toBeDefined();
+    expect(pkg!.superclass).toBe('UcpComponent'); // ground truth: Package extends UcpComponent
+    const orig = pkg!.superclass;
+    pkg!.superclass = ''; // seed: drop the EXTENDS edge but KEEP the node
+    const without = graph.toSource();
+    pkg!.superclass = orig; // restore
+    expect(without).toContain('class Package\n'); // the node is still there
+    expect(without).not.toContain('UcpComponent <|-- Package'); // its extends edge is gone -> RED
+    expect(without).not.toBe(puml); // drift from truth
+  });
 });
