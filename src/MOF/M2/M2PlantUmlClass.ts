@@ -44,7 +44,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
    * `extends` (`<|--`) and `implements` (`<|..`) edge — generated from the nodes, never drawn by hand.
    */
   graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string {
-    const lines = ['@startuml', `' ${title} — the class graph of this repository, generated from src/`, `title ${title}: ${nodes.length} classes, ${edges.length} edges`];
+    const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
     for (const n of nodes) lines.push(this.classHeader(n).replace(/ (extends|implements) .*$/, ''));
     for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'implements' ? '<|..' : '<|--'} ${e.source}`);
     lines.push('@enduml');

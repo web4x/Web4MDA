@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
 import { Model } from '../../Model.js';
 import { PlantUmlServer } from '../../PlantUmlServer.js';
@@ -6,14 +6,15 @@ import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 import { M1Catalog } from './M1Catalog.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
-import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
 
 /**
- * M1Graph — the class graph of this repository: EVERY class declared under `src/` (the catalogued M1 classes AND
- * the MOF machinery) as nodes, every `extends` and `implements` as edges. Scanned from the source by the
- * TypeScript language (`M2TypescriptClass.parseDeclaration`), rendered by the PlantUML language
- * (`M2PlantUmlClass.graphSource`) to `gen/puml/Web4MDA.puml` + `gen/svg/Web4MDA.svg` — generated, never hand-drawn,
- * so it can only ever match `src/`. Scope: generalization + realization; containment is not drawn here.
+ * M1Graph — the class graph of the MODEL: every class the catalog models as a node, every `extends` and
+ * `implements` those models declare as an edge. Generated top-down from the model — M3 makes the PlantUML
+ * language (`M2PlantUmlClass.create()`), the language renders the M1 models (`graphSource`) — NEVER from a scan
+ * of `src/` (Tron: parsing source to draw the graph inverts MDA; the model is the truth, source is its output).
+ * Whatever the model does not describe is not in the graph — that is a measurement of the model's completeness,
+ * not a gap to paper over with a parser (spec/mof.md, "B — the self-describing MDA").
+ * `gen/puml/Web4MDA.puml` + `gen/svg/Web4MDA.svg`. Scope: generalization + realization; containment is not drawn.
  */
 export class M1Graph extends UcpComponent {
   private nodes: ClassModel[] = [];
@@ -22,21 +23,9 @@ export class M1Graph extends UcpComponent {
     super();
   }
 
-  /**
-   * Scans every `.ts` under `root` (recursively) for its class declaration. Which nodes are Thinglish INTERFACES is
-   * the catalog's knowledge (`interfaceClasses()`, gated) — not a structural guess: `Model extends Unit` implements
-   * an interface by extension and is NOT one.
-   */
-  scan(root = 'src'): this {
-    const ts = M2TypescriptClass.create();
-    const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name);
-    this.nodes = [];
-    for (const file of this.files(root)) {
-      const c = ts.parseDeclaration(readFileSync(file, 'utf8'));
-      if (c.name !== '') this.nodes.push(c);
-    }
-    this.nodes.sort((a, b) => a.name.localeCompare(b.name));
-    for (const n of this.nodes) n.isInterface = interfaces.includes(n.name);
+  /** Takes the graph from the catalog's models — superclass, interfaces, type parameters, kind are all theirs. */
+  fromModel(catalog: M1Catalog = new M1Catalog().init()): this {
+    this.nodes = [...catalog.classes()].sort((a, b) => a.name.localeCompare(b.name));
     return this;
   }
 
@@ -79,13 +68,13 @@ export class M1Graph extends UcpComponent {
     return [puml, svg];
   }
 
-  /** Constructor-of-the-process: `npm run generate:graph` → scans src/, writes gen/. No-op on import. */
+  /** Constructor-of-the-process: `npm run generate:graph` → the model's graph into gen/. No-op on import. */
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     const main = argv[1];
     if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
     void new M1Graph()
       .init()
-      .scan()
+      .fromModel()
       .generate()
       .then((paths) => paths.forEach((p) => console.log(p)));
     return true;
@@ -95,16 +84,6 @@ export class M1Graph extends UcpComponent {
     const c = new ClassModel();
     c.name = 'Web4MDA';
     return c;
-  }
-
-  private files(dir: string): string[] {
-    const out: string[] = [];
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory()) out.push(...this.files(path));
-      else if (entry.name.endsWith('.ts')) out.push(path);
-    }
-    return out;
   }
 
   private edge(source: string, target: string, kind: 'extends' | 'implements'): RelationshipModel {

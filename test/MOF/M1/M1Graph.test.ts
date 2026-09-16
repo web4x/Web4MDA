@@ -2,65 +2,51 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
+import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
-/** The declarations as grep sees them — an INDEPENDENT reading of src/ to hold the graph against. */
-class Declarations {
-  private lines: string[] = [];
-  constructor() {}
-  init(files: string[]): this {
-    this.lines = files
-      .flatMap((f) => readFileSync(f, 'utf8').split('\n'))
-      .filter((l) => /^export (abstract )?class \w+/.test(l))
-      .sort();
-    return this;
-  }
-  get count(): number {
-    return this.lines.length;
-  }
-  get abstractCount(): number {
-    return this.lines.filter((l) => l.startsWith('export abstract')).length;
-  }
-  get extendsCount(): number {
-    return this.lines.filter((l) => / extends /.test(l)).length;
-  }
-  get implementsCount(): number {
-    return this.lines.flatMap((l) => (/ implements ([\w<>, ]+)/.exec(l)?.[1] ?? '').split(',').filter((x) => x.trim() !== '')).length;
-  }
-}
-
-describe('M1Graph — the whole class graph of src/, generated (never drawn) into gen/puml/Web4MDA.puml', () => {
-  const graph = new M1Graph().init().scan();
+describe('M1Graph — the class graph of the MODEL, generated top-down into gen/puml/Web4MDA.puml (never from a source scan)', () => {
+  const catalog = new M1Catalog().init();
+  const graph = new M1Graph().init().fromModel(catalog);
   const puml = graph.toSource();
 
-  it('has the radical-OOP shape and is named Web4MDA', () => {
+  it('has the radical-OOP shape, is named Web4MDA, and reads NO source: no fs reading, no parsing in the producer', () => {
     expect(new RadicalOopGate().init().check(M1Graph)).toEqual([]);
     expect(graph.name).toBe('Web4MDA');
+    const producer = readFileSync('src/MOF/M1/M1Graph.ts', 'utf8');
+    expect(producer).not.toMatch(/readFileSync|readdirSync|parseDeclaration/);
   });
 
-  it('every class declared under src/ is a node, every extends and implements an edge — held against an independent reading', () => {
-    const files = (graph as unknown as { files(dir: string): string[] }).files('src');
-    const decl = new Declarations().init(files);
-    expect(graph.classes.length).toBe(decl.count);
-    expect(graph.classes.filter((c) => c.isAbstract).length).toBe(decl.abstractCount);
-    expect(graph.edges.filter((e) => e.kind === 'extends').length).toBe(decl.extendsCount);
-    expect(graph.edges.filter((e) => e.kind === 'implements').length).toBe(decl.implementsCount);
-    expect(graph.classes.length).toBeGreaterThanOrEqual(47);
+  it('every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less', () => {
+    const models = catalog.classes();
+    expect(graph.classes.map((c) => c.name).sort()).toEqual(models.map((c) => c.name).sort());
+    expect(graph.classes.length).toBe(24);
+    expect(graph.edges.filter((e) => e.kind === 'extends').length).toBe(models.filter((c) => c.superclass !== '').length);
+    expect(graph.edges.filter((e) => e.kind === 'implements').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
+    expect([graph.edges.filter((e) => e.kind === 'extends').length, graph.edges.filter((e) => e.kind === 'implements').length]).toEqual([22, 3]);
   });
 
-  it('ground truth (2026-09-16): roots Interface + UcpComponent; Model extends Unit; UcpComponent implements Displayable, Component, Unit; 6 interfaces', () => {
+  it('ground truth (2026-09-16, model): roots Interface + UcpComponent; Unit <|-- Model; UcpComponent implements Displayable, Component, Unit; 6 interfaces', () => {
     expect(graph.roots.map((r) => r.name)).toEqual(['Interface', 'UcpComponent']);
     expect(graph.classes.find((c) => c.name === 'Model')?.superclass).toBe('Unit');
     expect(graph.classes.find((c) => c.name === 'UcpComponent')?.interfaces).toEqual(['Displayable', 'Component', 'Unit']);
     expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Tree', 'Unit', 'View']);
-    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name).sort()).toEqual(new M1Catalog().init().interfaceClasses().map((c) => c.name).sort());
     expect(graph.classes.find((c) => c.name === 'Model')?.isInterface).toBe(false);
     expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Container<Tree>');
   });
 
+  it('the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)', () => {
+    const ts = M2TypescriptClass.create();
+    for (const c of graph.classes) {
+      const onDisk = ts.parseDeclaration(readFileSync(`src/${c.name}.ts`, 'utf8'));
+      expect([onDisk.name, onDisk.isAbstract, onDisk.superclass, onDisk.interfaces, onDisk.typeParameters], c.name).toEqual([c.name, c.isAbstract, c.superclass, c.interfaces, c.typeParameters]);
+    }
+  });
+
   it('the PlantUML carries every node with its kind and generics, and every edge', () => {
     expect(puml).toMatch(/^@startuml\n/);
+    expect(puml).toContain('generated top-down, never from source');
     expect(puml).toContain('interface Container<T>');
     expect(puml).toContain('abstract class UcpComponent');
     expect(puml).toContain('class Web4MDA\n');
@@ -72,7 +58,7 @@ describe('M1Graph — the whole class graph of src/, generated (never drawn) int
     expect(puml).not.toMatch(/<\|-- \w+<T>/);
   });
 
-  it('the committed gen/puml/Web4MDA.puml IS what a fresh scan renders (reproduce)', () => {
+  it('the committed gen/puml/Web4MDA.puml IS what the model renders (reproduce, model-generated)', () => {
     expect(readFileSync('gen/puml/Web4MDA.puml', 'utf8')).toBe(puml);
   });
 
@@ -81,7 +67,7 @@ describe('M1Graph — the whole class graph of src/, generated (never drawn) int
     const svg = readFileSync('gen/svg/Web4MDA.svg', 'utf8');
     expect(svg).toMatch(/^<svg /);
     expect(svg).not.toContain('Welcome to PlantUML');
-    for (const name of ['UcpComponent', 'Container', 'M3Relationship', 'Web4MDA']) expect(svg).toContain(name);
+    for (const name of ['UcpComponent', 'Container', 'Package', 'Web4MDA']) expect(svg).toContain(name);
   });
 
   it('is failable: a dropped node or edge is missing from the rendering', () => {
