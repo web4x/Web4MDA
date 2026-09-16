@@ -11,9 +11,9 @@ interface Unit
 interface View
 class Web4MDA
 Container <|-- Component
-Interface <|-- Container
+Tree <|-- Container
 Interface <|-- Displayable
-Container <|-- Tree
+Interface <|-- Tree
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent
 Unit <|.. UcpComponent

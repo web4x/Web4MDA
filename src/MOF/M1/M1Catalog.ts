@@ -73,6 +73,7 @@ export class M1Catalog extends UcpComponent {
     return [
       this.interfaceClass(),
       this.unitClass(),
+      this.treeClass(),
       this.containerClass(),
       this.modelClass(),
       this.typedModelClass(),
@@ -80,7 +81,6 @@ export class M1Catalog extends UcpComponent {
       this.displayableClass(),
       this.componentClass(),
       this.viewClass(),
-      this.treeClass(),
       this.ucpComponentClass(),
       this.attributeModelClass(),
       this.parameterModelClass(),
@@ -131,14 +131,25 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
+  /** `src/Tree.ts` */
+  treeClass(): ClassModel {
+    const c = this.classModel('Tree', '9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.superclass = 'Interface';
+    c.imports = [this.import('Interface')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Tree')];
+    return c;
+  }
+
   /** `src/Container.ts` */
   containerClass(): ClassModel {
     const c = this.classModel('Container', '0bed9d3a-ede7-44bd-8481-323d80b413dc');
     c.isAbstract = true;
     c.isInterface = true;
-    c.superclass = 'Interface';
+    c.superclass = 'Tree';
     c.typeParameters = ['T'];
-    c.imports = [this.import('Interface')];
+    c.imports = [this.import('Tree')];
     c.relationships = [this.collection('children', 'T', '0..n', 'contains', 'Container')];
     return c;
   }
@@ -222,29 +233,17 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
-  /** `src/Tree.ts` */
-  treeClass(): ClassModel {
-    const c = this.classModel('Tree', '9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.superclass = 'Container<Tree>';
-    c.typeArguments = { Container: ['Tree'] };
-    c.imports = [this.import('Container')];
-    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Tree')];
-    return c;
-  }
-
   /** `src/UcpComponent.ts` */
   ucpComponentClass(): ClassModel {
     const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
     c.isAbstract = true;
     c.interfaces = ['Displayable', 'Component', 'Unit'];
-    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Model'), this.import('TypedModel'), this.import('Unit')];
+    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Model'), this.import('Tree'), this.import('TypedModel'), this.import('Unit')];
     c.attributes = [
       this.attribute('model', 'Partial<Model>', 'protected', '{}'),
       this.attribute('initialized', '', 'private', 'false'),
     ];
-    c.relationships = [this.collection('children', 'Unit', '0..n', 'contains', 'UcpComponent')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'Unit', '0..n', 'contains', 'UcpComponent')];
     c.methods = [
       this.method('init', [this.parameter('model', 'Partial<Model>', 'this.defaultModel()')], 'this', [
         'this.model = model;',

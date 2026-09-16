@@ -59,13 +59,13 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const catalog = new M1Catalog().init();
     expect([js.extensionOf(catalog.displayableClass()), js.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.js', 'class.js']);
     expect([ts.extensionOf(catalog.displayableClass()), ts.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.ts', 'class.ts']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View']);
   });
 
   it('an interface is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {
     for (const name of ['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree']) {
       const src = readFileSync(`src/${name}.ts`, 'utf8');
-      expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<T>)? extends (Interface|Container<\\w+>) \\{$`, 'm'));
+      expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<T>)? extends (Interface|Tree|Container<\\w+>) \\{$`, 'm'));
       expect(src, name).not.toMatch(/^export interface/m);
     }
     expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
@@ -143,14 +143,14 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
   it('convention 5 — templates: typeParameters on the template, typeArguments on the binder, in both dialects, at runtime', async () => {
     const containerJs = readFileSync(gen.js('Container'), 'utf8');
-    expect(containerJs).toContain('export class Container extends Interface {');
+    expect(containerJs).toContain('export class Container extends Tree {');
     expect(containerJs).toContain("  static get typeParameters() {\n    return ['T'];\n  }");
     const componentJs = readFileSync(gen.js('Component'), 'utf8');
     expect(componentJs).toContain('export class Component extends Container {');
     expect(componentJs).toContain('  static get typeArguments() {\n    return { Container: [Unit] };\n  }');
     expect(componentJs).toContain("import { Unit } from './Unit.interface.js';");
     const containerTs = readFileSync(gen.ts('Container'), 'utf8');
-    expect(containerTs).toContain('export abstract class Container<T> extends Interface {');
+    expect(containerTs).toContain('export abstract class Container<T> extends Tree {');
     expect(containerTs).toContain("  static get typeParameters(): string[] {\n    return ['T'];\n  }");
     expect(containerTs).toContain('  abstract get children(): T[];');
     const componentTs = readFileSync(gen.ts('Component'), 'utf8');

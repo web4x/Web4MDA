@@ -33,7 +33,8 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     expect(graph.classes.find((c) => c.name === 'UcpComponent')?.interfaces).toEqual(['Displayable', 'Component', 'Unit']);
     expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Tree', 'Unit', 'View']);
     expect(graph.classes.find((c) => c.name === 'Model')?.isInterface).toBe(false);
-    expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Container<Tree>');
+    expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Interface');
+    expect(graph.classes.find((c) => c.name === 'Container')?.superclass).toBe('Tree');
   });
 
   it('the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)', () => {
@@ -51,7 +52,8 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     expect(puml).toContain('abstract class UcpComponent');
     expect(puml).toContain('class Web4MDA\n');
     expect(puml).toContain('Unit <|-- Model');
-    expect(puml).toContain('Container <|-- Tree');
+    expect(puml).toContain('Tree <|-- Container');
+    expect(puml).toContain('Interface <|-- Tree');
     expect(puml).toContain('Displayable <|.. UcpComponent');
     for (const c of graph.classes) expect(puml, c.name).toMatch(new RegExp(`^(interface|abstract class|class) ${c.name}(<[\\w, ]+>)?$`, 'm'));
     for (const e of graph.edges) expect(puml, e.name).toContain(`${e.target.replace(/<.*>$/, '')} ${e.kind === 'implements' ? '<|..' : '<|--'} ${e.source}`);

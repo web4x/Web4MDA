@@ -72,7 +72,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect([parent.toSource(), children.toSource()]).toEqual(['parent: Tree 0..1', 'children: Tree 0..n']);
   });
 
-  it('src/Tree.ts is the fundamental tree: a Container<Tree> (children 0..n, the template\'s end) plus a parent end 0..1 — reproduced from them', () => {
+  it('src/Tree.ts is the fundamental tree node (parent 0..1, extends Interface); Container<T> extends Tree adds children 0..n — reproduced from them', () => {
     const catalog = new M1Catalog().init();
     const container = catalog.containerClass();
     const tree = catalog.treeClass();
@@ -80,12 +80,14 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect([container.methods, tree.methods]).toEqual([[], []]);
     expect(container.typeParameters).toEqual(['T']);
     expect(container.relationships.map((r) => [r.name, r.target, r.multiplicity, r.kind])).toEqual([['children', 'T', '0..n', 'contains']]);
-    expect(tree.typeArguments).toEqual({ Container: ['Tree'] });
+    expect(tree.typeArguments).toEqual({});
+    expect(tree.superclass).toBe('Interface');
+    expect(container.superclass).toBe('Tree');
     expect(tree.relationships.map((r) => [r.name, r.target, r.multiplicity, r.kind])).toEqual([['parent', 'Tree', '0..1', 'containedBy']]);
     const ts = M2TypescriptClass.create();
-    expect(ts.create(container).toSource()).toContain('export abstract class Container<T> extends Interface {');
+    expect(ts.create(container).toSource()).toContain('export abstract class Container<T> extends Tree {');
     expect(ts.create(container).toSource()).toContain('  abstract get children(): T[];');
-    expect(ts.create(tree).toSource()).toContain('export abstract class Tree extends Container<Tree> {');
+    expect(ts.create(tree).toSource()).toContain('export abstract class Tree extends Interface {');
     expect(ts.create(tree).toSource()).toContain('  abstract get parent(): Tree | undefined;');
     expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get parent(): Tree | undefined;');
     expect(readFileSync('src/Container.ts', 'utf8')).toContain('  abstract get children(): T[];');
@@ -101,12 +103,12 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
       mermaid: render(M2MermaidClass.create()),
     };
     expect(rendered.es2020).not.toContain('parent');
-    expect(rendered.es2020).toContain('export class Tree extends Container {');
+    expect(rendered.es2020).toContain('export class Container extends Tree {');
     expect(rendered.thinglish).toContain("  get parent() {\n    throw new Error('Tree.parent: interface member');\n  }");
     expect(rendered.thinglish).toContain("  get children() {\n    throw new Error('Container.children: interface member');\n  }");
     expect(rendered.plantuml).toContain('  +parent: Tree [0..1]');
     expect(rendered.plantuml).toContain('  +children: T [0..n]');
-    expect(rendered.plantuml).toContain('interface Container<T> extends Interface {');
+    expect(rendered.plantuml).toContain('interface Container<T> extends Tree {');
     expect(rendered.mermaid).toContain('    +Tree parent');
     expect(rendered.mermaid).toContain('    +List~T~ children');
     expect(rendered.mermaid).toContain('  class Container~T~ {');

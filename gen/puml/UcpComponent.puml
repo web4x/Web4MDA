@@ -4,6 +4,7 @@ abstract class UcpComponent implements Displayable, Component, Unit {
   #model: Partial<Model> = {}
   -initialized = false
   +constructor()
+  +parent: Tree [0..1]
   +children: Unit [0..n]
   +init(model: Partial<Model>): this
   +isInitialized: boolean

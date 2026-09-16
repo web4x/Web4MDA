@@ -1,16 +1,13 @@
-import { Container } from './Container.js';
+import { Interface } from './Interface.js';
 
 /**
- * Tree — the fundamental tree (Tron): a node has at most one parent and any number of children, both Trees.
- * A Thinglish interface: a Container of Trees with a `parent` relationship (multiplicity 0..1); `children` (0..n) is the Container's.
+ * Tree — the fundamental tree node (Tron: "container extends tree extends interface"): a node knows its
+ * parent — at most one (`parent`, multiplicity 0..1). What a node CONTAINS is the Container's business:
+ * `Container<T> extends Tree` adds typed `children`. A Thinglish interface.
  */
-export abstract class Tree extends Container<Tree> {
+export abstract class Tree extends Interface {
   constructor() {
     super();
-  }
-
-  static get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { Container: [Tree] };
   }
 
   abstract get parent(): Tree | undefined;

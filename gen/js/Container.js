@@ -1,6 +1,6 @@
-import { Interface } from './Interface.js';
+import { Tree } from './Tree.js';
 
-export class Container extends Interface {
+export class Container extends Tree {
   constructor() {
     super();
   }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Component } from '../src/Component.js';
 import { Container } from '../src/Container.js';
 import { Displayable } from '../src/Displayable.js';
+import { Interface } from '../src/Interface.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
 import { Model } from '../src/Model.js';
 import { Package } from '../src/Package.js';
@@ -47,11 +48,17 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(mda.children.every((u) => typeof u.uuid === 'string' && u.uuid !== '')).toBe(true);
   });
 
-  it('C: a component is NOT a component container and NOT a tree: no parent, no Tree in its implements', () => {
+  it('C: a component is a TREE NODE transitively (Component extends Container<Unit> extends Tree extends Interface): a parent 0..1, unit children — but NOT a component container', () => {
+    expect(Object.getPrototypeOf(Container)).toBe(Tree);
+    expect(Object.getPrototypeOf(Tree)).toBe(Interface);
     expect(UcpComponent.implements).not.toContain(Tree);
-    expect('parent' in new Web4MDA()).toBe(false);
-    expect(Object.getPrototypeOf(Tree)).toBe(Container);
-    expect(Tree.typeArguments).toEqual({ Container: [Tree] });
+    const mda = new Web4MDA().init();
+    expect(mda.parent).toBeUndefined();
+    const pkg = new Package().init();
+    pkg.children.push(mda);
+    mda.parent = pkg;
+    expect(mda.parent).toBe(pkg);
+    expect('typeArguments' in Tree).toBe(false);
   });
 
   it('C: before init() a component holds the empty model {} — a model with nothing yet — never a half unit', () => {

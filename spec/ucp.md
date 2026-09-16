@@ -16,12 +16,12 @@ UCP is the composition law of Web4MDA: what a thing IS at each grain. Every UCP 
 
 **A component is a UNIT CONTAINER — not a component container** (Tron). It is composed of units — its model is one, its `children` are units — and it is a unit itself.
 
-- `Component` (`src/Component.ts`) is a Thinglish interface that **`extends Container<Unit>`** ([thinglish.md](thinglish.md) convention 5: `Container<T>` is the templated container, `children: T[]`, a collection `0..n`): `init(model): this`, `isInitialized`, `children: Unit[]`.
+- `Component` (`src/Component.ts`) is a Thinglish interface that **`extends Container<Unit>`** ([thinglish.md](thinglish.md) convention 5: `Container<T> extends Tree` is the templated container — a tree node (`parent`, `0..1`) with typed `children: T[]`, `0..n`): `init(model): this`, `isInitialized`, `parent`, `children: Unit[]`.
 - `UcpComponent` (`src/UcpComponent.ts`, abstract) `implements Displayable, Component, Unit` — `static get implements()` returns exactly those three.
   - `Unit`: a component's `uuid` is its model's (`''` before `init()` — not yet a unit). This is what makes a Package sound: it holds components *as units*.
   - `Displayable`: `name` (defaults to the class name; later package-qualified), `displayName` (defaults to `name`), `icon`, `badge`, `description` — from its `ItemModel`.
-  - `children: Unit[]` — the relationship end `children: Unit 0..n contains`, rendered as a field.
-- A component is **not a Tree**: it has no `parent`, and its children are units, not components. `Tree` (`extends Container<Tree>`) stays the fundamental homogeneous tree for things that are.
+  - `parent: Tree | undefined` and `children: Unit[]` — the relationship ends `parent: Tree 0..1 containedBy` (the package holding it) and `children: Unit 0..n contains`, rendered as fields.
+- A component **is a tree node** — transitively, through `Component extends Container<Unit> extends Tree extends Interface` (Tron, 2026-09-16: "container extends tree extends interface"; this corrects the earlier inverted `Tree extends Container<Tree>` and the reading that components are not trees). It is still **not a component container**: its children are units; a container of components is a Package.
 - **The four principles** a component must comply with are Tron's to state; this spec reserves the section. Until they are written no gate claims compliance — a component is a component by structure (the three interfaces), not yet by principle.
 
 ### The four principles (reserved)
@@ -43,6 +43,6 @@ UCP is the composition law of Web4MDA: what a thing IS at each grain. Every UCP 
 
 1. `Model`'s prototype is `Unit`, `Unit`'s is `Interface`; every catalogued class model and every unit inside it (attributes, methods, relationships, imports) has a v4 uuid; `{}` is a legal `Partial<Model>` and has no uuid.
 2. `Component`'s prototype is `Container`; `Component.typeArguments` = `{ Container: [Unit] }`; `Container.typeParameters` = `['T']`; `UcpComponent.implements` = `[Displayable, Component, Unit]`; an uninitialized component has uuid `''`, an initialized one its model's; its children are units.
-3. A component is not a tree: no `parent`, `Tree` not in its implements; `Tree`'s prototype is `Container`, bound to itself.
+3. A component is a tree node transitively: `Container`'s prototype is `Tree`, `Tree`'s is `Interface`; a component has a `parent` (its package) and unit children; `Tree` is not in `UcpComponent.implements` (it comes through `Component`).
 4. `Package` passes the radical-OOP gate; uninitialized it holds `{}`; named `Package` by default and by its `PackageModel.name` when given; `Package.typeArguments` = `{ Container: [UcpComponent] }`; every child `instanceof` that binding; inherits `implements`.
 5. Generated: TS reproduces `src/Container.ts` (generic header), `Package.ts` (`override children`); `gen/thinglish.ts` type-checks; both dialects carry `typeParameters` / `typeArguments` and, loaded, answer them at runtime.

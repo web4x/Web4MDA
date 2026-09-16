@@ -1,11 +1,7 @@
-import { Container } from './Container.js';
+import { Interface } from './Interface.js';
 
-export class Tree extends Container {
+export class Tree extends Interface {
   constructor() {
     super();
-  }
-
-  static get typeArguments() {
-    return { Container: [Tree] };
   }
 }

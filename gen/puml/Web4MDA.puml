@@ -28,7 +28,7 @@ class Web4MDAModel
 ItemModel <|-- AttributeModel
 ItemModel <|-- ClassModel
 Container <|-- Component
-Interface <|-- Container
+Tree <|-- Container
 Interface <|-- Displayable
 ItemModel <|-- ImportModel
 TypedModel <|-- ItemModel
@@ -41,7 +41,7 @@ UcpComponent <|-- PlantUmlServer
 ItemModel <|-- PlantUmlServerModel
 UcpComponent <|-- RadicalOopGate
 ItemModel <|-- RelationshipModel
-Container <|-- Tree
+Interface <|-- Tree
 Model <|-- TypedModel
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent

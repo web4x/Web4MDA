@@ -3,12 +3,14 @@ import { Displayable } from './Displayable.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
 import { Model } from './Model.js';
+import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { Unit } from './Unit.js';
 
 export abstract class UcpComponent implements Displayable, Component, Unit {
   protected model: Partial<Model> = {};
   private initialized = false;
+  parent: Tree | undefined = undefined;
   children: Unit[] = [];
   constructor() {}
 
