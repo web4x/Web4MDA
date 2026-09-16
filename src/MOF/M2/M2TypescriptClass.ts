@@ -25,6 +25,24 @@ export class M2TypescriptClass extends M2ES2020Class {
     return 'ts';
   }
 
+  /**
+   * Reads ONE class declaration out of TypeScript source — the language reading its own syntax (mof.md
+   * contract §5): name, abstract, type parameters, superclass (generics kept: `Container<Tree>`), interfaces.
+   * Header only; bodies are the store's business. Returns an empty ClassModel (name '') when there is none.
+   */
+  parseDeclaration(source: string): ClassModel {
+    const c = new ClassModel();
+    const m = /^export (abstract )?class (\w+)(?:<([\w, ]+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
+    if (m === null) return c;
+    c.name = m[2] ?? '';
+    c.isAbstract = m[1] !== undefined;
+    c.typeParameters = (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== '');
+    c.superclass = m[4] ?? '';
+    c.interfaces = (m[5] ?? '').split(',').map((i) => i.trim()).filter((i) => i !== '');
+    c.language = 'TypeScript';
+    return c;
+  }
+
   protected override defaultModel(): ClassModel {
     const c = super.defaultModel();
     c.name = 'M2TypescriptClass';

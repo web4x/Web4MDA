@@ -3,6 +3,7 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
 import { PlantUmlServer } from '../../PlantUmlServer.js';
 import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
@@ -35,6 +36,18 @@ export class M2PlantUmlClass extends M2ES2020Class {
     for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('}', '@enduml');
+    return lines.join('\n') + '\n';
+  }
+
+  /**
+   * ONE diagram of a whole class graph: every node (interface / abstract class / class, generics kept) and every
+   * `extends` (`<|--`) and `implements` (`<|..`) edge — generated from the nodes, never drawn by hand.
+   */
+  graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string {
+    const lines = ['@startuml', `' ${title} — the class graph of this repository, generated from src/`, `title ${title}: ${nodes.length} classes, ${edges.length} edges`];
+    for (const n of nodes) lines.push(this.classHeader(n).replace(/ (extends|implements) .*$/, ''));
+    for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'implements' ? '<|..' : '<|--'} ${e.source}`);
+    lines.push('@enduml');
     return lines.join('\n') + '\n';
   }
 

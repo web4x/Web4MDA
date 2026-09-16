@@ -17,7 +17,8 @@
     "start": "node dist/Web4MDA.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "generate": "tsx src/MOF/M1/M1Catalog.ts && npm run generate:oosh",
+    "generate": "tsx src/MOF/M1/M1Catalog.ts && npm run generate:oosh && npm run generate:graph",
+    "generate:graph": "tsx src/MOF/M1/M1Graph.ts",
     "generate:oosh": "tsx src/MOF/M2/M2OoshClass.ts",
     "clean": "rm -rf dist gen"
   },

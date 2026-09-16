@@ -7,7 +7,7 @@ import { ItemModel } from './ItemModel.js';
  * `redefines` names an inherited end this one narrows (UML redefinition: `Package children: UcpComponent` redefines `children: Unit`).
  */
 export class RelationshipModel extends ItemModel {
-  kind: 'contains' | 'containedBy' | 'references' | '' = '';
+  kind: 'contains' | 'containedBy' | 'references' | 'extends' | 'implements' | '' = '';
   source = '';
   target = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';

@@ -348,7 +348,7 @@ export class M1Catalog extends UcpComponent {
     c.superclass = 'ItemModel';
     c.imports = [this.import('ItemModel')];
     c.attributes = [
-      this.attribute('kind', "'contains' | 'containedBy' | 'references' | ''", 'public', "''"),
+      this.attribute('kind', "'contains' | 'containedBy' | 'references' | 'extends' | 'implements' | ''", 'public', "''"),
       this.attribute('source', '', 'public', "''"),
       this.attribute('target', '', 'public', "''"),
       this.attribute('multiplicity', "'0..1' | '0..n' | '1' | '1..n' | ''", 'public', "''"),
