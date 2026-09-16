@@ -94,4 +94,34 @@ describe('M1Graph — the whole class graph of src/, generated (never drawn) int
     expect(without).not.toContain('UcpComponent <|-- Package');
     expect(without).not.toBe(puml);
   });
+
+  it('is failable: a MISSING implements edge no longer renders + drifts from truth (seed -> RED)', () => {
+    const ucp = graph.classes.find((c) => c.name === 'UcpComponent');
+    expect(ucp).toBeDefined();
+    const orig = ucp!.interfaces;
+    ucp!.interfaces = orig.filter((i) => i !== 'Displayable'); // seed: drop an interface UcpComponent implements
+    const without = graph.toSource();
+    ucp!.interfaces = orig; // restore
+    expect(without).not.toContain('Displayable <|.. UcpComponent'); // the implements edge is gone -> RED vs "carries every edge"
+    expect(without).not.toBe(puml); // drift from truth
+  });
+
+  it('is failable: a wrong KIND (class rendered as interface) is caught (seed -> RED)', () => {
+    const model = graph.classes.find((c) => c.name === 'Model');
+    expect(model).toBeDefined();
+    expect(model!.isInterface).toBe(false); // Model is a class (extends Unit), never an interface
+    model!.isInterface = true; // seed the wrong kind
+    const wrong = graph.toSource();
+    model!.isInterface = false; // restore
+    expect(wrong).toContain('interface Model\n'); // wrongly rendered as an interface
+    expect(wrong).not.toBe(puml); // drift from truth -> RED vs reproduce + ground-truth
+  });
+
+  it('is failable: committed-vs-regenerated DRIFT is detected (seed -> RED)', () => {
+    const committed = readFileSync('gen/puml/Web4MDA.puml', 'utf8');
+    expect(committed).toBe(puml); // reproduce holds on the real committed file
+    const drifted = committed.replace('class Web4MDA\n', 'class Web4MDA_DRIFT\n');
+    expect(drifted).not.toBe(committed); // the seed actually changed something
+    expect(drifted).not.toBe(puml); // a committed artifact that drifts from a fresh scan -> RED
+  });
 });
