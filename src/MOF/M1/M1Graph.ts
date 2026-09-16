@@ -29,6 +29,25 @@ export class M1Graph extends UcpComponent {
     return this;
   }
 
+  /**
+   * A FOCUSED view (Tron: "all interfaces relevant for Web4MDA.class"): keeps the centre's type closure — the
+   * centre, its superclass chain, every interface implemented along it and THEIR chains — plus the whole
+   * interface family (every Thinglish interface and the `Interface` marker). A filter on the model, nothing added.
+   */
+  focus(centre: string): this {
+    const keep = new Set<string>(this.nodes.filter((n) => n.isInterface || n.name === 'Interface').map((n) => n.name));
+    const visit = (name: string): void => {
+      const n = this.nodes.find((x) => x.name === name);
+      if (n === undefined || keep.has(n.name)) return;
+      keep.add(n.name);
+      if (n.superclass !== '') visit(this.bare(n.superclass));
+      for (const i of n.interfaces) visit(this.bare(i));
+    };
+    visit(centre);
+    this.nodes = this.nodes.filter((n) => keep.has(n.name));
+    return this;
+  }
+
   get classes(): ClassModel[] {
     return this.nodes;
   }
@@ -36,9 +55,10 @@ export class M1Graph extends UcpComponent {
   /** The `extends` (one per class with a superclass) and `implements` (one per interface listed) edges. */
   get edges(): RelationshipModel[] {
     const edges: RelationshipModel[] = [];
+    const present = (name: string): boolean => this.nodes.some((n) => n.name === this.bare(name));
     for (const n of this.nodes) {
-      if (n.superclass !== '') edges.push(this.edge(n.name, n.superclass, 'extends'));
-      for (const i of n.interfaces) edges.push(this.edge(n.name, i, 'implements'));
+      if (n.superclass !== '' && present(n.superclass)) edges.push(this.edge(n.name, n.superclass, 'extends'));
+      for (const i of n.interfaces) if (present(i)) edges.push(this.edge(n.name, i, 'implements'));
     }
     return edges;
   }
@@ -68,7 +88,14 @@ export class M1Graph extends UcpComponent {
     return [puml, svg];
   }
 
-  /** Constructor-of-the-process: `npm run generate:graph` → the model's graph into gen/. No-op on import. */
+  /** The focused interface graph around Web4MDA, as its own artifact `Web4MDA-interfaces`. */
+  static interfacesOfWeb4MDA(): M1Graph {
+    const named = new ClassModel();
+    named.name = 'Web4MDA-interfaces';
+    return new M1Graph().init(named).fromModel().focus('Web4MDA');
+  }
+
+  /** Constructor-of-the-process: `npm run generate:graph` → the model's graph + the focused interface graph into gen/. No-op on import. */
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     const main = argv[1];
     if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
@@ -76,6 +103,8 @@ export class M1Graph extends UcpComponent {
       .init()
       .fromModel()
       .generate()
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.interfacesOfWeb4MDA().generate())
       .then((paths) => paths.forEach((p) => console.log(p)));
     return true;
   }
@@ -84,6 +113,10 @@ export class M1Graph extends UcpComponent {
     const c = new ClassModel();
     c.name = 'Web4MDA';
     return c;
+  }
+
+  private bare(type: string): string {
+    return type.replace(/<.*>$/, '');
   }
 
   private edge(source: string, target: string, kind: 'extends' | 'implements'): RelationshipModel {
