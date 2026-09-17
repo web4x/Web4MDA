@@ -103,3 +103,35 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('static get implements()');
   });
 });
+
+describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-only, Folder-extends-File + Container<Folder>', () => {
+  it('is failable: File implements Unit ONLY — a seeded interface on File grows its implements (seed -> RED)', () => {
+    const c = new M1Catalog().init().fileClass();
+    expect(c.interfaces).toEqual([]); // File declares no interfaces; its [Unit] is inherited from UcpUnit
+    expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('static get implements()'); // File emits no own getter
+    c.interfaces = ['Displayable']; // seed: File wrongly declares an interface
+    const src = M2ThinglishClass.create().create(c).toSource();
+    expect(src).toContain('static get implements()'); // now a cumulative getter appears
+    expect(src).toContain('Displayable'); // File.implements would be [Unit, Displayable] not [Unit] -> RED
+  });
+
+  it('is failable: Folder EXTENDS File — dropping the superclass removes "extends File" (seed -> RED)', () => {
+    const catalog = new M1Catalog().init();
+    expect(catalog.folderClass().superclass).toBe('File'); // ground truth: a Folder IS a File
+    expect(M2ThinglishClass.create().create(catalog.folderClass()).toSource()).toContain('extends File');
+    const c = catalog.folderClass();
+    c.superclass = ''; // seed: drop extends File
+    expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('extends File'); // Folder no longer a File -> RED
+  });
+
+  it('is failable: Folder children are FOLDERS — Container<Folder>; a wrong type binding is caught (seed -> RED)', () => {
+    const catalog = new M1Catalog().init();
+    expect(catalog.folderClass().typeArguments).toEqual({ Container: ['Folder'] }); // folders contain folders
+    expect(M2ThinglishClass.create().create(catalog.folderClass()).toSource()).toContain('{ Container: [Folder] }');
+    const c = catalog.folderClass();
+    c.typeArguments = { Container: ['File'] }; // seed: wrong binding (folders would contain Files)
+    const src = M2ThinglishClass.create().create(c).toSource();
+    expect(src).toContain('{ Container: [File] }'); // wrong binding rendered -> RED vs Container<Folder>
+    expect(src).not.toContain('{ Container: [Folder] }');
+  });
+});
