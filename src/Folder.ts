@@ -1,25 +1,28 @@
 import { Container } from './Container.js';
 import { File } from './File.js';
 import { Interface } from './Interface.js';
+import { Tree } from './Tree.js';
 
 /**
- * Folder — a File that CONTAINS files (Tron: "Folder extends File; Folder implements Container", and: "we do not want
- * a folder-only tree"): a complete component (a File) that ADDS the Container capability — `children` are its Files
- * (0..n), and since a Folder IS a File, sub-folders are children too: ONE collection holds the whole filesystem tree.
- * Its `parent` (from Component/Tree) is the Folder it sits in.
+ * Folder — the contract of a file that CONTAINS files (Tron: "Folder extends File; Folder implements Container"):
+ * a File that is a Container<File> — a tree node (`parent`) whose `children` are Files; since a Folder IS a File,
+ * sub-folders are children too. A Thinglish interface. Tron: "all ucpComponents are folders holding their unit
+ * class and model files" — so UcpComponent implements it, and DefaultFolder is its default component.
  */
-export class Folder extends File implements Container<File> {
-  children: File[] = [];
-
+export abstract class Folder extends File implements Container<File> {
   constructor() {
     super();
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...super.implements, Container];
+    return [...new Set([...super.implements, Container])];
   }
 
-  static get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { Container: [File] };
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { ...super.typeArguments, Container: [File] };
   }
+
+  abstract get parent(): Tree | undefined;
+
+  abstract get children(): File[];
 }

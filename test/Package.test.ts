@@ -16,6 +16,8 @@ import { UcpUnit } from '../src/UcpUnit.js';
 import { Unit } from '../src/Unit.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 import { Web4MDAModel } from '../src/Web4MDAModel.js';
+import { File } from '../src/File.js';
+import { Folder } from '../src/Folder.js';
 
 describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
   it('U: every model is a Unit and a unit enforces its uuid — every catalogued model class carries one at birth', () => {
@@ -33,12 +35,12 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(new PackageModel().uuid).toMatch(/^[0-9a-f-]{36}$/);
   });
 
-  it('C: a component is a TREE NODE and a unit — Component extends Tree; NOT a container (containment is the added Container<T> capability)', () => {
+  it('C: a component is a TREE NODE, a unit — and a FOLDER (Tron, design A): Component extends Tree; UcpComponent implements Folder, holding its unit class + model files', () => {
     expect(Object.getPrototypeOf(Component)).toBe(Tree);
-    expect('typeArguments' in Component).toBe(false);
+    expect(Component.typeArguments).toEqual({}); // inherited from the Interface root: no binding of its own
     expect(Container.typeParameters).toEqual(['T']);
-    expect(UcpComponent.implements).toEqual([Unit, Displayable, Component]);
-    expect(UcpComponent.implements).not.toContain(Container);
+    expect(UcpComponent.implements).toEqual([Unit, Displayable, Component, Folder]);
+    expect(UcpComponent.typeArguments).toEqual({ Container: [File] });
     expect(Object.getPrototypeOf(UcpComponent)).toBe(UcpUnit);
     expect(UcpUnit.implements).toEqual([Unit]);
     const mda = new Web4MDA();
@@ -46,10 +48,11 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     const model = new Web4MDAModel();
     expect(mda.init(model).uuid).toBe(model.uuid);
     expect(mda.parent).toBeUndefined();
-    expect('children' in mda).toBe(false);
+    expect(mda.children).toEqual([]);
+    expect(mda.path).toBe('');
   });
 
-  it('C: the tree: Container<T> extends Tree extends Interface; a component has a parent (its Package) — the Package holds it', () => {
+  it('C: the tree: Container<T> extends Tree extends Interface; Folder extends File extends Unit; a component has a parent (its Package) — the Package holds it', () => {
     expect(Object.getPrototypeOf(Container)).toBe(Tree);
     expect(Object.getPrototypeOf(Tree)).toBe(Interface);
     expect(UcpComponent.implements).not.toContain(Tree);
@@ -59,7 +62,7 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     pkg.children.push(mda);
     mda.parent = pkg;
     expect(mda.parent).toBe(pkg);
-    expect('typeArguments' in Tree).toBe(false);
+    expect(Tree.typeArguments).toEqual({}); // inherited from the Interface root: no binding of its own
   });
 
   it('C: before init() a component holds the empty model {} — a model with nothing yet — never a half unit', () => {
@@ -82,8 +85,8 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     const bound = Package.typeArguments['Container']?.[0];
     expect(bound).toBe(UcpComponent);
     expect(pkg.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
-    expect(Package.implements).toEqual([Unit, Displayable, Component, Container]);
-    expect('children' in a).toBe(false);
+    expect(Package.implements).toEqual([Unit, Displayable, Component, Folder, Container]);
+    expect(a.children).toEqual([]);
   });
 
   it('P: a package has a PackageModel whose name is the package path', () => {

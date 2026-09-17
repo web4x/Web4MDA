@@ -49,16 +49,16 @@ describe('M1Catalog', () => {
 
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'UcpComponent']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View']);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'File', 'Folder', 'UcpComponent']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
     const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'File', 'Folder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'File', 'Folder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
-  const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View'];
+  const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder'];
 
   it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));

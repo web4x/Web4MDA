@@ -11,11 +11,11 @@ export class Package extends UcpComponent {
   }
 
   static get implements() {
-    return [...super.implements, Container];
+    return [...new Set([...super.implements, Container])];
   }
 
   static get typeArguments() {
-    return { Container: [UcpComponent] };
+    return { ...super.typeArguments, Container: [UcpComponent] };
   }
 
   defaultModel() {

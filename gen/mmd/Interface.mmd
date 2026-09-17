@@ -3,4 +3,6 @@ classDiagram
   class Interface {
     <<abstract>>
     +constructor()
+    +implements$ Array<typeof Interface>
+    +typeArguments$ Record<string, Array<abstract new () => object>>
   }

@@ -2,5 +2,7 @@
 ' Interface — M1 class 15f9ac24-2e47-43f3-81be-b452a17a03ab
 abstract class Interface {
   +constructor()
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
 }
 @enduml

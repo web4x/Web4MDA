@@ -1,5 +1,8 @@
 import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
+import { File } from './File.js';
+import { FileModel } from './FileModel.js';
+import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
 import { Tree } from './Tree.js';
@@ -8,22 +11,27 @@ import { UcpUnit } from './UcpUnit.js';
 
 /**
  * UcpComponent — the C of UCP (spec/ucp.md): the base class of every class that has a model (DRY, Tron).
- * A component is a TREE NODE (Component extends Tree): it has a `parent` (0..1 — the Package or Folder that holds
- * it) and NO children: containment is the Container<T> capability that only containers add (Package, Folder). A
- * component is composed of units through its model, and is a unit itself (its uuid is its model's), which is
- * what lets a Package hold components. The radical-oop §3 machinery (`model`, `init()`, `isInitialized`, `uuid`)
+ * A component is a TREE NODE (Component extends Tree) with a `parent` (0..1 — the Package or Folder holding it)
+ * AND a FOLDER (Tron, 2026-09-17: "all ucpComponents are folders holding their unit class and model files"): its
+ * `children` are the Files of its folder — its unit class file and model file(s) — and it has a `path`. A
+ * component is composed of units through its model, and is a unit itself (its uuid is its model's). The radical-oop §3 machinery (`model`, `init()`, `isInitialized`, `uuid`)
  * is its UcpUnit base — that plus `parent`/`children` is the Component interface. Implements Displayable from the model: `name` defaults to the class name (later fully qualified with its package,
  * e.g. `com.google.EAM.layer2.GoogleMapModel`); `displayName` defaults to `name`.
  */
-export abstract class UcpComponent extends UcpUnit implements Displayable, Component {
+export abstract class UcpComponent extends UcpUnit implements Displayable, Component, Folder {
   parent: Tree | undefined = undefined;
+  children: File[] = [];
 
   constructor() {
     super();
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...super.implements, Displayable, Component];
+    return [...new Set([...super.implements, Displayable, Component, Folder])];
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { ...super.typeArguments, Container: [File] };
   }
 
   get name(): string {
@@ -46,6 +54,11 @@ export abstract class UcpComponent extends UcpUnit implements Displayable, Compo
 
   get description(): string {
     return this.display('description');
+  }
+
+  /** Where this component's folder is: its model's path when the model is a FileModel, else '' (no store yet). */
+  get path(): string {
+    return this.model instanceof FileModel ? this.model.path : '';
   }
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {

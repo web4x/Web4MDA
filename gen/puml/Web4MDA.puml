@@ -1,14 +1,16 @@
 @startuml
 ' Web4MDA — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA: 28 modelled classes, 31 edges
+title Web4MDA: 30 modelled classes, 36 edges
 class AttributeModel
 class ClassModel
 interface Component
 interface Container<T>
+class DefaultFile
+class DefaultFolder
 interface Displayable
-class File
+interface File
 class FileModel
-class Folder
+interface Folder
 class ImportModel
 abstract class Interface
 abstract class ItemModel
@@ -33,8 +35,12 @@ ItemModel <|-- AttributeModel
 ItemModel <|-- ClassModel
 Tree <|-- Component
 Tree <|-- Container
+UcpComponent <|-- DefaultFile
+File <|.. DefaultFile
+UcpComponent <|-- DefaultFolder
+Folder <|.. DefaultFolder
 Interface <|-- Displayable
-UcpComponent <|-- File
+Unit <|-- File
 ItemModel <|-- FileModel
 File <|-- Folder
 Container <|.. Folder
@@ -55,6 +61,7 @@ Model <|-- TypedModel
 UcpUnit <|-- UcpComponent
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent
+Folder <|.. UcpComponent
 Unit <|.. UcpUnit
 Interface <|-- Unit
 Interface <|-- View

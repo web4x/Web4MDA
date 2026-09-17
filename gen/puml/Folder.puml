@@ -1,7 +1,7 @@
 @startuml
-' Folder — M1 class 64e8e121-9b4b-4f2a-871a-07c3bdeecd9d
-class Folder extends File implements Container {
-  +constructor()
+' Folder — M1 interface 64e8e121-9b4b-4f2a-871a-07c3bdeecd9d
+interface Folder extends File implements Container {
+  +parent: Tree [0..1]
   +children: File [0..n]
 }
 @enduml

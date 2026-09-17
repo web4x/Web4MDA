@@ -1,23 +1,14 @@
-import { FileModel } from './FileModel.js';
-import { Model } from './Model.js';
-import { UcpComponent } from './UcpComponent.js';
+import { Unit } from './Unit.js';
 
 /**
- * File — "in linux everything is a file" (Tron): a COMPLETE component — a UcpComponent with a FileModel (name = the
- * file name, path), so it is a Unit (uuid), Displayable (name, icon, …) and a Component (a tree node with a parent:
- * the Folder it lives in). It does NOT contain — only a Folder does. Later (MimeType-class-first law) a File owns
- * its binary, parser and MimeType through its model; nothing here forbids that.
+ * File — "in linux everything is a file, and files implement Unit" (Tron): the contract of a file — a Unit (uuid)
+ * with a `path`. Later (MimeType-class-first law) a File owns its binary, parser and MimeType. A Thinglish interface;
+ * DefaultFile is its default component, and every UcpComponent is a File through Folder.
  */
-export class File extends UcpComponent {
+export abstract class File extends Unit {
   constructor() {
     super();
   }
 
-  get path(): string {
-    return this.model instanceof FileModel ? this.model.path : '';
-  }
-
-  protected override defaultModel(): Model {
-    return new FileModel();
-  }
+  abstract get path(): string;
 }

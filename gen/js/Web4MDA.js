@@ -1,6 +1,6 @@
-import { File } from './File.js';
+import { DefaultFile } from './DefaultFile.js';
+import { DefaultFolder } from './DefaultFolder.js';
 import { FileModel } from './FileModel.js';
-import { Folder } from './Folder.js';
 import { Model } from './Model.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from './Web4MDAModel.js';
@@ -24,8 +24,8 @@ export class Web4MDA extends UcpComponent {
     fileModel.uuid = 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04';
     fileModel.name = 'readme.md';
     fileModel.path = 'sample/readme.md';
-    const folder = new Folder().init(folderModel);
-    folder.children.push(new File().init(fileModel));
+    const folder = new DefaultFolder().init(folderModel);
+    folder.children.push(new DefaultFile().init(fileModel));
     return folder;
   }
 

@@ -12,13 +12,13 @@ import { M1Catalog } from './M1Catalog.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 
 /**
- * M1Sample — the M0 sample of this repository: the Folder + readme.md (a child, like any subfolder would be) that `Web4MDA.sample()` creates, walked
+ * M1Sample — the M0 sample of this repository: the DefaultFolder + readme.md DefaultFile (a child, like any subfolder would be) that `Web4MDA.sample()` creates, walked
  * along the MODEL's containment ends (`M1Catalog` relationships of kind `contains`) into units + links, rendered
  * by the PlantUML language as an OBJECT diagram (`gen/puml/Web4MDA-sample.puml` + svg) and realized on disk
  * (`gen/sample/readme.md`). Model-driven: which fields are containment comes from the catalog, never from a guess.
  */
 export class M1Sample extends UcpComponent {
-  private root: Folder | undefined = undefined;
+  private root: UcpComponent | undefined = undefined;
 
   constructor() {
     super();
@@ -65,7 +65,7 @@ export class M1Sample extends UcpComponent {
   }
 
   /** The sample as markdown: what the file says about itself — its unit. */
-  markdownOf(file: File): string {
+  markdownOf(file: UcpComponent): string {
     const name = file.path.split('/').pop() ?? file.path;
     return `# ${name}\n\nA sample file created by Web4MDA at M0.\n\n- uuid: ${file.uuid}\n- path: ${file.path}\n- class: ${file.constructor.name}\n`;
   }
@@ -78,11 +78,11 @@ export class M1Sample extends UcpComponent {
     writeFileSync(puml, this.toSource());
     written.push(puml);
     for (const u of this.units) {
-      if (u instanceof Folder) mkdirSync(`${root}/${u.path}`, { recursive: true });
-      else if (u instanceof File) {
+      if (!(u instanceof UcpComponent)) continue;
+      if (this.declaresFile(u)) {
         writeFileSync(`${root}/${u.path}`, this.markdownOf(u));
         written.push(`${root}/${u.path}`);
-      }
+      } else if (this.declaresFolder(u)) mkdirSync(`${root}/${u.path}`, { recursive: true });
     }
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
@@ -112,6 +112,21 @@ export class M1Sample extends UcpComponent {
     const c = new ClassModel();
     c.name = 'Web4MDA-sample';
     return c;
+  }
+
+  /** Thinglish: what a unit's class DECLARES it implements (cumulative, convention 3). */
+  private implemented(u: UcpUnit): unknown[] {
+    const declared = Reflect.get(u.constructor, 'implements');
+    return Array.isArray(declared) ? declared : [];
+  }
+
+  /** A unit written to disk as a file: its class declares File itself (every component is a Folder; only files say File). */
+  private declaresFile(u: UcpUnit): boolean {
+    return this.implemented(u).includes(File);
+  }
+
+  private declaresFolder(u: UcpUnit): boolean {
+    return this.implemented(u).includes(Folder);
   }
 
   /** The containment ends the MODEL declares for a unit's class (and its superclasses). */

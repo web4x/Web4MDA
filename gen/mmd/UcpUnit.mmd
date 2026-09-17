@@ -5,6 +5,7 @@ classDiagram
     #Partial~Model~ model
     -initialized
     +constructor()
+    +typeArguments$ Record<string, Array<abstract new () => object>>
     +init(model) this
     +isInitialized boolean
     +uuid string

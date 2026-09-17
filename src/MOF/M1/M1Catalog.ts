@@ -82,6 +82,8 @@ export class M1Catalog extends UcpComponent {
       this.componentClass(),
       this.viewClass(),
       this.ucpUnitClass(),
+      this.fileClass(),
+      this.folderClass(),
       this.ucpComponentClass(),
       this.attributeModelClass(),
       this.parameterModelClass(),
@@ -90,8 +92,8 @@ export class M1Catalog extends UcpComponent {
       this.relationshipModelClass(),
       this.classModelClass(),
       this.fileModelClass(),
-      this.fileClass(),
-      this.folderClass(),
+      this.defaultFileClass(),
+      this.defaultFolderClass(),
       this.packageModelClass(),
       this.packageClass(),
       this.plantUmlServerModelClass(),
@@ -119,6 +121,14 @@ export class M1Catalog extends UcpComponent {
   interfaceClass(): ClassModel {
     const c = this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
     c.isAbstract = true;
+    c.methods = [
+      this.getter('implements', 'Array<typeof Interface>', [
+        'return [];',
+      ], { isStatic: true }),
+      this.getter('typeArguments', 'Record<string, Array<abstract new () => object>>', [
+        'return {};',
+      ], { isStatic: true }),
+    ];
     return c;
   }
 
@@ -245,6 +255,9 @@ export class M1Catalog extends UcpComponent {
     ];
     c.relationships = [this.realization('Unit')];
     c.methods = [
+      this.getter('typeArguments', 'Record<string, Array<abstract new () => object>>', [
+        'return {};',
+      ], { isStatic: true }),
       this.method('init', [this.parameter('model', 'Partial<Model>', 'this.defaultModel()')], 'this', [
         'this.model = model;',
         'this.initialized = true;',
@@ -266,12 +279,37 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
+  /** `src/File.ts` */
+  fileClass(): ClassModel {
+    const c = this.classModel('File', '7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.imports = [this.import('Unit')];
+    c.relationships = [this.generalization('Unit')];
+    c.methods = [
+      this.getter('path', 'string', [], { isAbstract: true }),
+    ];
+    return c;
+  }
+
+  /** `src/Folder.ts` */
+  folderClass(): ClassModel {
+    const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
+    c.isAbstract = true;
+    c.isInterface = true;
+    c.typeArguments = { Container: ['File'] };
+    c.imports = [this.import('Container'), this.import('File'), this.import('Interface'), this.import('Tree')];
+    c.relationships = [this.generalization('File'), this.realization('Container'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
+    return c;
+  }
+
   /** `src/UcpComponent.ts` */
   ucpComponentClass(): ClassModel {
     const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
     c.isAbstract = true;
-    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Tree'), this.import('TypedModel'), this.import('UcpUnit')];
-    c.relationships = [this.generalization('UcpUnit'), this.realization('Displayable'), this.realization('Component'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent')];
+    c.typeArguments = { Container: ['File'] };
+    c.imports = [this.import('Component'), this.import('Displayable'), this.import('File'), this.import('FileModel'), this.import('Folder'), this.import('Interface'), this.import('ItemModel'), this.import('Tree'), this.import('TypedModel'), this.import('UcpUnit')];
+    c.relationships = [this.generalization('UcpUnit'), this.realization('Displayable'), this.realization('Component'), this.realization('Folder'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'File', '0..n', 'contains', 'UcpComponent')];
     c.methods = [
       this.getter('name', 'string', [
         "const name = this.model instanceof TypedModel ? this.model.name : '';",
@@ -289,6 +327,9 @@ export class M1Catalog extends UcpComponent {
       ]),
       this.getter('description', 'string', [
         "return this.display('description');",
+      ]),
+      this.getter('path', 'string', [
+        "return this.model instanceof FileModel ? this.model.path : '';",
       ]),
       this.method('display', [this.parameter('field', "'displayName' | 'icon' | 'badge' | 'description'", '')], 'string', [
         "return this.model instanceof ItemModel ? this.model[field] : '';",
@@ -417,15 +458,12 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
-  /** `src/File.ts` */
-  fileClass(): ClassModel {
-    const c = this.classModel('File', '7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f');
-    c.imports = [this.import('FileModel'), this.import('Model'), this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent')];
+  /** `src/DefaultFile.ts` */
+  defaultFileClass(): ClassModel {
+    const c = this.classModel('DefaultFile', '6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2');
+    c.imports = [this.import('File'), this.import('FileModel'), this.import('Interface'), this.import('Model'), this.import('UcpComponent')];
+    c.relationships = [this.generalization('UcpComponent'), this.realization('File')];
     c.methods = [
-      this.getter('path', 'string', [
-        "return this.model instanceof FileModel ? this.model.path : '';",
-      ]),
       this.method('defaultModel', [], 'Model', [
         'return new FileModel();',
       ], { visibility: 'protected', isOverride: true }),
@@ -433,12 +471,16 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
-  /** `src/Folder.ts` */
-  folderClass(): ClassModel {
-    const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
-    c.typeArguments = { Container: ['File'] };
-    c.imports = [this.import('Container'), this.import('File'), this.import('Interface')];
-    c.relationships = [this.generalization('File'), this.realization('Container'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
+  /** `src/DefaultFolder.ts` */
+  defaultFolderClass(): ClassModel {
+    const c = this.classModel('DefaultFolder', '673a629c-a6c6-4ddb-bd34-110bf2c1333a');
+    c.imports = [this.import('FileModel'), this.import('Folder'), this.import('Interface'), this.import('Model'), this.import('UcpComponent')];
+    c.relationships = [this.generalization('UcpComponent'), this.realization('Folder')];
+    c.methods = [
+      this.method('defaultModel', [], 'Model', [
+        'return new FileModel();',
+      ], { visibility: 'protected', isOverride: true }),
+    ];
     return c;
   }
 
@@ -455,7 +497,7 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('Package', '08fc43c4-9149-4351-a281-b95aa5fbf31b');
     c.typeArguments = { Container: ['UcpComponent'] };
     c.imports = [this.import('Container'), this.import('Interface'), this.import('Model'), this.import('PackageModel'), this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent'), this.realization('Container'), this.collection('children', 'UcpComponent', '0..n', 'contains', 'Package')];
+    c.relationships = [this.generalization('UcpComponent'), this.realization('Container'), this.collection('children', 'UcpComponent', '0..n', 'contains', 'Package', 'children')];
     c.methods = [
       this.method('defaultModel', [], 'Model', [
         'return new PackageModel();',
@@ -568,14 +610,14 @@ export class M1Catalog extends UcpComponent {
   web4MDAClass(): ClassModel {
     const c = this.classModel('Web4MDA', '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0');
     c.isEntry = true;
-    c.imports = [this.import('File'), this.import('FileModel'), this.import('Folder'), this.import('Model'), this.import('UcpComponent'), this.import('Web4MDAModel')];
+    c.imports = [this.import('DefaultFile'), this.import('DefaultFolder'), this.import('FileModel'), this.import('Model'), this.import('UcpComponent'), this.import('Web4MDAModel')];
     c.relationships = [this.generalization('UcpComponent')];
     c.methods = [
       this.method('describe', [], 'string', [
         "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
         'return `${this.name} v${this.model.version}`;',
       ]),
-      this.method('sample', [], 'Folder', [
+      this.method('sample', [], 'DefaultFolder', [
         'const folderModel = new FileModel();',
         "folderModel.uuid = '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13';",
         "folderModel.name = 'sample';",
@@ -584,8 +626,8 @@ export class M1Catalog extends UcpComponent {
         "fileModel.uuid = 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04';",
         "fileModel.name = 'readme.md';",
         "fileModel.path = 'sample/readme.md';",
-        'const folder = new Folder().init(folderModel);',
-        'folder.children.push(new File().init(fileModel));',
+        'const folder = new DefaultFolder().init(folderModel);',
+        'folder.children.push(new DefaultFile().init(fileModel));',
         'return folder;',
       ]),
       this.method('start', [this.parameter('argv', 'readonly string[]', 'globalThis.process?.argv ?? []'), this.parameter('entry', 'string', 'import.meta.url')], 'boolean', [
@@ -610,7 +652,7 @@ export class M1Catalog extends UcpComponent {
   }
 
   /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
-  private readonly interfaceNames = ['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree'];
+  private readonly interfaceNames = ['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree', 'File', 'Folder'];
 
   /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
   private import(name: string, from = `./${name}.js`): ImportModel {
@@ -708,7 +750,7 @@ export class M1Catalog extends UcpComponent {
     return m;
   }
 
-  private getter(name: string, returnType: string, body: string[], modifiers: { visibility?: 'protected' | 'private'; isOverride?: boolean; isAbstract?: boolean } = {}): MethodModel {
+  private getter(name: string, returnType: string, body: string[], modifiers: { visibility?: 'protected' | 'private'; isStatic?: boolean; isOverride?: boolean; isAbstract?: boolean } = {}): MethodModel {
     const m = this.method(name, [], returnType, body, modifiers);
     m.isGetter = true;
     return m;

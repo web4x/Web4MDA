@@ -4,13 +4,16 @@ classDiagram
     <<abstract>>
     +constructor()
     +Tree parent
+    +List~File~ children
     +name string
     +displayName string
     +icon string
     +badge string
     +description string
+    +path string
     -display(field) string
   }
   UcpUnit <|-- UcpComponent
   Displayable <|.. UcpComponent
   Component <|.. UcpComponent
+  Folder <|.. UcpComponent

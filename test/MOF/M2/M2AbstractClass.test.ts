@@ -12,9 +12,10 @@ describe('M2AbstractClass', () => {
 
   it('creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent', () => {
     const m1s = new M2AbstractClass().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'UcpComponent']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'File', 'Folder', 'UcpComponent']);
     const source = m1s[0]?.toSource() ?? '';
-    expect(source).toBe('export abstract class Interface {\n  constructor() {}\n}\n');
+    expect(source).toContain('export abstract class Interface {\n  constructor() {}\n');
+    expect(source).toContain('  static get implements(): Array<typeof Interface> {\n    return [];\n  }');
     expect(readFileSync('src/Interface.ts', 'utf8')).toContain(source.trimEnd());
     const model = m1s.find((c) => c.name === 'Model')?.toSource() ?? '';
     expect(model).toBe("import { Unit } from './Unit.js';\n\nexport abstract class Model extends Unit {\n  constructor() {\n    super();\n  }\n}\n");

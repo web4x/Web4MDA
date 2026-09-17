@@ -1,19 +1,27 @@
 import { Component } from './Component.interface.js';
 import { Displayable } from './Displayable.interface.js';
+import { File } from './File.interface.js';
+import { FileModel } from './FileModel.class.js';
+import { Folder } from './Folder.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
 import { Tree } from './Tree.interface.js';
 import { TypedModel } from './TypedModel.class.js';
 import { UcpUnit } from './UcpUnit.class.js';
 
-export abstract class UcpComponent extends UcpUnit implements Displayable, Component {
+export abstract class UcpComponent extends UcpUnit implements Displayable, Component, Folder {
   parent: Tree | undefined = undefined;
+  children: File[] = [];
   constructor() {
     super();
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...super.implements, Displayable, Component];
+    return [...new Set([...super.implements, Displayable, Component, Folder])];
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { ...super.typeArguments, Container: [File] };
   }
 
   get name(): string {
@@ -36,6 +44,10 @@ export abstract class UcpComponent extends UcpUnit implements Displayable, Compo
 
   get description(): string {
     return this.display('description');
+  }
+
+  get path(): string {
+    return this.model instanceof FileModel ? this.model.path : '';
   }
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {

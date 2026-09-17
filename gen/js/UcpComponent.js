@@ -1,5 +1,8 @@
 import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
+import { File } from './File.js';
+import { FileModel } from './FileModel.js';
+import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
 import { Tree } from './Tree.js';
@@ -8,12 +11,17 @@ import { UcpUnit } from './UcpUnit.js';
 
 export class UcpComponent extends UcpUnit {
   parent = undefined;
+  children = [];
   constructor() {
     super();
   }
 
   static get implements() {
-    return [...super.implements, Displayable, Component];
+    return [...new Set([...super.implements, Displayable, Component, Folder])];
+  }
+
+  static get typeArguments() {
+    return { ...super.typeArguments, Container: [File] };
   }
 
   get name() {
@@ -36,6 +44,10 @@ export class UcpComponent extends UcpUnit {
 
   get description() {
     return this.display('description');
+  }
+
+  get path() {
+    return this.model instanceof FileModel ? this.model.path : '';
   }
 
   display(field) {

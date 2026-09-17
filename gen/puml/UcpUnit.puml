@@ -4,6 +4,7 @@ abstract class UcpUnit implements Unit {
   #model: Partial<Model> = {}
   -initialized = false
   +constructor()
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
   +init(model: Partial<Model>): this
   +isInitialized: boolean
   +uuid: string

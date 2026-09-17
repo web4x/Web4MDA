@@ -11,6 +11,10 @@ export abstract class UcpUnit implements Unit {
     return [Unit];
   }
 
+  static get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return {};
+  }
+
   init(model: Partial<Model> = this.defaultModel()): this {
     this.model = model;
     this.initialized = true;

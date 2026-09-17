@@ -141,8 +141,8 @@ export class M2ES2020Class extends UcpComponent {
   protected implementsLines(c: ClassModel): string[] {
     if (c.interfaces.length === 0) return [];
     const own = c.interfaces.map((i) => this.bare(i)).join(', ');
-    const inherited = c.superclass === '' ? '' : '...super.implements, ';
-    return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [${inherited}${own}];`, '  }'];
+    if (c.superclass === '') return ['', `  static get implements()${this.implementsReturnType()} {`, `    return [${own}];`, '  }'];
+    return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [...new Set([...super.implements, ${own}])];`, '  }'];
   }
 
   /** ES2020 has no `override`; TypeScript renders it when the getter overrides an inherited one. */
@@ -165,7 +165,8 @@ export class M2ES2020Class extends UcpComponent {
 
   /**
    * Thinglish convention 5, rendered by the whole JS family: a template declares `static get typeParameters()`,
-   * a class that binds one declares `static get typeArguments()` — `{ Container: [Unit] }`.
+   * a class that binds one declares `static get typeArguments()` — CUMULATIVE like implements: with a superclass,
+   * `{ ...super.typeArguments, Container: [File] }` (a later binding of the same template wins).
    */
   protected templateLines(c: ClassModel): string[] {
     const lines: string[] = [];
@@ -175,7 +176,8 @@ export class M2ES2020Class extends UcpComponent {
     const bindings = Object.entries(c.typeArguments);
     if (bindings.length > 0) {
       const record = bindings.map(([template, args]) => `${template}: [${args.join(', ')}]`).join(', ');
-      lines.push('', `  static get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${record} };`, '  }');
+      const inherited = c.superclass === '' ? '' : '...super.typeArguments, ';
+      lines.push('', `  static ${this.overrideKeyword(c)}get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${inherited}${record} };`, '  }');
     }
     return lines;
   }

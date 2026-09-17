@@ -11,6 +11,10 @@ export class UcpUnit {
     return [Unit];
   }
 
+  static get typeArguments() {
+    return {};
+  }
+
   init(model = this.defaultModel()) {
     this.model = model;
     this.initialized = true;

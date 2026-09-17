@@ -22,10 +22,10 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   it('every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less', () => {
     const models = catalog.classes();
     expect(graph.classes.map((c) => c.name).sort()).toEqual(models.map((c) => c.name).sort());
-    expect(graph.classes.length).toBe(28);
+    expect(graph.classes.length).toBe(30);
     expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(models.filter((c) => c.superclass !== '').length);
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
-    expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([26, 5]);
+    expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([28, 8]);
   });
 
   it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {
@@ -33,12 +33,14 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual(['Container<File>']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.superclass).toBe('File');
-    expect(graph.classes.find((c) => c.name === 'File')?.superclass).toBe('UcpComponent');
+    expect(graph.classes.find((c) => c.name === 'File')?.superclass).toBe('Unit');
+    expect(graph.classes.find((c) => c.name === 'DefaultFile')?.superclass).toBe('UcpComponent');
+    expect(graph.classes.find((c) => c.name === 'UcpComponent')?.interfaces).toEqual(['Displayable', 'Component', 'Folder']);
     expect(graph.classes.find((c) => c.name === 'Component')?.superclass).toBe('Tree');
     expect(graph.classes.find((c) => c.name === 'Package')?.interfaces).toEqual(['Container<UcpComponent>']);
     expect(graph.classes.find((c) => c.name === 'Model')?.superclass).toBe('Unit');
-    expect(graph.classes.find((c) => c.name === 'UcpComponent')?.interfaces).toEqual(['Displayable', 'Component']);
-    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Tree', 'Unit', 'View']);
+
+    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'File', 'Folder', 'Tree', 'Unit', 'View']);
     expect(graph.classes.find((c) => c.name === 'Model')?.isInterface).toBe(false);
     expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Interface');
     expect(graph.classes.find((c) => c.name === 'Container')?.superclass).toBe('Tree');
