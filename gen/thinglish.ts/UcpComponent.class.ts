@@ -2,34 +2,20 @@ import { Component } from './Component.interface.js';
 import { Displayable } from './Displayable.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
-import { Model } from './Model.class.js';
 import { Tree } from './Tree.interface.js';
 import { TypedModel } from './TypedModel.class.js';
+import { UcpUnit } from './UcpUnit.class.js';
 import { Unit } from './Unit.interface.js';
 
-export abstract class UcpComponent implements Displayable, Component, Unit {
-  protected model: Partial<Model> = {};
-  private initialized = false;
+export abstract class UcpComponent extends UcpUnit implements Displayable, Component {
   parent: Tree | undefined = undefined;
   children: Unit[] = [];
-  constructor() {}
-
-  static get implements(): Array<typeof Interface> {
-    return [Displayable, Component, Unit];
+  constructor() {
+    super();
   }
 
-  init(model: Partial<Model> = this.defaultModel()): this {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized(): boolean {
-    return this.initialized;
-  }
-
-  get uuid(): string {
-    return this.model.uuid ?? '';
+  static override get implements(): Array<typeof Interface> {
+    return [...super.implements, Displayable, Component];
   }
 
   get name(): string {
@@ -52,10 +38,6 @@ export abstract class UcpComponent implements Displayable, Component, Unit {
 
   get description(): string {
     return this.display('description');
-  }
-
-  protected defaultModel(): Partial<Model> {
-    return {};
   }
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {

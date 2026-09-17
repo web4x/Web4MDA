@@ -49,14 +49,14 @@ describe('M1Catalog', () => {
 
   it('splits abstract and concrete classes', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpComponent']);
+    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'UcpComponent']);
     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View']);
     const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'File', 'Folder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'File', 'Folder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
 
   const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View'];
 

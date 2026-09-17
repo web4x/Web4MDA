@@ -81,6 +81,7 @@ export class M1Catalog extends UcpComponent {
       this.displayableClass(),
       this.componentClass(),
       this.viewClass(),
+      this.ucpUnitClass(),
       this.ucpComponentClass(),
       this.attributeModelClass(),
       this.parameterModelClass(),
@@ -88,6 +89,9 @@ export class M1Catalog extends UcpComponent {
       this.methodModelClass(),
       this.relationshipModelClass(),
       this.classModelClass(),
+      this.fileModelClass(),
+      this.fileClass(),
+      this.folderClass(),
       this.packageModelClass(),
       this.packageClass(),
       this.plantUmlServerModelClass(),
@@ -233,17 +237,16 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
-  /** `src/UcpComponent.ts` */
-  ucpComponentClass(): ClassModel {
-    const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
+  /** `src/UcpUnit.ts` */
+  ucpUnitClass(): ClassModel {
+    const c = this.classModel('UcpUnit', 'e994e082-88ea-4c95-8b53-3a149a8b1717');
     c.isAbstract = true;
-    c.interfaces = ['Displayable', 'Component', 'Unit'];
-    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Model'), this.import('Tree'), this.import('TypedModel'), this.import('Unit')];
+    c.interfaces = ['Unit'];
+    c.imports = [this.import('Interface'), this.import('Model'), this.import('Unit')];
     c.attributes = [
       this.attribute('model', 'Partial<Model>', 'protected', '{}'),
       this.attribute('initialized', '', 'private', 'false'),
     ];
-    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'Unit', '0..n', 'contains', 'UcpComponent')];
     c.methods = [
       this.method('init', [this.parameter('model', 'Partial<Model>', 'this.defaultModel()')], 'this', [
         'this.model = model;',
@@ -256,6 +259,22 @@ export class M1Catalog extends UcpComponent {
       this.getter('uuid', 'string', [
         "return this.model.uuid ?? '';",
       ]),
+      this.method('defaultModel', [], 'Partial<Model>', [
+        'return {};',
+      ], { visibility: 'protected' }),
+    ];
+    return c;
+  }
+
+  /** `src/UcpComponent.ts` */
+  ucpComponentClass(): ClassModel {
+    const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
+    c.isAbstract = true;
+    c.superclass = 'UcpUnit';
+    c.interfaces = ['Displayable', 'Component'];
+    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Tree'), this.import('TypedModel'), this.import('UcpUnit'), this.import('Unit')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'Unit', '0..n', 'contains', 'UcpComponent')];
+    c.methods = [
       this.getter('name', 'string', [
         "const name = this.model instanceof TypedModel ? this.model.name : '';",
         "return name === '' ? this.constructor.name : name;",
@@ -273,9 +292,6 @@ export class M1Catalog extends UcpComponent {
       this.getter('description', 'string', [
         "return this.display('description');",
       ]),
-      this.method('defaultModel', [], 'Partial<Model>', [
-        'return {};',
-      ], { visibility: 'protected' }),
       this.method('display', [this.parameter('field', "'displayName' | 'icon' | 'badge' | 'description'", '')], 'string', [
         "return this.model instanceof ItemModel ? this.model[field] : '';",
       ], { visibility: 'private' }),
@@ -376,6 +392,44 @@ export class M1Catalog extends UcpComponent {
       this.attribute('methods', 'MethodModel[]', 'public', '[]'),
       this.attribute('relationships', 'RelationshipModel[]', 'public', '[]'),
     ];
+    return c;
+  }
+
+  /** `src/FileModel.ts` */
+  fileModelClass(): ClassModel {
+    const c = this.classModel('FileModel', '20d20b09-fc32-4519-96ad-89f59e84dce5');
+    c.superclass = 'ItemModel';
+    c.imports = [this.import('ItemModel')];
+    c.attributes = [
+      this.attribute('path', '', 'public', "''"),
+    ];
+    return c;
+  }
+
+  /** `src/File.ts` */
+  fileClass(): ClassModel {
+    const c = this.classModel('File', '7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f');
+    c.superclass = 'UcpUnit';
+    c.imports = [this.import('FileModel'), this.import('Model'), this.import('UcpUnit')];
+    c.methods = [
+      this.getter('path', 'string', [
+        "return this.model instanceof FileModel ? this.model.path : '';",
+      ]),
+      this.method('defaultModel', [], 'Model', [
+        'return new FileModel();',
+      ], { visibility: 'protected', isOverride: true }),
+    ];
+    return c;
+  }
+
+  /** `src/Folder.ts` */
+  folderClass(): ClassModel {
+    const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
+    c.superclass = 'File';
+    c.interfaces = ['Container<File>'];
+    c.typeArguments = { Container: ['File'] };
+    c.imports = [this.import('Container'), this.import('File'), this.import('Interface'), this.import('Tree')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
     return c;
   }
 

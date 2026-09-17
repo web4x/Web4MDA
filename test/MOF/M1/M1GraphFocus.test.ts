@@ -8,18 +8,19 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
   const graph = M1Graph.interfacesOfWeb4MDA();
   const puml = graph.toSource();
 
-  it('is the closure of Web4MDA plus the interface family: exactly 9 nodes, 10 edges, from the model', () => {
+  it('is the closure of Web4MDA plus the interface family: exactly 10 nodes, 11 edges, from the model', () => {
     expect(graph.name).toBe('Web4MDA-interfaces');
-    expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Interface', 'Tree', 'UcpComponent', 'Unit', 'View', 'Web4MDA']);
+    expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Interface', 'Tree', 'UcpComponent', 'UcpUnit', 'Unit', 'View', 'Web4MDA']);
     expect(graph.edges.map((e) => e.name).sort()).toEqual(
       [
         'Component extends Container<Unit>',
         'Container extends Tree',
         'Displayable extends Interface',
         'Tree extends Interface',
+        'UcpComponent extends UcpUnit',
         'UcpComponent implements Displayable',
         'UcpComponent implements Component',
-        'UcpComponent implements Unit',
+        'UcpUnit implements Unit',
         'Unit extends Interface',
         'View extends Interface',
         'Web4MDA extends UcpComponent',
@@ -30,7 +31,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
   });
 
   it('draws it: interfaces stereotyped, generics kept, the two implements/extends families, no machinery, no models', () => {
-    expect(puml).toContain('title Web4MDA-interfaces: 9 modelled classes, 10 edges');
+    expect(puml).toContain('title Web4MDA-interfaces: 10 modelled classes, 11 edges');
     expect(puml).toContain('interface Container<T>');
     expect(puml).toContain('abstract class Interface');
     expect(puml).toContain('abstract class UcpComponent');
@@ -39,8 +40,10 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(puml).toContain('Container <|-- Component');
     expect(puml).toContain('Tree <|-- Container');
     expect(puml).toContain('Interface <|-- Tree');
-    for (const i of ['Displayable', 'Component', 'Unit']) expect(puml).toContain(`${i} <|.. UcpComponent`);
-    for (const absent of ['Model', 'ItemModel', 'Web4MDAModel', 'Package', 'M3Class', 'PlantUmlServer']) expect(puml).not.toContain(`class ${absent}\n`);
+    for (const i of ['Displayable', 'Component']) expect(puml).toContain(`${i} <|.. UcpComponent`);
+    expect(puml).toContain('Unit <|.. UcpUnit');
+    expect(puml).toContain('UcpUnit <|-- UcpComponent');
+    for (const absent of ['Model', 'ItemModel', 'Web4MDAModel', 'Package', 'File', 'Folder', 'M3Class', 'PlantUmlServer']) expect(puml).not.toContain(`class ${absent}\n`);
   });
 
   it('the committed gen/puml/Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate', () => {
@@ -64,8 +67,8 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(other.classes.map((c) => c.name)).not.toContain('Web4MDA');
     const seeded = M1Graph.interfacesOfWeb4MDA();
     const ucp = seeded.classes.find((c) => c.name === 'UcpComponent');
-    if (ucp !== undefined) ucp.interfaces = ucp.interfaces.filter((i) => i !== 'Unit');
-    expect(seeded.edges.map((e) => e.name)).not.toContain('UcpComponent implements Unit');
+    if (ucp !== undefined) ucp.interfaces = ucp.interfaces.filter((i) => i !== 'Component');
+    expect(seeded.edges.map((e) => e.name)).not.toContain('UcpComponent implements Component');
     expect(seeded.toSource()).not.toBe(puml);
   });
 

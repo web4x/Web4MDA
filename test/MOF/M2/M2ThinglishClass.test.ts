@@ -69,7 +69,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
       expect(src, name).not.toMatch(/^export interface/m);
     }
     expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
-    expect(readFileSync('src/UcpComponent.ts', 'utf8')).toContain('implements Displayable, Component, Unit {');
+    expect(readFileSync('src/UcpComponent.ts', 'utf8')).toContain('implements Displayable, Component {');
   });
 
   it('thinglish.js: interface members throw, Interface is an empty marker, imports name the kind', async () => {
@@ -95,19 +95,19 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect(ucp).toContain("import { Displayable } from './Displayable.interface.js';");
     expect(ucp).toContain("import { ItemModel } from './ItemModel.class.js';");
     expect(ucp).not.toMatch(/from '\.\/\w+\.js'/);
-    expect(ucp).toContain('  static get implements() {\n    return [Displayable, Component, Unit];\n  }');
+    expect(ucp).toContain('  static get implements() {\n    return [...super.implements, Displayable, Component];\n  }');
     const { UcpComponent } = await gen.load('UcpComponent');
     const { Displayable } = await gen.load('Displayable');
     const { Component } = await gen.load('Component');
     const { Unit } = await gen.load('Unit');
     const { Interface } = await gen.load('Interface');
     const implemented = (UcpComponent as { implements: unknown[] }).implements;
-    expect(implemented).toEqual([Displayable, Component, Unit]);
+    expect(implemented).toEqual([Unit, Displayable, Component]);
     const reachesInterface = (ctor: unknown): boolean => ctor === Interface || (ctor !== null && reachesInterface(Object.getPrototypeOf(ctor)));
     for (const i of implemented) expect(reachesInterface(i)).toBe(true);
     expect(Object.getPrototypeOf(Component)).toBe((await gen.load('Container'))['Container']);
     const { Web4MDA } = await gen.load('Web4MDA');
-    expect((Web4MDA as { implements: unknown[] }).implements).toEqual([Displayable, Component, Unit]);
+    expect((Web4MDA as { implements: unknown[] }).implements).toEqual([Unit, Displayable, Component]);
     expect(readFileSync(gen.js('Model'), 'utf8')).not.toContain('implements');
     const w = new (Web4MDA as new () => { init(): { describe(): string; name: string; displayName: string } })();
     expect([w.init().describe(), w.init().name, w.init().displayName]).toEqual(['Web4MDA v0.1.0', 'Web4MDA', 'Web4 MDA']);
@@ -119,8 +119,8 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect(displayable).toContain('export abstract class Displayable extends Interface {');
     expect(displayable).toContain('  abstract get displayName(): string;');
     const ucp = readFileSync(gen.ts('UcpComponent'), 'utf8');
-    expect(ucp).toContain('export abstract class UcpComponent implements Displayable, Component, Unit {');
-    expect(ucp).toContain('  static get implements(): Array<typeof Interface> {\n    return [Displayable, Component, Unit];\n  }');
+    expect(ucp).toContain('export abstract class UcpComponent extends UcpUnit implements Displayable, Component {');
+    expect(ucp).toContain('  static override get implements(): Array<typeof Interface> {\n    return [...super.implements, Displayable, Component];\n  }');
     expect(ucp).toContain("import { Displayable } from './Displayable.interface.js';");
     writeFileSync(`${gen.dir}/package.json`, '{ "type": "module" }');
     writeFileSync(
@@ -177,8 +177,8 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
   it('is failable: a seeded interface shows up in implements (both dialects) and in the diagram', () => {
     const c = new M1Catalog().init().ucpComponentClass();
     c.interfaces.push('Serializable');
-    expect(M2ThinglishClass.create().create(c).toSource()).toContain('return [Displayable, Component, Unit, Serializable];');
-    expect(M2ThinglishTypescriptClass.create().create(c).toSource()).toContain('implements Displayable, Component, Unit, Serializable {');
+    expect(M2ThinglishClass.create().create(c).toSource()).toContain('return [...super.implements, Displayable, Component, Serializable];');
+    expect(M2ThinglishTypescriptClass.create().create(c).toSource()).toContain('implements Displayable, Component, Serializable {');
   });
 });
 

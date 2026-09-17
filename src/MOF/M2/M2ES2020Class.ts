@@ -127,10 +127,22 @@ export class M2ES2020Class extends UcpComponent {
     return !m.isAbstract;
   }
 
-  /** `static get implements() { return [A, B]; }` — Thinglish convention, rendered by the whole JS family. */
+  /**
+   * `static get implements() { return [A, B]; }` — Thinglish convention 3, rendered by the whole JS family.
+   * CUMULATIVE: a class with a superclass declares its own interfaces on top of the inherited ones —
+   * `static override get implements() { return [...super.implements, A, B]; }` (valid because the chain of any
+   * implementing class is rooted in a class that declares `implements`: gated in M1Catalog).
+   */
   protected implementsLines(c: ClassModel): string[] {
     if (c.interfaces.length === 0) return [];
-    return ['', `  static get implements()${this.implementsReturnType()} {`, `    return [${c.interfaces.map((i) => this.bare(i)).join(', ')}];`, '  }'];
+    const own = c.interfaces.map((i) => this.bare(i)).join(', ');
+    const inherited = c.superclass === '' ? '' : '...super.implements, ';
+    return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [${inherited}${own}];`, '  }'];
+  }
+
+  /** ES2020 has no `override`; TypeScript renders it when the getter overrides an inherited one. */
+  protected overrideKeyword(_c: ClassModel): string {
+    return '';
   }
 
   protected implementsReturnType(): string {

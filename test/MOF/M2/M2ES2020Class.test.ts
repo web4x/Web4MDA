@@ -12,17 +12,19 @@ describe('M2ES2020Class', () => {
 
   it('creates the existing M1 classes as ES2020: no types, no visibility, no abstract', () => {
     const m1s = new M2ES2020Class().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'ClassModel', 'FileModel', 'File', 'Folder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     const sources = m1s.map((c) => c.toSource());
     const web4mda = m1s.find((c) => c.name === 'Web4MDA')?.toSource() ?? '';
-    const ucp = m1s.find((c) => c.name === 'UcpComponent')?.toSource() ?? '';
+    const ucp = m1s.find((c) => c.name === 'UcpUnit')?.toSource() ?? '';
     expect(sources[0]).toBe('export class Interface {\n  constructor() {}\n}\n');
     expect(sources[4]).toBe("import { Unit } from './Unit.js';\n\nexport class Model extends Unit {\n  constructor() {\n    super();\n  }\n}\n");
     expect(ucp).toContain('  model = {};');
     expect(ucp).toContain('  init(model = this.defaultModel()) {');
-    expect(ucp).toContain('export class UcpComponent {');
-    expect(ucp).toContain("import { Displayable } from './Displayable.js';");
-    expect(ucp).toContain('  static get implements() {\n    return [Displayable, Component, Unit];\n  }');
+    expect(ucp).toContain('export class UcpUnit {');
+    expect(ucp).toContain("import { Unit } from './Unit.js';");
+    expect(ucp).toContain('  static get implements() {\n    return [Unit];\n  }');
+    const component = m1s.find((c) => c.name === 'UcpComponent')?.toSource() ?? '';
+    expect(component).toContain('  static get implements() {\n    return [...super.implements, Displayable, Component];\n  }');
     expect(m1s.find((c) => c.name === 'Displayable')?.toSource()).toContain('export class Displayable extends Interface {');
     expect(m1s.find((c) => c.name === 'Displayable')?.toSource()).not.toContain('displayName');
     expect(web4mda).toContain('  defaultModel() {');

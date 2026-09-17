@@ -1,0 +1,9 @@
+classDiagram
+  %% Folder — M1 class 64e8e121-9b4b-4f2a-871a-07c3bdeecd9d
+  class Folder {
+    +constructor()
+    +Tree parent
+    +List~File~ children
+  }
+  File <|-- Folder
+  Container <|.. Folder

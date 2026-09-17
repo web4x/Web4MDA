@@ -1,0 +1,12 @@
+@startuml
+' UcpUnit — M1 class e994e082-88ea-4c95-8b53-3a149a8b1717
+abstract class UcpUnit implements Unit {
+  #model: Partial<Model> = {}
+  -initialized = false
+  +constructor()
+  +init(model: Partial<Model>): this
+  +isInitialized: boolean
+  +uuid: string
+  #defaultModel(): Partial<Model>
+}
+@enduml

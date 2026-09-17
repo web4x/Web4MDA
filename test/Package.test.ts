@@ -12,6 +12,7 @@ import { RadicalOopGate } from '../src/RadicalOopGate.js';
 import { Tree } from '../src/Tree.js';
 import { TypedModel } from '../src/TypedModel.js';
 import { UcpComponent } from '../src/UcpComponent.js';
+import { UcpUnit } from '../src/UcpUnit.js';
 import { Unit } from '../src/Unit.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 import { Web4MDAModel } from '../src/Web4MDAModel.js';
@@ -36,7 +37,9 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(Object.getPrototypeOf(Component)).toBe(Container);
     expect(Component.typeArguments).toEqual({ Container: [Unit] });
     expect(Container.typeParameters).toEqual(['T']);
-    expect(UcpComponent.implements).toEqual([Displayable, Component, Unit]);
+    expect(UcpComponent.implements).toEqual([Unit, Displayable, Component]);
+    expect(Object.getPrototypeOf(UcpComponent)).toBe(UcpUnit);
+    expect(UcpUnit.implements).toEqual([Unit]);
     const mda = new Web4MDA();
     expect(mda.uuid).toBe('');
     const model = new Web4MDAModel();
@@ -71,7 +74,7 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
 
   it('P: a package is the COMPONENT container — a component whose children are components (Container<UcpComponent>)', () => {
     expect(Package.typeArguments).toEqual({ Container: [UcpComponent] });
-    expect(Package.implements).toEqual([Displayable, Component, Unit]);
+    expect(Package.implements).toEqual([Unit, Displayable, Component]);
     const pkg = new Package().init();
     expect(pkg).toBeInstanceOf(UcpComponent);
     const a = new Web4MDA().init();

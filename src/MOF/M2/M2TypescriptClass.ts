@@ -86,6 +86,10 @@ export class M2TypescriptClass extends M2ES2020Class {
     return ': Array<typeof Interface>';
   }
 
+  protected override overrideKeyword(c: ClassModel): string {
+    return c.superclass === '' ? '' : 'override ';
+  }
+
   protected override typeParametersReturnType(): string {
     return ': string[]';
   }

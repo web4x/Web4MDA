@@ -2,22 +2,16 @@ classDiagram
   %% UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
   class UcpComponent {
     <<abstract>>
-    #Partial~Model~ model
-    -initialized
     +constructor()
     +Tree parent
     +List~Unit~ children
-    +init(model) this
-    +isInitialized boolean
-    +uuid string
     +name string
     +displayName string
     +icon string
     +badge string
     +description string
-    #defaultModel() Partial<Model>
     -display(field) string
   }
+  UcpUnit <|-- UcpComponent
   Displayable <|.. UcpComponent
   Component <|.. UcpComponent
-  Unit <|.. UcpComponent

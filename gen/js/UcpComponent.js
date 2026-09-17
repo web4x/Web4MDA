@@ -2,34 +2,20 @@ import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
-import { Model } from './Model.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
+import { UcpUnit } from './UcpUnit.js';
 import { Unit } from './Unit.js';
 
-export class UcpComponent {
-  model = {};
-  initialized = false;
+export class UcpComponent extends UcpUnit {
   parent = undefined;
   children = [];
-  constructor() {}
+  constructor() {
+    super();
+  }
 
   static get implements() {
-    return [Displayable, Component, Unit];
-  }
-
-  init(model = this.defaultModel()) {
-    this.model = model;
-    this.initialized = true;
-    return this;
-  }
-
-  get isInitialized() {
-    return this.initialized;
-  }
-
-  get uuid() {
-    return this.model.uuid ?? '';
+    return [...super.implements, Displayable, Component];
   }
 
   get name() {
@@ -52,10 +38,6 @@ export class UcpComponent {
 
   get description() {
     return this.display('description');
-  }
-
-  defaultModel() {
-    return {};
   }
 
   display(field) {
