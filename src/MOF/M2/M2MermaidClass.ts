@@ -30,7 +30,7 @@ export class M2MermaidClass extends M2ES2020Class {
     if (c.isAbstract) lines.push('    <<abstract>>');
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('    +constructor()');
-    for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
@@ -41,7 +41,7 @@ export class M2MermaidClass extends M2ES2020Class {
   /** `<<interface>>` stereotype, no constructor. */
   protected interfaceSource(c: ClassModel): string {
     const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.join(', ')}~`} {`, '    <<interface>>'];
-    for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);

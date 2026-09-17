@@ -52,13 +52,15 @@ export class M1Graph extends UcpComponent {
     return this.nodes;
   }
 
-  /** The `extends` (one per class with a superclass) and `implements` (one per interface listed) edges. */
+  /** The hierarchy edges — the MODELLED generalization / realization relationships of the nodes, between present nodes. */
   get edges(): RelationshipModel[] {
-    const edges: RelationshipModel[] = [];
     const present = (name: string): boolean => this.nodes.some((n) => n.name === this.bare(name));
+    const edges: RelationshipModel[] = [];
     for (const n of this.nodes) {
-      if (n.superclass !== '' && present(n.superclass)) edges.push(this.edge(n.name, n.superclass, 'extends'));
-      for (const i of n.interfaces) if (present(i)) edges.push(this.edge(n.name, i, 'implements'));
+      for (const r of n.relationships) {
+        if (r.kind !== 'generalization' && r.kind !== 'realization') continue;
+        if (present(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
+      }
     }
     return edges;
   }
@@ -119,9 +121,9 @@ export class M1Graph extends UcpComponent {
     return type.replace(/<.*>$/, '');
   }
 
-  private edge(source: string, target: string, kind: 'extends' | 'implements'): RelationshipModel {
+  private edge(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel {
     const r = new RelationshipModel();
-    r.name = `${source} ${kind} ${target}`;
+    r.name = `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`;
     r.source = source;
     r.target = target;
     r.kind = kind;

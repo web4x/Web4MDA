@@ -9,6 +9,7 @@ import { M2ThinglishClass } from '../../../src/MOF/M2/M2ThinglishClass.js';
 import { M2ThinglishTypescriptClass } from '../../../src/MOF/M2/M2ThinglishTypescriptClass.js';
 import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { RelationshipModel } from '../../../src/RelationshipModel.js';
 
 /** The generated Thinglish of this repository, both dialects, in a scratch root. */
 class Generated {
@@ -176,7 +177,10 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
   it('is failable: a seeded interface shows up in implements (both dialects) and in the diagram', () => {
     const c = new M1Catalog().init().ucpComponentClass();
-    c.interfaces.push('Serializable');
+    const serializable = new RelationshipModel();
+    serializable.kind = 'realization';
+    serializable.target = 'Serializable';
+    c.relationships.push(serializable);
     expect(M2ThinglishClass.create().create(c).toSource()).toContain('return [...super.implements, Displayable, Component, Serializable];');
     expect(M2ThinglishTypescriptClass.create().create(c).toSource()).toContain('implements Displayable, Component, Serializable {');
   });

@@ -22,9 +22,9 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     const models = catalog.classes();
     expect(graph.classes.map((c) => c.name).sort()).toEqual(models.map((c) => c.name).sort());
     expect(graph.classes.length).toBe(28);
-    expect(graph.edges.filter((e) => e.kind === 'extends').length).toBe(models.filter((c) => c.superclass !== '').length);
-    expect(graph.edges.filter((e) => e.kind === 'implements').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
-    expect([graph.edges.filter((e) => e.kind === 'extends').length, graph.edges.filter((e) => e.kind === 'implements').length]).toEqual([26, 4]);
+    expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(models.filter((c) => c.superclass !== '').length);
+    expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
+    expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([26, 4]);
   });
 
   it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {
@@ -60,7 +60,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     expect(puml).toContain('Interface <|-- Tree');
     expect(puml).toContain('Displayable <|.. UcpComponent');
     for (const c of graph.classes) expect(puml, c.name).toMatch(new RegExp(`^(interface|abstract class|class) ${c.name}(<[\\w, ]+>)?$`, 'm'));
-    for (const e of graph.edges) expect(puml, e.name).toContain(`${e.target.replace(/<.*>$/, '')} ${e.kind === 'implements' ? '<|..' : '<|--'} ${e.source}`);
+    for (const e of graph.edges) expect(puml, e.name).toContain(`${e.target.replace(/<.*>$/, '')} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
     expect(puml).not.toMatch(/<\|-- \w+<T>/);
   });
 
@@ -90,10 +90,10 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   it('is failable: a MISSING implements edge no longer renders + drifts from truth (seed -> RED)', () => {
     const ucp = graph.classes.find((c) => c.name === 'UcpComponent');
     expect(ucp).toBeDefined();
-    const orig = ucp!.interfaces;
-    ucp!.interfaces = orig.filter((i) => i !== 'Displayable'); // seed: drop an interface UcpComponent implements
+    const orig = ucp!.relationships;
+    ucp!.relationships = orig.filter((r) => !(r.kind === 'realization' && r.target === 'Displayable')); // seed: drop a realization UcpComponent declares
     const without = graph.toSource();
-    ucp!.interfaces = orig; // restore
+    ucp!.relationships = orig; // restore
     expect(without).not.toContain('Displayable <|.. UcpComponent'); // the implements edge is gone -> RED vs "carries every edge"
     expect(without).not.toBe(puml); // drift from truth
   });
@@ -121,10 +121,10 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     const pkg = graph.classes.find((c) => c.name === 'Package');
     expect(pkg).toBeDefined();
     expect(pkg!.superclass).toBe('UcpComponent'); // ground truth: Package extends UcpComponent
-    const orig = pkg!.superclass;
-    pkg!.superclass = ''; // seed: drop the EXTENDS edge but KEEP the node
+    const orig = pkg!.relationships;
+    pkg!.relationships = orig.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization (EXTENDS edge) but KEEP the node
     const without = graph.toSource();
-    pkg!.superclass = orig; // restore
+    pkg!.relationships = orig; // restore
     expect(without).toContain('class Package\n'); // the node is still there
     expect(without).not.toContain('UcpComponent <|-- Package'); // its extends edge is gone -> RED
     expect(without).not.toBe(puml); // drift from truth

@@ -2,6 +2,7 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
 import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
@@ -37,10 +38,23 @@ export class M2TypescriptClass extends M2ES2020Class {
     c.name = m[2] ?? '';
     c.isAbstract = m[1] !== undefined;
     c.typeParameters = (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== '');
-    c.superclass = m[4] ?? '';
-    c.interfaces = (m[5] ?? '').split(',').map((i) => i.trim()).filter((i) => i !== '');
+    if (m[4] !== undefined) c.relationships.push(this.hierarchy(c, m[4], 'generalization'));
+    for (const i of (m[5] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '')) c.relationships.push(this.hierarchy(c, i, 'realization'));
     c.language = 'TypeScript';
     return c;
+  }
+
+  /** `Container<Unit>` read as: a relationship to `Container` + the binding `{ Container: ['Unit'] }`. */
+  private hierarchy(c: ClassModel, written: string, kind: 'generalization' | 'realization'): RelationshipModel {
+    const m = /^(\w+)(?:<([\w, ]+)>)?$/.exec(written);
+    const r = new RelationshipModel();
+    r.kind = kind;
+    r.source = c.name;
+    r.target = m?.[1] ?? written;
+    r.multiplicity = '1';
+    r.name = `${c.name} ${kind === 'generalization' ? 'extends' : 'implements'} ${r.target}`;
+    if (m?.[2] !== undefined) c.typeArguments[r.target] = m[2].split(',').map((t) => t.trim());
+    return r;
   }
 
   protected override defaultModel(): ClassModel {

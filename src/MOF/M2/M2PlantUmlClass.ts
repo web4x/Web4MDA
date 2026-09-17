@@ -35,7 +35,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('  +constructor()');
-    for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('}', '@enduml');
     return lines.join('\n') + '\n';
@@ -48,7 +48,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string {
     const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
     for (const n of nodes) lines.push(this.classHeader(n).replace(/ (extends|implements) .*$/, ''));
-    for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'implements' ? '<|..' : '<|--'} ${e.source}`);
+    for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
     lines.push('@enduml');
     return lines.join('\n') + '\n';
   }
@@ -96,7 +96,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   /** An interface is an `interface` box: its members, no constructor. */
   protected interfaceSource(c: ClassModel): string {
     const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];
-    for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('}', '@enduml');
     return lines.join('\n') + '\n';

@@ -11,10 +11,20 @@ import { Folder } from '../src/Folder.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
 import { M2ThinglishClass } from '../src/MOF/M2/M2ThinglishClass.js';
 import { RadicalOopGate } from '../src/RadicalOopGate.js';
+import { RelationshipModel } from '../src/RelationshipModel.js';
 import { Tree } from '../src/Tree.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { UcpUnit } from '../src/UcpUnit.js';
 import { Unit } from '../src/Unit.js';
+
+/** A seed: a realization relationship to `target` (the hierarchy is modelled — so it is seeded as a relationship). */
+const realization = (target: string): RelationshipModel => {
+  const r = new RelationshipModel();
+  r.kind = 'realization';
+  r.target = target;
+  r.multiplicity = '1';
+  return r;
+};
 
 describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Folder extends File and implements Container', () => {
   it('U: File is a UcpUnit — model + uuid, implements exactly [Unit]; NOT a component, NOT a container, NOT a tree node', () => {
@@ -98,7 +108,7 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     const f = new File().init(new FileModel());
     expect('children' in f).toBe(false);
     const c = new M1Catalog().init().folderClass();
-    c.interfaces = [];
+    c.relationships = c.relationships.filter((r) => r.kind !== 'realization'); // seed: drop the realization
     expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('static get implements()');
   });
 });
@@ -108,7 +118,7 @@ describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-on
     const c = new M1Catalog().init().fileClass();
     expect(c.interfaces).toEqual([]); // File declares no interfaces; its [Unit] is inherited from UcpUnit
     expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('static get implements()'); // File emits no own getter
-    c.interfaces = ['Displayable']; // seed: File wrongly declares an interface
+    c.relationships.push(realization('Displayable')); // seed: File wrongly declares an interface
     const src = M2ThinglishClass.create().create(c).toSource();
     expect(src).toContain('static get implements()'); // now a cumulative getter appears
     expect(src).toContain('Displayable'); // File.implements would be [Unit, Displayable] not [Unit] -> RED
@@ -119,7 +129,7 @@ describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-on
     expect(catalog.folderClass().superclass).toBe('File'); // ground truth: a Folder IS a File
     expect(M2ThinglishClass.create().create(catalog.folderClass()).toSource()).toContain('extends File');
     const c = catalog.folderClass();
-    c.superclass = ''; // seed: drop extends File
+    c.relationships = c.relationships.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization (extends File)
     expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('extends File'); // Folder no longer a File -> RED
   });
 

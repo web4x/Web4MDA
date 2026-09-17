@@ -75,9 +75,9 @@ export class M2ES2020Class extends UcpComponent {
     if (lines.length > 0) lines.push('');
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
-    if (!c.isInterface) for (const r of c.relationships) lines.push(...this.relationshipFieldLines(this.end(r)));
+    if (!c.isInterface) for (const r of this.ends(c)) lines.push(...this.relationshipFieldLines(this.end(r)));
     lines.push(...this.constructorLines(c));
-    if (c.isInterface) for (const r of c.relationships) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    if (c.isInterface) for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods.filter((m) => this.renders(m))) {
       lines.push('');
       lines.push(...this.methodLines(m, c));
@@ -105,6 +105,11 @@ export class M2ES2020Class extends UcpComponent {
   /** `import { X } from './X.js';` — a dialect that files kinds apart rewrites the specifier. */
   importLine(i: ImportModel): string {
     return `import { ${i.name} } from '${i.from}';`;
+  }
+
+  /** The containment ENDS of a class — the relationships that are members (parent, children); hierarchy relationships are not. */
+  protected ends(c: ClassModel): RelationshipModel[] {
+    return c.relationships.filter((r) => r.kind === 'contains' || r.kind === 'containedBy');
   }
 
   /** The M2 relationship end an M1 relationship is an instance of: a collection when it is to many. */

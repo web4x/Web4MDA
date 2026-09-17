@@ -13,7 +13,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Interface', 'Tree', 'UcpComponent', 'UcpUnit', 'Unit', 'View', 'Web4MDA']);
     expect(graph.edges.map((e) => e.name).sort()).toEqual(
       [
-        'Component extends Container<Unit>',
+        'Component extends Container',
         'Container extends Tree',
         'Displayable extends Interface',
         'Tree extends Interface',
@@ -67,7 +67,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(other.classes.map((c) => c.name)).not.toContain('Web4MDA');
     const seeded = M1Graph.interfacesOfWeb4MDA();
     const ucp = seeded.classes.find((c) => c.name === 'UcpComponent');
-    if (ucp !== undefined) ucp.interfaces = ucp.interfaces.filter((i) => i !== 'Component');
+    if (ucp !== undefined) ucp.relationships = ucp.relationships.filter((r) => !(r.kind === 'realization' && r.target === 'Component'));
     expect(seeded.edges.map((e) => e.name)).not.toContain('UcpComponent implements Component');
     expect(seeded.toSource()).not.toBe(puml);
   });
@@ -84,7 +84,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     const seeded = M1Graph.interfacesOfWeb4MDA();
     const web4mda = seeded.classes.find((c) => c.name === 'Web4MDA');
     expect(web4mda?.superclass).toBe('UcpComponent'); // ground truth
-    if (web4mda !== undefined) web4mda.superclass = ''; // drop the extends edge, keep the node
+    if (web4mda !== undefined) web4mda.relationships = web4mda.relationships.filter((r) => r.kind !== 'generalization'); // drop the generalization (extends edge), keep the node
     expect(seeded.edges.map((e) => e.name)).not.toContain('Web4MDA extends UcpComponent');
     expect(seeded.toSource()).toContain('class Web4MDA'); // node still present
     expect(seeded.toSource()).not.toContain('UcpComponent <|-- Web4MDA'); // its extends edge is gone -> RED

@@ -10,8 +10,6 @@ export class ClassModel extends ItemModel {
   isAbstract = false;
   isInterface = false;
   isEntry = false;
-  superclass = '';
-  interfaces = [];
   typeParameters = [];
   typeArguments = {};
   imports = [];
@@ -20,5 +18,21 @@ export class ClassModel extends ItemModel {
   relationships = [];
   constructor() {
     super();
+  }
+
+  get superclass() {
+    const g = this.relationships.find((r) => r.kind === 'generalization');
+    if (g === undefined) return '';
+    return this.bound(g.target);
+  }
+
+  get interfaces() {
+    return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));
+  }
+
+  bound(target) {
+    const args = this.typeArguments[target];
+    if (args === undefined) return target;
+    return `${target}<${args.join(', ')}>`;
   }
 }

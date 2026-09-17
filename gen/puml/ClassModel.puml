@@ -6,8 +6,6 @@ class ClassModel extends ItemModel {
   +isAbstract = false
   +isInterface = false
   +isEntry = false
-  +superclass = ''
-  +interfaces: string[] = []
   +typeParameters: string[] = []
   +typeArguments: Record<string, string[]> = {}
   +imports: ImportModel[] = []
@@ -15,5 +13,8 @@ class ClassModel extends ItemModel {
   +methods: MethodModel[] = []
   +relationships: RelationshipModel[] = []
   +constructor()
+  +superclass: string
+  +interfaces: string[]
+  -bound(target: string): string
 }
 @enduml

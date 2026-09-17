@@ -7,7 +7,8 @@ import { RelationshipModel } from './RelationshipModel.js';
 /**
  * The model of a class at any MOF level.
  * M3: the class of classes · M2: a language's class concept · M1: a concrete class of this repo.
- * `language` is a plain string: languages are OBJECTS (each M2<Lang>Class owns its name), never an enum here — a new target edits no shared model (mof.md, wire-in contract).
+ * `superclass` and `interfaces` are DERIVED from `relationships` (generalization / realization) — the hierarchy is
+ * modelled, never a string. `language` is a plain string: languages are OBJECTS (each M2<Lang>Class owns its name), never an enum here — a new target edits no shared model (mof.md, wire-in contract).
  */
 export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
@@ -15,8 +16,6 @@ export class ClassModel extends ItemModel {
   isAbstract = false;
   isInterface = false;
   isEntry = false;
-  superclass = '';
-  interfaces: string[] = [];
   typeParameters: string[] = [];
   typeArguments: Record<string, string[]> = {};
   imports: ImportModel[] = [];
@@ -26,5 +25,24 @@ export class ClassModel extends ItemModel {
 
   constructor() {
     super();
+  }
+
+  /** The class this one extends — derived from its `generalization` relationship, bound (`Container<Unit>`); '' for a root. */
+  get superclass(): string {
+    const g = this.relationships.find((r) => r.kind === 'generalization');
+    if (g === undefined) return '';
+    return this.bound(g.target);
+  }
+
+  /** The interfaces this class implements — derived from its `realization` relationships, bound (`Container<File>`). */
+  get interfaces(): string[] {
+    return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));
+  }
+
+  /** A target with the type arguments this class binds it to, as TypeScript writes it. */
+  private bound(target: string): string {
+    const args = this.typeArguments[target];
+    if (args === undefined) return target;
+    return `${target}<${args.join(', ')}>`;
   }
 }

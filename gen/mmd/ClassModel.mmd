@@ -6,8 +6,6 @@ classDiagram
     +isAbstract
     +isInterface
     +isEntry
-    +superclass
-    +string~~ interfaces
     +string~~ typeParameters
     +Record~string, string~~~ typeArguments
     +ImportModel~~ imports
@@ -15,5 +13,8 @@ classDiagram
     +MethodModel~~ methods
     +RelationshipModel~~ relationships
     +constructor()
+    +superclass string
+    +interfaces string[]
+    -bound(target) string
   }
   ItemModel <|-- ClassModel
