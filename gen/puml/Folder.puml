@@ -3,6 +3,6 @@
 class Folder extends File implements Container {
   +constructor()
   +parent: Tree [0..1]
-  +children: File [0..n]
+  +children: Folder [0..n]
 }
 @enduml

@@ -15,6 +15,6 @@ export class Folder extends File {
   }
 
   static get typeArguments() {
-    return { Container: [File] };
+    return { Container: [Folder] };
   }
 }

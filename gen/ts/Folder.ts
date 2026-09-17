@@ -3,9 +3,9 @@ import { File } from './File.js';
 import { Interface } from './Interface.js';
 import { Tree } from './Tree.js';
 
-export class Folder extends File implements Container<File> {
+export class Folder extends File implements Container<Folder> {
   parent: Tree | undefined = undefined;
-  children: File[] = [];
+  children: Folder[] = [];
   constructor() {
     super();
   }
@@ -15,6 +15,6 @@ export class Folder extends File implements Container<File> {
   }
 
   static get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { Container: [File] };
+    return { Container: [Folder] };
   }
 }

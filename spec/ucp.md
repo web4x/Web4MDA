@@ -21,9 +21,9 @@ Tron: *"in linux everything is a file, and files implement Unit."* A File has a 
 | | is | has | implements |
 |---|---|---|---|
 | `File extends UcpUnit` | a unit (`FileModel`: `name` = file name, `path`) | `uuid`, `path` | `[Unit]` — NOT a container, NOT a component, NOT a tree node |
-| `Folder extends File implements Container<File>` | a file that contains files | `parent: Tree` (0..1, the folder it sits in), `children: File[]` (0..n) | `[Unit, Container]`, `typeArguments { Container: [File] }` |
+| `Folder extends File implements Container<Folder>` | a file that contains folders (Tron: "folders contain folders and are files") | `parent: Tree` (0..1, the folder it sits in), `children: Folder[]` (0..n) | `[Unit, Container]`, `typeArguments { Container: [Folder] }` |
 
-Because a Folder IS a File, sub-folders are children: the filesystem tree falls out of three interfaces (`Container<T> extends Tree extends Interface`). Only the Folder contains (Tron). The MimeType-class-first law arrives later through `FileModel` (binary, parser, MimeType) — nothing here forbids it.
+The directory tree falls out of three interfaces (`Container<T> extends Tree extends Interface`): a Folder's parent is a Folder, its children are Folders. Only the Folder contains (Tron). **Open question (flagged to Tron by oopPO, 2026-09-17):** with `children` typed `Folder`, where do a folder's plain non-folder Files hang — a separate files collection on Folder, or is the container tree intentionally folder-only? Until answered, `Folder` holds folders only and a `File` has no parent end. The MimeType-class-first law arrives later through `FileModel` (binary, parser, MimeType) — nothing here forbids it.
 
 ## C — Component
 
@@ -54,7 +54,7 @@ Because a Folder IS a File, sub-folders are children: the filesystem tree falls 
 
 ## Gates (`test/Package.test.ts`, `test/Folder.test.ts`, `test/Model.test.ts`, `test/MOF/M2/M2ThinglishClass.test.ts`)
 
-0. `test/Folder.test.ts`: `File` is a `UcpUnit` with `implements` exactly `[Unit]`, no `children`/`parent`; `Folder` extends `File`, implements `[Unit, Container]`, binds `Container<File>`, and a Folder of Files and sub-Folders links up as a tree; every class declaring `implements` with a superclass has an implementing ancestor (so `super.implements` exists); generated Thinglish.js executes the same structure; failable.
+0. `test/Folder.test.ts`: `File` is a `UcpUnit` with `implements` exactly `[Unit]`, no `children`/`parent`; `Folder` extends `File`, implements `[Unit, Container]`, binds `Container<Folder>`, and Folders link up as a directory tree; every class declaring `implements` with a superclass has an implementing ancestor (so `super.implements` exists); generated Thinglish.js executes the same structure; failable.
 
 1. `Model`'s prototype is `Unit`, `Unit`'s is `Interface`; every catalogued class model and every unit inside it (attributes, methods, relationships, imports) has a v4 uuid; `{}` is a legal `Partial<Model>` and has no uuid.
 2. `Component`'s prototype is `Container`; `Component.typeArguments` = `{ Container: [Unit] }`; `Container.typeParameters` = `['T']`; `UcpComponent.implements` = `[Unit, Displayable, Component]` (via `UcpUnit`); an uninitialized component has uuid `''`, an initialized one its model's; its children are units.

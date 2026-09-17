@@ -426,10 +426,10 @@ export class M1Catalog extends UcpComponent {
   folderClass(): ClassModel {
     const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
     c.superclass = 'File';
-    c.interfaces = ['Container<File>'];
-    c.typeArguments = { Container: ['File'] };
+    c.interfaces = ['Container<Folder>'];
+    c.typeArguments = { Container: ['Folder'] };
     c.imports = [this.import('Container'), this.import('File'), this.import('Interface'), this.import('Tree')];
-    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'Folder', '0..n', 'contains', 'Folder')];
     return c;
   }
 

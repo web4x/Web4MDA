@@ -44,22 +44,24 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     expect(Folder.implements.slice(0, 1)).toEqual(File.implements);
   });
 
-  it('C: Folder extends File and implements Container<File> — a tree node (parent 0..1) whose children are Files; sub-folders are children because a Folder IS a File', () => {
+  it('C: Folder extends File and implements Container<Folder> — a tree node (parent 0..1) whose children are Folders: the directory tree (Tron: folders contain folders and are files)', () => {
     expect(new RadicalOopGate().init().check(Folder)).toEqual([]);
     expect(Object.getPrototypeOf(Folder)).toBe(File);
-    expect(Folder.typeArguments).toEqual({ Container: [File] });
+    expect(Folder.typeArguments).toEqual({ Container: [Folder] });
     expect(Object.getPrototypeOf(Container)).toBe(Tree);
     const root = new Folder().init();
-    const readme = new File().init();
     const sub = new Folder().init();
-    root.children.push(readme, sub);
-    readme.init();
+    const deeper = new Folder().init();
+    root.children.push(sub);
     sub.parent = root;
+    sub.children.push(deeper);
+    deeper.parent = sub;
     expect(root.parent).toBeUndefined();
-    expect(root.children).toEqual([readme, sub]);
-    expect(sub.parent).toBe(root);
-    expect(root.children.every((c) => c instanceof File)).toBe(true);
-    expect(sub).toBeInstanceOf(File);
+    expect(root.children).toEqual([sub]);
+    expect(deeper.parent?.parent).toBe(root);
+    expect(root.children.every((c) => c instanceof Folder && c instanceof File)).toBe(true);
+    const bound = Folder.typeArguments['Container']?.[0];
+    expect(root.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
     expect(new Folder()).toBeInstanceOf(UcpUnit);
     expect(new Folder()).not.toBeInstanceOf(UcpComponent);
   });
@@ -87,7 +89,7 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     const { Container: ContainerJs } = await import(pathToFileURL(`${root}/thinglish.js/Container.interface.js`).href);
     expect((FolderJs as { implements: unknown[] }).implements).toEqual([UnitJs, ContainerJs]);
     expect((FileJs as { implements: unknown[] }).implements).toEqual([UnitJs]);
-    expect((FolderJs as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ Container: [FileJs] });
+    expect((FolderJs as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ Container: [FolderJs] });
     const folder = new (FolderJs as new () => { init(): { children: unknown[]; parent: unknown } })().init();
     expect([folder.children, folder.parent]).toEqual([[], undefined]);
     rmSync(root, { recursive: true, force: true });
