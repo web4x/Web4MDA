@@ -8,6 +8,7 @@ import { Displayable } from '../src/Displayable.js';
 import { File } from '../src/File.js';
 import { FileModel } from '../src/FileModel.js';
 import { Folder } from '../src/Folder.js';
+import { Package } from '../src/Package.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
 import { M2ThinglishClass } from '../src/MOF/M2/M2ThinglishClass.js';
 import { RadicalOopGate } from '../src/RadicalOopGate.js';
@@ -21,6 +22,14 @@ import { Unit } from '../src/Unit.js';
 const realization = (target: string): RelationshipModel => {
   const r = new RelationshipModel();
   r.kind = 'realization';
+  r.target = target;
+  r.multiplicity = '1';
+  return r;
+};
+
+const generalization = (target: string): RelationshipModel => {
+  const r = new RelationshipModel();
+  r.kind = 'generalization';
   r.target = target;
   r.multiplicity = '1';
   return r;
@@ -120,15 +129,26 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
   });
 });
 
-describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-only, Folder-extends-File + Container<File>', () => {
-  it('is failable: File implements Unit ONLY — a seeded interface on File grows its implements (seed -> RED)', () => {
+describe('File + Folder · FAILABILITY arms (oopTester): File is a complete component NOT a container, Folder-extends-File + Container<File>', () => {
+  it('is failable: File is a COMPLETE component — seeding it back to extends UcpUnit drops it below a component (seed -> RED)', () => {
     const c = new M1Catalog().init().fileClass();
-    expect(c.interfaces).toEqual([]); // File declares no interfaces; its [Unit] is inherited from UcpUnit
-    expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('static get implements()'); // File emits no own getter
-    c.relationships.push(realization('Displayable')); // seed: File wrongly declares an interface
+    expect(c.superclass).toBe('UcpComponent'); // ground truth: File extends UcpComponent (Unit + Displayable + Component)
+    expect(M2ThinglishClass.create().create(c).toSource()).toContain('extends UcpComponent');
+    c.relationships = [generalization('UcpUnit')]; // seed: File back to a bare UcpUnit
     const src = M2ThinglishClass.create().create(c).toSource();
-    expect(src).toContain('static get implements()'); // now a cumulative getter appears
-    expect(src).toContain('Displayable'); // File.implements would be [Unit, Displayable] not [Unit] -> RED
+    expect(src).toContain('extends UcpUnit'); // no longer a UcpComponent -> loses Displayable + Component -> RED
+    expect(src).not.toContain('extends UcpComponent');
+  });
+
+  it('is failable: File is NOT a Container — seeding a Container realization onto File makes it wrongly implement Container (seed -> RED)', () => {
+    expect(File.implements).not.toContain(Container); // ground truth: File is not a container
+    const c = new M1Catalog().init().fileClass();
+    const clean = M2ThinglishClass.create().create(c).toSource();
+    expect(clean).not.toContain('Container'); // File's rendering names no Container
+    c.relationships.push(realization('Container')); // seed: File implements Container
+    const src = M2ThinglishClass.create().create(c).toSource();
+    expect(src).toContain('Container'); // File wrongly implements Container -> RED (File is not a container)
+    expect(src).not.toBe(clean);
   });
 
   it('is failable: Folder EXTENDS File — dropping the superclass removes "extends File" (seed -> RED)', () => {
@@ -149,5 +169,18 @@ describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-on
     const src = M2ThinglishClass.create().create(c).toSource();
     expect(src).toContain('{ Container: [Folder] }'); // wrong binding rendered -> RED vs Container<File>
     expect(src).not.toContain('{ Container: [File] }');
+  });
+
+  it('Container is DECOUPLED from Component: Component prototype is Tree and Component has NO typeArguments', () => {
+    expect(Object.getPrototypeOf(Component)).toBe(Tree);
+    expect((Component as { typeArguments?: unknown }).typeArguments).toBeUndefined();
+  });
+
+  it('Package and Folder implement Container; File does not; File + Folder are UcpComponents', () => {
+    expect(Package.implements).toContain(Container);
+    expect(Folder.implements).toContain(Container);
+    expect(File.implements).not.toContain(Container);
+    expect(new File()).toBeInstanceOf(UcpComponent);
+    expect(new Folder()).toBeInstanceOf(UcpComponent);
   });
 });
