@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
+import { RelationshipModel } from '../../../src/RelationshipModel.js';
 import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
@@ -128,5 +129,30 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     expect(without).toContain('class Package\n'); // the node is still there
     expect(without).not.toContain('UcpComponent <|-- Package'); // its extends edge is gone -> RED
     expect(without).not.toBe(puml); // drift from truth
+  });
+
+  it('is failable: ADDING a realization to a model produces a new <|.. edge in the graph (seed -> RED)', () => {
+    const g = new M1Graph().init().fromModel();
+    const pkg = g.classes.find((c) => c.name === 'Package');
+    expect(pkg).toBeDefined();
+    expect(g.toSource()).not.toContain('Displayable <|.. Package'); // no such realization in the truth
+    const orig = pkg!.relationships;
+    const rel = new RelationshipModel();
+    rel.kind = 'realization';
+    rel.source = 'Package';
+    rel.target = 'Displayable';
+    rel.name = 'Package implements Displayable';
+    pkg!.relationships = [...orig, rel]; // seed: ADD a realization Package -> Displayable
+    expect(g.toSource()).toContain('Displayable <|.. Package'); // the new realization edge appears -> RED (drift)
+    pkg!.relationships = orig; // restore
+  });
+
+  it('is failable: dropping a generalization empties the superclass getter AND the TS rendering loses extends (seed -> RED)', () => {
+    const c = new M1Catalog().init().folderClass();
+    expect(c.superclass).toBe('File'); // derived getter reads the generalization relationship
+    expect(M2TypescriptClass.create().create(c).toSource()).toContain('extends File');
+    c.relationships = c.relationships.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization
+    expect(c.superclass).toBe(''); // the derived getter is now empty -> RED
+    expect(M2TypescriptClass.create().create(c).toSource()).not.toContain('extends File'); // TS loses its extends clause -> RED
   });
 });
