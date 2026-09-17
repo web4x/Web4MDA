@@ -131,7 +131,10 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect(M2TypescriptClass.create().create(c).toSource()).toContain('  parent: Tree | undefined = undefined;\n  children: T[] = [];');
     expect(M2ES2020Class.create().create(c).toSource()).toContain('  parent = undefined;\n  children = [];');
     const pkg = catalog.packageClass();
-    expect(pkg.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpComponent', 'children']]);
+    expect(pkg.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpComponent', '']]);
+    expect(M2TypescriptClass.create().create(pkg).toSource()).toContain('  children: UcpComponent[] = [];');
+    const redefined = pkg.relationships.find((r) => r.kind === 'contains');
+    if (redefined !== undefined) redefined.redefines = 'children';
     expect(M2TypescriptClass.create().create(pkg).toSource()).toContain('  override children: UcpComponent[] = [];');
     expect(M2ES2020Class.create().create(pkg).toSource()).toContain('  children = [];');
   });

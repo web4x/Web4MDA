@@ -1,14 +1,9 @@
-import { Container } from './Container.interface.js';
 import { Model } from './Model.class.js';
-import { Unit } from './Unit.interface.js';
+import { Tree } from './Tree.interface.js';
 
-export class Component extends Container {
+export class Component extends Tree {
   constructor() {
     super();
-  }
-
-  static get typeArguments() {
-    return { Container: [Unit] };
   }
 
   init(model) {

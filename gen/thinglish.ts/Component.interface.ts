@@ -1,14 +1,9 @@
-import { Container } from './Container.interface.js';
 import { Model } from './Model.class.js';
-import { Unit } from './Unit.interface.js';
+import { Tree } from './Tree.interface.js';
 
-export abstract class Component extends Container<Unit> {
+export abstract class Component extends Tree {
   constructor() {
     super();
-  }
-
-  static get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { Container: [Unit] };
   }
 
   abstract init(model: Model): this;

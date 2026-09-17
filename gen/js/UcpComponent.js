@@ -5,11 +5,9 @@ import { ItemModel } from './ItemModel.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { UcpUnit } from './UcpUnit.js';
-import { Unit } from './Unit.js';
 
 export class UcpComponent extends UcpUnit {
   parent = undefined;
-  children = [];
   constructor() {
     super();
   }

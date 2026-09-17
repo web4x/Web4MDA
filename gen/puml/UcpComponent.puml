@@ -3,7 +3,6 @@
 abstract class UcpComponent extends UcpUnit implements Displayable, Component {
   +constructor()
   +parent: Tree [0..1]
-  +children: Unit [0..n]
   +name: string
   +displayName: string
   +icon: string

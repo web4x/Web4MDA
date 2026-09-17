@@ -5,20 +5,18 @@ import { ItemModel } from './ItemModel.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { UcpUnit } from './UcpUnit.js';
-import { Unit } from './Unit.js';
 
 /**
  * UcpComponent — the C of UCP (spec/ucp.md): the base class of every class that has a model (DRY, Tron).
- * A component is a UNIT CONTAINER (Component extends Container<Unit> extends Tree): a TREE NODE with a
- * `parent` (0..1, the package that holds it) whose `children` are units — never components (a container of
- * components is a Package). A component is a unit itself (its uuid is its model's), which is what lets a
- * Package hold components as units. The radical-oop §3 machinery (`model`, `init()`, `isInitialized`, `uuid`)
+ * A component is a TREE NODE (Component extends Tree): it has a `parent` (0..1 — the Package or Folder that holds
+ * it) and NO children: containment is the Container<T> capability that only containers add (Package, Folder). A
+ * component is composed of units through its model, and is a unit itself (its uuid is its model's), which is
+ * what lets a Package hold components. The radical-oop §3 machinery (`model`, `init()`, `isInitialized`, `uuid`)
  * is its UcpUnit base — that plus `parent`/`children` is the Component interface. Implements Displayable from the model: `name` defaults to the class name (later fully qualified with its package,
  * e.g. `com.google.EAM.layer2.GoogleMapModel`); `displayName` defaults to `name`.
  */
 export abstract class UcpComponent extends UcpUnit implements Displayable, Component {
   parent: Tree | undefined = undefined;
-  children: Unit[] = [];
 
   constructor() {
     super();

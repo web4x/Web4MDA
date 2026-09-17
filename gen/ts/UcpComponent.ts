@@ -5,11 +5,9 @@ import { ItemModel } from './ItemModel.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { UcpUnit } from './UcpUnit.js';
-import { Unit } from './Unit.js';
 
 export abstract class UcpComponent extends UcpUnit implements Displayable, Component {
   parent: Tree | undefined = undefined;
-  children: Unit[] = [];
   constructor() {
     super();
   }

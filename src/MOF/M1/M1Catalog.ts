@@ -215,9 +215,8 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('Component', '67f78c3d-5a14-4873-8d83-0ec891144c68');
     c.isAbstract = true;
     c.isInterface = true;
-    c.typeArguments = { Container: ['Unit'] };
-    c.imports = [this.import('Container'), this.import('Model'), this.import('Unit')];
-    c.relationships = [this.generalization('Container')];
+    c.imports = [this.import('Model'), this.import('Tree')];
+    c.relationships = [this.generalization('Tree')];
     c.methods = [
       this.method('init', [this.parameter('model', 'Model', '')], 'this', [], { isAbstract: true }),
       this.getter('isInitialized', 'boolean', [], { isAbstract: true }),
@@ -271,8 +270,8 @@ export class M1Catalog extends UcpComponent {
   ucpComponentClass(): ClassModel {
     const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
     c.isAbstract = true;
-    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Tree'), this.import('TypedModel'), this.import('UcpUnit'), this.import('Unit')];
-    c.relationships = [this.generalization('UcpUnit'), this.realization('Displayable'), this.realization('Component'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'Unit', '0..n', 'contains', 'UcpComponent')];
+    c.imports = [this.import('Component'), this.import('Displayable'), this.import('Interface'), this.import('ItemModel'), this.import('Tree'), this.import('TypedModel'), this.import('UcpUnit')];
+    c.relationships = [this.generalization('UcpUnit'), this.realization('Displayable'), this.realization('Component'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent')];
     c.methods = [
       this.getter('name', 'string', [
         "const name = this.model instanceof TypedModel ? this.model.name : '';",
@@ -421,8 +420,8 @@ export class M1Catalog extends UcpComponent {
   /** `src/File.ts` */
   fileClass(): ClassModel {
     const c = this.classModel('File', '7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f');
-    c.imports = [this.import('FileModel'), this.import('Model'), this.import('UcpUnit')];
-    c.relationships = [this.generalization('UcpUnit')];
+    c.imports = [this.import('FileModel'), this.import('Model'), this.import('UcpComponent')];
+    c.relationships = [this.generalization('UcpComponent')];
     c.methods = [
       this.getter('path', 'string', [
         "return this.model instanceof FileModel ? this.model.path : '';",
@@ -438,8 +437,8 @@ export class M1Catalog extends UcpComponent {
   folderClass(): ClassModel {
     const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
     c.typeArguments = { Container: ['File'] };
-    c.imports = [this.import('Container'), this.import('File'), this.import('Interface'), this.import('Tree')];
-    c.relationships = [this.generalization('File'), this.realization('Container'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
+    c.imports = [this.import('Container'), this.import('File'), this.import('Interface')];
+    c.relationships = [this.generalization('File'), this.realization('Container'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
     return c;
   }
 
@@ -455,8 +454,8 @@ export class M1Catalog extends UcpComponent {
   packageClass(): ClassModel {
     const c = this.classModel('Package', '08fc43c4-9149-4351-a281-b95aa5fbf31b');
     c.typeArguments = { Container: ['UcpComponent'] };
-    c.imports = [this.import('Container'), this.import('Model'), this.import('PackageModel'), this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent'), this.collection('children', 'UcpComponent', '0..n', 'contains', 'Package', 'children')];
+    c.imports = [this.import('Container'), this.import('Interface'), this.import('Model'), this.import('PackageModel'), this.import('UcpComponent')];
+    c.relationships = [this.generalization('UcpComponent'), this.realization('Container'), this.collection('children', 'UcpComponent', '0..n', 'contains', 'Package')];
     c.methods = [
       this.method('defaultModel', [], 'Model', [
         'return new PackageModel();',

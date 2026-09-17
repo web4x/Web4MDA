@@ -5,7 +5,7 @@ import { Tree } from './Tree.js';
  * tree extends interface"): a Container IS-A Tree (it has a parent) that has typed children. A template exists
  * neither in JavaScript nor at TypeScript runtime, so Thinglish makes it visible by convention: the template
  * declares `static get typeParameters()`, a class that binds it declares `static get typeArguments()`
- * (spec/thinglish.md, convention 5). A component is a Container<Unit>; a package a Container<UcpComponent>.
+ * (spec/thinglish.md, convention 5). Containment is an ADDED capability: a Package is a Container<UcpComponent>, a Folder a Container<File>; a plain Component or File is not a container.
  */
 export abstract class Container<T> extends Tree {
   constructor() {

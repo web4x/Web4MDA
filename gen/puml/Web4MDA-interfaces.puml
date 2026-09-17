@@ -11,7 +11,7 @@ abstract class UcpUnit
 interface Unit
 interface View
 class Web4MDA
-Container <|-- Component
+Tree <|-- Component
 Tree <|-- Container
 Interface <|-- Displayable
 Interface <|-- Tree

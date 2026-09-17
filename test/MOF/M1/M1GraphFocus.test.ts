@@ -13,7 +13,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'Interface', 'Tree', 'UcpComponent', 'UcpUnit', 'Unit', 'View', 'Web4MDA']);
     expect(graph.edges.map((e) => e.name).sort()).toEqual(
       [
-        'Component extends Container',
+        'Component extends Tree',
         'Container extends Tree',
         'Displayable extends Interface',
         'Tree extends Interface',
@@ -37,7 +37,8 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     expect(puml).toContain('abstract class UcpComponent');
     expect(puml).toContain('class Web4MDA');
     expect(puml).toContain('UcpComponent <|-- Web4MDA');
-    expect(puml).toContain('Container <|-- Component');
+    expect(puml).toContain('Tree <|-- Component');
+    expect(puml).not.toContain('Container <|-- Component');
     expect(puml).toContain('Tree <|-- Container');
     expect(puml).toContain('Interface <|-- Tree');
     for (const i of ['Displayable', 'Component']) expect(puml).toContain(`${i} <|.. UcpComponent`);

@@ -27,13 +27,13 @@ const realization = (target: string): RelationshipModel => {
 };
 
 describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Folder extends File and implements Container', () => {
-  it('U: File is a UcpUnit — model + uuid, implements exactly [Unit]; NOT a component, NOT a container, NOT a tree node', () => {
+  it('File is a COMPLETE component (Tron): a UcpComponent — Unit + Displayable + Component (a tree node with a parent) — but NOT a container', () => {
     expect(new RadicalOopGate().init().check(File)).toEqual([]);
-    expect(Object.getPrototypeOf(File)).toBe(UcpUnit);
-    expect(File.implements).toEqual([Unit]);
+    expect(Object.getPrototypeOf(File)).toBe(UcpComponent);
+    expect(File.implements).toEqual([Unit, Displayable, Component]);
     expect(File.implements).not.toContain(Container);
-    expect(File.implements).not.toContain(Component);
-    expect(File.prototype).not.toBeInstanceOf(UcpComponent);
+    expect(new File()).toBeInstanceOf(UcpComponent);
+    expect(new File()).toBeInstanceOf(UcpUnit);
     const f = new File();
     expect(f.uuid).toBe('');
     const model = new FileModel();
@@ -41,8 +41,10 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     model.path = '/root/oosh/oo';
     expect(f.init(model).uuid).toBe(model.uuid);
     expect(f.path).toBe('/root/oosh/oo');
+    expect([f.name, f.displayName]).toEqual(['oo', 'oo']);
     expect('children' in f).toBe(false);
-    expect('parent' in f).toBe(false);
+    expect('parent' in f).toBe(true);
+    expect(f.parent).toBeUndefined();
   });
 
   it('UcpUnit is the base of every class with a model: UcpComponent extends it; implements is CUMULATIVE up the chain', () => {
@@ -50,11 +52,11 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     expect(UcpUnit.implements).toEqual([Unit]);
     expect(UcpComponent.implements).toEqual([Unit, Displayable, Component]);
     expect(UcpComponent.implements.slice(0, 1)).toEqual(UcpUnit.implements);
-    expect(Folder.implements).toEqual([Unit, Container]);
-    expect(Folder.implements.slice(0, 1)).toEqual(File.implements);
+    expect(Folder.implements).toEqual([Unit, Displayable, Component, Container]);
+    expect(Folder.implements.slice(0, 3)).toEqual(File.implements);
   });
 
-  it('C: Folder extends File and implements Container<File> — a tree node (parent 0..1) whose children are Files; sub-folders are children because a Folder IS a File (Tron, settled: no folder-only tree)', () => {
+  it('Folder extends File and ADDS Container<File> — a complete component that contains: children are Files, sub-folders are children because a Folder IS a File', () => {
     expect(new RadicalOopGate().init().check(Folder)).toEqual([]);
     expect(Object.getPrototypeOf(Folder)).toBe(File);
     expect(Folder.typeArguments).toEqual({ Container: [File] });
@@ -69,10 +71,13 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     expect(sub.parent).toBe(root);
     expect(root.children.every((c) => c instanceof File)).toBe(true);
     expect(root.children.filter((c) => c instanceof Folder)).toEqual([sub]);
+    readme.parent = root;
+    expect(readme.parent).toBe(root);
+    expect('children' in readme).toBe(false);
     const bound = Folder.typeArguments['Container']?.[0];
     expect(root.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
     expect(new Folder()).toBeInstanceOf(UcpUnit);
-    expect(new Folder()).not.toBeInstanceOf(UcpComponent);
+    expect(new Folder()).toBeInstanceOf(UcpComponent);
   });
 
   it('the catalog gate for cumulative implements: every class that declares interfaces and has a superclass has an implementing ancestor (so super.implements exists)', () => {
@@ -84,7 +89,7 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
       return m.interfaces.length > 0 || (m.superclass !== '' && declares(m.superclass.replace(/<.*>$/, '')));
     };
     for (const c of models.filter((c) => c.interfaces.length > 0 && c.superclass !== '')) expect(declares(c.superclass.replace(/<.*>$/, '')), `${c.name} extends ${c.superclass}`).toBe(true);
-    expect(models.filter((c) => c.interfaces.length > 0).map((c) => c.name)).toEqual(['UcpUnit', 'UcpComponent', 'Folder']);
+    expect(models.filter((c) => c.interfaces.length > 0).map((c) => c.name)).toEqual(['UcpUnit', 'UcpComponent', 'Folder', 'Package']);
   });
 
   it('generated Thinglish.js executes the same structure: Folder.implements, typeArguments, and the tree', async () => {
@@ -96,8 +101,10 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     const { File: FileJs } = await load('File');
     const { Unit: UnitJs } = await import(pathToFileURL(`${root}/thinglish.js/Unit.interface.js`).href);
     const { Container: ContainerJs } = await import(pathToFileURL(`${root}/thinglish.js/Container.interface.js`).href);
-    expect((FolderJs as { implements: unknown[] }).implements).toEqual([UnitJs, ContainerJs]);
-    expect((FileJs as { implements: unknown[] }).implements).toEqual([UnitJs]);
+    const { Displayable: DisplayableJs } = await import(pathToFileURL(`${root}/thinglish.js/Displayable.interface.js`).href);
+    const { Component: ComponentJs } = await import(pathToFileURL(`${root}/thinglish.js/Component.interface.js`).href);
+    expect((FolderJs as { implements: unknown[] }).implements).toEqual([UnitJs, DisplayableJs, ComponentJs, ContainerJs]);
+    expect((FileJs as { implements: unknown[] }).implements).toEqual([UnitJs, DisplayableJs, ComponentJs]);
     expect((FolderJs as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ Container: [FileJs] });
     const folder = new (FolderJs as new () => { init(): { children: unknown[]; parent: unknown } })().init();
     expect([folder.children, folder.parent]).toEqual([[], undefined]);

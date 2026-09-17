@@ -1,8 +1,8 @@
 import { FileModel } from './FileModel.js';
 import { Model } from './Model.js';
-import { UcpUnit } from './UcpUnit.js';
+import { UcpComponent } from './UcpComponent.js';
 
-export class File extends UcpUnit {
+export class File extends UcpComponent {
   constructor() {
     super();
   }
