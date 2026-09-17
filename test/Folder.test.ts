@@ -2,6 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { ClassModel } from '../src/ClassModel.js';
 import { Component } from '../src/Component.js';
 import { Container } from '../src/Container.js';
 import { DefaultFile } from '../src/DefaultFile.js';
@@ -169,5 +170,54 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
     const file = catalog.fileClass();
     file.relationships.push(realization('Container'));
     expect(M2ThinglishClass.create().create(file).toSource()).toContain('Container');
+  });
+});
+
+describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A)', () => {
+  it('is failable: File is a Thinglish INTERFACE — seeding its model to a concrete class flips its file kind (seed -> RED)', () => {
+    const c = new M1Catalog().init().fileClass();
+    expect(c.isInterface).toBe(true); // File is a Thinglish interface
+    expect(M2ThinglishClass.create().extensionOf(c)).toBe('interface.js');
+    c.isInterface = false; // seed: File as a concrete class
+    expect(M2ThinglishClass.create().extensionOf(c)).toBe('class.js'); // wrong kind -> RED
+  });
+
+  it('is failable: DefaultFile implements File / DefaultFolder implements Folder — dropping the realization changes the rendering (seed -> RED)', () => {
+    expect(DefaultFile.implements).toContain(File); // runtime ground truth
+    expect(DefaultFolder.implements).toContain(Folder);
+    const drop = (model: ClassModel, target: string): string => {
+      const good = M2ThinglishClass.create().create(model).toSource();
+      model.relationships = model.relationships.filter((r) => !(r.kind === 'realization' && r.target === target));
+      return good;
+    };
+    const fileModel = new M1Catalog().init().defaultFileClass();
+    const fileGood = drop(fileModel, 'File');
+    expect(M2ThinglishClass.create().create(fileModel).toSource(), 'DefaultFile').not.toBe(fileGood); // drop File realization -> RED
+    const folderModel = new M1Catalog().init().defaultFolderClass();
+    const folderGood = drop(folderModel, 'Folder');
+    expect(M2ThinglishClass.create().create(folderModel).toSource(), 'DefaultFolder').not.toBe(folderGood); // drop Folder realization -> RED
+  });
+
+  it('EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization', () => {
+    const catalog = new M1Catalog().init();
+    const models = catalog.classes();
+    const descendsUcp = (name: string): boolean => {
+      const m = models.find((c) => c.name === name);
+      if (m === undefined || m.superclass === '') return false;
+      const sup = m.superclass.replace(/<.*>$/, '');
+      return sup === 'UcpComponent' || descendsUcp(sup);
+    };
+    const components = models.filter((c) => descendsUcp(c.name));
+    expect(components.map((c) => c.name).sort()).toEqual(['DefaultFile', 'DefaultFolder', 'Package', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDA']); // the 6 top-level components, DERIVED (a new one auto-joins; MOF machinery lives in subdirs, not catalogued)
+    expect(catalog.ucpComponentClass().relationships.some((r) => r.kind === 'realization' && r.target === 'Folder')).toBe(true);
+  });
+
+  it('is failable: Package is a Folder — dropping its realizations changes the rendering (seed -> RED)', () => {
+    expect(Package.implements).toContain(Folder); // runtime ground truth
+    expect(Package.implements).toContain(Container);
+    const c = new M1Catalog().init().packageClass();
+    const good = M2ThinglishClass.create().create(c).toSource();
+    c.relationships = c.relationships.filter((r) => r.kind !== 'realization');
+    expect(M2ThinglishClass.create().create(c).toSource()).not.toBe(good); // -> RED
   });
 });
