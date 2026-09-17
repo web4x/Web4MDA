@@ -30,7 +30,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {
     expect(graph.roots.map((r) => r.name)).toEqual(['Interface', 'UcpUnit']);
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
-    expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual(['Container<Folder>']);
+    expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual(['Container<File>']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.superclass).toBe('File');
     expect(graph.classes.find((c) => c.name === 'File')?.superclass).toBe('UcpUnit');
     expect(graph.classes.find((c) => c.name === 'Model')?.superclass).toBe('Unit');

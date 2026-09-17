@@ -44,7 +44,7 @@ Thinglish.ts keeps the generics (`Container<T>`, `extends Container<Unit>`) *and
 | `Component` | `extends Container<Unit>` — a unit container, and so a tree node — + `init(model: Model): this`, `isInitialized` (the radical-oop §3 contract) | `UcpComponent` |
 | `View` | marker — members arrive with the first view class | — |
 | `Tree` | `extends Interface`: `parent` (a relationship, `0..1`) — the fundamental tree node (Tron: "container extends tree extends interface") | `Container<T>` by extension; hence every component |
-| `Container<T>` | `extends Tree`: adds `children: T[]` (a collection, `0..n`) — a tree node with typed children; the template (convention 5) | bound by `Component` (`Container<Unit>`), `Package` (`Container<UcpComponent>`, by redefinition), `Folder` (`Container<Folder>`) |
+| `Container<T>` | `extends Tree`: adds `children: T[]` (a collection, `0..n`) — a tree node with typed children; the template (convention 5) | bound by `Component` (`Container<Unit>`), `Package` (`Container<UcpComponent>`, by redefinition), `Folder` (`Container<File>`) |
 | `Unit` | `uuid` — a unit enforces its uuid ([ucp.md](ucp.md)) | `Model` (by `extends`; the uuid is minted in `TypedModel`), `UcpUnit` (its uuid is its model's) and so `UcpComponent`, `File`, `Folder` |
 
 ## 3. What Thinglish does NOT change

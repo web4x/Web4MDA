@@ -44,22 +44,21 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     expect(Folder.implements.slice(0, 1)).toEqual(File.implements);
   });
 
-  it('C: Folder extends File and implements Container<Folder> — a tree node (parent 0..1) whose children are Folders: the directory tree (Tron: folders contain folders and are files)', () => {
+  it('C: Folder extends File and implements Container<File> — a tree node (parent 0..1) whose children are Files; sub-folders are children because a Folder IS a File (Tron, settled: no folder-only tree)', () => {
     expect(new RadicalOopGate().init().check(Folder)).toEqual([]);
     expect(Object.getPrototypeOf(Folder)).toBe(File);
-    expect(Folder.typeArguments).toEqual({ Container: [Folder] });
+    expect(Folder.typeArguments).toEqual({ Container: [File] });
     expect(Object.getPrototypeOf(Container)).toBe(Tree);
     const root = new Folder().init();
+    const readme = new File().init();
     const sub = new Folder().init();
-    const deeper = new Folder().init();
-    root.children.push(sub);
+    root.children.push(readme, sub);
     sub.parent = root;
-    sub.children.push(deeper);
-    deeper.parent = sub;
     expect(root.parent).toBeUndefined();
-    expect(root.children).toEqual([sub]);
-    expect(deeper.parent?.parent).toBe(root);
-    expect(root.children.every((c) => c instanceof Folder && c instanceof File)).toBe(true);
+    expect(root.children).toEqual([readme, sub]);
+    expect(sub.parent).toBe(root);
+    expect(root.children.every((c) => c instanceof File)).toBe(true);
+    expect(root.children.filter((c) => c instanceof Folder)).toEqual([sub]);
     const bound = Folder.typeArguments['Container']?.[0];
     expect(root.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
     expect(new Folder()).toBeInstanceOf(UcpUnit);
@@ -89,7 +88,7 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
     const { Container: ContainerJs } = await import(pathToFileURL(`${root}/thinglish.js/Container.interface.js`).href);
     expect((FolderJs as { implements: unknown[] }).implements).toEqual([UnitJs, ContainerJs]);
     expect((FileJs as { implements: unknown[] }).implements).toEqual([UnitJs]);
-    expect((FolderJs as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ Container: [FolderJs] });
+    expect((FolderJs as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ Container: [FileJs] });
     const folder = new (FolderJs as new () => { init(): { children: unknown[]; parent: unknown } })().init();
     expect([folder.children, folder.parent]).toEqual([[], undefined]);
     rmSync(root, { recursive: true, force: true });
@@ -104,7 +103,7 @@ describe('File + Folder, the Thinglish way (Tron): a File implements Unit; a Fol
   });
 });
 
-describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-only, Folder-extends-File + Container<Folder>', () => {
+describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-only, Folder-extends-File + Container<File>', () => {
   it('is failable: File implements Unit ONLY — a seeded interface on File grows its implements (seed -> RED)', () => {
     const c = new M1Catalog().init().fileClass();
     expect(c.interfaces).toEqual([]); // File declares no interfaces; its [Unit] is inherited from UcpUnit
@@ -124,14 +123,14 @@ describe('File + Folder · FAILABILITY arms (oopTester): File-implements-Unit-on
     expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('extends File'); // Folder no longer a File -> RED
   });
 
-  it('is failable: Folder children are FOLDERS — Container<Folder>; a wrong type binding is caught (seed -> RED)', () => {
+  it('is failable: Folder children are FILES — Container<File>; a wrong type binding is caught (seed -> RED)', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.folderClass().typeArguments).toEqual({ Container: ['Folder'] }); // folders contain folders
-    expect(M2ThinglishClass.create().create(catalog.folderClass()).toSource()).toContain('{ Container: [Folder] }');
+    expect(catalog.folderClass().typeArguments).toEqual({ Container: ['File'] }); // a folder contains Files (sub-folders are Files)
+    expect(M2ThinglishClass.create().create(catalog.folderClass()).toSource()).toContain('{ Container: [File] }');
     const c = catalog.folderClass();
-    c.typeArguments = { Container: ['File'] }; // seed: wrong binding (folders would contain Files)
+    c.typeArguments = { Container: ['Folder'] }; // seed: wrong binding (a folder-only tree)
     const src = M2ThinglishClass.create().create(c).toSource();
-    expect(src).toContain('{ Container: [File] }'); // wrong binding rendered -> RED vs Container<Folder>
-    expect(src).not.toContain('{ Container: [Folder] }');
+    expect(src).toContain('{ Container: [Folder] }'); // wrong binding rendered -> RED vs Container<File>
+    expect(src).not.toContain('{ Container: [File] }');
   });
 });

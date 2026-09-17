@@ -1,0 +1,15 @@
+@startuml
+' Web4MDA-sample — M0 instances created by Web4MDA, rendered from their units
+title Web4MDA-sample: 2 objects, 1 links
+object "sample : Folder" as o1 {
+  uuid = 5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13
+  name = sample
+  path = sample
+}
+object "readme.md : File" as o2 {
+  uuid = c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04
+  name = readme.md
+  path = sample/readme.md
+}
+o1 *-- o2 : children
+@enduml

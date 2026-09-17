@@ -1,3 +1,6 @@
+import { File } from './File.js';
+import { FileModel } from './FileModel.js';
+import { Folder } from './Folder.js';
 import { Model } from './Model.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from './Web4MDAModel.js';
@@ -10,6 +13,20 @@ export class Web4MDA extends UcpComponent {
   describe() {
     if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';
     return `${this.name} v${this.model.version}`;
+  }
+
+  sample() {
+    const folderModel = new FileModel();
+    folderModel.uuid = '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13';
+    folderModel.name = 'sample';
+    folderModel.path = 'sample';
+    const fileModel = new FileModel();
+    fileModel.uuid = 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04';
+    fileModel.name = 'readme.md';
+    fileModel.path = 'sample/readme.md';
+    const folder = new Folder().init(folderModel);
+    folder.children.push(new File().init(fileModel));
+    return folder;
   }
 
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {

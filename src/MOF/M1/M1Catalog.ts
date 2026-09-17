@@ -259,6 +259,9 @@ export class M1Catalog extends UcpComponent {
       this.getter('uuid', 'string', [
         "return this.model.uuid ?? '';",
       ]),
+      this.getter('unit', 'Partial<Model>', [
+        'return this.model;',
+      ]),
       this.method('defaultModel', [], 'Partial<Model>', [
         'return {};',
       ], { visibility: 'protected' }),
@@ -426,10 +429,10 @@ export class M1Catalog extends UcpComponent {
   folderClass(): ClassModel {
     const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
     c.superclass = 'File';
-    c.interfaces = ['Container<Folder>'];
-    c.typeArguments = { Container: ['Folder'] };
+    c.interfaces = ['Container<File>'];
+    c.typeArguments = { Container: ['File'] };
     c.imports = [this.import('Container'), this.import('File'), this.import('Interface'), this.import('Tree')];
-    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'Folder', '0..n', 'contains', 'Folder')];
+    c.relationships = [this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
     return c;
   }
 
@@ -561,11 +564,24 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('Web4MDA', '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0');
     c.isEntry = true;
     c.superclass = 'UcpComponent';
-    c.imports = [this.import('Model'), this.import('UcpComponent'), this.import('Web4MDAModel')];
+    c.imports = [this.import('File'), this.import('FileModel'), this.import('Folder'), this.import('Model'), this.import('UcpComponent'), this.import('Web4MDAModel')];
     c.methods = [
       this.method('describe', [], 'string', [
         "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
         'return `${this.name} v${this.model.version}`;',
+      ]),
+      this.method('sample', [], 'Folder', [
+        'const folderModel = new FileModel();',
+        "folderModel.uuid = '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13';",
+        "folderModel.name = 'sample';",
+        "folderModel.path = 'sample';",
+        'const fileModel = new FileModel();',
+        "fileModel.uuid = 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04';",
+        "fileModel.name = 'readme.md';",
+        "fileModel.path = 'sample/readme.md';",
+        'const folder = new Folder().init(folderModel);',
+        'folder.children.push(new File().init(fileModel));',
+        'return folder;',
       ]),
       this.method('start', [this.parameter('argv', 'readonly string[]', 'globalThis.process?.argv ?? []'), this.parameter('entry', 'string', 'import.meta.url')], 'boolean', [
         'const main = argv[1];',

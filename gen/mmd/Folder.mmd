@@ -3,7 +3,7 @@ classDiagram
   class Folder {
     +constructor()
     +Tree parent
-    +List~Folder~ children
+    +List~File~ children
   }
   File <|-- Folder
   Container <|.. Folder

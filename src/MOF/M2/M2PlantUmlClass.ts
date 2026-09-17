@@ -4,6 +4,8 @@ import { ClassModel } from '../../ClassModel.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
+import { TypedModel } from '../../TypedModel.js';
+import { UcpUnit } from '../../UcpUnit.js';
 import { PlantUmlServer } from '../../PlantUmlServer.js';
 import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
@@ -47,6 +49,23 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
     for (const n of nodes) lines.push(this.classHeader(n).replace(/ (extends|implements) .*$/, ''));
     for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'implements' ? '<|..' : '<|--'} ${e.source}`);
+    lines.push('@enduml');
+    return lines.join('\n') + '\n';
+  }
+
+  /**
+   * ONE object diagram of M0 instances: each unit as `object "<name> : <Class>"` with its model's fields, each
+   * containment link (an M0 relationship instance: source uuid → target uuid, named by the end) as `*--`.
+   */
+  objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string {
+    const alias = (uuid: string): string => `o${units.findIndex((u) => u.uuid === uuid) + 1}`;
+    const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];
+    for (const u of units) {
+      lines.push(`object "${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}" as ${alias(u.uuid)} {`);
+      for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);
+      lines.push('}');
+    }
+    for (const l of links) lines.push(`${alias(l.source)} *-- ${alias(l.target)} : ${l.name}`);
     lines.push('@enduml');
     return lines.join('\n') + '\n';
   }

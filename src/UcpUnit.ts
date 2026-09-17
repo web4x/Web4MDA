@@ -34,6 +34,11 @@ export abstract class UcpUnit implements Unit {
     return this.model.uuid ?? '';
   }
 
+  /** The unit as data: the model, read-only — what an object diagram or a store sees of this thing. */
+  get unit(): Partial<Model> {
+    return this.model;
+  }
+
   protected defaultModel(): Partial<Model> {
     return {};
   }

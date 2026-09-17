@@ -1,0 +1,137 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { ClassModel } from '../../ClassModel.js';
+import { File } from '../../File.js';
+import { Folder } from '../../Folder.js';
+import { Model } from '../../Model.js';
+import { PlantUmlServer } from '../../PlantUmlServer.js';
+import { RelationshipModel } from '../../RelationshipModel.js';
+import { UcpComponent } from '../../UcpComponent.js';
+import { UcpUnit } from '../../UcpUnit.js';
+import { Web4MDA } from '../../Web4MDA.js';
+import { M1Catalog } from './M1Catalog.js';
+import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
+
+/**
+ * M1Sample — the M0 sample of this repository: the Folder + readme.md (a child, like any subfolder would be) that `Web4MDA.sample()` creates, walked
+ * along the MODEL's containment ends (`M1Catalog` relationships of kind `contains`) into units + links, rendered
+ * by the PlantUML language as an OBJECT diagram (`gen/puml/Web4MDA-sample.puml` + svg) and realized on disk
+ * (`gen/sample/readme.md`). Model-driven: which fields are containment comes from the catalog, never from a guess.
+ */
+export class M1Sample extends UcpComponent {
+  private root: Folder | undefined = undefined;
+
+  constructor() {
+    super();
+  }
+
+  /** Lets Web4MDA create the sample; nothing here invents objects. */
+  fromModel(): this {
+    this.root = new Web4MDA().init().sample();
+    return this;
+  }
+
+  /** Every unit reachable from the sample root along the model's containment ends, root first. */
+  get units(): UcpUnit[] {
+    const out: UcpUnit[] = [];
+    const visit = (u: UcpUnit): void => {
+      out.push(u);
+      for (const end of this.containments(u)) for (const child of this.held(u, end.name)) visit(child);
+    };
+    if (this.root !== undefined) visit(this.root);
+    return out;
+  }
+
+  /** The M0 instances of the containment relationships: source uuid → target uuid, named by the end. */
+  get links(): RelationshipModel[] {
+    const out: RelationshipModel[] = [];
+    for (const u of this.units) {
+      for (const end of this.containments(u)) {
+        for (const child of this.held(u, end.name)) {
+          const r = new RelationshipModel();
+          r.name = end.name;
+          r.kind = 'contains';
+          r.source = u.uuid;
+          r.target = child.uuid;
+          r.multiplicity = end.multiplicity;
+          out.push(r);
+        }
+      }
+    }
+    return out;
+  }
+
+  toSource(): string {
+    return M2PlantUmlClass.create().objectSource(this.name, this.units, this.links);
+  }
+
+  /** The sample as markdown: what the file says about itself — its unit. */
+  markdownOf(file: File): string {
+    const name = file.path.split('/').pop() ?? file.path;
+    return `# ${name}\n\nA sample file created by Web4MDA at M0.\n\n- uuid: ${file.uuid}\n- path: ${file.path}\n- class: ${file.constructor.name}\n`;
+  }
+
+  /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
+  async generate(root = 'gen'): Promise<string[]> {
+    const written: string[] = [];
+    mkdirSync(`${root}/puml`, { recursive: true });
+    const puml = `${root}/puml/${this.name}.puml`;
+    writeFileSync(puml, this.toSource());
+    written.push(puml);
+    for (const u of this.units) {
+      if (u instanceof Folder) mkdirSync(`${root}/${u.path}`, { recursive: true });
+      else if (u instanceof File) {
+        writeFileSync(`${root}/${u.path}`, this.markdownOf(u));
+        written.push(`${root}/${u.path}`);
+      }
+    }
+    const server = new PlantUmlServer().init();
+    if (!(await server.isReachable())) {
+      console.log(`M1Sample: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+      return written;
+    }
+    mkdirSync(`${root}/svg`, { recursive: true });
+    const svg = `${root}/svg/${this.name}.svg`;
+    writeFileSync(svg, await server.svg(this.toSource()));
+    written.push(svg);
+    return written;
+  }
+
+  /** Constructor-of-the-process: `npm run generate:sample`. No-op on import. */
+  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    const main = argv[1];
+    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+    void new M1Sample()
+      .init()
+      .fromModel()
+      .generate()
+      .then((paths) => paths.forEach((p) => console.log(p)));
+    return true;
+  }
+
+  protected override defaultModel(): Model {
+    const c = new ClassModel();
+    c.name = 'Web4MDA-sample';
+    return c;
+  }
+
+  /** The containment ends the MODEL declares for a unit's class (and its superclasses). */
+  private containments(u: UcpUnit): RelationshipModel[] {
+    const models = new M1Catalog().init().classes();
+    const ends: RelationshipModel[] = [];
+    let name: string = u.constructor.name;
+    while (name !== '') {
+      const c = models.find((m) => m.name === name);
+      if (c === undefined) break;
+      ends.push(...c.relationships.filter((r) => r.kind === 'contains' && !ends.some((e) => e.name === r.name)));
+      name = c.superclass.replace(/<.*>$/, '');
+    }
+    return ends;
+  }
+
+  private held(u: UcpUnit, end: string): UcpUnit[] {
+    const value = Reflect.get(u, end);
+    return Array.isArray(value) ? value.filter((v): v is UcpUnit => v instanceof UcpUnit) : [];
+  }
+}
+
+M1Sample.start();

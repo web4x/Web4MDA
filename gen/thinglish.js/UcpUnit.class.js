@@ -25,6 +25,10 @@ export class UcpUnit {
     return this.model.uuid ?? '';
   }
 
+  get unit() {
+    return this.model;
+  }
+
   defaultModel() {
     return {};
   }

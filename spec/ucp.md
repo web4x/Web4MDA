@@ -21,9 +21,13 @@ Tron: *"in linux everything is a file, and files implement Unit."* A File has a 
 | | is | has | implements |
 |---|---|---|---|
 | `File extends UcpUnit` | a unit (`FileModel`: `name` = file name, `path`) | `uuid`, `path` | `[Unit]` — NOT a container, NOT a component, NOT a tree node |
-| `Folder extends File implements Container<Folder>` | a file that contains folders (Tron: "folders contain folders and are files") | `parent: Tree` (0..1, the folder it sits in), `children: Folder[]` (0..n) | `[Unit, Container]`, `typeArguments { Container: [Folder] }` |
+| `Folder extends File implements Container<File>` | a file that contains files | `parent: Tree` (0..1, the folder it sits in), `children: File[]` (0..n) | `[Unit, Container]`, `typeArguments { Container: [File] }` |
 
-The directory tree falls out of three interfaces (`Container<T> extends Tree extends Interface`): a Folder's parent is a Folder, its children are Folders. Only the Folder contains (Tron). **Open question (flagged to Tron by oopPO, 2026-09-17):** with `children` typed `Folder`, where do a folder's plain non-folder Files hang — a separate files collection on Folder, or is the container tree intentionally folder-only? Until answered, `Folder` holds folders only and a `File` has no parent end. The MimeType-class-first law arrives later through `FileModel` (binary, parser, MimeType) — nothing here forbids it.
+Because a Folder IS a File, sub-folders are children: ONE collection holds the whole filesystem tree, from three interfaces (`Container<T> extends Tree extends Interface`). Only the Folder contains (Tron). **Settled 2026-09-17** — an interim `Container<Folder>` (folders contain folders) was tried and reverted by Tron himself ("obviously we do not want a folder-only tree"): plain files and sub-folders are the same `children`, no second collection.
+
+### The sample at M0
+
+Tron: *"let Web4MDA create a sample md file in a folder and add all of them to the puml."* `Web4MDA.sample()` creates a Folder `sample` with one File `readme.md` among its `children` — units with once-minted uuids. `M1Sample` (`src/MOF/M1/M1Sample.ts`) walks them along the MODEL's containment ends (the catalog's `contains` relationships of each unit's class), renders them through the PlantUML language as an **object diagram** (`M2PlantUmlClass.objectSource`: `object "readme.md : File"` with the unit's fields, `o1 *-- o2 : children`) into `gen/puml/Web4MDA-sample.puml` + `gen/svg/Web4MDA-sample.svg`, and realizes the file on disk (`gen/sample/readme.md`, its content = what the unit says about itself). `npm run generate:sample`, chained into `generate`. Gate: `test/MOF/M1/M1Sample.test.ts` (2 objects, 1 link, committed == rendered, md on disk, svg real, failable by adding/removing children). The MimeType-class-first law arrives later through `FileModel` (binary, parser, MimeType) — nothing here forbids it.
 
 ## C — Component
 
@@ -54,7 +58,7 @@ The directory tree falls out of three interfaces (`Container<T> extends Tree ext
 
 ## Gates (`test/Package.test.ts`, `test/Folder.test.ts`, `test/Model.test.ts`, `test/MOF/M2/M2ThinglishClass.test.ts`)
 
-0. `test/Folder.test.ts`: `File` is a `UcpUnit` with `implements` exactly `[Unit]`, no `children`/`parent`; `Folder` extends `File`, implements `[Unit, Container]`, binds `Container<Folder>`, and Folders link up as a directory tree; every class declaring `implements` with a superclass has an implementing ancestor (so `super.implements` exists); generated Thinglish.js executes the same structure; failable.
+0. `test/Folder.test.ts`: `File` is a `UcpUnit` with `implements` exactly `[Unit]`, no `children`/`parent`; `Folder` extends `File`, implements `[Unit, Container]`, binds `Container<File>`, and a Folder of Files and sub-Folders links up as a tree; every class declaring `implements` with a superclass has an implementing ancestor (so `super.implements` exists); generated Thinglish.js executes the same structure; failable.
 
 1. `Model`'s prototype is `Unit`, `Unit`'s is `Interface`; every catalogued class model and every unit inside it (attributes, methods, relationships, imports) has a v4 uuid; `{}` is a legal `Partial<Model>` and has no uuid.
 2. `Component`'s prototype is `Container`; `Component.typeArguments` = `{ Container: [Unit] }`; `Container.typeParameters` = `['T']`; `UcpComponent.implements` = `[Unit, Displayable, Component]` (via `UcpUnit`); an uninitialized component has uuid `''`, an initialized one its model's; its children are units.

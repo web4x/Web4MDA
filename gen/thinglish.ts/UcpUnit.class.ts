@@ -25,6 +25,10 @@ export abstract class UcpUnit implements Unit {
     return this.model.uuid ?? '';
   }
 
+  get unit(): Partial<Model> {
+    return this.model;
+  }
+
   protected defaultModel(): Partial<Model> {
     return {};
   }
