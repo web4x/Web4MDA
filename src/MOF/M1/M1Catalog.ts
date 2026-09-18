@@ -12,6 +12,7 @@ import { M2TypescriptClass } from '../M2/M2TypescriptClass.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
+import { TypeAliasModel } from '../../TypeAliasModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 
 /**
@@ -90,6 +91,7 @@ export class M1Catalog extends UcpComponent {
       this.importModelClass(),
       this.methodModelClass(),
       this.relationshipModelClass(),
+      this.typeAliasModelClass(),
       this.classModelClass(),
       this.fileModelClass(),
       this.defaultFileClass(),
@@ -171,7 +173,17 @@ export class M1Catalog extends UcpComponent {
     const c = this.classModel('Model', '30f7523f-19b1-4932-b1f5-43465707d6d3');
     c.isAbstract = true;
     c.imports = [this.import('Unit')];
+    c.typeAliases = [this.typeAlias('Json', ['M'], '{ [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : K]: M[K] }')];
     c.relationships = [this.generalization('Unit')];
+    c.methods = [
+      this.method('toJSON', [], 'Json<this>', [
+        'return Object.fromEntries(Object.entries(this)) as Json<this>;',
+      ]),
+      this.method('init', [this.parameter('json', 'Json<this>', '')], 'this', [
+        'Object.assign(this, json);',
+        'return this;',
+      ]),
+    ];
     return c;
   }
 
@@ -411,10 +423,22 @@ export class M1Catalog extends UcpComponent {
     return c;
   }
 
+  /** `src/TypeAliasModel.ts` */
+  typeAliasModelClass(): ClassModel {
+    const c = this.classModel('TypeAliasModel', 'ce1f445d-6fda-4769-8d62-e938fe4c678e');
+    c.imports = [this.import('ItemModel')];
+    c.attributes = [
+      this.attribute('typeParameters', 'string[]', 'public', '[]'),
+      this.attribute('definition', '', 'public', "''"),
+    ];
+    c.relationships = [this.generalization('ItemModel')];
+    return c;
+  }
+
   /** `src/ClassModel.ts` */
   classModelClass(): ClassModel {
     const c = this.classModel('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
-    c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel'), this.import('RelationshipModel')];
+    c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel'), this.import('RelationshipModel'), this.import('TypeAliasModel')];
     c.attributes = [
       this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
       this.attribute('language', '', 'public', "''"),
@@ -427,6 +451,7 @@ export class M1Catalog extends UcpComponent {
       this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
       this.attribute('methods', 'MethodModel[]', 'public', '[]'),
       this.attribute('relationships', 'RelationshipModel[]', 'public', '[]'),
+      this.attribute('typeAliases', 'TypeAliasModel[]', 'public', '[]'),
     ];
     c.relationships = [this.generalization('ItemModel')];
     c.methods = [
@@ -680,6 +705,15 @@ export class M1Catalog extends UcpComponent {
     r.kind = kind;
     r.redefines = redefines;
     return r;
+  }
+
+  /** A type alias the class owns in its file (erased at build): `export type <name><params> = <definition>;`. */
+  private typeAlias(name: string, typeParameters: string[], definition: string): TypeAliasModel {
+    const t = new TypeAliasModel();
+    t.name = name;
+    t.typeParameters = typeParameters;
+    t.definition = definition;
+    return t;
   }
 
   /** The class this one extends (Tron: the hierarchy is modelled): a `generalization` relationship to the class-unit `target`. */

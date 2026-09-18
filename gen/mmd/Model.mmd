@@ -3,5 +3,7 @@ classDiagram
   class Model {
     <<abstract>>
     +constructor()
+    +toJSON() Json<this>
+    +init(json) this
   }
   Unit <|-- Model

@@ -6,6 +6,8 @@ UCP is the composition law of Web4MDA: what a thing IS at each grain. Every UCP 
 
 ## U — Unit
 
+*The JSON form of every model — `toJSON()` + typed `init(json)` — is spec/model-json.md (oopPO-owned); a component-folder's model file is that output.*
+
 **A unit is anything with a uuid.** Classes, model classes, files, attributes, methods, relationships, imports — all units.
 
 - `Unit` (`src/Unit.ts`) is a Thinglish interface: `abstract class Unit extends Interface { abstract get uuid(): string; }`. It *enforces* the uuid: nothing can be a `Unit` without one.

@@ -3,6 +3,7 @@ import { AttributeModel } from './AttributeModel.js';
 import { ImportModel } from './ImportModel.js';
 import { MethodModel } from './MethodModel.js';
 import { RelationshipModel } from './RelationshipModel.js';
+import { TypeAliasModel } from './TypeAliasModel.js';
 
 export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
@@ -16,6 +17,7 @@ export class ClassModel extends ItemModel {
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];
   relationships: RelationshipModel[] = [];
+  typeAliases: TypeAliasModel[] = [];
   constructor() {
     super();
   }

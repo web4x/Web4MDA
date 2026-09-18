@@ -1,0 +1,124 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { describe, expect, it } from 'vitest';
+import { ClassModel } from '../src/ClassModel.js';
+import { FileModel } from '../src/FileModel.js';
+import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { M2ThinglishTypescriptClass } from '../src/MOF/M2/M2ThinglishTypescriptClass.js';
+import { Model } from '../src/Model.js';
+import { RelationshipModel } from '../src/RelationshipModel.js';
+import { Web4MDAModel } from '../src/Web4MDAModel.js';
+
+/** Runs the repository's strict tsc over one seeded file; answers the compiler's verdict, never a runtime shim. */
+class Tsc {
+  private dir = '';
+  constructor() {}
+  init(): this {
+    this.dir = mkdtempSync(`${tmpdir()}/web4mda-modeljson-`);
+    writeFileSync(`${this.dir}/package.json`, '{ "type": "module" }');
+    writeFileSync(
+      `${this.dir}/tsconfig.json`,
+      JSON.stringify({
+        extends: `${process.cwd()}/tsconfig.json`,
+        compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] },
+        include: [`${this.dir}/*.ts`],
+      }),
+    );
+    return this;
+  }
+  /** GREEN when the source type-checks; the compiler's errors otherwise. */
+  check(name: string, source: string): string {
+    writeFileSync(`${this.dir}/${name}.ts`, source);
+    try {
+      execFileSync('node_modules/.bin/tsc', ['-p', `${this.dir}/tsconfig.json`], { stdio: 'pipe' });
+      return 'GREEN';
+    } catch (e) {
+      return String((e as { stdout: Buffer }).stdout);
+    } finally {
+      rmSync(`${this.dir}/${name}.ts`, { force: true });
+    }
+  }
+  drop(): void {
+    rmSync(this.dir, { recursive: true, force: true });
+  }
+}
+
+const importModel = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\n`;
+
+describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO)', () => {
+  it('AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run)', () => {
+    const tsc = new Tsc().init();
+    try {
+      expect(tsc.check('exact', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', path: 'b', displayName: '', icon: '', badge: '', description: '' });\n`)).toBe('GREEN');
+      expect(tsc.check('unknownKey', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', path: 'b', displayName: '', icon: '', badge: '', description: '', extra: 1 });\n`)).toContain("'extra' does not exist");
+      expect(tsc.check('wrongType', `${importModel}new FileModel().init({ uuid: 'u', name: 1, path: 'b', displayName: '', icon: '', badge: '', description: '' });\n`)).toContain("Type 'number' is not assignable to type 'string'");
+      expect(tsc.check('missing', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '' });\n`)).toContain("Property 'path' is missing");
+      expect(tsc.check('roundTrip', `${importModel}new FileModel().init(new FileModel().toJSON());\n`)).toBe('GREEN');
+    } finally {
+      tsc.drop();
+    }
+  }, 60000);
+
+  it('AC2 — toJSON() == attributes: exactly the model\'s data keys, no methods; adding an attribute adds a key', () => {
+    const f = new FileModel();
+    f.name = 'readme.md';
+    f.path = 'sample/readme.md';
+    expect(Object.keys(f.toJSON()).sort()).toEqual(['badge', 'description', 'displayName', 'icon', 'name', 'path', 'uuid']);
+    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, name: 'readme.md', displayName: '', icon: '', badge: '', description: '', path: 'sample/readme.md' });
+    expect('toJSON' in f.toJSON()).toBe(false);
+    expect('init' in f.toJSON()).toBe(false);
+    class Extended extends FileModel {
+      mime = 'text/markdown';
+      constructor() {
+        super();
+      }
+    }
+    expect(Object.keys(new Extended().toJSON())).toContain('mime');
+    const w = new Web4MDAModel();
+    expect(JSON.parse(JSON.stringify(w))).toEqual(w.toJSON()); // JSON.stringify uses toJSON: the wire form IS the attributes
+  });
+
+  it('AC3 — round trip: init(m.toJSON()) reconstructs m on every attribute, nested models included', () => {
+    const w = new Web4MDAModel();
+    w.version = '9.9.9';
+    const back = new Web4MDAModel().init(w.toJSON());
+    expect(back.toJSON()).toEqual(w.toJSON());
+    expect(back.uuid).toBe(w.uuid);
+    const c = new M1Catalog().init().folderClass();
+    const again = new ClassModel().init(c.toJSON());
+    expect(again.toJSON()).toEqual(c.toJSON());
+    expect(again.superclass).toBe(c.superclass);
+    expect(again.relationships[0]).toBeInstanceOf(RelationshipModel);
+    expect(again.interfaces).toEqual(c.interfaces);
+  });
+
+  it('AC4 — generated from the model: the mechanism is ONE base method pair on Model, carried by every catalogued XModel; the base is reproduced by the generator', () => {
+    const catalog = new M1Catalog().init();
+    const model = catalog.classes().find((c) => c.name === 'Model');
+    expect(model?.methods.map((m) => m.name)).toEqual(['toJSON', 'init']);
+    expect(model?.typeAliases.map((t) => `${t.name}<${t.typeParameters.join(', ')}>`)).toEqual(['Json<M>']);
+    const xModels = catalog.classes().filter((c) => c.name.endsWith('Model') && c.name !== 'Model');
+    expect(xModels.length).toBeGreaterThanOrEqual(10);
+    for (const x of xModels) expect(x.methods.map((m) => m.name), x.name).not.toContain('toJSON'); // inherited, never hand-written per class
+    for (const ctor of [FileModel, Web4MDAModel, ClassModel, RelationshipModel]) {
+      expect(new ctor()).toBeInstanceOf(Model);
+      expect(typeof new ctor().toJSON).toBe('function');
+      expect(Object.getOwnPropertyNames(ctor.prototype)).not.toContain('toJSON');
+    }
+    const ts = M2ThinglishTypescriptClass.create().create(model as ClassModel).toSource();
+    expect(ts).toContain('export type Json<M> = ');
+    expect(ts).toContain('  toJSON(): Json<this> {');
+    expect(ts).toContain('  init(json: Json<this>): this {');
+    expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
+    expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).not.toMatch(/\bas\s+Json|export type/);
+  });
+
+  it('is failable: a lossy toJSON (dropping a key) breaks the round trip; a JSON with a foreign key is rejected by tsc (AC1 above) not by the runtime', () => {
+    const w = new Web4MDAModel();
+    w.version = '7.7.7';
+    const lossy = { ...w.toJSON() } as Partial<ReturnType<Web4MDAModel['toJSON']>>;
+    delete lossy.version;
+    expect(new Web4MDAModel().init(lossy as ReturnType<Web4MDAModel['toJSON']>).toJSON()).not.toEqual(w.toJSON());
+  });
+});

@@ -3,6 +3,7 @@ import { AttributeModel } from './AttributeModel.js';
 import { ImportModel } from './ImportModel.js';
 import { MethodModel } from './MethodModel.js';
 import { RelationshipModel } from './RelationshipModel.js';
+import { TypeAliasModel } from './TypeAliasModel.js';
 
 /**
  * The model of a class at any MOF level.
@@ -22,6 +23,7 @@ export class ClassModel extends ItemModel {
   attributes: AttributeModel[] = [];
   methods: MethodModel[] = [];
   relationships: RelationshipModel[] = [];
+  typeAliases: TypeAliasModel[] = [];
 
   constructor() {
     super();

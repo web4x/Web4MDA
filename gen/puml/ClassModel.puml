@@ -12,6 +12,7 @@ class ClassModel extends ItemModel {
   +attributes: AttributeModel[] = []
   +methods: MethodModel[] = []
   +relationships: RelationshipModel[] = []
+  +typeAliases: TypeAliasModel[] = []
   +constructor()
   +superclass: string
   +interfaces: string[]

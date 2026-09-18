@@ -71,6 +71,16 @@ export class M2TypescriptClass extends M2ES2020Class {
     return `export ${abstract}class ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented} {`;
   }
 
+  /** The type aliases a class owns, before its header: `export type Json<M> = …;` — TypeScript only (erased at build). */
+  protected override typeAliasLines(c: ClassModel): string[] {
+    const lines: string[] = [];
+    for (const t of c.typeAliases) {
+      const generic = t.typeParameters.length === 0 ? '' : `<${t.typeParameters.join(', ')}>`;
+      lines.push(`export type ${t.name}${generic} = ${t.definition};`, '');
+    }
+    return lines;
+  }
+
   /** TypeScript renders an abstract member as its signature: `abstract get a(): T;` */
   protected override renders(_m: MethodModel): boolean {
     return true;
@@ -94,6 +104,11 @@ export class M2TypescriptClass extends M2ES2020Class {
   /** In an interface: `abstract get parent(): Tree | undefined;`. */
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
     return ['', `  abstract get ${end.name}(): ${this.endType(end)};`];
+  }
+
+  /** TypeScript keeps a body line as written — type assertions included. */
+  protected override bodyLine(line: string): string {
+    return line;
   }
 
   protected override implementsReturnType(): string {

@@ -73,6 +73,7 @@ export class M2ES2020Class extends UcpComponent {
   sourceOf(c: ClassModel): string {
     const lines: string[] = this.importLines(c);
     if (lines.length > 0) lines.push('');
+    lines.push(...this.typeAliasLines(c));
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     if (!c.isInterface) for (const r of this.ends(c)) lines.push(...this.relationshipFieldLines(this.end(r)));
@@ -124,6 +125,11 @@ export class M2ES2020Class extends UcpComponent {
 
   /** A relationship end in an INTERFACE: abstract — nothing survives the build, so ES2020 renders nothing. */
   protected relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[] {
+    return [];
+  }
+
+  /** ES2020 has no types: a class's type aliases are erased, nothing is rendered. The TypeScript family overrides this. */
+  protected typeAliasLines(_c: ClassModel): string[] {
     return [];
   }
 
@@ -202,7 +208,12 @@ export class M2ES2020Class extends UcpComponent {
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {
     const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${this.overrideText(m)}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
     const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
-    return [`  ${prefix}${m.name}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${l}`), '  }'];
+    return [`  ${prefix}${m.name}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${this.bodyLine(l)}`), '  }'];
+  }
+
+  /** A body line in this language: ES2020 has no type assertions — `expr as Type` is `expr` (TypeScript keeps the line). */
+  protected bodyLine(line: string): string {
+    return line.replace(/ as [A-Za-z_][\w<>[\]|, .]*?(?=[;),]|$)/g, '');
   }
 
   protected parameterText(p: ParameterModel): string {
