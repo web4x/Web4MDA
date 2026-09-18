@@ -122,3 +122,36 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     expect(new Web4MDAModel().init(lossy as ReturnType<Web4MDAModel['toJSON']>).toJSON()).not.toEqual(w.toJSON());
   });
 });
+
+describe('spec/model-json.md · re-gate FAILABILITY arms (oopTester)', () => {
+  it('AC1 is failable (independent tsc): MUTATING an XModel (add an attribute) makes the OLD literal RED; the updated literal GREEN', () => {
+    const tsc = new Tsc().init();
+    try {
+      const decl = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\nclass MimeModel extends FileModel {\n  mime = '';\n}\n`;
+      const oldLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', path: 'p' });\n`;
+      expect(tsc.check('mutatedOld', oldLiteral)).not.toBe('GREEN'); // old literal misses 'mime' -> RED
+      const newLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', path: 'p', mime: 'text/md' });\n`;
+      expect(tsc.check('mutatedNew', newLiteral)).toBe('GREEN'); // the updated literal type-checks
+    } finally {
+      tsc.drop();
+    }
+  });
+
+  it('AC4 is failable/derived (catalog): every *Model descends Model and NONE declares its own toJSON/init (drift-proof)', () => {
+    const catalog = new M1Catalog().init();
+    const models = catalog.classes();
+    const descendsModel = (name: string): boolean => {
+      if (name === 'Model') return true;
+      const m = models.find((c) => c.name === name);
+      if (m === undefined || m.superclass === '') return false;
+      return descendsModel(m.superclass.replace(/<.*>$/, ''));
+    };
+    const modelClasses = models.filter((c) => c.name.endsWith('Model') && c.name !== 'Model');
+    expect(modelClasses.length).toBeGreaterThanOrEqual(6);
+    for (const c of modelClasses) {
+      expect(descendsModel(c.name), c.name).toBe(true); // is a Model (transitively)
+      expect(c.methods.map((m) => m.name), c.name).not.toContain('toJSON'); // inherits the base pair, never hand-written
+      expect(c.methods.map((m) => m.name), c.name).not.toContain('init');
+    }
+  });
+});
