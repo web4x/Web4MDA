@@ -21,6 +21,11 @@
 - **AC3 — round-trip**: `init(m.toJSON())` deep-equals `m` on all attributes; seed a lossy `toJSON()` → RED.
 - **AC4 — generated from the model**: the mechanism belongs to the model machinery (a base method and/or generated per `XModel`), **not** hand-written per class — consistent with the MDA (the generator produces `toJSON()` + typed `init` for every model). oopExpert decides base-class vs generated-per-class; the gate asserts every catalogued `XModel` has it.
 
+## Mechanics (oopExpert's design, folded here by the spec owner)
+
+- **`Json<M>` is a named type alias, not code.** TypeScript refuses an inline self-referential mapped type, so `Json<M>` is a module-level `type` alias in `Model.ts`. A type alias is *erased* at build — a name for a type, never runtime code — so it is **not** "code outside a class" in the radical-oop §2 sense (precedent already in the tree: `Instantiable<T>` in `M3Element`). oopExpert modelled type aliases as first-class (`TypeAliasModel`, `ClassModel.typeAliases`; the TS family renders them, the JS family drops them and strips the `as` casts) — thinglish.md convention 6, mof.md §10d. **A radical-oop §2 clarification that type aliases are allowed is Tron's doctrine call — surfaced, not self-applied.**
+- **The typed JSON is assigned to the MODEL** (Tron: "assign in init a plain json to a model"): `Model.init(json: Json<this>)`. A component's `init(model)` stays radical-oop §3 — a component takes its `Model`, and the `Model` was built from the typed JSON. A component-level typed `init(json)` would require generics on `UcpUnit` (every subclass's signature changes) — not built; available if Tron wants it.
+
 ## Ownership
 
 - **Spec owner**: oopPO (Tron 2026-09-18). Keeps Tron's word as durable spec; PO is accountable for its faithfulness and completeness.
