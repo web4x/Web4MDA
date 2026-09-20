@@ -1,5 +1,4 @@
 import { ClassModel } from '../../ClassModel.js';
-import { RelationshipModel } from '../../RelationshipModel.js';
 import { M3Attribute } from './M3Attribute.js';
 import type { Init } from '../../Model.js';
 import { M3Element } from './M3Element.js';
@@ -30,16 +29,14 @@ export class M3Class extends M3Element<ClassModel> {
   }
 
   private contains(target: M3Element): M3Relationship {
-    return new M3Relationship().init(
-      new RelationshipModel().init({
-        name: `${this.name} contains ${target.name}`,
-        kind: 'contains',
-        source: this.name,
-        target: target.name,
-        multiplicity: '0..n',
-        redefines: '',
-      }),
-    );
+    return new M3Relationship().init({
+      name: `${this.name} contains ${target.name}`,
+      kind: 'contains',
+      source: this.name,
+      target: target.name,
+      multiplicity: '0..n',
+      redefines: '',
+    });
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
