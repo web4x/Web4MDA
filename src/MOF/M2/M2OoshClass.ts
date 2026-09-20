@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import { Defaults } from '../../Defaults.js';
 import { ImportModel } from '../../ImportModel.js';
 import { MethodModel } from '../../MethodModel.js';
@@ -245,18 +246,17 @@ export class M2OoshClass extends M2ES2020Class {
     return this.hashUuid(`${ownerUuid}:${memberName}`);
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2OoshClass',
       language: 'OOSH',
-    });
+    };
   }
 
   /** Constructor-of-the-process: `tsx M2OoshClass.ts` → parse odocker + oo → gen/oosh/. No-op on import. */
-  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
-    const main = argv[1];
-    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
     // Pipeline entry (npm run generate:oosh): allowMissing so a box without /root/oosh is loud-but-non-fatal.
     for (const p of M2OoshClass.create().generate(process.env['OOSH_DIR'] ?? '/root/oosh', ['odocker', 'oo'], 'gen', true)) console.log(p);
     return true;

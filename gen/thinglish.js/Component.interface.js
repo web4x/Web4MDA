@@ -6,7 +6,7 @@ export class Component extends Tree {
     super();
   }
 
-  init(model) {
+  init(json) {
     throw new Error('Component.init: interface member');
   }
 

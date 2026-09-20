@@ -1,4 +1,5 @@
 import { Model } from '../../Model.js';
+import type { Init } from '../../Model.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 import { M3Relationship } from '../M3/M3Relationship.js';
@@ -8,7 +9,7 @@ import { M3Relationship } from '../M3/M3Relationship.js';
  * e.g. `parent: Tree 0..1`. Multiplicity `0..1` by default — ONE other thing, or none. An instance of
  * M3Relationship; the per-language relationship classes will extend THIS and render it in their syntax.
  */
-export class M2AbstractRelationship extends UcpComponent {
+export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
   constructor() {
     super();
   }
@@ -58,14 +59,18 @@ export class M2AbstractRelationship extends UcpComponent {
     return `${this.name}: ${this.target} ${this.multiplicity}`;
   }
 
-  protected override defaultModel(): Model {
-    return new RelationshipModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [RelationshipModel] };
+  }
+
+  protected override defaults(): Init<RelationshipModel> {
+    return {
       name: '',
       kind: '',
       source: '',
       target: '',
       multiplicity: '0..1',
       redefines: '',
-    });
+    };
   }
 }

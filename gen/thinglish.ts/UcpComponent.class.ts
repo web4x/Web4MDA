@@ -5,11 +5,12 @@ import { FileModel } from './FileModel.class.js';
 import { Folder } from './Folder.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
+import { Model } from './Model.class.js';
 import { Tree } from './Tree.interface.js';
 import { TypedModel } from './TypedModel.class.js';
 import { UcpUnit } from './UcpUnit.class.js';
 
-export abstract class UcpComponent extends UcpUnit implements Displayable, Component, Folder {
+export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implements Displayable, Component, Folder {
   parent: Tree | undefined = undefined;
   children: File[] = [];
   constructor() {
@@ -17,11 +18,15 @@ export abstract class UcpComponent extends UcpUnit implements Displayable, Compo
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...new Set([...super.implements, Displayable, Component, Folder])];
+    return [Displayable, Component, Folder];
+  }
+
+  static override get typeParameters(): string[] {
+    return ['M'];
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { ...super.typeArguments, Container: [File] };
+    return { Container: [File] };
   }
 
   get name(): string {

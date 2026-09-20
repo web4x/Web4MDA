@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
-import { Model } from '../../Model.js';
+import type { Init } from '../../Model.js';
 import { PlantUmlServer } from '../../PlantUmlServer.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
@@ -17,7 +17,7 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
  * `gen/puml/Web4MDA-graph.puml` + `gen/svg/Web4MDA-graph.svg` — its own name, because `Web4MDA.puml` is the class
  * diagram of the class Web4MDA that the catalog writes. Scope: generalization + realization; containment is not drawn.
  */
-export class M1Graph extends UcpComponent {
+export class M1Graph extends UcpComponent<ClassModel> {
   private nodes: ClassModel[] = [];
 
   constructor() {
@@ -94,21 +94,18 @@ export class M1Graph extends UcpComponent {
   /** The focused interface graph around Web4MDA, as its own artifact `Web4MDA-interfaces`. */
   static interfacesOfWeb4MDA(): M1Graph {
     return new M1Graph()
-      .init(
-        new ClassModel().init({
-          name: 'Web4MDA-interfaces',
-          level: '',
-          language: '',
-        }),
-      )
+      .init({
+        name: 'Web4MDA-interfaces',
+        level: '',
+        language: '',
+      })
       .fromModel()
       .focus('Web4MDA');
   }
 
   /** Constructor-of-the-process: `npm run generate:graph` → the model's graph + the focused interface graph into gen/. No-op on import. */
-  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
-    const main = argv[1];
-    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
     void new M1Graph()
       .init()
       .fromModel()
@@ -119,12 +116,16 @@ export class M1Graph extends UcpComponent {
     return true;
   }
 
-  protected override defaultModel(): Model {
-    return new ClassModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
       name: 'Web4MDA-graph',
       level: '',
       language: '',
-    });
+    };
   }
 
   private bare(type: string): string {

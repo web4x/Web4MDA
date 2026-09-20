@@ -5,6 +5,8 @@ export class AttributeModel extends ItemModel {
   visibility = 'public';
   initializer = '';
   isOverride = false;
+  isStatic = false;
+  isReadonly = false;
   constructor() {
     super();
   }

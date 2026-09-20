@@ -1,4 +1,5 @@
 import { Model } from '../../Model.js';
+import type { Init } from '../../Model.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
 import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M3Relationship } from '../M3/M3Relationship.js';
@@ -22,14 +23,10 @@ export class M2AbstractCollection extends M2AbstractRelationship {
     return this.relationship.multiplicity === '' ? '0..n' : this.relationship.multiplicity;
   }
 
-  protected override defaultModel(): Model {
-    return new RelationshipModel().init({
-      name: '',
-      kind: '',
-      source: '',
-      target: '',
+  protected override defaults(): Init<RelationshipModel> {
+    return {
+      ...super.defaults(),
       multiplicity: '0..n',
-      redefines: '',
-    });
+    };
   }
 }

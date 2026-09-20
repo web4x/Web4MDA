@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
@@ -47,7 +48,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
    */
   graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string {
     const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
-    for (const n of nodes) lines.push(this.classHeader(n).replace(/ (extends|implements) .*$/, ''));
+    for (const n of nodes) lines.push(this.nodeHeader(n));
     for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
     lines.push('@enduml');
     return lines.join('\n') + '\n';
@@ -79,12 +80,12 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return [path];
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2PlantUmlClass',
       language: 'PlantUML',
-    });
+    };
   }
 
   protected override classHeader(c: ClassModel): string {
@@ -92,6 +93,13 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const generic = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;
     const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.map((i) => this.bare(i)).join(', ')}`;
     return `${kind} ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${this.bare(c.superclass)}`}${implemented}`;
+  }
+
+  /** A graph node: kind + name + bare type parameters (`abstract class UcpUnit<M>`), no extends/implements — those are the edges. */
+  private nodeHeader(c: ClassModel): string {
+    const kind = c.isInterface ? 'interface' : c.isAbstract ? 'abstract class' : 'class';
+    const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t);
+    return `${kind} ${c.name}${bare.length === 0 ? '' : `<${bare.join(', ')}>`}`;
   }
 
   /** An interface is an `interface` box: its members, no constructor. */

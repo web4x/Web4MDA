@@ -9,11 +9,11 @@ export class Folder extends File {
   }
 
   static get implements() {
-    return [...new Set([...super.implements, Container])];
+    return [Container];
   }
 
   static get typeArguments() {
-    return { ...super.typeArguments, Container: [File] };
+    return { Container: [File] };
   }
 
   get parent() {

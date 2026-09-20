@@ -5,6 +5,7 @@ import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
+import { Model } from './Model.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { UcpUnit } from './UcpUnit.js';
@@ -18,7 +19,7 @@ import { UcpUnit } from './UcpUnit.js';
  * is its UcpUnit base — that plus `parent`/`children` is the Component interface. Implements Displayable from the model: `name` defaults to the class name (later fully qualified with its package,
  * e.g. `com.google.EAM.layer2.GoogleMapModel`); `displayName` defaults to `name`.
  */
-export abstract class UcpComponent extends UcpUnit implements Displayable, Component, Folder {
+export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implements Displayable, Component, Folder {
   parent: Tree | undefined = undefined;
   children: File[] = [];
 
@@ -27,11 +28,15 @@ export abstract class UcpComponent extends UcpUnit implements Displayable, Compo
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...new Set([...super.implements, Displayable, Component, Folder])];
+    return [Displayable, Component, Folder];
+  }
+
+  static override get typeParameters(): string[] {
+    return ['M'];
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { ...super.typeArguments, Container: [File] };
+    return { Container: [File] };
   }
 
   get name(): string {

@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../AttributeModel.js';
+import type { Init } from '../../Model.js';
 import { M3Element } from './M3Element.js';
 
 /**
@@ -6,17 +7,21 @@ import { M3Element } from './M3Element.js';
  * visibility, initializer, override) and looks different in every language; its instances are the
  * M2 attribute concepts (language-independent and per language), which create themselves through `instantiate`.
  */
-export class M3Attribute extends M3Element {
+export class M3Attribute extends M3Element<AttributeModel> {
   constructor() {
     super();
   }
 
-  protected override defaultModel(): AttributeModel {
-    return new AttributeModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { M3Element: [AttributeModel] };
+  }
+
+  protected override defaults(): Init<AttributeModel> {
+    return {
       name: 'M3Attribute',
       type: '',
       visibility: 'public',
       initializer: '',
-    });
+    };
   }
 }

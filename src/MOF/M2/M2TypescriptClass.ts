@@ -1,5 +1,6 @@
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
@@ -32,7 +33,7 @@ export class M2TypescriptClass extends M2ES2020Class {
    * Header only; bodies are the store's business. Returns an empty ClassModel (name '') when there is none.
    */
   parseDeclaration(source: string): ClassModel {
-    const m = /^export (abstract )?class (\w+)(?:<([\w, ]+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
+    const m = /^export (abstract )?class (\w+)(?:<([\w, =]+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
     if (m === null) {
       return new ClassModel().init({
         name: '',
@@ -70,12 +71,12 @@ export class M2TypescriptClass extends M2ES2020Class {
     });
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2TypescriptClass',
       language: 'TypeScript',
-    });
+    };
   }
 
   protected override classHeader(c: ClassModel): string {
@@ -151,7 +152,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected override parameterText(p: ParameterModel): string {
-    return `${p.name}: ${p.type}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
+    return `${p.name}${p.isOptional ? '?' : ''}: ${p.type}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
   }
 
   protected override returnTypeText(m: MethodModel): string {

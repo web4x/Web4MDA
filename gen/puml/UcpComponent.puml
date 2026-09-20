@@ -1,6 +1,6 @@
 @startuml
 ' UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
-abstract class UcpComponent extends UcpUnit implements Displayable, Component, Folder {
+abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {
   +constructor()
   +parent: Tree [0..1]
   +children: File [0..n]

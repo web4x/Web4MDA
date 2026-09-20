@@ -8,7 +8,7 @@ import { M3Attribute } from '../M3/M3Attribute.js';
  * initializer, override. The per-language attribute classes extend THIS and render it in their syntax.
  * An instance of M3Attribute.
  */
-export class M2AbstractAttribute extends UcpComponent {
+export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
   constructor() {
     super();
   }
@@ -28,7 +28,7 @@ export class M2AbstractAttribute extends UcpComponent {
     return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
   }
 
-  protected override defaultModel(): Model {
-    return new AttributeModel();
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [AttributeModel] };
   }
 }

@@ -1,7 +1,6 @@
 import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
-import { Model } from './Model.js';
 import { UcpComponent } from './UcpComponent.js';
 
 export class DefaultFolder extends UcpComponent {
@@ -10,10 +9,10 @@ export class DefaultFolder extends UcpComponent {
   }
 
   static get implements() {
-    return [...new Set([...super.implements, Folder])];
+    return [Folder];
   }
 
-  defaultModel() {
-    return new FileModel();
+  static get typeArguments() {
+    return { UcpComponent: [FileModel] };
   }
 }

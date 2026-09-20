@@ -1,4 +1,5 @@
 import { RelationshipModel } from '../../RelationshipModel.js';
+import type { Init } from '../../Model.js';
 import { M3Element } from './M3Element.js';
 
 /**
@@ -7,35 +8,35 @@ import { M3Element } from './M3Element.js';
  * that is itself an element. Its instances are the M2 relationship concepts (a language's class contains
  * that language's attributes), which create themselves through `instantiate`.
  */
-export class M3Relationship extends M3Element {
+export class M3Relationship extends M3Element<RelationshipModel> {
   constructor() {
     super();
   }
 
-  get relationship(): RelationshipModel {
-    return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();
-  }
-
   get kind(): RelationshipModel['kind'] {
-    return this.relationship.kind;
+    return this.model.kind ?? '';
   }
 
   get source(): string {
-    return this.relationship.source;
+    return this.model.source ?? '';
   }
 
   get target(): string {
-    return this.relationship.target;
+    return this.model.target ?? '';
   }
 
-  protected override defaultModel(): RelationshipModel {
-    return new RelationshipModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { M3Element: [RelationshipModel] };
+  }
+
+  protected override defaults(): Init<RelationshipModel> {
+    return {
       name: 'M3Relationship',
       kind: '',
       source: '',
       target: '',
       multiplicity: '',
       redefines: '',
-    });
+    };
   }
 }

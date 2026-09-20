@@ -14,6 +14,6 @@ export class M2ES2020Attribute extends M2AbstractAttribute {
 
   override toSource(): string {
     const a = this.attribute;
-    return `${a.name} = ${a.initializer};`;
+    return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;
   }
 }

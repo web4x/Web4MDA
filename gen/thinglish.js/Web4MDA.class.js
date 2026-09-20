@@ -1,7 +1,5 @@
 import { DefaultFile } from './DefaultFile.class.js';
 import { DefaultFolder } from './DefaultFolder.class.js';
-import { FileModel } from './FileModel.class.js';
-import { Model } from './Model.class.js';
 import { UcpComponent } from './UcpComponent.class.js';
 import { Web4MDAModel } from './Web4MDAModel.class.js';
 
@@ -10,40 +8,35 @@ export class Web4MDA extends UcpComponent {
     super();
   }
 
+  static get typeArguments() {
+    return { UcpComponent: [Web4MDAModel] };
+  }
+
   describe() {
-    if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';
-    return `${this.name} v${this.model.version}`;
+    if (!this.isInitialized) return 'Web4MDA (uninitialized)';
+    return `${this.name} v${this.model.version ?? ''}`;
   }
 
   sample() {
-    const folder = new DefaultFolder().init(
-      new FileModel().init({
-        uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',
-        name: 'sample',
-        path: 'sample',
-      }),
-    );
+    const folder = new DefaultFolder().init({
+      uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',
+      name: 'sample',
+      path: 'sample',
+    });
     folder.children.push(
-      new DefaultFile().init(
-        new FileModel().init({
-          uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',
-          name: 'readme.md',
-          path: 'sample/readme.md',
-        }),
-      ),
+      new DefaultFile().init({
+        uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',
+        name: 'readme.md',
+        path: 'sample/readme.md',
+      }),
     );
     return folder;
   }
 
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
-    const main = argv[1];
-    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+    if (!super.start(argv, entry)) return false;
     console.log(new Web4MDA().init().describe());
     return true;
-  }
-
-  defaultModel() {
-    return new Web4MDAModel();
   }
 }
 

@@ -1,14 +1,17 @@
 @startuml
 ' UcpUnit — M1 class e994e082-88ea-4c95-8b53-3a149a8b1717
-abstract class UcpUnit implements Unit {
-  #model: Partial<Model> = {}
+abstract class UcpUnit<M extends Model = Model> implements Unit {
+  #model: Partial<M> = {}
   -initialized = false
   +constructor()
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
-  +init(model: Partial<Model>): this
+  +{static} mof: Mof
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
   +isInitialized: boolean
   +uuid: string
-  +unit: Partial<Model>
-  #defaultModel(): Partial<Model>
+  +unit: Partial<M>
+  #defaults(): Init<M>
+  -build(json: Init<M> | undefined): Partial<M>
 }
 @enduml

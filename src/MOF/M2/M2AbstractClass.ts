@@ -1,4 +1,5 @@
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import type { M1Catalog } from '../M1/M1Catalog.js';
 import { M1Class } from '../M1/M1Class.js';
 import { M2TypescriptClass } from './M2TypescriptClass.js';
@@ -30,11 +31,11 @@ export class M2AbstractClass extends M2TypescriptClass {
     return catalog.abstractClasses().map((c) => this.create(c));
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2AbstractClass',
       isAbstract: true,
-    });
+    };
   }
 }

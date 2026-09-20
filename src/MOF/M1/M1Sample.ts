@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
 import { File } from '../../File.js';
 import { Folder } from '../../Folder.js';
-import { Model } from '../../Model.js';
+import type { Init } from '../../Model.js';
 import { PlantUmlServer } from '../../PlantUmlServer.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
@@ -17,7 +17,7 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
  * by the PlantUML language as an OBJECT diagram (`gen/puml/Web4MDA-sample.puml` + svg) and realized on disk
  * (`gen/sample/readme.md`). Model-driven: which fields are containment comes from the catalog, never from a guess.
  */
-export class M1Sample extends UcpComponent {
+export class M1Sample extends UcpComponent<ClassModel> {
   private root: UcpComponent | undefined = undefined;
 
   constructor() {
@@ -100,9 +100,8 @@ export class M1Sample extends UcpComponent {
   }
 
   /** Constructor-of-the-process: `npm run generate:sample`. No-op on import. */
-  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
-    const main = argv[1];
-    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
     void new M1Sample()
       .init()
       .fromModel()
@@ -111,12 +110,16 @@ export class M1Sample extends UcpComponent {
     return true;
   }
 
-  protected override defaultModel(): Model {
-    return new ClassModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
       name: 'Web4MDA-sample',
       level: '',
       language: '',
-    });
+    };
   }
 
   /** Thinglish: what a unit's class DECLARES it implements (cumulative, convention 3). */

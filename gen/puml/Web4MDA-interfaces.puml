@@ -8,8 +8,8 @@ interface File
 interface Folder
 abstract class Interface
 interface Tree
-abstract class UcpComponent
-abstract class UcpUnit
+abstract class UcpComponent<M>
+abstract class UcpUnit<M>
 interface Unit
 interface View
 class Web4MDA

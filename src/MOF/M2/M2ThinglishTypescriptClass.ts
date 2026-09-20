@@ -1,4 +1,5 @@
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import { ImportModel } from '../../ImportModel.js';
 import { M2ThinglishClass } from './M2ThinglishClass.js';
 import { M2TypescriptClass } from './M2TypescriptClass.js';
@@ -37,11 +38,11 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
     return this.js.importLine(i);
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2ThinglishTypescriptClass',
       language: 'Thinglish',
-    });
+    };
   }
 }

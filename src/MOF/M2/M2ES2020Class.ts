@@ -1,4 +1,5 @@
 import { Model } from '../../Model.js';
+import type { Init } from '../../Model.js';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { ImportModel } from '../../ImportModel.js';
@@ -18,7 +19,7 @@ import { M2ES2020Attribute } from './M2ES2020Attribute.js';
  * plain ECMAScript (no types, no visibility keywords, no `abstract`).
  * An instance of M3Class.
  */
-export class M2ES2020Class extends UcpComponent {
+export class M2ES2020Class extends UcpComponent<ClassModel> {
   constructor() {
     super();
   }
@@ -29,7 +30,7 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   get language(): string {
-    return this.model instanceof ClassModel ? this.model.language : '';
+    return this.model.language ?? '';
   }
 
   /** The file extension of M1 classes in this language. */
@@ -92,12 +93,16 @@ export class M2ES2020Class extends UcpComponent {
     return lines.join('\n') + '\n';
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
       name: 'M2ES2020Class',
       level: 'M2',
       language: 'ES2020',
-    });
+    };
   }
 
   protected importLines(c: ClassModel): string[] {
@@ -141,15 +146,13 @@ export class M2ES2020Class extends UcpComponent {
 
   /**
    * `static get implements() { return [A, B]; }` — Thinglish convention 3, rendered by the whole JS family.
-   * CUMULATIVE: a class with a superclass declares its own interfaces on top of the inherited ones —
-   * `static override get implements() { return [...super.implements, A, B]; }` (valid because the chain of any
-   * implementing class is rooted in a class that declares `implements`: gated in M1Catalog).
+   * DECLARATIVE (Tron, model-json R4): a class returns ONLY what it adds and never inspects its super; the
+   * framework (`Mof.of`) walks the chain and unions. `override` when a superclass declares too (TypeScript only).
    */
   protected implementsLines(c: ClassModel): string[] {
     if (c.interfaces.length === 0) return [];
     const own = c.interfaces.map((i) => this.bare(i)).join(', ');
-    if (c.superclass === '') return ['', `  static get implements()${this.implementsReturnType()} {`, `    return [${own}];`, '  }'];
-    return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [...new Set([...super.implements, ${own}])];`, '  }'];
+    return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [${own}];`, '  }'];
   }
 
   /** ES2020 has no `override`; TypeScript renders it when the getter overrides an inherited one. */
@@ -172,19 +175,21 @@ export class M2ES2020Class extends UcpComponent {
 
   /**
    * Thinglish convention 5, rendered by the whole JS family: a template declares `static get typeParameters()`,
-   * a class that binds one declares `static get typeArguments()` — CUMULATIVE like implements: with a superclass,
-   * `{ ...super.typeArguments, Container: [File] }` (a later binding of the same template wins).
+   * a class that binds one declares `static get typeArguments()` — DECLARATIVE: only its own bindings; the
+   * framework merges the chain (a later binding of the same template wins).
    */
   protected templateLines(c: ClassModel): string[] {
     const lines: string[] = [];
     if (c.typeParameters.length > 0) {
-      lines.push('', `  static get typeParameters()${this.typeParametersReturnType()} {`, `    return [${c.typeParameters.map((t) => `'${t}'`).join(', ')}];`, '  }');
+      const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` → `M`
+      const genericSuper = c.superclass.includes('<'); // only a generic superclass declares typeParameters already
+      lines.push('', `  static ${genericSuper ? this.overrideKeyword(c) : ''}get typeParameters()${this.typeParametersReturnType()} {`, `    return [${bare.map((t) => `'${t}'`).join(', ')}];`, '  }');
     }
-    const bindings = Object.entries(c.typeArguments);
+    const names = c.typeParameters.map((t) => t.split(' ')[0] ?? t);
+    const bindings = Object.entries(c.typeArguments).filter(([, args]) => !args.every((a) => names.includes(a))); // a FORWARD (`extends UcpUnit<M>`) is not a value binding
     if (bindings.length > 0) {
       const record = bindings.map(([template, args]) => `${template}: [${args.join(', ')}]`).join(', ');
-      const inherited = c.superclass === '' ? '' : '...super.typeArguments, ';
-      lines.push('', `  static ${this.overrideKeyword(c)}get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${inherited}${record} };`, '  }');
+      lines.push('', `  static ${this.overrideKeyword(c)}get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${record} };`, '  }');
     }
     return lines;
   }

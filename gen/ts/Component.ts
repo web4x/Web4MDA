@@ -6,7 +6,7 @@ export abstract class Component extends Tree {
     super();
   }
 
-  abstract init(model: Model): this;
+  abstract init(json?: Model | object): this;
 
   abstract get isInitialized(): boolean;
 }

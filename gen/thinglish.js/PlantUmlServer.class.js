@@ -1,4 +1,3 @@
-import { Model } from './Model.class.js';
 import { PlantUmlServerModel } from './PlantUmlServerModel.class.js';
 import { UcpComponent } from './UcpComponent.class.js';
 
@@ -8,8 +7,12 @@ export class PlantUmlServer extends UcpComponent {
     super();
   }
 
+  static get typeArguments() {
+    return { UcpComponent: [PlantUmlServerModel] };
+  }
+
   get url() {
-    return this.model instanceof PlantUmlServerModel ? this.model.url : '';
+    return this.model.url ?? '';
   }
 
   async encode(source) {
@@ -50,9 +53,5 @@ export class PlantUmlServer extends UcpComponent {
 
   char(n) {
     return this.alphabet.charAt(n & 0x3f);
-  }
-
-  defaultModel() {
-    return new PlantUmlServerModel();
   }
 }

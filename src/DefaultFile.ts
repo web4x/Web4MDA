@@ -1,24 +1,23 @@
 import { File } from './File.js';
 import { FileModel } from './FileModel.js';
 import { Interface } from './Interface.js';
-import { Model } from './Model.js';
 import { UcpComponent } from './UcpComponent.js';
 
 /**
  * DefaultFile — the default File component (Tron: "defaultFile implementing file … being a ucpComponent"): a
- * UcpComponent whose model is a FileModel (name = the file name, path). Like every component it is a Folder
- * (holding its unit class + model files); what makes it a *file* is the File contract it declares.
+ * UcpComponent of a FileModel (name = the file name, path). User-centric: it declares its model class and what it
+ * adds; the framework does the rest — `new DefaultFile().init({ name, path })`.
  */
-export class DefaultFile extends UcpComponent implements File {
+export class DefaultFile extends UcpComponent<FileModel> implements File {
   constructor() {
     super();
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...new Set([...super.implements, File])];
+    return [File];
   }
 
-  protected override defaultModel(): Model {
-    return new FileModel();
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [FileModel] };
   }
 }

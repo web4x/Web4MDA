@@ -26,9 +26,9 @@ describe('M3Relationship — minimal M3: a class CONTAINS attributes and methods
       expect(r).toBeInstanceOf(M3Relationship);
       expect(r.isInitialized).toBe(true);
       expect(r.name).toBe(`${r.source} contains ${r.target}`);
-      expect(r.relationship.uuid).toMatch(/^[0-9a-f-]{36}$/);
+      expect(r.unit.uuid).toMatch(/^[0-9a-f-]{36}$/);
     }
-    expect(new Set(contained.map((r) => r.relationship.uuid)).size).toBe(3);
+    expect(new Set(contained.map((r) => r.unit.uuid)).size).toBe(3);
   });
 
   it('the targets are the M3 elements themselves, not literals: their names come from the elements', () => {

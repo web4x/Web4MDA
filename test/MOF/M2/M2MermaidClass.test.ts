@@ -14,7 +14,7 @@ describe('M2MermaidClass', () => {
   it('renders every existing M1 class as a Mermaid classDiagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2MermaidClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     for (const [i, m1] of m1s.entries()) {
       const mmd = m1.toSource();
       expect(mmd, m1.name).toMatch(/^classDiagram\n/);
@@ -30,10 +30,10 @@ describe('M2MermaidClass', () => {
     expect(typed).toContain('    <<abstract>>');
     expect(typed).toContain('  Model <|-- TypedModel');
     const ucp = m2.create(catalog.ucpUnitClass()).toSource();
-    expect(ucp).toContain('    #Partial~Model~ model');
-    expect(ucp).toContain('    +init(model) this');
+    expect(ucp).toContain('    #Partial~M~ model');
+    expect(ucp).toContain('    +init(json) this');
     expect(ucp).toContain('    +isInitialized boolean');
-    expect(ucp).toContain('    #defaultModel() Partial<Model>');
+    expect(ucp).toContain('    #defaults() Init<M>');
     expect(ucp).toContain('  Unit <|.. UcpUnit');
     const component = m2.create(catalog.ucpComponentClass()).toSource();
     expect(component).toContain('  Displayable <|.. UcpComponent');

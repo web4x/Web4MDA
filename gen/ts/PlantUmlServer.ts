@@ -1,15 +1,18 @@
-import { Model } from './Model.js';
 import { PlantUmlServerModel } from './PlantUmlServerModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
-export class PlantUmlServer extends UcpComponent {
+export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
   private alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
   constructor() {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [PlantUmlServerModel] };
+  }
+
   get url(): string {
-    return this.model instanceof PlantUmlServerModel ? this.model.url : '';
+    return this.model.url ?? '';
   }
 
   async encode(source: string): Promise<string> {
@@ -50,9 +53,5 @@ export class PlantUmlServer extends UcpComponent {
 
   private char(n: number): string {
     return this.alphabet.charAt(n & 0x3f);
-  }
-
-  protected override defaultModel(): Model {
-    return new PlantUmlServerModel();
   }
 }

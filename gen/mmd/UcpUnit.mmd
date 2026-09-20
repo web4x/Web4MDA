@@ -1,15 +1,18 @@
 classDiagram
   %% UcpUnit — M1 class e994e082-88ea-4c95-8b53-3a149a8b1717
-  class UcpUnit {
+  class UcpUnit~M~ {
     <<abstract>>
-    #Partial~Model~ model
+    #Partial~M~ model
     -initialized
     +constructor()
     +typeArguments$ Record<string, Array<abstract new () => object>>
-    +init(model) this
+    +mof$ Mof
+    +start(argv, entry)$ boolean
+    +init(json) this
     +isInitialized boolean
     +uuid string
-    +unit Partial<Model>
-    #defaultModel() Partial<Model>
+    +unit Partial<M>
+    #defaults() Init<M>
+    -build(json) Partial<M>
   }
   Unit <|.. UcpUnit

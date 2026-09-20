@@ -1,0 +1,13 @@
+@startuml
+' Mof — M1 class 457fee95-7e5c-4d8a-8396-461070215da4
+class Mof {
+  -{static} cache: WeakMap<object, Mof> = new WeakMap()
+  +implements: Interfaces = []
+  +typeArguments: Bindings = {}
+  +modelClass: ModelClass | undefined = undefined
+  +constructor()
+  +{static} of(ctor: object): Mof
+  +initialize(ctor: object): this
+  -own(c: object, key: string): unknown
+}
+@enduml

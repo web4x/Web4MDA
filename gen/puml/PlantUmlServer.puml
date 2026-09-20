@@ -10,6 +10,5 @@ class PlantUmlServer extends UcpComponent {
   +svg(source: string): Promise<string>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
-  #defaultModel(): Model
 }
 @enduml

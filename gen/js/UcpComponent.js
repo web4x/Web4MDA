@@ -5,6 +5,7 @@ import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
+import { Model } from './Model.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { UcpUnit } from './UcpUnit.js';
@@ -17,11 +18,15 @@ export class UcpComponent extends UcpUnit {
   }
 
   static get implements() {
-    return [...new Set([...super.implements, Displayable, Component, Folder])];
+    return [Displayable, Component, Folder];
+  }
+
+  static get typeParameters() {
+    return ['M'];
   }
 
   static get typeArguments() {
-    return { ...super.typeArguments, Container: [File] };
+    return { Container: [File] };
   }
 
   get name() {

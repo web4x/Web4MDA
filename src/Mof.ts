@@ -1,0 +1,66 @@
+import { Interface } from './Interface.js';
+import { Model } from './Model.js';
+
+/** A class's declared interfaces (`static get implements()`). */
+export type Interfaces = Array<typeof Interface>;
+
+/** A class's declared template bindings (`static get typeArguments()`): template name → type arguments. */
+export type Bindings = Record<string, Array<abstract new () => object>>;
+
+/** A concrete model class the framework can instantiate. */
+export type ModelClass = new () => Model;
+
+/**
+ * Mof — the MOF model of a loaded class, initialized by the framework after the class code loads
+ * (spec/model-json.md R4/R5, Tron: "the framework carries the boilerplate"). Every class DECLARES only what it
+ * adds — `static get implements()`, `static get typeArguments()` — and never inspects its super; `Mof.of(ctor)`
+ * walks the prototype chain over the classes' OWN declarations and unions them: the cumulative `implements` set,
+ * the merged `typeArguments` (a later binding of the same template wins), and the `modelClass` — the type argument
+ * a class gives to a generic ANCESTOR (`{ UcpComponent: [FileModel] }`, `{ M3Element: [ClassModel] }`; a binding of
+ * an interface such as `Container` is not a model) — which `UcpUnit.init(json)` reads to build the right model. Computed
+ * once per class and cached; nothing here reaches the catalog or a store (self-description of loaded code only).
+ */
+export class Mof {
+  private static readonly cache: WeakMap<object, Mof> = new WeakMap();
+  implements: Interfaces = [];
+  typeArguments: Bindings = {};
+  modelClass: ModelClass | undefined = undefined;
+
+  constructor() {}
+
+  /** The MOF model of a class — initialized on first ask, then the same object forever. */
+  static of(ctor: object): Mof {
+    const cached = Mof.cache.get(ctor);
+    if (cached !== undefined) return cached;
+    const mof = new Mof().initialize(ctor);
+    Mof.cache.set(ctor, mof);
+    return mof;
+  }
+
+  /** Walks the chain from its root to `ctor`, unioning each class's OWN declarations. */
+  initialize(ctor: object): this {
+    const chain = [ctor];
+    let c = Object.getPrototypeOf(ctor) as object;
+    while (c !== Function.prototype) {
+      chain.unshift(c);
+      c = Object.getPrototypeOf(c) as object;
+    }
+    const names = chain.map((x) => String(Reflect.get(x, 'name') ?? ''));
+    for (const [depth, x] of chain.entries()) {
+      const declared = (this.own(x, 'implements') ?? []) as Interfaces;
+      for (const i of declared) if (!this.implements.includes(i)) this.implements.push(i);
+      const bindings = (this.own(x, 'typeArguments') ?? {}) as Bindings;
+      for (const [template, args] of Object.entries(bindings)) {
+        this.typeArguments[template] = args;
+        if (names.slice(0, depth).includes(template)) this.modelClass = args[0] as ModelClass; // a binding of an ancestor: the model
+      }
+    }
+    return this;
+  }
+
+  /** A class's OWN static getter value — never an inherited one, so nothing is counted twice. */
+  private own(c: object, key: string): unknown {
+    const descriptor = Object.getOwnPropertyDescriptor(c, key);
+    return descriptor?.get === undefined ? undefined : descriptor.get.call(c);
+  }
+}

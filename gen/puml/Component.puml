@@ -1,7 +1,7 @@
 @startuml
 ' Component — M1 interface 67f78c3d-5a14-4873-8d83-0ec891144c68
 interface Component extends Tree {
-  +{abstract} init(model: Model): this
+  +{abstract} init(json: Model | object): this
   +{abstract} isInitialized: boolean
 }
 @enduml

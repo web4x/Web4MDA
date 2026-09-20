@@ -15,11 +15,11 @@ export abstract class Folder extends File implements Container<File> {
   }
 
   static override get implements(): Array<typeof Interface> {
-    return [...new Set([...super.implements, Container])];
+    return [Container];
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { ...super.typeArguments, Container: [File] };
+    return { Container: [File] };
   }
 
   abstract get parent(): Tree | undefined;

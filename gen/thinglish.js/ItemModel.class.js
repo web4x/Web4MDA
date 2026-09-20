@@ -12,7 +12,7 @@ export class ItemModel extends TypedModel {
 
   init(json) {
     super.init(json);
-    if (!('displayName' in json)) this.displayName = Defaults.displayNameOf(this.name);
+    if (!('displayName' in json) && this.displayName === '') this.displayName = Defaults.displayNameOf(this.name); // the class's own value stays
     return this;
   }
 }

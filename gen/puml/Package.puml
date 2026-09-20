@@ -3,6 +3,5 @@
 class Package extends UcpComponent implements Container {
   +constructor()
   +children: UcpComponent [0..n]
-  #defaultModel(): Model
 }
 @enduml

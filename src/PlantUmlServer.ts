@@ -1,4 +1,3 @@
-import { Model } from './Model.js';
 import { PlantUmlServerModel } from './PlantUmlServerModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
@@ -7,15 +6,19 @@ import { UcpComponent } from './UcpComponent.js';
  * Owns the PlantUML text encoding (raw deflate + PlantUML's own base64 alphabet) and the HTTP call.
  * Environment-agnostic (TextEncoder, CompressionStream, fetch): the same class runs in Node 22 and in a browser.
  */
-export class PlantUmlServer extends UcpComponent {
+export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
   private alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
 
   constructor() {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [PlantUmlServerModel] };
+  }
+
   get url(): string {
-    return this.model instanceof PlantUmlServerModel ? this.model.url : '';
+    return this.model.url ?? '';
   }
 
   /** PlantUML's URL encoding of a diagram source. */
@@ -58,9 +61,5 @@ export class PlantUmlServer extends UcpComponent {
 
   private char(n: number): string {
     return this.alphabet.charAt(n & 0x3f);
-  }
-
-  protected override defaultModel(): Model {
-    return new PlantUmlServerModel();
   }
 }

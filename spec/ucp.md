@@ -14,7 +14,9 @@ UCP is the composition law of Web4MDA: what a thing IS at each grain. Every UCP 
 - `Model extends Unit` (`src/Model.ts`): every model is a unit. `TypedModel` is where the uuid is minted (`crypto.randomUUID()` at birth, D1); every `XModel` inherits it. The catalog gate walks every class model and every attribute / method / relationship / import model inside it and asserts a v4 uuid on each.
 - **The empty model.** Radical-oop §3 keeps its law — before `init()` an object holds the empty JSON `{}` and the gate checks it — but `{}` has no uuid, so it is *not* a unit. It is typed `Partial<Model>`: *a model with nothing yet*. `UcpComponent.model`, `init(model: Partial<Model>)`, `defaultModel(): Partial<Model>` carry that type; a concrete `defaultModel()` returns a real `Model`. This is the one place where "not yet a unit" is representable — deliberately, at the boundary, never inside a unit.
 
-### The U as a base class — `UcpUnit`
+### The U as a base class — `UcpUnit<M>`
+
+*(2026-09-21: `UcpUnit<M extends Model = Model>` / `UcpComponent<M>` — the model class is a type parameter for typed init and a declared runtime binding for the framework; see thinglish.md convention 8 and spec/model-json.md R1–R5.)*
 
 *(2026-09-17, later the same day: with File a complete component, `UcpUnit` has `UcpComponent` as its only subclass. It stays — the unit machinery and the component behaviour are different things, and the layering is what let File move up without duplicating anything. Collapsing it is a one-line design call for Tron if he prefers.)*
 

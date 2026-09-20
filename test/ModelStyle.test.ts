@@ -31,13 +31,19 @@ class StyleRule {
   constructor() {}
   violations(source: string): string[] {
     const out: string[] = [];
+    source = this.code(source);
     for (const m of source.matchAll(/const (\w+) = (?:new \w+Model\(\)|super\.defaultModel\(\));\n((?:\s*\1\.\w+ = .*\n)+)/g)) out.push(m[0].split('\n')[0] ?? '');
     for (const m of source.matchAll(/Object\.assign\((\w+), /g)) if (m[1] !== 'this') out.push(m[0]); // Object.assign(this, json) IS the init mechanism
     return out;
   }
   /** A prettified init literal: `.init({` opens a line and every attribute sits on its own line. */
   blobs(source: string): string[] {
-    return [...source.matchAll(/\.init\(\{ [^\n]*\}\)/g)].map((m) => m[0]);
+    return [...this.code(source).matchAll(/\.init\(\{ [^\n]*\}\)/g)].map((m) => m[0]);
+  }
+
+  /** The code without its comments — a doc example is not a construction site. */
+  private code(source: string): string {
+    return source.replace(/\/\*\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   }
 }
 
@@ -80,7 +86,8 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     expect(item).toContain('displayName = Defaults.displayNameOf(this.name);');
     const f = new FileModel().init({ name: 'readme.md', path: 'sample/readme.md' });
     expect([f.displayName, f.icon, f.badge, f.description]).toEqual(['readme.md', Defaults.icon, Defaults.badge, Defaults.description]);
-    expect(new Web4MDAModel().init({ name: 'Web4MDAModel', version: '1' }).displayName).toBe('Web4 MDA Model');
+    expect(new Web4MDAModel().init({ name: 'Web4MDAModel', version: '1' }).displayName).toBe('Web4 MDA'); // a class's own override wins over the derived default
+    expect(new FileModel().init({ name: 'GoogleMapModel', path: 'x' }).displayName).toBe('Google Map Model');
     expect(Defaults.displayNameOf('GoogleMapModel')).toBe('Google Map Model');
     const before = Defaults.icon;
     Object.defineProperty(Defaults, 'icon', { get: () => 'symbol-changed', configurable: true });

@@ -5,6 +5,5 @@ class Web4MDA extends UcpComponent {
   +describe(): string
   +sample(): DefaultFolder
   +{static} start(argv: readonly string[], entry: string): boolean
-  #defaultModel(): Model
 }
 @enduml

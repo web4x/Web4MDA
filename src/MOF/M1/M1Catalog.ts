@@ -22,9 +22,13 @@ import { UcpComponent } from '../../UcpComponent.js';
  * The catalog owns the knowledge "which M1 classes exist and what they look like";
  * the M2 classes create them from it. Gated against the files on disk in M1Catalog.test.ts.
  */
-export class M1Catalog extends UcpComponent {
+export class M1Catalog extends UcpComponent<ClassModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
   }
 
   /** The languages every M1 class is generated in. */
@@ -59,9 +63,8 @@ export class M1Catalog extends UcpComponent {
   }
 
   /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
-  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
-    const main = argv[1];
-    if (main === undefined || new URL(main, 'file:///').href !== entry) return false;
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
     void new M1Catalog()
       .init()
       .generate()
@@ -83,6 +86,7 @@ export class M1Catalog extends UcpComponent {
       this.componentClass(),
       this.viewClass(),
       this.defaultsClass(),
+      this.mofClass(),
       this.ucpUnitClass(),
       this.fileClass(),
       this.folderClass(),
@@ -481,7 +485,7 @@ export class M1Catalog extends UcpComponent {
           returnType: 'this',
           body: [
             'super.init(json);',
-            "if (!('displayName' in json)) this.displayName = Defaults.displayNameOf(this.name);",
+            "if (!('displayName' in json) && this.displayName === '') this.displayName = Defaults.displayNameOf(this.name); // the class's own value stays",
             'return this;',
           ],
           visibility: 'public',
@@ -602,10 +606,11 @@ export class M1Catalog extends UcpComponent {
           name: 'init',
           parameters: [
             new ParameterModel().init({
-              uuid: 'ae22d814-2683-4d06-9559-9bb8db851c0a',
-              name: 'model',
-              type: 'Model',
+              uuid: 'b00642b3-2ab2-4e09-a586-00a3745c60ce',
+              name: 'json',
+              type: 'Model | object',
               defaultValue: '',
+              isOptional: true,
             }),
           ],
           returnType: 'this',
@@ -739,6 +744,158 @@ export class M1Catalog extends UcpComponent {
     });
   }
 
+  /** `src/Mof.ts` */
+  mofClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '457fee95-7e5c-4d8a-8396-461070215da4',
+      name: 'Mof',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: '08b99f7a-c9e4-4421-9d24-e9ccf4933c08',
+          name: 'Model',
+          from: './Model.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e',
+          name: 'cache',
+          type: 'WeakMap<object, Mof>',
+          visibility: 'private',
+          initializer: 'new WeakMap()',
+          isStatic: true,
+          isReadonly: true,
+        }),
+        new AttributeModel().init({
+          uuid: '517f0a0e-40b1-41e1-a55d-2f9cd02a7317',
+          name: 'implements',
+          type: 'Interfaces',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'bf5e3174-bf36-47eb-9682-913d5079b7e7',
+          name: 'typeArguments',
+          type: 'Bindings',
+          visibility: 'public',
+          initializer: '{}',
+        }),
+        new AttributeModel().init({
+          uuid: 'dbd25e6d-cb94-4e8d-ad09-f25a43576f22',
+          name: 'modelClass',
+          type: 'ModelClass | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'dbf302a4-4132-4d61-b213-b53782db5415',
+          name: 'of',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '77d7358a-90b4-4bd0-b1f5-455562c02479',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Mof',
+          body: [
+            'const cached = Mof.cache.get(ctor);',
+            'if (cached !== undefined) return cached;',
+            'const mof = new Mof().initialize(ctor);',
+            'Mof.cache.set(ctor, mof);',
+            'return mof;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c1df8880-8b32-45f9-b33f-dd48cb8d3be4',
+          name: 'initialize',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '81467c63-f182-484f-8df6-d0d872fabf49',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'const chain = [ctor];',
+            'let c = Object.getPrototypeOf(ctor) as object;',
+            'while (c !== Function.prototype) {',
+            '  chain.unshift(c);',
+            '  c = Object.getPrototypeOf(c) as object;',
+            '}',
+            "const names = chain.map((x) => String(Reflect.get(x, 'name') ?? ''));",
+            'for (const [depth, x] of chain.entries()) {',
+            "  const declared = (this.own(x, 'implements') ?? []) as Interfaces;",
+            '  for (const i of declared) if (!this.implements.includes(i)) this.implements.push(i);',
+            "  const bindings = (this.own(x, 'typeArguments') ?? {}) as Bindings;",
+            '  for (const [template, args] of Object.entries(bindings)) {',
+            '    this.typeArguments[template] = args;',
+            '    if (names.slice(0, depth).includes(template)) this.modelClass = args[0] as ModelClass; // a binding of an ancestor: the model',
+            '  }',
+            '}',
+            'return this;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '04fb776e-8982-4eff-9f31-385fc941ec7e',
+          name: 'own',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'b25c9b33-41f1-4606-ae52-529e8149ac90',
+              name: 'c',
+              type: 'object',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '6478c164-05d1-4d89-93d2-599949e0a88b',
+              name: 'key',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'unknown',
+          body: [
+            'const descriptor = Object.getOwnPropertyDescriptor(c, key);',
+            'return descriptor?.get === undefined ? undefined : descriptor.get.call(c);',
+          ],
+          visibility: 'private',
+        }),
+      ],
+      typeAliases: [
+        new TypeAliasModel().init({
+          uuid: '21819680-b73a-4c25-9295-26a477e39956',
+          name: 'Interfaces',
+          definition: 'Array<typeof Interface>',
+        }),
+        new TypeAliasModel().init({
+          uuid: 'a02a43da-b148-4ba9-b582-2b05a1b18fd7',
+          name: 'Bindings',
+          definition: 'Record<string, Array<abstract new () => object>>',
+        }),
+        new TypeAliasModel().init({
+          uuid: '1decb069-e938-448e-ac72-0ee6785dd5d4',
+          name: 'ModelClass',
+          definition: 'new () => Model',
+        }),
+      ],
+    });
+  }
+
   /** `src/UcpUnit.ts` */
   ucpUnitClass(): ClassModel {
     return new ClassModel().init({
@@ -747,16 +904,28 @@ export class M1Catalog extends UcpComponent {
       level: 'M1',
       language: '',
       isAbstract: true,
+      typeParameters: ['M extends Model = Model'],
       imports: [
-        new ImportModel().init({
-          uuid: '4890911a-e764-49cc-939b-52405cfcfe52',
-          name: 'Interface',
-          from: './Interface.js',
-        }),
         new ImportModel().init({
           uuid: '88a2018d-1cd7-40a0-8bf4-1cba11b6728d',
           name: 'Model',
           from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'b5bf5e8a-d092-4fd8-886b-b4d988758b1d',
+          name: 'Init',
+          from: './Model.js',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '27947869-9d51-487c-9d49-f42ceb6e4cba',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: 'd42a0c51-ddf9-4d11-aec4-95b1e3a7ab9b',
+          name: 'Mof',
+          from: './Mof.js',
         }),
         new ImportModel().init({
           uuid: '27954ea5-ac74-47fc-83eb-be2b2a74b42c',
@@ -769,7 +938,7 @@ export class M1Catalog extends UcpComponent {
         new AttributeModel().init({
           uuid: '56e58cee-d0ec-4cfa-a5ec-592819e31cea',
           name: 'model',
-          type: 'Partial<Model>',
+          type: 'Partial<M>',
           visibility: 'protected',
           initializer: '{}',
         }),
@@ -794,19 +963,58 @@ export class M1Catalog extends UcpComponent {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '196869ab-bd28-492c-9298-b64b796d0f70',
+          name: 'mof',
+          returnType: 'Mof',
+          body: [
+            'return Mof.of(this);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '8aadb746-7aec-4582-bbfb-3d6240490d7c',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'ddb51365-1c6b-4eca-9277-1a94893d3d03',
+              name: 'argv',
+              type: 'readonly string[]',
+              defaultValue: 'globalThis.process?.argv ?? []',
+            }),
+            new ParameterModel().init({
+              uuid: '0a5df380-919c-4c37-ae61-64f960e19fad',
+              name: 'entry',
+              type: 'string',
+              defaultValue: "''",
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'Mof.of(this);',
+            'const main = argv[1];',
+            "return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
           uuid: '5fcbeb71-ab9b-4e27-9aea-c8cc22a75937',
           name: 'init',
           parameters: [
             new ParameterModel().init({
-              uuid: 'e7f475ba-409b-4c14-af06-79855aa3c57e',
-              name: 'model',
-              type: 'Partial<Model>',
-              defaultValue: 'this.defaultModel()',
+              uuid: 'fe39f12e-0679-4a71-ba3c-179fe48c2fdb',
+              name: 'json',
+              type: 'Init<M> | M',
+              defaultValue: '',
+              isOptional: true,
             }),
           ],
           returnType: 'this',
           body: [
-            'this.model = model;',
+            'if (json instanceof Model) this.model = json;',
+            'else this.model = this.build(json);',
             'this.initialized = true;',
             'return this;',
           ],
@@ -835,7 +1043,7 @@ export class M1Catalog extends UcpComponent {
         new MethodModel().init({
           uuid: '3e04ae00-762c-4f68-b3c8-be881addd50e',
           name: 'unit',
-          returnType: 'Partial<Model>',
+          returnType: 'Partial<M>',
           body: [
             'return this.model;',
           ],
@@ -843,13 +1051,35 @@ export class M1Catalog extends UcpComponent {
           isGetter: true,
         }),
         new MethodModel().init({
-          uuid: 'a19059e2-43cd-44b8-ac7e-67d3ccb51ab1',
-          name: 'defaultModel',
-          returnType: 'Partial<Model>',
+          uuid: '35bb0554-dff9-4fe4-89f4-d05aca7c87e6',
+          name: 'defaults',
+          returnType: 'Init<M>',
           body: [
-            'return {};',
+            'return {} as Init<M>;',
           ],
           visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'c8416d4c-b9b8-4db7-bce1-ded04b5151ce',
+          name: 'build',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6f5c436c-1017-49ba-8bf6-eff4c992c4a8',
+              name: 'json',
+              type: 'Init<M> | undefined',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Partial<M>',
+          body: [
+            'const modelClass = Mof.of(this.constructor).modelClass;',
+            'if (modelClass === undefined) {',
+            '  if (json === undefined) return {};',
+            '  throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] }) — init(json) cannot guess`);',
+            '}',
+            'return new modelClass().init((json ?? this.defaults()) as Init<Model>) as M;',
+          ],
+          visibility: 'private',
         }),
       ],
       relationships: [
@@ -991,7 +1221,8 @@ export class M1Catalog extends UcpComponent {
       level: 'M1',
       language: '',
       isAbstract: true,
-      typeArguments: { Container: ['File'] },
+      typeParameters: ['M extends Model = Model'],
+      typeArguments: { Container: ['File'], UcpUnit: ['M'] },
       imports: [
         new ImportModel().init({
           uuid: 'ed506da1-5cfe-49ae-9652-2bac2e8af47c',
@@ -1031,6 +1262,11 @@ export class M1Catalog extends UcpComponent {
           uuid: 'eed4f0c1-3c0c-474d-9237-ad3246625d80',
           name: 'ItemModel',
           from: './ItemModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '88cd004a-1032-4afb-9a94-fd307f77ffc1',
+          name: 'Model',
+          from: './Model.js',
         }),
         new ImportModel().init({
           uuid: '2532cc3c-3c83-4d5f-a1a8-92917c39a202',
@@ -1228,6 +1464,20 @@ export class M1Catalog extends UcpComponent {
         new AttributeModel().init({
           uuid: 'd1081027-3976-40a2-a8b7-c480a2a28636',
           name: 'isOverride',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: 'f697ac49-0e68-47d4-bff7-e57a2dd9ae62',
+          name: 'isStatic',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '4175546d-4a80-46e0-b4ea-543d1eaa6394',
+          name: 'isReadonly',
           type: '',
           visibility: 'public',
           initializer: 'false',
@@ -1782,6 +2032,7 @@ export class M1Catalog extends UcpComponent {
       name: 'DefaultFile',
       level: 'M1',
       language: '',
+      typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
         new ImportModel().init({
           uuid: 'c70620b9-16cc-4020-a680-ba4d762c2502',
@@ -1800,26 +2051,9 @@ export class M1Catalog extends UcpComponent {
           from: './Interface.js',
         }),
         new ImportModel().init({
-          uuid: '5b8eb59f-6cb5-4130-92ac-79c20856ae60',
-          name: 'Model',
-          from: './Model.js',
-        }),
-        new ImportModel().init({
           uuid: 'f7932d85-a217-4cc4-8619-cf90ea56a0c3',
           name: 'UcpComponent',
           from: './UcpComponent.js',
-        }),
-      ],
-      methods: [
-        new MethodModel().init({
-          uuid: '4f2383d4-81e5-4148-8131-a8e59aac07a3',
-          name: 'defaultModel',
-          returnType: 'Model',
-          body: [
-            'return new FileModel();',
-          ],
-          visibility: 'protected',
-          isOverride: true,
         }),
       ],
       relationships: [
@@ -1852,6 +2086,7 @@ export class M1Catalog extends UcpComponent {
       name: 'DefaultFolder',
       level: 'M1',
       language: '',
+      typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
         new ImportModel().init({
           uuid: 'e63da4e1-311b-4c7c-b5d7-093725935177',
@@ -1870,26 +2105,9 @@ export class M1Catalog extends UcpComponent {
           from: './Interface.js',
         }),
         new ImportModel().init({
-          uuid: '54b2b7c2-b229-4e61-b844-763cdeabdd05',
-          name: 'Model',
-          from: './Model.js',
-        }),
-        new ImportModel().init({
           uuid: 'e90cf07b-2f3e-44af-b917-3c0a4c2665de',
           name: 'UcpComponent',
           from: './UcpComponent.js',
-        }),
-      ],
-      methods: [
-        new MethodModel().init({
-          uuid: 'f15dd571-42bc-40b2-90bd-e1da870531b7',
-          name: 'defaultModel',
-          returnType: 'Model',
-          body: [
-            'return new FileModel();',
-          ],
-          visibility: 'protected',
-          isOverride: true,
         }),
       ],
       relationships: [
@@ -1950,7 +2168,7 @@ export class M1Catalog extends UcpComponent {
       name: 'Package',
       level: 'M1',
       language: '',
-      typeArguments: { Container: ['UcpComponent'] },
+      typeArguments: { UcpComponent: ['PackageModel'], Container: ['UcpComponent'] },
       imports: [
         new ImportModel().init({
           uuid: 'ffc24ec1-50be-40c0-875a-fa26a665e7e9',
@@ -1964,11 +2182,6 @@ export class M1Catalog extends UcpComponent {
           from: './Interface.js',
         }),
         new ImportModel().init({
-          uuid: '79e4bebd-25eb-43b1-9c02-79e38f8e0c01',
-          name: 'Model',
-          from: './Model.js',
-        }),
-        new ImportModel().init({
           uuid: 'd5ed593a-95cb-48f2-a845-e224c8f13cad',
           name: 'PackageModel',
           from: './PackageModel.js',
@@ -1977,18 +2190,6 @@ export class M1Catalog extends UcpComponent {
           uuid: '970e87aa-7a7e-4a52-a523-cd094afb4e0a',
           name: 'UcpComponent',
           from: './UcpComponent.js',
-        }),
-      ],
-      methods: [
-        new MethodModel().init({
-          uuid: '6aba4326-30c4-4f7d-9272-81258de95fa4',
-          name: 'defaultModel',
-          returnType: 'Model',
-          body: [
-            'return new PackageModel();',
-          ],
-          visibility: 'protected',
-          isOverride: true,
         }),
       ],
       relationships: [
@@ -2067,12 +2268,8 @@ export class M1Catalog extends UcpComponent {
       name: 'PlantUmlServer',
       level: 'M1',
       language: '',
+      typeArguments: { UcpComponent: ['PlantUmlServerModel'] },
       imports: [
-        new ImportModel().init({
-          uuid: '12b9cb52-6276-4cfe-b3c3-7565fda11c40',
-          name: 'Model',
-          from: './Model.js',
-        }),
         new ImportModel().init({
           uuid: 'a36a031a-6100-41d9-9f2a-eb2161868d99',
           name: 'PlantUmlServerModel',
@@ -2099,7 +2296,7 @@ export class M1Catalog extends UcpComponent {
           name: 'url',
           returnType: 'string',
           body: [
-            "return this.model instanceof PlantUmlServerModel ? this.model.url : '';",
+            "return this.model.url ?? '';",
           ],
           visibility: 'public',
           isGetter: true,
@@ -2218,16 +2415,6 @@ export class M1Catalog extends UcpComponent {
             'return this.alphabet.charAt(n & 0x3f);',
           ],
           visibility: 'private',
-        }),
-        new MethodModel().init({
-          uuid: 'e703245d-e648-46b1-b3e6-7d54963682d7',
-          name: 'defaultModel',
-          returnType: 'Model',
-          body: [
-            'return new PlantUmlServerModel();',
-          ],
-          visibility: 'protected',
-          isOverride: true,
         }),
       ],
       relationships: [
@@ -2376,6 +2563,7 @@ export class M1Catalog extends UcpComponent {
       level: 'M1',
       language: '',
       isEntry: true,
+      typeArguments: { UcpComponent: ['Web4MDAModel'] },
       imports: [
         new ImportModel().init({
           uuid: '14dc4483-45cd-49ce-bc19-de7363f242e5',
@@ -2386,16 +2574,6 @@ export class M1Catalog extends UcpComponent {
           uuid: 'e58e96ab-dd8f-482c-8ea8-264dfb74a7b8',
           name: 'DefaultFolder',
           from: './DefaultFolder.js',
-        }),
-        new ImportModel().init({
-          uuid: '40bb58a7-a316-47e6-8c92-8cb08029b6cc',
-          name: 'FileModel',
-          from: './FileModel.js',
-        }),
-        new ImportModel().init({
-          uuid: '37af1478-3378-482f-b920-a1367e1d2765',
-          name: 'Model',
-          from: './Model.js',
         }),
         new ImportModel().init({
           uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
@@ -2414,8 +2592,8 @@ export class M1Catalog extends UcpComponent {
           name: 'describe',
           returnType: 'string',
           body: [
-            "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
-            'return `${this.name} v${this.model.version}`;',
+            "if (!this.isInitialized) return 'Web4MDA (uninitialized)';",
+            "return `${this.name} v${this.model.version ?? ''}`;",
           ],
           visibility: 'public',
         }),
@@ -2424,21 +2602,17 @@ export class M1Catalog extends UcpComponent {
           name: 'sample',
           returnType: 'DefaultFolder',
           body: [
-            'const folder = new DefaultFolder().init(',
-            '  new FileModel().init({',
-            "    uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',",
-            "    name: 'sample',",
-            "    path: 'sample',",
-            '  }),',
-            ');',
+            'const folder = new DefaultFolder().init({',
+            "  uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',",
+            "  name: 'sample',",
+            "  path: 'sample',",
+            '});',
             'folder.children.push(',
-            '  new DefaultFile().init(',
-            '    new FileModel().init({',
-            "      uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',",
-            "      name: 'readme.md',",
-            "      path: 'sample/readme.md',",
-            '    }),',
-            '  ),',
+            '  new DefaultFile().init({',
+            "    uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',",
+            "    name: 'readme.md',",
+            "    path: 'sample/readme.md',",
+            '  }),',
             ');',
             'return folder;',
           ],
@@ -2463,22 +2637,12 @@ export class M1Catalog extends UcpComponent {
           ],
           returnType: 'boolean',
           body: [
-            'const main = argv[1];',
-            "if (main === undefined || new URL(main, 'file:///').href !== entry) return false;",
+            'if (!super.start(argv, entry)) return false;',
             'console.log(new Web4MDA().init().describe());',
             'return true;',
           ],
           visibility: 'public',
           isStatic: true,
-        }),
-        new MethodModel().init({
-          uuid: '5abd4185-73df-4cab-9ea6-6c17fde13412',
-          name: 'defaultModel',
-          returnType: 'Model',
-          body: [
-            'return new Web4MDAModel();',
-          ],
-          visibility: 'protected',
           isOverride: true,
         }),
       ],

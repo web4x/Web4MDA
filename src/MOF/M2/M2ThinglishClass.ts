@@ -1,4 +1,5 @@
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import { ImportModel } from '../../ImportModel.js';
 import { MethodModel } from '../../MethodModel.js';
 import { M2AbstractRelationship } from './M2AbstractRelationship.js';
@@ -49,11 +50,11 @@ export class M2ThinglishClass extends M2ES2020Class {
     return [`  ${this.signature(m)} {`, `    throw new Error('${c.name}.${m.name}: interface member');`, '  }'];
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2ThinglishClass',
       language: 'Thinglish',
-    });
+    };
   }
 }

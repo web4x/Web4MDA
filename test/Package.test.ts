@@ -39,8 +39,10 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(Object.getPrototypeOf(Component)).toBe(Tree);
     expect(Component.typeArguments).toEqual({}); // inherited from the Interface root: no binding of its own
     expect(Container.typeParameters).toEqual(['T']);
-    expect(UcpComponent.implements).toEqual([Unit, Displayable, Component, Folder]);
+    expect(UcpComponent.implements).toEqual([Displayable, Component, Folder]); // own additions (declarative, R4)
+    expect(UcpComponent.mof.implements).toEqual([Unit, Displayable, Component, Folder]); // the framework's union
     expect(UcpComponent.typeArguments).toEqual({ Container: [File] });
+    expect(UcpComponent.mof.typeArguments).toEqual({ Container: [File] });
     expect(Object.getPrototypeOf(UcpComponent)).toBe(UcpUnit);
     expect(UcpUnit.implements).toEqual([Unit]);
     const mda = new Web4MDA();
@@ -74,7 +76,7 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
   });
 
   it('P: a package is the COMPONENT container — a component whose children are components (Container<UcpComponent>)', () => {
-    expect(Package.typeArguments).toEqual({ Container: [UcpComponent] });
+    expect(Package.typeArguments).toEqual({ UcpComponent: [PackageModel], Container: [UcpComponent] });
     const pkg = new Package().init();
     expect(pkg).toBeInstanceOf(UcpComponent);
     const a = new Web4MDA().init();
@@ -85,7 +87,8 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     const bound = Package.typeArguments['Container']?.[0];
     expect(bound).toBe(UcpComponent);
     expect(pkg.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
-    expect(Package.implements).toEqual([Unit, Displayable, Component, Folder, Container]);
+    expect(Package.implements).toEqual([Container]);
+    expect(Package.mof.implements).toEqual([Unit, Displayable, Component, Folder, Container]);
     expect(a.children).toEqual([]);
   });
 

@@ -15,8 +15,8 @@ export class M2TypescriptAttribute extends M2AbstractAttribute {
   override toSource(): string {
     const a = this.attribute;
     const visibility = a.visibility === 'public' ? '' : `${a.visibility} `;
-    const override = a.isOverride ? 'override ' : '';
+    const modifiers = `${a.isStatic ? 'static ' : ''}${a.isReadonly ? 'readonly ' : ''}${a.isOverride ? 'override ' : ''}`;
     const type = a.type === '' ? '' : `: ${a.type}`;
-    return `${visibility}${override}${a.name}${type} = ${a.initializer};`;
+    return `${visibility}${modifiers}${a.name}${type} = ${a.initializer};`;
   }
 }

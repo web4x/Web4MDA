@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { Model } from '../../Model.js';
+import type { Init } from '../../Model.js';
 import { ClassModel } from '../../ClassModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 import type { M2ES2020Class } from '../M2/M2ES2020Class.js';
@@ -8,14 +8,18 @@ import type { M2ES2020Class } from '../M2/M2ES2020Class.js';
  * M1 — a concrete class of this repository, as an object.
  * Created by an M2 class (its metaclass), which owns the language it is rendered in.
  */
-export class M1Class extends UcpComponent {
+export class M1Class extends UcpComponent<ClassModel> {
   private metaclass: M2ES2020Class | undefined = undefined;
 
   constructor() {
     super();
   }
 
-  override init(model: Partial<Model> = new ClassModel(), metaclass?: M2ES2020Class): this {
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  override init(model?: Init<ClassModel> | ClassModel, metaclass?: M2ES2020Class): this {
     super.init(model);
     this.metaclass = metaclass;
     return this;

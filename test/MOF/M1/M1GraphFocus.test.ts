@@ -88,7 +88,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
   it('is failable: a dropped EXTENDS edge with the node KEPT no longer renders (seed -> RED)', () => {
     const seeded = M1Graph.interfacesOfWeb4MDA();
     const web4mda = seeded.classes.find((c) => c.name === 'Web4MDA');
-    expect(web4mda?.superclass).toBe('UcpComponent'); // ground truth
+    expect(web4mda?.superclass).toBe('UcpComponent<Web4MDAModel>'); // ground truth
     if (web4mda !== undefined) web4mda.relationships = web4mda.relationships.filter((r) => r.kind !== 'generalization'); // drop the generalization (extends edge), keep the node
     expect(seeded.edges.map((e) => e.name)).not.toContain('Web4MDA extends UcpComponent');
     expect(seeded.toSource()).toContain('class Web4MDA'); // node still present

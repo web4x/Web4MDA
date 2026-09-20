@@ -1,16 +1,21 @@
-import { Interface } from './Interface.js';
 import { Model } from './Model.js';
+import type { Init } from './Model.js';
+import { Interface } from './Interface.js';
+import { Mof } from './Mof.js';
 import { Unit } from './Unit.js';
 
 /**
  * UcpUnit — the U of UCP as a base class: a thing that HAS a model and is therefore a Unit (its uuid is its
  * model's). Owns the radical-oop §3 machinery ONCE for every class with a model: `model` is `{}` until `init()`
- * (typed `Partial<Model>` — a model with nothing yet), `init()` returns this, `isInitialized`. Nothing more:
- * no display, no tree, no children — a plain File is a UcpUnit and is NOT a component (spec/ucp.md).
- * UcpComponent extends it and adds Displayable + Component.
+ * (typed `Partial<M>` — a model with nothing yet), `init()` returns this, `isInitialized`.
+ *
+ * spec/model-json.md (Tron): the framework carries the boilerplate. `init(json)` takes the plain JSON of the
+ * model (typed `Init<M>`), asks the MOF model of this class (`Mof.of`, initialized after the class code loaded)
+ * for the correct model class — the chain's `UcpUnit`/`UcpComponent` binding — builds it, inits it, assigns it.
+ * A subclass declares `extends UcpComponent<XModel>` + `typeArguments { UcpComponent: [XModel] }` and nothing else.
  */
-export abstract class UcpUnit implements Unit {
-  protected model: Partial<Model> = {};
+export abstract class UcpUnit<M extends Model = Model> implements Unit {
+  protected model: Partial<M> = {};
   private initialized = false;
 
   constructor() {}
@@ -19,12 +24,39 @@ export abstract class UcpUnit implements Unit {
     return [Unit];
   }
 
+  /** The template: `M` — the class of this unit's model. */
+  static get typeParameters(): string[] {
+    return ['M'];
+  }
+
+  /** A root binds nothing: declared so that every descendant's binding is an `override` (the generator's rule). */
   static get typeArguments(): Record<string, Array<abstract new () => object>> {
     return {};
   }
 
-  init(model: Partial<Model> = this.defaultModel()): this {
-    this.model = model;
+  /** The MOF model of this class — initialized by the framework after the class code loaded (R5). */
+  static get mof(): Mof {
+    return Mof.of(this);
+  }
+
+  /**
+   * The process constructor of a class (radical-oop §4): initializes the MOF model of this class once its code is
+   * loaded (R5) and answers whether this class's module is the entry point — a script class overrides, delegates
+   * here first, and runs its work only when the answer is true. Every class file ends with `X.start();`.
+   */
+  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = ''): boolean {
+    Mof.of(this);
+    const main = argv[1];
+    return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;
+  }
+
+  /**
+   * The plain JSON, or a ready model; nothing → this class's `defaults()`. The model class comes from the MOF,
+   * never from the caller. A class that declares no model keeps the empty model `{}` when given nothing.
+   */
+  init(json?: Init<M> | M): this {
+    if (json instanceof Model) this.model = json;
+    else this.model = this.build(json);
     this.initialized = true;
     return this;
   }
@@ -39,11 +71,22 @@ export abstract class UcpUnit implements Unit {
   }
 
   /** The unit as data: the model, read-only — what an object diagram or a store sees of this thing. */
-  get unit(): Partial<Model> {
+  get unit(): Partial<M> {
     return this.model;
   }
 
-  protected defaultModel(): Partial<Model> {
-    return {};
+  /** What `init()` fills in when called without a JSON: the class's own pre-filled values, if any. */
+  protected defaults(): Init<M> {
+    return {} as Init<M>;
+  }
+
+  /** The framework's boilerplate: the MOF's model class for this class, instantiated and initialized with the JSON (or the defaults). */
+  private build(json: Init<M> | undefined): Partial<M> {
+    const modelClass = Mof.of(this.constructor).modelClass;
+    if (modelClass === undefined) {
+      if (json === undefined) return {};
+      throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] }) — init(json) cannot guess`);
+    }
+    return new modelClass().init((json ?? this.defaults()) as Init<Model>) as M;
   }
 }

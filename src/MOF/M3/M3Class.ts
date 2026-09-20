@@ -1,6 +1,7 @@
 import { ClassModel } from '../../ClassModel.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
 import { M3Attribute } from './M3Attribute.js';
+import type { Init } from '../../Model.js';
 import { M3Element } from './M3Element.js';
 import { M3Method } from './M3Method.js';
 import { M3Relationship } from './M3Relationship.js';
@@ -10,15 +11,15 @@ import { M3Relationship } from './M3Relationship.js';
  * (language-independent and per language), which create themselves through `instantiate`.
  * A class CONTAINS attributes, methods and relationships — held as M3 relationships, not as bare arrays.
  */
-export class M3Class extends M3Element {
+export class M3Class extends M3Element<ClassModel> {
   private relationships: M3Relationship[] = [];
 
   constructor() {
     super();
   }
 
-  override init(model: ClassModel = this.defaultModel()): this {
-    super.init(model);
+  override init(json: Init<ClassModel> | ClassModel = this.defaults()): this {
+    super.init(json);
     this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init()), this.contains(new M3Relationship().init())];
     return this;
   }
@@ -41,11 +42,15 @@ export class M3Class extends M3Element {
     );
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { M3Element: [ClassModel] };
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
       name: 'M3Class',
       level: 'M3',
       language: '',
-    });
+    };
   }
 }

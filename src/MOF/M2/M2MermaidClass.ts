@@ -1,5 +1,6 @@
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
+import type { Init } from '../../Model.js';
 import { MethodModel } from '../../MethodModel.js';
 import { M2AbstractRelationship } from './M2AbstractRelationship.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
@@ -26,7 +27,7 @@ export class M2MermaidClass extends M2ES2020Class {
 
   override sourceOf(c: ClassModel): string {
     if (c.isInterface) return this.interfaceSource(c);
-    const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.join(', ')}~`} {`];
+    const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`];
     if (c.isAbstract) lines.push('    <<abstract>>');
     for (const a of c.attributes) lines.push(this.attributeLine(a));
     lines.push('    +constructor()');
@@ -48,12 +49,12 @@ export class M2MermaidClass extends M2ES2020Class {
     return lines.join('\n') + '\n';
   }
 
-  protected override defaultModel(): ClassModel {
-    return new ClassModel().init({
-      ...super.defaultModel().toJSON(),
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
       name: 'M2MermaidClass',
       language: 'Mermaid',
-    });
+    };
   }
 
   protected override attributeLine(a: AttributeModel): string {

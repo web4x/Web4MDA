@@ -22,19 +22,19 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   it('every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less', () => {
     const models = catalog.classes();
     expect(graph.classes.map((c) => c.name).sort()).toEqual(models.map((c) => c.name).sort());
-    expect(graph.classes.length).toBe(32);
+    expect(graph.classes.length).toBe(33);
     expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(models.filter((c) => c.superclass !== '').length);
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
     expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([29, 8]);
   });
 
   it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {
-    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'Interface', 'UcpUnit']);
+    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'Interface', 'Mof', 'UcpUnit']);
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual(['Container<File>']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.superclass).toBe('File');
     expect(graph.classes.find((c) => c.name === 'File')?.superclass).toBe('Unit');
-    expect(graph.classes.find((c) => c.name === 'DefaultFile')?.superclass).toBe('UcpComponent');
+    expect(graph.classes.find((c) => c.name === 'DefaultFile')?.superclass).toBe('UcpComponent<FileModel>');
     expect(graph.classes.find((c) => c.name === 'UcpComponent')?.interfaces).toEqual(['Displayable', 'Component', 'Folder']);
     expect(graph.classes.find((c) => c.name === 'Component')?.superclass).toBe('Tree');
     expect(graph.classes.find((c) => c.name === 'Package')?.interfaces).toEqual(['Container<UcpComponent>']);
@@ -125,7 +125,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   it('is failable: a dropped EXTENDS edge with the node KEPT no longer renders + drifts (seed -> RED)', () => {
     const pkg = graph.classes.find((c) => c.name === 'Package');
     expect(pkg).toBeDefined();
-    expect(pkg!.superclass).toBe('UcpComponent'); // ground truth: Package extends UcpComponent
+    expect(pkg!.superclass).toBe('UcpComponent<PackageModel>'); // ground truth: Package extends UcpComponent<PackageModel>
     const orig = pkg!.relationships;
     pkg!.relationships = orig.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization (EXTENDS edge) but KEEP the node
     const without = graph.toSource();
