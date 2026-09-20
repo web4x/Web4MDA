@@ -26,6 +26,34 @@
 - **`Json<M>` is a named type alias, not code.** TypeScript refuses an inline self-referential mapped type, so `Json<M>` is a module-level `type` alias in `Model.ts`. A type alias is *erased* at build — a name for a type, never runtime code — so it is **not** "code outside a class" in the radical-oop §2 sense (precedent already in the tree: `Instantiable<T>` in `M3Element`). oopExpert modelled type aliases as first-class (`TypeAliasModel`, `ClassModel.typeAliases`; the TS family renders them, the JS family drops them and strips the `as` casts) — thinglish.md convention 6, mof.md §10d. **A radical-oop §2 clarification that type aliases are allowed is Tron's doctrine call — surfaced, not self-applied.**
 - **The typed JSON is assigned to the MODEL** (Tron: "assign in init a plain json to a model"): `Model.init(json: Json<this>)`. A component's `init(model)` stays radical-oop §3 — a component takes its `Model`, and the `Model` was built from the typed JSON. A component-level typed `init(json)` would require generics on `UcpUnit` (every subclass's signature changes) — not built; available if Tron wants it.
 
+## Tron's rulings and refinements (2026-09-20)
+
+### Ruled — the component-level typed init is the TARGET; generics are POSTPONED
+
+> "while this [`new DefaultFile().init({ uuid, name, path, … })`] is where we want to go we need to postpone your generics decision."
+
+`Model.init(json: Json<this>)` (model-level) **stands** as today's mechanism. The one-step component-level typed init is the **declared target**, but the `UcpUnit<M extends Model>` generics propagation is **NOT built** and must not be introduced meanwhile — postponed until Tron opens it.
+
+### The GENERATOR must enforce the style, with prettified JSON
+
+> "currently none of your code uses init this way. the generator has to enforce this coding style but with a prettified json for human readability and reviewability."
+
+A mechanism nothing uses is not proven. Therefore:
+
+- **Enforce**: generated code constructs a model as `new XModel().init({ … })` — the typed-JSON init style — never attribute-by-attribute assignment.
+- **Prettified**: the emitted JSON is multi-line and indented, one attribute per line, with a stable key order — readable and reviewable in a diff, because **these JSONs become the scenario units**.
+- **AC5 (style enforced)**: generated model construction uses `init({ … })`; seed an attribute-assignment sequence where an `init` is possible → RED.
+- **AC6 (prettified)**: the emitted JSON is multi-line, indented, stable-ordered; a single-line blob → RED.
+
+### Centralized meaningful defaults, not empty fields
+
+> "additionally we need to centralize meaningful defaults for the attributes instead of empty fields."
+
+- Attribute defaults are **meaningful** and live in **ONE central place** — not `''` placeholders repeated per model class (`displayName = ''`, `icon = ''`, `badge = ''`, `description = ''`).
+- *Meaningful* = derived or sensible (e.g. `displayName` falling back to `name`, already `UcpComponent`'s behaviour; `icon` / `badge` / `description` carrying real defaults).
+- **AC7 (centralized)**: changing a default in the one central place changes every model that relies on it; no model class carries an empty-string placeholder where a central default applies; seed a second defaults site → RED.
+- The mechanism (defaults registry, base-model defaults, per-attribute-type defaults, and whether the prettified JSON omits attributes equal to their default) is **oopExpert's design**.
+
 ## Ownership
 
 - **Spec owner**: oopPO (Tron 2026-09-18). Keeps Tron's word as durable spec; PO is accountable for its faithfulness and completeness.
