@@ -133,4 +133,15 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (npm r
       scratch.drop();
     }
   }, 60000);
+
+  it('is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)', () => {
+    const scratch = new Scratch().init();
+    try {
+      // inject a non-zero exit between generate:oosh and generate:graph
+      scratch.edit('package.json', ' && npm run generate:graph', ' && node -e "process.exit(1)" && npm run generate:graph');
+      expect(() => new Pipeline().init(scratch.root).run()).toThrow(); // npm run generate exits non-zero -> RED
+    } finally {
+      scratch.drop();
+    }
+  });
 });
