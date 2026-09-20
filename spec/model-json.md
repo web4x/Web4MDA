@@ -54,6 +54,22 @@ A mechanism nothing uses is not proven. Therefore:
 - **AC7 (centralized)**: changing a default in the one central place changes every model that relies on it; no model class carries an empty-string placeholder where a central default applies; seed a second defaults site → RED.
 - The mechanism (defaults registry, base-model defaults, per-attribute-type defaults, and whether the prettified JSON omits attributes equal to their default) is **oopExpert's design**.
 
+## Refinements forced by AC5–AC7 (folded by the spec owner, 2026-09-20)
+
+**(a) Required-ness — `Init<M>` vs `Json<M>`.** AC1 ("a missing *required* attribute is `tsc` RED") and AC7 ("central defaults") collide if *every* key is required: a literal that must restate every default makes the central default dead. Resolution:
+
+- `Init<M>` (the init-literal type) makes **optional**: the centrally-defaulted keys (`uuid`, `displayName`, `icon`, `badge`, `description`) and every **boolean / array / record** attribute — `false` / `[]` / `{}` are a meaningful "none".
+- **String attributes stay REQUIRED** — a file without a `path`, a class without a `level`, is nonsense.
+- **AC1 (clarified, not weakened)**: an **unknown key** and a **wrong type** are RED for every attribute; a **missing REQUIRED (string) attribute** is RED. Omitting an optional/defaulted key is GREEN — that omission is exactly what lets the central default live, and is what makes the literals readable.
+
+**(b) Derived getters are not data.** `Json<M>` excludes derived getters (`ClassModel.superclass`, `ClassModel.interfaces`) — they are computed from the relationships, never stored attributes. Only data attributes are in the JSON.
+
+**(c) One sanctioned `init` override.** `ItemModel.init` is the **single** sanctioned override of the base pair — it derives `displayName` from `name` when omitted. **AC4 (adjusted)**: every `*Model` inherits the base `toJSON`/`init` except this one sanctioned override; a **second** override is RED.
+
+**(d) `import type` is modelled** — `ImportModel.isTypeOnly`: a type-only import is a modelled fact, not a string convention.
+
+**(e) A renderer must not print a central default** as if it were authored (the OOSH renderer no longer emits the default `description`).
+
 ## Ownership
 
 - **Spec owner**: oopPO (Tron 2026-09-18). Keeps Tron's word as durable spec; PO is accountable for its faithfulness and completeness.
