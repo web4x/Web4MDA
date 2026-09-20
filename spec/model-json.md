@@ -109,6 +109,19 @@ const folder = new DefaultFolder().init({ uuid: '5b1c2e0a-…', name: 'sample', 
 
 Tron postponed the `UcpUnit<M extends Model>` decision on 2026-09-20 *while naming* `new DefaultFile().init({ … })` as the target. **This directive makes that target current.** oopExpert must determine whether component-level typed init needs the generics propagation it costed earlier, or whether the MOF-initialized model (R5) supplies the type another way (an associated model type declared per component and read by the framework). Design lane is oopExpert's; if it forks, surface to the spec owner and Tron rules.
 
+### Resolved — the generics call and the mechanics (folded by the spec owner, 2026-09-21)
+
+**The generics call: OPT-IN WITH A DEFAULT, not propagation.** `UcpUnit<M extends Model = Model>` / `UcpComponent<M>`. A leaf that wants typed init writes `extends UcpComponent<FileModel>` (tsc: `Init<FileModel>`) **and** `static get typeArguments() { return { UcpComponent: [FileModel] }; }` (runtime) — the **same convention-5 pair already used for `Container<File>`**, no new concept. Classes that bind nothing compile unchanged (`M = Model`), so the propagation cost that forced the earlier postponement does not arise. The MOF-initialized model (R5) supplies the class at **runtime**; TypeScript still needs the type parameter for **AC8**'s compile-time check — **the two are one declaration in two dialects** (thinglish.ts keeps the generic, thinglish.js keeps the getter).
+
+- **(a) `start()` is ONE method** — MOF-model init **and** the entry-guard (Tron named `start`); scripts delegate via `super.start(argv, entry)`, which answers *am I the entry*. Not two mechanisms wearing one name.
+- **(b) The `modelClass` rule** — a class's model is **the binding it gives to a generic ANCESTOR** (`{ UcpComponent: [FileModel] }`, `{ M3Element: [ClassModel] }`). A `Container` binding is **not** a model.
+- **(c) No declared model** — `init()` keeps `{}` (tooling such as `RadicalOopGate`); `init(json)` **throws rather than guess**. Explicit failure beats a silent wrong model.
+- **(d) Modelling growth forced to keep reproduce green** — bounded generics, header-only forwards, optional parameters, and static/readonly attributes are now modelled: the generator must be able to express what the source needs, or reproduce goes RED.
+- **`defaultModel()` is gone**; `defaults(): Init<M>` pre-fills (super-delegating) where M2/M3 classes name themselves.
+- **Root declarations** — `Interface` and `UcpUnit` declare the roots (`[]` / `{}`) so the generator's override rule stays deterministic; the cumulative-set machinery lives in `Mof`, never in class bodies. AC10 ("no getter references `super.`") holds: the sole textual occurrence is the doc comment in `Interface.ts` explaining why the roots exist.
+
+**Guard honoured**: `Mof` describes **loaded classes only** — the catalog, the store and the folder population remain untouched and held.
+
 ## Ownership
 
 - **Spec owner**: oopPO (Tron 2026-09-18). Keeps Tron's word as durable spec; PO is accountable for its faithfulness and completeness.
