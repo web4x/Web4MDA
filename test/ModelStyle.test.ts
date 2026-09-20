@@ -109,3 +109,35 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     expect(new FileModel().init({ name: 'x', path: 'y' })).toBeInstanceOf(ItemModel);
   });
 });
+
+describe('spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation', () => {
+  const order = ['uuid', 'name', 'level', 'language', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'superclass', 'interfaces', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
+  const keysOf = (literal: string): string[] => [...literal.matchAll(/^ *(\w+): /gm)].map((m) => m[1] ?? '');
+  const uuidNameFirst = (keys: string[]): boolean => keys[0] === 'uuid' && keys[1] === 'name';
+  const declaredOrder = (keys: string[]): boolean => [...keys].sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(',') === keys.join(',');
+
+  it('is failable: uuid/name NOT first is caught (seed -> RED)', () => {
+    const good = keysOf('new ClassModel().init({\n  uuid: 1,\n  name: 2,\n  isAbstract: 3,\n})');
+    expect(uuidNameFirst(good)).toBe(true); // GREEN baseline
+    const bad = keysOf('new ClassModel().init({\n  name: 1,\n  uuid: 2,\n})'); // seed: name before uuid
+    expect(uuidNameFirst(bad)).toBe(false); // -> RED
+  });
+
+  it('is failable: attributes after methods (declared-order violation) is caught (seed -> RED)', () => {
+    expect(declaredOrder(['uuid', 'name', 'attributes', 'methods'])).toBe(true); // GREEN baseline
+    expect(declaredOrder(['uuid', 'name', 'methods', 'attributes'])).toBe(false); // seed: methods before attributes -> RED
+  });
+
+  it('the real catalog obeys both (positive, ground truth)', () => {
+    const catalog = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
+    let checked = 0;
+    for (const entry of catalog.matchAll(/return new ClassModel\(\)\.init\(\{\n((?:      \w+: .*\n|(?:      .*\n)*?)+?)    \}\);/g)) {
+      const keys = [...(entry[1] ?? '').matchAll(/^      (\w+): /gm)].map((m) => m[1] ?? '');
+      if (keys.length < 2) continue;
+      expect(uuidNameFirst(keys)).toBe(true);
+      expect(declaredOrder(keys)).toBe(true);
+      checked += 1;
+    }
+    expect(checked).toBeGreaterThanOrEqual(20); // the catalog is ~32 literals
+  });
+});
