@@ -70,6 +70,45 @@ A mechanism nothing uses is not proven. Therefore:
 
 **(e) A renderer must not print a central default** as if it were authored (the OOSH renderer no longer emits the default `description`).
 
+## Component initialization — the framework carries the boilerplate (Tron, 2026-09-21)
+
+> "its the UcpComponent that has to care for the initialization. DefaultFolder().init(json) is it and all other boilerplate has to be done by the init and super init. DefaultFile must be simple user centric code while ucpComponent init has to care for the boilerplate and the correct model from a mof perspective. so also implements does not have to have code to inspect the super implements but just adds the necessary while the model and the ucpComponent start method initialize the mof model after loading the class code."
+
+### The anti-pattern this removes
+
+```ts
+// NO — the caller builds the model and must know its class: boilerplate at the call site
+const folder = new DefaultFolder().init(
+  new FileModel().init({ uuid: '5b1c2e0a-…', name: 'sample', path: 'sample' }),
+);
+```
+
+### The target
+
+```ts
+// YES — the JSON goes straight to the component; the framework does the rest
+const folder = new DefaultFolder().init({ uuid: '5b1c2e0a-…', name: 'sample', path: 'sample' });
+```
+
+### Derived requirements
+
+- **R1 — the call site is user-centric.** A component is constructed as `new X().init(json)`. The caller never constructs a model and never names a model class.
+- **R2 — `UcpComponent.init` carries the boilerplate.** It determines the **correct model class from the MOF**, instantiates it, inits it with the JSON, and assigns it. A subclass's `init` does only what is its own and delegates the rest to `super.init`: boilerplate lives **once, in the chain**, never in the leaf.
+- **R3 — concrete components are simple.** `DefaultFile` / `DefaultFolder` carry user-centric code only — no model construction, no assignment plumbing.
+- **R4 — `implements` (and `typeArguments`) are DECLARATIVE, not computed.** A class returns **only what it adds** — `return [Displayable, Component]` — never `[...super.implements, …]`. No class inspects its super. The framework computes the cumulative set by walking the chain: the declaration states intent, the machinery does the union.
+- **R5 — `start()` initializes the MOF model after the class code loads.** `Model.start()` / `UcpComponent.start()` initialize the MOF model of a class once its code is loaded (radical-oop §4: `start()` is the process constructor). That initialized MOF model is what **R2 reads** to know the correct model class — the framework describes itself, and initialization follows from the description.
+
+### Acceptance criteria (each failable)
+
+- **AC8 — component-level typed init**: `new DefaultFolder().init({ … })` compiles and yields a component whose model is the right class, populated; the JSON is `tsc`-checked against that model (unknown key / wrong type → RED); seed the two-step call at a site → RED.
+- **AC9 — no boilerplate in the leaf**: `DefaultFile` / `DefaultFolder` contain no model construction or assignment plumbing; seed boilerplate into one → RED.
+- **AC10 — declarative implements**: no `implements` / `typeArguments` getter references `super.`; seed a `[...super.implements, …]` → RED. The cumulative set still resolves correctly — removing a class's own addition loses exactly that member → RED.
+- **AC11 — `start()` initialized the MOF model**: after a class's code is loaded its MOF model is initialized, and that is what `init` uses to pick the model class; seed a class whose MOF model was not initialized → RED (init must not guess).
+
+### Consequence — the generics question is REOPENED
+
+Tron postponed the `UcpUnit<M extends Model>` decision on 2026-09-20 *while naming* `new DefaultFile().init({ … })` as the target. **This directive makes that target current.** oopExpert must determine whether component-level typed init needs the generics propagation it costed earlier, or whether the MOF-initialized model (R5) supplies the type another way (an associated model type declared per component and read by the framework). Design lane is oopExpert's; if it forks, surface to the spec owner and Tron rules.
+
 ## Ownership
 
 - **Spec owner**: oopPO (Tron 2026-09-18). Keeps Tron's word as durable spec; PO is accountable for its faithfulness and completeness.
