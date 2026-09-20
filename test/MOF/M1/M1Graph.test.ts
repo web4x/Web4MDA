@@ -7,14 +7,14 @@ import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
-describe('M1Graph — the class graph of the MODEL, generated top-down into gen/puml/Web4MDA.puml (never from a source scan)', () => {
+describe('M1Graph — the class graph of the MODEL, generated top-down into gen/puml/Web4MDA-graph.puml (never from a source scan)', () => {
   const catalog = new M1Catalog().init();
   const graph = new M1Graph().init().fromModel(catalog);
   const puml = graph.toSource();
 
   it('has the radical-OOP shape, is named Web4MDA, and reads NO source: no fs reading, no parsing in the producer', () => {
     expect(new RadicalOopGate().init().check(M1Graph)).toEqual([]);
-    expect(graph.name).toBe('Web4MDA');
+    expect(graph.name).toBe('Web4MDA-graph');
     const producer = readFileSync('src/MOF/M1/M1Graph.ts', 'utf8');
     expect(producer).not.toMatch(/readFileSync|readdirSync|parseDeclaration/);
   });
@@ -69,13 +69,13 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     expect(puml).not.toMatch(/<\|-- \w+<T>/);
   });
 
-  it('the committed gen/puml/Web4MDA.puml IS what the model renders (reproduce, model-generated)', () => {
-    expect(readFileSync('gen/puml/Web4MDA.puml', 'utf8')).toBe(puml);
+  it('the committed gen/puml/Web4MDA-graph.puml IS what the model renders (reproduce, model-generated)', () => {
+    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).toBe(puml);
   });
 
   it('the committed svg is a real rendering of it (skipped visibly without a PlantUML server)', async (ctx) => {
     if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
-    const svg = readFileSync('gen/svg/Web4MDA.svg', 'utf8');
+    const svg = readFileSync('gen/svg/Web4MDA-graph.svg', 'utf8');
     expect(svg).toMatch(/^<svg /);
     expect(svg).not.toContain('Welcome to PlantUML');
     for (const name of ['UcpComponent', 'Container', 'Package', 'Web4MDA']) expect(svg).toContain(name);
@@ -115,7 +115,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   });
 
   it('is failable: committed-vs-regenerated DRIFT is detected (seed -> RED)', () => {
-    const committed = readFileSync('gen/puml/Web4MDA.puml', 'utf8');
+    const committed = readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8');
     expect(committed).toBe(puml); // reproduce holds on the real committed file
     const drifted = committed.replace('class Web4MDA\n', 'class Web4MDA_DRIFT\n');
     expect(drifted).not.toBe(committed); // the seed actually changed something

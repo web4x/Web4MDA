@@ -1,0 +1,136 @@
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { describe, expect, it } from 'vitest';
+import { PlantUmlServer } from '../src/PlantUmlServer.js';
+
+/**
+ * The REAL generation pipeline as a child process — `npm run generate`, the scripts as package.json runs them —
+ * never the in-process shortcut (an in-process gate was blind twice: e822a9f dropped gen/oosh, a dropped
+ * `M1Catalog.start()` made step 1 a silent no-op while tests stayed green). spec/mof.md §6 root gate.
+ */
+class Pipeline {
+  private root = '';
+  constructor() {}
+  init(root: string): this {
+    this.root = root;
+    return this;
+  }
+  /** Runs `npm run generate` in the root; answers the paths the scripts PRINTED (what they claim to have produced). */
+  run(): string[] {
+    const out = execFileSync('npm', ['run', 'generate'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
+    return out.split('\n').filter((l) => l.startsWith('gen/')).sort();
+  }
+  /** Every file under gen/, relative, sorted. */
+  files(): string[] {
+    const out: string[] = [];
+    const walk = (dir: string): void => {
+      for (const e of readdirSync(`${this.root}/${dir}`, { withFileTypes: true })) {
+        if (e.isDirectory()) walk(`${dir}/${e.name}`);
+        else out.push(`${dir}/${e.name}`);
+      }
+    };
+    walk('gen');
+    return out.sort();
+  }
+  /** A fingerprint of gen/ — content of every file. */
+  fingerprint(): string {
+    const h = createHash('sha256');
+    for (const f of this.files()) h.update(f).update(readFileSync(`${this.root}/${f}`));
+    return h.digest('hex');
+  }
+}
+
+/** A scratch copy of the repository to seed breakage into — the real scripts run there, the real gen/ stays untouched. */
+class Scratch {
+  private dir = '';
+  constructor() {}
+  init(): this {
+    this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+    for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${this.dir}/${f}`);
+    for (const d of ['src', 'gen']) cpSync(d, `${this.dir}/${d}`, { recursive: true });
+    symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_modules`);
+    return this;
+  }
+  get root(): string {
+    return this.dir;
+  }
+  edit(file: string, from: string | RegExp, to: string): void {
+    const s = readFileSync(`${this.dir}/${file}`, 'utf8');
+    if (typeof from === 'string') expect(s, `${file} must contain the seed target`).toContain(from);
+    writeFileSync(`${this.dir}/${file}`, s.replace(from, to));
+  }
+  drop(): void {
+    rmSync(this.dir, { recursive: true, force: true });
+  }
+}
+
+describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (npm run generate, child process; spec/mof.md §6)', () => {
+  it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty', async () => {
+    const pipeline = new Pipeline().init(process.cwd());
+    const svgReachable = await new PlantUmlServer().init().isReachable();
+    const printed = pipeline.run();
+    const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
+    const expected = committed.filter((f) => svgReachable || !f.startsWith('gen/svg/'));
+    const notProduced = expected.filter((f) => !printed.includes(f));
+    expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
+    const notCommitted = printed.filter((f) => !committed.includes(f));
+    expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
+    const dirty = execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
+    expect(dirty, 'the real pipeline changed committed gen/ — commit the regenerate, or the model and gen/ drifted').toBe('');
+    expect(printed.length).toBeGreaterThan(200);
+  }, 60000);
+
+  it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers gen/ts → RED', () => {
+    const scratch = new Scratch().init();
+    try {
+      scratch.edit('src/MOF/M1/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
+      const printed = new Pipeline().init(scratch.root).run();
+      expect(printed.some((p) => p.startsWith('gen/ts/'))).toBe(false);
+      expect(printed).toContain('gen/puml/Web4MDA-graph.puml'); // later steps still run: the loss is silent without the coverage check
+    } finally {
+      scratch.drop();
+    }
+  }, 60000);
+
+  it('is failable: a step removed from the `generate` chain — its artifacts are not produced → RED', () => {
+    const scratch = new Scratch().init();
+    try {
+      scratch.edit('package.json', ' && npm run generate:graph', '');
+      const pipeline = new Pipeline().init(scratch.root);
+      const printed = pipeline.run();
+      expect(printed).not.toContain('gen/puml/Web4MDA-interfaces.puml');
+      expect(pipeline.files()).toContain('gen/puml/Web4MDA-interfaces.puml'); // committed but now orphaned
+    } finally {
+      scratch.drop();
+    }
+  }, 60000);
+
+  it('is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED', () => {
+    const scratch = new Scratch().init();
+    try {
+      scratch.edit('gen/ts/Web4MDA.ts', /export class Web4MDA/, '// STALE\nexport class Web4MDA');
+      const pipeline = new Pipeline().init(scratch.root);
+      const before = pipeline.fingerprint();
+      pipeline.run();
+      expect(pipeline.fingerprint()).not.toBe(before);
+      expect(readFileSync(`${scratch.root}/gen/ts/Web4MDA.ts`, 'utf8')).not.toContain('// STALE');
+    } finally {
+      scratch.drop();
+    }
+  }, 60000);
+
+  it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
+    const scratch = new Scratch().init();
+    try {
+      scratch.edit('src/MOF/M1/M1Graph.ts', "const puml = `${root}/puml/${this.name}.puml`;", "const puml = `${root}/puml/${this.name}.wrong.puml`;");
+      const pipeline = new Pipeline().init(scratch.root);
+      const printed = pipeline.run();
+      expect(printed).toContain('gen/puml/Web4MDA-graph.wrong.puml');
+      expect(printed).not.toContain('gen/puml/Web4MDA-graph.puml');
+    } finally {
+      scratch.drop();
+    }
+  }, 60000);
+});

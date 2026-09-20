@@ -1,73 +1,10 @@
 @startuml
-' Web4MDA — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA: 32 modelled classes, 37 edges
-class AttributeModel
-class ClassModel
-interface Component
-interface Container<T>
-class DefaultFile
-class DefaultFolder
-class Defaults
-interface Displayable
-interface File
-class FileModel
-interface Folder
-class ImportModel
-abstract class Interface
-abstract class ItemModel
-class MethodModel
-abstract class Model
-class Package
-class PackageModel
-class ParameterModel
-class PlantUmlServer
-class PlantUmlServerModel
-class RadicalOopGate
-class RelationshipModel
-interface Tree
-class TypeAliasModel
-abstract class TypedModel
-abstract class UcpComponent
-abstract class UcpUnit
-interface Unit
-interface View
-class Web4MDA
-class Web4MDAModel
-ItemModel <|-- AttributeModel
-ItemModel <|-- ClassModel
-Tree <|-- Component
-Tree <|-- Container
-UcpComponent <|-- DefaultFile
-File <|.. DefaultFile
-UcpComponent <|-- DefaultFolder
-Folder <|.. DefaultFolder
-Interface <|-- Displayable
-Unit <|-- File
-ItemModel <|-- FileModel
-File <|-- Folder
-Container <|.. Folder
-ItemModel <|-- ImportModel
-TypedModel <|-- ItemModel
-ItemModel <|-- MethodModel
-Unit <|-- Model
-UcpComponent <|-- Package
-Container <|.. Package
-ItemModel <|-- PackageModel
-ItemModel <|-- ParameterModel
-UcpComponent <|-- PlantUmlServer
-ItemModel <|-- PlantUmlServerModel
-UcpComponent <|-- RadicalOopGate
-ItemModel <|-- RelationshipModel
-Interface <|-- Tree
-ItemModel <|-- TypeAliasModel
-Model <|-- TypedModel
-UcpUnit <|-- UcpComponent
-Displayable <|.. UcpComponent
-Component <|.. UcpComponent
-Folder <|.. UcpComponent
-Unit <|.. UcpUnit
-Interface <|-- Unit
-Interface <|-- View
-UcpComponent <|-- Web4MDA
-ItemModel <|-- Web4MDAModel
+' Web4MDA — M1 class 19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0
+class Web4MDA extends UcpComponent {
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaultModel(): Model
+}
 @enduml

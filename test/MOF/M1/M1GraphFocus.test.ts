@@ -53,8 +53,8 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
 
   it('the committed gen/puml/Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate', () => {
     expect(readFileSync('gen/puml/Web4MDA-interfaces.puml', 'utf8')).toBe(puml);
-    expect(readFileSync('gen/puml/Web4MDA.puml', 'utf8')).toBe(new M1Graph().init().fromModel().toSource());
-    expect(readFileSync('gen/puml/Web4MDA.puml', 'utf8')).not.toBe(puml);
+    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).toBe(new M1Graph().init().fromModel().toSource());
+    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).not.toBe(puml);
   });
 
   it('the committed svg is a real rendering (skipped visibly without a PlantUML server)', async (ctx) => {

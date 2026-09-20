@@ -14,7 +14,8 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
  * of `src/` (Tron: parsing source to draw the graph inverts MDA; the model is the truth, source is its output).
  * Whatever the model does not describe is not in the graph — that is a measurement of the model's completeness,
  * not a gap to paper over with a parser (spec/mof.md, "B — the self-describing MDA").
- * `gen/puml/Web4MDA.puml` + `gen/svg/Web4MDA.svg`. Scope: generalization + realization; containment is not drawn.
+ * `gen/puml/Web4MDA-graph.puml` + `gen/svg/Web4MDA-graph.svg` — its own name, because `Web4MDA.puml` is the class
+ * diagram of the class Web4MDA that the catalog writes. Scope: generalization + realization; containment is not drawn.
  */
 export class M1Graph extends UcpComponent {
   private nodes: ClassModel[] = [];
@@ -120,7 +121,7 @@ export class M1Graph extends UcpComponent {
 
   protected override defaultModel(): Model {
     return new ClassModel().init({
-      name: 'Web4MDA',
+      name: 'Web4MDA-graph',
       level: '',
       language: '',
     });
