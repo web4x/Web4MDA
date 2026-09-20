@@ -47,13 +47,16 @@ export class M1Sample extends UcpComponent {
     for (const u of this.units) {
       for (const end of this.containments(u)) {
         for (const child of this.held(u, end.name)) {
-          const r = new RelationshipModel();
-          r.name = end.name;
-          r.kind = 'contains';
-          r.source = u.uuid;
-          r.target = child.uuid;
-          r.multiplicity = end.multiplicity;
-          out.push(r);
+          out.push(
+            new RelationshipModel().init({
+              name: end.name,
+              kind: 'contains',
+              source: u.uuid,
+              target: child.uuid,
+              multiplicity: end.multiplicity,
+              redefines: '',
+            }),
+          );
         }
       }
     }
@@ -109,9 +112,11 @@ export class M1Sample extends UcpComponent {
   }
 
   protected override defaultModel(): Model {
-    const c = new ClassModel();
-    c.name = 'Web4MDA-sample';
-    return c;
+    return new ClassModel().init({
+      name: 'Web4MDA-sample',
+      level: '',
+      language: '',
+    });
   }
 
   /** Thinglish: what a unit's class DECLARES it implements (cumulative, convention 3). */

@@ -29,8 +29,13 @@ export class M3Relationship extends M3Element {
   }
 
   protected override defaultModel(): RelationshipModel {
-    const r = new RelationshipModel();
-    r.name = 'M3Relationship';
-    return r;
+    return new RelationshipModel().init({
+      name: 'M3Relationship',
+      kind: '',
+      source: '',
+      target: '',
+      multiplicity: '',
+      redefines: '',
+    });
   }
 }

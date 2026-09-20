@@ -23,8 +23,13 @@ export class M2AbstractCollection extends M2AbstractRelationship {
   }
 
   protected override defaultModel(): Model {
-    const r = new RelationshipModel();
-    r.multiplicity = '0..n';
-    return r;
+    return new RelationshipModel().init({
+      name: '',
+      kind: '',
+      source: '',
+      target: '',
+      multiplicity: '0..n',
+      redefines: '',
+    });
   }
 }

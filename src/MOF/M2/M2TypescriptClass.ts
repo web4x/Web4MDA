@@ -32,36 +32,50 @@ export class M2TypescriptClass extends M2ES2020Class {
    * Header only; bodies are the store's business. Returns an empty ClassModel (name '') when there is none.
    */
   parseDeclaration(source: string): ClassModel {
-    const c = new ClassModel();
     const m = /^export (abstract )?class (\w+)(?:<([\w, ]+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
-    if (m === null) return c;
-    c.name = m[2] ?? '';
-    c.isAbstract = m[1] !== undefined;
-    c.typeParameters = (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== '');
-    if (m[4] !== undefined) c.relationships.push(this.hierarchy(c, m[4], 'generalization'));
-    for (const i of (m[5] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '')) c.relationships.push(this.hierarchy(c, i, 'realization'));
-    c.language = 'TypeScript';
-    return c;
+    if (m === null) {
+      return new ClassModel().init({
+        name: '',
+        level: '',
+        language: '',
+      });
+    }
+    const name = m[2] ?? '';
+    const written = [...(m[4] === undefined ? [] : [[m[4], 'generalization'] as const]), ...(m[5] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '').map((x) => [x, 'realization'] as const)];
+    const typeArguments: Record<string, string[]> = {};
+    for (const [w] of written) {
+      const bound = /^(\w+)<([\w, ]+)>$/.exec(w);
+      if (bound !== null) typeArguments[bound[1] ?? ''] = (bound[2] ?? '').split(',').map((t) => t.trim());
+    }
+    return new ClassModel().init({
+      name,
+      level: '',
+      language: 'TypeScript',
+      isAbstract: m[1] !== undefined,
+      typeParameters: (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== ''),
+      typeArguments,
+      relationships: written.map(([w, kind]) => this.hierarchy(name, w.replace(/<.*>$/, ''), kind)),
+    });
   }
 
-  /** `Container<Unit>` read as: a relationship to `Container` + the binding `{ Container: ['Unit'] }`. */
-  private hierarchy(c: ClassModel, written: string, kind: 'generalization' | 'realization'): RelationshipModel {
-    const m = /^(\w+)(?:<([\w, ]+)>)?$/.exec(written);
-    const r = new RelationshipModel();
-    r.kind = kind;
-    r.source = c.name;
-    r.target = m?.[1] ?? written;
-    r.multiplicity = '1';
-    r.name = `${c.name} ${kind === 'generalization' ? 'extends' : 'implements'} ${r.target}`;
-    if (m?.[2] !== undefined) c.typeArguments[r.target] = m[2].split(',').map((t) => t.trim());
-    return r;
+  /** One hierarchy relationship of a read class: `extends X` or `implements X` (the binding lives in typeArguments). */
+  private hierarchy(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel {
+    return new RelationshipModel().init({
+      name: `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`,
+      kind,
+      source,
+      target,
+      multiplicity: '1',
+      redefines: '',
+    });
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2TypescriptClass';
-    c.language = 'TypeScript';
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2TypescriptClass',
+      language: 'TypeScript',
+    });
   }
 
   protected override classHeader(c: ClassModel): string {
@@ -69,6 +83,11 @@ export class M2TypescriptClass extends M2ES2020Class {
     const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.join(', ')}`;
     const generic = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;
     return `export ${abstract}class ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented} {`;
+  }
+
+  /** TypeScript keeps every import; a type-only one is written `import type { X } from './X.js';`. */
+  protected override importLines(c: ClassModel): string[] {
+    return c.imports.map((i) => (i.isTypeOnly ? this.importLine(i).replace(/^import \{/, 'import type {') : this.importLine(i)));
   }
 
   /** The type aliases a class owns, before its header: `export type Json<M> = …;` — TypeScript only (erased at build). */

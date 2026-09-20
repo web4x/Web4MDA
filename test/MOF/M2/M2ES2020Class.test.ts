@@ -12,7 +12,7 @@ describe('M2ES2020Class', () => {
 
   it('creates the existing M1 classes as ES2020: no types, no visibility, no abstract', () => {
     const m1s = new M2ES2020Class().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
     const sources = m1s.map((c) => c.toSource());
     const web4mda = m1s.find((c) => c.name === 'Web4MDA')?.toSource() ?? '';
     const ucp = m1s.find((c) => c.name === 'UcpUnit')?.toSource() ?? '';

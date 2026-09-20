@@ -3,6 +3,7 @@
 class ImportModel extends ItemModel {
   +from = ''
   +isInterface = false
+  +isTypeOnly = false
   +constructor()
 }
 @enduml

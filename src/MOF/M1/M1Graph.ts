@@ -92,9 +92,16 @@ export class M1Graph extends UcpComponent {
 
   /** The focused interface graph around Web4MDA, as its own artifact `Web4MDA-interfaces`. */
   static interfacesOfWeb4MDA(): M1Graph {
-    const named = new ClassModel();
-    named.name = 'Web4MDA-interfaces';
-    return new M1Graph().init(named).fromModel().focus('Web4MDA');
+    return new M1Graph()
+      .init(
+        new ClassModel().init({
+          name: 'Web4MDA-interfaces',
+          level: '',
+          language: '',
+        }),
+      )
+      .fromModel()
+      .focus('Web4MDA');
   }
 
   /** Constructor-of-the-process: `npm run generate:graph` → the model's graph + the focused interface graph into gen/. No-op on import. */
@@ -112,9 +119,11 @@ export class M1Graph extends UcpComponent {
   }
 
   protected override defaultModel(): Model {
-    const c = new ClassModel();
-    c.name = 'Web4MDA';
-    return c;
+    return new ClassModel().init({
+      name: 'Web4MDA',
+      level: '',
+      language: '',
+    });
   }
 
   private bare(type: string): string {
@@ -122,13 +131,14 @@ export class M1Graph extends UcpComponent {
   }
 
   private edge(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel {
-    const r = new RelationshipModel();
-    r.name = `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`;
-    r.source = source;
-    r.target = target;
-    r.kind = kind;
-    r.multiplicity = '1';
-    return r;
+    return new RelationshipModel().init({
+      name: `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`,
+      kind,
+      source,
+      target,
+      multiplicity: '1',
+      redefines: '',
+    });
   }
 }
 

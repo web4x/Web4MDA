@@ -49,10 +49,11 @@ export class M2MermaidClass extends M2ES2020Class {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2MermaidClass';
-    c.language = 'Mermaid';
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2MermaidClass',
+      language: 'Mermaid',
+    });
   }
 
   protected override attributeLine(a: AttributeModel): string {

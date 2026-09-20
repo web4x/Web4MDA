@@ -80,10 +80,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2PlantUmlClass';
-    c.language = 'PlantUML';
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2PlantUmlClass',
+      language: 'PlantUML',
+    });
   }
 
   protected override classHeader(c: ClassModel): string {

@@ -1,17 +1,25 @@
+import { Defaults } from './Defaults.js';
+import type { Init } from './Model.js';
 import { TypedModel } from './TypedModel.js';
 
 /**
- * ItemModel — the typed abstract model of every item a user can see (Tron, 2026-09-14):
- * enforces `uuid`, `name` (from TypedModel) and `displayName`, `icon`, `badge`, `description`.
- * Every concrete model of a visible thing extends ItemModel.
+ * ItemModel — the displayable model (Tron): every model that is shown carries displayName, icon, badge, description
+ * beside uuid and name. Their defaults are central (`Defaults`, spec/model-json.md AC7): `displayName` derives from
+ * `name` — at birth and again in `init()` when the JSON leaves it out — icon, badge and description are the central values.
  */
 export abstract class ItemModel extends TypedModel {
-  displayName = '';
-  icon = '';
-  badge = '';
-  description = '';
+  displayName = Defaults.displayNameOf(this.name);
+  icon = Defaults.icon;
+  badge = Defaults.badge;
+  description = Defaults.description;
 
   constructor() {
     super();
+  }
+
+  override init(json: Init<this>): this {
+    super.init(json);
+    if (!('displayName' in json)) this.displayName = Defaults.displayNameOf(this.name);
+    return this;
   }
 }

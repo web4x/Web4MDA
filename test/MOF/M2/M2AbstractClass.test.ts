@@ -18,9 +18,12 @@ describe('M2AbstractClass', () => {
     expect(source).toContain('  static get implements(): Array<typeof Interface> {\n    return [];\n  }');
     expect(readFileSync('src/Interface.ts', 'utf8')).toContain(source.trimEnd());
     const model = m1s.find((c) => c.name === 'Model')?.toSource() ?? '';
-    expect(model).toContain("import { Unit } from './Unit.js';\n\nexport type Json<M> = { [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : K]: M[K] };\n\nexport abstract class Model extends Unit {\n  constructor() {\n    super();\n  }");
+    expect(model).toContain("import { Unit } from './Unit.js';\n\nexport type Writable<M, K extends keyof M> = ");
+    expect(model).toContain('export type Json<M> = ');
+    expect(model).toContain('export type Init<M> = ');
+    expect(model).toContain('export abstract class Model extends Unit {\n  constructor() {\n    super();\n  }');
     expect(model).toContain('  toJSON(): Json<this> {');
-    expect(model).toContain('  init(json: Json<this>): this {');
+    expect(model).toContain('  init(json: Init<this>): this {');
   });
 
   it('forces every class it creates to be abstract', () => {

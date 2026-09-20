@@ -65,7 +65,7 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     f.name = 'readme.md';
     f.path = 'sample/readme.md';
     expect(Object.keys(f.toJSON()).sort()).toEqual(['badge', 'description', 'displayName', 'icon', 'name', 'path', 'uuid']);
-    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, name: 'readme.md', displayName: '', icon: '', badge: '', description: '', path: 'sample/readme.md' });
+    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, name: 'readme.md', displayName: '', icon: 'symbol-misc', badge: 'M1', description: 'a Web4MDA unit', path: 'sample/readme.md' }); // displayName derives from name in init(); a field-set name leaves it as born ('')
     expect('toJSON' in f.toJSON()).toBe(false);
     expect('init' in f.toJSON()).toBe(false);
     class Extended extends FileModel {
@@ -97,10 +97,12 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     const catalog = new M1Catalog().init();
     const model = catalog.classes().find((c) => c.name === 'Model');
     expect(model?.methods.map((m) => m.name)).toEqual(['toJSON', 'init']);
-    expect(model?.typeAliases.map((t) => `${t.name}<${t.typeParameters.join(', ')}>`)).toEqual(['Json<M>']);
+    expect(catalog.classes().find((c) => c.name === 'ItemModel')?.methods.map((m) => m.name)).toEqual(['init']); // the ONE sanctioned override: the central-defaults hook (AC7), not a per-class rewrite
+    expect(model?.typeAliases.map((t) => t.name)).toEqual(['Writable', 'Json', 'Optional', 'Init', 'DefaultedKey']);
     const xModels = catalog.classes().filter((c) => c.name.endsWith('Model') && c.name !== 'Model');
     expect(xModels.length).toBeGreaterThanOrEqual(10);
     for (const x of xModels) expect(x.methods.map((m) => m.name), x.name).not.toContain('toJSON'); // inherited, never hand-written per class
+    for (const x of xModels.filter((c) => c.name !== 'ItemModel')) expect(x.methods.map((m) => m.name), x.name).not.toContain('init');
     for (const ctor of [FileModel, Web4MDAModel, ClassModel, RelationshipModel]) {
       expect(new ctor()).toBeInstanceOf(Model);
       expect(typeof new ctor().toJSON).toBe('function');
@@ -109,7 +111,7 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     const ts = M2ThinglishTypescriptClass.create().create(model as ClassModel).toSource();
     expect(ts).toContain('export type Json<M> = ');
     expect(ts).toContain('  toJSON(): Json<this> {');
-    expect(ts).toContain('  init(json: Json<this>): this {');
+    expect(ts).toContain('  init(json: Init<this>): this {');
     expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
     expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).not.toMatch(/\bas\s+Json|export type/);
   });
@@ -137,7 +139,7 @@ describe('spec/model-json.md · re-gate FAILABILITY arms (oopTester)', () => {
     }
   });
 
-  it('AC4 is failable/derived (catalog): every *Model descends Model and NONE declares its own toJSON/init (drift-proof)', () => {
+  it('AC4 is failable/derived (catalog): every *Model descends Model and NONE declares its own toJSON/init — except ItemModel\'s init, the ONE central-defaults hook (AC7) (drift-proof)', () => {
     const catalog = new M1Catalog().init();
     const models = catalog.classes();
     const descendsModel = (name: string): boolean => {
@@ -151,7 +153,8 @@ describe('spec/model-json.md · re-gate FAILABILITY arms (oopTester)', () => {
     for (const c of modelClasses) {
       expect(descendsModel(c.name), c.name).toBe(true); // is a Model (transitively)
       expect(c.methods.map((m) => m.name), c.name).not.toContain('toJSON'); // inherits the base pair, never hand-written
-      expect(c.methods.map((m) => m.name), c.name).not.toContain('init');
+      if (c.name !== 'ItemModel') expect(c.methods.map((m) => m.name), c.name).not.toContain('init');
     }
+    expect(models.find((c) => c.name === 'ItemModel')?.methods.find((m) => m.name === 'init')?.body.join('\n')).toContain('Defaults.displayNameOf'); // the hook's only business is the central default
   });
 });

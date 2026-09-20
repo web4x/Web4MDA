@@ -69,7 +69,7 @@ export class M1Catalog extends UcpComponent {
     return true;
   }
 
-  /** All existing M1 classes, in dependency order. */
+  /** All existing M1 classes, in dependency order — each a PRETTIFIED typed JSON (spec/model-json.md AC5/AC6): the proto scenario units. */
   classes(): ClassModel[] {
     return [
       this.interfaceClass(),
@@ -82,6 +82,7 @@ export class M1Catalog extends UcpComponent {
       this.displayableClass(),
       this.componentClass(),
       this.viewClass(),
+      this.defaultsClass(),
       this.ucpUnitClass(),
       this.fileClass(),
       this.folderClass(),
@@ -121,675 +122,2379 @@ export class M1Catalog extends UcpComponent {
 
   /** `src/Interface.ts` */
   interfaceClass(): ClassModel {
-    const c = this.classModel('Interface', '15f9ac24-2e47-43f3-81be-b452a17a03ab');
-    c.isAbstract = true;
-    c.methods = [
-      this.getter('implements', 'Array<typeof Interface>', [
-        'return [];',
-      ], { isStatic: true }),
-      this.getter('typeArguments', 'Record<string, Array<abstract new () => object>>', [
-        'return {};',
-      ], { isStatic: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '15f9ac24-2e47-43f3-81be-b452a17a03ab',
+      name: 'Interface',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      methods: [
+        new MethodModel().init({
+          uuid: '6ad81dff-1aef-4bc2-be6c-5e03f5961a80',
+          name: 'implements',
+          returnType: 'Array<typeof Interface>',
+          body: [
+            'return [];',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b427d42b-b53f-4d61-9570-6357a0d6e24d',
+          name: 'typeArguments',
+          returnType: 'Record<string, Array<abstract new () => object>>',
+          body: [
+            'return {};',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+      ],
+    });
   }
 
   /** `src/Unit.ts` */
   unitClass(): ClassModel {
-    const c = this.classModel('Unit', 'ba6a5ee2-f99c-4079-a41c-d32b13b0577b');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.imports = [this.import('Interface')];
-    c.relationships = [this.generalization('Interface')];
-    c.methods = [
-      this.getter('uuid', 'string', [], { isAbstract: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: 'ba6a5ee2-f99c-4079-a41c-d32b13b0577b',
+      name: 'Unit',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '441a4943-964c-43d7-8ace-d710b051a5c6',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '2243342b-29f8-495f-a550-627c0d1941a9',
+          name: 'uuid',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '5a9c6382-5019-42ce-9d6c-2cbd82fa213e',
+          name: 'extends Interface',
+          kind: 'generalization',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Tree.ts` */
   treeClass(): ClassModel {
-    const c = this.classModel('Tree', '9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.imports = [this.import('Interface')];
-    c.relationships = [this.generalization('Interface'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Tree')];
-    return c;
+    return new ClassModel().init({
+      uuid: '9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6',
+      name: 'Tree',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: 'd0d67a12-40c4-49b8-90e2-fcc76cc6107e',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '84541e87-fc75-40b9-a37c-5779a2dd2812',
+          name: 'extends Interface',
+          kind: 'generalization',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'b8be8d46-1762-47c8-bc12-6c6ad553e8d2',
+          name: 'parent',
+          kind: 'containedBy',
+          source: 'Tree',
+          target: 'Tree',
+          multiplicity: '0..1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Container.ts` */
   containerClass(): ClassModel {
-    const c = this.classModel('Container', '0bed9d3a-ede7-44bd-8481-323d80b413dc');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.typeParameters = ['T'];
-    c.imports = [this.import('Tree')];
-    c.relationships = [this.generalization('Tree'), this.collection('children', 'T', '0..n', 'contains', 'Container')];
-    return c;
+    return new ClassModel().init({
+      uuid: '0bed9d3a-ede7-44bd-8481-323d80b413dc',
+      name: 'Container',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      typeParameters: ['T'],
+      imports: [
+        new ImportModel().init({
+          uuid: '217de59b-afec-4418-8df5-a461d8d92d19',
+          name: 'Tree',
+          from: './Tree.js',
+          isInterface: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'a1bfdbde-a5c7-4cbf-9edc-82d15a4bc96d',
+          name: 'extends Tree',
+          kind: 'generalization',
+          source: '',
+          target: 'Tree',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '6a3ed478-5b33-4f5c-baba-e972e3e01c49',
+          name: 'children',
+          kind: 'contains',
+          source: 'Container',
+          target: 'T',
+          multiplicity: '0..n',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Model.ts` */
   modelClass(): ClassModel {
-    const c = this.classModel('Model', '30f7523f-19b1-4932-b1f5-43465707d6d3');
-    c.isAbstract = true;
-    c.imports = [this.import('Unit')];
-    c.typeAliases = [this.typeAlias('Json', ['M'], '{ [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : K]: M[K] }')];
-    c.relationships = [this.generalization('Unit')];
-    c.methods = [
-      this.method('toJSON', [], 'Json<this>', [
-        'return Object.fromEntries(Object.entries(this)) as Json<this>;',
-      ]),
-      this.method('init', [this.parameter('json', 'Json<this>', '')], 'this', [
-        'Object.assign(this, json);',
-        'return this;',
-      ]),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '30f7523f-19b1-4932-b1f5-43465707d6d3',
+      name: 'Model',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '12bc8fbc-2f76-4685-8b0b-823d93bc0833',
+          name: 'Unit',
+          from: './Unit.js',
+          isInterface: true,
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'd045d897-ec52-4261-8405-e9710aaaffcb',
+          name: 'toJSON',
+          returnType: 'Json<this>',
+          body: [
+            'return Object.fromEntries(Object.entries(this)) as Json<this>;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '5700364a-178a-4a3c-a945-fc093a3a3ec1',
+          name: 'init',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '96e67690-be85-4cc9-a837-d8686c134dbd',
+              name: 'json',
+              type: 'Init<this>',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'Object.assign(this, json);',
+            'return this;',
+          ],
+          visibility: 'public',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'be78f747-40c7-4beb-bf50-834f4b234502',
+          name: 'extends Unit',
+          kind: 'generalization',
+          source: '',
+          target: 'Unit',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+      typeAliases: [
+        new TypeAliasModel().init({
+          uuid: 'b350cb65-7ba2-4f16-abd5-6f4c381b25a6',
+          name: 'Writable',
+          typeParameters: ['M', 'K extends keyof M'],
+          definition: '(<T>() => T extends { [Q in K]: M[K] } ? 1 : 2) extends <T>() => T extends { -readonly [Q in K]: M[K] } ? 1 : 2 ? K : never',
+        }),
+        new TypeAliasModel().init({
+          uuid: '150a00e2-b292-4c1f-bbce-cdb2678723ff',
+          name: 'Json',
+          typeParameters: ['M'],
+          definition: '{ [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : Writable<M, K>]: M[K] }',
+        }),
+        new TypeAliasModel().init({
+          uuid: '2fb00fe6-5a2e-4292-9c75-35ad4b9736e9',
+          name: 'Optional',
+          typeParameters: ['M', 'K extends keyof M'],
+          definition: 'K extends DefaultedKey ? K : M[K] extends boolean | readonly unknown[] | Record<string, readonly unknown[]> ? K : never',
+        }),
+        new TypeAliasModel().init({
+          uuid: '01ea6253-37d7-4a53-9d38-27628ddf8fd8',
+          name: 'Init',
+          typeParameters: ['M'],
+          definition: '{ [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] }',
+        }),
+        new TypeAliasModel().init({
+          uuid: '428416c5-b6c1-42e2-a6bf-00f8ffb096d2',
+          name: 'DefaultedKey',
+          definition: "'uuid' | 'displayName' | 'icon' | 'badge' | 'description'",
+        }),
+      ],
+    });
   }
 
   /** `src/TypedModel.ts` */
   typedModelClass(): ClassModel {
-    const c = this.classModel('TypedModel', 'ece4cf5e-9f2d-4585-a861-79703f71161b');
-    c.isAbstract = true;
-    c.imports = [this.import('Model')];
-    c.attributes = [
-      this.attribute('uuid', 'string', 'public', 'crypto.randomUUID()'),
-      this.attribute('name', '', 'public', "''"),
-    ];
-    c.relationships = [this.generalization('Model')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'ece4cf5e-9f2d-4585-a861-79703f71161b',
+      name: 'TypedModel',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      imports: [
+        new ImportModel().init({
+          uuid: 'f4bf6f73-b9b5-42ef-a3ad-efcef4bc5e7b',
+          name: 'Model',
+          from: './Model.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'd4348761-47e2-411c-adc0-4c5ef044804e',
+          name: 'uuid',
+          type: 'string',
+          visibility: 'public',
+          initializer: 'crypto.randomUUID()',
+        }),
+        new AttributeModel().init({
+          uuid: 'e383d6d6-d807-4d7e-9a40-82799ea380d9',
+          name: 'name',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9c859194-451f-4f9a-ad37-e383cc68633b',
+          name: 'extends Model',
+          kind: 'generalization',
+          source: '',
+          target: 'Model',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/ItemModel.ts` */
   itemModelClass(): ClassModel {
-    const c = this.classModel('ItemModel', 'f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb');
-    c.isAbstract = true;
-    c.imports = [this.import('TypedModel')];
-    c.attributes = [
-      this.attribute('displayName', '', 'public', "''"),
-      this.attribute('icon', '', 'public', "''"),
-      this.attribute('badge', '', 'public', "''"),
-      this.attribute('description', '', 'public', "''"),
-    ];
-    c.relationships = [this.generalization('TypedModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb',
+      name: 'ItemModel',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '5f612a49-c819-4e53-9d80-6cf12e961021',
+          name: 'Defaults',
+          from: './Defaults.js',
+        }),
+        new ImportModel().init({
+          uuid: '684ad750-9f61-4815-9f14-49bfb5229ca5',
+          name: 'Init',
+          from: './Model.js',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: 'b1252fa5-ed3e-4c30-ac22-4eb7350a4b76',
+          name: 'TypedModel',
+          from: './TypedModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '3b9209c8-478b-42b9-8b63-9583324456bb',
+          name: 'displayName',
+          type: '',
+          visibility: 'public',
+          initializer: 'Defaults.displayNameOf(this.name)',
+        }),
+        new AttributeModel().init({
+          uuid: 'f693ffe7-6180-4af9-a094-ddca7f701935',
+          name: 'icon',
+          type: '',
+          visibility: 'public',
+          initializer: 'Defaults.icon',
+        }),
+        new AttributeModel().init({
+          uuid: '8af6ddbb-290b-42e8-9f7d-0ce1f7dd42ac',
+          name: 'badge',
+          type: '',
+          visibility: 'public',
+          initializer: 'Defaults.badge',
+        }),
+        new AttributeModel().init({
+          uuid: '443bc46d-59d9-419f-bc99-2269e7e0aacd',
+          name: 'description',
+          type: '',
+          visibility: 'public',
+          initializer: 'Defaults.description',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '45910ed8-2f0c-4d6b-a670-5db46c08b9f2',
+          name: 'init',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '2b6e4ff1-c9ae-41b7-8e08-5786b2c47dfd',
+              name: 'json',
+              type: 'Init<this>',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'super.init(json);',
+            "if (!('displayName' in json)) this.displayName = Defaults.displayNameOf(this.name);",
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'd81a199d-f1e6-48e8-a957-45ac9c377947',
+          name: 'extends TypedModel',
+          kind: 'generalization',
+          source: '',
+          target: 'TypedModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Displayable.ts` */
   displayableClass(): ClassModel {
-    const c = this.classModel('Displayable', '58ef1bf3-87ea-4ea4-a63c-219958631dca');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.imports = [this.import('Interface')];
-    c.relationships = [this.generalization('Interface')];
-    c.methods = [
-      this.getter('name', 'string', [], { isAbstract: true }),
-      this.getter('displayName', 'string', [], { isAbstract: true }),
-      this.getter('icon', 'string', [], { isAbstract: true }),
-      this.getter('badge', 'string', [], { isAbstract: true }),
-      this.getter('description', 'string', [], { isAbstract: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '58ef1bf3-87ea-4ea4-a63c-219958631dca',
+      name: 'Displayable',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '05c6df89-e83f-4b9b-aae5-3d6690896dbc',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'b672848e-d62e-49bf-b71f-0a4b1409ec16',
+          name: 'name',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '193add81-ab6a-46b6-9559-afd12930bb20',
+          name: 'displayName',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e6a3f238-10ee-412e-bc29-fc3f2731fecf',
+          name: 'icon',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '760203c1-1e66-425f-965b-575db930f9d0',
+          name: 'badge',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '456a805e-b2a3-47de-9117-f548804ecf7a',
+          name: 'description',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'e145ada2-2cc8-4b25-966a-0c294ab3b202',
+          name: 'extends Interface',
+          kind: 'generalization',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Component.ts` */
   componentClass(): ClassModel {
-    const c = this.classModel('Component', '67f78c3d-5a14-4873-8d83-0ec891144c68');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.imports = [this.import('Model'), this.import('Tree')];
-    c.relationships = [this.generalization('Tree')];
-    c.methods = [
-      this.method('init', [this.parameter('model', 'Model', '')], 'this', [], { isAbstract: true }),
-      this.getter('isInitialized', 'boolean', [], { isAbstract: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '67f78c3d-5a14-4873-8d83-0ec891144c68',
+      name: 'Component',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: 'bed95722-f7d5-4899-8a18-21a932679e49',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'c8f23479-89e5-473d-9d2e-99275d5e0040',
+          name: 'Tree',
+          from: './Tree.js',
+          isInterface: true,
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '86ff5251-29a9-4c3d-b9c6-981bb67c30c8',
+          name: 'init',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'ae22d814-2683-4d06-9559-9bb8db851c0a',
+              name: 'model',
+              type: 'Model',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          visibility: 'public',
+          isAbstract: true,
+        }),
+        new MethodModel().init({
+          uuid: '6b84b8c8-bae0-4c90-aef1-8549e551b206',
+          name: 'isInitialized',
+          returnType: 'boolean',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '531a91ae-a0e6-42f7-a640-1eeccac46f1d',
+          name: 'extends Tree',
+          kind: 'generalization',
+          source: '',
+          target: 'Tree',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/View.ts` */
   viewClass(): ClassModel {
-    const c = this.classModel('View', '1894c3b4-47c4-4642-9a4d-c9803cc90e4d');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.imports = [this.import('Interface')];
-    c.relationships = [this.generalization('Interface')];
-    return c;
+    return new ClassModel().init({
+      uuid: '1894c3b4-47c4-4642-9a4d-c9803cc90e4d',
+      name: 'View',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: 'a7ea963a-b8af-40f5-8c58-7afa6d4c33d1',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '4a0649c2-9d4f-47af-97be-c7cecc0d5a72',
+          name: 'extends Interface',
+          kind: 'generalization',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/Defaults.ts` */
+  defaultsClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '45ac12ad-2428-425e-8402-b613669cc607',
+      name: 'Defaults',
+      level: 'M1',
+      language: '',
+      methods: [
+        new MethodModel().init({
+          uuid: '2d45661d-4f66-4f4d-be44-e4d0ba2dccc3',
+          name: 'defaulted',
+          returnType: "readonly ['uuid', 'displayName', 'icon', 'badge', 'description']",
+          body: [
+            "return ['uuid', 'displayName', 'icon', 'badge', 'description'];",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b0eb9557-d47e-47f9-af20-e3d048541e76',
+          name: 'displayNameOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '10ada0e9-7f56-4579-b21a-b52baff87db3',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b98d166b-5e3a-494e-b775-ae3af72b1132',
+          name: 'icon',
+          returnType: 'string',
+          body: [
+            "return 'symbol-misc';",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'fbfecdf1-9cd0-46a4-98aa-bdcf733513e5',
+          name: 'badge',
+          returnType: 'string',
+          body: [
+            "return 'M1';",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '4fe46f0b-2162-4b23-9493-490692db93c3',
+          name: 'description',
+          returnType: 'string',
+          body: [
+            "return 'a Web4MDA unit';",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+      ],
+    });
   }
 
   /** `src/UcpUnit.ts` */
   ucpUnitClass(): ClassModel {
-    const c = this.classModel('UcpUnit', 'e994e082-88ea-4c95-8b53-3a149a8b1717');
-    c.isAbstract = true;
-    c.imports = [this.import('Interface'), this.import('Model'), this.import('Unit')];
-    c.attributes = [
-      this.attribute('model', 'Partial<Model>', 'protected', '{}'),
-      this.attribute('initialized', '', 'private', 'false'),
-    ];
-    c.relationships = [this.realization('Unit')];
-    c.methods = [
-      this.getter('typeArguments', 'Record<string, Array<abstract new () => object>>', [
-        'return {};',
-      ], { isStatic: true }),
-      this.method('init', [this.parameter('model', 'Partial<Model>', 'this.defaultModel()')], 'this', [
-        'this.model = model;',
-        'this.initialized = true;',
-        'return this;',
-      ]),
-      this.getter('isInitialized', 'boolean', [
-        'return this.initialized;',
-      ]),
-      this.getter('uuid', 'string', [
-        "return this.model.uuid ?? '';",
-      ]),
-      this.getter('unit', 'Partial<Model>', [
-        'return this.model;',
-      ]),
-      this.method('defaultModel', [], 'Partial<Model>', [
-        'return {};',
-      ], { visibility: 'protected' }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: 'e994e082-88ea-4c95-8b53-3a149a8b1717',
+      name: 'UcpUnit',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '4890911a-e764-49cc-939b-52405cfcfe52',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: '88a2018d-1cd7-40a0-8bf4-1cba11b6728d',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: '27954ea5-ac74-47fc-83eb-be2b2a74b42c',
+          name: 'Unit',
+          from: './Unit.js',
+          isInterface: true,
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '56e58cee-d0ec-4cfa-a5ec-592819e31cea',
+          name: 'model',
+          type: 'Partial<Model>',
+          visibility: 'protected',
+          initializer: '{}',
+        }),
+        new AttributeModel().init({
+          uuid: 'afe23ec5-e9ef-4e7b-b5da-d9957d6d5898',
+          name: 'initialized',
+          type: '',
+          visibility: 'private',
+          initializer: 'false',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '1c6cc306-9211-427d-948e-2c51339901a2',
+          name: 'typeArguments',
+          returnType: 'Record<string, Array<abstract new () => object>>',
+          body: [
+            'return {};',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5fcbeb71-ab9b-4e27-9aea-c8cc22a75937',
+          name: 'init',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e7f475ba-409b-4c14-af06-79855aa3c57e',
+              name: 'model',
+              type: 'Partial<Model>',
+              defaultValue: 'this.defaultModel()',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'this.model = model;',
+            'this.initialized = true;',
+            'return this;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'ed1c4276-109f-4224-aa3e-51b03056adff',
+          name: 'isInitialized',
+          returnType: 'boolean',
+          body: [
+            'return this.initialized;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5fb0b639-a922-499a-ba20-06b26286f8ff',
+          name: 'uuid',
+          returnType: 'string',
+          body: [
+            "return this.model.uuid ?? '';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '3e04ae00-762c-4f68-b3c8-be881addd50e',
+          name: 'unit',
+          returnType: 'Partial<Model>',
+          body: [
+            'return this.model;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a19059e2-43cd-44b8-ac7e-67d3ccb51ab1',
+          name: 'defaultModel',
+          returnType: 'Partial<Model>',
+          body: [
+            'return {};',
+          ],
+          visibility: 'protected',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'a2296e07-2aff-4f8a-b386-31f51cc13ffb',
+          name: 'implements Unit',
+          kind: 'realization',
+          source: '',
+          target: 'Unit',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/File.ts` */
   fileClass(): ClassModel {
-    const c = this.classModel('File', '7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.imports = [this.import('Unit')];
-    c.relationships = [this.generalization('Unit')];
-    c.methods = [
-      this.getter('path', 'string', [], { isAbstract: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f',
+      name: 'File',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '05797d49-9e76-407e-a295-a42968368d5d',
+          name: 'Unit',
+          from: './Unit.js',
+          isInterface: true,
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '081d7f93-575d-4c1f-ae09-dd83654cd36a',
+          name: 'path',
+          returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'c7bf8134-405d-4bf8-8889-dfe8862463d8',
+          name: 'extends Unit',
+          kind: 'generalization',
+          source: '',
+          target: 'Unit',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Folder.ts` */
   folderClass(): ClassModel {
-    const c = this.classModel('Folder', '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d');
-    c.isAbstract = true;
-    c.isInterface = true;
-    c.typeArguments = { Container: ['File'] };
-    c.imports = [this.import('Container'), this.import('File'), this.import('Interface'), this.import('Tree')];
-    c.relationships = [this.generalization('File'), this.realization('Container'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'Folder'), this.collection('children', 'File', '0..n', 'contains', 'Folder')];
-    return c;
+    return new ClassModel().init({
+      uuid: '64e8e121-9b4b-4f2a-871a-07c3bdeecd9d',
+      name: 'Folder',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      isInterface: true,
+      typeArguments: { Container: ['File'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '8b925fa9-375d-467c-b4ac-eb769d6156aa',
+          name: 'Container',
+          from: './Container.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '5ecb182c-6589-4b16-8de3-84eb03a905ec',
+          name: 'File',
+          from: './File.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '7e251e67-6edd-4fcf-b2c4-b6f1ef07c2fc',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: 'e3bd987a-9216-466f-a8bb-693346807e06',
+          name: 'Tree',
+          from: './Tree.js',
+          isInterface: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '5f3d9f6a-4c8f-405d-88de-0c6c9dc5ac87',
+          name: 'extends File',
+          kind: 'generalization',
+          source: '',
+          target: 'File',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '389443ed-0fe2-4a26-9da8-50b2bf56d3a4',
+          name: 'implements Container',
+          kind: 'realization',
+          source: '',
+          target: 'Container',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'da28c2eb-0709-4018-95bd-5ac6d6720a66',
+          name: 'parent',
+          kind: 'containedBy',
+          source: 'Folder',
+          target: 'Tree',
+          multiplicity: '0..1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '21b71f5e-cb3b-4b75-879d-f88baa59eaf4',
+          name: 'children',
+          kind: 'contains',
+          source: 'Folder',
+          target: 'File',
+          multiplicity: '0..n',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/UcpComponent.ts` */
   ucpComponentClass(): ClassModel {
-    const c = this.classModel('UcpComponent', '72a1afbe-8115-4f4c-ad1d-310a65646755');
-    c.isAbstract = true;
-    c.typeArguments = { Container: ['File'] };
-    c.imports = [this.import('Component'), this.import('Displayable'), this.import('File'), this.import('FileModel'), this.import('Folder'), this.import('Interface'), this.import('ItemModel'), this.import('Tree'), this.import('TypedModel'), this.import('UcpUnit')];
-    c.relationships = [this.generalization('UcpUnit'), this.realization('Displayable'), this.realization('Component'), this.realization('Folder'), this.relationship('parent', 'Tree', '0..1', 'containedBy', 'UcpComponent'), this.collection('children', 'File', '0..n', 'contains', 'UcpComponent')];
-    c.methods = [
-      this.getter('name', 'string', [
-        "const name = this.model instanceof TypedModel ? this.model.name : '';",
-        "return name === '' ? this.constructor.name : name;",
-      ]),
-      this.getter('displayName', 'string', [
-        "const displayName = this.display('displayName');",
-        "return displayName === '' ? this.name : displayName;",
-      ]),
-      this.getter('icon', 'string', [
-        "return this.display('icon');",
-      ]),
-      this.getter('badge', 'string', [
-        "return this.display('badge');",
-      ]),
-      this.getter('description', 'string', [
-        "return this.display('description');",
-      ]),
-      this.getter('path', 'string', [
-        "return this.model instanceof FileModel ? this.model.path : '';",
-      ]),
-      this.method('display', [this.parameter('field', "'displayName' | 'icon' | 'badge' | 'description'", '')], 'string', [
-        "return this.model instanceof ItemModel ? this.model[field] : '';",
-      ], { visibility: 'private' }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '72a1afbe-8115-4f4c-ad1d-310a65646755',
+      name: 'UcpComponent',
+      level: 'M1',
+      language: '',
+      isAbstract: true,
+      typeArguments: { Container: ['File'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'ed506da1-5cfe-49ae-9652-2bac2e8af47c',
+          name: 'Component',
+          from: './Component.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: 'bd19f0bd-71d0-4fef-9a09-4ddbb3e58071',
+          name: 'Displayable',
+          from: './Displayable.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: 'bcfc6fd5-27a1-4d8b-a374-796be391101d',
+          name: 'File',
+          from: './File.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '76829207-9051-4129-8b29-540d7ff05ebb',
+          name: 'FileModel',
+          from: './FileModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '97a467c4-1a1c-4bef-9496-062b473a10fc',
+          name: 'Folder',
+          from: './Folder.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '9c659db5-67de-471c-bbc4-c22cd9357bd7',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: 'eed4f0c1-3c0c-474d-9237-ad3246625d80',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '2532cc3c-3c83-4d5f-a1a8-92917c39a202',
+          name: 'Tree',
+          from: './Tree.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: 'a80b30cb-503f-499b-8d69-673badad15fe',
+          name: 'TypedModel',
+          from: './TypedModel.js',
+        }),
+        new ImportModel().init({
+          uuid: 'e9763f52-a8ed-4806-a02e-10110fa96842',
+          name: 'UcpUnit',
+          from: './UcpUnit.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'bd4336ff-60e0-4036-b5bb-b1cfea4aeddd',
+          name: 'name',
+          returnType: 'string',
+          body: [
+            "const name = this.model instanceof TypedModel ? this.model.name : '';",
+            "return name === '' ? this.constructor.name : name;",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ea532a14-ffce-439f-ba64-07a7b7b9ea1b',
+          name: 'displayName',
+          returnType: 'string',
+          body: [
+            "const displayName = this.display('displayName');",
+            "return displayName === '' ? this.name : displayName;",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5e499688-1773-4568-8fdc-e42e4de67c9c',
+          name: 'icon',
+          returnType: 'string',
+          body: [
+            "return this.display('icon');",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '431b5a9f-9885-4393-9a7b-2d48a6d90427',
+          name: 'badge',
+          returnType: 'string',
+          body: [
+            "return this.display('badge');",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '36fca950-bc31-4855-9ec9-95ecd0f85c4d',
+          name: 'description',
+          returnType: 'string',
+          body: [
+            "return this.display('description');",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '76246beb-128c-442f-8c42-6a8021b1821e',
+          name: 'path',
+          returnType: 'string',
+          body: [
+            "return this.model instanceof FileModel ? this.model.path : '';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '51ffabe4-aece-4160-af86-e1ae9916ba11',
+          name: 'display',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'b91a1b49-8fb6-4818-a95f-f4e8cc376967',
+              name: 'field',
+              type: "'displayName' | 'icon' | 'badge' | 'description'",
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "return this.model instanceof ItemModel ? this.model[field] : '';",
+          ],
+          visibility: 'private',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'db01f79d-db07-445a-8d7e-d5113d60523f',
+          name: 'extends UcpUnit',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpUnit',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'b92c1660-ab27-4660-a5e9-22ab96a030b5',
+          name: 'implements Displayable',
+          kind: 'realization',
+          source: '',
+          target: 'Displayable',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'cf5389b2-0b12-428c-93b7-976809ce3d48',
+          name: 'implements Component',
+          kind: 'realization',
+          source: '',
+          target: 'Component',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '2bc4fd08-4786-466f-9526-ad584c85b19e',
+          name: 'implements Folder',
+          kind: 'realization',
+          source: '',
+          target: 'Folder',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '78ddf3a2-94c8-44df-a6af-7ea2f713f349',
+          name: 'parent',
+          kind: 'containedBy',
+          source: 'UcpComponent',
+          target: 'Tree',
+          multiplicity: '0..1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'b37df8bd-dc10-4456-89a1-ab9f9f72e0e0',
+          name: 'children',
+          kind: 'contains',
+          source: 'UcpComponent',
+          target: 'File',
+          multiplicity: '0..n',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/AttributeModel.ts` */
   attributeModelClass(): ClassModel {
-    const c = this.classModel('AttributeModel', 'b122b02a-d7f9-4797-87b2-1e451da882a2');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('type', '', 'public', "''"),
-      this.attribute('visibility', "'public' | 'protected' | 'private'", 'public', "'public'"),
-      this.attribute('initializer', '', 'public', "''"),
-      this.attribute('isOverride', '', 'public', 'false'),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'b122b02a-d7f9-4797-87b2-1e451da882a2',
+      name: 'AttributeModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '41c46056-c410-4d90-ab1c-2c1be6a0167f',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '84711099-7497-4c0e-9634-f670c3e76b57',
+          name: 'type',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '1eee0f6a-be5c-4972-9351-35afc87f6659',
+          name: 'visibility',
+          type: "'public' | 'protected' | 'private'",
+          visibility: 'public',
+          initializer: "'public'",
+        }),
+        new AttributeModel().init({
+          uuid: '94d47934-4d49-4a69-ae00-d83a2450fbc5',
+          name: 'initializer',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'd1081027-3976-40a2-a8b7-c480a2a28636',
+          name: 'isOverride',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '3c8662f7-8ffa-4c98-b2b1-5d352632f9b7',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/ParameterModel.ts` */
   parameterModelClass(): ClassModel {
-    const c = this.classModel('ParameterModel', 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('type', '', 'public', "''"),
-      this.attribute('defaultValue', '', 'public', "''"),
-      this.attribute('isOptional', '', 'public', 'false'),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'dbbdd6f9-e429-4095-a8d6-1a86f42b49c3',
+      name: 'ParameterModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '0812b76f-135b-4416-9477-c4a4fd0518e7',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '986557f4-d889-4981-bb4b-84227c8e5ca5',
+          name: 'type',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '539ef4e7-123d-4236-863a-488a105d50d8',
+          name: 'defaultValue',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '36ba6687-b592-4fc7-9a52-d527f4b40f00',
+          name: 'isOptional',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9b7b72b8-6d26-49d9-8cb5-efb78dfb5aa7',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/ImportModel.ts` */
   importModelClass(): ClassModel {
-    const c = this.classModel('ImportModel', 'f3653f34-2e41-4c3b-8ada-afafc75d4d36');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('from', '', 'public', "''"),
-      this.attribute('isInterface', '', 'public', 'false'),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'f3653f34-2e41-4c3b-8ada-afafc75d4d36',
+      name: 'ImportModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'f27b41cb-ee73-48a0-a2f3-c81824a0e87a',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '47ef7598-6716-4556-8244-ed4420d1356e',
+          name: 'from',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '8bbf4376-9536-4344-8898-7761ff0b2187',
+          name: 'isInterface',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: 'ee282130-8a22-4a38-ad85-554dbfadbacc',
+          name: 'isTypeOnly',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '7bd10bce-81f7-4c0c-a47f-131f9e92f28f',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/MethodModel.ts` */
   methodModelClass(): ClassModel {
-    const c = this.classModel('MethodModel', '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb');
-    c.imports = [this.import('ItemModel'), this.import('ParameterModel')];
-    c.attributes = [
-      this.attribute('parameters', 'ParameterModel[]', 'public', '[]'),
-      this.attribute('returnType', '', 'public', "''"),
-      this.attribute('body', 'string[]', 'public', '[]'),
-      this.attribute('visibility', "'public' | 'protected' | 'private'", 'public', "'public'"),
-      this.attribute('isStatic', '', 'public', 'false'),
-      this.attribute('isOverride', '', 'public', 'false'),
-      this.attribute('isAbstract', '', 'public', 'false'),
-      this.attribute('isAsync', '', 'public', 'false'),
-      this.attribute('isGetter', '', 'public', 'false'),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: '4d04bfd3-eeb8-4390-bd2b-06ecad155ecb',
+      name: 'MethodModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '96963db2-3d84-44c0-96eb-1e9e530f385c',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+        new ImportModel().init({
+          uuid: 'd53c18df-340c-4f37-a13b-9a2e94ba798f',
+          name: 'ParameterModel',
+          from: './ParameterModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '284b1b95-f5c0-4169-8845-86e075c95cc7',
+          name: 'parameters',
+          type: 'ParameterModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'ae95a4b1-8039-4dd4-acad-f5b524ad9223',
+          name: 'returnType',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'f1581f39-86c2-4b72-9f60-e9ad081baa6a',
+          name: 'body',
+          type: 'string[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'fc831102-d934-4699-8197-03f61e577d3c',
+          name: 'visibility',
+          type: "'public' | 'protected' | 'private'",
+          visibility: 'public',
+          initializer: "'public'",
+        }),
+        new AttributeModel().init({
+          uuid: '270daa74-188c-4ad3-97dd-07fe5a045c98',
+          name: 'isStatic',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: 'c874ea1d-8d76-4fda-84d2-8059613b13bf',
+          name: 'isOverride',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '6ac48d62-3c29-4473-9624-3923278b200c',
+          name: 'isAbstract',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: 'd9fe53b8-af81-4fc1-9ba3-978b7ec90340',
+          name: 'isAsync',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '46f764ee-76e3-4833-80f9-9b9a31e45f57',
+          name: 'isGetter',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '6287cbae-a91d-4464-9efa-7118cdc68b75',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/RelationshipModel.ts` */
   relationshipModelClass(): ClassModel {
-    const c = this.classModel('RelationshipModel', '2e178ab2-9874-4947-8497-9143fbda4f23');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('kind', "'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | ''", 'public', "''"),
-      this.attribute('source', '', 'public', "''"),
-      this.attribute('target', '', 'public', "''"),
-      this.attribute('multiplicity', "'0..1' | '0..n' | '1' | '1..n' | ''", 'public', "''"),
-      this.attribute('redefines', '', 'public', "''"),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: '2e178ab2-9874-4947-8497-9143fbda4f23',
+      name: 'RelationshipModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '26745538-9fb4-4948-be2c-2a055cf4b296',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'd0057cb5-2263-4007-a147-3c3bd48fbf01',
+          name: 'kind',
+          type: "'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | ''",
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'e54f3cf5-99eb-4719-9f97-7f1d3868eea1',
+          name: 'source',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '8a70dde5-abfc-4e1c-919c-dda171dc94af',
+          name: 'target',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '6bd48088-e66b-47d0-ad96-273d40ba0c3a',
+          name: 'multiplicity',
+          type: "'0..1' | '0..n' | '1' | '1..n' | ''",
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'f5dda10c-d9ff-46ba-8d6b-2be1759143d4',
+          name: 'redefines',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'a725846f-c5b2-4368-a63f-765b3e737a1d',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/TypeAliasModel.ts` */
   typeAliasModelClass(): ClassModel {
-    const c = this.classModel('TypeAliasModel', 'ce1f445d-6fda-4769-8d62-e938fe4c678e');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('typeParameters', 'string[]', 'public', '[]'),
-      this.attribute('definition', '', 'public', "''"),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'ce1f445d-6fda-4769-8d62-e938fe4c678e',
+      name: 'TypeAliasModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '39e4cbbb-bfa8-4703-a3ea-6598b767652a',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '0bb31f39-5f4b-48be-b412-7908eb546503',
+          name: 'typeParameters',
+          type: 'string[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: '6e643854-ff6d-4a06-99b2-d5a61e1f9b48',
+          name: 'definition',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9efd0f6e-424f-40b0-b891-c3b655af9d37',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/ClassModel.ts` */
   classModelClass(): ClassModel {
-    const c = this.classModel('ClassModel', '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d');
-    c.imports = [this.import('ItemModel'), this.import('AttributeModel'), this.import('ImportModel'), this.import('MethodModel'), this.import('RelationshipModel'), this.import('TypeAliasModel')];
-    c.attributes = [
-      this.attribute('level', "'M1' | 'M2' | 'M3' | ''", 'public', "''"),
-      this.attribute('language', '', 'public', "''"),
-      this.attribute('isAbstract', '', 'public', 'false'),
-      this.attribute('isInterface', '', 'public', 'false'),
-      this.attribute('isEntry', '', 'public', 'false'),
-      this.attribute('typeParameters', 'string[]', 'public', '[]'),
-      this.attribute('typeArguments', 'Record<string, string[]>', 'public', '{}'),
-      this.attribute('imports', 'ImportModel[]', 'public', '[]'),
-      this.attribute('attributes', 'AttributeModel[]', 'public', '[]'),
-      this.attribute('methods', 'MethodModel[]', 'public', '[]'),
-      this.attribute('relationships', 'RelationshipModel[]', 'public', '[]'),
-      this.attribute('typeAliases', 'TypeAliasModel[]', 'public', '[]'),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    c.methods = [
-      this.getter('superclass', 'string', [
-        "const g = this.relationships.find((r) => r.kind === 'generalization');",
-        "if (g === undefined) return '';",
-        'return this.bound(g.target);',
-      ]),
-      this.getter('interfaces', 'string[]', [
-        "return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));",
-      ]),
-      this.method('bound', [this.parameter('target', 'string', '')], 'string', [
-        'const args = this.typeArguments[target];',
-        'if (args === undefined) return target;',
-        "return `${target}<${args.join(', ')}>`;",
-      ], { visibility: 'private' }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d',
+      name: 'ClassModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '323aee12-c7a9-43a5-bc41-31063e2c6606',
+          name: 'AttributeModel',
+          from: './AttributeModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '80d85f94-476d-44a1-a744-4f8ca6365c5c',
+          name: 'ImportModel',
+          from: './ImportModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '3bc61778-baac-4016-9a4d-3ebc1c031620',
+          name: 'MethodModel',
+          from: './MethodModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '0f2e15ad-da42-4e4a-b34c-2a7389901e26',
+          name: 'RelationshipModel',
+          from: './RelationshipModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '5fd0c63f-9876-4e65-8dc8-ae5c36f10425',
+          name: 'TypeAliasModel',
+          from: './TypeAliasModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'dddcbf6d-b87e-4189-9119-61e5c3604a96',
+          name: 'level',
+          type: "'M1' | 'M2' | 'M3' | ''",
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '93c82e04-22f8-4e65-84b1-aa6d2034b15b',
+          name: 'language',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'dcfec166-af27-4bd4-a878-20084d069e26',
+          name: 'isAbstract',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '9263499b-93f9-4ded-9744-835979c6ecfc',
+          name: 'isInterface',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '3950a6ec-a840-4aac-9983-d3a80c7f4716',
+          name: 'isEntry',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '13609271-279e-496c-95b8-672178202031',
+          name: 'typeParameters',
+          type: 'string[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: '78325541-b17e-4ac9-a4cc-eea0824fdace',
+          name: 'typeArguments',
+          type: 'Record<string, string[]>',
+          visibility: 'public',
+          initializer: '{}',
+        }),
+        new AttributeModel().init({
+          uuid: 'd4cb69ba-a870-4ee5-a4cc-2aa8aec12cfe',
+          name: 'imports',
+          type: 'ImportModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'ce8b71b8-353a-4e86-bc03-31446b102e14',
+          name: 'attributes',
+          type: 'AttributeModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: '190703f2-f746-456e-9d1f-7667870d0138',
+          name: 'methods',
+          type: 'MethodModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1',
+          name: 'relationships',
+          type: 'RelationshipModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'd684e965-640b-4060-8f05-54130080737c',
+          name: 'typeAliases',
+          type: 'TypeAliasModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '9b53927c-1bc8-4553-8bbc-36ea657c3535',
+          name: 'superclass',
+          returnType: 'string',
+          body: [
+            "const g = this.relationships.find((r) => r.kind === 'generalization');",
+            "if (g === undefined) return '';",
+            'return this.bound(g.target);',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '192f3c48-c1c2-4ec8-9160-01aa25a33f78',
+          name: 'interfaces',
+          returnType: 'string[]',
+          body: [
+            "return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '126f9e78-1cc5-49ec-8fba-8e6204d7e80e',
+          name: 'bound',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6cf184da-9116-49c4-ad72-edad75659287',
+              name: 'target',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const args = this.typeArguments[target];',
+            'if (args === undefined) return target;',
+            "return `${target}<${args.join(', ')}>`;",
+          ],
+          visibility: 'private',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '21965708-2afe-4df6-9c16-84cb4907abde',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/FileModel.ts` */
   fileModelClass(): ClassModel {
-    const c = this.classModel('FileModel', '20d20b09-fc32-4519-96ad-89f59e84dce5');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('path', '', 'public', "''"),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: '20d20b09-fc32-4519-96ad-89f59e84dce5',
+      name: 'FileModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '151e2e1c-5132-47ab-a150-012a4c864645',
+          name: 'path',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '3fda6b52-04e0-464f-b149-f0efedce8841',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/DefaultFile.ts` */
   defaultFileClass(): ClassModel {
-    const c = this.classModel('DefaultFile', '6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2');
-    c.imports = [this.import('File'), this.import('FileModel'), this.import('Interface'), this.import('Model'), this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent'), this.realization('File')];
-    c.methods = [
-      this.method('defaultModel', [], 'Model', [
-        'return new FileModel();',
-      ], { visibility: 'protected', isOverride: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2',
+      name: 'DefaultFile',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'c70620b9-16cc-4020-a680-ba4d762c2502',
+          name: 'File',
+          from: './File.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '2f05aa45-dd66-4006-84c4-0e22c9a4ec3a',
+          name: 'FileModel',
+          from: './FileModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '3eb36dc8-e8ec-4bc2-9650-9459cf92d374',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: '5b8eb59f-6cb5-4130-92ac-79c20856ae60',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'f7932d85-a217-4cc4-8619-cf90ea56a0c3',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '4f2383d4-81e5-4148-8131-a8e59aac07a3',
+          name: 'defaultModel',
+          returnType: 'Model',
+          body: [
+            'return new FileModel();',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '7e28cd4c-dc4e-4d80-9012-2ecb388edb37',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'b46607c9-226a-4793-b4f1-77c8c943e2e4',
+          name: 'implements File',
+          kind: 'realization',
+          source: '',
+          target: 'File',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/DefaultFolder.ts` */
   defaultFolderClass(): ClassModel {
-    const c = this.classModel('DefaultFolder', '673a629c-a6c6-4ddb-bd34-110bf2c1333a');
-    c.imports = [this.import('FileModel'), this.import('Folder'), this.import('Interface'), this.import('Model'), this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent'), this.realization('Folder')];
-    c.methods = [
-      this.method('defaultModel', [], 'Model', [
-        'return new FileModel();',
-      ], { visibility: 'protected', isOverride: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '673a629c-a6c6-4ddb-bd34-110bf2c1333a',
+      name: 'DefaultFolder',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'e63da4e1-311b-4c7c-b5d7-093725935177',
+          name: 'FileModel',
+          from: './FileModel.js',
+        }),
+        new ImportModel().init({
+          uuid: 'df5df94f-f967-4ca6-bae5-21b6192c1ce3',
+          name: 'Folder',
+          from: './Folder.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '1ec8797c-ea26-4854-bf94-cf4ab25ebe33',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: '54b2b7c2-b229-4e61-b844-763cdeabdd05',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'e90cf07b-2f3e-44af-b917-3c0a4c2665de',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'f15dd571-42bc-40b2-90bd-e1da870531b7',
+          name: 'defaultModel',
+          returnType: 'Model',
+          body: [
+            'return new FileModel();',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'cc0b8070-2022-4847-9bda-c0dd6d522468',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '92f040c0-f606-42f5-b8b3-633b2231b507',
+          name: 'implements Folder',
+          kind: 'realization',
+          source: '',
+          target: 'Folder',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/PackageModel.ts` */
   packageModelClass(): ClassModel {
-    const c = this.classModel('PackageModel', '9bd00242-8ff0-472a-8fc9-428fa57652d8');
-    c.imports = [this.import('ItemModel')];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: '9bd00242-8ff0-472a-8fc9-428fa57652d8',
+      name: 'PackageModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '6118b605-73e1-4c41-b384-651e91675b07',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '6c3791a2-90a3-4944-96d0-a2198ed06864',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Package.ts` */
   packageClass(): ClassModel {
-    const c = this.classModel('Package', '08fc43c4-9149-4351-a281-b95aa5fbf31b');
-    c.typeArguments = { Container: ['UcpComponent'] };
-    c.imports = [this.import('Container'), this.import('Interface'), this.import('Model'), this.import('PackageModel'), this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent'), this.realization('Container'), this.collection('children', 'UcpComponent', '0..n', 'contains', 'Package', 'children')];
-    c.methods = [
-      this.method('defaultModel', [], 'Model', [
-        'return new PackageModel();',
-      ], { visibility: 'protected', isOverride: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '08fc43c4-9149-4351-a281-b95aa5fbf31b',
+      name: 'Package',
+      level: 'M1',
+      language: '',
+      typeArguments: { Container: ['UcpComponent'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'ffc24ec1-50be-40c0-875a-fa26a665e7e9',
+          name: 'Container',
+          from: './Container.js',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '9871b0a8-d0f8-4d1e-a4a1-09f3e209828f',
+          name: 'Interface',
+          from: './Interface.js',
+        }),
+        new ImportModel().init({
+          uuid: '79e4bebd-25eb-43b1-9c02-79e38f8e0c01',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'd5ed593a-95cb-48f2-a845-e224c8f13cad',
+          name: 'PackageModel',
+          from: './PackageModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '970e87aa-7a7e-4a52-a523-cd094afb4e0a',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '6aba4326-30c4-4f7d-9272-81258de95fa4',
+          name: 'defaultModel',
+          returnType: 'Model',
+          body: [
+            'return new PackageModel();',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'e97ecb3e-b540-4c16-8245-061b86d46cae',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'd9db720e-6c10-4378-9f38-655e224cbb11',
+          name: 'implements Container',
+          kind: 'realization',
+          source: '',
+          target: 'Container',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '2aa3233d-3430-45aa-a556-6652fa4b58f0',
+          name: 'children',
+          kind: 'contains',
+          source: 'Package',
+          target: 'UcpComponent',
+          multiplicity: '0..n',
+          redefines: 'children',
+        }),
+      ],
+    });
   }
 
   /** `src/PlantUmlServerModel.ts` */
   plantUmlServerModelClass(): ClassModel {
-    const c = this.classModel('PlantUmlServerModel', 'd6712228-0e19-43df-b868-88b08594ced2');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.attribute('url', '', 'public', "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'"),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'd6712228-0e19-43df-b868-88b08594ced2',
+      name: 'PlantUmlServerModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '02509a37-81d1-4053-bdd2-ed5a61bbad77',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '330377f2-75a7-4153-939f-22a41845a3f1',
+          name: 'url',
+          type: '',
+          visibility: 'public',
+          initializer: "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '6dca16a5-fbc6-4eda-816b-4be3073ae97a',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/PlantUmlServer.ts` */
   plantUmlServerClass(): ClassModel {
-    const c = this.classModel('PlantUmlServer', '303848e9-8a4b-4e13-89f4-9a542f38bbd6');
-    c.imports = [this.import('Model'), this.import('PlantUmlServerModel'), this.import('UcpComponent')];
-    c.attributes = [
-      this.attribute('alphabet', '', 'private', "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'"),
-    ];
-    c.relationships = [this.generalization('UcpComponent')];
-    c.methods = [
-      this.getter('url', 'string', [
-        "return this.model instanceof PlantUmlServerModel ? this.model.url : '';",
-      ]),
-      this.method('encode', [this.parameter('source', 'string', '')], 'Promise<string>', [
-        'const bytes = await this.deflate(new TextEncoder().encode(source));',
-        "let out = '';",
-        'for (let i = 0; i < bytes.length; i += 3) {',
-        '  const b1 = bytes[i] ?? 0;',
-        '  const b2 = bytes[i + 1] ?? 0;',
-        '  const b3 = bytes[i + 2] ?? 0;',
-        '  out += this.char(b1 >> 2) + this.char(((b1 & 0x3) << 4) | (b2 >> 4)) + this.char(((b2 & 0xf) << 2) | (b3 >> 6)) + this.char(b3 & 0x3f);',
-        '}',
-        'return out;',
-      ], { isAsync: true }),
-      this.method('svgUrl', [this.parameter('source', 'string', '')], 'Promise<string>', [
-        'return `${this.url}/svg/${await this.encode(source)}`;',
-      ], { isAsync: true }),
-      this.method('isReachable', [], 'Promise<boolean>', [
-        'try {',
-        "  const res = await fetch(await this.svgUrl('@startuml\\nclass Probe\\n@enduml'));",
-        '  return res.ok;',
-        '} catch {',
-        '  return false;',
-        '}',
-      ], { isAsync: true }),
-      this.method('svg', [this.parameter('source', 'string', '')], 'Promise<string>', [
-        'const res = await fetch(await this.svgUrl(source));',
-        'if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);',
-        'return res.text();',
-      ], { isAsync: true }),
-      this.method('deflate', [this.parameter('bytes', 'Uint8Array<ArrayBuffer>', '')], 'Promise<Uint8Array>', [
-        "const compressed = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));",
-        'return new Uint8Array(await new Response(compressed).arrayBuffer());',
-      ], { visibility: 'private', isAsync: true }),
-      this.method('char', [this.parameter('n', 'number', '')], 'string', [
-        'return this.alphabet.charAt(n & 0x3f);',
-      ], { visibility: 'private' }),
-      this.method('defaultModel', [], 'Model', [
-        'return new PlantUmlServerModel();',
-      ], { visibility: 'protected', isOverride: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '303848e9-8a4b-4e13-89f4-9a542f38bbd6',
+      name: 'PlantUmlServer',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '12b9cb52-6276-4cfe-b3c3-7565fda11c40',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'a36a031a-6100-41d9-9f2a-eb2161868d99',
+          name: 'PlantUmlServerModel',
+          from: './PlantUmlServerModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '6876ce85-8bd9-4cf5-bbec-a2c4f6a71547',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '030a7fda-6524-4b7c-a510-aff316205509',
+          name: 'alphabet',
+          type: '',
+          visibility: 'private',
+          initializer: "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'",
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '0f077845-b9c8-4a23-aecd-8f615968a282',
+          name: 'url',
+          returnType: 'string',
+          body: [
+            "return this.model instanceof PlantUmlServerModel ? this.model.url : '';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'd87c5469-10ca-408c-a307-195fba21890d',
+          name: 'encode',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '549a57a4-cf3e-4521-893d-61ba2b098346',
+              name: 'source',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<string>',
+          body: [
+            'const bytes = await this.deflate(new TextEncoder().encode(source));',
+            "let out = '';",
+            'for (let i = 0; i < bytes.length; i += 3) {',
+            '  const b1 = bytes[i] ?? 0;',
+            '  const b2 = bytes[i + 1] ?? 0;',
+            '  const b3 = bytes[i + 2] ?? 0;',
+            '  out += this.char(b1 >> 2) + this.char(((b1 & 0x3) << 4) | (b2 >> 4)) + this.char(((b2 & 0xf) << 2) | (b3 >> 6)) + this.char(b3 & 0x3f);',
+            '}',
+            'return out;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ed60ff73-5fba-48e4-9cb5-c217287bc235',
+          name: 'svgUrl',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e600c69a-c9fc-41aa-9f43-301ebd59afd6',
+              name: 'source',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<string>',
+          body: [
+            'return `${this.url}/svg/${await this.encode(source)}`;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '3de0eaf3-7928-4cac-ad67-99d0c91be969',
+          name: 'isReachable',
+          returnType: 'Promise<boolean>',
+          body: [
+            'try {',
+            "  const res = await fetch(await this.svgUrl('@startuml\\nclass Probe\\n@enduml'));",
+            '  return res.ok;',
+            '} catch {',
+            '  return false;',
+            '}',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '4a51bf24-9095-4204-b252-7402d3931a50',
+          name: 'svg',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '0e64a21d-dd11-417a-9648-88bc8968bfb8',
+              name: 'source',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<string>',
+          body: [
+            'const res = await fetch(await this.svgUrl(source));',
+            'if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);',
+            'return res.text();',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e4b61752-75ac-4d21-aa02-84d6693a445d',
+          name: 'deflate',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '3c90b70e-564d-4046-b844-9d3e8e3d6e5a',
+              name: 'bytes',
+              type: 'Uint8Array<ArrayBuffer>',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<Uint8Array>',
+          body: [
+            "const compressed = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'));",
+            'return new Uint8Array(await new Response(compressed).arrayBuffer());',
+          ],
+          visibility: 'private',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'd6dc1a75-ce82-4039-986a-f02508c90435',
+          name: 'char',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6e076410-972b-469e-a02c-91f62bff4a86',
+              name: 'n',
+              type: 'number',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'return this.alphabet.charAt(n & 0x3f);',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: 'e703245d-e648-46b1-b3e6-7d54963682d7',
+          name: 'defaultModel',
+          returnType: 'Model',
+          body: [
+            'return new PlantUmlServerModel();',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '8d02f055-d534-4ca6-ab1c-9750c62c5a4d',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/RadicalOopGate.ts` */
   radicalOopGateClass(): ClassModel {
-    const c = this.classModel('RadicalOopGate', '8c23ef7a-99c9-486f-9464-a5a44070abd0');
-    c.imports = [this.import('UcpComponent')];
-    c.relationships = [this.generalization('UcpComponent')];
-    c.methods = [
-      this.method('check', [this.parameter('ctor', 'new () => { init(): unknown; isInitialized: boolean }', '')], 'string[]', [
-        'const violations = [];',
-        'if (ctor.length !== 0) violations.push(`${ctor.name}: constructor takes ${ctor.length} parameter(s), must take 0`);',
-        'const instance = new ctor();',
-        "const model = Reflect.get(instance, 'model');",
-        "if (JSON.stringify(model) !== '{}') violations.push(`${ctor.name}: model before init() is ${JSON.stringify(model)}, must be {}`);",
-        'if (instance.isInitialized) violations.push(`${ctor.name}: isInitialized is true before init()`);',
-        'if (instance.init() !== instance) violations.push(`${ctor.name}: init() does not return this`);',
-        'if (!instance.isInitialized) violations.push(`${ctor.name}: isInitialized is false after init()`);',
-        'return violations;',
-      ]),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '8c23ef7a-99c9-486f-9464-a5a44070abd0',
+      name: 'RadicalOopGate',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'e01eec03-c86c-45c7-be92-89f2004366af',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'ebb13879-afe3-4ad1-bd6c-48d8da1548b3',
+          name: 'check',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '87144af8-be1c-4d33-a774-bdedb0e39319',
+              name: 'ctor',
+              type: 'new () => { init(): unknown; isInitialized: boolean }',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const violations = [];',
+            'if (ctor.length !== 0) violations.push(`${ctor.name}: constructor takes ${ctor.length} parameter(s), must take 0`);',
+            'const instance = new ctor();',
+            "const model = Reflect.get(instance, 'model');",
+            "if (JSON.stringify(model) !== '{}') violations.push(`${ctor.name}: model before init() is ${JSON.stringify(model)}, must be {}`);",
+            'if (instance.isInitialized) violations.push(`${ctor.name}: isInitialized is true before init()`);',
+            'if (instance.init() !== instance) violations.push(`${ctor.name}: init() does not return this`);',
+            'if (!instance.isInitialized) violations.push(`${ctor.name}: isInitialized is false after init()`);',
+            'return violations;',
+          ],
+          visibility: 'public',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '491ed6df-704c-4309-9a80-719fd27d76e8',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Web4MDAModel.ts` */
   web4MDAModelClass(): ClassModel {
-    const c = this.classModel('Web4MDAModel', 'dd2fc912-075e-4ef3-8d58-823c3e3379ef');
-    c.imports = [this.import('ItemModel')];
-    c.attributes = [
-      this.overridingAttribute('displayName', "'Web4 MDA'"),
-      this.overridingAttribute('icon', "'symbol-structure'"),
-      this.overridingAttribute('badge', "'M1'"),
-      this.overridingAttribute('description', "'Web4 Model-Driven Architecture'"),
-      this.attribute('version', '', 'public', "'0.1.0'"),
-    ];
-    c.relationships = [this.generalization('ItemModel')];
-    return c;
+    return new ClassModel().init({
+      uuid: 'dd2fc912-075e-4ef3-8d58-823c3e3379ef',
+      name: 'Web4MDAModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'ace8fd52-06ac-436d-80ec-6e783507c649',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '783b488f-3b52-4067-948f-ca12b7691066',
+          name: 'displayName',
+          type: '',
+          visibility: 'public',
+          initializer: "'Web4 MDA'",
+          isOverride: true,
+        }),
+        new AttributeModel().init({
+          uuid: '9d4cba7b-7034-40d7-b54c-88062488905a',
+          name: 'icon',
+          type: '',
+          visibility: 'public',
+          initializer: "'symbol-structure'",
+          isOverride: true,
+        }),
+        new AttributeModel().init({
+          uuid: 'ddd9f4c8-2058-46ec-9898-3106dd0d17a2',
+          name: 'badge',
+          type: '',
+          visibility: 'public',
+          initializer: "'M1'",
+          isOverride: true,
+        }),
+        new AttributeModel().init({
+          uuid: '75a1a4ff-b153-47f5-be6b-091f77925968',
+          name: 'description',
+          type: '',
+          visibility: 'public',
+          initializer: "'Web4 Model-Driven Architecture'",
+          isOverride: true,
+        }),
+        new AttributeModel().init({
+          uuid: '07a52e15-7d13-408e-92a7-1e9d9ab51204',
+          name: 'version',
+          type: '',
+          visibility: 'public',
+          initializer: "'0.1.0'",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9673693d-abec-4b19-b5aa-cf7d9c8eb942',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
 
   /** `src/Web4MDA.ts` */
   web4MDAClass(): ClassModel {
-    const c = this.classModel('Web4MDA', '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0');
-    c.isEntry = true;
-    c.imports = [this.import('DefaultFile'), this.import('DefaultFolder'), this.import('FileModel'), this.import('Model'), this.import('UcpComponent'), this.import('Web4MDAModel')];
-    c.relationships = [this.generalization('UcpComponent')];
-    c.methods = [
-      this.method('describe', [], 'string', [
-        "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
-        'return `${this.name} v${this.model.version}`;',
-      ]),
-      this.method('sample', [], 'DefaultFolder', [
-        'const folderModel = new FileModel();',
-        "folderModel.uuid = '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13';",
-        "folderModel.name = 'sample';",
-        "folderModel.path = 'sample';",
-        'const fileModel = new FileModel();',
-        "fileModel.uuid = 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04';",
-        "fileModel.name = 'readme.md';",
-        "fileModel.path = 'sample/readme.md';",
-        'const folder = new DefaultFolder().init(folderModel);',
-        'folder.children.push(new DefaultFile().init(fileModel));',
-        'return folder;',
-      ]),
-      this.method('start', [this.parameter('argv', 'readonly string[]', 'globalThis.process?.argv ?? []'), this.parameter('entry', 'string', 'import.meta.url')], 'boolean', [
-        'const main = argv[1];',
-        "if (main === undefined || new URL(main, 'file:///').href !== entry) return false;",
-        'console.log(new Web4MDA().init().describe());',
-        'return true;',
-      ], { isStatic: true }),
-      this.method('defaultModel', [], 'Model', [
-        'return new Web4MDAModel();',
-      ], { visibility: 'protected', isOverride: true }),
-    ];
-    return c;
+    return new ClassModel().init({
+      uuid: '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0',
+      name: 'Web4MDA',
+      level: 'M1',
+      language: '',
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '14dc4483-45cd-49ce-bc19-de7363f242e5',
+          name: 'DefaultFile',
+          from: './DefaultFile.js',
+        }),
+        new ImportModel().init({
+          uuid: 'e58e96ab-dd8f-482c-8ea8-264dfb74a7b8',
+          name: 'DefaultFolder',
+          from: './DefaultFolder.js',
+        }),
+        new ImportModel().init({
+          uuid: '40bb58a7-a316-47e6-8c92-8cb08029b6cc',
+          name: 'FileModel',
+          from: './FileModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '37af1478-3378-482f-b920-a1367e1d2765',
+          name: 'Model',
+          from: './Model.js',
+        }),
+        new ImportModel().init({
+          uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+        new ImportModel().init({
+          uuid: 'e451d3f8-6bb3-4498-96ae-f60e4d28cce7',
+          name: 'Web4MDAModel',
+          from: './Web4MDAModel.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '9e1cb42c-844c-47a0-a4ca-2ce69ce1d140',
+          name: 'describe',
+          returnType: 'string',
+          body: [
+            "if (!(this.model instanceof Web4MDAModel)) return 'Web4MDA (uninitialized)';",
+            'return `${this.name} v${this.model.version}`;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '336845c0-7630-4a69-ac53-8bc36a20e4b0',
+          name: 'sample',
+          returnType: 'DefaultFolder',
+          body: [
+            'const folder = new DefaultFolder().init(',
+            '  new FileModel().init({',
+            "    uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',",
+            "    name: 'sample',",
+            "    path: 'sample',",
+            '  }),',
+            ');',
+            'folder.children.push(',
+            '  new DefaultFile().init(',
+            '    new FileModel().init({',
+            "      uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',",
+            "      name: 'readme.md',",
+            "      path: 'sample/readme.md',",
+            '    }),',
+            '  ),',
+            ');',
+            'return folder;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '7ccdb410-468f-45f2-a5dc-bb334f89e766',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e0b1d74e-57a3-4e07-9858-f297eea26cbf',
+              name: 'argv',
+              type: 'readonly string[]',
+              defaultValue: 'globalThis.process?.argv ?? []',
+            }),
+            new ParameterModel().init({
+              uuid: 'e0b383f7-8ea1-40e3-bf5f-98bd64ee2ca4',
+              name: 'entry',
+              type: 'string',
+              defaultValue: 'import.meta.url',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'const main = argv[1];',
+            "if (main === undefined || new URL(main, 'file:///').href !== entry) return false;",
+            'console.log(new Web4MDA().init().describe());',
+            'return true;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '5abd4185-73df-4cab-9ea6-6c17fde13412',
+          name: 'defaultModel',
+          returnType: 'Model',
+          body: [
+            'return new Web4MDAModel();',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'c1b05ee5-1851-4d67-91b9-ed1a7b2b4fbb',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
   }
-  /** uuids are minted ONCE and kept here (no store yet); never re-minted for an existing name. */
-  private classModel(name: string, uuid: string): ClassModel {
-    const c = new ClassModel();
-    c.uuid = uuid;
-    c.name = name;
-    c.level = 'M1';
-    return c;
-  }
-
-  /** The names of the Thinglish interfaces (gated against `interfaceClasses()`): an import of one is filed apart by dialects that do so. */
-  private readonly interfaceNames = ['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree', 'File', 'Folder'];
-
-  /** One import of a sibling class: `import { X } from './X.js';` — knows whether X is an interface. */
-  private import(name: string, from = `./${name}.js`): ImportModel {
-    const i = new ImportModel();
-    i.name = name;
-    i.from = from;
-    i.isInterface = this.interfaceNames.includes(name);
-    return i;
-  }
-
-  /** A relationship end of an M1 class: `name: target multiplicity`, owned by `source`. */
-  private relationship(
-    name: string,
-    target: string,
-    multiplicity: RelationshipModel['multiplicity'],
-    kind: RelationshipModel['kind'],
-    source = '',
-    redefines = '',
-  ): RelationshipModel {
-    const r = new RelationshipModel();
-    r.name = name;
-    r.source = source;
-    r.target = target;
-    r.multiplicity = multiplicity;
-    r.kind = kind;
-    r.redefines = redefines;
-    return r;
-  }
-
-  /** A type alias the class owns in its file (erased at build): `export type <name><params> = <definition>;`. */
-  private typeAlias(name: string, typeParameters: string[], definition: string): TypeAliasModel {
-    const t = new TypeAliasModel();
-    t.name = name;
-    t.typeParameters = typeParameters;
-    t.definition = definition;
-    return t;
-  }
-
-  /** The class this one extends (Tron: the hierarchy is modelled): a `generalization` relationship to the class-unit `target`. */
-  private generalization(target: string): RelationshipModel {
-    const r = new RelationshipModel();
-    r.name = `extends ${target}`;
-    r.kind = 'generalization';
-    r.target = target;
-    r.multiplicity = '1';
-    return r;
-  }
-
-  /** An interface this class implements: a `realization` relationship to the interface-unit `target`. */
-  private realization(target: string): RelationshipModel {
-    const r = new RelationshipModel();
-    r.name = `implements ${target}`;
-    r.kind = 'realization';
-    r.target = target;
-    r.multiplicity = '1';
-    return r;
-  }
-
-  /** A collection: a relationship end to many (`0..n`, `1..n`); `redefines` names the inherited end it narrows. */
-  private collection(name: string, target: string, multiplicity: '0..n' | '1..n', kind: RelationshipModel['kind'], source = '', redefines = ''): RelationshipModel {
-    return this.relationship(name, target, multiplicity, kind, source, redefines);
-  }
-
-  private attribute(name: string, type: string, visibility: 'public' | 'protected' | 'private', initializer: string): AttributeModel {
-    const a = new AttributeModel();
-    a.name = name;
-    a.type = type;
-    a.visibility = visibility;
-    a.initializer = initializer;
-    return a;
-  }
-
-  private overridingAttribute(name: string, initializer: string): AttributeModel {
-    const a = this.attribute(name, '', 'public', initializer);
-    a.isOverride = true;
-    return a;
-  }
-
-  private parameter(name: string, type: string, defaultValue: string): ParameterModel {
-    const p = new ParameterModel();
-    p.name = name;
-    p.type = type;
-    p.defaultValue = defaultValue;
-    return p;
-  }
-
-  private method(
-    name: string,
-    parameters: ParameterModel[],
-    returnType: string,
-    body: string[],
-    modifiers: { visibility?: 'protected' | 'private'; isStatic?: boolean; isOverride?: boolean; isAsync?: boolean; isAbstract?: boolean } = {},
-  ): MethodModel {
-    const m = new MethodModel();
-    m.name = name;
-    m.parameters = parameters;
-    m.returnType = returnType;
-    m.body = body;
-    m.visibility = modifiers.visibility ?? 'public';
-    m.isStatic = modifiers.isStatic === true;
-    m.isOverride = modifiers.isOverride === true;
-    m.isAsync = modifiers.isAsync === true;
-    m.isAbstract = modifiers.isAbstract === true;
-    return m;
-  }
-
-  private getter(name: string, returnType: string, body: string[], modifiers: { visibility?: 'protected' | 'private'; isStatic?: boolean; isOverride?: boolean; isAbstract?: boolean } = {}): MethodModel {
-    const m = this.method(name, [], returnType, body, modifiers);
-    m.isGetter = true;
-    return m;
-  }
-
 }
 
 M1Catalog.start();

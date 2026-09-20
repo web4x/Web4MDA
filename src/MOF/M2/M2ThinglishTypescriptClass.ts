@@ -38,9 +38,10 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2ThinglishTypescriptClass';
-    c.language = 'Thinglish';
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2ThinglishTypescriptClass',
+      language: 'Thinglish',
+    });
   }
 }

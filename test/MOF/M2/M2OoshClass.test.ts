@@ -40,23 +40,26 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('WRITES a ClassModel as an OOSH script: nouns=objects/verbs=methods, uuid header, source=import, no --flag', () => {
-    const c = new ClassModel();
-    c.name = 'greeter';
-    c.uuid = '11111111-1111-4111-8111-111111111111';
-    c.imports = [Object.assign(new ImportModel(), { name: 'line', from: 'line' })];
-    const hello = new MethodModel();
-    hello.name = 'hello';
-    hello.description = 'greets a name';
-    hello.parameters = [Object.assign(new ParameterModel(), { name: 'name' }), Object.assign(new ParameterModel(), { name: 'loud', isOptional: true })];
-    hello.body = ['  create.result 0 "hi $1"'];
-    const variant = new MethodModel();
-    variant.name = 'run.sshd'; // a VARIANT is a more specific method, never a --flag
-    variant.body = ['  docker run -d sshd'];
-    const secret = new MethodModel();
-    secret.name = 'secret';
-    secret.visibility = 'private';
-    secret.body = ['  echo shh'];
-    c.methods = [hello, variant, secret];
+    // the typed-JSON init style (spec/model-json.md AC5): construction is one prettified literal, never assignments
+    const c = new ClassModel().init({
+      uuid: '11111111-1111-4111-8111-111111111111',
+      name: 'greeter',
+      level: 'M1',
+      language: 'OOSH',
+      imports: [new ImportModel().init({ name: 'line', from: 'line' })],
+      methods: [
+        new MethodModel().init({
+          name: 'hello',
+          description: 'greets a name',
+          parameters: [new ParameterModel().init({ name: 'name', type: '', defaultValue: '' }), new ParameterModel().init({ name: 'loud', type: '', defaultValue: '', isOptional: true })],
+          returnType: '',
+          body: ['  create.result 0 "hi $1"'],
+          visibility: 'public',
+        }),
+        new MethodModel().init({ name: 'run.sshd', returnType: '', body: ['  docker run -d sshd'], visibility: 'public' }), // a VARIANT is a more specific method, never a --flag
+        new MethodModel().init({ name: 'secret', returnType: '', body: ['  echo shh'], visibility: 'private' }),
+      ],
+    });
     const src = M2OoshClass.create().create(c).toSource();
     expect(src).toContain('# greeter — OOSH class 11111111-1111-4111-8111-111111111111');
     expect(src).toContain('source line');

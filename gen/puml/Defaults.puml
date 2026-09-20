@@ -1,0 +1,11 @@
+@startuml
+' Defaults — M1 class 45ac12ad-2428-425e-8402-b613669cc607
+class Defaults {
+  +constructor()
+  +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description']
+  +{static} displayNameOf(name: string): string
+  +{static} icon: string
+  +{static} badge: string
+  +{static} description: string
+}
+@enduml

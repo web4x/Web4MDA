@@ -1,10 +1,11 @@
 @startuml
 ' ItemModel — M1 class f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb
 abstract class ItemModel extends TypedModel {
-  +displayName = ''
-  +icon = ''
-  +badge = ''
-  +description = ''
+  +displayName = Defaults.displayNameOf(this.name)
+  +icon = Defaults.icon
+  +badge = Defaults.badge
+  +description = Defaults.description
   +constructor()
+  +init(json: Init<this>): this
 }
 @enduml

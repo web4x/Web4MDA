@@ -3,6 +3,6 @@
 abstract class Model extends Unit {
   +constructor()
   +toJSON(): Json<this>
-  +init(json: Json<this>): this
+  +init(json: Init<this>): this
 }
 @enduml

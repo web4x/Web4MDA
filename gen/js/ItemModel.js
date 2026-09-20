@@ -1,11 +1,18 @@
+import { Defaults } from './Defaults.js';
 import { TypedModel } from './TypedModel.js';
 
 export class ItemModel extends TypedModel {
-  displayName = '';
-  icon = '';
-  badge = '';
-  description = '';
+  displayName = Defaults.displayNameOf(this.name);
+  icon = Defaults.icon;
+  badge = Defaults.badge;
+  description = Defaults.description;
   constructor() {
     super();
+  }
+
+  init(json) {
+    super.init(json);
+    if (!('displayName' in json)) this.displayName = Defaults.displayNameOf(this.name);
+    return this;
   }
 }

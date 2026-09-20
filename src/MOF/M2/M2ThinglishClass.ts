@@ -50,9 +50,10 @@ export class M2ThinglishClass extends M2ES2020Class {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2ThinglishClass';
-    c.language = 'Thinglish';
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2ThinglishClass',
+      language: 'Thinglish',
+    });
   }
 }

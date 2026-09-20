@@ -12,8 +12,11 @@ export class M3Attribute extends M3Element {
   }
 
   protected override defaultModel(): AttributeModel {
-    const a = new AttributeModel();
-    a.name = 'M3Attribute';
-    return a;
+    return new AttributeModel().init({
+      name: 'M3Attribute',
+      type: '',
+      visibility: 'public',
+      initializer: '',
+    });
   }
 }

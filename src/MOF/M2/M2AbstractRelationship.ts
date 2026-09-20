@@ -59,8 +59,13 @@ export class M2AbstractRelationship extends UcpComponent {
   }
 
   protected override defaultModel(): Model {
-    const r = new RelationshipModel();
-    r.multiplicity = '0..1';
-    return r;
+    return new RelationshipModel().init({
+      name: '',
+      kind: '',
+      source: '',
+      target: '',
+      multiplicity: '0..1',
+      redefines: '',
+    });
   }
 }

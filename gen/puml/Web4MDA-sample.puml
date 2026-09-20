@@ -4,11 +4,19 @@ title Web4MDA-sample: 2 objects, 1 links
 object "sample : DefaultFolder" as o1 {
   uuid = 5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13
   name = sample
+  displayName = sample
+  icon = symbol-misc
+  badge = M1
+  description = a Web4MDA unit
   path = sample
 }
 object "readme.md : DefaultFile" as o2 {
   uuid = c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04
   name = readme.md
+  displayName = readme.md
+  icon = symbol-misc
+  badge = M1
+  description = a Web4MDA unit
   path = sample/readme.md
 }
 o1 *-- o2 : children

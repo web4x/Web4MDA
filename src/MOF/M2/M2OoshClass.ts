@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
+import { Defaults } from '../../Defaults.js';
 import { ImportModel } from '../../ImportModel.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
@@ -40,7 +41,7 @@ export class M2OoshClass extends M2ES2020Class {
   /** Renders an M1 class model as an OOSH script. */
   override sourceOf(c: ClassModel): string {
     const lines: string[] = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
-    if (c.description !== '') lines.push(`# ${c.description}`);
+    if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word
     const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.from)];
     if (sources.length > 0) {
       lines.push('');
@@ -72,11 +73,12 @@ export class M2OoshClass extends M2ES2020Class {
 
   /** Parse an OOSH script's source text into an M1 ClassModel. `name` is the object (the script/noun). */
   parse(name: string, source: string): ClassModel {
-    const c = new ClassModel();
-    c.name = name;
-    c.uuid = this.stableUuid(name); // deterministic so gen/oosh does not churn (only the class uuid reaches the output)
-    c.level = 'M1';
-    c.language = 'OOSH';
+    const c = new ClassModel().init({
+      uuid: this.stableUuid(name), // deterministic so gen/oosh does not churn (only the class uuid reaches the output)
+      name,
+      level: 'M1',
+      language: 'OOSH',
+    });
     const lines = source.split('\n');
     let seenFunction = false;
     let i = 0;
@@ -131,33 +133,35 @@ export class M2OoshClass extends M2ES2020Class {
   }
 
   private importOf(target: string): ImportModel {
-    const i = new ImportModel();
-    i.name = target;
-    i.from = target;
-    return i;
+    return new ImportModel().init({
+      name: target,
+      from: target,
+    });
   }
 
   private parseFunction(script: string, classUuid: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number } {
-    const m = new MethodModel();
-    let name = fullName;
-    if (name.startsWith('private.')) {
-      m.visibility = 'private';
-      name = name.slice('private.'.length);
-    }
+    const isPrivate = fullName.startsWith('private.');
+    const unprefixed = isPrivate ? fullName.slice('private.'.length) : fullName;
     const prefix = `${script}.`;
-    m.name = name.startsWith(prefix) ? name.slice(prefix.length) : name;
-    m.uuid = this.memberUuid(classUuid, m.name); // deterministic (option C): identity-stable round-trip, no crypto.randomUUID
+    const name = unprefixed.startsWith(prefix) ? unprefixed.slice(prefix.length) : unprefixed;
+    const uuid = this.memberUuid(classUuid, name); // deterministic (option C): identity-stable round-trip, no crypto.randomUUID
 
     const braceOnHeader = rest.includes('{');
     const doc = (braceOnHeader ? rest.slice(0, rest.indexOf('{')) : rest).trim();
     const parsedDoc = this.parseDoc(doc);
-    m.parameters = parsedDoc.parameters;
-    for (const p of m.parameters) p.uuid = this.memberUuid(m.uuid, p.name); // deterministic param uuids
-    m.description = parsedDoc.description;
+    for (const p of parsedDoc.parameters) p.uuid = this.memberUuid(uuid, p.name); // deterministic param uuids
 
     const braceStart = braceOnHeader ? start : this.findBrace(lines, start + 1);
     const captured = this.captureBody(lines, braceStart, braceOnHeader ? rest : (lines[braceStart] ?? ''));
-    m.body = captured.body;
+    const m = new MethodModel().init({
+      uuid,
+      name,
+      description: parsedDoc.description,
+      parameters: parsedDoc.parameters,
+      returnType: '',
+      body: captured.body,
+      visibility: isPrivate ? 'private' : 'public',
+    });
     return { method: m, next: captured.next };
   }
 
@@ -169,20 +173,18 @@ export class M2OoshClass extends M2ES2020Class {
     const paramSection = parts[0] ?? '';
     const description = parts.length > 1 ? parts.slice(1).join('#').trim() : '';
     for (const token of paramSection.match(/<[^>]*>/g) ?? []) {
-      const p = new ParameterModel();
-      let inner = token.slice(1, -1);
-      if (inner.startsWith('?')) {
-        p.isOptional = true;
-        inner = inner.slice(1);
-      }
+      const raw = token.slice(1, -1);
+      const isOptional = raw.startsWith('?');
+      const inner = isOptional ? raw.slice(1) : raw;
       const colon = inner.indexOf(':');
-      if (colon >= 0) {
-        p.name = inner.slice(0, colon);
-        p.defaultValue = inner.slice(colon + 1);
-      } else {
-        p.name = inner;
-      }
-      parameters.push(p);
+      parameters.push(
+        new ParameterModel().init({
+          name: colon >= 0 ? inner.slice(0, colon) : inner,
+          type: '',
+          defaultValue: colon >= 0 ? inner.slice(colon + 1) : '',
+          isOptional,
+        }),
+      );
     }
     return { parameters, description };
   }
@@ -244,10 +246,11 @@ export class M2OoshClass extends M2ES2020Class {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2OoshClass';
-    c.language = 'OOSH';
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2OoshClass',
+      language: 'OOSH',
+    });
   }
 
   /** Constructor-of-the-process: `tsx M2OoshClass.ts` → parse odocker + oo → gen/oosh/. No-op on import. */

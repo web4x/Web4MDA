@@ -29,18 +29,23 @@ export class M3Class extends M3Element {
   }
 
   private contains(target: M3Element): M3Relationship {
-    const r = new RelationshipModel();
-    r.kind = 'contains';
-    r.source = this.name;
-    r.target = target.name;
-    r.name = `${r.source} ${r.kind} ${r.target}`;
-    return new M3Relationship().init(r);
+    return new M3Relationship().init(
+      new RelationshipModel().init({
+        name: `${this.name} contains ${target.name}`,
+        kind: 'contains',
+        source: this.name,
+        target: target.name,
+        multiplicity: '0..n',
+        redefines: '',
+      }),
+    );
   }
 
   protected override defaultModel(): ClassModel {
-    const c = new ClassModel();
-    c.name = 'M3Class';
-    c.level = 'M3';
-    return c;
+    return new ClassModel().init({
+      name: 'M3Class',
+      level: 'M3',
+      language: '',
+    });
   }
 }

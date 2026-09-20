@@ -19,9 +19,10 @@ export class M2AbstractClass extends M2TypescriptClass {
   }
 
   override create(classModel: ClassModel): M1Class {
-    const m1 = new ClassModel();
-    Object.assign(m1, classModel);
-    m1.isAbstract = true;
+    const m1 = new ClassModel().init({
+      ...classModel.toJSON(),
+      isAbstract: true,
+    });
     return super.create(m1);
   }
 
@@ -30,9 +31,10 @@ export class M2AbstractClass extends M2TypescriptClass {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = super.defaultModel();
-    c.name = 'M2AbstractClass';
-    c.isAbstract = true;
-    return c;
+    return new ClassModel().init({
+      ...super.defaultModel().toJSON(),
+      name: 'M2AbstractClass',
+      isAbstract: true,
+    });
   }
 }

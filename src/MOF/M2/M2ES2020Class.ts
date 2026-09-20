@@ -49,10 +49,11 @@ export class M2ES2020Class extends UcpComponent {
 
   /** Creates an M1 class (an instance of this metaclass) from its model. */
   create(classModel: ClassModel): M1Class {
-    const m1 = new ClassModel();
-    Object.assign(m1, classModel);
-    m1.level = 'M1';
-    m1.language = this.language;
+    const m1 = new ClassModel().init({
+      ...classModel.toJSON(),
+      level: 'M1',
+      language: this.language,
+    });
     return new M1Class().init(m1, this);
   }
 
@@ -92,15 +93,15 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   protected override defaultModel(): ClassModel {
-    const c = new ClassModel();
-    c.name = 'M2ES2020Class';
-    c.level = 'M2';
-    c.language = 'ES2020';
-    return c;
+    return new ClassModel().init({
+      name: 'M2ES2020Class',
+      level: 'M2',
+      language: 'ES2020',
+    });
   }
 
   protected importLines(c: ClassModel): string[] {
-    return c.imports.map((i) => this.importLine(i));
+    return c.imports.filter((i) => !i.isTypeOnly).map((i) => this.importLine(i));
   }
 
   /** `import { X } from './X.js';` — a dialect that files kinds apart rewrites the specifier. */
