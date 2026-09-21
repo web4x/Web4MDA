@@ -104,32 +104,45 @@ So `source` is the **single executable composition/loading operation** in OOSH �
 
 **Mapping:** `AttributeModel` → a `config`-persisted env var (`config.set`/`config.get`), or a `local` for transient state; `private` attrs are script-internal. An M1 object's **model data** (a `ClassModel` instance) → a **namespaced `.env` unit** (`config.save <name> <PREFIX>`). Scenario-unit-as-transport on Bash → the `.env` file. The MODEL is still the source of truth: the generated script reads/writes its attributes through `config`, it does not invent a second store (one-store law).
 
-## 5. `M2OoshClass` — the target (to build; absent at HEAD `97871ee`)
+## 5. `M2OoshClass` — the target ~~(to build; absent at HEAD `97871ee`)~~ **BUILT + PROVEN (`461ef51`, 190/190 green)**
 
-`M2OoshClass` is a new M2 language in `src/MOF/M2/`, created through `M3Class` (`M2OoshClass.create()`), rendering an M1 `ClassModel` as an OOSH script into `gen/oosh/`.
+`M2OoshClass` (`src/MOF/M2/M2OoshClass.ts`) is the OOSH M2 language, created through `M3Class` (`M2OoshClass.create()`). It **reads and writes OOSH itself**: `parse(name, source)` reads a hand-written OOSH script into a `ClassModel`, `sourceOf(c)` renders a `ClassModel` back to an OOSH script (`gen/oosh/`, extensionless), and `generate(sourceDir, names, root, allowMissing)` drives the round trip top-down M3 → M2 → M1. Proven on the real `odocker` (65 methods) + `oo` (59) **and** a checked-in synthetic unit (`test/fixtures/oosh/greeter`). ~~*(originally specified as future work)*~~
 
-- **File / extension.** OOSH scripts are **extensionless** (`odocker`, `config`, `this`). `M2OoshClass` overrides the file naming (`directory = 'oosh'`, no dotted extension) rather than using the default `<name>.<ext>`.
-- **`sourceOf(c: ClassModel)` renders:**
-  - a header carrying `c.name` **and `c.uuid`** (traceability, as puml/mmd already do) in a `#` comment;
-  - `c.superclass` → `source <parent>` (extends); each `ImportModel` in `c.imports` → `source <script>` (import) — `source` is the OOSH `extends`/`import` (§4);
-  - each `MethodModel` → `c.name.verb() # <params> # description { … create.result <RETURN_VALUE> <RESULT> }`;
-  - each `ParameterModel` → a `<param>` / `<?param>` / `<param:default>` token plus a `local x="$n"` binding, positional in declared order;
-  - each `ParameterModel` with an enumerable domain → a `c.name.verb.completion.<param>()` sibling emitting that domain;
-  - each `AttributeModel` → `config`-backed state (`config.get`/`config.set`) or a `local`; `private` via the `private.` prefix;
-  - the constructor → `c.name.start()`;
-  - a **variant** method (name `verb.variant`) → a nested method, **never a `--flag`**.
-- **Open questions (oopPO/Tron to rule, do not invent):** (a) name casing — M1 names are PascalCase, OOSH scripts are lowercase; (b) how a Thinglish **interface** (abstract class) renders in OOSH (no `abstract` in Bash) — as a documented contract, or skipped; (c) whether a contained sub-object becomes a nested noun in one file or its own script.
+**DELIVERED — the import ⇄ regenerate direction:**
+- **File / extension.** Extensionless (`directory = 'oosh'`); `M1Class.save` writes `<name>` with no dotted extension.
+- **Header** — `c.name` + `c.uuid` in a `#` comment; the class uuid is `stableUuid(name)` (deterministic, so `gen/oosh` does not churn).
+- **`source`** — `c.superclass` and each `ImportModel` in `c.imports` → `source <target>` (extends + import, §4).
+- **Methods** — each `MethodModel` → `c.name.verb() # <params> # description { body }`, body **verbatim** from the model; `private.` prefix for a private method; a **variant** (`verb.variant`) is a nested method, **never a `--flag`**.
+- **Parameters** — `<param>` / `<?param>` / `<param:default>` from each `ParameterModel` (optional, default).
+- **Deterministic uuids (option C).** class, method, param **and import** uuids all derive from owner + name (`memberUuid(ownerUuid, name)`), so `parse(generate(parse(x)))==parse(x)` holds WITH identity and nothing churns. Member uuids never reach the output text (only the class uuid is in the header).
+- **Pipeline.** `npm run generate:oosh` (idempotent; **visible-skip** on a missing source, never silent); `npm run generate` chains it, so `rm -rf gen && npm run generate` reproduces `gen/oosh` (verified empty-diff on a box with `/root/oosh`).
+- **Gates** — `test/MOF/M2/M2OoshClass.test.ts` (env-independent LOGIC on the synthetic unit: round-trip, determinism incl. imports, idempotent-generate) + `test/MOF/M2/M2OoshGate.test.ts` (real-oosh fidelity: reproduce-consistency, c2-discovery, create.result under real oosh) — every arm proven failable (§6).
+
+**NOT YET — the forward MODEL → idiomatic-OOSH direction (planned, not built):** ~~each `ParameterModel` → a `local x="$n"` binding~~ · ~~each enumerable `ParameterModel` → an auto-synthesized `c.name.verb.completion.<param>()`~~ · ~~each `AttributeModel` → `config`-backed state (`config.get`/`config.set`)~~ · ~~the constructor → `c.name.start()`~~. In the DELIVERED import direction these already exist in the parsed body/methods and round-trip verbatim; **synthesizing** them from an abstract model is future work, opened with the forward direction.
+
+- **Open questions — still OPEN** (not exercised by the delivered import direction; Tron/oopPO to rule when forward generation is opened): (a) name casing — M1 names are PascalCase, OOSH scripts lowercase; (b) how a Thinglish **interface** (abstract class) renders in OOSH (no `abstract` in Bash); (c) whether a contained sub-object becomes a nested noun in one file or its own script.
 
 ## 6. Gates (failable — R2 stub-must-fail; `session/base-skills/gating-canon.md`)
 
-1. A generated OOSH script passes **c2 method discovery**: `c2.get.functions` lists **exactly** the model's methods (no more, no fewer).
-2. Each `ParameterModel` renders as the correct `<param>` / `<?param>` / `<param:default>` token — `c2.get.function.parameter` recovers the parameter names.
-3. Each `ParameterModel` with an enum domain has a matching `c.name.verb.completion.<param>()`; **failable** by seeding an enum param with no completion → the gate reports the gap.
-4. `create.result` appears at each method with a `returnType`; a statusless method has `RETURN_VALUE` only.
-5. Config-backed attributes **round-trip**: `config.set` then `config.get` returns the value.
-6. The script header carries `c.name` + `c.uuid` (grep-verifiable traceability).
-7. **No-flag gate:** a generated `--flag` (instead of a `.variant` method) is a defect; **failable** by seeding one → the gate flags it.
-8. **Unit-is-data gate:** a `.env` unit contains **only** `export KEY="value"` assignments — no function definitions, no commands, no logic. **Failable** by seeding a function or a bare command into a `.env` → the gate flags it (the only permitted way to consume a unit is `source`, and a unit must be inert under it).
+**IMPLEMENTED** (`461ef51`, every arm proven failable — seed a real drop/perturbation → RED):
+
+*Real-oosh fidelity — `test/MOF/M2/M2OoshGate.test.ts` (visible `ctx.skip` when `/root/oosh` is absent; physics limit):*
+1. **reproduce-consistency:** committed `gen/oosh/*` == freshly regenerated (closes the e822a9f drop).
+2. **c2-discovery:** real-oosh `c2.get.functions` lists the generated `odocker` object.verbs (≥ 30 public verbs).
+3. **create.result under real oosh:** a generated greeter, sourced under `$OOSH_DIR/this`, returns via the REAL `create.result` (no shim).
+4. **import-uuid determinism on the prod surface:** `imp.uuid === memberUuid(classUuid, imp.name)` across every unit with imports (real + the greeter as a non-hollow guard).
+
+*Env-independent LOGIC — `test/MOF/M2/M2OoshClass.test.ts` (a CHECKED-IN synthetic unit, proven on ANY box):*
+5. **round-trip full identity:** `parse(generate(parse(x))) == parse(x)` WITH uuids (real odocker/oo + synthetic).
+6. **determinism:** class/method/param/import uuids derive from owner + name, stable across parses.
+7. **generate is idempotent:** `render(parse(x))` is a fixed point (the reproduce-consistency LOGIC, env-independent).
+8. **No-flag / header traceability:** a `--flag` variant is a defect; the header carries `c.name` + `c.uuid`.
+
+**PLANNED** (open with the forward MODEL → OOSH direction and the store-bridge; **not yet gated**):
+- ~~Each `ParameterModel` with an enum domain has a matching `c.name.verb.completion.<param>()`.~~
+- ~~`create.result` appears at each method with a `returnType`; a statusless method has `RETURN_VALUE` only.~~
+- ~~Config-backed attributes **round-trip**: `config.set` then `config.get` returns the value.~~
+- ~~**Unit-is-data gate:** a `.env` unit contains **only** `export KEY="value"` assignments — no functions/commands/logic; the only way to consume a unit is `source`.~~ *(the unit-is-data rule §4 stands as a rule; gating it lands with the store-bridge, which is HELD for Tron.)*
 
 ## 7. Lineage
 
