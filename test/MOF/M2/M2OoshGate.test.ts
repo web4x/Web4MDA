@@ -150,4 +150,20 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     expect(lang.memberUuid('owner-1', 'hello')).not.toBe(lang.memberUuid('owner-1', 'hello2')); // name change -> RED
     expect(lang.memberUuid('owner-1', 'hello')).not.toBe(lang.memberUuid('owner-2', 'hello')); // owner change -> RED
   });
+
+  it('import-uuid determinism on the PROD surface: every OOSH unit that HAS imports gets a derived (deterministic) uuid — the REAL scripts plus the checked-in greeter as a guaranteed-non-empty guard (never hollow; a real script gaining imports is auto-covered)', () => {
+    const lang = M2OoshClass.create();
+    const units: Array<{ name: string; src: string }> = [{ name: 'greeter', src: readFileSync('test/fixtures/oosh/greeter', 'utf8') }];
+    if (existsSync(OOSH_DIR)) for (const n of NAMES) if (existsSync(`${OOSH_DIR}/${n}`)) units.push({ name: n, src: readFileSync(`${OOSH_DIR}/${n}`, 'utf8') });
+    let imports = 0;
+    for (const u of units) {
+      const model = lang.parse(u.name, u.src);
+      for (const imp of model.imports) {
+        expect(imp.uuid, `${u.name}/${imp.name}`).toBe(lang.memberUuid(model.uuid, imp.name));
+        imports += 1;
+      }
+    }
+    expect(imports, 'at least the greeter must exercise an import — never a hollow pass').toBeGreaterThan(0);
+  });
+
 });
