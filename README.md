@@ -10,7 +10,7 @@ Binding rules for all code live in [`spec/`](spec/index.md) — start with [How 
 
 - Diagram rendering: a `plantuml/plantuml-server` reachable at `PLANTUML_SERVER` (default `http://localhost:8089`; WODA.prod runs the docker container `plantuml-server` on 8089). Without it `npm run generate` still writes `.puml`/`.mmd`; the `.svg` step and its gates are skipped.
 
-- Node >= 22.12 (`.nvmrc` → 22). On WODA.prod the system `node` is v16; use `/opt/node22/bin` (`node22` / `npm22` on PATH — prepend the real bindir, not the symlink dir).
+- Node >= 22.12 (`.nvmrc` → 22). Every `npm run …` goes through `scripts/node22.mjs`, which finds a Node >= 22 (e.g. `/opt/node22/bin` on WODA.prod, where the system `node` is v16) and re-runs the script with it — a plain shell just works; only when no Node 22 exists anywhere does it say so and stop.
 - TypeScript 7 · ESM (`"type": "module"`, `NodeNext`) · strict.
 - Tests: vitest, in `test/` mirroring `src/`. Dev runner: tsx.
 
