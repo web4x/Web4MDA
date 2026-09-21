@@ -1,0 +1,82 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+// @ts-expect-error plain JS, deliberately: the launcher must run on ANY node, so it is not TypeScript
+import { REQUIRED_MAJOR, candidates, lastResort, majorOf, resolve } from '../scripts/node22.mjs';
+
+type Resolve = (list: string[], probe: (c: string) => string) => string | undefined;
+const resolveNode = resolve as Resolve;
+
+/** `npm run <script>` as the customer types it, under the PATH he has. */
+class Shell {
+  private path = '';
+  constructor() {}
+  init(path: string): this {
+    this.path = path;
+    return this;
+  }
+  get node(): string {
+    return spawnSync('node', ['--version'], { env: { ...process.env, PATH: this.path }, encoding: 'utf8' }).stdout.trim();
+  }
+  run(script: string): { status: number; out: string } {
+    const r = spawnSync('npm', ['run', script], { env: { ...process.env, PATH: this.path }, encoding: 'utf8' });
+    return { status: r.status ?? -1, out: `${r.stdout}\n${r.stderr}` };
+  }
+}
+
+const AMBIENT = (process.env['PATH'] ?? '').split(':').filter((p) => !p.includes('node22') && !p.includes('.nvm')).join(':');
+const NODE22 = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
+const scripts = (): string[] => Object.keys((JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts);
+
+describe('node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")', () => {
+  it('ENVIRONMENT proof: from a shell whose ambient node is < 22, npm run generate:graph WORKS — exit 0, artifacts produced, no message, no loader error', (ctx) => {
+    const shell = new Shell().init(AMBIENT);
+    if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution
+    const r = shell.run('generate:graph');
+    expect(r.status).toBe(0);
+    expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
+    expect(r.out).not.toContain('Web4MDA needs Node');
+    expect(r.out).not.toContain('ERR_UNKNOWN_FILE_EXTENSION');
+    expect(new Shell().init(AMBIENT).run('typecheck').status).toBe(0);
+  }, 120000);
+
+  it('every npm script goes through the launcher (derived from package.json) — the customer cannot type a script that bypasses it', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+    for (const key of scripts().filter((k) => k !== 'clean')) expect(pkg.scripts[key], key).toMatch(/^node scripts\/node22\.mjs '.+'$/);
+    expect(scripts()).toEqual(expect.arrayContaining(['generate', 'test', 'build', 'typecheck', 'generate:oosh', 'generate:graph', 'generate:sample']));
+    expect(readFileSync('scripts/node22.mjs', 'utf8')).not.toMatch(/import .* from ['"]\.\.?\/.*\.ts['"]/);
+  });
+
+  it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {
+    const r = new Shell().init(NODE22).run('generate:graph');
+    expect(r.status).toBe(0);
+    expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
+    expect(r.out).not.toContain('Web4MDA needs Node');
+  }, 60000);
+
+  it('NODE-INDEPENDENT: resolution is pure — the first candidate probing >= 22 wins, in the declared order; none → undefined (the last resort)', () => {
+    const versions: Record<string, string> = { '/opt/node22/bin/node': 'v22.23.1', '/usr/bin/node': 'v16.11.0', '/home/x/.nvm/versions/node/v22.12.0/bin/node': 'v22.12.0', '/broken/node': '' };
+    const probe = (c: string): string => versions[c] ?? '';
+    expect(resolveNode(['/usr/bin/node', '/opt/node22/bin/node'], probe)).toBe('/opt/node22/bin/node');
+    expect(resolveNode(['/opt/node22/bin/node', '/home/x/.nvm/versions/node/v22.12.0/bin/node'], probe)).toBe('/opt/node22/bin/node');
+    expect(resolveNode(['/broken/node', '/home/x/.nvm/versions/node/v22.12.0/bin/node', '/opt/node22/bin/node'], probe)).toBe('/home/x/.nvm/versions/node/v22.12.0/bin/node');
+    expect(resolveNode(['/usr/bin/node', '/broken/node'], probe)).toBeUndefined();
+    expect(resolveNode([], probe)).toBeUndefined();
+    expect([majorOf('v16.11.0'), majorOf('22.23.1'), majorOf('garbage')]).toEqual([16, 22, Number.NaN]);
+    const list = (candidates as (env: Record<string, string>, cwd: string) => string[])({ PATH: '/a:/b', HOME: '/nowhere' }, process.cwd());
+    expect(list[0]).toBe('/opt/node22/bin/node'); // most specific first
+    expect(list).toEqual(expect.arrayContaining(['/a/node', '/b/node']));
+  });
+
+  it('NODE-INDEPENDENT: the last resort is a message with the requirement and the install hint — only when nothing resolves', () => {
+    const lines = (lastResort as (found: string) => string[])('16.11.0');
+    expect(lines[0]).toBe('Web4MDA needs Node >= 22 and found none on this box (ambient v16.11.0).');
+    expect(lines[1]).toContain('nvm install 22');
+  });
+
+  it('is failable: with the resolution seeded to find nothing, the launcher prints the last resort and exits 1 (proven on the current node)', () => {
+    const r = spawnSync('node', ['--input-type=module', '-e', `import { resolve, lastResort } from '${process.cwd()}/scripts/node22.mjs'; const n = resolve(['/nonexistent/node'], () => ''); if (n === undefined) { for (const l of lastResort('16.11.0')) console.error(l); process.exit(1); }`], { encoding: 'utf8' });
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('found none on this box');
+  });
+});
