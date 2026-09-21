@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../src/ClassModel.js';
@@ -122,6 +122,60 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  // ── env-independent LOGIC on a CHECKED-IN synthetic oosh unit (oopPO MEDIUM rank) ──────────────────
+  // Coverage must never hinge on an incidental fact (a box happening to have /root/oosh). These arms prove
+  // the parse/generate/round-trip/determinism LOGIC on ANY box; the real-oosh arms in M2OoshGate.test.ts
+  // COMPLEMENT them with FIDELITY where the runtime exists — neither replaces the other (a synthetic-only
+  // OOSH gate would be a gate that mocks the mechanism).
+  const SYNTH = 'test/fixtures/oosh/greeter';
+
+  it('synthetic unit is present (checked in — not hostage to /root/oosh)', () => {
+    expect(existsSync(SYNTH)).toBe(true);
+  });
+
+  it('LOGIC round-trip (any box): parse(generate(parse(x))) == parse(x) WITH uuids on the synthetic unit', () => {
+    const lang = M2OoshClass.create();
+    const model = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
+    const model2 = lang.parse('greeter', lang.create(model).toSource());
+    expect(model2).toEqual(model); // full identity (option C: deterministic member uuids)
+    // the conventions the unit exercises are recovered:
+    expect(model.imports.map((i) => i.from)).toEqual(['line', 'oo']);
+    expect(model.methods.map((m) => m.name)).toEqual(['hello', 'hello.loud', 'secret', 'workspace.set.completion.path']);
+    const hello = model.methods.find((m) => m.name === 'hello');
+    expect(hello?.parameters.map((p) => [p.name, p.isOptional, p.defaultValue])).toEqual([
+      ['name', false, ''],
+      ['loud', true, ''],
+      ['greeting', false, 'hi'],
+    ]);
+    expect(model.methods.find((m) => m.name === 'secret')?.visibility).toBe('private');
+  });
+
+  it('LOGIC round-trip is FAILABLE (any box): a dropped method in the text yields a different model (seed -> RED)', () => {
+    const lang = M2OoshClass.create();
+    const src = readFileSync(SYNTH, 'utf8');
+    const model = lang.parse('greeter', src);
+    const tampered = src.replace(/^greeter\.hello\.loud\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
+    expect(lang.parse('greeter', tampered)).not.toEqual(model); // a dropped method is a different model -> RED
+  });
+
+  it('LOGIC determinism (any box): member uuids derive from owner+name, stable across parses on the synthetic unit', () => {
+    const lang = M2OoshClass.create();
+    const model = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
+    for (const m of model.methods) {
+      expect(m.uuid, m.name).toBe(lang.memberUuid(model.uuid, m.name));
+      for (const p of m.parameters) expect(p.uuid, `${m.name}/${p.name}`).toBe(lang.memberUuid(m.uuid, p.name));
+    }
+    const again = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
+    expect(again.methods.map((m) => m.uuid)).toEqual(model.methods.map((m) => m.uuid)); // no crypto.randomUUID
+  });
+
+  it('LOGIC generate is idempotent (any box): render(parse(x)) is a fixed point on the synthetic unit', () => {
+    const lang = M2OoshClass.create();
+    const g1 = lang.create(lang.parse('greeter', readFileSync(SYNTH, 'utf8'))).toSource();
+    const g2 = lang.create(lang.parse('greeter', g1)).toSource();
+    expect(g2).toBe(g1); // the reproduce-consistency LOGIC, env-independent (committed==regen relies on this)
   });
 
   it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', () => {

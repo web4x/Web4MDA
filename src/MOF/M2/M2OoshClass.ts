@@ -87,7 +87,7 @@ export class M2OoshClass extends M2ES2020Class {
       const line = lines[i] ?? '';
       const sourced = line.match(/^(?:source|\.)\s+(\S+)/);
       if (sourced !== null && !seenFunction) {
-        c.imports.push(this.importOf(sourced[1] ?? ''));
+        c.imports.push(this.importOf(c.uuid, sourced[1] ?? ''));
         i += 1;
         continue;
       }
@@ -133,8 +133,9 @@ export class M2OoshClass extends M2ES2020Class {
     return written;
   }
 
-  private importOf(target: string): ImportModel {
+  private importOf(classUuid: string, target: string): ImportModel {
     return new ImportModel().init({
+      uuid: this.memberUuid(classUuid, target), // deterministic (option C): imports round-trip WITH identity, no crypto.randomUUID
       name: target,
       from: target,
     });

@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# greeter — a synthetic OOSH unit (checked in) that exercises every convention M2OoshClass reads/writes,
+# so the parse/generate/round-trip/determinism LOGIC is proven on ANY box (no /root/oosh needed).
+# The real-oosh fidelity arms in M2OoshGate.test.ts COMPLEMENT this — neither replaces the other.
+
+source line
+source oo
+
+greeter.hello() # <name> <?loud> <greeting:hi> # greets a name
+{
+  create.result 0 "$greeting $1"
+}
+
+greeter.hello.loud() # <name> # greets loudly (a variant is a more specific method, never a --flag)
+{
+  create.result 0 "HI $1"
+}
+
+private.greeter.secret()
+{
+  echo shh
+}
+
+greeter.workspace.set.completion.path()
+{
+  compgen -d "$1"
+}
