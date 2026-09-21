@@ -163,12 +163,15 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   it('LOGIC determinism (any box): member uuids derive from owner+name, stable across parses on the synthetic unit', () => {
     const lang = M2OoshClass.create();
     const model = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
+    expect(model.imports.length, 'greeter has imports to exercise import-uuid determinism').toBeGreaterThan(0);
+    for (const imp of model.imports) expect(imp.uuid, imp.name).toBe(lang.memberUuid(model.uuid, imp.name)); // imports are units too (option C)
     for (const m of model.methods) {
       expect(m.uuid, m.name).toBe(lang.memberUuid(model.uuid, m.name));
       for (const p of m.parameters) expect(p.uuid, `${m.name}/${p.name}`).toBe(lang.memberUuid(m.uuid, p.name));
     }
     const again = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
     expect(again.methods.map((m) => m.uuid)).toEqual(model.methods.map((m) => m.uuid)); // no crypto.randomUUID
+    expect(again.imports.map((i) => i.uuid)).toEqual(model.imports.map((i) => i.uuid)); // imports stable across parses too
   });
 
   it('LOGIC generate is idempotent (any box): render(parse(x)) is a fixed point on the synthetic unit', () => {
