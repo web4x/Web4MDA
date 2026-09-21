@@ -24,6 +24,12 @@ class Invocation {
 const SYSTEM = (process.env['PATH'] ?? '').split(':').filter((p) => !p.includes('node22')).join(':');
 const NODE22 = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
 
+/** The generate scripts as package.json declares them — derived, never a hand list (gating canon). */
+const generateScripts = (): string[] => {
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+  return Object.keys(pkg.scripts).filter((k) => k === 'generate' || k.startsWith('generate:'));
+};
+
 /** The preflight's pure decision, typed for the gate. */
 type Verdict = { ok: boolean; lines: string[] };
 const decide = preflight as (version: string, script?: string) => Verdict;
@@ -39,7 +45,8 @@ describe('preflight — the entry point explains itself (customer-hit: Tron ran 
       expect(v.lines.join('\n'), old).toContain('README "Toolchain"');
     }
     for (const fine of ['22.0.0', '22.23.1', 'v22.12.0', '23.5.0', '24.0.0']) expect(decide(fine, 'generate'), fine).toEqual({ ok: true, lines: [] });
-    for (const script of ['generate', 'generate:oosh', 'generate:graph', 'generate:sample']) expect(decide('16.11.0', script).lines[1]).toBe(`Run:  PATH=${KNOWN_NODE22}:$PATH npm run ${script}`);
+    expect(generateScripts().length).toBeGreaterThanOrEqual(4);
+    for (const script of generateScripts()) expect(decide('16.11.0', script).lines[1]).toBe(`Run:  PATH=${KNOWN_NODE22}:$PATH npm run ${script}`);
     expect(decide('16.11.0').lines[1]).toContain('npm run generate'); // the default script
     expect(decide('garbage', 'generate').ok).toBe(false); // an unparsable version is not a pass
     expect(decide('16.11.0', 'generate').lines.join('\n')).not.toContain('ERR_UNKNOWN_FILE_EXTENSION');
@@ -65,7 +72,7 @@ describe('preflight — the entry point explains itself (customer-hit: Tron ran 
     const old = new Invocation().init(SYSTEM);
     const major = Number(old.node.replace('v', '').split('.')[0]);
     if (!(major < 22)) ctx.skip(); // this box's ambient node is not old: the seed is not available here (visible skip)
-    for (const script of ['generate', 'generate:graph', 'generate:oosh', 'generate:sample']) {
+    for (const script of generateScripts()) {
       const r = old.run(script);
       expect(r.status, script).not.toBe(0);
       expect(r.out, script).toContain(`Web4MDA needs Node >= 22 (found ${old.node}).`);

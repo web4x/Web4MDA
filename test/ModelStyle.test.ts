@@ -60,7 +60,16 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     const catalog = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
     const entries = [...catalog.matchAll(/^  (\w+)Class\(\): ClassModel \{\n    return new ClassModel\(\)\.init\(\{\n/gm)];
     expect(entries).toHaveLength(new M1Catalog().init().classes().length);
-    for (const kind of ['ImportModel', 'AttributeModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'TypeAliasModel']) expect(catalog, kind).toContain(`new ${kind}().init({\n`);
+    // the model kinds a ClassModel NESTS — derived from the model itself: every `XModel[]`-typed attribute of ClassModel, transitively (MethodModel nests ParameterModel)
+    const models = new M1Catalog().init().classes();
+    const nestedIn = (name: string): string[] => (models.find((c) => c.name === name)?.attributes ?? []).map((a) => /^(\w+Model)\[\]$/.exec(a.type)?.[1] ?? '').filter((n) => n !== '');
+    const nested: string[] = [];
+    const walk = (name: string): void => {
+      for (const n of nestedIn(name)) if (!nested.includes(n)) nested.push(n), walk(n);
+    };
+    walk('ClassModel');
+    expect([...nested].sort()).toEqual(['AttributeModel', 'ImportModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'TypeAliasModel']); // a pin of the derived set
+    for (const kind of nested) expect(catalog, kind).toContain(`new ${kind}().init({\n`);
     expect(catalog).not.toMatch(/this\.(attribute|method|getter|parameter|relationship|collection|generalization|realization|import|typeImport|typeAlias|classModel)\(/);
   });
 
