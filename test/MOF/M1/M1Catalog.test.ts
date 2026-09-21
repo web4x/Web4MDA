@@ -148,7 +148,9 @@ describe('M1Catalog', () => {
     const model = new Web4MDAModel() as { uuid: string; name: string; displayName: string; icon: string; badge: string; description: string };
     expect(new Web4MDAModel()).toBeInstanceOf(ItemModel);
     expect(new Web4MDAModel()).toBeInstanceOf(TypedModel);
-    for (const name of ['ClassModel', 'AttributeModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'PlantUmlServerModel']) {
+    const concreteModels = new M1Catalog().init().concreteClasses().filter((c) => c.name.endsWith('Model') && c.name !== 'Web4MDAModel').map((c) => c.name); // derived from the catalog (gating canon)
+    expect(concreteModels.length).toBeGreaterThanOrEqual(8);
+    for (const name of concreteModels) {
       const instance = new (await jsClass(name))() as { displayName: string; icon: string; badge: string; description: string };
       expect(instance, name).toBeInstanceOf(ItemModel);
       expect([instance.displayName, instance.icon, instance.badge, instance.description], name).toEqual(['', 'symbol-misc', 'M1', 'a Web4MDA unit']); // central defaults (Defaults) — generated JS carries them too

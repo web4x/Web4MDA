@@ -62,7 +62,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     const svg = readFileSync('gen/svg/Web4MDA-interfaces.svg', 'utf8');
     expect(svg).toMatch(/^<svg /);
     expect(svg).not.toContain('Welcome to PlantUML');
-    for (const name of ['Web4MDA', 'UcpComponent', 'Container', 'View']) expect(svg).toContain(name);
+    for (const c of graph.classes) expect(svg, c.name).toContain(c.name); // every node, derived from the graph
   });
 
   it('is failable: focusing elsewhere or dropping an implements changes the closure', () => {

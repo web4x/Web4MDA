@@ -264,9 +264,12 @@ Smell: a base or meta class whose `import` lines list its own subclasses/instanc
 10. Does the new class already exist under another name? (§9)
 11. Is there a bolted-on recovery/handshake? (§10)
 12. Does any base/meta class import its subclasses or instances — does any level import a level below it? (§10a)
+13. Does any gate walk a hand-written list of files/classes where its title claims every/all/anywhere? Derive it (readdirSync / catalog / graph); a literal may only pin a derived set. (§12)
 
 A "yes" on any line is a defect to fix before the diff is green — tests passing does not override this list.
 
 ## 12. Gating this spec
 
 A tester gates the **hazard**, not the actors: count implementations of a behaviour *outside* its owning class and assert **0** (the owning method excepted positionally, never by a self-describing phrase); assert no content-type-as-string; assert no non-unit payload past the ingress edge; assert **every exported class has a parameterless constructor** (`X.length === 0`, `new X()` succeeds), a `model` property equal to `{}` before `init()`, and an `init()` that returns the same instance and flips `isInitialized` to `true`. Each gate must be **failable** — seed a real violation and watch it go red before trusting the green.
+
+**A gate's scan list is DERIVED from ground truth, never hand-written** (standing rule, oopPO 2026-09-21 — the third time this class bit: key order asserted-not-proven, catalog-vs-hand-list, a "no two-step init anywhere" arm that scanned a literal list of 6 of 57 files). The set a gate walks — files, classes, interfaces, models, nodes — comes from `readdirSync`, the catalog (`classes()`, `interfaceClasses()`, `concreteClasses()`), the graph, or the model at hand; a literal list may only PIN a derived set (`expect(derived).toEqual([...])`, so the pin itself is checked), never BE the scan. A title that says "every" / "all" / "anywhere" is a claim about the derived set; the assertion must walk that set. Review line 13.

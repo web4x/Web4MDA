@@ -78,7 +78,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     const svg = readFileSync('gen/svg/Web4MDA-graph.svg', 'utf8');
     expect(svg).toMatch(/^<svg /);
     expect(svg).not.toContain('Welcome to PlantUML');
-    for (const name of ['UcpComponent', 'Container', 'Package', 'Web4MDA']) expect(svg).toContain(name);
+    for (const c of graph.classes) expect(svg, c.name).toContain(c.name); // every node, derived from the graph
   });
 
   it('is failable: a dropped node or edge is missing from the rendering', () => {

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { Component } from '../src/Component.js';
@@ -48,6 +48,25 @@ class Tsc {
   }
 }
 
+/** Every .ts under src/, recursively — the scan list DERIVED from disk (gating canon: never a hand-written list). */
+class SourceFiles {
+  private paths: string[] = [];
+  constructor() {}
+  init(root = 'src'): this {
+    const walk = (dir: string): void => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        if (e.isDirectory()) walk(`${dir}/${e.name}`);
+        else if (e.name.endsWith('.ts')) this.paths.push(`${dir}/${e.name}`);
+      }
+    };
+    walk(root);
+    return this;
+  }
+  get all(): string[] {
+    return this.paths;
+  }
+}
+
 describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21)', () => {
   it('AC8 — component-level typed init: new DefaultFolder().init({ … }) yields a FileModel, populated; the JSON is tsc-checked against FileModel', () => {
     const folder = new DefaultFolder().init({ name: 'sample', path: 'sample' });
@@ -71,12 +90,20 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     expect(sample).toContain('new DefaultFolder().init({');
     expect(sample).not.toContain('new FileModel()');
     const twoStep = /new \w+\(\)\.init\(\s*new \w+Model\(\)\.init\(/;
-    for (const f of ['src/Web4MDA.ts', 'src/DefaultFile.ts', 'src/DefaultFolder.ts', 'src/Package.ts', 'src/MOF/M1/M1Sample.ts', 'src/MOF/M3/M3Class.ts']) expect(readFileSync(f, 'utf8'), f).not.toMatch(twoStep);
+    const files = new SourceFiles().init('src').all; // derived from disk: every src site, not a list someone remembered
+    expect(files.length).toBeGreaterThanOrEqual(57);
+    for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(twoStep);
     expect("new DefaultFolder().init(\n  new FileModel().init({ name: 'x' }),\n)").toMatch(twoStep);
   });
 
-  it('AC9 — no boilerplate in the leaf: DefaultFile / DefaultFolder declare their model class and what they add, nothing else', () => {
-    for (const f of ['src/DefaultFile.ts', 'src/DefaultFolder.ts']) {
+  it('AC9 — no boilerplate in the leaf: every default component (the classes realizing File or Folder directly, derived from the catalog) declares its model class and what it adds, nothing else', () => {
+    const leaves = new M1Catalog()
+      .init()
+      .classes()
+      .filter((c) => !c.isInterface && !c.isAbstract && c.interfaces.some((i) => i === 'File' || i === 'Folder'))
+      .map((c) => `src/${c.name}.ts`);
+    expect(leaves.sort()).toEqual(['src/DefaultFile.ts', 'src/DefaultFolder.ts']); // today's ground truth; the scan itself is derived
+    for (const f of leaves) {
       const src = readFileSync(f, 'utf8').replace(/\/\*\*[\s\S]*?\*\//g, '');
       expect(src, f).not.toMatch(/new \w+Model\(\)/);
       expect(src, f).not.toMatch(/this\.model\s*=/);
@@ -84,7 +111,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
       expect(src, f).toMatch(/static override get typeArguments\(\)[^{]*\{\n\s*return \{ UcpComponent: \[FileModel\] \};/);
     }
     const catalog = new M1Catalog().init();
-    for (const name of ['DefaultFile', 'DefaultFolder']) expect(catalog.classes().find((c) => c.name === name)?.methods.map((m) => m.name), name).toEqual([]);
+    for (const f of leaves) expect(catalog.classes().find((c) => `src/${c.name}.ts` === f)?.methods.map((m) => m.name), f).toEqual([]);
   });
 
   it('AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member', () => {

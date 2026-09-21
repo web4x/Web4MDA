@@ -63,10 +63,12 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
   });
 
-  it('an interface is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {
-    for (const name of ['Unit', 'Container', 'Displayable', 'Component', 'View', 'Tree']) {
+  it('EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {
+    const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived, never a hand list (gating canon)
+    expect(interfaces.length).toBeGreaterThanOrEqual(8);
+    for (const name of interfaces) {
       const src = readFileSync(`src/${name}.ts`, 'utf8');
-      expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<T>)? extends (Interface|Tree|Container<\\w+>) \\{$`, 'm'));
+      expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<T>)? extends (Interface|Tree|Unit|File|Container<\\w+>)( implements [\\w<>, ]+)? \\{$`, 'm'));
       expect(src, name).not.toMatch(/^export interface/m);
     }
     expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
