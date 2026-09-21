@@ -1,6 +1,6 @@
 # Model JSON — `toJSON()` + typed `init()` (the scenario-unit foundation)
 
-*Spec 6 — Tron, 2026-09-18. **Owned by oopPO** (Tron: "you need to own the spec updates for all I tell you"). oopExpert implements the framework mechanism against this spec; oopTester gates against the acceptance criteria. This spec is faithful to Tron's word; its mechanics are refined with oopExpert, never overriding Tron's intent.*
+*Spec 7 — Tron, 2026-09-18. **Owned by oopPO** (Tron: "you need to own the spec updates for all I tell you"). oopExpert implements the framework mechanism against this spec; oopTester gates against the acceptance criteria. This spec is faithful to Tron's word; its mechanics are refined with oopExpert, never overriding Tron's intent.*
 
 ## Tron's directive (verbatim, 2026-09-18)
 
