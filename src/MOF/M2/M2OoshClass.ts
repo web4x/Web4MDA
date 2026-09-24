@@ -115,7 +115,8 @@ export class M2OoshClass extends M2ES2020Class {
    * through M3 → M2 → M1 (Tron): `M3Class` makes the M2 target, the M2 target makes the M1 class, M1 saves.
    * Returns the written paths.
    */
-  generate(sourceDir = process.env['OOSH_DIR'] ?? '/root/oosh', names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
+  generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
+    if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
     mkdirSync(`${root}/oosh`, { recursive: true });
     const written: string[] = [];
     for (const name of names) {
@@ -258,8 +259,16 @@ export class M2OoshClass extends M2ES2020Class {
   /** Constructor-of-the-process: `tsx M2OoshClass.ts` → parse odocker + oo → gen/oosh/. No-op on import. */
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     if (!super.start(argv, entry)) return false;
-    // Pipeline entry (npm run generate:oosh): allowMissing so a box without /root/oosh is loud-but-non-fatal.
-    for (const p of M2OoshClass.create().generate(process.env['OOSH_DIR'] ?? '/root/oosh', ['odocker', 'oo'], 'gen', true)) console.log(p);
+    // OOSH is an EXTERNAL product: Web4MDA cannot compute its install path from its own root, so the location is
+    // carved out of root-relativity (AC15) — but NOT out of refuse-rather-than-guess. `OOSH_DIR` must be NAMED;
+    // a machine-specific default (`/root/oosh` is WODA.prod, `/Users/donges/oosh` is the Mac) would be a positional
+    // guess in an env-var costume and silently wrong off this box. Absent → the step SKIPS VISIBLY, never silently.
+    const sourceDir = globalThis.process?.env['OOSH_DIR'] ?? '';
+    if (sourceDir === '') {
+      console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');
+      return true;
+    }
+    for (const p of M2OoshClass.create().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
     return true;
   }
 }

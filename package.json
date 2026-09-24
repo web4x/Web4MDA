@@ -11,7 +11,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "start": "node scripts/node22.mjs 'tsx src/Web4MDA.ts'"
+    "start": "node scripts/node22.mjs 'node scripts/bootstrap.mjs'"
   },
   "devDependencies": {
     "@types/node": "^26.5.1",

@@ -1,9 +1,10 @@
 import { UcpUnit } from './UcpUnit.js';
 
 /**
- * NodeShell — the Node-only capability of this repository, as a class: where the root is (located via `.git`,
- * never an absolute literal — bootstrap.md rule 8), whether this project's npm units are present, and how to run
- * a command under Node >= 22 by REUSING `scripts/node22.mjs` (rule 4: nothing re-implements version resolution).
+ * NodeShell — the Node-only capability of this repository, as a class: where the roots are (`packageRoot()` and
+ * `repositoryRoot()`, each by its OWN marker, each reporting that marker and throwing when it is absent — never an
+ * absolute literal and never a positional guess, bootstrap.md rule 8 / AC15), whether this project's npm units are
+ * present, and how to run a command under Node >= 22 by REUSING `scripts/node22.mjs` (rule 4).
  * It carries NO static `node:` import either: every Node module is reached by dynamic import behind the `isNode`
  * guard (rule 3), so this class is catalogued like any other and its generated JS stays browser-clean.
  */
@@ -17,31 +18,53 @@ export class NodeShell extends UcpUnit {
     return globalThis.process?.versions?.node !== undefined;
   }
 
-  /** The Web4MDA root as a file URL: the nearest ancestor of this module that holds `.git`. */
-  async rootUrl(): Promise<URL> {
+  /**
+   * The nearest enclosing PACKAGE: the closest ancestor of this module carrying `package.json`. This is what every
+   * caller here means — `node_modules` sits beside `package.json` by npm's own definition, commands resolve from
+   * there, and `gen/` belongs to the package. Answers the root AND the marker it was found by, so a gate can assert
+   * the MECHANISM instead of inferring it from where files landed (AC15 arm a). THROWS, naming every directory
+   * searched, when the marker is absent anywhere up the chain — refuse rather than guess (AC15 arm b).
+   */
+  async packageRoot(): Promise<{ url: URL; marker: string }> {
+    return this.nearest('package.json');
+  }
+
+  /**
+   * The nearest enclosing REPOSITORY: the closest ancestor carrying `.git`. A DIFFERENT question from
+   * `packageRoot()` — under a deployed component tree the two diverge — so it is a separate accessor and there is
+   * NO precedence rule anywhere: nothing silently chooses for the caller.
+   */
+  async repositoryRoot(): Promise<{ url: URL; marker: string }> {
+    return this.nearest('.git');
+  }
+
+  /** The nearest ancestor carrying `marker`, with the marker it was found by; throws naming every directory searched. */
+  private async nearest(marker: string): Promise<{ url: URL; marker: string }> {
     const { existsSync } = await import('node:fs');
+    const searched = [];
     let url = new URL('../', import.meta.url);
-    for (let up = 0; up < 20; up += 1) {
-      if (existsSync(new URL('.git', url))) return url;
+    for (let up = 0; up < 40; up += 1) {
+      searched.push(url.pathname);
+      if (existsSync(new URL(marker, url))) return { url, marker };
       const parent = new URL('../', url);
       if (parent.href === url.href) break;
       url = parent;
     }
-    return new URL('../', import.meta.url);
+    throw new Error(`NodeShell: no ${marker} found in any ancestor of ${import.meta.url} — searched ${searched.join(', ')}`);
   }
 
-  /** The Web4MDA root as a path. */
+  /** The package root as a path. */
   async root(): Promise<string> {
-    return decodeURIComponent((await this.rootUrl()).pathname).replace(/\/$/, '');
+    return decodeURIComponent((await this.packageRoot()).url.pathname).replace(/\/$/, '');
   }
 
-  /** Does a path under the root exist? (`relativePath` is relative to the root, always — rule 8.) */
+  /** Does a path under the package root exist? (`relativePath` is relative to that root, always — AC15.) */
   async exists(relativePath: string): Promise<boolean> {
     const { existsSync } = await import('node:fs');
-    return existsSync(new URL(relativePath, await this.rootUrl()));
+    return existsSync(new URL(relativePath, (await this.packageRoot()).url));
   }
 
-  /** Are this project's npm units installed? */
+  /** Are this project's npm units installed? (Beside `package.json`, by npm's definition.) */
   async installed(): Promise<boolean> {
     return this.exists('node_modules');
   }

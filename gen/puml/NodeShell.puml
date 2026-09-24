@@ -3,7 +3,9 @@
 class NodeShell extends UcpUnit {
   +constructor()
   +isNode: boolean
-  +rootUrl(): Promise<URL>
+  +packageRoot(): Promise<{ url: URL; marker: string }>
+  +repositoryRoot(): Promise<{ url: URL; marker: string }>
+  -nearest(marker: string): Promise<{ url: URL; marker: string }>
   +root(): Promise<string>
   +exists(relativePath: string): Promise<boolean>
   +installed(): Promise<boolean>

@@ -44,7 +44,13 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
     expect(scripts()).toEqual(['start']);
     for (const key of scripts()) expect(pkg.scripts[key], key).toMatch(/^node scripts\/node22\.mjs '.+'$/);
-    expect(pkg.scripts['start']).toContain('src/Web4MDA.ts'); // no `build` precondition: the entry point runs from source
+    // no `build` precondition: the ONE verb goes launcher -> stage-0 -> the SOURCE entry point. Asserted along the
+    // whole hand-over, not on one literal, so pointing start at a built artifact cannot slip through.
+    expect(pkg.scripts['start']).toContain('scripts/bootstrap.mjs');
+    const bootstrap = readFileSync('scripts/bootstrap.mjs', 'utf8');
+    expect(bootstrap).toContain('src/Web4MDA.ts');
+    expect(bootstrap).not.toContain('dist/');
+    expect(bootstrap).toContain("'install'"); // stage-0 provisions before handing over (AC1)
     expect(readFileSync('scripts/node22.mjs', 'utf8')).not.toMatch(/import .* from ['"]\.\.?\/.*\.ts['"]/);
   });
 

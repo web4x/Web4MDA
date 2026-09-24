@@ -9,25 +9,35 @@ export class NodeShell extends UcpUnit {
     return globalThis.process?.versions?.node !== undefined;
   }
 
-  async rootUrl() {
+  async packageRoot() {
+    return this.nearest('package.json');
+  }
+
+  async repositoryRoot() {
+    return this.nearest('.git');
+  }
+
+  async nearest(marker) {
     const { existsSync } = await import('node:fs');
+    const searched = [];
     let url = new URL('../', import.meta.url);
-    for (let up = 0; up < 20; up += 1) {
-      if (existsSync(new URL('.git', url))) return url;
+    for (let up = 0; up < 40; up += 1) {
+      searched.push(url.pathname);
+      if (existsSync(new URL(marker, url))) return { url, marker };
       const parent = new URL('../', url);
       if (parent.href === url.href) break;
       url = parent;
     }
-    return new URL('../', import.meta.url);
+    throw new Error(`NodeShell: no ${marker} found in any ancestor of ${import.meta.url} — searched ${searched.join(', ')}`);
   }
 
   async root() {
-    return decodeURIComponent((await this.rootUrl()).pathname).replace(/\/$/, '');
+    return decodeURIComponent((await this.packageRoot()).url.pathname).replace(/\/$/, '');
   }
 
   async exists(relativePath) {
     const { existsSync } = await import('node:fs');
-    return existsSync(new URL(relativePath, await this.rootUrl()));
+    return existsSync(new URL(relativePath, (await this.packageRoot()).url));
   }
 
   async installed() {

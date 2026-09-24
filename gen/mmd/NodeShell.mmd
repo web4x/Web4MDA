@@ -3,7 +3,9 @@ classDiagram
   class NodeShell {
     +constructor()
     +isNode boolean
-    +rootUrl() Promise<URL>
+    +packageRoot() Promise<{ url: URL; marker: string }>
+    +repositoryRoot() Promise<{ url: URL; marker: string }>
+    -nearest(marker) Promise<{ url: URL; marker: string }>
     +root() Promise<string>
     +exists(relativePath) Promise<boolean>
     +installed() Promise<boolean>
