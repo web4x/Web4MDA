@@ -50,6 +50,7 @@ Also still held, unchanged by this spec: the one-store (`mof.md` endgame iii), s
 - **AC7 — `type()` answers the class's own model.** For **every** catalogued class, after load and start, `type()` returns that class's own `ClassModel` (name and uuid match the catalog), asserted **over the catalog, never a hand list**; seed a class whose model is not wired → **RED**. The assertion holds identically for a class loaded by ONCE from a bytestream and one statically imported ([once.md](once.md)).
 - **AC8 — `start()` stays ONE method.** Type-init plus entry-guard through `super.start(argv, entry)`; seed a second initialisation path → **RED**.
 - **AC9 — the held store stays untouched.** No class reaches the one-store; seed such an import → **RED**.
+- **AC14 — no gate reads a truncated status.** Every gate that judges tree cleanliness or reproduction reads `git status --porcelain` **whole** — never through `head`, `tail`, or a branch-line-only form such as `git status -sb | head -1`; seed a truncated read into a gate → **RED**. Paid for, not theoretical: that exact truncated form prints only the branch line, hid a dirty `src/Web4MDA.ts` for two days, and produced a false "tree clean" report from the spec owner to Tron. The `/context` panel itself advises `head`/`tail` — a vendor hint is **input, not authority**.
 - **AC15 — root-relative only.** No absolute path literal in `src/`, and the suite passes with the repository checked out at a different path; seed an absolute path → **RED**.
 
 ## Amendments to existing specs (appended there, never restated here)
