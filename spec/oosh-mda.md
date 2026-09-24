@@ -104,6 +104,21 @@ So `source` is the **single executable composition/loading operation** in OOSH �
 
 **Mapping:** `AttributeModel` → a `config`-persisted env var (`config.set`/`config.get`), or a `local` for transient state; `private` attrs are script-internal. An M1 object's **model data** (a `ClassModel` instance) → a **namespaced `.env` unit** (`config.save <name> <PREFIX>`). Scenario-unit-as-transport on Bash → the `.env` file. The MODEL is still the source of truth: the generated script reads/writes its attributes through `config`, it does not invent a second store (one-store law).
 
+## 4a. The READER — a `.env` unit → a Model (endgame ii, "the bridge")
+
+*Owned by **oopPO**; ranked 2026-09-24 for oopBashExpert. The **STORE (one-store iii) stays HELD** — the reader does not open it. Acceptance criteria are numbered `AC-R*` deliberately, to avoid collision with `bootstrap.md`'s `AC1…AC16`.*
+
+The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a Model from a `.env` unit exactly as typed `init(json)` rehydrates one from JSON ([model-json.md](model-json.md), Spec 7). It does nothing else.
+
+- **AC-R1 — the input is a UNIT, not a script.** Accepts a `.env` unit: comments, blanks, and `KEY="value"` lines only — PURE DATA (§4). Any executable line (anything else) is refused with a **loud, named error**: never a silent skip, never partial acceptance.
+- **AC-R2 — the output is a rehydrated MODEL.** Returns a Model **instance** — not a plain object, not a string map — so the unit is the transport form (radical-oop §7). The `sh` twin of `init(json)`.
+- **AC-R3 — the mapping is DERIVED, never guessed.** Key→attribute mapping comes from the **model's declared attributes**, not a hand-written table and not positionally. An undeclared key is a **loud, named error** — refuse rather than guess (same law as AC15's root accessors and the catalog-derived class list).
+- **AC-R4 — round-trip, BOTH directions.** `read(write(model))` reconstructs an equal model **and** `write(read(unit))` reproduces the unit byte-identically. Either alone is insufficient.
+- **AC-R5 — no machine defaults.** The unit path is a **parameter** with no default and no fallback to a machine-specific location; absent → loud error or **visible** skip (the `M2OoshClass.ts` 118/266 pattern — a machine default is a positional guess in an env-var costume).
+- **AC-R6 — every arm FAILABLE.** Each arm is proven by seeding a violation and observing **RED**, then reverting GREEN: an executable line in the unit, an undeclared key, a broken round-trip in each direction, a machine default. A gate that cannot be made to fail is not a gate (§6, R2).
+
+**Out of scope — HELD:** the one-store (iii). No `scenario/index`, no name→uuid, no `src/` generated from units. The reader reads a unit **into** a model; it does not become the store.
+
 ## 5. `M2OoshClass` — the target ~~(to build; absent at HEAD `97871ee`)~~ **BUILT + PROVEN (`461ef51`, 190/190 green)**
 
 `M2OoshClass` (`src/MOF/M2/M2OoshClass.ts`) is the OOSH M2 language, created through `M3Class` (`M2OoshClass.create()`). It **reads and writes OOSH itself**: `parse(name, source)` reads a hand-written OOSH script into a `ClassModel`, `sourceOf(c)` renders a `ClassModel` back to an OOSH script (`gen/oosh/`, extensionless), and `generate(sourceDir, names, root, allowMissing)` drives the round trip top-down M3 → M2 → M1. Proven on the real `odocker` (65 methods) + `oo` (59) **and** a checked-in synthetic unit (`test/fixtures/oosh/greeter`). ~~*(originally specified as future work)*~~
