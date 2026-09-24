@@ -108,7 +108,7 @@ ts.toSource() !== es.toSource()                                       // differe
 
 ### inc-6 — write it back (M1 as real files)
 - `M1Class.save(dir)` writes `toSource()` to `<dir>/<name>.<ext>` (`.ts` / `.js` per language). Regenerate `src/*.ts` from `model/*.class.json` and **diff = 0** (normalized) — the repository is now produced by its own model.
-- **Gate:** `npm run generate && git diff --exit-code src/` is clean.
+- **Gate:** regeneration reproduces the tree — `git diff --exit-code src/` is clean after `npm start`.
 
 ## 5. Decisions for Tron (block the increment they are named in; everything else proceeds)
 

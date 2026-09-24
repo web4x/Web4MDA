@@ -6,7 +6,7 @@ The model is the source of truth: classes are described by their own `ClassModel
 
 ## Specification
 
-Every binding rule lives in [`spec/`](spec/index.md) — **the index lists all of them**, and it is the entry point rather than this file: a list duplicated here would rot the moment a spec is added.
+Every binding rule lives in [`spec/`](spec/index.md) — **the index lists all of them**, and it is the entry point rather than this file: a list duplicated here would rot the moment a spec is added. Gated by `test/Spec.test.ts` — every spec must be referenced by the index, this file must point at the index, and every npm script named here must exist in `package.json`.
 
 Start with [How to create radical OOP code](spec/radical-oop.md); the rest of the index covers the MOF meta-levels, the Thinglish conventions, UCP, the model JSON, the OOSH target, the bootstrap and ONCE.
 
