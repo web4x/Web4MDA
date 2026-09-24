@@ -1,0 +1,104 @@
+import { NodeShell } from './NodeShell.class.js';
+import { NpmDependency } from './NpmDependency.class.js';
+import { NpmPackageModel } from './NpmPackageModel.class.js';
+import { UcpComponent } from './UcpComponent.class.js';
+
+export class NpmPackage extends UcpComponent {
+  children = [];
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [NpmPackageModel] };
+  }
+
+  get dependencies() {
+    return this.children;
+  }
+
+  get seed() {
+    return ['name', 'type', 'engines.node', 'scripts.start'];
+  }
+
+  missingSeed(json) {
+    const flat = Object.fromEntries(Object.entries(json).flatMap((e) => (typeof e[1] === 'object' && e[1] !== null ? Object.entries(e[1]).map((i) => [`${e[0]}.${i[0]}`, i[1]]) : [[e[0], e[1]]])));
+    return this.seed.filter((path) => typeof flat[path] !== 'string' || flat[path] === '');
+  }
+
+  toPackageJson() {
+    const m = this.model;
+    const dev = Object.fromEntries(this.dependencies.filter((d) => d.isDev).sort((a, b) => a.name.localeCompare(b.name)).map((d) => [d.name, d.range]));
+    const prod = Object.fromEntries(this.dependencies.filter((d) => !d.isDev).sort((a, b) => a.name.localeCompare(b.name)).map((d) => [d.name, d.range]));
+    const name = this.name;
+    return {
+      name,
+      version: m.version ?? '',
+      description: m.description ?? '',
+      ['private']: m.isPrivate !== false,
+      license: m.license ?? '',
+      type: m.moduleType ?? 'module',
+      main: m.main ?? '',
+      types: m.types ?? '',
+      engines: { node: m.engineNode ?? '' },
+      scripts: { start: m.startCommand ?? '' },
+      ...(Object.keys(prod).length > 0 ? { dependencies: prod } : {}),
+      ...(Object.keys(dev).length > 0 ? { devDependencies: dev } : {}),
+    };
+  }
+
+  render() {
+    return `${JSON.stringify(this.toPackageJson(), undefined, 2)}\n`;
+  }
+
+  async write(root) {
+    const json = this.toPackageJson();
+    const missing = this.missingSeed(json);
+    if (missing.length > 0) throw new Error(`NpmPackage.write: REFUSED — the render is missing seed field(s) ${missing.join(', ')}; package.json left unchanged`);
+    const fs = await import('node:fs');
+    const directory = root ?? (await new NodeShell().init().root());
+    const path = `${directory}/package.json`;
+    const temp = `${path}.generated`;
+    fs.writeFileSync(temp, this.render());
+    fs.renameSync(temp, path);
+    return path;
+  }
+
+  static of() {
+    const pkg = new NpmPackage().init({
+      uuid: 'b0e0b0f2-6a14-4de5-9c6f-3a1d5c0b7e41',
+      name: 'web4mda',
+      description: 'Web4 Model-Driven Architecture',
+      version: '0.1.0',
+      license: 'UNLICENSED',
+      main: 'dist/Web4MDA.js',
+      types: 'dist/Web4MDA.d.ts',
+      engineNode: '>=22.12.0',
+      startCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs'",
+      isPrivate: true,
+      moduleType: 'module',
+    });
+    pkg.children.push(
+      NpmPackage.dependency('4a3c1f90-2b57-4e8a-9d31-6c0f2b8e5a17', '@types/node', '^26.5.1'),
+      NpmPackage.dependency('7d2e8b41-9c05-4f63-8a27-1e5b3d9c6f02', 'tsx', '^4.23.13'),
+      NpmPackage.dependency('e1f5a63c-4d82-4b09-95ae-2c7b8f0d31a6', 'typescript', '^7.0.2'),
+      NpmPackage.dependency('3c9b7e05-8f21-4a6d-b4e3-7d0a1c5f9b28', 'vitest', '^5.0.0'),
+    );
+    return pkg;
+  }
+
+  static dependency(uuid, name, range) {
+    return new NpmDependency().init({
+      uuid: uuid,
+      name: name,
+      range: range,
+      isDev: true,
+    });
+  }
+
+  static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
+    return super.start(argv, entry);
+  }
+}
+
+NpmPackage.start();

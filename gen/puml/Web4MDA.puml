@@ -16,6 +16,7 @@ class Web4MDA extends UcpComponent {
   +test(): Promise<number>
   +clean(): Promise<number>
   -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
   +main(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
 }

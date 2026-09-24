@@ -1,0 +1,8 @@
+@startuml
+' NpmDependency — M1 class 7cf76ee1-77af-4ab8-9255-bec0be0b0640
+class NpmDependency extends UcpComponent {
+  +constructor()
+  +range: string
+  +isDev: boolean
+}
+@enduml

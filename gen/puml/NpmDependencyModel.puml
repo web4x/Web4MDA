@@ -1,0 +1,8 @@
+@startuml
+' NpmDependencyModel — M1 class d2385ed5-366f-4b49-aa82-2d2f898207db
+class NpmDependencyModel extends ItemModel {
+  +range = ''
+  +isDev = false
+  +constructor()
+}
+@enduml

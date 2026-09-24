@@ -1,6 +1,7 @@
 import { DefaultFile } from './DefaultFile.js';
 import { DefaultFolder } from './DefaultFolder.js';
 import { NodeShell } from './NodeShell.js';
+import { NpmPackage } from './NpmPackage.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from './Web4MDAModel.js';
 
@@ -123,8 +124,19 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return shell === undefined ? 1 : await shell.run(command);
   }
 
-  /** What `npm start` does: provision the units, generate every target, then say what this component is. */
+  /** This component's npm package as a unit — its model is the source of truth for `package.json` (rule 5). */
+  npmPackage(): NpmPackage {
+    return NpmPackage.of();
+  }
+
+  /**
+   * What `npm start` does, in the ORDER the contract fixes (bootstrap.md): (1) regenerate `package.json` FROM THE
+   * MODEL, so that (2) `install` provisions the dependency UNITS rather than yesterday's strings, and only then
+   * (3) generate every target. A later "optimization" that installed before regenerating would quietly install
+   * the old file — which is why the order is a contract rule and not an implementation detail.
+   */
   async main(): Promise<boolean> {
+    if (this.isNode) console.log(await this.npmPackage().write());
     if (!(await this.install())) return false;
     const written = await this.generate();
     console.log(this.describe());

@@ -103,6 +103,10 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.defaultFolderClass(),
       this.packageModelClass(),
       this.packageClass(),
+      this.npmDependencyModelClass(),
+      this.npmDependencyClass(),
+      this.npmPackageModelClass(),
+      this.npmPackageClass(),
       this.plantUmlServerModelClass(),
       this.plantUmlServerClass(),
       this.radicalOopGateClass(),
@@ -2225,6 +2229,439 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
   }
 
+  /** `src/NpmDependencyModel.ts` */
+  npmDependencyModelClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'd2385ed5-366f-4b49-aa82-2d2f898207db',
+      name: 'NpmDependencyModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'b60c9d36-23d7-4b09-a4bd-76411233f78b',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'aa3ac754-04b2-4663-84d7-ec227858f8c3',
+          name: 'range',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'd864336e-de07-452e-8548-879d85256857',
+          name: 'isDev',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '6e9896f0-6c53-43de-97af-74275b8ae6f3',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/NpmDependency.ts` */
+  npmDependencyClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '7cf76ee1-77af-4ab8-9255-bec0be0b0640',
+      name: 'NpmDependency',
+      level: 'M1',
+      language: '',
+      typeArguments: { UcpComponent: ['NpmDependencyModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'b458e97d-256e-4fdb-81b7-79ac9dd637df',
+          name: 'NpmDependencyModel',
+          from: './NpmDependencyModel.js',
+        }),
+        new ImportModel().init({
+          uuid: '82508bce-08c9-4466-b19c-83b2831d6fa4',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'fdbaea61-16c8-49fd-bf68-db3152e6227a',
+          name: 'range',
+          returnType: 'string',
+          body: [
+            "return this.model.range ?? '';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a7bf35da-b5cb-412a-8565-a8d41aa6ddf8',
+          name: 'isDev',
+          returnType: 'boolean',
+          body: [
+            'return this.model.isDev === true;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '3fe2b69d-0056-4270-a680-e41b2ceb5c4e',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/NpmPackageModel.ts` */
+  npmPackageModelClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'de31b584-1cd0-47d8-906a-2087f6956c08',
+      name: 'NpmPackageModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'c2f92e27-1a48-4a5e-8eff-e0c1d57794a7',
+          name: 'ItemModel',
+          from: './ItemModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'e09bfd0e-8ab7-4bb8-b4d9-1651090c4f18',
+          name: 'version',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'a0f9141b-c372-4a60-ae50-863878315e8e',
+          name: 'isPrivate',
+          type: '',
+          visibility: 'public',
+          initializer: 'true',
+        }),
+        new AttributeModel().init({
+          uuid: 'e5084a34-44e3-468b-aef3-0df6053775d4',
+          name: 'license',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '3cab621a-6de3-43d0-a889-673a3b1c1e3c',
+          name: 'moduleType',
+          type: '',
+          visibility: 'public',
+          initializer: "'module'",
+        }),
+        new AttributeModel().init({
+          uuid: 'bdef01ad-c998-463b-ab48-6965c72f9d2a',
+          name: 'main',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '49d9e2ba-61a6-4a32-b824-4bbcee301d34',
+          name: 'types',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'ed636935-5883-4bd9-947d-ad5df905cc02',
+          name: 'engineNode',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'f0c76774-e01d-40dd-9f2c-d48f1559eb0b',
+          name: 'startCommand',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '96fdd22e-f6b4-408e-834f-dc2388606ca1',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/NpmPackage.ts` */
+  npmPackageClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'ed3f1811-a247-4ef9-b2fc-745a6cadd865',
+      name: 'NpmPackage',
+      level: 'M1',
+      language: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['NpmPackageModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '0fa44f71-0de0-4a79-9408-dedcefcc9812',
+          name: 'NodeShell',
+          from: './NodeShell.js',
+        }),
+        new ImportModel().init({
+          uuid: 'a9abe2f2-444f-4f52-b8c8-f25834913e16',
+          name: 'NpmDependency',
+          from: './NpmDependency.js',
+        }),
+        new ImportModel().init({
+          uuid: '47cdaf96-e0d9-4364-b8ec-0efc31eb59e2',
+          name: 'NpmPackageModel',
+          from: './NpmPackageModel.js',
+        }),
+        new ImportModel().init({
+          uuid: 'b9694b56-beb2-45ff-93ca-83d942916d27',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'ec457a78-c890-4e5c-a5e8-7961c77c0b69',
+          name: 'children',
+          type: 'NpmDependency[]',
+          visibility: 'public',
+          initializer: '[]',
+          isOverride: true,
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '46a3a2e1-8ad2-4268-8751-2d90e56edc6c',
+          name: 'dependencies',
+          returnType: 'NpmDependency[]',
+          body: [
+            'return this.children;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '9512f0c9-6fed-473c-b561-0c778cc52ab6',
+          name: 'seed',
+          returnType: 'string[]',
+          body: [
+            "return ['name', 'type', 'engines.node', 'scripts.start'];",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a3b044e3-6639-43af-ab48-006ecad818a7',
+          name: 'missingSeed',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'dee89d3c-9766-41b2-a24b-47f1ea631d8f',
+              name: 'json',
+              type: 'Record<string, unknown>',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            "const flat = Object.fromEntries(Object.entries(json).flatMap((e) => (typeof e[1] === 'object' && e[1] !== null ? Object.entries(e[1]).map((i) => [`${e[0]}.${i[0]}`, i[1]]) : [[e[0], e[1]]])));",
+            "return this.seed.filter((path) => typeof flat[path] !== 'string' || flat[path] === '');",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'accd9d30-b74d-467f-993c-8304f370a019',
+          name: 'toPackageJson',
+          returnType: 'Record<string, unknown>',
+          body: [
+            'const m = this.model;',
+            'const dev = Object.fromEntries(this.dependencies.filter((d) => d.isDev).sort((a, b) => a.name.localeCompare(b.name)).map((d) => [d.name, d.range]));',
+            'const prod = Object.fromEntries(this.dependencies.filter((d) => !d.isDev).sort((a, b) => a.name.localeCompare(b.name)).map((d) => [d.name, d.range]));',
+            'const name = this.name;',
+            'return {',
+            '  name,',
+            "  version: m.version ?? '',",
+            "  description: m.description ?? '',",
+            "  ['private']: m.isPrivate !== false,",
+            "  license: m.license ?? '',",
+            "  type: m.moduleType ?? 'module',",
+            "  main: m.main ?? '',",
+            "  types: m.types ?? '',",
+            "  engines: { node: m.engineNode ?? '' },",
+            "  scripts: { start: m.startCommand ?? '' },",
+            '  ...(Object.keys(prod).length > 0 ? { dependencies: prod } : {}),',
+            '  ...(Object.keys(dev).length > 0 ? { devDependencies: dev } : {}),',
+            '};',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'ecf22328-653e-4716-86d9-d326957a323e',
+          name: 'render',
+          returnType: 'string',
+          body: [
+            'return `${JSON.stringify(this.toPackageJson(), undefined, 2)}\\n`;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '3123b26d-90f9-4fe0-beca-b94da3212724',
+          name: 'write',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '4438ae05-5751-4666-a79c-8e55d862ab20',
+              name: 'root',
+              type: 'string',
+              defaultValue: '',
+              isOptional: true,
+            }),
+          ],
+          returnType: 'Promise<string>',
+          body: [
+            'const json = this.toPackageJson();',
+            'const missing = this.missingSeed(json);',
+            "if (missing.length > 0) throw new Error(`NpmPackage.write: REFUSED \u2014 the render is missing seed field(s) ${missing.join(', ')}; package.json left unchanged`);",
+            "const fs = await import('node:fs');",
+            'const directory = root ?? (await new NodeShell().init().root());',
+            'const path = `${directory}/package.json`;',
+            'const temp = `${path}.generated`;',
+            'fs.writeFileSync(temp, this.render());',
+            'fs.renameSync(temp, path);',
+            'return path;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '3cdc767b-3de7-4ade-96d1-686f2fa0aaa1',
+          name: 'of',
+          returnType: 'NpmPackage',
+          body: [
+            'const pkg = new NpmPackage().init({',
+            "  uuid: 'b0e0b0f2-6a14-4de5-9c6f-3a1d5c0b7e41',",
+            "  name: 'web4mda',",
+            "  description: 'Web4 Model-Driven Architecture',",
+            "  version: '0.1.0',",
+            "  license: 'UNLICENSED',",
+            "  main: 'dist/Web4MDA.js',",
+            "  types: 'dist/Web4MDA.d.ts',",
+            "  engineNode: '>=22.12.0',",
+            "  startCommand: \"node scripts/node22.mjs 'node scripts/bootstrap.mjs'\",",
+            '  isPrivate: true,',
+            "  moduleType: 'module',",
+            '});',
+            'pkg.children.push(',
+            "  NpmPackage.dependency('4a3c1f90-2b57-4e8a-9d31-6c0f2b8e5a17', '@types/node', '^26.5.1'),",
+            "  NpmPackage.dependency('7d2e8b41-9c05-4f63-8a27-1e5b3d9c6f02', 'tsx', '^4.23.13'),",
+            "  NpmPackage.dependency('e1f5a63c-4d82-4b09-95ae-2c7b8f0d31a6', 'typescript', '^7.0.2'),",
+            "  NpmPackage.dependency('3c9b7e05-8f21-4a6d-b4e3-7d0a1c5f9b28', 'vitest', '^5.0.0'),",
+            ');',
+            'return pkg;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c7c4466e-08a9-4d5c-a9ef-d8275534c16d',
+          name: 'dependency',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6a122b3e-ec39-460e-aedc-588a3079b944',
+              name: 'uuid',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '7c4e4102-ca01-4513-b4fe-24f0e8d9eccf',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'c0c5610b-99c0-43c7-9ea6-28e1aae36be3',
+              name: 'range',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'NpmDependency',
+          body: [
+            'return new NpmDependency().init({',
+            '  uuid: uuid,',
+            '  name: name,',
+            '  range: range,',
+            '  isDev: true,',
+            '});',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '94d3cdcf-edcc-422b-bf5d-afd1b7380a2e',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '83d73218-d07c-4dd2-9972-4aa0083ceaaf',
+              name: 'argv',
+              type: 'readonly string[]',
+              defaultValue: 'globalThis.process?.argv ?? []',
+            }),
+            new ParameterModel().init({
+              uuid: 'b60f9e55-2944-48c1-b941-e0e10909eeb0',
+              name: 'entry',
+              type: 'string',
+              defaultValue: 'import.meta.url',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'return super.start(argv, entry);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '10b1b250-f512-4be9-903c-d48a89f03d87',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   /** `src/PlantUmlServerModel.ts` */
   plantUmlServerModelClass(): ClassModel {
     return new ClassModel().init({
@@ -2768,6 +3205,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           from: './NodeShell.js',
         }),
         new ImportModel().init({
+          uuid: 'd00b5587-21c3-4982-8b12-dfc412a24113',
+          name: 'NpmPackage',
+          from: './NpmPackage.js',
+        }),
+        new ImportModel().init({
           uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
           name: 'UcpComponent',
           from: './UcpComponent.js',
@@ -2956,10 +3398,20 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           isAsync: true,
         }),
         new MethodModel().init({
+          uuid: '4af6a304-5554-4933-bf2b-870af8a1816e',
+          name: 'npmPackage',
+          returnType: 'NpmPackage',
+          body: [
+            'return NpmPackage.of();',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: 'c5e7f122-83a0-44df-8c63-05f57843d9fe',
           name: 'main',
           returnType: 'Promise<boolean>',
           body: [
+            'if (this.isNode) console.log(await this.npmPackage().write());',
             'if (!(await this.install())) return false;',
             'const written = await this.generate();',
             'console.log(this.describe());',

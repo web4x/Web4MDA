@@ -215,7 +215,7 @@ describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, desi
       return sup === 'UcpComponent' || descendsUcp(sup);
     };
     const components = models.filter((c) => descendsUcp(c.name));
-    expect(components.map((c) => c.name).sort()).toEqual(['DefaultFile', 'DefaultFolder', 'Package', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDA']); // the 6 top-level components, DERIVED (a new one auto-joins; MOF machinery lives in subdirs, not catalogued)
+    expect(components.map((c) => c.name).sort()).toEqual(['DefaultFile', 'DefaultFolder', 'NpmDependency', 'NpmPackage', 'Package', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDA']); // the 6 top-level components, DERIVED (a new one auto-joins; MOF machinery lives in subdirs, not catalogued)
     expect(catalog.ucpComponentClass().relationships.some((r) => r.kind === 'realization' && r.target === 'Folder')).toBe(true);
   });
 

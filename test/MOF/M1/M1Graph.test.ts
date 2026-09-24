@@ -22,10 +22,10 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
   it('every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less', () => {
     const models = catalog.classes();
     expect(graph.classes.map((c) => c.name).sort()).toEqual(models.map((c) => c.name).sort());
-    expect(graph.classes.length).toBe(34);
+    expect(graph.classes.length).toBe(38);
     expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(models.filter((c) => c.superclass !== '').length);
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
-    expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([30, 8]);
+    expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([34, 8]);
   });
 
   it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {

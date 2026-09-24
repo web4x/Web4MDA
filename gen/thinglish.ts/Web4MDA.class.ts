@@ -1,6 +1,7 @@
 import { DefaultFile } from './DefaultFile.class.js';
 import { DefaultFolder } from './DefaultFolder.class.js';
 import { NodeShell } from './NodeShell.class.js';
+import { NpmPackage } from './NpmPackage.class.js';
 import { UcpComponent } from './UcpComponent.class.js';
 import { Web4MDAModel } from './Web4MDAModel.class.js';
 
@@ -89,7 +90,12 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return shell === undefined ? 1 : await shell.run(command);
   }
 
+  npmPackage(): NpmPackage {
+    return NpmPackage.of();
+  }
+
   async main(): Promise<boolean> {
+    if (this.isNode) console.log(await this.npmPackage().write());
     if (!(await this.install())) return false;
     const written = await this.generate();
     console.log(this.describe());
