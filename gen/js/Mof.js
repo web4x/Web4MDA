@@ -1,11 +1,14 @@
 import { Interface } from './Interface.js';
+import { ClassModel } from './ClassModel.js';
 import { Model } from './Model.js';
 
 export class Mof {
   static cache = new WeakMap();
+  static loaded = new Map();
   implements = [];
   typeArguments = {};
   modelClass = undefined;
+  classModel = undefined;
   constructor() {}
 
   static of(ctor) {
@@ -14,6 +17,21 @@ export class Mof {
     const mof = new Mof().initialize(ctor);
     Mof.cache.set(ctor, mof);
     return mof;
+  }
+
+  static register(ctor) {
+    Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);
+  }
+
+  static loadedClass(name) {
+    return Mof.loaded.get(name);
+  }
+
+  static attach(name, classModel) {
+    const ctor = Mof.loaded.get(name);
+    if (ctor === undefined) return false;
+    Mof.of(ctor).classModel = classModel;
+    return true;
   }
 
   initialize(ctor) {

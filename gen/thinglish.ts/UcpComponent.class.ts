@@ -1,3 +1,4 @@
+import { ClassModel } from './ClassModel.class.js';
 import { Component } from './Component.interface.js';
 import { Displayable } from './Displayable.interface.js';
 import { File } from './File.interface.js';
@@ -5,6 +6,7 @@ import { FileModel } from './FileModel.class.js';
 import { Folder } from './Folder.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from './ItemModel.class.js';
+import { Mof } from './Mof.class.js';
 import { Model } from './Model.class.js';
 import { Tree } from './Tree.interface.js';
 import { TypedModel } from './TypedModel.class.js';
@@ -27,6 +29,10 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { Container: [File] };
+  }
+
+  get type(): ClassModel | undefined {
+    return Mof.of(this.constructor).classModel;
   }
 
   get name(): string {

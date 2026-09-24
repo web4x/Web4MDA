@@ -23,3 +23,5 @@ export class Package extends UcpComponent<PackageModel> implements Container<Ucp
     return { UcpComponent: [PackageModel], Container: [UcpComponent] };
   }
 }
+
+Package.start();

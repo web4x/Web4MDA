@@ -16,3 +16,5 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
     return { UcpComponent: [FileModel] };
   }
 }
+
+DefaultFolder.start();

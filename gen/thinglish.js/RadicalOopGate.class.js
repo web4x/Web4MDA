@@ -17,3 +17,5 @@ export class RadicalOopGate extends UcpComponent {
     return violations;
   }
 }
+
+RadicalOopGate.start();

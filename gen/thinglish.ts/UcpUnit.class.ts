@@ -27,6 +27,7 @@ export abstract class UcpUnit<M extends Model = Model> implements Unit {
 
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = ''): boolean {
     Mof.of(this);
+    Mof.register(this);
     const main = argv[1];
     return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;
   }

@@ -1,3 +1,4 @@
+import { ClassModel } from './ClassModel.js';
 import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
 import { File } from './File.js';
@@ -5,6 +6,7 @@ import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
+import { Mof } from './Mof.js';
 import { Model } from './Model.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
@@ -37,6 +39,16 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { Container: [File] };
+  }
+
+  /**
+   * The class's OWN `ClassModel` — its static reflection and self-description (bootstrap.md rule 7; Tron: "every
+   * class holds a reference to its classModel … the accessors are available through the UcpComponent.type() getter").
+   * Answers without consulting a catalog, a store or a file: the model was ATTACHED to this class when its code and
+   * its catalog were loaded. `undefined` only where no model has been attached at all.
+   */
+  get type(): ClassModel | undefined {
+    return Mof.of(this.constructor).classModel;
   }
 
   get name(): string {

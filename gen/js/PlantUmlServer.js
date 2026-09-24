@@ -55,3 +55,5 @@ export class PlantUmlServer extends UcpComponent {
     return this.alphabet.charAt(n & 0x3f);
   }
 }
+
+PlantUmlServer.start();

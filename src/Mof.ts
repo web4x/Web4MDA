@@ -1,4 +1,5 @@
 import { Interface } from './Interface.js';
+import { ClassModel } from './ClassModel.js';
 import { Model } from './Model.js';
 
 /** A class's declared interfaces (`static get implements()`). */
@@ -22,9 +23,11 @@ export type ModelClass = new () => Model;
  */
 export class Mof {
   private static readonly cache: WeakMap<object, Mof> = new WeakMap();
+  private static readonly loaded: Map<string, object> = new Map();
   implements: Interfaces = [];
   typeArguments: Bindings = {};
   modelClass: ModelClass | undefined = undefined;
+  classModel: ClassModel | undefined = undefined;
 
   constructor() {}
 
@@ -35,6 +38,31 @@ export class Mof {
     const mof = new Mof().initialize(ctor);
     Mof.cache.set(ctor, mof);
     return mof;
+  }
+
+  /**
+   * A class REGISTERS itself when its code loads (`UcpUnit.start()`), by name — the only thing a class knows about
+   * itself before anything else is known. Nothing is fetched here: registration is a push, so the `type()` accessor
+   * later consults no catalog, no store and no file (spec/bootstrap.md rule 7).
+   */
+  static register(ctor: object): void {
+    Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);
+  }
+
+  /** The loaded class of that name, if its code has run. */
+  static loadedClass(name: string): object | undefined {
+    return Mof.loaded.get(name);
+  }
+
+  /**
+   * ATTACHES a `ClassModel` to the loaded class of that name, so the model REACHES the class instead of sitting
+   * unattached in a catalog (rule 7). Answers whether a class of that name was loaded to receive it.
+   */
+  static attach(name: string, classModel: ClassModel): boolean {
+    const ctor = Mof.loaded.get(name);
+    if (ctor === undefined) return false;
+    Mof.of(ctor).classModel = classModel;
+    return true;
   }
 
   /** Walks the chain from its root to `ctor`, unioning each class's OWN declarations. */

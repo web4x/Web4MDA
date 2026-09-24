@@ -16,3 +16,5 @@ export class DefaultFile extends UcpComponent {
     return { UcpComponent: [FileModel] };
   }
 }
+
+DefaultFile.start();

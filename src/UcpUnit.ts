@@ -41,11 +41,13 @@ export abstract class UcpUnit<M extends Model = Model> implements Unit {
 
   /**
    * The process constructor of a class (radical-oop §4): initializes the MOF model of this class once its code is
-   * loaded (R5) and answers whether this class's module is the entry point — a script class overrides, delegates
+   * loaded (R5), REGISTERS the class so its `ClassModel` can reach it (bootstrap.md rule 7), and answers whether
+   * this class's module is the entry point — a script class overrides, delegates
    * here first, and runs its work only when the answer is true. Every class file ends with `X.start();`.
    */
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = ''): boolean {
     Mof.of(this);
+    Mof.register(this);
     const main = argv[1];
     return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;
   }

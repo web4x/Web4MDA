@@ -17,3 +17,5 @@ export class Package extends UcpComponent {
     return { UcpComponent: [PackageModel], Container: [UcpComponent] };
   }
 }
+
+Package.start();

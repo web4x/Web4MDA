@@ -1,3 +1,4 @@
+import { ClassModel } from './ClassModel.js';
 import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
 import { File } from './File.js';
@@ -5,6 +6,7 @@ import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
+import { Mof } from './Mof.js';
 import { Model } from './Model.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
@@ -27,6 +29,10 @@ export class UcpComponent extends UcpUnit {
 
   static get typeArguments() {
     return { Container: [File] };
+  }
+
+  get type() {
+    return Mof.of(this.constructor).classModel;
   }
 
   get name() {

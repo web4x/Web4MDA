@@ -25,3 +25,5 @@ export class NpmDependency extends UcpComponent<NpmDependencyModel> {
     return this.model.isDev === true;
   }
 }
+
+NpmDependency.start();

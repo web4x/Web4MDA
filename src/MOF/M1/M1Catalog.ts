@@ -1,4 +1,5 @@
 import { mkdirSync } from 'node:fs';
+import { Mof } from '../../Mof.js';
 import { Model } from '../../Model.js';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
@@ -29,6 +30,17 @@ export class M1Catalog extends UcpComponent<ClassModel> {
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
+  }
+
+  /**
+   * ATTACHES every catalogued `ClassModel` to the loaded class of that name (bootstrap.md rule 7): the models stop
+   * sitting unattached here and REACH the classes, which then answer `type()` without consulting this catalog.
+   * Answers the names that had no loaded class to receive them — a class whose code was never imported.
+   */
+  attach(): string[] {
+    const unattached = [];
+    for (const c of this.classes()) if (!Mof.attach(c.name, c)) unattached.push(c.name);
+    return unattached;
   }
 
   /** The languages every M1 class is generated in. */
@@ -763,6 +775,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           from: './Interface.js',
         }),
         new ImportModel().init({
+          uuid: '00c9acd2-bf52-4930-8ccb-ecefd8f6a7c6',
+          name: 'ClassModel',
+          from: './ClassModel.js',
+        }),
+        new ImportModel().init({
           uuid: '08b99f7a-c9e4-4421-9d24-e9ccf4933c08',
           name: 'Model',
           from: './Model.js',
@@ -775,6 +792,15 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           type: 'WeakMap<object, Mof>',
           visibility: 'private',
           initializer: 'new WeakMap()',
+          isStatic: true,
+          isReadonly: true,
+        }),
+        new AttributeModel().init({
+          uuid: 'e700ec2d-eb05-43b0-94b5-59f4073542e4',
+          name: 'loaded',
+          type: 'Map<string, object>',
+          visibility: 'private',
+          initializer: 'new Map()',
           isStatic: true,
           isReadonly: true,
         }),
@@ -799,6 +825,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           visibility: 'public',
           initializer: 'undefined',
         }),
+        new AttributeModel().init({
+          uuid: '1db4605f-f401-48d8-870d-7f8aaf58576a',
+          name: 'classModel',
+          type: 'ClassModel | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -819,6 +852,69 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             'const mof = new Mof().initialize(ctor);',
             'Mof.cache.set(ctor, mof);',
             'return mof;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '711722c2-a148-437e-bc4b-3cf955d88a3c',
+          name: 'register',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '40253cc5-3996-4948-89e1-6d992b6d5d9e',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'void',
+          body: [
+            "Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '53359010-f261-4c51-9e78-0f8175f4f2f4',
+          name: 'loadedClass',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '26fca5c8-47a5-4466-9156-46fdb029bea9',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'object | undefined',
+          body: [
+            'return Mof.loaded.get(name);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'da343008-2a14-4923-95d6-94b931b825b4',
+          name: 'attach',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9f052d41-2b49-4350-bcc5-a687c7756220',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '5c521d87-7f1e-4520-8584-38d497c2dafa',
+              name: 'classModel',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'const ctor = Mof.loaded.get(name);',
+            'if (ctor === undefined) return false;',
+            'Mof.of(ctor).classModel = classModel;',
+            'return true;',
           ],
           visibility: 'public',
           isStatic: true,
@@ -998,6 +1094,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           returnType: 'boolean',
           body: [
             'Mof.of(this);',
+            'Mof.register(this);',
             'const main = argv[1];',
             "return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;",
           ],
@@ -1230,6 +1327,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       typeArguments: { Container: ['File'], UcpUnit: ['M'] },
       imports: [
         new ImportModel().init({
+          uuid: '05e82636-404a-416c-8c92-7c63f676da6b',
+          name: 'ClassModel',
+          from: './ClassModel.js',
+        }),
+        new ImportModel().init({
           uuid: 'ed506da1-5cfe-49ae-9652-2bac2e8af47c',
           name: 'Component',
           from: './Component.js',
@@ -1269,6 +1371,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           from: './ItemModel.js',
         }),
         new ImportModel().init({
+          uuid: 'c5c7155b-8a0c-40a8-af1e-2290133561aa',
+          name: 'Mof',
+          from: './Mof.js',
+        }),
+        new ImportModel().init({
           uuid: '88cd004a-1032-4afb-9a94-fd307f77ffc1',
           name: 'Model',
           from: './Model.js',
@@ -1291,6 +1398,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         }),
       ],
       methods: [
+        new MethodModel().init({
+          uuid: '574aaad4-8c20-4ed6-89fc-991b9b75b510',
+          name: 'type',
+          returnType: 'ClassModel | undefined',
+          body: [
+            'return Mof.of(this.constructor).classModel;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
         new MethodModel().init({
           uuid: 'bd4336ff-60e0-4036-b5bb-b1cfea4aeddd',
           name: 'name',
@@ -2037,6 +2154,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'DefaultFile',
       level: 'M1',
       language: '',
+      isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
         new ImportModel().init({
@@ -2091,6 +2209,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'DefaultFolder',
       level: 'M1',
       language: '',
+      isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
         new ImportModel().init({
@@ -2173,6 +2292,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Package',
       level: 'M1',
       language: '',
+      isEntry: true,
       typeArguments: { UcpComponent: ['PackageModel'], Container: ['UcpComponent'] },
       imports: [
         new ImportModel().init({
@@ -2280,6 +2400,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'NpmDependency',
       level: 'M1',
       language: '',
+      isEntry: true,
       typeArguments: { UcpComponent: ['NpmDependencyModel'] },
       imports: [
         new ImportModel().init({
@@ -2706,6 +2827,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'PlantUmlServer',
       level: 'M1',
       language: '',
+      isEntry: true,
       typeArguments: { UcpComponent: ['PlantUmlServerModel'] },
       imports: [
         new ImportModel().init({
@@ -2876,6 +2998,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'RadicalOopGate',
       level: 'M1',
       language: '',
+      isEntry: true,
       imports: [
         new ImportModel().init({
           uuid: 'e01eec03-c86c-45c7-be92-89f2004366af',

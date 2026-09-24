@@ -26,6 +26,7 @@ export class UcpUnit {
 
   static start(argv = globalThis.process?.argv ?? [], entry = '') {
     Mof.of(this);
+    Mof.register(this);
     const main = argv[1];
     return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;
   }
