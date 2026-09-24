@@ -12,7 +12,7 @@ describe('M2ES2020Class', () => {
 
   it('creates the existing M1 classes as ES2020: no types, no visibility, no abstract', () => {
     const m1s = new M2ES2020Class().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA']);
+    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA']);
     const sources = m1s.map((c) => c.toSource());
     const web4mda = m1s.find((c) => c.name === 'Web4MDA')?.toSource() ?? '';
     const ucp = m1s.find((c) => c.name === 'UcpUnit')?.toSource() ?? '';
@@ -35,8 +35,9 @@ describe('M2ES2020Class', () => {
     expect(web4mda).toContain('  static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {');
     expect(web4mda).toContain('\nWeb4MDA.start();\n');
     for (const s of sources) {
-      expect(s).not.toMatch(/: (Model|string|boolean|this)\b/);
-      expect(s).not.toMatch(/\b(private|abstract|readonly)\b/);
+      const code = s.replace(/'[^']*'/g, "''"); // TS keywords/types are gated in CODE, not string DATA (a valid package.json legally contains 'private'); align with the M1Catalog browser gate
+      expect(code).not.toMatch(/: (Model|string|boolean|this)\b(?!\.)/); // ': this.' is a property access, never a type annotation
+      expect(code).not.toMatch(/\b(private|abstract|readonly)\b/);
     }
   });
 });

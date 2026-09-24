@@ -67,7 +67,7 @@ describe('M1Catalog', () => {
     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
     const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA']);
   });
 
   const names = new M1Catalog().init().classes().map((c) => c.name); // derived from ground truth, never a hand list (AC4 coverage law)
@@ -120,7 +120,7 @@ describe('M1Catalog', () => {
     for (const name of names) {
       const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated in CODE, not inside string literals ('public' is a legal value)
-      expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b/);
+      expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b(?!\.)/); // ': this.' is a property access, never a type
       expect(code, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
       expect(js, name).not.toMatch(/from 'node:/);
       expect(js, name).not.toMatch(/(?<![.\w])process\./);
