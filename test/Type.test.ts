@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ClassModel.js';
@@ -6,6 +7,63 @@ import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
 import { Mof } from '../src/Mof.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { Web4MDA } from '../src/Web4MDA.js';
+
+
+/** Where the MOF initialisation primitives are CALLED — string literals stripped, so a modelled body is not a call. */
+class OneEntryPoint {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /** Every real `Mof.register(...)` call site, with the enclosing method name. */
+  callSites(files: string[]): Array<{ file: string; method: string }> {
+    const out: Array<{ file: string; method: string }> = [];
+    for (const file of files) {
+      const lines = readFileSync(file, 'utf8')
+        .replace(/'[^']*'/g, "''")
+        .replace(/`[^`]*`/g, '``')
+        .split('\n');
+      let method = '';
+      for (const line of lines) {
+        const declared = /^\s+(?:static |override |async |private |protected )*(\w+)\(/.exec(line);
+        if (declared !== null) method = declared[1] ?? '';
+        if (/Mof\.register\(/.test(line)) out.push({ file: file.replace(`${process.cwd()}/`, ''), method });
+      }
+    }
+    return out;
+  }
+  /** Is the single registration call inside the file's single `static start(`? */
+  insideSingleStart(file: string): boolean {
+    const source = readFileSync(file, 'utf8');
+    const starts = [...source.matchAll(/^\s+static start\(/gm)];
+    const first = starts[0];
+    if (starts.length !== 1 || first === undefined) return false;
+    const body = source.slice(first.index ?? 0);
+    const end = body.indexOf('\n  }');
+    return body.slice(0, end).includes('Mof.register(this);');
+  }
+}
+
+/** The TypeScript sources of a directory, recursively — the population every derivation runs over. */
+class Sources {
+  private found: string[] = [];
+  constructor() {}
+  init(dir: string): this {
+    this.found = [];
+    this.walk(dir);
+    return this;
+  }
+  get files(): string[] {
+    return this.found;
+  }
+  private walk(dir: string): void {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) this.walk(path);
+      else if (entry.name.endsWith('.ts')) this.found.push(path);
+    }
+  }
+}
 
 /** Every catalogued class, LOADED — derived from the catalog, never a hand list (AC7). */
 class Loaded {
@@ -86,12 +144,41 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     expect(source).toContain('return Mof.of(this.constructor).classModel;');
   });
 
-  it('AC8 — start() stays ONE method: type-init plus registration plus the entry guard, no second initialisation path', () => {
-    const source = readFileSync('src/UcpUnit.ts', 'utf8');
-    expect([...source.matchAll(/^\s+static start\(/gm)]).toHaveLength(1);
-    expect(source).toContain('Mof.of(this);');
-    expect(source).toContain('Mof.register(this);');
-    expect(source).not.toMatch(/static (initialize|initType|setup)\(/);
+  it('AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named', () => {
+    const rule = new OneEntryPoint().init();
+    const sites = rule.callSites(new Sources().init('src').files);
+    // DERIVED, not a denylist: every `Mof.register(...)` in the whole tree, with string literals stripped so a
+    // catalogued body-string of UcpUnit.start() is not miscounted. A second init path named ANYTHING lands here.
+    expect(sites.map((site) => site.file)).toEqual(['src/UcpUnit.ts']);
+    expect(sites, 'registration happens in exactly one place').toHaveLength(1);
+    expect(rule.insideSingleStart('src/UcpUnit.ts'), 'and that place is the ONE static start()').toBe(true);
+  });
+
+  it('AC8 is failable: an arbitrarily-named second initialisation path REDs — what no denylist of names could catch', () => {
+    const rule = new OneEntryPoint().init();
+    const scratch = mkdtempSync(`${tmpdir()}/web4mda-ac8-`);
+    try {
+      // the exact hole oopTester measured: a real second path, named nothing we would have guessed
+      writeFileSync(`${scratch}/Sneaky.ts`, 'export class Sneaky extends UcpComponent {\n  static boot(): void {\n    Mof.of(this);\n    Mof.register(this);\n  }\n}\n');
+      const sites = rule.callSites([...new Sources().init('src').files, `${scratch}/Sneaky.ts`]);
+      expect(sites).toHaveLength(2);
+      expect(sites.map((site) => site.file)).not.toEqual(['src/UcpUnit.ts']);
+      expect(sites.some((site) => site.method === 'boot'), 'the arm must name the offending METHOD, not merely count').toBe(true);
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
+  });
+
+  it('AC8 at RUNTIME: a class is NOT registered until its start() runs — start() IS the initialisation path, by behaviour', () => {
+    class LateBloomer extends UcpComponent {
+      constructor() {
+        super();
+      }
+    }
+    expect(Mof.loadedClass('LateBloomer'), 'not registered before start()').toBeUndefined();
+    LateBloomer.start([], '');
+    expect(Mof.loadedClass('LateBloomer'), 'registered by start(), and by nothing else').toBe(LateBloomer);
+    expect(new LateBloomer().type, 'still no model: registration is not attachment').toBeUndefined();
   });
 
   it('is failable: a class whose model was never attached answers type() undefined, and the catalog REPORTS it', async () => {
