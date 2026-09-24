@@ -12,7 +12,7 @@ import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
  * the prod surface is the generated scripts in gen/oosh/ AND their behaviour under a REAL oosh runtime.
  * Four arms, each proven FAILABLE (seed a real drop -> RED). Visibly skipped (never silent) when /root/oosh is absent.
  */
-const OOSH_DIR = '/root/oosh';
+const OOSH_DIR = process.env['OOSH_DIR'] ?? ''; // no machine-specific default (oopPO: /root/oosh is WODA-only, /Users/donges/oosh on Mac)
 const NAMES = ['odocker', 'oo'];
 const bash = (script: string): string =>
   execSync(script, { shell: '/bin/bash', encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
@@ -27,7 +27,7 @@ const regen = (root: string, names = NAMES): void => {
 
 describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
   it('reproduce-consistency: committed gen/oosh == regenerated (closes the e822a9f drop)', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);
     regen(tmp);
     for (const name of NAMES) {
@@ -38,7 +38,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   });
 
   it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const truth = mkdtempSync(`${tmpdir()}/oosh-truth-`);
     regen(truth);
     const seeded = mkdtempSync(`${tmpdir()}/oosh-seeded-`);
@@ -53,14 +53,14 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   });
 
   it('c2-discovery: real oosh c2.get.functions lists the generated odocker object.verbs', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const out = c2Functions(`${process.cwd()}/gen/oosh/odocker`);
     expect(out).toContain('odocker.build()'); // c2 lists the PUBLIC object.verb surface
     expect(out.split('\n').filter((l) => /^\s*odocker\.[\w.]+\(\)/.test(l)).length).toBeGreaterThanOrEqual(30); // measured 32 public verbs
   });
 
   it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-c2fail-`);
     regen(tmp, ['odocker']);
     const file = `${tmp}/oosh/odocker`;
@@ -71,7 +71,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   });
 
   it('create.result under REAL oosh: a GENERATED greeter returns via OOSH create.result (no shim)', (ctx) => {
-    if (!existsSync(`${OOSH_DIR}/this`)) return ctx.skip('no /root/oosh');
+    if (OOSH_DIR === '' || !existsSync(`${OOSH_DIR}/this`)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: real oosh runtime absent`);
     // A generated OOSH script whose method body calls the REAL create.result (not a bash RESULT= assignment).
     const c = new ClassModel();
     c.name = 'greeter';
@@ -93,7 +93,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   });
 
   it('create.result RUN is FAILABLE: a generated method that does NOT create.result yields empty $RESULT (seed -> RED)', (ctx) => {
-    if (!existsSync(`${OOSH_DIR}/this`)) return ctx.skip('no /root/oosh');
+    if (OOSH_DIR === '' || !existsSync(`${OOSH_DIR}/this`)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: real oosh runtime absent`);
     const c = new ClassModel();
     c.name = 'greeter';
     const m = new MethodModel();
@@ -110,7 +110,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   });
 
   it('round-trip: parse(generate(parse(x))) == parse(x) WITH uuids (deterministic, option C) for real odocker + oo', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     for (const name of NAMES) {
       const src = readFileSync(`${OOSH_DIR}/${name}`, 'utf8');
       const model = M2OoshClass.create().parse(name, src);
@@ -122,7 +122,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   });
 
   it('round-trip is FAILABLE: a dropped method in the text yields a different model (seed -> RED)', (ctx) => {
-    if (!existsSync(OOSH_DIR)) return ctx.skip();
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const src = readFileSync(`${OOSH_DIR}/odocker`, 'utf8');
     const model = M2OoshClass.create().parse('odocker', src);
     const tampered = src.replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
