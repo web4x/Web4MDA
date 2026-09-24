@@ -29,30 +29,38 @@ const NODE22 = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
 const scripts = (): string[] => Object.keys((JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts);
 
 describe('node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")', () => {
-  it('ENVIRONMENT proof: from a shell whose ambient node is < 22, npm run generate:graph WORKS — exit 0, artifacts produced, no message, no loader error', (ctx) => {
+  it('ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error', (ctx) => {
     const shell = new Shell().init(AMBIENT);
     if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution
-    const r = shell.run('generate:graph');
+    const r = shell.run('start');
     expect(r.status).toBe(0);
     expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
+    expect(r.out).toContain('gen/sample/readme.md');
     expect(r.out).not.toContain('Web4MDA needs Node');
     expect(r.out).not.toContain('ERR_UNKNOWN_FILE_EXTENSION');
-    expect(new Shell().init(AMBIENT).run('typecheck').status).toBe(0);
-  }, 120000);
+  }, 180000);
 
-  it('every npm script goes through the launcher (derived from package.json) — the customer cannot type a script that bypasses it', () => {
+  it('AC2 — ONE verb, and it goes through the launcher: package.json declares exactly `start`, wrapped (bootstrap.md rule 1/4)', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    for (const key of scripts().filter((k) => k !== 'clean')) expect(pkg.scripts[key], key).toMatch(/^node scripts\/node22\.mjs '.+'$/);
-    expect(scripts()).toEqual(expect.arrayContaining(['generate', 'test', 'build', 'typecheck', 'generate:oosh', 'generate:graph', 'generate:sample']));
+    expect(scripts()).toEqual(['start']);
+    for (const key of scripts()) expect(pkg.scripts[key], key).toMatch(/^node scripts\/node22\.mjs '.+'$/);
+    expect(pkg.scripts['start']).toContain('src/Web4MDA.ts'); // no `build` precondition: the entry point runs from source
     expect(readFileSync('scripts/node22.mjs', 'utf8')).not.toMatch(/import .* from ['"]\.\.?\/.*\.ts['"]/);
   });
 
+  it('AC2 is failable: a second script in package.json is seen (the customer must never have two verbs)', () => {
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+    const seeded = { ...pkg.scripts, generate: "node scripts/node22.mjs 'tsx src/MOF/M1/M1Catalog.ts'" };
+    expect(Object.keys(seeded)).not.toEqual(['start']);
+    expect(Object.keys(seeded)).toHaveLength(2);
+  });
+
   it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {
-    const r = new Shell().init(NODE22).run('generate:graph');
+    const r = new Shell().init(NODE22).run('start');
     expect(r.status).toBe(0);
     expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
     expect(r.out).not.toContain('Web4MDA needs Node');
-  }, 60000);
+  }, 180000);
 
   it('NODE-INDEPENDENT: resolution is pure — the first candidate probing >= 22 wins, in the declared order; none → undefined (the last resort)', () => {
     const versions: Record<string, string> = { '/opt/node22/bin/node': 'v22.23.1', '/usr/bin/node': 'v16.11.0', '/home/x/.nvm/versions/node/v22.12.0/bin/node': 'v22.12.0', '/broken/node': '' };

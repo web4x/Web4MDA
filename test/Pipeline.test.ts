@@ -17,9 +17,13 @@ class Pipeline {
     this.root = root;
     return this;
   }
-  /** Runs `npm run generate` in the root; answers the paths the scripts PRINTED (what they claim to have produced). */
+  /**
+   * Runs the REAL pipeline as the customer does — bare `npm start`, the ONE verb (bootstrap.md rule 1); answers the
+   * paths the steps PRINTED (what they claim to have produced). The chain now lives in `Web4MDA.generate()`, not in
+   * package.json (spec/mof.md §6, amended by bootstrap.md).
+   */
   run(): string[] {
-    const out = execFileSync('npm', ['run', 'generate'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
+    const out = execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
     return out.split('\n').filter((l) => l.startsWith('gen/')).sort();
   }
   /** Every file under gen/, relative, sorted. */
@@ -66,7 +70,7 @@ class Scratch {
   }
 }
 
-describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (npm run generate, child process; spec/mof.md §6)', () => {
+describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty', async () => {
     const pipeline = new Pipeline().init(process.cwd());
     const svgReachable = await new PlantUmlServer().init().isReachable();
@@ -97,7 +101,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (npm r
   it('is failable: a step removed from the `generate` chain — its artifacts are not produced → RED', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('package.json', ' && npm run generate:graph', '');
+      scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
       expect(printed).not.toContain('gen/puml/Web4MDA-interfaces.puml');
@@ -137,9 +141,10 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (npm r
   it('is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)', () => {
     const scratch = new Scratch().init();
     try {
-      // inject a non-zero exit between generate:oosh and generate:graph
-      scratch.edit('package.json', ' && npm run generate:graph', ' && node -e "process.exit(1)" && npm run generate:graph');
-      expect(() => new Pipeline().init(scratch.root).run()).toThrow(); // npm run generate exits non-zero -> RED
+      // a step that exits non-zero, injected into the chain the class owns
+      scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts'", "'src/Failing.ts', 'src/MOF/M1/M1Graph.ts'");
+      writeFileSync(`${scratch.root}/src/Failing.ts`, 'globalThis.process?.exit(1);\n');
+      expect(() => new Pipeline().init(scratch.root).run()).toThrow(); // generate() throws on a non-zero step -> npm start exits non-zero -> RED
     } finally {
       scratch.drop();
     }

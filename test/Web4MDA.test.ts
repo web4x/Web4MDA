@@ -44,10 +44,18 @@ describe('Web4MDA', () => {
     log.mockRestore();
   });
 
-  it('start() runs when this module is the entry point', () => {
+  it('start() runs when this module is the entry point, and exposes the whole chain as Web4MDA.running (AC3: every step awaited)', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     expect(Web4MDA.start(['node', '/x/Web4MDA.js'], 'file:///x/Web4MDA.js')).toBe(true);
+    expect(Web4MDA.running).toBeInstanceOf(Promise);
+    await Web4MDA.running;
     expect(log).toHaveBeenCalledWith('Web4MDA v0.1.0');
     log.mockRestore();
+  });
+
+  it('start() sets no chain running when this module is NOT the entry point (the guard is the only path)', () => {
+    Web4MDA.running = undefined;
+    expect(Web4MDA.start(['node', '/x/other.js'], 'file:///x/Web4MDA.js')).toBe(false);
+    expect(Web4MDA.running).toBeUndefined();
   });
 });

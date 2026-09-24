@@ -106,6 +106,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.plantUmlServerModelClass(),
       this.plantUmlServerClass(),
       this.radicalOopGateClass(),
+      this.nodeShellClass(),
       this.web4MDAModelClass(),
       this.web4MDAClass(),
     ];
@@ -2486,6 +2487,162 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
   }
 
+  /** `src/NodeShell.ts` */
+  nodeShellClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '0b3675b6-8e73-4924-b446-9ec4bafdf6a1',
+      name: 'NodeShell',
+      level: 'M1',
+      language: '',
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e',
+          name: 'UcpUnit',
+          from: './UcpUnit.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '1559fac5-092b-47a3-8264-5f39b59e8b41',
+          name: 'isNode',
+          returnType: 'boolean',
+          body: [
+            'return globalThis.process?.versions?.node !== undefined;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a9d6889a-253e-4850-9d55-143970c20c47',
+          name: 'rootUrl',
+          returnType: 'Promise<URL>',
+          body: [
+            "const { existsSync } = await import('node:fs');",
+            "let url = new URL('../', import.meta.url);",
+            'for (let up = 0; up < 20; up += 1) {',
+            "  if (existsSync(new URL('.git', url))) return url;",
+            "  const parent = new URL('../', url);",
+            '  if (parent.href === url.href) break;',
+            '  url = parent;',
+            '}',
+            "return new URL('../', import.meta.url);",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '2ff0817d-2389-4f63-a9c2-d0a233aef7a5',
+          name: 'root',
+          returnType: 'Promise<string>',
+          body: [
+            "return decodeURIComponent((await this.rootUrl()).pathname).replace(/\\/$/, '');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'f15dd66d-49da-43eb-a4e8-2104668f9b14',
+          name: 'exists',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'fbe9bb5d-0e1e-440b-a49c-d85d0823a68e',
+              name: 'relativePath',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<boolean>',
+          body: [
+            "const { existsSync } = await import('node:fs');",
+            'return existsSync(new URL(relativePath, await this.rootUrl()));',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c27b74a5-a392-47ab-b870-66210f94cb5c',
+          name: 'installed',
+          returnType: 'Promise<boolean>',
+          body: [
+            "return this.exists('node_modules');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a4ea51de-ea83-4a9f-8b93-569b578a5647',
+          name: 'run',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9e4532e4-a918-45c2-8fd6-967551163153',
+              name: 'command',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<number>',
+          body: [
+            "const child = await import('node:child_process');",
+            'const root = await this.root();',
+            "const result = child.spawnSync('node', [`${root}/scripts/node22.mjs`, command], { stdio: 'inherit', cwd: root });",
+            'return result.status ?? 1;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '30c29b33-b0f1-4849-aa11-7170176702ab',
+          name: 'install',
+          returnType: 'Promise<boolean>',
+          body: [
+            'if (await this.installed()) return true;',
+            "await this.run('npm install --no-audit --no-fund');",
+            'return this.installed();',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ab9479df-f785-4ed8-92d4-1d65e8bfc2aa',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '251cf913-11bd-4824-b62f-61b6000cb7ae',
+              name: 'argv',
+              type: 'readonly string[]',
+              defaultValue: 'globalThis.process?.argv ?? []',
+            }),
+            new ParameterModel().init({
+              uuid: '953c09c4-0c48-48e1-aee5-59e724ba6b35',
+              name: 'entry',
+              type: 'string',
+              defaultValue: 'import.meta.url',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'return super.start(argv, entry);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'be8426f9-9224-48d0-b052-d1fe1def782a',
+          name: 'extends UcpUnit',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpUnit',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   /** `src/Web4MDAModel.ts` */
   web4MDAModelClass(): ClassModel {
     return new ClassModel().init({
@@ -2576,6 +2733,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           from: './DefaultFolder.js',
         }),
         new ImportModel().init({
+          uuid: 'b1f21226-5b11-4d7f-b6b3-d9ba51f8b72e',
+          name: 'NodeShell',
+          from: './NodeShell.js',
+        }),
+        new ImportModel().init({
           uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
           name: 'UcpComponent',
           from: './UcpComponent.js',
@@ -2584,6 +2746,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           uuid: 'e451d3f8-6bb3-4498-96ae-f60e4d28cce7',
           name: 'Web4MDAModel',
           from: './Web4MDAModel.js',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'a034d373-e400-4e08-903a-971fc024a253',
+          name: 'running',
+          type: 'Promise<boolean> | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+          isStatic: true,
         }),
       ],
       methods: [
@@ -2619,6 +2791,155 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: '35b9e2ed-7d93-4270-a0f1-309ea3df0f17',
+          name: 'isNode',
+          returnType: 'boolean',
+          body: [
+            'return globalThis.process?.versions?.node !== undefined;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5bc67bdb-ddb8-4607-8c18-a500e552d17a',
+          name: 'shell',
+          returnType: 'NodeShell | undefined',
+          body: [
+            'return this.isNode ? new NodeShell().init() : undefined;',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: 'f1359a52-631e-4216-aae8-640be7a8d64e',
+          name: 'install',
+          returnType: 'Promise<boolean>',
+          body: [
+            'const shell = this.shell();',
+            'return shell === undefined ? false : await shell.install();',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'bb5809f7-68f8-4971-bb28-3acf393deac3',
+          name: 'generate',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'bfa228d5-8ba8-4e10-b8ab-0737fa52fb5f',
+              name: 'root',
+              type: 'string',
+              defaultValue: "'gen'",
+            }),
+          ],
+          returnType: 'Promise<string[]>',
+          body: [
+            'const shell = this.shell();',
+            'if (shell === undefined) return [];',
+            'const written = [];',
+            'for (const step of this.steps) {',
+            '  const status = await shell.run(`npx tsx ${step}`);',
+            '  if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);',
+            '}',
+            'for (const target of this.targets) if (await shell.exists(`${root}/${target}`)) written.push(`${root}/${target}`);',
+            'return written;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '928b2965-d448-4660-bd9a-0a5709dee2ca',
+          name: 'steps',
+          returnType: 'string[]',
+          body: [
+            "return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '7557fe33-103b-4bed-ab07-03dcb8ee2f5f',
+          name: 'targets',
+          returnType: 'string[]',
+          body: [
+            "return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '76daf297-0741-4f6e-a3f2-f75c4b47c83d',
+          name: 'compile',
+          returnType: 'Promise<number>',
+          body: [
+            "return this.command('tsc -p tsconfig.json');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '6340ab8e-c7b4-42b9-bab1-356fab2eb8fb',
+          name: 'typecheck',
+          returnType: 'Promise<number>',
+          body: [
+            "return this.command('tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '6e475e57-3897-45e0-91cd-a46f208384ca',
+          name: 'test',
+          returnType: 'Promise<number>',
+          body: [
+            "return this.command('vitest run');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '68da2a3c-39fc-460c-b278-dcb0574d996a',
+          name: 'clean',
+          returnType: 'Promise<number>',
+          body: [
+            "return this.command('rm -rf dist gen');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '3aca1127-d889-4c5a-8b3b-9b06a4ddecb7',
+          name: 'command',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '70279f16-3206-40f8-96b8-c377a2fdaa88',
+              name: 'command',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<number>',
+          body: [
+            'const shell = this.shell();',
+            'return shell === undefined ? 1 : await shell.run(command);',
+          ],
+          visibility: 'private',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c5e7f122-83a0-44df-8c63-05f57843d9fe',
+          name: 'main',
+          returnType: 'Promise<boolean>',
+          body: [
+            'if (!(await this.install())) return false;',
+            'const written = await this.generate();',
+            'console.log(this.describe());',
+            'console.log(`${written.length} generated targets`);',
+            'return written.length === this.targets.length;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
           uuid: '7ccdb410-468f-45f2-a5dc-bb334f89e766',
           name: 'start',
           parameters: [
@@ -2638,7 +2959,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           returnType: 'boolean',
           body: [
             'if (!super.start(argv, entry)) return false;',
-            'console.log(new Web4MDA().init().describe());',
+            'Web4MDA.running = new Web4MDA().init().main();',
             'return true;',
           ],
           visibility: 'public',

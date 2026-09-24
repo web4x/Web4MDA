@@ -1,0 +1,14 @@
+classDiagram
+  %% NodeShell — M1 class 0b3675b6-8e73-4924-b446-9ec4bafdf6a1
+  class NodeShell {
+    +constructor()
+    +isNode boolean
+    +rootUrl() Promise<URL>
+    +root() Promise<string>
+    +exists(relativePath) Promise<boolean>
+    +installed() Promise<boolean>
+    +run(command) Promise<number>
+    +install() Promise<boolean>
+    +start(argv, entry)$ boolean
+  }
+  UcpUnit <|-- NodeShell

@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../src/ImportModel.js';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+import { Web4MDA } from '../../../src/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
@@ -31,17 +32,17 @@ describe('M1Catalog', () => {
     expect(new RadicalOopGate().init().check(M1Catalog)).toEqual([]);
   });
 
-  it('every generator script in package.json ends with its process constructor — a silent no-op pipeline is RED (mof.md §6)', () => {
-    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    const scripts = Object.entries(pkg.scripts).filter(([k]) => k === 'generate' || k.startsWith('generate:'));
-    expect(scripts.length).toBeGreaterThanOrEqual(4);
-    for (const [key, cmd] of scripts) {
-      for (const file of cmd.match(/src\/[\w/]+\.ts/g) ?? []) {
-        const cls = file.split('/').pop()?.replace(/\.ts$/, '') ?? '';
-        expect(readFileSync(file, 'utf8').trimEnd().endsWith(`${cls}.start();`), `${key}: ${file}`).toBe(true);
-      }
+  it('every generation step ends with its process constructor — a silent no-op pipeline is RED (mof.md §6, as amended: the chain is Web4MDA.steps, not package.json)', () => {
+    const steps = new Web4MDA().init().steps;
+    expect(steps.length).toBeGreaterThanOrEqual(4);
+    for (const file of steps) {
+      const source = readFileSync(file, 'utf8');
+      const klass = /export class (\w+)/.exec(source)?.[1] ?? '';
+      expect(klass, file).not.toBe('');
+      expect(source.trimEnd().endsWith(`${klass}.start();`), `${file} must end with ${klass}.start();`).toBe(true);
     }
-    expect('export class X {}\n'.trimEnd().endsWith('X.start();')).toBe(false);
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+    expect(Object.keys(pkg.scripts), 'exactly ONE verb (bootstrap.md AC2)').toEqual(['start']);
   });
 
   it('lists exactly the M1 classes that exist as files in src/ (measured on disk)', () => {
@@ -66,10 +67,10 @@ describe('M1Catalog', () => {
     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
     const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA']);
   });
 
-  const names = ['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDAModel', 'Web4MDA'];
+  const names = ['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA'];
 
   const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder'];
 

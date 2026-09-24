@@ -1,15 +1,22 @@
 import { DefaultFile } from './DefaultFile.js';
 import { DefaultFolder } from './DefaultFolder.js';
+import { NodeShell } from './NodeShell.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from './Web4MDAModel.js';
 
 /**
- * Web4MDA — Web4 Model-Driven Architecture.
- * Radical OOP: every domain concept is a class owning its data AND its behaviour.
- * No free functions, no rogue module-level code — the class starts itself.
- * Environment-agnostic: runs under Node and as a browser ES module (no `node:` imports, no bare `process`).
+ * Web4MDA — Web4 Model-Driven Architecture, and the ONE entry point of this repository (spec/bootstrap.md):
+ * `npm start` is the only verb a user must know — no `npm i`, no `npm run build`, no spread scripts. What used
+ * to be a flock of npm scripts are METHODS here: `install()`, `generate()`, `build()`, `typecheck()`, `test()`,
+ * `clean()`; every step is awaited and every return value honoured.
+ * Radical OOP: every domain concept is a class owning its data AND its behaviour; the class starts itself.
+ * Environment-agnostic: this module carries NO static `node:` import — Node-only capability is reached through
+ * a dynamic import of `NodeShell` behind an environment guard, so the generated JS stays browser-clean.
  */
 export class Web4MDA extends UcpComponent<Web4MDAModel> {
+  /** The work `start()` set in motion, so a caller (or a gate) can await the whole chain. */
+  static running: Promise<boolean> | undefined = undefined;
+
   constructor() {
     super();
   }
@@ -43,13 +50,96 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return folder;
   }
 
+  /** Is Node-only capability available here? (`false` in a browser — nothing below is attempted.) */
+  get isNode(): boolean {
+    return globalThis.process?.versions?.node !== undefined;
+  }
+
   /**
-   * Constructor-of-the-process (OOSH `script.start()` pattern):
-   * runs only when this module is the entry point, does nothing on import (and nothing in a browser).
+   * The Node-only side of this component — `undefined` in a browser. `NodeShell` is imported statically and is
+   * browser-safe by construction: IT reaches every `node:` module through a dynamic import behind its own guard,
+   * so this module's import graph stays clean (bootstrap.md rule 3).
+   */
+  private shell(): NodeShell | undefined {
+    return this.isNode ? new NodeShell().init() : undefined;
+  }
+
+  /** Ensures this component's own npm units are present (bootstrap.md rule 5). */
+  async install(): Promise<boolean> {
+    const shell = this.shell();
+    return shell === undefined ? false : await shell.install();
+  }
+
+  /**
+   * Every generation target of this repository, in order, EVERY STEP AWAITED (bootstrap.md rule 2):
+   * the catalogued classes in all languages, the OOSH target, the class graphs, the sample.
+   * Answers the written paths; in a browser it answers none and touches nothing.
+   */
+  async generate(root: string = 'gen'): Promise<string[]> {
+    const shell = this.shell();
+    if (shell === undefined) return [];
+    const written = [];
+    for (const step of this.steps) {
+      const status = await shell.run(`npx tsx ${step}`);
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+    }
+    for (const target of this.targets) if (await shell.exists(`${root}/${target}`)) written.push(`${root}/${target}`);
+    return written;
+  }
+
+  /** The four generation steps, in order — the former `generate` chain, owned here instead of by package.json. */
+  get steps(): string[] {
+    return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];
+  }
+
+  /** What every step together must have produced: one directory per language plus the realized sample. */
+  get targets(): string[] {
+    return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];
+  }
+
+  /** `tsc -p tsconfig.json` — the former `build` script, as a method (`compile`, since `build` is the framework's model-builder). */
+  async compile(): Promise<number> {
+    return this.command('tsc -p tsconfig.json');
+  }
+
+  /** The former `typecheck` script, as a method. */
+  async typecheck(): Promise<number> {
+    return this.command('tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json');
+  }
+
+  /** The former `test` script, as a method: the whole suite. */
+  async test(): Promise<number> {
+    return this.command('vitest run');
+  }
+
+  /** The former `clean` script, as a method. */
+  async clean(): Promise<number> {
+    return this.command('rm -rf dist gen');
+  }
+
+  /** Runs one command through the Node 22 shim; `1` (failure) where there is no Node. */
+  private async command(command: string): Promise<number> {
+    const shell = this.shell();
+    return shell === undefined ? 1 : await shell.run(command);
+  }
+
+  /** What `npm start` does: provision the units, generate every target, then say what this component is. */
+  async main(): Promise<boolean> {
+    if (!(await this.install())) return false;
+    const written = await this.generate();
+    console.log(this.describe());
+    console.log(`${written.length} generated targets`);
+    return written.length === this.targets.length;
+  }
+
+  /**
+   * The process constructor (radical-oop §4) and this class's type-initialisation — ONE method
+   * (bootstrap.md rule 6/AC8): `super.start()` does the type-init and answers the entry guard; only the entry
+   * point runs the work. The chain is exposed as `Web4MDA.running` so nothing has to guess when it is done.
    */
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     if (!super.start(argv, entry)) return false;
-    console.log(new Web4MDA().init().describe());
+    Web4MDA.running = new Web4MDA().init().main();
     return true;
   }
 }

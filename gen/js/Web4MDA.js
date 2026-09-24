@@ -1,9 +1,11 @@
 import { DefaultFile } from './DefaultFile.js';
 import { DefaultFolder } from './DefaultFolder.js';
+import { NodeShell } from './NodeShell.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from './Web4MDAModel.js';
 
 export class Web4MDA extends UcpComponent {
+  static running = undefined;
   constructor() {
     super();
   }
@@ -33,9 +35,71 @@ export class Web4MDA extends UcpComponent {
     return folder;
   }
 
+  get isNode() {
+    return globalThis.process?.versions?.node !== undefined;
+  }
+
+  shell() {
+    return this.isNode ? new NodeShell().init() : undefined;
+  }
+
+  async install() {
+    const shell = this.shell();
+    return shell === undefined ? false : await shell.install();
+  }
+
+  async generate(root = 'gen') {
+    const shell = this.shell();
+    if (shell === undefined) return [];
+    const written = [];
+    for (const step of this.steps) {
+      const status = await shell.run(`npx tsx ${step}`);
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+    }
+    for (const target of this.targets) if (await shell.exists(`${root}/${target}`)) written.push(`${root}/${target}`);
+    return written;
+  }
+
+  get steps() {
+    return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];
+  }
+
+  get targets() {
+    return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];
+  }
+
+  async compile() {
+    return this.command('tsc -p tsconfig.json');
+  }
+
+  async typecheck() {
+    return this.command('tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json');
+  }
+
+  async test() {
+    return this.command('vitest run');
+  }
+
+  async clean() {
+    return this.command('rm -rf dist gen');
+  }
+
+  async command(command) {
+    const shell = this.shell();
+    return shell === undefined ? 1 : await shell.run(command);
+  }
+
+  async main() {
+    if (!(await this.install())) return false;
+    const written = await this.generate();
+    console.log(this.describe());
+    console.log(`${written.length} generated targets`);
+    return written.length === this.targets.length;
+  }
+
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
     if (!super.start(argv, entry)) return false;
-    console.log(new Web4MDA().init().describe());
+    Web4MDA.running = new Web4MDA().init().main();
     return true;
   }
 }

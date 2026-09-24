@@ -156,6 +156,8 @@ Model            abstract, memberless                                 — what `
 
 ## 4. `static start()` — the process constructor
 
+**Amended by [bootstrap.md](bootstrap.md) rule 6 (2026-09-24):** `static start()` is additionally the **type-initialisation point** — after it, the class answers `type()` with its own `ClassModel`. It stays ONE method: type-init plus the entry guard through `super.start(argv, entry)`; only `Web4MDA` self-starts its work, every other class's `start()` is invoked after its code is loaded.
+
 This is the OOSH `script.start()` pattern carried into TypeScript. Rules:
 
 - Exactly one class per executable holds `static start()`. Library classes have none.
