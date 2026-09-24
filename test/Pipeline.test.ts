@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { PlantUmlServer } from '../src/PlantUmlServer.js';
 
 /**
- * The REAL generation pipeline as a child process — `npm run generate`, the scripts as package.json runs them —
+ * The REAL generation pipeline as a child process — bare `npm start`, the ONE verb (the chain lives in `Web4MDA.generate()`, not package.json) —
  * never the in-process shortcut (an in-process gate was blind twice: e822a9f dropped gen/oosh, a dropped
  * `M1Catalog.start()` made step 1 a silent no-op while tests stayed green). spec/mof.md §6 root gate.
  */
