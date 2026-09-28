@@ -1,0 +1,77 @@
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import type { Init } from '../Model.js';
+import { Model } from '../Model.js';
+import { UcpComponent } from '../UcpComponent.js';
+
+/**
+ * OoshUnit — the OOSH `.env` scenario unit as a CLASS (Tron: a unit IS a unit class; MimeType-class-first:
+ * the format class owns its own parser AND its render/load-save). It is the sh-format twin of `Model.toJSON()` /
+ * `Model.init(json)` (spec/oosh-mda.md §4a, spec/model-json.md): `render(model)` writes a model to a `.env` unit,
+ * `parse(text, model)` reads a `.env` unit back into a rehydrated model. Both directions live here so R4's
+ * round-trip is inside ONE class.
+ *
+ * The unit is PURE DATA: one `KEY='<json>'` line per attribute, the value being exactly the scenario-unit JSON
+ * of that attribute (`JSON.stringify`) — the SAME JSON format as the prettified `init({…})` units, decomposed
+ * per attribute into sh-sourceable assignments (one-store: a transport of the one JSON, never a parallel format).
+ * The reader reads a unit INTO a model; it never becomes the store (one-store iii stays held).
+ */
+export class OoshUnit extends UcpComponent {
+  constructor() {
+    super();
+  }
+
+  /** WRITE — a model → a `.env` unit. Each `toJSON()` attribute → `KEY='<JSON.stringify(value)>'`, stable order (§4a R4). */
+  render(model: Model): string {
+    const json = model.toJSON();
+    return Object.entries(json)
+      .map(([key, value]) => `${key}=${this.quote(JSON.stringify(value))}`)
+      .join('\n')
+      .concat('\n');
+  }
+
+  /**
+   * READ — a `.env` unit → the rehydrated `model` (the sh twin of `init(json)`, §4a R2). The mapping is DERIVED
+   * from the model's own declared attributes (R3), never a hand table; an executable (non-assignment) line (R1)
+   * or an undeclared key (R3) is a LOUD, NAMED error, never a silent skip. Returns the same `model`, populated.
+   */
+  parse<M extends Model>(text: string, model: M): M {
+    const declared = new Set(Object.keys(model.toJSON())); // from the LIVE instance prototype (R3: generated-from-model, never parsed-from-source)
+    const json: Record<string, unknown> = {};
+    for (const raw of text.split('\n')) {
+      const line = raw.trim();
+      if (line === '' || line.startsWith('#')) continue; // comments + blanks are allowed (§4a AC-R1)
+      const assignment = line.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+      if (assignment === null) throw new Error(`OoshUnit.parse: not a unit — executable (non-assignment) line refused: ${line}`);
+      const key = assignment[1] ?? '';
+      if (!declared.has(key)) throw new Error(`OoshUnit.parse: undeclared key '${key}' for ${model.constructor.name} — refuse rather than guess (§4a AC-R3)`);
+      json[key] = JSON.parse(this.unquote(assignment[2] ?? '', line));
+    }
+    return model.init(json as Init<M>);
+  }
+
+  /** LOAD — read the unit at `path` (REQUIRED, no default — §4a AC-R5) into `model`. Missing path = a loud, named error. */
+  parseFile<M extends Model>(path: string, model: M): M {
+    if (path === '') throw new Error('OoshUnit.parseFile: no unit path given — the path is a required parameter, there is no machine default (§4a AC-R5)');
+    if (!existsSync(path)) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
+    return this.parse(readFileSync(path, 'utf8'), model);
+  }
+
+  /** SAVE — write `model` as a `.env` unit to `path` (REQUIRED, no default). */
+  writeFile(model: Model, path: string): string {
+    if (path === '') throw new Error('OoshUnit.writeFile: no unit path given — the path is a required parameter (§4a AC-R5)');
+    writeFileSync(path, this.render(model));
+    return path;
+  }
+
+  /** sh single-quote wrapping with the `'\''` escape so a value may contain a single quote (an apostrophe in a description). */
+  private quote(s: string): string {
+    return `'${s.replaceAll("'", "'\\''")}'`;
+  }
+
+  /** Reverse of `quote`: a single- or double-quoted value; a bare (unquoted) value is refused as not-a-unit-value. */
+  private unquote(rhs: string, line: string): string {
+    if (rhs.length >= 2 && rhs.startsWith("'") && rhs.endsWith("'")) return rhs.slice(1, -1).replaceAll("'\\''", "'");
+    if (rhs.length >= 2 && rhs.startsWith('"') && rhs.endsWith('"')) return rhs.slice(1, -1);
+    throw new Error(`OoshUnit.parse: value is not a quoted unit value: ${line}`);
+  }
+}
