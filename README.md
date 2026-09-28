@@ -12,15 +12,16 @@ Start with [How to create radical OOP code](spec/radical-oop.md); the rest of th
 
 ## What is built, and what is only specified
 
-Honest separation, because a reader cannot tell from prose alone:
+Honest separation, because a reader cannot tell from prose alone. Every row cites its evidence in backticks — the class (`src/**/Name.ts`), the generated path, the gate test, or the spec and the artifact that does not exist yet — so the table itself is checked against the tree, never trusted from memory.
 
 | | State |
 |---|---|
-| Catalogued classes generated into TypeScript, ES2020, both Thinglish dialects, PlantUML (+ rendered SVG), Mermaid | **built and gated** |
-| OOSH as a generation target (`gen/oosh/`) | **built and gated** |
-| Class graphs and the M0 sample folder (`gen/puml`, `gen/sample`) | **built and gated** |
-| One entry point with a stage-0 bootstrap; `package.json` generated from its own model; every component answering `type()` with its own `ClassModel` | **built and gated** (increments 1–3 of [bootstrap.md](spec/bootstrap.md)) |
-| **ONCE** — the byte-stream loader that registers and starts generated components ([once.md](spec/once.md)) | **specified only — not built.** The spec, its acceptance criteria and the measured mechanism are on record; no loader code exists yet. Do not infer an implementation from the spec's presence. |
+| Catalogued classes generated into TypeScript, ES2020, both Thinglish dialects, PlantUML (+ rendered SVG), Mermaid | **built and gated** — `M1Catalog`, `M2TypescriptClass`, `M2ES2020Class`, `M2ThinglishClass`, `M2ThinglishTypescriptClass`, `M2PlantUmlClass`, `M2MermaidClass`, `PlantUmlServer` → `gen/ts`, `gen/js`, `gen/thinglish.ts`, `gen/thinglish.js`, `gen/puml`, `gen/svg`, `gen/mmd`; gates `test/MOF/M1/M1Catalog.test.ts`, `test/MOF/M2/M2TypescriptClass.test.ts`, `test/MOF/M2/M2ES2020Class.test.ts`, `test/MOF/M2/M2ThinglishClass.test.ts`, `test/MOF/M2/M2PlantUmlClass.test.ts`, `test/MOF/M2/M2MermaidClass.test.ts`, `test/PlantUmlServer.test.ts` |
+| OOSH as a generation target | **built and gated** — `M2OoshClass` → `gen/oosh`; gates `test/MOF/M2/M2OoshClass.test.ts`, `test/MOF/M2/M2OoshGate.test.ts`. The forward MODEL → *idiomatic* OOSH direction (local bindings per parameter, …) is **planned, not built** (`spec/oosh-mda.md` §5). |
+| **OoshUnit** — the §4a READER: a `.env` scenario unit ↔ Model, both directions | **built and gated, NOT ruled DONE** — `OoshUnit` (`src/MOF/OoshUnit.ts`); gate `test/MOF/OoshUnit.test.ts` covers AC-R1…R6 of `spec/oosh-mda.md` §4a, each arm failable. Stamp-ready for Tron; **Tron has not ruled it DONE**. Standalone: no generation step calls it yet, and the one-store (iii) it would feed stays **HELD**. |
+| Class graphs and the M0 sample folder | **built and gated** — `M1Graph`, `M1Sample` → `gen/puml`, `gen/sample`; gates `test/MOF/M1/M1Graph.test.ts`, `test/MOF/M1/M1GraphFocus.test.ts`, `test/MOF/M1/M1Sample.test.ts` |
+| One entry point with a stage-0 bootstrap; `package.json` generated from its own model; every component answering `type()` with its own `ClassModel` | **built and gated** (increments 1–3 of `spec/bootstrap.md`) — `Web4MDA`, `NpmPackage`, `UcpComponent`, `Mof`; gates `test/Web4MDA.test.ts`, `test/BootstrapSeed.test.ts`, `test/NpmPackage.test.ts`, `test/Type.test.ts` |
+| **ONCE** — the byte-stream loader that registers and starts generated components | **specified only — not built** — `spec/once.md` (spec, acceptance criteria, measured mechanism on record). The loader class does **not** exist: no `Once` in `src/` (name taken from the reference `Once.class.js`; `spec/once.md` does not yet fix the Web4MDA class name). Do not infer an implementation from the spec's presence. |
 
 ## Running it
 
