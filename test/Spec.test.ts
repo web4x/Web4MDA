@@ -78,10 +78,16 @@ describe('spec + README stay TRUE by construction (doc-rot gate — derived from
   });
   it('ARM3 GREEN direction on REAL disk: the docs legitimately name abolished scripts, and each is SEEN + allowed by a structural marker (not merely absent)', () => {
     const { allowed } = new Docs().init().scan();
-    expect(allowed.some((a) => a.startsWith('spec/bootstrap.md:9 ') && a.endsWith('[blockquote]')), 'Tron quote line 9').toBe(true);
-    expect(allowed.some((a) => a.startsWith('spec/bootstrap.md:17 ') && a.endsWith('[struck]')), 'before-state line 17').toBe(true);
-    expect(allowed.some((a) => a.startsWith('spec/bootstrap.md:23 ') && a.endsWith('[struck]')), 'rule-1 negation line 23').toBe(true);
-    expect(allowed.some((a) => a.startsWith('spec/index.md:14 ') && a.endsWith('[struck]')), 'index row line 14').toBe(true);
+    // keyed on FILE + TOKEN + MARKER, never a line number: a spec edit that shifts lines must not false-RED (42cfed6 did)
+    const keyed = new Set(allowed.map((a) => a.replace(/:\d+ /, ' ')));
+    for (const k of [
+      'spec/bootstrap.md build [blockquote]', // Tron's verbatim quote
+      'spec/bootstrap.md generate:oosh [struck]', // the abolished four-step chain (before-state)
+      'spec/bootstrap.md generate:graph [struck]',
+      'spec/bootstrap.md generate:sample [struck]',
+      'spec/bootstrap.md build [struck]', // rule 1: no npm run build
+      'spec/index.md build [struck]', // the index row
+    ]) expect(keyed.has(k), k).toBe(true);
   });
   it('ARM3 RED direction is failable: a plain current-tense phantom instruction is a VIOLATION, a marked one is ALLOWED', () => {
     const docs = new Docs().init();
@@ -100,8 +106,7 @@ describe('spec + README stay TRUE by construction (doc-rot gate — derived from
  * imports >=1 cited class (import specifiers resolved relative to the test file, .js -> .ts; a name in a comment or
  * string does not count). SPECIFIED-ONLY row: its cited spec exists and its cited artifact class does NOT exist yet.
  * A row whose state is neither is SKIPPED and printed, never silently green.
- * RESIDUAL: a specified-only row's staleness check keys on the artifact NAME it cites; built under another name, it
- * goes stale unseen until the row (or the spec) names it.
+ * The specified-only artifact name is the one the cited spec FIXES (spec/once.md rule 1: src/Once.ts), not a guess.
  */
 class StatusTable {
   private classIndex: Map<string, string[]> | undefined = undefined;
