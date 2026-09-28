@@ -44,6 +44,8 @@ describe('Web4MDA', () => {
     log.mockRestore();
   });
 
+  // AC3 budget (oopPO ruling 2026-09-28, oopTester measured): start() ~3.4s isolated, ~4.1s in the full suite = 80-97% of the
+  // 5s default, so load variance timed it out (5044ms). 15s still REDs a 3x slowdown — no regression masked. This test only.
   it('start() runs when this module is the entry point, and exposes the whole chain as Web4MDA.running (AC3: every step awaited)', async () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => {});
     expect(Web4MDA.start(['node', '/x/Web4MDA.js'], 'file:///x/Web4MDA.js')).toBe(true);
@@ -51,7 +53,7 @@ describe('Web4MDA', () => {
     await Web4MDA.running;
     expect(log).toHaveBeenCalledWith('Web4MDA v0.1.0');
     log.mockRestore();
-  });
+  }, 15_000);
 
   it('start() sets no chain running when this module is NOT the entry point (the guard is the only path)', () => {
     Web4MDA.running = undefined;
