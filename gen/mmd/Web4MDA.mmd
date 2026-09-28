@@ -13,7 +13,8 @@ classDiagram
     +targets string[]
     +compile() Promise<number>
     +typecheck() Promise<number>
-    +test() Promise<number>
+    +test(files) Promise<number>
+    +verify(files) Promise<boolean>
     +clean() Promise<number>
     -command(command) Promise<number>
     +npmPackage() NpmPackage

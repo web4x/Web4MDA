@@ -77,8 +77,15 @@ export class Web4MDA extends UcpComponent {
     return this.command('tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json');
   }
 
-  async test() {
-    return this.command('vitest run');
+  async test(files = []) {
+    return this.command(['npx vitest run', ...files].join(' '));
+  }
+
+  async verify(files = []) {
+    const status = await this.test(files);
+    const node = globalThis.process;
+    if (node !== undefined) node.exitCode = status;
+    return status === 0;
   }
 
   async clean() {
@@ -105,7 +112,8 @@ export class Web4MDA extends UcpComponent {
 
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
     if (!super.start(argv, entry)) return false;
-    Web4MDA.running = new Web4MDA().init().main();
+    const mda = new Web4MDA().init();
+    Web4MDA.running = argv[2] === 'test' ? mda.verify(argv.slice(3)) : mda.main();
     return true;
   }
 }

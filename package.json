@@ -11,7 +11,8 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "start": "node scripts/node22.mjs 'node scripts/bootstrap.mjs'"
+    "start": "node scripts/node22.mjs 'node scripts/bootstrap.mjs'",
+    "test": "node scripts/node22.mjs 'node scripts/bootstrap.mjs test'"
   },
   "devDependencies": {
     "@types/node": "^26.5.1",

@@ -21,17 +21,18 @@ Honest separation, because a reader cannot tell from prose alone. Every row cite
 | **OoshUnit** — the §4a READER: a `.env` scenario unit ↔ Model, both directions | **built and gated, NOT ruled DONE** — `OoshUnit` (`src/MOF/OoshUnit.ts`); gate `test/MOF/OoshUnit.test.ts` covers AC-R1…R6 of `spec/oosh-mda.md` §4a, each arm failable. Stamp-ready for Tron; **Tron has not ruled it DONE**. Standalone: no generation step calls it yet, and the one-store (iii) it would feed stays **HELD**. |
 | Class graphs and the M0 sample folder | **built and gated** — `M1Graph`, `M1Sample` → `gen/puml`, `gen/sample`; gates `test/MOF/M1/M1Graph.test.ts`, `test/MOF/M1/M1GraphFocus.test.ts`, `test/MOF/M1/M1Sample.test.ts` |
 | One entry point with a stage-0 bootstrap; `package.json` generated from its own model; every component answering `type()` with its own `ClassModel` | **built and gated** (increments 1–3 of `spec/bootstrap.md`) — `Web4MDA`, `NpmPackage`, `UcpComponent`, `Mof`; gates `test/Web4MDA.test.ts`, `test/BootstrapSeed.test.ts`, `test/NpmPackage.test.ts`, `test/Type.test.ts` |
-| **ONCE** — the byte-stream loader that registers and starts generated components | **specified only — not built** — `spec/once.md` (spec, acceptance criteria, measured mechanism on record). The loader class does **not** exist: no `Once` in `src/` (name taken from the reference `Once.class.js`; `spec/once.md` does not yet fix the Web4MDA class name). Do not infer an implementation from the spec's presence. |
+| **ONCE** — the byte-stream loader that registers and starts generated components | **specified only — not built** — `spec/once.md` (spec, acceptance criteria, measured mechanism on record). The loader class does **not** exist: `spec/once.md` rule 1 fixes it as `Once` in `src/Once.ts`, and no such file is in `src/` yet. Do not infer an implementation from the spec's presence. |
 
 ## Running it
 
-**There is exactly one npm script**, by rule ([bootstrap.md](spec/bootstrap.md) rule 1) and gated — no `npm install` precondition, no build step to remember:
+**There are exactly two npm scripts — one to start, one to test** — by rule ([bootstrap.md](spec/bootstrap.md) rule 1, amended by Tron 2026-09-28) and gated. Both are generated from the package model, and neither has an `npm install` precondition:
 
 ```sh
 npm start
+npm test
 ```
 
-That resolves a Node ≥ 22, installs the project's own npm units, then hands over to `Web4MDA.start()`, which owns every further step. What used to be a flock of npm scripts are **methods on the owning class** — `install()`, `generate()`, `build()`, `typecheck()`, `test()` — so the behaviour is in code that can be gated, not in `package.json`.
+Both resolve a Node ≥ 22 and provision the project's own npm units through the **same** stage-0 path (`scripts/bootstrap.mjs`), then hand over to `Web4MDA.start()`. `npm start` generates every target; `npm test` runs the suite and exits with the test runner's own code, writing nothing to the tree (`npm test -- test/X.test.ts` runs selected files). Everything else that used to be an npm script is a **method on the owning class** — `install()`, `generate()`, `build()`, `typecheck()`, `test()` — so the behaviour is in code that can be gated, not in `package.json`.
 
 Generation runs four steps in order (the catalogued classes, the OOSH target, the class graphs, the sample) and writes the targets under `gen/`, which **is committed**: the generated output is readable on GitHub, and a model change shows up as a diff of its own output.
 

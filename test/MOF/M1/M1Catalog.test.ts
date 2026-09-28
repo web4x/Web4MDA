@@ -42,7 +42,7 @@ describe('M1Catalog', () => {
       expect(source.trimEnd().endsWith(`${klass}.start();`), `${file} must end with ${klass}.start();`).toBe(true);
     }
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    expect(Object.keys(pkg.scripts), 'exactly ONE verb (bootstrap.md AC2)').toEqual(['start']);
+    expect(Object.keys(pkg.scripts), 'exactly the TWO verbs start and test (bootstrap.md AC2, amended 2026-09-28)').toEqual(['start', 'test']);
   });
 
   it('lists exactly the M1 classes that exist as files in src/ (measured on disk)', () => {

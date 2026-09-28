@@ -30,6 +30,7 @@ class Variant {
       types: 'dist/Web4MDA.d.ts',
       engineNode: '>=22.12.0',
       startCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs'",
+      testCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs test'",
       isPrivate: true,
       moduleType: 'module',
     };
@@ -59,11 +60,12 @@ describe('NpmPackage — package.json under unit management (spec/bootstrap.md r
     expect(new Set(pkg.dependencies.map((d) => d.uuid)).size).toBe(4);
   });
 
-  it('AC2 by CONSTRUCTION: the model has no `scripts` field at all, so a second verb is UNREPRESENTABLE — the gate is the proof, not the defence', () => {
+  it('AC2 by CONSTRUCTION: the model has no `scripts` field, only the two verb fields, so a THIRD verb is UNREPRESENTABLE — the gate is the proof, not the defence', () => {
     expect(Object.keys(new NpmPackageModel())).not.toContain('scripts');
-    expect(Object.keys(new NpmPackageModel())).toContain('startCommand');
-    const scripts = NpmPackage.of().toPackageJson()['scripts'];
-    expect(Object.keys(scripts as Record<string, string>)).toEqual(['start']);
+    expect(Object.keys(new NpmPackageModel()).filter((k) => k.endsWith('Command'))).toEqual(['startCommand', 'testCommand']);
+    const scripts = NpmPackage.of().toPackageJson()['scripts'] as Record<string, string>;
+    expect(Object.keys(scripts)).toEqual(['start', 'test']);
+    expect(scripts['test']).toBe("node scripts/node22.mjs 'node scripts/bootstrap.mjs test'");
     expect(readFileSync('src/NpmPackageModel.ts', 'utf8')).not.toMatch(/^\s+scripts/m);
   });
 

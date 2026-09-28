@@ -41,7 +41,7 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
       main: m.main ?? '',
       types: m.types ?? '',
       engines: { node: m.engineNode ?? '' },
-      scripts: { start: m.startCommand ?? '' },
+      scripts: { start: m.startCommand ?? '', test: m.testCommand ?? '' },
       ...(Object.keys(prod).length > 0 ? { dependencies: prod } : {}),
       ...(Object.keys(dev).length > 0 ? { devDependencies: dev } : {}),
     };
@@ -75,6 +75,7 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
       types: 'dist/Web4MDA.d.ts',
       engineNode: '>=22.12.0',
       startCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs'",
+      testCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs test'",
       isPrivate: true,
       moduleType: 'module',
     });

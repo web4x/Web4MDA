@@ -108,9 +108,21 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return this.command('tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json');
   }
 
-  /** The former `test` script, as a method: the whole suite. */
-  async test(): Promise<number> {
-    return this.command('vitest run');
+  /** The suite (or the given test files), answering the TEST RUNNER's own exit code — never a bootstrap status. */
+  async test(files: readonly string[] = []): Promise<number> {
+    return this.command(['npx vitest run', ...files].join(' '));
+  }
+
+  /**
+   * What `npm test` does (rule 1 + AC19): the units are already provisioned by stage 0 through the SAME path as
+   * `npm start`; this runs the suite and hands the runner's exit code to the process. It deliberately does NOT
+   * regenerate `package.json` or any target — testing never mutates the committed tree (AC19c).
+   */
+  async verify(files: readonly string[] = []): Promise<boolean> {
+    const status = await this.test(files);
+    const node = globalThis.process;
+    if (node !== undefined) node.exitCode = status;
+    return status === 0;
   }
 
   /** The former `clean` script, as a method. */
@@ -148,10 +160,12 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
    * The process constructor (radical-oop §4) and this class's type-initialisation — ONE method
    * (bootstrap.md rule 6/AC8): `super.start()` does the type-init and answers the entry guard; only the entry
    * point runs the work. The chain is exposed as `Web4MDA.running` so nothing has to guess when it is done.
+   * The verb after the entry path selects the act (rule 1): none → `main()` (`npm start`), `test` → `verify()`.
    */
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     if (!super.start(argv, entry)) return false;
-    Web4MDA.running = new Web4MDA().init().main();
+    const mda = new Web4MDA().init();
+    Web4MDA.running = argv[2] === 'test' ? mda.verify(argv.slice(3)) : mda.main();
     return true;
   }
 }

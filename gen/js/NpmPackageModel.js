@@ -9,6 +9,7 @@ export class NpmPackageModel extends ItemModel {
   types = '';
   engineNode = '';
   startCommand = '';
+  testCommand = '';
   constructor() {
     super();
   }

@@ -2521,6 +2521,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           visibility: 'public',
           initializer: "''",
         }),
+        new AttributeModel().init({
+          uuid: '526f66ec-3950-42d7-8647-c03dd8f1e607',
+          name: 'testCommand',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
       ],
       relationships: [
         new RelationshipModel().init({
@@ -2635,7 +2642,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             "  main: m.main ?? '',",
             "  types: m.types ?? '',",
             "  engines: { node: m.engineNode ?? '' },",
-            "  scripts: { start: m.startCommand ?? '' },",
+            "  scripts: { start: m.startCommand ?? '', test: m.testCommand ?? '' },",
             '  ...(Object.keys(prod).length > 0 ? { dependencies: prod } : {}),',
             '  ...(Object.keys(dev).length > 0 ? { devDependencies: dev } : {}),',
             '};',
@@ -2694,6 +2701,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             "  types: 'dist/Web4MDA.d.ts',",
             "  engineNode: '>=22.12.0',",
             "  startCommand: \"node scripts/node22.mjs 'node scripts/bootstrap.mjs'\",",
+            "  testCommand: \"node scripts/node22.mjs 'node scripts/bootstrap.mjs test'\",",
             '  isPrivate: true,',
             "  moduleType: 'module',",
             '});',
@@ -3484,9 +3492,38 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new MethodModel().init({
           uuid: '6e475e57-3897-45e0-91cd-a46f208384ca',
           name: 'test',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '4854efe7-60c7-4cbd-85de-e98a5535b22f',
+              name: 'files',
+              type: 'readonly string[]',
+              defaultValue: '[]',
+            }),
+          ],
           returnType: 'Promise<number>',
           body: [
-            "return this.command('vitest run');",
+            "return this.command(['npx vitest run', ...files].join(' '));",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'bb448324-14bb-4f55-ab4a-b22b05b9921e',
+          name: 'verify',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '68a3e577-cacb-477b-b2fd-c2b5b395aa04',
+              name: 'files',
+              type: 'readonly string[]',
+              defaultValue: '[]',
+            }),
+          ],
+          returnType: 'Promise<boolean>',
+          body: [
+            'const status = await this.test(files);',
+            'const node = globalThis.process;',
+            'if (node !== undefined) node.exitCode = status;',
+            'return status === 0;',
           ],
           visibility: 'public',
           isAsync: true,
@@ -3564,7 +3601,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           returnType: 'boolean',
           body: [
             'if (!super.start(argv, entry)) return false;',
-            'Web4MDA.running = new Web4MDA().init().main();',
+            'const mda = new Web4MDA().init();',
+            "Web4MDA.running = argv[2] === 'test' ? mda.verify(argv.slice(3)) : mda.main();",
             'return true;',
           ],
           visibility: 'public',

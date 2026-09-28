@@ -2,8 +2,9 @@ import { ItemModel } from './ItemModel.js';
 
 /**
  * The model of this repository's npm package — the source of truth for `package.json`, which is GENERATED from it
- * (spec/bootstrap.md rule 5). NOTE what is absent: there is no `scripts` map. The model carries ONE `startCommand`,
- * so "more than one npm verb" is UNREPRESENTABLE rather than merely gated (AC2) — the renderer emits `{ start }`.
+ * (spec/bootstrap.md rule 5). NOTE what is absent: there is no `scripts` map. The model carries exactly the two verb
+ * fields `startCommand` and `testCommand` (rule 1, amended by Tron 2026-09-28: starting and testing are different
+ * acts), so a THIRD npm verb is UNREPRESENTABLE rather than merely gated (AC2) — the renderer emits `{ start, test }`.
  */
 export class NpmPackageModel extends ItemModel {
   version = '';
@@ -14,6 +15,7 @@ export class NpmPackageModel extends ItemModel {
   types = '';
   engineNode = '';
   startCommand = '';
+  testCommand = '';
 
   constructor() {
     super();

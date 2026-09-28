@@ -40,13 +40,14 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
     expect(r.out).not.toContain('ERR_UNKNOWN_FILE_EXTENSION');
   }, 180000);
 
-  it('AC2 — ONE verb, and it goes through the launcher: package.json declares exactly `start`, wrapped (bootstrap.md rule 1/4)', () => {
+  it('AC2 — TWO verbs (amended 2026-09-28), both through the launcher: package.json declares exactly `start` and `test`, wrapped (bootstrap.md rule 1/4)', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    expect(scripts()).toEqual(['start']);
+    expect(scripts()).toEqual(['start', 'test']);
     for (const key of scripts()) expect(pkg.scripts[key], key).toMatch(/^node scripts\/node22\.mjs '.+'$/);
     // no `build` precondition: the ONE verb goes launcher -> stage-0 -> the SOURCE entry point. Asserted along the
     // whole hand-over, not on one literal, so pointing start at a built artifact cannot slip through.
     expect(pkg.scripts['start']).toContain('scripts/bootstrap.mjs');
+    expect(pkg.scripts['test']).toContain('scripts/bootstrap.mjs test'); // AC19: the SAME stage-0 path, one provisioning
     const bootstrap = readFileSync('scripts/bootstrap.mjs', 'utf8');
     expect(bootstrap).toContain('src/Web4MDA.ts');
     expect(bootstrap).not.toContain('dist/');
@@ -54,11 +55,13 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
     expect(readFileSync('scripts/node22.mjs', 'utf8')).not.toMatch(/import .* from ['"]\.\.?\/.*\.ts['"]/);
   });
 
-  it('AC2 is failable: a second script in package.json is seen (the customer must never have two verbs)', () => {
+  it('AC2 is failable both ways: a THIRD script is seen, and a removed `test` is seen', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
-    const seeded = { ...pkg.scripts, generate: "node scripts/node22.mjs 'tsx src/MOF/M1/M1Catalog.ts'" };
-    expect(Object.keys(seeded)).not.toEqual(['start']);
-    expect(Object.keys(seeded)).toHaveLength(2);
+    const third = { ...pkg.scripts, generate: "node scripts/node22.mjs 'tsx src/MOF/M1/M1Catalog.ts'" };
+    expect(Object.keys(third)).not.toEqual(['start', 'test']);
+    expect(Object.keys(third)).toHaveLength(3);
+    const { test: _removed, ...noTest } = pkg.scripts;
+    expect(Object.keys(noTest)).not.toEqual(['start', 'test']);
   });
 
   it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {

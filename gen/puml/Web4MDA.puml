@@ -13,7 +13,8 @@ class Web4MDA extends UcpComponent {
   +targets: string[]
   +compile(): Promise<number>
   +typecheck(): Promise<number>
-  +test(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
   +clean(): Promise<number>
   -command(command: string): Promise<number>
   +npmPackage(): NpmPackage
