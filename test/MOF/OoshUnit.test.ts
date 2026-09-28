@@ -66,10 +66,12 @@ describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, 
 
   it('AC-R6 — FAILABLE: seed each violation and observe it caught (a gate that cannot fail is not a gate)', () => {
     const u = new OoshUnit();
-    // seed: executable line → caught
-    expect(() => u.parse('name=$(rm -rf /)', new FileModel())).toThrow();
+    // seed: a TRUE executable (non-assignment) line → the exec-line guard fires (distinct from the quote-value guard, oopTester nuance)
+    expect(() => u.parse('echo pwned', new FileModel())).toThrow(/not a unit — executable/);
+    // seed: a declared key with an unquoted (bare) value → the quote-value guard fires
+    expect(() => u.parse('name=$(rm -rf /)', new FileModel())).toThrow(/not a quoted unit value/);
     // seed: undeclared key → caught
-    expect(() => u.parse("nope='\"1\"'", new FileModel())).toThrow();
+    expect(() => u.parse("nope='\"1\"'", new FileModel())).toThrow(/undeclared key/);
     // seed: a lossy write (drop a line) breaks read(write) equality — proven by construction: a full unit round-trips, a truncated one does not
     const full = u.render(fileModel());
     const truncated = full.split('\n').slice(1).join('\n');
