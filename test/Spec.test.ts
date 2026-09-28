@@ -174,11 +174,14 @@ class StatusTable {
         for (const [t, i] of imported) if (![...srcOf.values()].some((src) => i.includes(src))) violations.push(`[${label}] test ${t} imports no cited class`);
       } else if (/^\*\*specified only/.test(row.state)) {
         checked++;
+        // per row STATE: a specified row's spec must exist, but its ARTIFACT (class name or src/**.ts path) must be ABSENT
         const specs = paths.filter((p) => p.startsWith('spec/'));
+        const artifactPaths = paths.filter((p) => /^src\/.+\.ts$/.test(p));
         if (specs.length === 0) violations.push(`[${label}] specified row cites no spec`);
-        for (const p of paths) if (!existsSync(p)) violations.push(`[${label}] cited path missing: ${p}`);
-        if (names.length === 0) violations.push(`[${label}] specified row names no artifact`);
+        for (const p of specs) if (!existsSync(p)) violations.push(`[${label}] cited spec missing: ${p}`);
+        if (names.length === 0 && artifactPaths.length === 0) violations.push(`[${label}] specified row names no artifact`);
         for (const n of names) if ((this.classes().get(n) ?? []).length > 0) violations.push(`[${label}] artifact ${n} EXISTS in src but the row says specified only`);
+        for (const p of artifactPaths) if (existsSync(p)) violations.push(`[${label}] artifact path ${p} EXISTS but the row says specified only`);
       } else skipped.push(`[${label}] unrecognised state: ${row.state.slice(0, 40)}`);
     }
     return { checked, skipped, total: rows.length, violations };
@@ -203,6 +206,14 @@ describe('ARM4 — the README State table is derivable from disk (built = class 
   it('ARM4 failable (2): a SPECIFIED-ONLY row whose artifact already exists is RED (built but still marked specified)', () => {
     const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `OoshUnit` in `src/` |'));
     expect(r.violations).toContain('[x] artifact OoshUnit EXISTS in src but the row says specified only');
+  });
+  it('ARM4 (4): a SPECIFIED-ONLY row citing its ABSENT future path is GREEN (the spec-fixed name, not yet built)', () => {
+    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/NoSuchFutureOnce.ts` yet |'));
+    expect(r.violations).toEqual([]);
+  });
+  it('ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified)', () => {
+    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/MOF/OoshUnit.ts` yet |'));
+    expect(r.violations).toContain('[x] artifact path src/MOF/OoshUnit.ts EXISTS but the row says specified only');
   });
   it('ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated)', () => {
     const r = new StatusTable().init().check(table('| x | **built and gated** — `OoshUnit`; gate `test/MOF/M1/M1Graph.test.ts` |'));
