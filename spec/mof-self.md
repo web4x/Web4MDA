@@ -71,6 +71,16 @@ Measured by oopExpert on `bb0656d`:
 - The factory-free equivalent is `new M1Class().init(classModel, language)`. `M1Class.init` already takes the metaclass as its second argument.
 - AC1's gate matches only STATIC `create(` and `.instantiate(`, so it would widen if Tron rules this in.
 
+## Accepted risk — dynamic code (AC8 round 3, bounded by oopPO: the LAST round; residuals are declared here, not chased)
+
+**What is gated.** The one registration path (every checker-resolved REFERENCE to `Mof.register`, not only callees) and NO DYNAMIC CODE over every `src` file, both by the TypeScript checker, never by spelling. NO DYNAMIC CODE is a set of ALLOWLISTS: `import()` only with a statically known specifier (a literal type, or a template-literal type with a `./` / `../` head; the known text relative, `node:`, or a bare package name, never another URL scheme); timers only with a function-typed handler; no call/new reaching a constructor through `.constructor` or a `Function`-typed callee (also via `.call`/`.apply`/`.bind` and `Reflect.construct/apply`); no computed-key access on `globalThis`/`window`/`self`; casts are unwrapped before typing. The RUNTIME BACKSTOP: the plain-node MOF execution gate spawns node with `--disallow-code-generation-from-strings`, so string-to-code THROWS on that executed surface whatever the spelling.
+
+**Residual risks, accepted with their reason:**
+1. **A constructor or an untyped function laundered through a variable or parameter before it is called** (for example a `.constructor` value stored, then invoked). Static data-flow would false-RED the sanctioned value uses in `src` (`Mof.of(this.constructor)`, `Reflect.get(u.constructor, …)`). Reason: covered at runtime by the flag on the executed surface.
+2. **A declaration that lies about a specifier's type** (a function declared to return a relative template type that returns a `data:` URL at runtime). The flag does not govern module loading, so this one has no runtime backstop in node. Reason: it needs a deliberately false declaration in reviewed, catalogued code; the reproduce gate makes every such line part of the model.
+3. **In-process test runs** (the test runner's own process) execute without the flag; only the plain-node gate is the executed surface the backstop covers.
+4. **The browser side has no node flag.** Reason: the browser surface is governed by ONCE and the page's Content-Security-Policy (no `unsafe-eval`, script sources restricted), which refuse string-to-code and foreign module URLs at the platform level.
+
 ## Out of scope
 
 - The store (iii) — still held.

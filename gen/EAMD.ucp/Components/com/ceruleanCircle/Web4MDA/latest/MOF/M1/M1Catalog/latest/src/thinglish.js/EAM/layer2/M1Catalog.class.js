@@ -1434,7 +1434,7 @@ class M1Catalog extends UcpComponent {
             "for (const c of catalog.classes()) probe.models.set(c.name, c);",
             "for (const c of catalog.classes()) {",
             "  if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;",
-            "  const specifier = `../../${c.sourceUnit}.js`; // computed: resolved by the runtime (tsx / vitest), never rewritten at build time",
+            "  const specifier = `../../${c.sourceUnit}.js` as const; // computed but RELATIVE BY TYPE (`../../${string}.js`): resolved by the runtime (tsx / vitest), never rewritten at build time",
             "  const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature",
             "  const ctor = module[c.name];",
             "  if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.sourceUnit}.ts does not export a class '${c.name}'`);",

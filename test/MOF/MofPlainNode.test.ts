@@ -42,7 +42,9 @@ class PlainNodeMof {
         } catch (e) { fail.push(name + ': ' + String(e && e.message).split('\\n')[0]); }
       }
       console.log(JSON.stringify({ files: files.map((f) => f.split('/').pop().replace(/\\.js$/, '')), ok, fail }));`;
-    const r = spawnSync(process.execPath, ['--input-type=module', '-e', probe, this.root, JSON.stringify(names)], { encoding: 'utf8' });
+    // RUNTIME BACKSTOP (oopPO, AC8 round 3): string-to-code THROWS on the executed surface whatever the spelling — the
+    // static NO-DYNAMIC-CODE gate is an allowlist over src; this flag closes what any static proof leaves open here.
+    const r = spawnSync(process.execPath, ['--disallow-code-generation-from-strings', '--input-type=module', '-e', probe, this.root, JSON.stringify(names)], { encoding: 'utf8' });
     const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
     if (line === '') throw new Error(`plain-node probe produced no result: ${r.stderr}`);
     return JSON.parse(line) as { files: string[]; ok: string[]; fail: string[] };
@@ -83,6 +85,28 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
       expect(result.ok).toEqual(['Fine']);
       expect(result.fail).toHaveLength(1);
       expect(result.fail[0]).toMatch(/^Broken: notDefinedAnywhere is not defined$/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('RUNTIME BACKSTOP is failable: string-to-code in an executed MOF module THROWS under the plain-node gate, whatever the spelling (seed -> RED); plain code runs', () => {
+    const root = mkdtempSync(`${tmpdir()}/web4mda-mofnode-`);
+    try {
+      const dir = `${root}/gen/EAMD.ucp/Components/x/MOF/M9/Evil/latest/src/js/EAM/layer2`;
+      mkdirSync(dir, { recursive: true });
+      const shapes: Record<string, string> = {
+        EvilEval: "globalThis['ev' + 'al']('1 + 1')",
+        EvilFunction: "new Function('return 1')()",
+        EvilArrow: "(() => {}).constructor('return 1')()",
+        EvilAsync: "Object.getPrototypeOf(async function () {}).constructor('return 1')",
+      };
+      for (const [name, code] of Object.entries(shapes)) writeFileSync(`${dir}/${name}.js`, `export class ${name} {\n  constructor() {}\n  init() {\n    ${code};\n    return this;\n  }\n}\n`);
+      writeFileSync(`${dir}/Fine.js`, 'export class Fine {\n  constructor() {}\n  init() {\n    return this;\n  }\n}\n');
+      const result = new PlainNodeMof().init(root).run([...Object.keys(shapes), 'Fine']);
+      expect(result.ok).toEqual(['Fine']);
+      expect(result.fail.map((f) => f.split(':')[0]).sort()).toEqual(Object.keys(shapes).sort());
+      for (const f of result.fail) expect(f, 'the FLAG refused it — not some other error').toMatch(/Code generation from strings disallowed/);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

@@ -2,8 +2,9 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import type { Node } from 'typescript/unstable/ast';
-import { isElementAccessExpression, isIdentifier, isMethodDeclaration, isPropertyAccessExpression, isTypeReferenceNode } from 'typescript/unstable/ast';
-import { API } from 'typescript/unstable/sync';
+import type { CallExpression, ElementAccessExpression } from 'typescript/unstable/ast';
+import { SyntaxKind, isCallExpression, isElementAccessExpression, isIdentifier, isMethodDeclaration, isNewExpression, isNoSubstitutionTemplateLiteral, isPropertyAccessExpression, isStringLiteral, isTypeReferenceNode } from 'typescript/unstable/ast';
+import { API, SignatureKind, TypeFlags } from 'typescript/unstable/sync';
 import type { Checker, Program, Type } from 'typescript/unstable/sync';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ClassModel.js';
@@ -24,7 +25,7 @@ class CheckedProgram {
     const config = `${dir}/tsconfig.json`;
     const absolute = files.map((f) => (f.startsWith('/') ? f : `${process.cwd()}/${f}`));
     for (const [name, text] of Object.entries(extra)) writeFileSync(`${dir}/${name}`, text);
-    writeFileSync(config, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true }, include: [...absolute, ...Object.keys(extra).map((n) => `${dir}/${n}`)] }));
+    writeFileSync(config, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true, typeRoots: [`${process.cwd()}/node_modules/@types`] }, include: [...absolute, ...Object.keys(extra).map((n) => `${dir}/${n}`)] }));
     const api = new API({ cwd: process.cwd() });
     try {
       const project = api.updateSnapshot({ openProject: config }).getProject(config);
@@ -105,10 +106,21 @@ class OneEntryPoint {
 }
 
 /**
- * NO DYNAMIC CODE in src (oopPO, AC8 round 2): `eval` and constructing code from a string defeat ANY static proof, so
- * they are a hazard of their own. Resolved by the checker against the GLOBAL symbols themselves (taken from a probe
- * file, never by name): ANY reference to `eval` is a violation; a reference to the `Function` value is a violation
- * unless it is exactly `Function.prototype` (a prototype-chain walk) not followed by `.constructor`, or a type position.
+ * NO DYNAMIC CODE in src — ALLOWLISTS, not a name denylist (oopPO ruling, AC8 round 3; a denylist is green by omission).
+ * Everything is resolved by the checker against the GLOBAL symbols/types themselves (taken from a probe file in the same
+ * program, never by name):
+ *  - `eval`: any reference is a violation. `Function` (the value): only `Function.prototype` (not `.constructor`) or a type.
+ *  - `import()`: ALLOWED only with a STATICALLY KNOWN specifier — a string-literal type or a template-literal type whose
+ *    head is `./` or `../`; the known text must be relative, `node:`, or a bare package name: never another URL scheme
+ *    (`data:`, `http:`, `file:`, `blob:`) and never a plain `string`.
+ *  - timers (`setTimeout`/`setInterval`): ALLOWED only as the callee of a call whose first argument is checker-typed a
+ *    FUNCTION (has a call signature); any other reference (a string argument, an alias) is a violation.
+ *  - constructor reach: a call/new whose callee is a `.constructor` access (directly or via .call/.apply/.bind), whose
+ *    callee is typed `Function`/`FunctionConstructor`, or `Reflect.construct/apply` handed such a thing.
+ *  - computed-key access on `globalThis` (and `window` / `self`, unresolved outside a DOM lib) — the ev+al shape.
+ * RESIDUAL (declared, spec/mof-self.md): a `.constructor` or any-typed function laundered through a variable before
+ * being called. The RUNTIME BACKSTOP covers it on the executed surface: the plain-node MOF gate runs with
+ * --disallow-code-generation-from-strings, so string-to-code throws whatever the spelling.
  */
 class NoDynamicCode {
   constructor() {}
@@ -116,32 +128,131 @@ class NoDynamicCode {
     return this;
   }
   violations(files: string[]): Array<{ file: string; method: string; name: string }> {
-    const probe = 'export const probeEval = eval;\nexport const probeFunction = Function;\n';
+    const probe = [
+      'export const probeEval = eval;',
+      'export const probeFunction = Function;',
+      'export const probeGlobal = globalThis;',
+      'export const probeTimeout = setTimeout;',
+      'export const probeInterval = setInterval;',
+      'export const probeFnType: Function = () => 0;',
+      'export const probeConstruct = Reflect.construct;',
+      'export const probeApply = Reflect.apply;',
+      '',
+    ].join('\n');
     return new CheckedProgram().init().with(files, { 'Probe.ts': probe }, (program, checker, absolute, dir) => {
       const probeFile = program.getSourceFile(`${dir}/Probe.ts`);
       if (probeFile === undefined) throw new Error('NoDynamicCode: probe not in the program');
-      const ids = new CheckedProgram().init().nodes(probeFile).map((n) => n.node).filter((n) => isIdentifier(n) && (n.text === 'eval' || n.text === 'Function'));
-      const [evalSymbol, functionSymbol] = checker.getSymbolAtLocation(ids).map((sym) => sym?.id);
-      if (evalSymbol === undefined || functionSymbol === undefined) throw new Error('NoDynamicCode: the global eval/Function symbols did not resolve');
+      const all = new CheckedProgram().init().nodes(probeFile).map((n) => n.node);
+      const named = (text: string): Node => {
+        const found = all.find((n) => isIdentifier(n) && n.text === text);
+        if (found === undefined) throw new Error(`NoDynamicCode: probe has no '${text}'`);
+        return found;
+      };
+      const sym = (text: string): number => {
+        const id = checker.getSymbolAtLocation(named(text))?.id;
+        if (id === undefined) throw new Error(`NoDynamicCode: global '${text}' did not resolve`);
+        return id;
+      };
+      const typeSym = (text: string): number => {
+        const t = checker.getTypeAtLocation(named(text));
+        const id = t?.getSymbol()?.id;
+        if (id === undefined) throw new Error(`NoDynamicCode: the type of '${text}' did not resolve`);
+        return id;
+      };
+      const g = {
+        eval: sym('eval'),
+        Function: sym('Function'),
+        globalThis: sym('globalThis'),
+        timers: [sym('setTimeout'), sym('setInterval')],
+        reflect: [sym('construct'), sym('apply')],
+        functionTypes: [typeSym('Function'), typeSym('probeFnType')], // FunctionConstructor, the Function interface
+      };
       const out: Array<{ file: string; method: string; name: string }> = [];
       for (const file of absolute) {
         const source = program.getSourceFile(file);
         if (source === undefined) continue;
-        const candidates = new CheckedProgram().init().nodes(source).filter((n) => isIdentifier(n.node));
-        const symbols = checker.getSymbolAtLocation(candidates.map((c) => c.node));
-        candidates.forEach((c, i) => {
-          const id = symbols[i]?.id;
-          const hit = id === evalSymbol || (id === functionSymbol && !this.isPrototypeWalk(c.node) && !isTypeReferenceNode(c.node.parent));
-          if (hit) out.push({ file: file.replace(`${process.cwd()}/`, ''), method: c.method, name: id === evalSymbol ? 'eval' : 'Function' });
+        const rel = file.replace(`${process.cwd()}/`, '');
+        const nodes = new CheckedProgram().init().nodes(source);
+        const hit = (method: string, name: string): void => {
+          out.push({ file: rel, method, name });
+        };
+        const ids = nodes.filter((n) => isIdentifier(n.node));
+        const idSymbols = checker.getSymbolAtLocation(ids.map((n) => n.node));
+        ids.forEach((n, i) => {
+          const id = idSymbols[i]?.id;
+          if (id === g.eval) hit(n.method, 'eval');
+          if (id === g.Function && !this.isPrototypeWalk(n.node) && !isTypeReferenceNode(n.node.parent)) hit(n.method, 'Function');
+          if (id !== undefined && g.timers.includes(id) && !this.isTimerWithFunction(n.node, checker)) hit(n.method, 'timer');
         });
+        const calls = nodes.filter((n) => isCallExpression(n.node) || isNewExpression(n.node));
+        for (const n of calls) {
+          const call = n.node as CallExpression;
+          if (call.expression.kind === SyntaxKind.ImportKeyword) {
+            if (!this.isKnownSpecifier(call.arguments[0], checker)) hit(n.method, 'import');
+            continue;
+          }
+          if (this.reachesConstructor(this.unwrap(call.expression))) hit(n.method, 'constructor-call');
+          if (this.isFunctionTyped(call.expression, checker, g.functionTypes)) hit(n.method, 'Function-typed call');
+          const callee = isPropertyAccessExpression(call.expression) ? checker.getSymbolAtLocation(call.expression.name)?.id : undefined;
+          const first = call.arguments?.[0];
+          if (callee !== undefined && g.reflect.includes(callee) && first !== undefined && (this.reachesConstructor(first) || this.isFunctionTyped(first, checker, g.functionTypes))) hit(n.method, 'Reflect-constructor');
+        }
+        for (const n of nodes.filter((x) => isElementAccessExpression(x.node))) {
+          const target = this.unwrap((n.node as ElementAccessExpression).expression); // (globalThis as X)['ev' + 'al'] too
+          const onGlobal =
+            checker.getSymbolAtLocation(target)?.id === g.globalThis ||
+            checker.getTypeAtLocation(target)?.getSymbol()?.id === g.globalThis || // an alias: const g = globalThis
+            (isIdentifier(target) && (target.text === 'window' || target.text === 'self'));
+          if (onGlobal) hit(n.method, 'global computed access');
+        }
       }
       return out;
     });
   }
+  /** Strip the wrappers that do not change WHICH object is accessed: (…), `as`, `satisfies`, `!`, `<T>…`. */
+  private unwrap(node: Node): Node {
+    const wrappers = [SyntaxKind.ParenthesizedExpression, SyntaxKind.AsExpression, SyntaxKind.SatisfiesExpression, SyntaxKind.NonNullExpression, SyntaxKind.TypeAssertionExpression];
+    return wrappers.includes(node.kind) ? this.unwrap((node as unknown as { expression: Node }).expression) : node;
+  }
+  /** `Function.prototype` read as a prototype-chain walk, never `.prototype.constructor`. */
   private isPrototypeWalk(node: Node): boolean {
     const up = node.parent;
     if (!isPropertyAccessExpression(up) || up.expression !== node || up.name.text !== 'prototype') return false;
     return !(isPropertyAccessExpression(up.parent) && up.parent.name.text === 'constructor');
+  }
+  /** A timer referenced ONLY as a callee whose first argument has a call signature (a function, never a string). */
+  private isTimerWithFunction(node: Node, checker: Checker): boolean {
+    const call = node.parent;
+    if (!isCallExpression(call) || call.expression !== node) return false;
+    const first = call.arguments[0];
+    const type = first === undefined ? undefined : checker.getTypeAtLocation(this.unwrap(first)); // a cast must not launder a string into a function
+    return type !== undefined && checker.getSignaturesOfType(type, SignatureKind.Call).length > 0;
+  }
+  /** A statically known import specifier: relative / node: / bare package — never another scheme, never a plain string. */
+  private isKnownSpecifier(arg: Node | undefined, checker: Checker): boolean {
+    if (arg === undefined) return false;
+    const type = checker.getTypeAtLocation(this.unwrap(arg)); // the specifier's OWN type, not a cast's
+    if (type === undefined) return false;
+    if (type.flags & TypeFlags.StringLiteral) return this.isAllowedText(checker.typeToString(type).replace(/^"|"$/g, '')); // the literal's text, as the checker prints it
+    if (type.flags & TypeFlags.TemplateLiteral) return /^`\.\.?\//.test(checker.typeToString(type)); // head is ./ or ../
+    return false;
+  }
+  private isAllowedText(specifier: string): boolean {
+    if (specifier.startsWith('./') || specifier.startsWith('../') || specifier.startsWith('node:')) return true;
+    return /^(@[\w.-]+\/)?[\w.-]+(\/[\w.-]+)*$/.test(specifier); // a bare package name: no scheme, no leading slash
+  }
+  /** `x.constructor`, `x['constructor']`, or either reached through .call / .apply / .bind. */
+  private reachesConstructor(wrapped: Node): boolean {
+    const node = this.unwrap(wrapped);
+    if (isPropertyAccessExpression(node) && ['call', 'apply', 'bind'].includes(node.name.text)) return this.reachesConstructor(node.expression);
+    if (isPropertyAccessExpression(node)) return node.name.text === 'constructor';
+    if (isElementAccessExpression(node)) return (isStringLiteral(node.argumentExpression) || isNoSubstitutionTemplateLiteral(node.argumentExpression)) && node.argumentExpression.text === 'constructor';
+    return false;
+  }
+  private isFunctionTyped(node: Node, checker: Checker, functionTypes: number[]): boolean {
+    const type = checker.getTypeAtLocation(node);
+    const id = type === undefined ? undefined : (type.getSymbol() ?? checker.getNonNullableType(type)?.getSymbol())?.id;
+    return id !== undefined && functionTypes.includes(id);
   }
 }
 
@@ -309,7 +420,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     expect(new NoDynamicCode().init().violations(files)).toEqual([]);
   }, 120000);
 
-  it('NO DYNAMIC CODE is failable: eval (direct, via globalThis) and Function (new, call, Reflect.construct, alias) all RED; Function.prototype and a type position stay GREEN', () => {
+  it('NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN', () => {
     const scratch = mkdtempSync(`${tmpdir()}/web4mda-dyn-`);
     try {
       const seeds: Record<string, string> = {
@@ -319,12 +430,41 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
         callFunction: "Function('return 1')();",
         reflectConstruct: "Reflect.construct(Function, ['return 1']);",
         aliasFunction: "const F = Function;\n    new F('return 1');",
+        // round 3 (oopTester): real code without naming eval / Function
+        arrowConstructor: "(() => {}).constructor('return 1')();",
+        asyncFunction: "Object.getPrototypeOf(async function () {}).constructor('return 1');",
+        computedGlobal: "(globalThis as Record<string, unknown>)['ev' + 'al'];\n    const gt = globalThis;\n    void gt['ev' + 'al' as 'eval'];",
+        timerString: "setTimeout('1 + 1' as unknown as () => void, 0);\n    const code = '1 + 1';\n    setInterval(code as never, 0);",
+        dataImport: "void import('data:text/javascript,export default 1');\n    const u = 'da' + 'ta:text/javascript,1';\n    void import(u);",
       };
       for (const [name, body] of Object.entries(seeds)) writeFileSync(`${scratch}/${name}.ts`, `export class Dyn_${name} {\n  constructor() {}\n  run${name}(): void {\n    ${body}\n  }\n}\n`);
-      writeFileSync(`${scratch}/control.ts`, "export class Quiet {\n  constructor() {}\n  walk(c: object, f: Function): boolean {\n    return Object.getPrototypeOf(c) === Function.prototype && typeof f === 'function' && 'eval' !== '';\n  }\n}\n");
+      writeFileSync(
+        `${scratch}/control.ts`,
+        [
+          'export class Quiet {',
+          '  constructor() {}',
+          '  async walk(c: object, f: Function, x: string): Promise<boolean> {',
+          "    await import('./control.js');", // relative literal
+          "    await import('node:fs');", // node: builtin
+          "    const pkg = 'esbuild';",
+          '    await import(pkg);', // literal-typed bare package
+          '    const rel = `../../${x}.js` as const;',
+          '    await import(rel);', // template literal, relative head
+          '    setTimeout(() => undefined, 0);', // a FUNCTION handler
+          '    const name = c.constructor.name;', // reading .constructor.name
+          "    Reflect.get(c.constructor, 'implements');", // passing .constructor as a value (Mof.of(this.constructor) shape)
+          '    const argv = globalThis.process?.argv;', // property, not computed
+          "    return Object.getPrototypeOf(c) === Function.prototype && typeof f === 'function' && name !== 'eval' && argv !== undefined;",
+          '  }',
+          '}',
+          '',
+        ].join('\n'),
+      );
       const found = new NoDynamicCode().init().violations([...Object.keys(seeds).map((n) => `${scratch}/${n}.ts`), `${scratch}/control.ts`]);
       expect([...new Set(found.map((v) => v.method))].sort(), 'each seed is a violation, named by its method').toEqual(Object.keys(seeds).map((n) => `run${n}`).sort());
-      expect(found.some((v) => v.method === 'walk'), 'Function.prototype, a Function TYPE and the word eval in a string are not violations').toBe(false);
+      expect(found.filter((v) => v.method === 'walk'), 'every sanctioned shape in the control stays GREEN').toEqual([]);
+      expect(found.filter((v) => v.method === 'runtimerString').length, 'both timer shapes (string literal, string alias)').toBe(2);
+      expect(found.filter((v) => v.method === 'rundataImport').length, 'both import shapes (data: literal, computed string)').toBe(2);
     } finally {
       rmSync(scratch, { recursive: true, force: true });
     }
