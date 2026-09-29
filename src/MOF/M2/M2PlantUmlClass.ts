@@ -23,11 +23,6 @@ export class M2PlantUmlClass extends M2ES2020Class {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2PlantUmlClass {
-    return new M3Class().init().instantiate(M2PlantUmlClass);
-  }
-
   override get extension(): string {
     return 'puml';
   }
@@ -113,7 +108,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   protected override attributeLine(a: AttributeModel): string {
-    return `  ${M2PlantUmlAttribute.create(a).toSource()}`;
+    return `  ${new M2PlantUmlAttribute().init(a).toSource()}`;
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {

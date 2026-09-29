@@ -14,11 +14,6 @@ export class M2AbstractCollection extends M2AbstractRelationship {
     super();
   }
 
-  /** An instance of this M2 collection, created by M3Relationship (M2 uses M3 to instantiate itself). */
-  static override create(model?: Model): M2AbstractCollection {
-    return new M3Relationship().init().instantiate(M2AbstractCollection, model);
-  }
-
   override get multiplicity(): RelationshipModel['multiplicity'] {
     return this.relationship.multiplicity === '' ? '0..n' : this.relationship.multiplicity;
   }

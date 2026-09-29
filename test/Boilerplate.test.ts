@@ -134,8 +134,8 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     expect(Mof.of(Seeded).implements).toEqual([Unit, Displayable, Component, Folder]); // UcpComponent's additions stay; the seed adds nothing
     expect(Mof.of(Seeded).implements).not.toContain(File);
     const c = new M1Catalog().init().defaultFileClass();
-    expect(M2ThinglishClass.create().create(c).toSource()).toContain('  static get implements() {\n    return [File];\n  }');
-    expect(M2ThinglishClass.create().create(c).toSource()).not.toContain('super.');
+    expect(new M2ThinglishClass().init().create(c).toSource()).toContain('  static get implements() {\n    return [File];\n  }');
+    expect(new M2ThinglishClass().init().create(c).toSource()).not.toContain('super.');
   });
 
   it('AC11 — start() initialized the MOF model; init reads it to pick the model class; a class without a declared model does not guess', () => {

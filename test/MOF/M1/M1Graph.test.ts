@@ -48,7 +48,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   });
 
   it('the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)', () => {
-    const ts = M2TypescriptClass.create();
+    const ts = new M2TypescriptClass().init();
     for (const c of graph.classes) {
       const onDisk = ts.parseDeclaration(readFileSync(`src/${c.name}.ts`, 'utf8'));
       expect([onDisk.name, onDisk.isAbstract, onDisk.superclass, onDisk.interfaces, onDisk.typeParameters], c.name).toEqual([c.name, c.isAbstract, c.superclass, c.interfaces, c.typeParameters]);
@@ -155,10 +155,10 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   it('is failable: dropping a generalization empties the superclass getter AND the TS rendering loses extends (seed -> RED)', () => {
     const c = new M1Catalog().init().folderClass();
     expect(c.superclass).toBe('File'); // derived getter reads the generalization relationship
-    expect(M2TypescriptClass.create().create(c).toSource()).toContain('extends File');
+    expect(new M2TypescriptClass().init().create(c).toSource()).toContain('extends File');
     c.relationships = c.relationships.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization
     expect(c.superclass).toBe(''); // the derived getter is now empty -> RED
-    expect(M2TypescriptClass.create().create(c).toSource()).not.toContain('extends File'); // TS loses its extends clause -> RED
+    expect(new M2TypescriptClass().init().create(c).toSource()).not.toContain('extends File'); // TS loses its extends clause -> RED
   });
 
   it('INC-1b: the node oracle is FAILABLE — a graph produced from a catalog that loses one class is RED against the REAL catalog', () => {

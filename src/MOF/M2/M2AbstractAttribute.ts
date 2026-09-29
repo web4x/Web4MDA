@@ -13,11 +13,6 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     super();
   }
 
-  /** An instance of this M2 attribute, created by M3Attribute (M2 uses M3 to instantiate itself). */
-  static create(model?: Model): M2AbstractAttribute {
-    return new M3Attribute().init().instantiate(M2AbstractAttribute, model);
-  }
-
   get attribute(): AttributeModel {
     return this.model instanceof AttributeModel ? this.model : new AttributeModel();
   }

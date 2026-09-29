@@ -8,7 +8,6 @@ import { Mof } from '../src/Mof.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
-
 /** Where the MOF initialisation primitives are CALLED — string literals stripped, so a modelled body is not a call. */
 class OneEntryPoint {
   constructor() {}

@@ -18,11 +18,6 @@ export class M2TypescriptClass extends M2ES2020Class {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2TypescriptClass {
-    return new M3Class().init().instantiate(M2TypescriptClass);
-  }
-
   override get extension(): string {
     return 'ts';
   }
@@ -148,7 +143,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected override attributeLine(a: AttributeModel): string {
-    return `  ${M2TypescriptAttribute.create(a).toSource()}`;
+    return `  ${new M2TypescriptAttribute().init(a).toSource()}`;
   }
 
   protected override parameterText(p: ParameterModel): string {

@@ -18,7 +18,7 @@ class Generated {
   init(): this {
     this.root = mkdtempSync(`${tmpdir()}/web4mda-thinglish-`);
     const catalog = new M1Catalog().init();
-    for (const language of [M2ThinglishTypescriptClass.create(), M2ThinglishClass.create()]) {
+    for (const language of [new M2ThinglishTypescriptClass().init(), new M2ThinglishClass().init()]) {
       mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
       for (const m1 of language.createExisting(catalog)) m1.save(`${this.root}/${language.directory}`);
     }
@@ -51,8 +51,8 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
   it('both dialects have the §3 shape, create themselves through M3, and file one type per file by kind', () => {
     for (const ctor of [M2ThinglishClass, M2ThinglishTypescriptClass]) expect(new RadicalOopGate().init().check(ctor), ctor.name).toEqual([]);
-    const js = M2ThinglishClass.create();
-    const ts = M2ThinglishTypescriptClass.create();
+    const js = new M2ThinglishClass().init();
+    const ts = new M2ThinglishTypescriptClass().init();
     expect(js).toBeInstanceOf(M2ES2020Class);
     expect(ts).toBeInstanceOf(M2TypescriptClass);
     expect([js.language, ts.language]).toEqual(['Thinglish', 'Thinglish']);
@@ -180,9 +180,9 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
   it('ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them', () => {
     const catalog = new M1Catalog().init();
-    const es = M2ES2020Class.create().create(catalog.displayableClass()).toSource();
+    const es = new M2ES2020Class().init().create(catalog.displayableClass()).toSource();
     expect(es).toBe("import { Interface } from './Interface.js';\n\nexport class Displayable extends Interface {\n  constructor() {\n    super();\n  }\n}\n");
-    expect(M2ThinglishClass.create().create(catalog.displayableClass()).toSource()).toContain('get displayName() {');
+    expect(new M2ThinglishClass().init().create(catalog.displayableClass()).toSource()).toContain('get displayName() {');
   });
 
   it('is failable: a seeded interface shows up in implements (both dialects) and in the diagram', () => {
@@ -191,8 +191,8 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     serializable.kind = 'realization';
     serializable.target = 'Serializable';
     c.relationships.push(serializable);
-    expect(M2ThinglishClass.create().create(c).toSource()).toContain('return [Displayable, Component, Folder, Serializable];');
-    expect(M2ThinglishTypescriptClass.create().create(c).toSource()).toContain('implements Displayable, Component, Folder, Serializable {');
+    expect(new M2ThinglishClass().init().create(c).toSource()).toContain('return [Displayable, Component, Folder, Serializable];');
+    expect(new M2ThinglishTypescriptClass().init().create(c).toSource()).toContain('implements Displayable, Component, Folder, Serializable {');
   });
 });
 

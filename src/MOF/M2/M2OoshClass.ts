@@ -25,11 +25,6 @@ export class M2OoshClass extends M2ES2020Class {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2OoshClass {
-    return new M3Class().init().instantiate(M2OoshClass);
-  }
-
   /** OOSH scripts are extensionless (`odocker`, `oo`, `this`). */
   override get extension(): string {
     return '';
@@ -114,7 +109,7 @@ export class M2OoshClass extends M2ES2020Class {
 
   /**
    * Parse each named OOSH script under `sourceDir` and regenerate it into the Package's layout Folder for `oosh`, TOP-DOWN
-   * through M3 → M2 → M1 (Tron): `M3Class` makes the M2 target, the M2 target makes the M1 class, M1 saves.
+   * M2 → M1: the M2 target (`new M2OoshClass().init()`) makes the M1 class, M1 saves.
    * Returns the written paths.
    */
   generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
@@ -130,7 +125,7 @@ export class M2OoshClass extends M2ES2020Class {
         continue;
       }
       const model = this.parseFile(path);
-      const m2 = new M3Class().init().instantiate(M2OoshClass); // M3 → M2 (top-down)
+      const m2 = new M2OoshClass().init(); // M3 → M2 (top-down)
       const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
       mkdirSync(dir, { recursive: true });
       written.push(m2.create(model).save(dir)); // M2 → M1 → disk
@@ -273,7 +268,7 @@ export class M2OoshClass extends M2ES2020Class {
       return true;
     }
     void M1Layout.load(new M1Catalog().init()).then(() => {
-      for (const p of M2OoshClass.create().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
+      for (const p of new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
     });
     return true;
   }

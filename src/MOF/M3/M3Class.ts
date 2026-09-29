@@ -7,7 +7,7 @@ import { M3Relationship } from './M3Relationship.js';
 
 /**
  * M3 — the class of classes (MOF meta-metamodel). Its instances are the M2 class concepts
- * (language-independent and per language), which create themselves through `instantiate`.
+ * (language-independent and per language) — each constructed like any class, `new M2X().init(model?)` (no factory, spec/mof-self.md AC1).
  * A class CONTAINS attributes, methods and relationships — held as M3 relationships, not as bare arrays.
  */
 export class M3Class extends M3Element<ClassModel> {

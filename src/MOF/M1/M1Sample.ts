@@ -65,7 +65,7 @@ export class M1Sample extends UcpComponent<ClassModel> {
   }
 
   toSource(): string {
-    return M2PlantUmlClass.create().objectSource(this.name, this.units, this.links);
+    return new M2PlantUmlClass().init().objectSource(this.name, this.units, this.links);
   }
 
   /** The sample as markdown: what the file says about itself — its unit. */

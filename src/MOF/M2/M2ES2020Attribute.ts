@@ -8,10 +8,6 @@ export class M2ES2020Attribute extends M2AbstractAttribute {
     super();
   }
 
-  static override create(model?: Model): M2ES2020Attribute {
-    return new M3Attribute().init().instantiate(M2ES2020Attribute, model);
-  }
-
   override toSource(): string {
     const a = this.attribute;
     return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;

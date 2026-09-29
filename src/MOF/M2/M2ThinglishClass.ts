@@ -17,11 +17,6 @@ export class M2ThinglishClass extends M2ES2020Class {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2ThinglishClass {
-    return new M3Class().init().instantiate(M2ThinglishClass);
-  }
-
   override get directory(): string {
     return 'thinglish.js';
   }

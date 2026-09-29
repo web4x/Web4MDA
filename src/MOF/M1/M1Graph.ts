@@ -11,7 +11,7 @@ import { M1Layout } from './M1Layout.js';
 /**
  * M1Graph — the class graph of the MODEL: every class the catalog models as a node, every `extends` and
  * `implements` those models declare as an edge. Generated top-down from the model — M3 makes the PlantUML
- * language (`M2PlantUmlClass.create()`), the language renders the M1 models (`graphSource`) — NEVER from a scan
+ * language (`new M2PlantUmlClass().init()`), the language renders the M1 models (`graphSource`) — NEVER from a scan
  * of `src/` (Tron: parsing source to draw the graph inverts MDA; the model is the truth, source is its output).
  * Whatever the model does not describe is not in the graph — that is a measurement of the model's completeness,
  * not a gap to paper over with a parser (spec/mof.md, "B — the self-describing MDA").
@@ -73,7 +73,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
   }
 
   toSource(): string {
-    return M2PlantUmlClass.create().graphSource(this.name, this.classes, this.edges);
+    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges);
   }
 
   /**

@@ -27,11 +27,6 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static create(): M2ES2020Class {
-    return new M3Class().init().instantiate(M2ES2020Class);
-  }
-
   get language(): string {
     return this.model.language ?? '';
   }
@@ -144,7 +139,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   /** The M2 relationship end an M1 relationship is an instance of: a collection when it is to many. */
   protected end(r: RelationshipModel): M2AbstractRelationship {
-    return r.multiplicity.endsWith('n') ? M2AbstractCollection.create(r) : M2AbstractRelationship.create(r);
+    return r.multiplicity.endsWith('n') ? new M2AbstractCollection().init(r) : new M2AbstractRelationship().init(r);
   }
 
   /** A relationship end in a CLASS: a field beside the attributes (`parent = undefined;`, `children = [];`). */
@@ -226,7 +221,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   protected attributeLine(a: AttributeModel): string {
-    return `  ${M2ES2020Attribute.create(a).toSource()}`;
+    return `  ${new M2ES2020Attribute().init(a).toSource()}`;
   }
 
   protected constructorLines(c: ClassModel): string[] {

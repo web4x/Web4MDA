@@ -6,7 +6,7 @@ import { M3Element } from './M3Element.js';
  * M3 — the class of relationships between elements: `<source> <kind> <target>`, e.g. a class CONTAINS
  * attributes and methods (Tron). An M3 element is not a list of parts; the parts are held by a relationship
  * that is itself an element. Its instances are the M2 relationship concepts (a language's class contains
- * that language's attributes), which create themselves through `instantiate`.
+ * that language's attributes) — each constructed like any class, `new M2X().init(model?)` (no factory, spec/mof-self.md AC1).
  */
 export class M3Relationship extends M3Element<RelationshipModel> {
   constructor() {

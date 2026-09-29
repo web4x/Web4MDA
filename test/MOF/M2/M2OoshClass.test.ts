@@ -32,11 +32,11 @@ greeter.workspace.set.completion.path() { compgen -d "$1"; }
 describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)', () => {
   it('has the §3 shape, creates itself through M3Class, is the OOSH language', () => {
     expect(new RadicalOopGate().init().check(M2OoshClass)).toEqual([]);
-    const m2 = M2OoshClass.create();
+    const m2 = new M2OoshClass().init();
     expect(m2.language).toBe('OOSH');
     expect(m2.extension).toBe('');
     expect(m2.directory).toBe('oosh');
-    expect(new M3Class().init().instantiate(M2OoshClass)).toBeInstanceOf(M2OoshClass);
+    expect(new M2OoshClass().init()).toBeInstanceOf(M2OoshClass);
   });
 
   it('WRITES a ClassModel as an OOSH script: nouns=objects/verbs=methods, uuid header, source=import, no --flag', () => {
@@ -60,7 +60,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
         new MethodModel().init({ name: 'secret', returnType: '', body: ['  echo shh'], visibility: 'private' }),
       ],
     });
-    const src = M2OoshClass.create().create(c).toSource();
+    const src = new M2OoshClass().init().create(c).toSource();
     expect(src).toContain('# greeter — OOSH class 11111111-1111-4111-8111-111111111111');
     expect(src).toContain('source line');
     expect(src).toContain('greeter.hello() # <name> <?loud> # greets a name');
@@ -70,7 +70,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('READS an OOSH script into a ClassModel: methods, params (<req>/<?opt>), private., source=import', () => {
-    const c = M2OoshClass.create().parse('greeter', FIXTURE);
+    const c = new M2OoshClass().init().parse('greeter', FIXTURE);
     expect(c.name).toBe('greeter');
     expect(c.imports.map((i) => i.declaredBy)).toEqual(['line', 'oo']);
     expect(c.methods.map((m) => m.name)).toEqual(['hello', 'secret', 'workspace.set.completion.path']);
@@ -86,7 +86,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('ROUND-TRIP: render(parse(x)) is a fixed point — parsing generated OOSH regenerates it identically', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const g1 = lang.create(lang.parse('greeter', FIXTURE)).toSource();
     const g2 = lang.create(lang.parse('greeter', g1)).toSource();
     expect(g2).toBe(g1); // render∘parse is idempotent on its own output
@@ -99,7 +99,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     m.name = 'run';
     m.description = 'run --sshd'; // a flag smuggled into the model
     c.methods = [m];
-    expect(M2OoshClass.create().create(c).toSource()).toContain('--sshd'); // the gate above would catch this
+    expect(new M2OoshClass().init().create(c).toSource()).toContain('--sshd'); // the gate above would catch this
   });
 
   it('RUNS under bash: the generated object.verb is callable and returns via the RESULT system (create.result)', () => {
@@ -110,7 +110,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     hello.parameters = [Object.assign(new ParameterModel(), { name: 'name' })];
     hello.body = ['  create.result 0 "hi $1"'];
     c.methods = [hello];
-    const script = M2OoshClass.create().create(c).toSource();
+    const script = new M2OoshClass().init().create(c).toSource();
     const dir = mkdtempSync(`${tmpdir()}/web4mda-oosh-`);
     try {
       const path = `${dir}/greeter`;
@@ -136,7 +136,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('LOGIC round-trip (any box): parse(generate(parse(x))) == parse(x) WITH uuids on the synthetic unit', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const model = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
     const model2 = lang.parse('greeter', lang.create(model).toSource());
     expect(model2).toEqual(model); // full identity (option C: deterministic member uuids)
@@ -153,7 +153,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('LOGIC round-trip is FAILABLE (any box): a dropped method in the text yields a different model (seed -> RED)', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const src = readFileSync(SYNTH, 'utf8');
     const model = lang.parse('greeter', src);
     const tampered = src.replace(/^greeter\.hello\.loud\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
@@ -161,7 +161,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('LOGIC determinism (any box): member uuids derive from owner+name, stable across parses on the synthetic unit', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const model = lang.parse('greeter', readFileSync(SYNTH, 'utf8'));
     expect(model.imports.length, 'greeter has imports to exercise import-uuid determinism').toBeGreaterThan(0);
     for (const imp of model.imports) expect(imp.uuid, imp.name).toBe(lang.memberUuid(model.uuid, imp.name)); // imports are units too (option C)
@@ -175,7 +175,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   });
 
   it('LOGIC generate is idempotent (any box): render(parse(x)) is a fixed point on the synthetic unit', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const g1 = lang.create(lang.parse('greeter', readFileSync(SYNTH, 'utf8'))).toSource();
     const g2 = lang.create(lang.parse('greeter', g1)).toSource();
     expect(g2).toBe(g1); // the reproduce-consistency LOGIC, env-independent (committed==regen relies on this)
@@ -184,7 +184,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', () => {
     const dir = process.env['OOSH_DIR'] ?? '/root/oosh';
     if (!existsSync(`${dir}/odocker`) || !existsSync(`${dir}/oo`)) return;
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const odocker = lang.parseFile(`${dir}/odocker`);
     const oo = lang.parseFile(`${dir}/oo`);
     // every parsed method has a name; odocker's object.verb surface is recovered (log + its completion sibling)

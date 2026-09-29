@@ -32,7 +32,7 @@ describe('M3Attribute', () => {
 
   it('instantiates an M2 attribute with its model (generic construction, no ctor args)', () => {
     const a = new ModelAttribute().init().attribute;
-    const m2 = new M3Attribute().init().instantiate(M2AbstractAttribute, a);
+    const m2 = new M2AbstractAttribute().init(a);
     expect(m2).toBeInstanceOf(M2AbstractAttribute);
     expect(m2.isInitialized).toBe(true);
     expect(m2.name).toBe('model');
@@ -42,19 +42,19 @@ describe('M3Attribute', () => {
   it('every M2 attribute class has the §3 shape and creates itself through M3Attribute', () => {
     for (const ctor of [M2AbstractAttribute, M2TypescriptAttribute, M2ES2020Attribute, M2PlantUmlAttribute, M2MermaidAttribute]) {
       expect(new RadicalOopGate().init().check(ctor), ctor.name).toEqual([]);
-      expect(ctor.create(), ctor.name).toBeInstanceOf(ctor);
-      expect(ctor.create().isInitialized, ctor.name).toBe(true);
+      expect(new ctor().init(), ctor.name).toBeInstanceOf(ctor);
+      expect(new ctor().init().isInitialized, ctor.name).toBe(true);
     }
   });
 
   it('the SAME attribute model renders differently in every language (same uuid, different syntax)', () => {
     const a = new ModelAttribute().init().attribute;
     const rendered = {
-      abstract: M2AbstractAttribute.create(a).toSource(),
-      typescript: M2TypescriptAttribute.create(a).toSource(),
-      es2020: M2ES2020Attribute.create(a).toSource(),
-      plantuml: M2PlantUmlAttribute.create(a).toSource(),
-      mermaid: M2MermaidAttribute.create(a).toSource(),
+      abstract: new M2AbstractAttribute().init(a).toSource(),
+      typescript: new M2TypescriptAttribute().init(a).toSource(),
+      es2020: new M2ES2020Attribute().init(a).toSource(),
+      plantuml: new M2PlantUmlAttribute().init(a).toSource(),
+      mermaid: new M2MermaidAttribute().init(a).toSource(),
     };
     expect(rendered).toEqual({
       abstract: 'model: Model = {}',
@@ -65,7 +65,7 @@ describe('M3Attribute', () => {
     });
     expect(new Set(Object.values(rendered)).size).toBe(5);
     for (const ctor of [M2TypescriptAttribute, M2ES2020Attribute, M2PlantUmlAttribute, M2MermaidAttribute]) {
-      expect(ctor.create(a).uuid, ctor.name).toBe(a.uuid);
+      expect(new ctor().init(a).uuid, ctor.name).toBe(a.uuid);
     }
   });
 
@@ -74,11 +74,11 @@ describe('M3Attribute', () => {
     a.name = 'name';
     a.initializer = "'Web4MDA'";
     a.isOverride = true;
-    expect(M2TypescriptAttribute.create(a).toSource()).toBe("override name = 'Web4MDA';");
-    expect(M2ES2020Attribute.create(a).toSource()).toBe("name = 'Web4MDA';");
+    expect(new M2TypescriptAttribute().init(a).toSource()).toBe("override name = 'Web4MDA';");
+    expect(new M2ES2020Attribute().init(a).toSource()).toBe("name = 'Web4MDA';");
     const list = new AttributeModel();
     list.name = 'items';
     list.type = 'Array<Unit>';
-    expect(M2MermaidAttribute.create(list).toSource()).toBe('+Array~Unit~ items');
+    expect(new M2MermaidAttribute().init(list).toSource()).toBe('+Array~Unit~ items');
   });
 });

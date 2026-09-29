@@ -13,15 +13,10 @@ import { M3Class } from '../M3/M3Class.js';
  * it asks the .js dialect for its file naming. An instance of M3Class.
  */
 export class M2ThinglishTypescriptClass extends M2TypescriptClass {
-  private js: M2ThinglishClass = M2ThinglishClass.create();
+  private js: M2ThinglishClass = new M2ThinglishClass().init();
 
   constructor() {
     super();
-  }
-
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2ThinglishTypescriptClass {
-    return new M3Class().init().instantiate(M2ThinglishTypescriptClass);
   }
 
   override get directory(): string {

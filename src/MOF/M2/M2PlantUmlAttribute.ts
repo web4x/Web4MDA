@@ -8,10 +8,6 @@ export class M2PlantUmlAttribute extends M2AbstractAttribute {
     super();
   }
 
-  static override create(model?: Model): M2PlantUmlAttribute {
-    return new M3Attribute().init().instantiate(M2PlantUmlAttribute, model);
-  }
-
   override toSource(): string {
     const a = this.attribute;
     const type = a.type === '' ? '' : `: ${a.type}`;

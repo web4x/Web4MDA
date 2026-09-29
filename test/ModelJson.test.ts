@@ -109,7 +109,7 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
       expect(typeof new ctor().toJSON).toBe('function');
       expect(Object.getOwnPropertyNames(ctor.prototype)).not.toContain('toJSON');
     }
-    const ts = M2ThinglishTypescriptClass.create().create(model as ClassModel).toSource();
+    const ts = new M2ThinglishTypescriptClass().init().create(model as ClassModel).toSource();
     expect(ts).toContain('export type Json<M> = ');
     expect(ts).toContain('  toJSON(): Json<this> {');
     expect(ts).toContain('  init(json: Init<this>): this {');

@@ -4,7 +4,7 @@ import { M3Element } from './M3Element.js';
 
 /**
  * M3 — the class of methods. A method is modelled once (MethodModel: uuid, name, parameters, returnType,
- * body, static, getter); its instances are the M2 method concepts, which create themselves through `instantiate`.
+ * body, static, getter); its instances are the M2 method concepts — each constructed like any class, `new M2X().init(model?)` (no factory, spec/mof-self.md AC1).
  */
 export class M3Method extends M3Element<MethodModel> {
   constructor() {

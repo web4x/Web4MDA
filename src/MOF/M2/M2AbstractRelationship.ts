@@ -14,11 +14,6 @@ export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
     super();
   }
 
-  /** An instance of this M2 relationship, created by M3Relationship (M2 uses M3 to instantiate itself). */
-  static create(model?: Model): M2AbstractRelationship {
-    return new M3Relationship().init().instantiate(M2AbstractRelationship, model);
-  }
-
   get relationship(): RelationshipModel {
     return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();
   }

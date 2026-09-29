@@ -16,11 +16,6 @@ export class M2MermaidClass extends M2ES2020Class {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2MermaidClass {
-    return new M3Class().init().instantiate(M2MermaidClass);
-  }
-
   override get extension(): string {
     return 'mmd';
   }
@@ -58,7 +53,7 @@ export class M2MermaidClass extends M2ES2020Class {
   }
 
   protected override attributeLine(a: AttributeModel): string {
-    return `    ${M2MermaidAttribute.create(a).toSource()}`;
+    return `    ${new M2MermaidAttribute().init(a).toSource()}`;
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {

@@ -10,7 +10,6 @@ import { UcpComponent } from '../src/UcpComponent.js';
 import { UcpUnit } from '../src/UcpUnit.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
-
 /** The same package with ONE field overridden — built through the public init(), never by touching a protected model. */
 class Variant {
   private overrides = {};

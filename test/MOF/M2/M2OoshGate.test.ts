@@ -23,7 +23,7 @@ const c2Functions = (file: string): string =>
       `source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${file}`,
   );
 const regen = (root: string, names = NAMES): void => {
-  M2OoshClass.create().generate(OOSH_DIR, names, root);
+  new M2OoshClass().init().generate(OOSH_DIR, names, root);
 };
 
 describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
@@ -85,7 +85,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     m.parameters = [param];
     m.body = ['  create.result 0 "hi $1"'];
     c.methods = [m];
-    const script = M2OoshClass.create().create(c).toSource(); // generated OOSH, not hand-written
+    const script = new M2OoshClass().init().create(c).toSource(); // generated OOSH, not hand-written
     const tmp = mkdtempSync(`${tmpdir()}/oosh-result-`);
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
@@ -103,7 +103,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     m.name = 'hello';
     m.body = ['  true # deliberately does not call create.result'];
     c.methods = [m];
-    const script = M2OoshClass.create().create(c).toSource();
+    const script = new M2OoshClass().init().create(c).toSource();
     const tmp = mkdtempSync(`${tmpdir()}/oosh-result-fail-`);
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
@@ -116,9 +116,9 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     for (const name of NAMES) {
       const src = readFileSync(`${OOSH_DIR}/${name}`, 'utf8');
-      const model = M2OoshClass.create().parse(name, src);
-      const regenerated = M2OoshClass.create().create(model).toSource();
-      const model2 = M2OoshClass.create().parse(name, regenerated);
+      const model = new M2OoshClass().init().parse(name, src);
+      const regenerated = new M2OoshClass().init().create(model).toSource();
+      const model2 = new M2OoshClass().init().parse(name, regenerated);
       // FULL identity (option C): member uuids are derived deterministically, so they round-trip WITH the model.
       expect(model2, name).toEqual(model);
     }
@@ -127,15 +127,15 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   it('round-trip is FAILABLE: a dropped method in the text yields a different model (seed -> RED)', (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const src = readFileSync(`${OOSH_DIR}/odocker`, 'utf8');
-    const model = M2OoshClass.create().parse('odocker', src);
+    const model = new M2OoshClass().init().parse('odocker', src);
     const tampered = src.replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
-    const tamperedModel = M2OoshClass.create().parse('odocker', tampered);
+    const tamperedModel = new M2OoshClass().init().parse('odocker', tampered);
     expect(tamperedModel).not.toEqual(model); // a dropped method is a different model -> RED
   });
 
   it('determinism sub-gate (option C): member uuids derive from owner+name, stable across parses', (ctx) => {
     if (!existsSync(OOSH_DIR)) return ctx.skip('no /root/oosh');
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const model = lang.parse('odocker', readFileSync(`${OOSH_DIR}/odocker`, 'utf8'));
     for (const m of model.methods) {
       expect(m.uuid, m.name).toBe(lang.memberUuid(model.uuid, m.name)); // method uuid = derive(classUuid, name)
@@ -143,19 +143,19 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
         expect(param.uuid, `${m.name}/${param.name}`).toBe(lang.memberUuid(m.uuid, param.name)); // param uuid = derive(methodUuid, name)
       }
     }
-    const again = M2OoshClass.create().parse('odocker', readFileSync(`${OOSH_DIR}/odocker`, 'utf8'));
+    const again = new M2OoshClass().init().parse('odocker', readFileSync(`${OOSH_DIR}/odocker`, 'utf8'));
     expect(again.methods.map((m) => m.uuid)).toEqual(model.methods.map((m) => m.uuid)); // stable across independent parses
   });
 
   it('determinism is FAILABLE: a perturbed name / owner yields a different derived uuid (seed -> RED)', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     expect(lang.memberUuid('owner-1', 'hello')).toBe(lang.memberUuid('owner-1', 'hello')); // deterministic, not crypto.randomUUID
     expect(lang.memberUuid('owner-1', 'hello')).not.toBe(lang.memberUuid('owner-1', 'hello2')); // name change -> RED
     expect(lang.memberUuid('owner-1', 'hello')).not.toBe(lang.memberUuid('owner-2', 'hello')); // owner change -> RED
   });
 
   it('import-uuid determinism on the PROD surface: every OOSH unit that HAS imports gets a derived (deterministic) uuid — the REAL scripts plus the checked-in greeter as a guaranteed-non-empty guard (never hollow; a real script gaining imports is auto-covered)', () => {
-    const lang = M2OoshClass.create();
+    const lang = new M2OoshClass().init();
     const units: Array<{ name: string; src: string }> = [{ name: 'greeter', src: readFileSync('test/fixtures/oosh/greeter', 'utf8') }];
     if (existsSync(OOSH_DIR)) for (const n of NAMES) if (existsSync(`${OOSH_DIR}/${n}`)) units.push({ name: n, src: readFileSync(`${OOSH_DIR}/${n}`, 'utf8') });
     let imports = 0;

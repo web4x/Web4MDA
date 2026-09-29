@@ -8,10 +8,6 @@ export class M2TypescriptAttribute extends M2AbstractAttribute {
     super();
   }
 
-  static override create(model?: Model): M2TypescriptAttribute {
-    return new M3Attribute().init().instantiate(M2TypescriptAttribute, model);
-  }
-
   override toSource(): string {
     const a = this.attribute;
     const visibility = a.visibility === 'public' ? '' : `${a.visibility} `;

@@ -14,11 +14,6 @@ export class M2AbstractClass extends M2TypescriptClass {
     super();
   }
 
-  /** An instance of this M2 class, created by the M3 class of classes (M2 uses M3 to instantiate itself). */
-  static override create(): M2AbstractClass {
-    return new M3Class().init().instantiate(M2AbstractClass);
-  }
-
   override create(classModel: ClassModel): M1Class {
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
