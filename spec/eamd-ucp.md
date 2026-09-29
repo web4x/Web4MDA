@@ -80,6 +80,14 @@ gen/EAMD.ucp/
 2. The folder model: `Namespace`, `Namespace.declare`, `Version`, derived `path` and `breadcrumb` — AC2–AC4.
 3. Generation into the layout, replacing the flat directories and repointing every path-hardcoding test in the same commit — AC5–AC8.
 
+## Increment 3 — rulings on record (oopPO, 2026-09-29, on fa4b423)
+
+- **D1 — component folders are stand-ins (ACCEPTED, RESIDUAL).** A component's folder is currently a `Package` object named after the class, not the component itself, because 2 of 10 components (`RadicalOopGate`, `OoshUnit`) declare **no model class** and so cannot carry their own name. The gap is in those two components: every UcpComponent has a model (radical-oop §3). **Follow-up:** give them their model classes; then component folders become the real component kind.
+- **D2** — the package's own class (`Web4MDA`) is a unit of the package's own `src`, never `Web4MDA/latest/Web4MDA/latest`.
+- **D3** — package-level diagrams → `latest/src/puml|svg` (no layer, they are not a class); the M0 sample → `latest/test/sample`; OOSH scripts → `latest/src/oosh/EAM/layer2`.
+- **D4** — initializer code may carry path-like literals only as host URLs (inside the URL allowance).
+- **D5** — empty folders (`test/<lang>/EAM/…`, `Scenarios/`) exist in the MODEL, not on disk: git cannot carry an empty directory, so a folder materialises when it first holds a unit.
+
 ## Out of scope (named so nobody starts it by accident)
 
 - Generating versions other than `latest` (reading a branch, hash or tag from git — nothing reads git today).
