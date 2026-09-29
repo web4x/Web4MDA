@@ -116,6 +116,23 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
+  it('D1 pin — the concrete components that CANNOT carry their own name (no model class) are exactly the known list; a new one is caught', async () => {
+    const modelless: string[] = [];
+    let concrete = 0;
+    for (const c of classes.filter((m) => !m.isAbstract)) {
+      const ctor = ((await import(pathToFileURL(`src/${c.name}.ts`).href)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
+      if (ctor === undefined || !(ctor.prototype instanceof UcpComponent)) continue;
+      concrete += 1;
+      try {
+        if (new ctor().init({ name: c.name }).name !== c.name) modelless.push(c.name);
+      } catch {
+        modelless.push(c.name); // "no model class declared" — the instance cannot carry its name (radical-oop §3)
+      }
+    }
+    expect(concrete).toBe(11); // the derivation saw every concrete component, not an empty list
+    expect(modelless.sort()).toEqual(['OoshUnit', 'RadicalOopGate']);
+  });
+
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
     const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
     const expected = new Set(classes.flatMap((c) => oracle.files(c.name, c.isInterface)));
