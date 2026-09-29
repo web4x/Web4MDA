@@ -238,7 +238,7 @@ If you find yourself writing a recovery protocol, retry-handshake, or "resync" s
 
 ## 10a. Dependencies point upward only — a meta level never knows its instances
 
-**Tron, 2026-09-14: "M3 MUST NOT have any dependencies to M2!!! M2 may use M3 to instantiate itself."**
+**Tron, 2026-09-14: "M3 MUST NOT have any dependencies to M2!!! ~~M2 may use M3 to instantiate itself.~~"** — the second sentence is **SUPERSEDED 2026-09-29** ([mof-self.md](mof-self.md), Tron: "no arbitary factories other than the new x.init(modelJSON)"); the first stands.
 
 A level imports the level *above* it, never below: M1 → M2 → M3. The same holds for any base/meta class: it must not import its subclasses or its instances by name. Construction across levels is **generic** — the meta class offers `instantiate(ctor)` = `new ctor().init()` (this is what §3's parameterless constructor is for), and the lower level asks for itself:
 
@@ -247,7 +247,7 @@ A level imports the level *above* it, never below: M1 → M2 → M3. The same ho
 instantiate<T>(ctor: new () => T & { init(): T }): T { return new ctor().init(); }
 
 // M2 — uses M3 to instantiate itself
-static create(): M2AbstractClass { return new M3Class().init().instantiate(M2AbstractClass); }
+// ~~static create(): M2AbstractClass { return new M3Class().init().instantiate(M2AbstractClass); }~~  SUPERSEDED 2026-09-29 (Tron, spec 11 mof-self.md): no factories - construct with new M2AbstractClass().init(modelJSON)
 ```
 
 Smell: a base or meta class whose `import` lines list its own subclasses/instances (`M3Class` importing `M2AbstractClass`). Gate: scan the import lines of the higher level's folder for the lower level's path and assert 0 (failable by the same scanner finding the upward import in every lower-level file).

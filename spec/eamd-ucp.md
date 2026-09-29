@@ -60,7 +60,7 @@ gen/EAMD.ucp/
    - Interfaces and models shared by several components → units of the Package.
 7. **The root is found, not assumed.** Generation writes `<repository root>/gen/EAMD.ucp` (bootstrap rule 8: always relative to the repository, no absolute path literal in `src/`). Looking for an *external* EAMD.ucp in the OS shared directories is a **structural exemption** owned by exactly one class — and it is **deferred**.
 8. **Import specifiers are derived from the layout.** Once classes sit in different folders, a generated file's import of another class is the RELATIVE path from the importing file's folder to the imported file — computed from the Folder tree (both breadcrumbs), never concatenated, never hand-written. (Hazard raised by oopExpert before increment 3; without it the generated JS stops executing.) **`ImportModel.from` is today a STORED relative path** (91 in the catalog, found by oopTester 2026-09-29): increment 3 replaces it by a reference to the imported CLASS, the specifier derived per this rule. **The value scan walks the catalog's REAL unit data, nested** — never only defaults — and every exception is a NAMED, COUNTED, ASSERTED-exercised allowance, never a silent skip: web URLs (`http`/`https` only — a `file:` URL is a filesystem path and is never allowed), npm manifest file fields (`main`, `types`, `startCommand`, `testCommand` — npm's contract), method bodies (code). Plain structural folders are identified by EXACT class, never by inheritance, so a future component built on `DefaultFolder` still counts in the namespace.
-9. **No loose file under `src/MOF/`.** Only `M1/`, `M2/`, `M3/` sit there. Every other `src/**/*.ts` is a catalogued M1 class.
+9. **No loose file under `src/MOF/`.** Only `M1/`, `M2/`, `M3/` sit there. Every other `src/**/*.ts` is a catalogued M1 class — **and since 2026-09-29 the MOF classes too** ([mof-self.md](mof-self.md): catalogued, reproduced, laid out under `Web4MDA/latest/MOF/<Mx>/<Component>/latest/`).
 
 ## Acceptance criteria (all failable: seed → RED → revert → GREEN, on an isolated clone of the named sha)
 
@@ -95,5 +95,5 @@ gen/EAMD.ucp/
 - The external EAMD.ucp lookup in the OS shared directories.
 - The contents of `Scenarios/` — that is the ONE scenario store, still **held** for Tron.
 - Generated contents of `test/` — tests are not units yet, so `test/<lang>/…` exists per the layout and stays empty.
-- The MOF machinery (`M1/`, `M2/`, `M3/`) as components — it is not catalogued.
+- ~~The MOF machinery (`M1/`, `M2/`, `M3/`) as components — it is not catalogued.~~ **Now IN scope: [mof-self.md](mof-self.md), spec 11.**
 - layer1 and layer4 membership (no such classes yet).

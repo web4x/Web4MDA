@@ -1,0 +1,56 @@
+# The self-describing MOF — MOF classes as catalogued UcpComponents, no factories
+
+*Spec 11 — releases [mof.md](mof.md) §B ("the self-describing MDA", build held for Tron's program-level word) **for the MOF classes**. The store (iii) stays held. Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
+
+## Tron's directive (verbatim, 2026-09-29)
+
+> "the MOF classes are UcpComponents and must be refrlected in /var/dev/Workspaces/web4x/Web4MDA/gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/... i also want a diagramm of [M2AbstractClass] … the static create is basically a constructor() .init() and there should be no arbitary factories other than the new x.init(modelJSON) like in the catalog. M2TypescriptClass extends M2ES2020Class. M2ES2020Class extends UcpComponent<ClassModel>. so as they are all extending from UcpComponent they also need to be in the correct EAMD.ucp/Component structure under the Web4MDA/MOF/Mx/Component/latest structure. plan that."
+>
+> "a diagramm fo the whole MOF machinery"
+
+**Tron's rulings (2026-09-29, re-asked with a safe-default first option after a first round was presumed forged by agent keystrokes):**
+- **(1) One-time reader import.** The existing TypeScript reader reads `src/MOF/**` ONCE into committed catalog entries. From then on **the catalog is the source** and `src/MOF` is **reproduced** by the generator.
+- **(2) `M3Element.instantiate` is removed too.** It is a factory.
+- **(3) Browser purity by dynamic import**, like `OoshUnit`.
+- **(4) `MOF` and `M1`/`M2`/`M3` are Namespaces.**
+
+This ruling supersedes [mof.md](mof.md) §B point 3 for the MOF classes. That point sequenced B after the store because a hand-maintained catalog makes every change a two-place edit. Under ruling (1) the catalog is the SOURCE and `src/MOF` is GENERATED from it: an MOF change is made in the model first, then regenerated — the MDA direction of truth.
+
+## Standards
+
+1. **The only construction is `new X().init(modelJSON)`.**
+   - There is no `static create()`, no `instantiate()` and no other factory anywhere in `src/`.
+   - The 2026-09-14 "M2 uses M3 to instantiate itself / every M2 class gets `static create()`" is **superseded** (struck in place in [howto-mda.md](howto-mda.md), [radical-oop.md](radical-oop.md) and [mof.md](mof.md)).
+   - Its other half **stays**: M3 imports nothing from M2.
+2. **"M2X is an instance of M3Class" is a MODEL fact.** It is a `RelationshipModel` of kind `instanceOf`, from the M2 class to its M3 element. Diagrams draw it; nothing constructs through it.
+3. **Every `src/**/*.ts` class is catalogued and reproduced, MOF included.** The catalog gate's exemption for `MOF/M1|M2|M3` is removed.
+4. **No catalogued class has a static `node:` import, MOF included.** Node capability is reached by a dynamic import inside an async method ([bootstrap.md](bootstrap.md) rule 3, widened from `Web4MDA.ts` to all of `src/`).
+5. **A class's namespace is a MODEL field, never a path read at runtime.**
+   - `ClassModel.namespace` (for example `'MOF.M2'`, default `''`) is filled by the reader **once**, at migration.
+   - The layout places the component folder under `Namespace.declare(namespace, packageLatest)`, so `M2AbstractClass` lives at `Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/<lang>/EAM/layerN/…` with dotted name `com.ceruleanCircle.Web4MDA.latest.MOF.M2.M2AbstractClass.latest`.
+6. **The reader is a one-time migration, never a producer.** After the import, no producer scans `src/` ([mof.md](mof.md): "never from a scan of `src/`").
+
+## Acceptance criteria (each failable: seed → RED → revert → GREEN, on an isolated clone of the named sha)
+
+- **AC1 — no factories.** A derived scan finds no `static create(` and no `.instantiate(` in `src/` (seed one → RED). M3 still imports nothing from M2. `new M2X().init()` renders byte-identical `gen/` to the old `create()`.
+- **AC2 — MOF is browser-clean.** There is no static `node:` import in any `src/**/*.ts` (seed one → RED). The generated MOF JS executes under plain node, and cold `npm test` is green.
+- **AC3 — MOF describes itself.** Every `src/**/*.ts` is catalogued, recursively and with no exemption (seed a loose MOF class → RED). Every `src/MOF/**/*.ts` equals its generated TypeScript modulo imports (seed a drift in one MOF catalog entry → RED). The reader is called by no producer.
+- **AC4 — MOF diagrams are generated.**
+  - A whole-MOF diagram (`Web4MDA-MOF`) has nodes equal to the catalogued MOF classes (derived) and edges equal to their `generalization`, `realization` and `instanceOf` relationships.
+  - A focused `M2AbstractClass` diagram shows its chain to `UcpComponent<ClassModel>`.
+  - Both come from catalog ClassModels, never from `src/`.
+- **AC5 — MOF in the layout.** Every MOF component sits at `Web4MDA/latest/MOF/<Mx>/<Component>/latest/…` (the derived oracle nests by namespace). The dotted name is exact, and `gen/` still holds only `EAMD.ucp`.
+
+## Increments (ranked by oopPO; one at a time)
+
+0. This spec and the in-place strikes.
+1. Factory removal — AC1.
+2. Browser purity for MOF — AC2.
+3. One-time reader import plus self-reproduction — AC3.
+4. MOF diagrams — AC4. Placed **before** 5 so Tron sees the diagram early.
+5. Layout under `MOF/Mx` — AC5.
+
+## Out of scope
+
+- The store (iii) — still held.
+- Any producer that reads `src/`.
