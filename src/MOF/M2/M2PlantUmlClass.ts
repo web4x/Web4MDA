@@ -41,9 +41,9 @@ export class M2PlantUmlClass extends M2ES2020Class {
    * ONE diagram of a whole class graph: every node (interface / abstract class / class, generics kept) and every
    * `extends` (`<|--`) and `implements` (`<|..`) edge — generated from the nodes, never drawn by hand.
    */
-  graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string {
+  graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[] = []): string {
     const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
-    for (const n of nodes) lines.push(this.nodeHeader(n));
+    for (const n of nodes) lines.push(`${this.nodeHeader(n)}${placed.includes(n.name) ? ' <<placed>>' : ''}`); // a PLACED unit: modelled, not catalogued
     for (const e of edges) lines.push(this.edgeLine(e, nodes));
     lines.push('@enduml');
     return lines.join('\n') + '\n';

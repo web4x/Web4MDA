@@ -19,6 +19,7 @@ import { M1Layout } from './M1Layout.js';
  */
 export class M1Graph extends UcpComponent<ClassModel> {
   private nodes: ClassModel[] = [];
+  private placed: string[] = [];
 
   constructor() {
     super();
@@ -55,9 +56,14 @@ export class M1Graph extends UcpComponent<ClassModel> {
     for (const i of n.interfaces) this.visit(this.bare(i), keep);
   }
 
-  /** The MOF view (spec/mof-self.md AC4): keeps exactly the catalogued MOF classes — every node whose namespace is MOF.*. */
-  mof(): this {
-    this.nodes = this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.'));
+  /**
+   * The MOF view (spec/mof-self.md AC4): the WHOLE MOF machinery — every catalogued MOF class (namespace MOF.*) plus the
+   * PLACED unit, drawn from ITS model (catalog.placedModel(), Tron d2cf919) and marked «placed», never from its source.
+   */
+  mof(catalog: M1Catalog = new M1Catalog().init()): this {
+    const placed = catalog.placedModel();
+    this.nodes = [...this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
+    this.placed = [placed.name];
     return this;
   }
 
@@ -101,7 +107,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
   }
 
   toSource(): string {
-    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges);
+    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges, this.placed);
   }
 
   /**
@@ -131,6 +137,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
 
   /** The whole-MOF diagram `Web4MDA-MOF` (AC4): the catalogued MOF classes and their modelled relationships. */
   static mofOfWeb4MDA(): M1Graph {
+    const catalog = new M1Catalog().init();
     return new M1Graph()
       .init({
         name: 'Web4MDA-MOF',
@@ -138,8 +145,8 @@ export class M1Graph extends UcpComponent<ClassModel> {
         language: '',
         namespace: '',
       })
-      .fromModel()
-      .mof();
+      .fromModel(catalog)
+      .mof(catalog);
   }
 
   /** The focused `M2AbstractClass` diagram (AC4): its superclass chain to `UcpComponent<ClassModel>`. */

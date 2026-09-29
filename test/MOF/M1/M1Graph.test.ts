@@ -177,7 +177,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   });
 });
 
-/** Every class file under src/MOF, RECURSIVELY — the ground truth on disk (independent of the catalog), minus the ONE placed unit. */
+/** Every class file under src/MOF, RECURSIVELY — the ground truth on disk (independent of the catalog): the WHOLE MOF machinery, the placed unit included. */
 /**
  * The INDEPENDENT oracle for spec rule 2: an M2 class is an instance of the M3 element that binds the SAME model type
  * (M2X binds UcpComponent<XModel> along its superclass chain; the M3 element binds M3Element<XModel>). Read from
@@ -219,9 +219,7 @@ class MofOnDisk {
     return this;
   }
   names(): string[] {
-    const exempt = `${new M1Catalog().init().placedModel().sourceUnit}.ts`; // derived, never a hand path
     return this.walk('src/MOF')
-      .filter((f) => f !== `src/${exempt}`)
       .map((f) => (f.split('/').pop() ?? '').replace(/\.ts$/, ''))
       .sort();
   }
@@ -237,17 +235,32 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
   const chain = M1Graph.m2AbstractClassChain();
   const kinds = ['generalization', 'realization', 'instanceOf'];
 
-  it('Web4MDA-MOF: nodes == the MOF classes on DISK (independent oracle), and == the catalogued MOF-namespace classes', () => {
+  it('Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model)', () => {
     const nodes = mof.classes.map((c) => c.name).sort();
     expect(nodes.length).toBeGreaterThan(20);
     expect(nodes, 'vs src/MOF on disk').toEqual(new MofOnDisk().init().names());
-    expect(nodes, 'vs the catalog').toEqual(catalog.classes().filter((c) => c.namespace.startsWith('MOF.')).map((c) => c.name).sort());
+    expect(nodes, 'vs the catalog + placedModel').toEqual([...catalog.classes().filter((c) => c.namespace.startsWith('MOF.')), catalog.placedModel()].map((c) => c.name).sort());
+  });
+
+  it('the PLACED unit is ONE node marked <<placed>>, drawn from catalog.placedModel() — never from its source (a renamed placed MODEL renames the node)', () => {
+    const placed = catalog.placedModel().name;
+    const lines = mof.toSource().split('\n');
+    expect(lines.filter((l) => l.endsWith(' <<placed>>'))).toEqual([`class ${placed} <<placed>>`]);
+    const renamed = new (class extends M1Catalog {
+      override placedModel() {
+        const m = super.placedModel();
+        m.name = 'M1PlacedFromModel'; // the seed: the MODEL says a different name than the source file
+        return m;
+      }
+    })().init();
+    const g = new M1Graph().init().fromModel(renamed).mof(renamed);
+    expect(g.toSource()).toContain('class M1PlacedFromModel <<placed>>');
+    expect(g.toSource()).not.toContain(`class ${placed} <<placed>>`);
   });
 
   it('Web4MDA-MOF: edges == every generalization / realization / instanceOf relationship the catalog models between MOF nodes (derived), each rendered', () => {
     const names = new Set(mof.classes.map((c) => c.name));
-    const expected = catalog
-      .classes()
+    const expected = [...catalog.classes(), catalog.placedModel()]
       .filter((c) => names.has(c.name))
       .flatMap((c) => c.relationships.filter((r) => kinds.includes(r.kind) && names.has(r.target.replace(/<.*>$/, ''))).map((r) => `${c.name} ${r.kind} ${r.target.replace(/<.*>$/, '')}`))
       .sort();
@@ -322,7 +335,7 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
 
   it('is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED)', () => {
     const dropped = new M1Graph().init().fromModel().mof();
-    const first = dropped.classes[0]?.name ?? '';
+    const first = dropped.classes.find((c) => c.name !== catalog.placedModel().name)?.name ?? ''; // a CATALOGUED MOF class (the placed unit is not in classes())
     const lost = new M1Graph().init().fromModel(new (class extends M1Catalog {
       override classes() {
         return super.classes().filter((c) => c.name !== first);

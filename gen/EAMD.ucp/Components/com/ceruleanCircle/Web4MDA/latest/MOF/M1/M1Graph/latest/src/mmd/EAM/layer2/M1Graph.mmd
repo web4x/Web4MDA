@@ -2,11 +2,12 @@ classDiagram
   %% M1Graph — M1 class b09ecd95-6aa6-4df8-ba40-63e70cea6f1a
   class M1Graph {
     -ClassModel~~ nodes
+    -string~~ placed
     +constructor()
     +fromModel(catalog) this
     +focus(centre) this
     -visit(name, keep) void
-    +mof() this
+    +mof(catalog) this
     +chain(centre, top) this
     +classes ClassModel[]
     +edges RelationshipModel[]

@@ -2,11 +2,12 @@
 ' M1Graph — M1 class b09ecd95-6aa6-4df8-ba40-63e70cea6f1a
 class M1Graph extends UcpComponent {
   -nodes: ClassModel[] = []
+  -placed: string[] = []
   +constructor()
   +fromModel(catalog: M1Catalog): this
   +focus(centre: string): this
   -visit(name: string, keep: Set<string>): void
-  +mof(): this
+  +mof(catalog: M1Catalog): this
   +chain(centre: string, top: string): this
   +classes: ClassModel[]
   +edges: RelationshipModel[]

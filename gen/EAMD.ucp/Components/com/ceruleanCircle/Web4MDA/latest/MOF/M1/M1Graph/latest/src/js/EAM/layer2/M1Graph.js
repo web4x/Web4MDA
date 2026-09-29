@@ -8,6 +8,7 @@ import { M1Layout } from '../../../../../../M1Layout/latest/src/js/EAM/layer2/M1
 
 export class M1Graph extends UcpComponent {
   nodes = [];
+  placed = [];
   constructor() {
     super();
   }
@@ -36,8 +37,10 @@ export class M1Graph extends UcpComponent {
     for (const i of n.interfaces) this.visit(this.bare(i), keep);
   }
 
-  mof() {
-    this.nodes = this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.'));
+  mof(catalog = new M1Catalog().init()) {
+    const placed = catalog.placedModel();
+    this.nodes = [...this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
+    this.placed = [placed.name];
     return this;
   }
 
@@ -77,7 +80,7 @@ export class M1Graph extends UcpComponent {
   }
 
   toSource() {
-    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges);
+    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges, this.placed);
   }
 
   async generate(root = 'gen') {
@@ -102,6 +105,7 @@ export class M1Graph extends UcpComponent {
   }
 
   static mofOfWeb4MDA() {
+    const catalog = new M1Catalog().init();
     return new M1Graph()
       .init({
         name: 'Web4MDA-MOF',
@@ -109,8 +113,8 @@ export class M1Graph extends UcpComponent {
         language: '',
         namespace: '',
       })
-      .fromModel()
-      .mof();
+      .fromModel(catalog)
+      .mof(catalog);
   }
 
   static m2AbstractClassChain() {

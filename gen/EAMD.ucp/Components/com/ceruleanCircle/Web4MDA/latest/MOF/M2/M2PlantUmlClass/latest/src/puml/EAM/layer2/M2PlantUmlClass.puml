@@ -4,7 +4,7 @@ class M2PlantUmlClass extends M2ES2020Class {
   +constructor()
   +extension: string
   +sourceOf(c: ClassModel): string
-  +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string
+  +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[]): string
   -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
   -alias(units: UcpUnit[], uuid: string): string
   +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string

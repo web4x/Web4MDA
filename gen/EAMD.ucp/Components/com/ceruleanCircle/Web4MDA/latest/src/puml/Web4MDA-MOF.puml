@@ -1,6 +1,7 @@
 @startuml
 ' Web4MDA-MOF — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-MOF: 24 modelled classes, 31 edges
+title Web4MDA-MOF: 25 modelled classes, 31 edges
+class M1Catalog <<placed>>
 class M1Class
 class M1Graph
 class M1Layout

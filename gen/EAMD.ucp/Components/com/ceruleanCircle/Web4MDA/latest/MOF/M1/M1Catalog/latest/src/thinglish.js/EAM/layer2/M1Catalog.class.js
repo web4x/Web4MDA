@@ -960,6 +960,13 @@ class M1Catalog extends UcpComponent {
           type: "ClassModel[]",
           visibility: "private",
           initializer: "[]"
+        }),
+        new AttributeModel().init({
+          uuid: "36a8be4d-67b6-4416-bd51-7b28a42752de",
+          name: "placed",
+          type: "string[]",
+          visibility: "private",
+          initializer: "[]"
         })
       ],
       methods: [
@@ -1031,9 +1038,19 @@ class M1Catalog extends UcpComponent {
         new MethodModel().init({
           uuid: "2fe576a0-899e-4977-b591-3ff3f0417db9",
           name: "mof",
+          parameters: [
+            new ParameterModel().init({
+              uuid: "65513687-e4da-4f1a-9a45-28c748ed6470",
+              name: "catalog",
+              type: "M1Catalog",
+              defaultValue: "new M1Catalog().init()"
+            })
+          ],
           returnType: "this",
           body: [
-            "this.nodes = this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.'));",
+            "const placed = catalog.placedModel();",
+            "this.nodes = [...this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));",
+            "this.placed = [placed.name];",
             "return this;"
           ],
           visibility: "public"
@@ -1128,7 +1145,7 @@ class M1Catalog extends UcpComponent {
           name: "toSource",
           returnType: "string",
           body: [
-            "return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges);"
+            "return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges, this.placed);"
           ],
           visibility: "public"
         }),
@@ -1172,6 +1189,7 @@ class M1Catalog extends UcpComponent {
           name: "mofOfWeb4MDA",
           returnType: "M1Graph",
           body: [
+            "const catalog = new M1Catalog().init();",
             "return new M1Graph()",
             "  .init({",
             "    name: 'Web4MDA-MOF',",
@@ -1179,8 +1197,8 @@ class M1Catalog extends UcpComponent {
             "    language: '',",
             "    namespace: '',",
             "  })",
-            "  .fromModel()",
-            "  .mof();"
+            "  .fromModel(catalog)",
+            "  .mof(catalog);"
           ],
           visibility: "public",
           isStatic: true
@@ -4910,12 +4928,18 @@ class M1Catalog extends UcpComponent {
               name: "edges",
               type: "RelationshipModel[]",
               defaultValue: ""
+            }),
+            new ParameterModel().init({
+              uuid: "4ab52d75-92d8-443f-a8a0-319d0f75c40e",
+              name: "placed",
+              type: "string[]",
+              defaultValue: "[]"
             })
           ],
           returnType: "string",
           body: [
             "const lines = ['@startuml', `' ${title} \u2014 the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];",
-            "for (const n of nodes) lines.push(this.nodeHeader(n));",
+            "for (const n of nodes) lines.push(`${this.nodeHeader(n)}${placed.includes(n.name) ? ' <<placed>>' : ''}`); // a PLACED unit: modelled, not catalogued",
             "for (const e of edges) lines.push(this.edgeLine(e, nodes));",
             "lines.push('@enduml');",
             "return lines.join('\\n') + '\\n';"
