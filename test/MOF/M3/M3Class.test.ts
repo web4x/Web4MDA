@@ -1,4 +1,5 @@
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { builtinModules } from 'node:module';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -22,6 +23,28 @@ class Imports {
   }
   referencing(fragment: string): string[] {
     return this.lines.filter((l) => l.includes(fragment));
+  }
+}
+
+/**
+ * A STATIC import/export of a node builtin — any `node:x` specifier OR a bare builtin name ('fs', 'fs/promises', …) —
+ * with the bare names DERIVED from module.builtinModules, never a hand list (inc 2 widened: a bare `from 'fs'` is as
+ * browser-impure as `from 'node:fs'`). ONE detector, used by the gate AND by its failability proof.
+ */
+class StaticBuiltinImport {
+  private pattern: RegExp = /(?!)/;
+  constructor() {}
+  init(): this {
+    const bare = [...builtinModules].sort((a, b) => b.length - a.length).map((m) => m.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'));
+    const spec = `['"](?:node:[^'"]+|${bare.join('|')})['"]`;
+    this.pattern = new RegExp(`^\\s*(?:import|export)\\b[^;]*?\\bfrom\\s*${spec}|^\\s*import\\s*${spec}`, 'm');
+    return this;
+  }
+  get names(): number {
+    return builtinModules.length;
+  }
+  in(text: string): boolean {
+    return this.pattern.test(text);
   }
 }
 
@@ -111,16 +134,17 @@ describe('M3Class', () => {
     for (const seed of ['  static create<T>(): T {', '  static async create(): Promise<X> {', '  static readonly create = () => new X();', 'x.instantiate<X>(X)', '  static override create(model?: Model): M2X {']) expect(factory.test(seed), seed).toBe(true);
   });
 
-  it('spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC node: import; node capability is a dynamic import', () => {
-    const staticNode = /^\s*(?:import|export)\b[^;]*?\bfrom\s*['"]node:|^\s*import\s*['"]node:/m;
+  it('spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC import of a node builtin (node:x OR bare, from module.builtinModules); node capability is a dynamic import', () => {
+    const staticNode = new StaticBuiltinImport().init();
+    expect(staticNode.names).toBeGreaterThan(50); // the builtin list is DERIVED from the running node, never empty
     const files = new Factories().init('src').files();
     expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreaterThan(20); // MOF is IN the scan, not exempt
-    expect(files.filter((f) => staticNode.test(readFileSync(f, 'utf8')))).toEqual([]);
+    expect(files.filter((f) => staticNode.in(readFileSync(f, 'utf8')))).toEqual([]);
     expect(files.some((f) => /await import\('node:fs'\)/.test(readFileSync(f, 'utf8')))).toBe(true); // the sanctioned form exists and is NOT flagged
   });
 
-  it('inc 2 gate is failable: REAL seed files with each static node: form are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
-    const staticNode = /^\s*(?:import|export)\b[^;]*?\bfrom\s*['"]node:|^\s*import\s*['"]node:/m;
+  it('inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
+    const staticNode = new StaticBuiltinImport().init();
     const dir = mkdtempSync(`${tmpdir()}/web4mda-inc2-`);
     try {
       const seeds: Record<string, string> = {
@@ -129,10 +153,16 @@ describe('M3Class', () => {
         'Bare.ts': "import 'node:process';\nexport class Bare {\n  constructor() {}\n}\n",
         'ReExport.ts': "export { createHash } from 'node:crypto';\n",
         'Dynamic.ts': "export class Dynamic {\n  constructor() {}\n  async read(): Promise<string> {\n    const fs = await import('node:fs');\n    return fs.readFileSync('x', 'utf8');\n  }\n}\n",
+        'BareNamed.ts': "import { readFileSync } from 'fs';\nexport class BareNamed {\n  constructor() {}\n}\n",
+        'BareSide.ts': "import 'process';\nexport class BareSide {\n  constructor() {}\n}\n",
+        'BareSub.ts': "import { readFile } from 'fs/promises';\nexport class BareSub {\n  constructor() {}\n}\n",
+        'BareDynamic.ts': "export class BareDynamic {\n  constructor() {}\n  async read(): Promise<string> {\n    const fs = await import('fs');\n    return fs.readFileSync('x', 'utf8');\n  }\n}\n",
+        'Local.ts': "import { Model } from './Model.js';\nexport class Local {\n  constructor() {}\n}\n",
       };
       for (const [f, text] of Object.entries(seeds)) writeFileSync(`${dir}/${f}`, text);
-      const red = new Factories().init(dir).files().filter((f) => staticNode.test(readFileSync(f, 'utf8'))).map((f) => f.replace(`${dir}/`, '')).sort();
-      expect(red).toEqual(['Bare.ts', 'Named.ts', 'ReExport.ts', 'Type.ts']); // Dynamic.ts is GREEN: the sanctioned form
+      const red = new Factories().init(dir).files().filter((f) => staticNode.in(readFileSync(f, 'utf8'))).map((f) => f.replace(`${dir}/`, '')).sort();
+      // GREEN: Dynamic + BareDynamic (the sanctioned dynamic form) and Local (a relative import is never a builtin)
+      expect(red).toEqual(['Bare.ts', 'BareNamed.ts', 'BareSide.ts', 'BareSub.ts', 'Named.ts', 'ReExport.ts', 'Type.ts']);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
