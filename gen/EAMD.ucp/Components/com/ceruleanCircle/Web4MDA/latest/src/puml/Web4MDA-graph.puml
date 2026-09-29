@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 67 modelled classes, 71 edges
+title Web4MDA-graph: 67 modelled classes, 86 edges
 class AttributeModel
 class ClassModel
 interface Component
@@ -88,20 +88,35 @@ UcpComponent <|-- M1Graph : <ClassModel>
 UcpComponent <|-- M1Layout : <FileModel>
 UcpComponent <|-- M1Sample : <ClassModel>
 UcpComponent <|-- M2AbstractAttribute : <AttributeModel>
+M2AbstractAttribute ..> M3Attribute : <<instanceOf>>
 M2TypescriptClass <|-- M2AbstractClass
+M2AbstractClass ..> M3Class : <<instanceOf>>
 M2AbstractRelationship <|-- M2AbstractCollection
+M2AbstractCollection ..> M3Relationship : <<instanceOf>>
 UcpComponent <|-- M2AbstractRelationship : <RelationshipModel>
+M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
 M2AbstractAttribute <|-- M2ES2020Attribute
+M2ES2020Attribute ..> M3Attribute : <<instanceOf>>
 UcpComponent <|-- M2ES2020Class : <ClassModel>
+M2ES2020Class ..> M3Class : <<instanceOf>>
 M2AbstractAttribute <|-- M2MermaidAttribute
+M2MermaidAttribute ..> M3Attribute : <<instanceOf>>
 M2ES2020Class <|-- M2MermaidClass
+M2MermaidClass ..> M3Class : <<instanceOf>>
 M2ES2020Class <|-- M2OoshClass
+M2OoshClass ..> M3Class : <<instanceOf>>
 M2AbstractAttribute <|-- M2PlantUmlAttribute
+M2PlantUmlAttribute ..> M3Attribute : <<instanceOf>>
 M2ES2020Class <|-- M2PlantUmlClass
+M2PlantUmlClass ..> M3Class : <<instanceOf>>
 M2ES2020Class <|-- M2ThinglishClass
+M2ThinglishClass ..> M3Class : <<instanceOf>>
 M2TypescriptClass <|-- M2ThinglishTypescriptClass
+M2ThinglishTypescriptClass ..> M3Class : <<instanceOf>>
 M2AbstractAttribute <|-- M2TypescriptAttribute
+M2TypescriptAttribute ..> M3Attribute : <<instanceOf>>
 M2ES2020Class <|-- M2TypescriptClass
+M2TypescriptClass ..> M3Class : <<instanceOf>>
 M3Element <|-- M3Attribute : <AttributeModel>
 M3Element <|-- M3Class : <ClassModel>
 UcpComponent <|-- M3Element : <M>

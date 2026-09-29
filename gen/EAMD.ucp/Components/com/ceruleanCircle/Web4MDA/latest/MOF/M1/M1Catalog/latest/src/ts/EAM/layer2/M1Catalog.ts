@@ -2500,6 +2500,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractAttribute called new M3Attribute()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: 'da99b138-dd91-4bdd-9a18-425fb89802ef',
+          name: 'instanceOf M3Attribute',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Attribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -2612,6 +2622,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '4bfbfec2-dd22-4bfd-a67e-22ebbd9fddc6',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -2685,6 +2705,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2AbstractRelationship',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractCollection called new M3Relationship()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '02f385a2-16c2-46d8-bee1-9988f0e17951',
+          name: 'instanceOf M3Relationship',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
         }),
@@ -2847,6 +2877,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractRelationship called new M3Relationship()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: 'c5b66915-d25b-4487-a93d-cb4729d32278',
+          name: 'instanceOf M3Relationship',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Relationship',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -2896,6 +2936,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2AbstractAttribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ES2020Attribute called new M3Attribute()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '1e6b8dff-68a6-41cb-a429-89b57deddb2d',
+          name: 'instanceOf M3Attribute',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
         }),
@@ -3690,6 +3740,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ES2020Class called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '2d80c112-d4b6-4a69-9924-30ee547b46e8',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -3740,6 +3800,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2AbstractAttribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidAttribute called new M3Attribute()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: 'd45a86cf-a70c-4d7d-aad4-f1310fcba79e',
+          name: 'instanceOf M3Attribute',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
         }),
@@ -3951,6 +4021,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2ES2020Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '5aac49a0-45ab-450d-bf92-4f676d4691cb',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
           multiplicity: '1',
           redefines: '',
         }),
@@ -4645,6 +4725,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2OoshClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '5272b092-d505-42a2-bf9d-43d86592283e',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -4695,6 +4785,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2AbstractAttribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlAttribute called new M3Attribute()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '628669fe-0093-40f5-965d-bfcdc956e0b1',
+          name: 'instanceOf M3Attribute',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
         }),
@@ -5127,6 +5227,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '3abe108a-2af4-423b-9244-7b630303aaff',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -5318,6 +5428,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ThinglishClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '0709795f-827d-44d0-b1be-6eca160b8285',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -5446,6 +5566,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           multiplicity: '1',
           redefines: '',
         }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ThinglishTypescriptClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: 'fe4e07f7-bedf-4aa8-bdd0-c4be74d0af6a',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
@@ -5498,6 +5628,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2AbstractAttribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptAttribute called new M3Attribute()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: 'e7dc64b5-c52f-4201-bf34-65ca86395cd6',
+          name: 'instanceOf M3Attribute',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
         }),
@@ -6019,6 +6159,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'generalization',
           source: '',
           target: 'M2ES2020Class',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptClass called new M3Class()) — spec/mof-self.md rule 2
+        new RelationshipModel().init({
+          uuid: '0cea36a4-0814-4d54-b966-8803fde44253',
+          name: 'instanceOf M3Class',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Class',
           multiplicity: '1',
           redefines: '',
         }),

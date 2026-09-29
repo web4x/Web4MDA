@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { ClassModel } from '../../../src/ClassModel.js';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
 import { RelationshipModel } from '../../../src/RelationshipModel.js';
@@ -66,7 +67,10 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     expect(puml).toContain('Interface <|-- Tree');
     expect(puml).toContain('Displayable <|.. UcpComponent');
     for (const c of graph.classes) expect(puml, c.name).toMatch(new RegExp(`^(interface|abstract class|class) ${c.name}(<[\\w, ]+>)?$`, 'm'));
-    for (const e of graph.edges) expect(puml, e.name).toContain(`${e.target.replace(/<.*>$/, '')} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
+    for (const e of graph.edges) {
+      const target = e.target.replace(/<.*>$/, '');
+      expect(puml, e.name).toContain(e.kind === 'instanceOf' ? `${e.source} ..> ${target} : <<instanceOf>>` : `${target} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
+    }
     expect(puml).not.toMatch(/<\|-- \w+<T>/);
   });
 
@@ -174,6 +178,41 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
 });
 
 /** Every class file under src/MOF, RECURSIVELY — the ground truth on disk (independent of the catalog), minus the ONE placed unit. */
+/**
+ * The INDEPENDENT oracle for spec rule 2: an M2 class is an instance of the M3 element that binds the SAME model type
+ * (M2X binds UcpComponent<XModel> along its superclass chain; the M3 element binds M3Element<XModel>). Read from
+ * typeArguments + generalizations — never from the instanceOf relationships it judges.
+ */
+class InstanceOfOracle {
+  private classes: ClassModel[] = [];
+  constructor() {}
+  init(catalog: M1Catalog): this {
+    this.classes = catalog.classes();
+    return this;
+  }
+  /** Every M2 class whose modelled instanceOf targets are not EXACTLY [its oracle M3 element] — the gate's ONE check. */
+  mismatches(catalog: M1Catalog): string[] {
+    return catalog
+      .classes()
+      .filter((c) => c.namespace === 'MOF.M2')
+      .filter((c) => JSON.stringify(c.relationships.filter((r) => r.kind === 'instanceOf').map((r) => r.target)) !== JSON.stringify([this.m3Of(c.name)]))
+      .map((c) => c.name);
+  }
+  m3Of(m2: string): string {
+    const model = this.bound(m2, 'UcpComponent');
+    const matches = this.classes.filter((c) => c.namespace === 'MOF.M3' && this.bound(c.name, 'M3Element') === model).map((c) => c.name);
+    if (matches.length !== 1) throw new Error(`oracle: ${m2} binds ${model}, matching M3 elements ${JSON.stringify(matches)}`);
+    return matches[0] ?? '';
+  }
+  private bound(name: string, base: string): string {
+    for (let c = this.classes.find((k) => k.name === name); c !== undefined; c = this.classes.find((k) => k.name === c?.superclass.replace(/<.*>$/, ''))) {
+      const args = c.typeArguments[base];
+      if (args?.[0] !== undefined) return args[0];
+    }
+    return '';
+  }
+}
+
 class MofOnDisk {
   constructor() {}
   init(): this {
@@ -216,7 +255,11 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
     expect(mof.edges.map((e) => `${e.source} ${e.kind} ${e.target.replace(/<.*>$/, '')}`).sort()).toEqual(expected);
     const source = mof.toSource();
     expect(source).toContain(`title Web4MDA-MOF: ${names.size} modelled classes, ${expected.length} edges`);
-    for (const e of mof.edges) expect(source, e.name).toContain(`${e.target.replace(/<.*>$/, '')} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
+    for (const e of mof.edges) {
+      const target = e.target.replace(/<.*>$/, '');
+      const line = e.kind === 'instanceOf' ? `${e.source} ..> ${target} : <<instanceOf>>` : `${target} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`;
+      expect(source, e.name).toContain(line);
+    }
   });
 
   it('the focused M2AbstractClass diagram is its superclass CHAIN to UcpComponent<ClassModel> — derived from the model, the binding shown', () => {
@@ -243,6 +286,38 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
       expect(svg, g.name).not.toContain('Welcome to PlantUML');
       for (const c of g.classes) expect(svg, `${g.name}: ${c.name}`).toContain(c.name);
     }
+  });
+
+  it('INC 4b — every M2 class is modelled instanceOf EXACTLY ONE M3 element (spec rule 2): 15 edges, each target agreeing with an INDEPENDENT oracle (the model type both bind)', () => {
+    const oracle = new InstanceOfOracle().init(catalog);
+    const m2 = catalog.classes().filter((c) => c.namespace === 'MOF.M2');
+    expect(m2.length).toBeGreaterThan(10);
+    expect(oracle.mismatches(catalog)).toEqual([]);
+    const edges = mof.edges.filter((e) => e.kind === 'instanceOf');
+    expect(edges).toHaveLength(m2.length); // derived: one per M2 class
+    expect(mof.toSource().split('\n').filter((l) => l.includes('..>') && l.endsWith(': <<instanceOf>>'))).toHaveLength(m2.length);
+  });
+
+  it('INC 4b is failable: a WRONG instanceOf target in the model is RED against the oracle (seed -> RED)', () => {
+    const oracle = new InstanceOfOracle().init(catalog);
+    const seeded = new (class extends M1Catalog {
+      override classes() {
+        const all = super.classes();
+        const rel = all.find((c) => c.name === 'M2MermaidClass')?.relationships.find((r) => r.kind === 'instanceOf');
+        if (rel !== undefined) rel.target = 'M3Attribute'; // the seed: a wrong M3 element
+        return all;
+      }
+    })().init();
+    expect(oracle.mismatches(seeded)).toEqual(['M2MermaidClass']);
+    const dropped = new (class extends M1Catalog {
+      override classes() {
+        const all = super.classes();
+        const c = all.find((k) => k.name === 'M2TypescriptAttribute');
+        if (c !== undefined) c.relationships = c.relationships.filter((r) => r.kind !== 'instanceOf'); // the seed: a MISSING instanceOf
+        return all;
+      }
+    })().init();
+    expect(oracle.mismatches(dropped)).toEqual(['M2TypescriptAttribute']);
   });
 
   it('is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED)', () => {
