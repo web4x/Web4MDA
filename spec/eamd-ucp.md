@@ -59,7 +59,8 @@ gen/EAMD.ucp/
    - That component's models (what its `defaultModel()` returns), and interfaces realised only by it → units inside that folder.
    - Interfaces and models shared by several components → units of the Package.
 7. **The root is found, not assumed.** Generation writes `<repository root>/gen/EAMD.ucp` (bootstrap rule 8: always relative to the repository, no absolute path literal in `src/`). Looking for an *external* EAMD.ucp in the OS shared directories is a **structural exemption** owned by exactly one class — and it is **deferred**.
-8. **No loose file under `src/MOF/`.** Only `M1/`, `M2/`, `M3/` sit there. Every other `src/**/*.ts` is a catalogued M1 class.
+8. **Import specifiers are derived from the layout.** Once classes sit in different folders, a generated file's import of another class is the RELATIVE path from the importing file's folder to the imported file — computed from the Folder tree (both breadcrumbs), never concatenated, never hand-written. (Hazard raised by oopExpert before increment 3; without it the generated JS stops executing.)
+9. **No loose file under `src/MOF/`.** Only `M1/`, `M2/`, `M3/` sit there. Every other `src/**/*.ts` is a catalogued M1 class.
 
 ## Acceptance criteria (all failable: seed → RED → revert → GREEN, on an isolated clone of the named sha)
 
@@ -69,7 +70,7 @@ gen/EAMD.ucp/
 - **AC4 — Version.** `Version.latest(component)` is idempotent: however often it is called, the component holds exactly one `latest`; every component in the GENERATED tree has exactly one (increment 3 calls it). A semver tag stays one segment.
 - **AC5 — the tree is the only writer's address.** Every generated file is written to its Folder's derived `path`. No generator concatenates `gen/<lang>` or any other layout string (a derived scan).
 - **AC6 — layout conformance.** The set of generated file locations equals the set derived from rules 4–6 for every catalogued class. The expectation is derived, never hand-listed. Report CHECKED/SKIPPED/TOTAL.
-- **AC7 — replaced, not doubled.** After `npm start` no flat `gen/{ts,js,thinglish.ts,thinglish.js,puml,svg,mmd,oosh,sample}` remains. The committed `gen/` equals pipeline output. `src/X.ts` still equals the generated TypeScript at its layout path.
+- **AC7 — replaced, not doubled.** After `npm start` no flat `gen/{ts,js,thinglish.ts,thinglish.js,puml,svg,mmd,oosh,sample}` remains. The committed `gen/` equals pipeline output. `src/X.ts` still equals the generated TypeScript at its layout path **modulo import specifiers** — both sides normalised to the imported NAME, because `src/` is flat and the layout is not (rule 8). Normalising must not hide a broken path, so a separate arm proves **every generated import resolves to an existing layout file** and the generated layout JS **executes** (seed a wrong specifier → RED).
 - **AC8 — nothing else broke.** Full suite green on an isolated clone. Cold `npm test` still green ([bootstrap.md](bootstrap.md) AC19).
 
 ## Increments (ranked by oopPO; one at a time)
