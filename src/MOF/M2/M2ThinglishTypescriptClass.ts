@@ -9,7 +9,7 @@ import { M3Class } from '../M3/M3Class.js';
  * M2 — the Thinglish.ts class concept (Tron): TypeScript written the Thinglish way. An interface is an
  * abstract class `extends Interface` (TypeScript interfaces do not survive the build); `implements X` stays
  * (typed) AND the static `implements` getter is there (runtime); one type per file, named by kind:
- * `gen/thinglish.ts/X.class.ts`, `gen/thinglish.ts/X.interface.ts`. Thinglish.ts compiles to Thinglish.js, so
+ * `X.class.ts`, `X.interface.ts` (in the layout's `thinglish.ts` Folders). Thinglish.ts compiles to Thinglish.js, so
  * it asks the .js dialect for its file naming. An instance of M3Class.
  */
 export class M2ThinglishTypescriptClass extends M2TypescriptClass {
@@ -34,8 +34,8 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
   }
 
   /** NodeNext resolves `./X.class.js` to `X.class.ts`: the specifier is the .js dialect's, verbatim. */
-  override importLine(i: ImportModel): string {
-    return this.js.importLine(i);
+  override importFileOf(i: ImportModel): string {
+    return this.js.importFileOf(i);
   }
 
   protected override defaults(): Init<ClassModel> {

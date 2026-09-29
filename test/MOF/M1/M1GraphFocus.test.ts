@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
 import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
+import { Generated } from '../../Generated.js';
 
-describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into gen/puml/Web4MDA-interfaces.puml', () => {
+describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml', () => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   const graph = M1Graph.interfacesOfWeb4MDA();
   const puml = graph.toSource();
 
@@ -51,15 +53,15 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
     for (const absent of ['Model', 'ItemModel', 'Web4MDAModel', 'Package', 'DefaultFile', 'DefaultFolder', 'M3Class', 'PlantUmlServer']) expect(puml).not.toContain(`class ${absent}\n`);
   });
 
-  it('the committed gen/puml/Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate', () => {
-    expect(readFileSync('gen/puml/Web4MDA-interfaces.puml', 'utf8')).toBe(puml);
-    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).toBe(new M1Graph().init().fromModel().toSource());
-    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).not.toBe(puml);
+  it('the committed layout puml Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate', () => {
+    expect(readFileSync(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'), 'utf8')).toBe(puml);
+    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).toBe(new M1Graph().init().fromModel().toSource());
+    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).not.toBe(puml);
   });
 
   it('the committed svg is a real rendering (skipped visibly without a PlantUML server)', async (ctx) => {
     if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
-    const svg = readFileSync('gen/svg/Web4MDA-interfaces.svg', 'utf8');
+    const svg = readFileSync(gen.packageFile('Web4MDA-interfaces.svg', 'src', 'svg'), 'utf8');
     expect(svg).toMatch(/^<svg /);
     expect(svg).not.toContain('Welcome to PlantUML');
     for (const c of graph.classes) expect(svg, c.name).toContain(c.name); // every node, derived from the graph
@@ -97,7 +99,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
   });
 
   it('is failable: committed-vs-model DRIFT is detected (seed -> RED)', () => {
-    const committed = readFileSync('gen/puml/Web4MDA-interfaces.puml', 'utf8');
+    const committed = readFileSync(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'), 'utf8');
     expect(committed).toBe(puml); // reproduce holds on the real committed file
     const drifted = committed.replace('class Web4MDA\n', 'class Web4MDA_DRIFT\n');
     expect(drifted).not.toBe(committed); // the seed changed something

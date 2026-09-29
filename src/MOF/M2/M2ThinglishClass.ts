@@ -10,7 +10,7 @@ import { M3Class } from '../M3/M3Class.js';
  * M2 — the Thinglish.js class concept (Tron, spec/thinglish.md): pure JavaScript in execution, extended by
  * CONVENTION. An interface is an abstract class that `extends Interface` — here its abstract members become
  * members that THROW; `implements` is the static getter every JS-family language renders. One type per
- * file, named by kind: `gen/thinglish.js/X.class.js`, `gen/thinglish.js/X.interface.js`. An instance of M3Class.
+ * file, named by kind: `X.class.js`, `X.interface.js` (in the layout's `thinglish.js` Folders). An instance of M3Class.
  */
 export class M2ThinglishClass extends M2ES2020Class {
   constructor() {
@@ -32,8 +32,8 @@ export class M2ThinglishClass extends M2ES2020Class {
   }
 
   /** Imports point at the kind-named files: `./X.interface.js` for an interface, `./X.class.js` for a class. */
-  override importLine(i: ImportModel): string {
-    return `import { ${i.name} } from '${i.from.replace(/\.js$/, i.isInterface ? '.interface.js' : '.class.js')}';`;
+  override importFileOf(i: ImportModel): string {
+    return `${i.declaredBy}.${i.isInterface ? 'interface' : 'class'}.js`;
   }
 
   /** An abstract member is rendered — as a member that throws: an interface is a shape, never an object. */

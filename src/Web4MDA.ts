@@ -90,9 +90,9 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];
   }
 
-  /** What every step together must have produced: one directory per language plus the realized sample. */
+  /** What every step together must have produced: the EAMD.ucp layout root (spec/eamd-ucp.md) — the flat per-language directories are gone. */
   get targets(): string[] {
-    return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];
+    return ['EAMD.ucp'];
   }
 
   /** `tsc -p tsconfig.json` — the former `build` script, as a method (`compile`, since `build` is the framework's model-builder). */

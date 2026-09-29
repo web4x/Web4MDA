@@ -4,6 +4,7 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { ImportModel } from '../../ImportModel.js';
 import type { M1Catalog } from '../M1/M1Catalog.js';
+import type { M1Layout } from '../M1/M1Layout.js';
 import { M1Class } from '../M1/M1Class.js';
 import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
@@ -20,6 +21,8 @@ import { M2ES2020Attribute } from './M2ES2020Attribute.js';
  * An instance of M3Class.
  */
 export class M2ES2020Class extends UcpComponent<ClassModel> {
+  private layout: M1Layout | undefined = undefined;
+
   constructor() {
     super();
   }
@@ -48,6 +51,26 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.extension;
   }
 
+  /** Renders INTO a layout (spec/eamd-ucp.md rule 8): import specifiers then walk the layout's Folders. */
+  within(layout: M1Layout): this {
+    this.layout = layout;
+    return this;
+  }
+
+  /** The file an import of `i` points at, in this language's naming — the runtime module of the declaring class. */
+  importFileOf(i: ImportModel): string {
+    return `${i.declaredBy}.js`;
+  }
+
+  /**
+   * The import specifier of `i` from class `c`: DERIVED, never stored (rule 8). Inside a layout it is the relative
+   * walk between the two classes' Folders; without one it is the sibling form of the flat `src/`.
+   */
+  specifier(c: ClassModel, i: ImportModel): string {
+    const file = this.importFileOf(i);
+    return this.layout === undefined ? `./${file}` : this.layout.specifier(c.name, i.declaredBy, this.directory, file);
+  }
+
   /** Creates an M1 class (an instance of this metaclass) from its model. */
   create(classModel: ClassModel): M1Class {
     const m1 = new ClassModel().init({
@@ -67,7 +90,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
    * Files derived from an M1 class beyond its source (e.g. an SVG rendering), written under `root`.
    * Plain code languages derive nothing.
    */
-  async derived(_m1: M1Class, _root: string): Promise<string[]> {
+  async derived(_m1: M1Class, _layout: M1Layout): Promise<string[]> {
     return [];
   }
 
@@ -106,12 +129,12 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   protected importLines(c: ClassModel): string[] {
-    return c.imports.filter((i) => !i.isTypeOnly).map((i) => this.importLine(i));
+    return c.imports.filter((i) => !i.isTypeOnly).map((i) => this.importLine(i, c));
   }
 
-  /** `import { X } from './X.js';` — a dialect that files kinds apart rewrites the specifier. */
-  importLine(i: ImportModel): string {
-    return `import { ${i.name} } from '${i.from}';`;
+  /** `import { X } from '<specifier>';` — the specifier is derived (rule 8); a dialect only renames the file. */
+  importLine(i: ImportModel, c: ClassModel): string {
+    return `import { ${i.name} } from '${this.specifier(c, i)}';`;
   }
 
   /** The containment ENDS of a class — the relationships that are members (parent, children); hierarchy relationships are not. */

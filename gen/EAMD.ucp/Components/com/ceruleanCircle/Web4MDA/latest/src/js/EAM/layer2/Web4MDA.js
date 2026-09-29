@@ -1,0 +1,118 @@
+import { DefaultFile } from '../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
+import { NodeShell } from './NodeShell.js';
+import { NpmPackage } from '../../../../NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js';
+import { UcpComponent } from './UcpComponent.js';
+import { Web4MDAModel } from '../layer3/Web4MDAModel.js';
+
+export class Web4MDA extends UcpComponent {
+  static running = undefined;
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [Web4MDAModel] };
+  }
+
+  describe() {
+    if (!this.isInitialized) return 'Web4MDA (uninitialized)';
+    return `${this.name} v${this.model.version ?? ''}`;
+  }
+
+  sample() {
+    const folder = new DefaultFolder().init({
+      uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',
+      name: 'sample',
+    });
+    return folder.add(
+      new DefaultFile().init({
+        uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',
+        name: 'readme.md',
+      }),
+    );
+  }
+
+  get isNode() {
+    return globalThis.process?.versions?.node !== undefined;
+  }
+
+  shell() {
+    return this.isNode ? new NodeShell().init() : undefined;
+  }
+
+  async install() {
+    const shell = this.shell();
+    return shell === undefined ? false : await shell.install();
+  }
+
+  async generate(root = 'gen') {
+    const shell = this.shell();
+    if (shell === undefined) return [];
+    const written = [];
+    for (const step of this.steps) {
+      const status = await shell.run(`npx tsx ${step}`);
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+    }
+    for (const target of this.targets) if (await shell.exists(`${root}/${target}`)) written.push(`${root}/${target}`);
+    return written;
+  }
+
+  get steps() {
+    return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];
+  }
+
+  get targets() {
+    return ['EAMD.ucp'];
+  }
+
+  async compile() {
+    return this.command('tsc -p tsconfig.json');
+  }
+
+  async typecheck() {
+    return this.command('tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json');
+  }
+
+  async test(files = []) {
+    return this.command(['npx vitest run', ...files].join(' '));
+  }
+
+  async verify(files = []) {
+    const status = await this.test(files);
+    const node = globalThis.process;
+    if (node !== undefined) node.exitCode = status;
+    return status === 0;
+  }
+
+  async clean() {
+    return this.command('rm -rf dist gen');
+  }
+
+  async command(command) {
+    const shell = this.shell();
+    return shell === undefined ? 1 : await shell.run(command);
+  }
+
+  npmPackage() {
+    return NpmPackage.of();
+  }
+
+  async main() {
+    if (this.isNode) console.log(await this.npmPackage().write());
+    if (!(await this.install())) return false;
+    const written = await this.generate();
+    console.log(this.describe());
+    console.log(`${written.length} generated targets`);
+    return written.length === this.targets.length;
+  }
+
+  static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
+    if (!super.start(argv, entry)) return false;
+    const mda = new Web4MDA().init();
+    Web4MDA.running = argv[2] === 'test' ? mda.verify(argv.slice(3)) : mda.main();
+    return true;
+  }
+}
+
+Web4MDA.start();

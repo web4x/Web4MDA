@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, wr
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { PlantUmlServer } from '../src/PlantUmlServer.js';
+import { Generated } from './Generated.js';
 
 /**
  * The REAL generation pipeline as a child process — bare `npm start`, the ONE verb (the chain lives in `Web4MDA.generate()`, not package.json) —
@@ -71,12 +72,13 @@ class Scratch {
 }
 
 describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty', async () => {
     const pipeline = new Pipeline().init(process.cwd());
     const svgReachable = await new PlantUmlServer().init().isReachable();
     const printed = pipeline.run();
     const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
-    const expected = committed.filter((f) => svgReachable || !f.startsWith('gen/svg/'));
+    const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
     const notProduced = expected.filter((f) => !printed.includes(f));
     expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
     const notCommitted = printed.filter((f) => !committed.includes(f));
@@ -86,13 +88,13 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     expect(printed.length).toBeGreaterThan(200);
   }, 60000);
 
-  it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers gen/ts → RED', () => {
+  it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
     const scratch = new Scratch().init();
     try {
       scratch.edit('src/MOF/M1/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
       const printed = new Pipeline().init(scratch.root).run();
-      expect(printed.some((p) => p.startsWith('gen/ts/'))).toBe(false);
-      expect(printed).toContain('gen/puml/Web4MDA-graph.puml'); // later steps still run: the loss is silent without the coverage check
+      expect(printed.some((p) => p.includes('/src/ts/'))).toBe(false);
+      expect(printed).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // later steps still run: the loss is silent without the coverage check
     } finally {
       scratch.drop();
     }
@@ -104,8 +106,8 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
       scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
-      expect(printed).not.toContain('gen/puml/Web4MDA-interfaces.puml');
-      expect(pipeline.files()).toContain('gen/puml/Web4MDA-interfaces.puml'); // committed but now orphaned
+      expect(printed).not.toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'));
+      expect(pipeline.files()).toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml')); // committed but now orphaned
     } finally {
       scratch.drop();
     }
@@ -114,12 +116,12 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('gen/ts/Web4MDA.ts', /export class Web4MDA/, '// STALE\nexport class Web4MDA');
+      scratch.edit(gen.classFile('Web4MDA', 'ts', 'Web4MDA.ts'), /export class Web4MDA/, '// STALE\nexport class Web4MDA');
       const pipeline = new Pipeline().init(scratch.root);
       const before = pipeline.fingerprint();
       pipeline.run();
       expect(pipeline.fingerprint()).not.toBe(before);
-      expect(readFileSync(`${scratch.root}/gen/ts/Web4MDA.ts`, 'utf8')).not.toContain('// STALE');
+      expect(readFileSync(`${scratch.root}/${gen.classFile('Web4MDA', 'ts', 'Web4MDA.ts')}`, 'utf8')).not.toContain('// STALE');
     } finally {
       scratch.drop();
     }
@@ -128,11 +130,11 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('src/MOF/M1/M1Graph.ts', "const puml = `${root}/puml/${this.name}.puml`;", "const puml = `${root}/puml/${this.name}.wrong.puml`;");
+      scratch.edit('src/MOF/M1/M1Graph.ts', "const puml = `${pumlDir}/${this.name}.puml`;", "const puml = `${pumlDir}/${this.name}.wrong.puml`;");
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
-      expect(printed).toContain('gen/puml/Web4MDA-graph.wrong.puml');
-      expect(printed).not.toContain('gen/puml/Web4MDA-graph.puml');
+      expect(printed).toContain(gen.packageFile('Web4MDA-graph.wrong.puml', 'src', 'puml'));
+      expect(printed).not.toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
     } finally {
       scratch.drop();
     }

@@ -4,13 +4,15 @@ import { DefaultFile } from '../src/DefaultFile.js';
 import { DefaultFolder } from '../src/DefaultFolder.js';
 import { M1Sample } from '../src/MOF/M1/M1Sample.js';
 import { Web4MDA } from '../src/Web4MDA.js';
+import { Generated } from './Generated.js';
 
 /**
  * The M0 sample gate (oopTester): Web4MDA.sample() builds a DefaultFolder with a readme.md DefaultFile in its children
  * (a file, like any subfolder would be — a Folder is a Container<File>), rendered by M1Sample
- * into gen/puml/Web4MDA-sample.puml. Model/render-derived, source-independent; each arm failable.
+ * into the Package src/puml/Web4MDA-sample.puml (EAMD.ucp layout). Model/render-derived, source-independent; each arm failable.
  */
 describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model', () => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   const rendered = new M1Sample().init().fromModel().toSource();
 
   it('Web4MDA.sample() is a DefaultFolder named sample with ONE child: a plain readme.md DefaultFile (not a subfolder)', () => {
@@ -33,8 +35,8 @@ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile i
     expect(rendered).toContain(': children');
   });
 
-  it('the committed gen/puml/Web4MDA-sample.puml IS what the model renders (reproduce)', () => {
-    expect(readFileSync('gen/puml/Web4MDA-sample.puml', 'utf8')).toBe(rendered);
+  it('the committed layout puml Web4MDA-sample.puml IS what the model renders (reproduce)', () => {
+    expect(readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8')).toBe(rendered);
   });
 
   it('is failable: a sample folder with the readme.md child dropped renders WITHOUT it (seed -> RED)', () => {
@@ -49,7 +51,7 @@ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile i
   });
 
   it('is failable: committed-vs-rendered DRIFT is detected (seed -> RED)', () => {
-    const committed = readFileSync('gen/puml/Web4MDA-sample.puml', 'utf8');
+    const committed = readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8');
     expect(committed).toBe(rendered); // reproduce holds on the real committed file
     const drifted = committed.replace('readme.md : DefaultFile', 'TAMPERED : DefaultFile');
     expect(drifted).not.toBe(committed); // the seed changed something

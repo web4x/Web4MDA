@@ -3,6 +3,7 @@ import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import type { Init } from '../../Model.js';
 import { M1Class } from '../M1/M1Class.js';
+import type { M1Layout } from '../M1/M1Layout.js';
 import { MethodModel } from '../../MethodModel.js';
 import { RelationshipModel } from '../../RelationshipModel.js';
 import { TypedModel } from '../../TypedModel.js';
@@ -71,9 +72,9 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return lines.join('\n') + '\n';
   }
 
-  /** The SVG rendering of an M1 class, next to its `.puml`: `<root>/svg/<Name>.svg`. */
-  override async derived(m1: M1Class, root: string): Promise<string[]> {
-    const dir = `${root}/svg`;
+  /** The SVG rendering of an M1 class, in its layout Folder for `svg` (spec/eamd-ucp.md AC5 — the tree is the address). */
+  override async derived(m1: M1Class, layout: M1Layout): Promise<string[]> {
+    const dir = layout.classFolder(m1.name, 'svg').path;
     mkdirSync(dir, { recursive: true });
     const path = `${dir}/${m1.name}.svg`;
     writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));

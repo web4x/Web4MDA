@@ -14,7 +14,7 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
  * of `src/` (Tron: parsing source to draw the graph inverts MDA; the model is the truth, source is its output).
  * Whatever the model does not describe is not in the graph — that is a measurement of the model's completeness,
  * not a gap to paper over with a parser (spec/mof.md, "B — the self-describing MDA").
- * `gen/puml/Web4MDA-graph.puml` + `gen/svg/Web4MDA-graph.svg` — its own name, because `Web4MDA.puml` is the class
+ * `Web4MDA-graph.puml` + `Web4MDA-graph.svg` in the Package's `latest/src/puml|svg` — its own name, because `Web4MDA.puml` is the class
  * diagram of the class Web4MDA that the catalog writes. Scope: generalization + realization; containment is not drawn.
  */
 export class M1Graph extends UcpComponent<ClassModel> {
@@ -75,18 +75,24 @@ export class M1Graph extends UcpComponent<ClassModel> {
     return M2PlantUmlClass.create().graphSource(this.name, this.classes, this.edges);
   }
 
-  /** Writes `<root>/puml/<name>.puml` and, when a PlantUML server is reachable, `<root>/svg/<name>.svg`; returns the paths. */
+  /**
+   * Writes the package diagram into the Package's own `latest/src/puml` (and, when a PlantUML server is reachable,
+   * `latest/src/svg`) of the EAMD.ucp layout — a package-level view, not a class unit, so it has no layer (AC5).
+   */
   async generate(root = 'gen'): Promise<string[]> {
-    mkdirSync(`${root}/puml`, { recursive: true });
-    const puml = `${root}/puml/${this.name}.puml`;
+    const layout = new M1Catalog().init().layout(root);
+    const pumlDir = layout.packageFolder('src', 'puml').path;
+    mkdirSync(pumlDir, { recursive: true });
+    const puml = `${pumlDir}/${this.name}.puml`;
     writeFileSync(puml, this.toSource());
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
       console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
       return [puml];
     }
-    mkdirSync(`${root}/svg`, { recursive: true });
-    const svg = `${root}/svg/${this.name}.svg`;
+    const svgDir = layout.packageFolder('src', 'svg').path;
+    mkdirSync(svgDir, { recursive: true });
+    const svg = `${svgDir}/${this.name}.svg`;
     writeFileSync(svg, await server.svg(this.toSource()));
     return [puml, svg];
   }

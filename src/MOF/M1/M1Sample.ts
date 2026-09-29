@@ -14,8 +14,8 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
 /**
  * M1Sample — the M0 sample of this repository: the DefaultFolder + readme.md DefaultFile (a child, like any subfolder would be) that `Web4MDA.sample()` creates, walked
  * along the MODEL's containment ends (`M1Catalog` relationships of kind `contains`) into units + links, rendered
- * by the PlantUML language as an OBJECT diagram (`gen/puml/Web4MDA-sample.puml` + svg) and realized on disk
- * (`gen/sample/readme.md`). Model-driven: which fields are containment comes from the catalog, never from a guess.
+ * by the PlantUML language as an OBJECT diagram (`Web4MDA-sample.puml` + svg in the Package's `latest/src/puml|svg`)
+ * and realized on disk under the Package's `latest/test/sample/` (EAMD.ucp layout). Model-driven: which fields are containment comes from the catalog, never from a guess.
  */
 export class M1Sample extends UcpComponent<ClassModel> {
   private root: UcpComponent | undefined = undefined;
@@ -75,25 +75,30 @@ export class M1Sample extends UcpComponent<ClassModel> {
 
   /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
   async generate(root = 'gen'): Promise<string[]> {
+    const layout = new M1Catalog().init().layout(root);
     const written: string[] = [];
-    mkdirSync(`${root}/puml`, { recursive: true });
-    const puml = `${root}/puml/${this.name}.puml`;
+    const pumlDir = layout.packageFolder('src', 'puml').path;
+    mkdirSync(pumlDir, { recursive: true });
+    const puml = `${pumlDir}/${this.name}.puml`;
     writeFileSync(puml, this.toSource());
     written.push(puml);
+    // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
+    const base = layout.packageFolder('test').path;
     for (const u of this.units) {
       if (!(u instanceof UcpComponent)) continue;
       if (this.declaresFile(u)) {
-        writeFileSync(`${root}/${u.path}`, this.markdownOf(u));
-        written.push(`${root}/${u.path}`);
-      } else if (this.declaresFolder(u)) mkdirSync(`${root}/${u.path}`, { recursive: true });
+        writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
+        written.push(`${base}/${u.path}`);
+      } else if (this.declaresFolder(u)) mkdirSync(`${base}/${u.path}`, { recursive: true });
     }
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
       console.log(`M1Sample: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
       return written;
     }
-    mkdirSync(`${root}/svg`, { recursive: true });
-    const svg = `${root}/svg/${this.name}.svg`;
+    const svgDir = layout.packageFolder('src', 'svg').path;
+    mkdirSync(svgDir, { recursive: true });
+    const svg = `${svgDir}/${this.name}.svg`;
     writeFileSync(svg, await server.svg(this.toSource()));
     written.push(svg);
     return written;

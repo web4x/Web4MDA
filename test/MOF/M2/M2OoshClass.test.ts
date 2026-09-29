@@ -46,7 +46,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
       name: 'greeter',
       level: 'M1',
       language: 'OOSH',
-      imports: [new ImportModel().init({ name: 'line', from: 'line' })],
+      imports: [new ImportModel().init({ name: 'line', declaredBy: 'line' })],
       methods: [
         new MethodModel().init({
           name: 'hello',
@@ -72,7 +72,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   it('READS an OOSH script into a ClassModel: methods, params (<req>/<?opt>), private., source=import', () => {
     const c = M2OoshClass.create().parse('greeter', FIXTURE);
     expect(c.name).toBe('greeter');
-    expect(c.imports.map((i) => i.from)).toEqual(['line', 'oo']);
+    expect(c.imports.map((i) => i.declaredBy)).toEqual(['line', 'oo']);
     expect(c.methods.map((m) => m.name)).toEqual(['hello', 'secret', 'workspace.set.completion.path']);
     const hello = c.methods.find((m) => m.name === 'hello');
     expect(hello?.description).toBe('greets a name');
@@ -141,7 +141,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     const model2 = lang.parse('greeter', lang.create(model).toSource());
     expect(model2).toEqual(model); // full identity (option C: deterministic member uuids)
     // the conventions the unit exercises are recovered:
-    expect(model.imports.map((i) => i.from)).toEqual(['line', 'oo']);
+    expect(model.imports.map((i) => i.declaredBy)).toEqual(['line', 'oo']);
     expect(model.methods.map((m) => m.name)).toEqual(['hello', 'hello.loud', 'secret', 'workspace.set.completion.path']);
     const hello = model.methods.find((m) => m.name === 'hello');
     expect(hello?.parameters.map((p) => [p.name, p.isOptional, p.defaultValue])).toEqual([

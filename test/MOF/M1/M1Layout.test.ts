@@ -1,0 +1,172 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { Interface } from '../../../src/Interface.js';
+import { Model } from '../../../src/Model.js';
+import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+import { M1Layout } from '../../../src/MOF/M1/M1Layout.js';
+import { UcpComponent } from '../../../src/UcpComponent.js';
+import { View } from '../../../src/View.js';
+import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+
+type Ctor = (abstract new () => object) & { implements?: Array<typeof Interface>; typeArguments?: Record<string, Array<abstract new () => object>> };
+
+/**
+ * The AC6 ORACLE — where each class MUST be, derived from rules 4–6 by a DIFFERENT method than M1Layout: M1Layout
+ * reads the catalog's DATA (generalizations, typeArguments), this reads the loaded CLASSES (prototype chains,
+ * `static implements`, `typeArguments`). Two independent derivations must agree; neither grades itself.
+ */
+class LayoutOracle {
+  private ctors: Map<string, Ctor> = new Map();
+  constructor() {}
+  async init(names: string[]): Promise<this> {
+    for (const n of names) {
+      const ctor = ((await import(pathToFileURL(`src/${n}.ts`).href)) as Record<string, Ctor | undefined>)[n];
+      if (ctor === undefined) throw new Error(`LayoutOracle: src/${n}.ts exports no ${n}`);
+      this.ctors.set(n, ctor);
+    }
+    return this;
+  }
+  private is(n: string, ancestor: Ctor): boolean {
+    const c = this.ctors.get(n);
+    return c !== undefined && c !== ancestor && c.prototype instanceof ancestor;
+  }
+  private implementsOf(n: string): Array<typeof Interface> {
+    const all: Array<typeof Interface> = [];
+    for (let c: Ctor | undefined = this.ctors.get(n); c !== undefined && c !== Object; c = Object.getPrototypeOf(c) as Ctor | undefined) {
+      if (Object.prototype.hasOwnProperty.call(c, 'implements')) all.push(...(c.implements ?? []));
+      if (Object.getPrototypeOf(c) === Function.prototype) break;
+    }
+    return all;
+  }
+  layer(n: string): string {
+    if (this.is(n, Interface) || this.is(n, Model) || n === 'Model') return 'layer3';
+    if (this.implementsOf(n).includes(View)) return 'layer5';
+    return 'layer2';
+  }
+  owner(n: string): string {
+    if (n === 'Web4MDA') return 'Web4MDA';
+    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.is(k, UcpComponent as unknown as Ctor));
+    if (components.includes(n)) return n;
+    const binders = components.filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
+    if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+    const realisers = [...this.ctors.keys()].filter((k) => Object.prototype.hasOwnProperty.call(this.ctors.get(k), 'implements') && (this.ctors.get(k)?.implements ?? []).some((i) => i.name === n));
+    if (this.is(n, Interface) && realisers.length === 1 && realisers[0] !== undefined && components.includes(realisers[0])) return realisers[0];
+    return 'Web4MDA';
+  }
+  files(n: string, isInterface: boolean): string[] {
+    const base = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest';
+    const owner = this.owner(n);
+    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? '' : `${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
+    const kind = isInterface ? 'interface' : 'class';
+    return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`)];
+  }
+}
+
+/** Every file under a directory, recursively. */
+class Tree {
+  private paths: string[] = [];
+  constructor() {}
+  init(dir: string): this {
+    const walk = (d: string): void => {
+      for (const e of readdirSync(d, { withFileTypes: true })) (e.isDirectory() ? walk : (p: string) => this.paths.push(p))(`${d}/${e.name}`);
+    };
+    if (existsSync(dir)) walk(dir);
+    return this;
+  }
+  get files(): string[] {
+    return [...this.paths].sort();
+  }
+}
+
+/** Every relative import specifier of a generated module, and whether it resolves to an existing layout file. */
+class Imports {
+  constructor() {}
+  unresolved(file: string, text: string): string[] {
+    const out: string[] = [];
+    for (const m of text.matchAll(/from '(\.{1,2}\/[^']+)'/g)) {
+      const spec = m[1] ?? '';
+      const target = join(dirname(file), spec);
+      const tsTwin = target.replace(/\.js$/, '.ts'); // a TS module imports its sibling by the RUNTIME name (.js)
+      if (!existsSync(target) && !existsSync(tsTwin)) out.push(`${file}: ${spec}`);
+    }
+    return out;
+  }
+}
+
+describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8)', () => {
+  const catalog = new M1Catalog().init();
+  const classes = catalog.classes();
+  const generated = new Tree().init('gen/EAMD.ucp').files;
+  const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
+
+  it('M1Layout has the radical-OOP shape', () => {
+    expect(new RadicalOopGate().init().check(M1Layout)).toEqual([]);
+  });
+
+  it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
+    const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
+    const expected = classes.flatMap((c) => oracle.files(c.name, c.isInterface)).sort();
+    const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
+    const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
+    expect(classFiles).toEqual(expected);
+    const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
+    expect(report).toEqual({ CHECKED: classes.length * 7, SKIPPED: skipped.length, TOTAL: classes.length * 7 + skipped.length });
+    expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
+  });
+
+  it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
+    const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
+    const expected = new Set(classes.flatMap((c) => oracle.files(c.name, c.isInterface)));
+    const right = oracle.files('NpmPackageModel', false)[0] ?? '';
+    expect(expected.has(right)).toBe(true);
+    expect(expected.has(right.replace('/layer3/', '/layer2/'))).toBe(false); // wrong layer
+    expect(expected.has(right.replace('/NpmPackage/latest/', '/'))).toBe(false); // hoisted out of its component
+  });
+
+  it('AC7 — replaced, not doubled: gen/ holds ONLY EAMD.ucp; no flat ts/js/thinglish/puml/svg/mmd/oosh/sample remains', () => {
+    expect(readdirSync('gen')).toEqual(['EAMD.ucp']);
+    expect(readdirSync('gen/EAMD.ucp').sort()).toEqual(['Components', 'Scenarios'].filter((d) => existsSync(`gen/EAMD.ucp/${d}`)));
+  });
+
+  it('AC7 / rule 8 — every generated import RESOLVES to an existing layout file', () => {
+    expect(modules.length).toBe(classes.length * 4);
+    const broken = modules.flatMap((f) => new Imports().unresolved(f, readFileSync(f, 'utf8')));
+    expect(broken).toEqual([]);
+    expect(modules.some((f) => /from '\.\.\//.test(readFileSync(f, 'utf8')))).toBe(true); // cross-folder imports exist and were checked
+  });
+
+  it('AC7 / rule 8 is failable: a seeded WRONG specifier is reported unresolved — RED', () => {
+    const file = modules.find((f) => f.endsWith('/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js')) ?? '';
+    const text = readFileSync(file, 'utf8');
+    const seeded = text.replace(/from '(\.\.\/[^']*)UcpComponent\.js'/, "from '$1Nowhere.js'");
+    expect(seeded).not.toBe(text);
+    expect(new Imports().unresolved(file, seeded)).toHaveLength(1);
+  });
+
+  it('AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class', async () => {
+    const js = modules.filter((f) => /\/src\/(js|thinglish\.js)\//.test(f));
+    expect(js.length).toBe(classes.length * 2);
+    for (const f of js) {
+      const name = (f.split('/').pop() ?? '').replace(/(\.class|\.interface)?\.js$/, '');
+      const module = (await import(pathToFileURL(f).href)) as Record<string, unknown>;
+      expect(typeof module[name], f).toBe('function');
+    }
+  }, 60000);
+
+  it('AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file)', () => {
+    const flat = /(['`])gen\/(ts|js|thinglish|puml|svg|mmd|oosh|sample)\b|\$\{root\}\/(ts|js|thinglish|puml|svg|mmd|oosh|sample)\b|\$\{root\}\/\$\{language/;
+    const src = new Tree().init('src').files.filter((f) => f.endsWith('.ts'));
+    expect(src.length).toBeGreaterThan(40);
+    expect(src.filter((f) => flat.test(readFileSync(f, 'utf8')))).toEqual([]);
+    expect(flat.test('mkdirSync(`${root}/puml`)')).toBe(true); // failable: the pre-inc-3 writer shape is SEEN
+  });
+
+  it('rule 8 — ImportModel carries a CLASS reference, never a stored path: no catalogued import has a path-like declaredBy', () => {
+    const imports = classes.flatMap((c) => c.imports.map((i) => `${c.name}: ${i.declaredBy}`));
+    expect(imports.length).toBeGreaterThan(80);
+    expect(imports.filter((i) => /[/.]/.test(i.split(': ')[1] ?? ''))).toEqual([]);
+    expect(Object.keys(new M1Layout().init())).not.toContain('from');
+  });
+});

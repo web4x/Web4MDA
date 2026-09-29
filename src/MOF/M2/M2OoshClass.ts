@@ -8,11 +8,12 @@ import { MethodModel } from '../../MethodModel.js';
 import { ParameterModel } from '../../ParameterModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
+import { M1Catalog } from '../M1/M1Catalog.js';
 
 /**
  * M2 — the OOSH class concept (Tron, spec/oosh-mda.md): OOSH (pseudo-OOP Bash) as a Web4MDA generation
  * TARGET. The OOSH language reads AND writes itself — `sourceOf(model)` renders a ClassModel as an OOSH
- * script (into `gen/oosh/`, extensionless), and `parse(name, source)` reads a hand-written OOSH script back
+ * script (into the Package's layout Folder for `oosh`, extensionless), and `parse(name, source)` reads a hand-written OOSH script back
  * into a ClassModel (the c2 interface: each `name.verb() # <params> # desc` method, `<req>`/`<?opt>`/
  * `<name:default>` parameters, `source` lines as imports; bodies captured verbatim). `generate(...)` drives
  * the round trip TOP-DOWN M3 → M2 → M1. object.verb = no `--flag`; `source` = extends + import; return =
@@ -43,7 +44,7 @@ export class M2OoshClass extends M2ES2020Class {
   override sourceOf(c: ClassModel): string {
     const lines: string[] = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
     if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word
-    const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.from)];
+    const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.declaredBy)];
     if (sources.length > 0) {
       lines.push('');
       for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
@@ -111,13 +112,13 @@ export class M2OoshClass extends M2ES2020Class {
   }
 
   /**
-   * Parse each named OOSH script under `sourceDir` and regenerate it into `<root>/oosh/<name>`, TOP-DOWN
+   * Parse each named OOSH script under `sourceDir` and regenerate it into the Package's layout Folder for `oosh`, TOP-DOWN
    * through M3 → M2 → M1 (Tron): `M3Class` makes the M2 target, the M2 target makes the M1 class, M1 saves.
    * Returns the written paths.
    */
   generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
-    mkdirSync(`${root}/oosh`, { recursive: true });
+    const layout = new M1Catalog().init().layout(root);
     const written: string[] = [];
     for (const name of names) {
       const path = `${sourceDir}/${name}`;
@@ -129,7 +130,9 @@ export class M2OoshClass extends M2ES2020Class {
       }
       const model = this.parseFile(path);
       const m2 = new M3Class().init().instantiate(M2OoshClass); // M3 → M2 (top-down)
-      written.push(m2.create(model).save(`${root}/oosh`)); // M2 → M1 → disk
+      const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
+      mkdirSync(dir, { recursive: true });
+      written.push(m2.create(model).save(dir)); // M2 → M1 → disk
     }
     return written;
   }
@@ -138,7 +141,7 @@ export class M2OoshClass extends M2ES2020Class {
     return new ImportModel().init({
       uuid: this.memberUuid(classUuid, target), // deterministic (option C): imports round-trip WITH identity, no crypto.randomUUID
       name: target,
-      from: target,
+      declaredBy: target,
     });
   }
 

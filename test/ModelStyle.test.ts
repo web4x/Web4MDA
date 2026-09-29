@@ -50,8 +50,8 @@ class StyleRule {
 describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central', () => {
   const rule = new StyleRule();
 
-  it('AC5 — style enforced: no attribute-assignment construction anywhere in src/ or gen/ts (seed → RED)', () => {
-    for (const f of [...new Sources().init('src').files, ...new Sources().init('gen/ts').files]) expect(rule.violations(readFileSync(f, 'utf8')), f).toEqual([]);
+  it('AC5 — style enforced: no attribute-assignment construction anywhere in src/ or the generated TypeScript of the EAMD.ucp layout (seed → RED)', () => {
+    for (const f of [...new Sources().init('src').files, ...new Sources().init('gen/EAMD.ucp').files.filter((f) => f.includes('/src/ts/'))]) expect(rule.violations(readFileSync(f, 'utf8')), f).toEqual([]);
     expect(rule.violations("const c = new ClassModel();\nc.name = 'x';\nc.level = 'M1';\n")).toHaveLength(1);
     expect(rule.violations('const m1 = new ClassModel();\nObject.assign(m1, classModel);\n')).toHaveLength(1);
   });

@@ -8,8 +8,10 @@ import { M1Sample } from '../../../src/MOF/M1/M1Sample.js';
 import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 import { Web4MDA } from '../../../src/Web4MDA.js';
+import { Generated } from '../../Generated.js';
 
 describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units', () => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   const sample = new M1Sample().init().fromModel();
   const puml = sample.toSource();
 
@@ -46,13 +48,13 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
   });
 
   it('the committed artifacts ARE what the sample renders: puml, the md file on disk, and a real svg (visible skip)', async (ctx) => {
-    expect(readFileSync('gen/puml/Web4MDA-sample.puml', 'utf8')).toBe(puml);
-    const md = readFileSync('gen/sample/readme.md', 'utf8');
+    expect(readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8')).toBe(puml);
+    const md = readFileSync(gen.packageFile('readme.md', 'test', 'sample'), 'utf8');
     expect(md).toBe(sample.markdownOf(new Web4MDA().init().sample().children[0] as DefaultFile));
     expect(md).toMatch(/^# readme\.md\n/);
     expect(md).toContain('- uuid: c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04');
     if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
-    const svg = readFileSync('gen/svg/Web4MDA-sample.svg', 'utf8');
+    const svg = readFileSync(gen.packageFile('Web4MDA-sample.svg', 'src', 'svg'), 'utf8');
     expect(svg).toMatch(/^<svg /);
     expect(svg).toContain('readme.md');
     expect(svg).not.toContain('Welcome to PlantUML');

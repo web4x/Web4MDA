@@ -88,7 +88,7 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   /** TypeScript keeps every import; a type-only one is written `import type { X } from './X.js';`. */
   protected override importLines(c: ClassModel): string[] {
-    return c.imports.map((i) => (i.isTypeOnly ? this.importLine(i).replace(/^import \{/, 'import type {') : this.importLine(i)));
+    return c.imports.map((i) => (i.isTypeOnly ? this.importLine(i, c).replace(/^import \{/, 'import type {') : this.importLine(i, c)));
   }
 
   /** The type aliases a class owns, before its header: `export type Json<M> = …;` — TypeScript only (erased at build). */

@@ -46,20 +46,38 @@ class StoredPathValues {
   get total(): number {
     return this.checked + this.allowed.length;
   }
+  /**
+   * Walks the unit data NESTED (eamd-ucp rule 8, 2d04bcb): a top-level-only scan let 91 stored `ImportModel.from`
+   * paths through, because they sat inside `imports[]`. Every string leaf is classified under its full key path.
+   */
   violations(): string[] {
+    const leaves = (key: string, value: unknown): Array<[string, string]> => {
+      if (typeof value === 'string') return [[key, value]];
+      if (Array.isArray(value)) return value.flatMap((v, i) => leaves(`${key}[${i}]`, v));
+      if (value !== null && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => leaves(key === '' ? k : `${key}.${k}`, v));
+      return [];
+    };
     return this.units.flatMap((u) =>
-      Object.entries(u.json).flatMap(([key, value]) => {
-        if (typeof value !== 'string') return [];
+      leaves('', u.json).flatMap(([key, value]) => {
         if (!value.includes('/')) {
           this.checked += 1;
           return [];
         }
-        if (/^https?:\/\//.test(value)) {
-          this.allowed.push(`${u.owner}.${key} = ${value} [url]`);
+        if (/^https?:\/\/[^/\s]+/.test(value)) {
+          this.allowed.push(`${u.owner}.${key} = ${value} [url]`); // a URL must NAME A HOST: https:///x is not one
           return [];
         }
         if (this.npmManifest.includes(`${u.owner}.${key}`)) {
           this.allowed.push(`${u.owner}.${key} = ${value} [npm manifest]`);
+          return [];
+        }
+        const literals = /(^|\.)attributes\[\d+\]\.initializer$/.test(key) ? (value.match(/'[^']*\/[^']*'/g) ?? []) : [];
+        if (literals.length > 0 && literals.every((l) => /^'https?:\/\/[^/\s']+/.test(l))) {
+          this.allowed.push(`${u.owner}.${key} = ${value} [url]`); // initializer CODE whose only path-like literals are host URLs
+          return [];
+        }
+        if (/(^|\.)methods\[\d+\]\.body\[\d+\]$/.test(key)) {
+          this.allowed.push(`${u.owner}.${key} [method body]`); // CODE, not a stored value (spec allowance, counted)
           return [];
         }
         return [`${u.owner}.${key} = ${value}`];
@@ -120,6 +138,8 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     const sample = new Web4MDA().init().sample();
     for (const u of [sample, ...sample.children]) if (u instanceof UcpComponent) units.push({ owner: `sample:${u.name}`, json: JSON.parse(JSON.stringify(u.unit)) as Record<string, unknown> });
     units.push({ owner: 'NpmPackage.of()', json: JSON.parse(JSON.stringify(NpmPackage.of().unit)) as Record<string, unknown> });
+    // the catalog's REAL unit data, nested — never only defaults (2d04bcb): every ClassModel with its imports, members, bodies
+    for (const c of new M1Catalog().init().classes()) units.push({ owner: `catalog:${c.name}`, json: JSON.parse(JSON.stringify(c)) as Record<string, unknown> });
     const scan = new StoredPathValues().init(units);
     expect(scan.violations()).toEqual([]);
     expect(units.length).toBeGreaterThan(10); // the scan saw real data, not an empty list
@@ -183,9 +203,23 @@ describe('UcpComponent — the value-scan ALLOWANCES are named and failable (oop
     expect([scan.checked, scan.allowed.length, scan.total]).toEqual([0, 1, 1]);
   });
 
-  it('the URL allowance is http/https ONLY: a file: URL is a filesystem path — RED (oopTester finding A)', () => {
-    const scan = new StoredPathValues().init([{ owner: 'X', json: { a: 'file:///x', b: 'https://example.com/p' } }]);
-    expect(scan.violations()).toEqual(['X.a = file:///x']);
+  it('the scan walks NESTED data: a stored path inside an array of objects is SEEN (the 91 ImportModel.from hole) — RED', () => {
+    const scan = new StoredPathValues().init([{ owner: 'C', json: { imports: [{ name: 'X', declaredBy: 'X' }, { name: 'Y', from: './Y.js' }], methods: [{ body: ['return a / b;'] }] } }]);
+    expect(scan.violations()).toEqual(['C.imports[1].from = ./Y.js']);
+    expect(scan.allowed).toEqual(['C.methods[0].body[0] [method body]']);
+  });
+
+  it('an attribute INITIALIZER is allowed only when every path-like literal in it is a host URL — a smuggled path literal is RED', () => {
+    const ok = "env['X'] ?? 'http://localhost:8089'";
+    const smuggled = "env['X'] ?? 'gen/ts/X.js'";
+    const scan = new StoredPathValues().init([{ owner: 'M', json: { attributes: [{ initializer: ok }, { initializer: smuggled }] } }]);
+    expect(scan.violations()).toEqual([`M.attributes[1].initializer = ${smuggled}`]);
+    expect(scan.allowed).toEqual([`M.attributes[0].initializer = ${ok} [url]`]);
+  });
+
+  it('the URL allowance is http/https WITH A HOST ONLY: a file: URL or a host-less https:///x is a filesystem path — RED (oopTester finding A, oopPO inc-3)', () => {
+    const scan = new StoredPathValues().init([{ owner: 'X', json: { a: 'file:///x', b: 'https://example.com/p', c: 'https:///x' } }]);
+    expect(scan.violations()).toEqual(['X.a = file:///x', 'X.c = https:///x']); // a URL with no HOST is a path in disguise — RED
     expect(scan.allowed).toEqual(['X.b = https://example.com/p [url]']);
   });
 });

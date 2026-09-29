@@ -6,10 +6,11 @@ import { ClassModel } from '../../../src/ClassModel.js';
 import { MethodModel } from '../../../src/MethodModel.js';
 import { ParameterModel } from '../../../src/ParameterModel.js';
 import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
+import { Generated } from '../../Generated.js';
 
 /**
  * The OOSH generation-target gate (oopTester RANK-2). OOSH is a GENERATE target, not a catalog re-renderer:
- * the prod surface is the generated scripts in gen/oosh/ AND their behaviour under a REAL oosh runtime.
+ * the prod surface is the generated scripts in the Package layout Folder for oosh (EAMD.ucp) AND their behaviour under a REAL oosh runtime.
  * Four arms, each proven FAILABLE (seed a real drop -> RED). Visibly skipped (never silent) when /root/oosh is absent.
  */
 const OOSH_DIR = process.env['OOSH_DIR'] ?? ''; // no machine-specific default (oopPO: /root/oosh is WODA-only, /Users/donges/oosh on Mac)
@@ -26,13 +27,14 @@ const regen = (root: string, names = NAMES): void => {
 };
 
 describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
-  it('reproduce-consistency: committed gen/oosh == regenerated (closes the e822a9f drop)', (ctx) => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);
     regen(tmp);
     for (const name of NAMES) {
-      expect(existsSync(`gen/oosh/${name}`), `committed gen/oosh/${name}`).toBe(true);
-      expect(readFileSync(`gen/oosh/${name}`, 'utf8'), name).toBe(readFileSync(`${tmp}/oosh/${name}`, 'utf8'));
+      expect(existsSync(gen.oosh(name)), `committed ${gen.oosh(name)}`).toBe(true);
+      expect(readFileSync(gen.oosh(name), 'utf8'), name).toBe(readFileSync(new Generated().init(tmp).oosh(name), 'utf8'));
     }
     rmSync(tmp, { recursive: true, force: true });
   });
@@ -41,20 +43,21 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const truth = mkdtempSync(`${tmpdir()}/oosh-truth-`);
     regen(truth);
+    const truthOosh = new Generated().init(truth).ooshFolder();
     const seeded = mkdtempSync(`${tmpdir()}/oosh-seeded-`);
-    cpSync('gen/oosh', `${seeded}/oosh`, { recursive: true });
+    cpSync(gen.ooshFolder(), `${seeded}/oosh`, { recursive: true });
     rmSync(`${seeded}/oosh/odocker`); // seed the e822a9f shape: a dropped generated file
-    expect(readdirSync(`${seeded}/oosh`).sort()).not.toEqual(readdirSync(`${truth}/oosh`).sort()); // DROP detected
-    cpSync('gen/oosh/odocker', `${seeded}/oosh/odocker`); // restore the list, now seed a CONTENT change
+    expect(readdirSync(`${seeded}/oosh`).sort()).not.toEqual(readdirSync(truthOosh).sort()); // DROP detected
+    cpSync(gen.oosh('odocker'), `${seeded}/oosh/odocker`); // restore the list, now seed a CONTENT change
     writeFileSync(`${seeded}/oosh/oo`, `${readFileSync(`${seeded}/oosh/oo`, 'utf8')}\n# tampered\n`);
-    expect(readFileSync(`${seeded}/oosh/oo`, 'utf8')).not.toBe(readFileSync(`${truth}/oosh/oo`, 'utf8')); // ALTER detected
+    expect(readFileSync(`${seeded}/oosh/oo`, 'utf8')).not.toBe(readFileSync(`${truthOosh}/oo`, 'utf8')); // ALTER detected
     rmSync(truth, { recursive: true, force: true });
     rmSync(seeded, { recursive: true, force: true });
   });
 
   it('c2-discovery: real oosh c2.get.functions lists the generated odocker object.verbs', (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const out = c2Functions(`${process.cwd()}/gen/oosh/odocker`);
+    const out = c2Functions(`${process.cwd()}/${gen.oosh('odocker')}`);
     expect(out).toContain('odocker.build()'); // c2 lists the PUBLIC object.verb surface
     expect(out.split('\n').filter((l) => /^\s*odocker\.[\w.]+\(\)/.test(l)).length).toBeGreaterThanOrEqual(30); // measured 32 public verbs
   });
@@ -63,7 +66,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-c2fail-`);
     regen(tmp, ['odocker']);
-    const file = `${tmp}/oosh/odocker`;
+    const file = new Generated().init(tmp).oosh('odocker');
     const dropped = readFileSync(file, 'utf8').replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
     writeFileSync(file, dropped);
     expect(c2Functions(file)).not.toContain('odocker.build()'); // dropped verb gone (build.all remains, so match exact) -> RED

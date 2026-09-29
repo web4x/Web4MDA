@@ -4,6 +4,7 @@ import { Model } from '../../Model.js';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import { M2ES2020Class } from '../M2/M2ES2020Class.js';
+import { M1Layout } from './M1Layout.js';
 import { M2ThinglishClass } from '../M2/M2ThinglishClass.js';
 import { M2ThinglishTypescriptClass } from '../M2/M2ThinglishTypescriptClass.js';
 import { ImportModel } from '../../ImportModel.js';
@@ -56,22 +57,29 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   }
 
   /**
-   * Generates every existing M1 class in every language under `<root>/<directory>/<Name>.<extension>`
-   * (`gen/ts/…`, `gen/js/…`, `gen/thinglish.ts/…`, `gen/thinglish.js/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
-   * (`gen/svg/…` from PlantUML). Returns the written paths.
+   * Generates every existing M1 class in every language, each file written
+   * at its Folder in the EAMD.ucp layout (`…/<owner>/latest/src/<language>/EAM/<layer>/`, spec/eamd-ucp.md) plus each
+   * language's derived files (the `svg` from PlantUML). Returns the written paths.
    */
   async generate(root = 'gen'): Promise<string[]> {
+    const layout = this.layout(root);
     const written: string[] = [];
     for (const language of this.languages()) {
-      const dir = `${root}/${language.directory}`;
-      mkdirSync(dir, { recursive: true });
+      language.within(layout);
       for (const m1 of language.createExisting(this)) {
-        const path = m1.save(dir);
+        const folder = layout.classFolder(m1.name, language.directory);
+        mkdirSync(folder.path, { recursive: true });
+        const path = m1.save(folder.path);
         if (path !== '') written.push(path);
-        written.push(...(await language.derived(m1, root)));
+        written.push(...(await language.derived(m1, layout)));
       }
     }
     return written;
+  }
+
+  /** The EAMD.ucp layout of every catalogued class under `root` (spec/eamd-ucp.md): the only address a writer has. */
+  layout(root = 'gen'): M1Layout {
+    return new M1Layout().init().layOut(this, root);
   }
 
   /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
@@ -192,7 +200,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '441a4943-964c-43d7-8ace-d710b051a5c6',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
       ],
       methods: [
@@ -232,7 +240,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'd0d67a12-40c4-49b8-90e2-fcc76cc6107e',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
       ],
       relationships: [
@@ -272,7 +280,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '217de59b-afec-4418-8df5-a461d8d92d19',
           name: 'Tree',
-          from: './Tree.js',
+          declaredBy: 'Tree',
           isInterface: true,
         }),
       ],
@@ -311,7 +319,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '12bc8fbc-2f76-4685-8b0b-823d93bc0833',
           name: 'Unit',
-          from: './Unit.js',
+          declaredBy: 'Unit',
           isInterface: true,
         }),
       ],
@@ -401,7 +409,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'f4bf6f73-b9b5-42ef-a3ad-efcef4bc5e7b',
           name: 'Model',
-          from: './Model.js',
+          declaredBy: 'Model',
         }),
       ],
       attributes: [
@@ -446,18 +454,18 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '5f612a49-c819-4e53-9d80-6cf12e961021',
           name: 'Defaults',
-          from: './Defaults.js',
+          declaredBy: 'Defaults',
         }),
         new ImportModel().init({
           uuid: '684ad750-9f61-4815-9f14-49bfb5229ca5',
           name: 'Init',
-          from: './Model.js',
+          declaredBy: 'Model',
           isTypeOnly: true,
         }),
         new ImportModel().init({
           uuid: 'b1252fa5-ed3e-4c30-ac22-4eb7350a4b76',
           name: 'TypedModel',
-          from: './TypedModel.js',
+          declaredBy: 'TypedModel',
         }),
       ],
       attributes: [
@@ -539,7 +547,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '05c6df89-e83f-4b9b-aae5-3d6690896dbc',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
       ],
       methods: [
@@ -611,12 +619,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'bed95722-f7d5-4899-8a18-21a932679e49',
           name: 'Model',
-          from: './Model.js',
+          declaredBy: 'Model',
         }),
         new ImportModel().init({
           uuid: 'c8f23479-89e5-473d-9d2e-99275d5e0040',
           name: 'Tree',
-          from: './Tree.js',
+          declaredBy: 'Tree',
           isInterface: true,
         }),
       ],
@@ -673,7 +681,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'a7ea963a-b8af-40f5-8c58-7afa6d4c33d1',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
       ],
       relationships: [
@@ -775,17 +783,17 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: '00c9acd2-bf52-4930-8ccb-ecefd8f6a7c6',
           name: 'ClassModel',
-          from: './ClassModel.js',
+          declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
           uuid: '08b99f7a-c9e4-4421-9d24-e9ccf4933c08',
           name: 'Model',
-          from: './Model.js',
+          declaredBy: 'Model',
         }),
       ],
       attributes: [
@@ -1013,28 +1021,28 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '88a2018d-1cd7-40a0-8bf4-1cba11b6728d',
           name: 'Model',
-          from: './Model.js',
+          declaredBy: 'Model',
         }),
         new ImportModel().init({
           uuid: 'b5bf5e8a-d092-4fd8-886b-b4d988758b1d',
           name: 'Init',
-          from: './Model.js',
+          declaredBy: 'Model',
           isTypeOnly: true,
         }),
         new ImportModel().init({
           uuid: '27947869-9d51-487c-9d49-f42ceb6e4cba',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: 'd42a0c51-ddf9-4d11-aec4-95b1e3a7ab9b',
           name: 'Mof',
-          from: './Mof.js',
+          declaredBy: 'Mof',
         }),
         new ImportModel().init({
           uuid: '27954ea5-ac74-47fc-83eb-be2b2a74b42c',
           name: 'Unit',
-          from: './Unit.js',
+          declaredBy: 'Unit',
           isInterface: true,
         }),
       ],
@@ -1214,7 +1222,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '05797d49-9e76-407e-a295-a42968368d5d',
           name: 'Unit',
-          from: './Unit.js',
+          declaredBy: 'Unit',
           isInterface: true,
         }),
       ],
@@ -1256,24 +1264,24 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '8b925fa9-375d-467c-b4ac-eb769d6156aa',
           name: 'Container',
-          from: './Container.js',
+          declaredBy: 'Container',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '5ecb182c-6589-4b16-8de3-84eb03a905ec',
           name: 'File',
-          from: './File.js',
+          declaredBy: 'File',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '7e251e67-6edd-4fcf-b2c4-b6f1ef07c2fc',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: 'e3bd987a-9216-466f-a8bb-693346807e06',
           name: 'Tree',
-          from: './Tree.js',
+          declaredBy: 'Tree',
           isInterface: true,
         }),
       ],
@@ -1342,67 +1350,67 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '05e82636-404a-416c-8c92-7c63f676da6b',
           name: 'ClassModel',
-          from: './ClassModel.js',
+          declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
           uuid: 'ed506da1-5cfe-49ae-9652-2bac2e8af47c',
           name: 'Component',
-          from: './Component.js',
+          declaredBy: 'Component',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: 'bd19f0bd-71d0-4fef-9a09-4ddbb3e58071',
           name: 'Displayable',
-          from: './Displayable.js',
+          declaredBy: 'Displayable',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: 'bcfc6fd5-27a1-4d8b-a374-796be391101d',
           name: 'File',
-          from: './File.js',
+          declaredBy: 'File',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '97a467c4-1a1c-4bef-9496-062b473a10fc',
           name: 'Folder',
-          from: './Folder.js',
+          declaredBy: 'Folder',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '9c659db5-67de-471c-bbc4-c22cd9357bd7',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: 'eed4f0c1-3c0c-474d-9237-ad3246625d80',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
         new ImportModel().init({
           uuid: 'c5c7155b-8a0c-40a8-af1e-2290133561aa',
           name: 'Mof',
-          from: './Mof.js',
+          declaredBy: 'Mof',
         }),
         new ImportModel().init({
           uuid: '88cd004a-1032-4afb-9a94-fd307f77ffc1',
           name: 'Model',
-          from: './Model.js',
+          declaredBy: 'Model',
         }),
         new ImportModel().init({
           uuid: '2532cc3c-3c83-4d5f-a1a8-92917c39a202',
           name: 'Tree',
-          from: './Tree.js',
+          declaredBy: 'Tree',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: 'a80b30cb-503f-499b-8d69-673badad15fe',
           name: 'TypedModel',
-          from: './TypedModel.js',
+          declaredBy: 'TypedModel',
         }),
         new ImportModel().init({
           uuid: 'e9763f52-a8ed-4806-a02e-10110fa96842',
           name: 'UcpUnit',
-          from: './UcpUnit.js',
+          declaredBy: 'UcpUnit',
         }),
       ],
       methods: [
@@ -1596,7 +1604,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '41c46056-c410-4d90-ab1c-2c1be6a0167f',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -1668,7 +1676,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '0812b76f-135b-4416-9477-c4a4fd0518e7',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -1719,13 +1727,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'f27b41cb-ee73-48a0-a2f3-c81824a0e87a',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
         new AttributeModel().init({
           uuid: '47ef7598-6716-4556-8244-ed4420d1356e',
-          name: 'from',
+          name: 'declaredBy',
           type: '',
           visibility: 'public',
           initializer: "''",
@@ -1770,12 +1778,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '96963db2-3d84-44c0-96eb-1e9e530f385c',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
         new ImportModel().init({
           uuid: 'd53c18df-340c-4f37-a13b-9a2e94ba798f',
           name: 'ParameterModel',
-          from: './ParameterModel.js',
+          declaredBy: 'ParameterModel',
         }),
       ],
       attributes: [
@@ -1875,7 +1883,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '26745538-9fb4-4948-be2c-2a055cf4b296',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -1940,7 +1948,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '39e4cbbb-bfa8-4703-a3ea-6598b767652a',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -1984,32 +1992,32 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
         new ImportModel().init({
           uuid: '323aee12-c7a9-43a5-bc41-31063e2c6606',
           name: 'AttributeModel',
-          from: './AttributeModel.js',
+          declaredBy: 'AttributeModel',
         }),
         new ImportModel().init({
           uuid: '80d85f94-476d-44a1-a744-4f8ca6365c5c',
           name: 'ImportModel',
-          from: './ImportModel.js',
+          declaredBy: 'ImportModel',
         }),
         new ImportModel().init({
           uuid: '3bc61778-baac-4016-9a4d-3ebc1c031620',
           name: 'MethodModel',
-          from: './MethodModel.js',
+          declaredBy: 'MethodModel',
         }),
         new ImportModel().init({
           uuid: '0f2e15ad-da42-4e4a-b34c-2a7389901e26',
           name: 'RelationshipModel',
-          from: './RelationshipModel.js',
+          declaredBy: 'RelationshipModel',
         }),
         new ImportModel().init({
           uuid: '5fd0c63f-9876-4e65-8dc8-ae5c36f10425',
           name: 'TypeAliasModel',
-          from: './TypeAliasModel.js',
+          declaredBy: 'TypeAliasModel',
         }),
       ],
       attributes: [
@@ -2166,7 +2174,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       relationships: [
@@ -2196,23 +2204,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'c70620b9-16cc-4020-a680-ba4d762c2502',
           name: 'File',
-          from: './File.js',
+          declaredBy: 'File',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '2f05aa45-dd66-4006-84c4-0e22c9a4ec3a',
           name: 'FileModel',
-          from: './FileModel.js',
+          declaredBy: 'FileModel',
         }),
         new ImportModel().init({
           uuid: '3eb36dc8-e8ec-4bc2-9650-9459cf92d374',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: 'f7932d85-a217-4cc4-8619-cf90ea56a0c3',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       relationships: [
@@ -2251,23 +2259,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'e63da4e1-311b-4c7c-b5d7-093725935177',
           name: 'FileModel',
-          from: './FileModel.js',
+          declaredBy: 'FileModel',
         }),
         new ImportModel().init({
           uuid: 'df5df94f-f967-4ca6-bae5-21b6192c1ce3',
           name: 'Folder',
-          from: './Folder.js',
+          declaredBy: 'Folder',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '1ec8797c-ea26-4854-bf94-cf4ab25ebe33',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: 'e90cf07b-2f3e-44af-b917-3c0a4c2665de',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       relationships: [
@@ -2304,7 +2312,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '6118b605-73e1-4c41-b384-651e91675b07',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       relationships: [
@@ -2334,23 +2342,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'ffc24ec1-50be-40c0-875a-fa26a665e7e9',
           name: 'Container',
-          from: './Container.js',
+          declaredBy: 'Container',
           isInterface: true,
         }),
         new ImportModel().init({
           uuid: '9871b0a8-d0f8-4d1e-a4a1-09f3e209828f',
           name: 'Interface',
-          from: './Interface.js',
+          declaredBy: 'Interface',
         }),
         new ImportModel().init({
           uuid: 'd5ed593a-95cb-48f2-a845-e224c8f13cad',
           name: 'PackageModel',
-          from: './PackageModel.js',
+          declaredBy: 'PackageModel',
         }),
         new ImportModel().init({
           uuid: '970e87aa-7a7e-4a52-a523-cd094afb4e0a',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       relationships: [
@@ -2396,7 +2404,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'b60c9d36-23d7-4b09-a4bd-76411233f78b',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -2442,12 +2450,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'b458e97d-256e-4fdb-81b7-79ac9dd637df',
           name: 'NpmDependencyModel',
-          from: './NpmDependencyModel.js',
+          declaredBy: 'NpmDependencyModel',
         }),
         new ImportModel().init({
           uuid: '82508bce-08c9-4466-b19c-83b2831d6fa4',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       methods: [
@@ -2497,7 +2505,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'c2f92e27-1a48-4a5e-8eff-e0c1d57794a7',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -2592,22 +2600,22 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '0fa44f71-0de0-4a79-9408-dedcefcc9812',
           name: 'NodeShell',
-          from: './NodeShell.js',
+          declaredBy: 'NodeShell',
         }),
         new ImportModel().init({
           uuid: 'a9abe2f2-444f-4f52-b8c8-f25834913e16',
           name: 'NpmDependency',
-          from: './NpmDependency.js',
+          declaredBy: 'NpmDependency',
         }),
         new ImportModel().init({
           uuid: '47cdaf96-e0d9-4364-b8ec-0efc31eb59e2',
           name: 'NpmPackageModel',
-          from: './NpmPackageModel.js',
+          declaredBy: 'NpmPackageModel',
         }),
         new ImportModel().init({
           uuid: 'b9694b56-beb2-45ff-93ca-83d942916d27',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       attributes: [
@@ -2838,7 +2846,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '02509a37-81d1-4053-bdd2-ed5a61bbad77',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -2877,12 +2885,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'a36a031a-6100-41d9-9f2a-eb2161868d99',
           name: 'PlantUmlServerModel',
-          from: './PlantUmlServerModel.js',
+          declaredBy: 'PlantUmlServerModel',
         }),
         new ImportModel().init({
           uuid: '6876ce85-8bd9-4cf5-bbec-a2c4f6a71547',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       attributes: [
@@ -3047,7 +3055,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'e01eec03-c86c-45c7-be92-89f2004366af',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       methods: [
@@ -3103,7 +3111,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e',
           name: 'UcpUnit',
-          from: './UcpUnit.js',
+          declaredBy: 'UcpUnit',
         }),
       ],
       methods: [
@@ -3288,7 +3296,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: 'ace8fd52-06ac-436d-80ec-6e783507c649',
           name: 'ItemModel',
-          from: './ItemModel.js',
+          declaredBy: 'ItemModel',
         }),
       ],
       attributes: [
@@ -3359,18 +3367,18 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '169e40dc-6bfa-49d1-b9b7-7de8bbc4a447',
           name: 'Init',
-          from: './Model.js',
+          declaredBy: 'Model',
           isTypeOnly: true,
         }),
         new ImportModel().init({
           uuid: 'aa7610fe-4b5a-41f8-89cb-5f544ab7fd68',
           name: 'Model',
-          from: './Model.js',
+          declaredBy: 'Model',
         }),
         new ImportModel().init({
           uuid: '59a597c9-2646-457a-8f6e-5156100aab82',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       methods: [
@@ -3578,12 +3586,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '22bfca3f-9a59-4dad-b5db-f13136208d7a',
           name: 'DefaultFolder',
-          from: './DefaultFolder.js',
+          declaredBy: 'DefaultFolder',
         }),
         new ImportModel().init({
           uuid: 'b8f68117-f852-4eb9-bee4-6c6239593415',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       methods: [
@@ -3713,12 +3721,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '1541c8db-9822-46fd-a0fe-921522fa6287',
           name: 'Namespace',
-          from: './Namespace.js',
+          declaredBy: 'Namespace',
         }),
         new ImportModel().init({
           uuid: '7d7cb5f5-0f8f-455a-b515-916763ebd334',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
       ],
       methods: [
@@ -3816,32 +3824,32 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new ImportModel().init({
           uuid: '14dc4483-45cd-49ce-bc19-de7363f242e5',
           name: 'DefaultFile',
-          from: './DefaultFile.js',
+          declaredBy: 'DefaultFile',
         }),
         new ImportModel().init({
           uuid: 'e58e96ab-dd8f-482c-8ea8-264dfb74a7b8',
           name: 'DefaultFolder',
-          from: './DefaultFolder.js',
+          declaredBy: 'DefaultFolder',
         }),
         new ImportModel().init({
           uuid: 'b1f21226-5b11-4d7f-b6b3-d9ba51f8b72e',
           name: 'NodeShell',
-          from: './NodeShell.js',
+          declaredBy: 'NodeShell',
         }),
         new ImportModel().init({
           uuid: 'd00b5587-21c3-4982-8b12-dfc412a24113',
           name: 'NpmPackage',
-          from: './NpmPackage.js',
+          declaredBy: 'NpmPackage',
         }),
         new ImportModel().init({
           uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
           name: 'UcpComponent',
-          from: './UcpComponent.js',
+          declaredBy: 'UcpComponent',
         }),
         new ImportModel().init({
           uuid: 'e451d3f8-6bb3-4498-96ae-f60e4d28cce7',
           name: 'Web4MDAModel',
-          from: './Web4MDAModel.js',
+          declaredBy: 'Web4MDAModel',
         }),
       ],
       attributes: [
@@ -3954,7 +3962,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           name: 'targets',
           returnType: 'string[]',
           body: [
-            "return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];",
+            "return ['EAMD.ucp'];",
           ],
           visibility: 'public',
           isGetter: true,

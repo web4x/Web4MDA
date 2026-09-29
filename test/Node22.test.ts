@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JS, deliberately: the launcher must run on ANY node, so it is not TypeScript
 import { REQUIRED_MAJOR, candidates, lastResort, majorOf, resolve } from '../scripts/node22.mjs';
+import { Generated } from './Generated.js';
 
 type Resolve = (list: string[], probe: (c: string) => string) => string | undefined;
 const resolveNode = resolve as Resolve;
@@ -29,13 +30,14 @@ const NODE22 = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
 const scripts = (): string[] => Object.keys((JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts);
 
 describe('node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")', () => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error', (ctx) => {
     const shell = new Shell().init(AMBIENT);
     if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution
     const r = shell.run('start');
     expect(r.status).toBe(0);
-    expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
-    expect(r.out).toContain('gen/sample/readme.md');
+    expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
+    expect(r.out).toContain(gen.packageFile('readme.md', 'test', 'sample'));
     expect(r.out).not.toContain('Web4MDA needs Node');
     expect(r.out).not.toContain('ERR_UNKNOWN_FILE_EXTENSION');
   }, 180000);
@@ -67,7 +69,7 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
   it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {
     const r = new Shell().init(NODE22).run('start');
     expect(r.status).toBe(0);
-    expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
+    expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
     expect(r.out).not.toContain('Web4MDA needs Node');
   }, 180000);
 

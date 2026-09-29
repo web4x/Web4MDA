@@ -9,6 +9,7 @@ import { M2ThinglishTypescriptClass } from '../src/MOF/M2/M2ThinglishTypescriptC
 import { Model } from '../src/Model.js';
 import { RelationshipModel } from '../src/RelationshipModel.js';
 import { Web4MDAModel } from '../src/Web4MDAModel.js';
+import { Generated } from './Generated.js';
 
 /** Runs the repository's strict tsc over one seeded file; answers the compiler's verdict, never a runtime shim. */
 class Tsc {
@@ -47,6 +48,7 @@ class Tsc {
 const importModel = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\n`;
 
 describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO)', () => {
+  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run)', () => {
     const tsc = new Tsc().init();
     try {
@@ -111,8 +113,8 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     expect(ts).toContain('export type Json<M> = ');
     expect(ts).toContain('  toJSON(): Json<this> {');
     expect(ts).toContain('  init(json: Init<this>): this {');
-    expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
-    expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).not.toMatch(/\bas\s+Json|export type/);
+    expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
+    expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).not.toMatch(/\bas\s+Json|export type/);
   });
 
   it('is failable: a lossy toJSON (dropping a key) breaks the round trip; a JSON with a foreign key is rejected by tsc (AC1 above) not by the runtime', () => {

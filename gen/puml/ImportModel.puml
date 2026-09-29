@@ -1,9 +1,0 @@
-@startuml
-' ImportModel — M1 class f3653f34-2e41-4c3b-8ada-afafc75d4d36
-class ImportModel extends ItemModel {
-  +from = ''
-  +isInterface = false
-  +isTypeOnly = false
-  +constructor()
-}
-@enduml

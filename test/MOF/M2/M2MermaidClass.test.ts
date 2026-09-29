@@ -54,7 +54,7 @@ describe('M2MermaidClass', () => {
   it('derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively)', async () => {
     const catalog = new M1Catalog().init();
     const m1 = new M2MermaidClass().init().create(catalog.modelClass());
-    expect(await new M2MermaidClass().init().derived(m1, '/nonexistent')).toEqual([]);
+    expect(await new M2MermaidClass().init().derived(m1, catalog.layout('/nonexistent'))).toEqual([]);
   });
 
   it('INC-1b: the catalog oracle is FAILABLE — a M2MermaidClass that drops one class is RED (output vs catalog, never output vs itself)', () => {

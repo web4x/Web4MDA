@@ -17,6 +17,9 @@ class NormalizedSource {
     this.text = text
       .split('\n')
       .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      // eamd-ucp AC7: MODULO import specifiers — both sides normalised to the imported NAME (src/ is flat, the layout
+      // is not). A broken path cannot hide here: M1Layout.test proves every layout import resolves and executes.
+      .map((l) => l.replace(/^(import (?:type )?\{[^}]*\} from )'[^']*\/([A-Za-z0-9]+)(?:\.class|\.interface)?\.js';$/, "$1'$2';"))
       .join('\n');
     return this;
   }
@@ -143,16 +146,21 @@ describe('M1Catalog', () => {
 
   const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder'];
 
+  // eamd-ucp AC5: the generated tree is the ONLY address — every read asks the layout for the class's Folder.
+  const layout = new M1Catalog().init().layout(root);
+  const where = (name: string, directory: string): string => layout.classFolder(name, directory).path;
+
   it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
+    const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
     const expected = [
-      ...names.map((n) => `ts/${n}.ts`),
-      ...names.map((n) => `js/${n}.js`),
-      ...names.map((n) => `thinglish.ts/${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`),
-      ...names.map((n) => `thinglish.js/${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`),
-      ...names.flatMap((n) => (svgReachable ? [`puml/${n}.puml`, `svg/${n}.svg`] : [`puml/${n}.puml`])),
-      ...names.map((n) => `mmd/${n}.mmd`),
+      ...names.map((n) => at(n, 'ts', `${n}.ts`)),
+      ...names.map((n) => at(n, 'js', `${n}.js`)),
+      ...names.map((n) => at(n, 'thinglish.ts', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`)),
+      ...names.map((n) => at(n, 'thinglish.js', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`)),
+      ...names.flatMap((n) => (svgReachable ? [at(n, 'puml', `${n}.puml`), at(n, 'svg', `${n}.svg`)] : [at(n, 'puml', `${n}.puml`)])),
+      ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
     ];
     expect(written).toEqual(expected);
   });
@@ -160,17 +168,17 @@ describe('M1Catalog', () => {
   it('generated puml + mmd carry each class by name and uuid', () => {
     const catalog = new M1Catalog().init();
     for (const c of catalog.classes()) {
-      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
-      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(c.uuid);
-      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`);
-      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
+      expect(readFileSync(`${where(c.name, 'puml')}/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
+      expect(readFileSync(`${where(c.name, 'puml')}/${c.name}.puml`, 'utf8')).toContain(c.uuid);
+      expect(readFileSync(`${where(c.name, 'mmd')}/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`);
+      expect(readFileSync(`${where(c.name, 'mmd')}/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
     }
   });
 
   it('generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)', async (ctx) => {
     if (!(await new PlantUmlServerTs().init().isReachable())) ctx.skip();
     for (const name of names) {
-      const svg = readFileSync(`${root}/svg/${name}.svg`, 'utf8');
+      const svg = readFileSync(`${where(name, 'svg')}/${name}.svg`, 'utf8');
       expect(svg, name).toMatch(/^<svg /);
       expect(svg, name).toContain(name);
       expect(svg, name).not.toContain('Welcome to PlantUML');
@@ -180,26 +188,26 @@ describe('M1Catalog', () => {
   it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
     for (const name of names) {
       const src = new NormalizedSource().init(readFileSync(`src/${name}.ts`, 'utf8')).toString();
-      const gen = new NormalizedSource().init(readFileSync(`${root}/ts/${name}.ts`, 'utf8')).toString();
+      const gen = new NormalizedSource().init(readFileSync(`${where(name, 'ts')}/${name}.ts`, 'utf8')).toString();
       expect(gen, name).toBe(src);
     }
   });
 
   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
     for (const name of names) {
-      const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
+      const js = readFileSync(`${where(name, 'js')}/${name}.js`, 'utf8');
       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated in CODE, not inside string literals ('public' is a legal value)
       expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b(?!\.)/); // ': this.' is a property access, never a type
       expect(code, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
       expect(js, name).not.toMatch(/from 'node:/);
       expect(js, name).not.toMatch(/(?<![.\w])process\./);
-      expect(js, name).toMatch(/^(import .* from '\.\/\w+\.js';\n)*\n?export class \w+/);
+      expect(js, name).toMatch(/^(import .* from '(?:\.\/|(?:\.\.\/)+)[\w./]+\.js';\n)*\n?export class \w+/);
     }
   });
 
   it('generated JS is semantically identical: it executes as ES modules with the same behaviour', async () => {
     const jsClass = async (name: string): Promise<new () => unknown> => {
-      const module = (await import(pathToFileURL(`${root}/js/${name}.js`).href)) as Record<string, new () => unknown>;
+      const module = (await import(pathToFileURL(`${where(name, 'js')}/${name}.js`).href)) as Record<string, new () => unknown>;
       const ctor = module[name];
       if (ctor === undefined) throw new Error(`${name} not exported`);
       return ctor;
@@ -258,15 +266,17 @@ describe('M1Catalog', () => {
     expect(await server.init().encode('@startuml\nclass A\n@enduml')).toBe(await new PlantUmlServerTs().init().encode('@startuml\nclass A\n@enduml'));
   });
 
-  it('is failable: a seeded node: import in the model breaks the browser gate', () => {
+  it('a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module', () => {
     const catalog = new M1Catalog().init();
     const c = catalog.web4MDAClass();
     const seeded = new ImportModel();
     seeded.name = 'pathToFileURL';
-    seeded.from = 'node:url';
+    seeded.declaredBy = 'node:url'; // the seed: try to smuggle a platform module in as a "class"
     c.imports.unshift(seeded);
     const js = catalog.languages()[1]?.create(c).toSource() ?? '';
-    expect(js).toMatch(/from 'node:/);
+    expect(js).not.toMatch(/from 'node:/);
+    expect(js).toContain("import { pathToFileURL } from './node:url.js';");
+    expect(() => catalog.languages()[1]?.within(layout).create(c).toSource()).toThrow(/'node:url' is not a catalogued class/);
   });
 });
 
