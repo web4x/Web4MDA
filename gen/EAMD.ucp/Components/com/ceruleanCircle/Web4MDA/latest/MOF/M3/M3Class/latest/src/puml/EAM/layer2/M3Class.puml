@@ -1,0 +1,11 @@
+@startuml
+' M3Class — M1 class bd610094-dbe2-486d-8682-063df0410e15
+class M3Class extends M3Element {
+  -relationships: M3Relationship[] = []
+  +constructor()
+  +init(json: Init<ClassModel> | ClassModel): this
+  +contained: M3Relationship[]
+  -contains(target: M3Element): M3Relationship
+  #defaults(): Init<ClassModel>
+}
+@enduml

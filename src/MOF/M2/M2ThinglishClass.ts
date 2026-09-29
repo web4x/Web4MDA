@@ -50,6 +50,7 @@ export class M2ThinglishClass extends M2ES2020Class {
       ...super.defaults(),
       name: 'M2ThinglishClass',
       language: 'Thinglish',
+      namespace: '',
     };
   }
 }

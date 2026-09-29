@@ -81,6 +81,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
       ...super.defaults(),
       name: 'M2PlantUmlClass',
       language: 'PlantUML',
+      namespace: '',
     };
   }
 

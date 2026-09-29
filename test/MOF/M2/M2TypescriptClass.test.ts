@@ -15,6 +15,7 @@ class NormalizedSource {
     this.text = text
       .split('\n')
       .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      .map((l) => l.replace(/^(import (?:type )?\{[^}]*\} from )'[^']*\/([A-Za-z0-9]+)(?:\.class|\.interface)?\.js';$/, "$1'$2';")) // AC7: modulo import specifiers (src/MOF is nested)
       .join('\n');
     return this;
   }
@@ -36,7 +37,7 @@ describe('M2TypescriptClass', () => {
 
   it('renders each created M1 class to the source that exists on disk (modulo comments/blank lines)', () => {
     for (const m1 of new M2TypescriptClass().init().createExisting(new M1Catalog().init())) {
-      const onDisk = new NormalizedSource().init(readFileSync(`src/${m1.name}.ts`, 'utf8')).toString();
+      const onDisk = new NormalizedSource().init(readFileSync(`src/${m1.classModel.sourceUnit}.ts`, 'utf8')).toString();
       const generated = new NormalizedSource().init(m1.toSource()).toString();
       expect(generated, m1.name).toBe(onDisk);
     }

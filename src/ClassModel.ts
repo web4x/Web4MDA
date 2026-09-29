@@ -14,6 +14,7 @@ import { TypeAliasModel } from './TypeAliasModel.js';
 export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
   language = '';
+  namespace = '';
   isAbstract = false;
   isInterface = false;
   isEntry = false;
@@ -39,6 +40,11 @@ export class ClassModel extends ItemModel {
   /** The interfaces this class implements — derived from its `realization` relationships, bound (`Container<File>`). */
   get interfaces(): string[] {
     return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));
+  }
+
+  /** Where this class's source unit is below `src/`, DERIVED from its namespace (`MOF.M3` → `MOF/M3/M3Class`) — never stored. */
+  get sourceUnit(): string {
+    return `${this.namespace === '' ? '' : `${this.namespace.replace(/\./g, '/')}/`}${this.name}`;
   }
 
   /** A target with the type arguments this class binds it to, as TypeScript writes it. */

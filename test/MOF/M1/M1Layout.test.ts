@@ -20,11 +20,13 @@ type Ctor = (abstract new () => object) & { implements?: Array<typeof Interface>
 class LayoutOracle {
   private ctors: Map<string, Ctor> = new Map();
   constructor() {}
-  async init(names: string[]): Promise<this> {
-    for (const n of names) {
-      const ctor = ((await import(pathToFileURL(`src/${n}.ts`).href)) as Record<string, Ctor | undefined>)[n];
-      if (ctor === undefined) throw new Error(`LayoutOracle: src/${n}.ts exports no ${n}`);
-      this.ctors.set(n, ctor);
+  private declared: Map<string, { unit: string; namespace: string; isAbstract: boolean }> = new Map();
+  async init(classes: Array<{ name: string; sourceUnit: string; namespace: string; isAbstract: boolean }>): Promise<this> {
+    for (const c of classes) {
+      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, Ctor | undefined>)[c.name];
+      if (ctor === undefined) throw new Error(`LayoutOracle: src/${c.sourceUnit}.ts exports no ${c.name}`);
+      this.ctors.set(c.name, ctor);
+      this.declared.set(c.name, { unit: c.sourceUnit, namespace: c.namespace, isAbstract: c.isAbstract }); // DECLARED data, not layout logic
     }
     return this;
   }
@@ -47,7 +49,7 @@ class LayoutOracle {
   }
   owner(n: string): string {
     if (n === 'Web4MDA') return 'Web4MDA';
-    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.is(k, UcpComponent as unknown as Ctor));
+    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.declared.get(k)?.isAbstract !== true && this.is(k, UcpComponent as unknown as Ctor));
     if (components.includes(n)) return n;
     const binders = components.filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
@@ -58,7 +60,8 @@ class LayoutOracle {
   files(n: string, isInterface: boolean): string[] {
     const base = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest';
     const owner = this.owner(n);
-    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? '' : `${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
+    const ns = (this.declared.get(owner)?.namespace ?? '').split('.').filter((x) => x !== '').map((x) => `${x}/`).join('');
+    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? '' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
     return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`)];
   }
@@ -106,7 +109,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
-    const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
+    const oracle = await new LayoutOracle().init(classes);
     const expected = classes.flatMap((c) => oracle.files(c.name, c.isInterface)).sort();
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
     const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
@@ -120,7 +123,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const modelless: string[] = [];
     let concrete = 0;
     for (const c of classes.filter((m) => !m.isAbstract)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.name}.ts`).href)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
+      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
       if (ctor === undefined || !(ctor.prototype instanceof UcpComponent)) continue;
       concrete += 1;
       const probe = `${c.name}Probe`; // DISTINCT from the class name: `name` falls back to constructor.name, so the own name proves nothing (oopTester F1)
@@ -138,15 +141,16 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const layout = catalog.layout('gen');
     const owners = new Set(classes.map((c) => layout.ownerOf(c)).filter((o) => o !== 'Web4MDA'));
     expect(owners.size).toBeGreaterThan(0);
-    const version = layout.packageFolder();
     for (const owner of owners) {
-      const folder = version.children.find((f) => f instanceof UcpComponent && f.name === owner);
+      const namespace = classes.find((c) => c.name === owner)?.namespace ?? '';
+      const parent = namespace === '' ? layout.packageFolder() : layout.packageFolder(...namespace.split('.')); // under its Namespace (MOF.M3 → MOF/M3)
+      const folder = parent.children.find((f) => f instanceof UcpComponent && f.name === owner);
       expect(folder?.constructor.name, owner).toBe(owner);
     }
   });
 
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
-    const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
+    const oracle = await new LayoutOracle().init(classes);
     const expected = new Set(classes.flatMap((c) => oracle.files(c.name, c.isInterface)));
     const right = oracle.files('NpmPackageModel', false)[0] ?? '';
     expect(expected.has(right)).toBe(true);

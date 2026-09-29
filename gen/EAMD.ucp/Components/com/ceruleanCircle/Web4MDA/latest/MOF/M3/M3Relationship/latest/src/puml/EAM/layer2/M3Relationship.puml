@@ -1,0 +1,10 @@
+@startuml
+' M3Relationship — M1 class 890d337b-2bcd-4d4f-a1de-7c096250818d
+class M3Relationship extends M3Element {
+  +constructor()
+  +kind: RelationshipModel['kind']
+  +source: string
+  +target: string
+  #defaults(): Init<RelationshipModel>
+}
+@enduml

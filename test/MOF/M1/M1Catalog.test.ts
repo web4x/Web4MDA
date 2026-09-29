@@ -42,7 +42,7 @@ class M1SourceFiles {
     return this;
   }
   get exempt(): string[] {
-    return ['MOF/M1', 'MOF/M2', 'MOF/M3'];
+    return ['MOF/M1', 'MOF/M2']; // spec-11 inc-3 chunk 1: M3 is catalogued and reproduced — its exemption is LIFTED
   }
   names(): string[] {
     return this.walk('').sort();
@@ -187,7 +187,7 @@ describe('M1Catalog', () => {
 
   it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
     for (const name of names) {
-      const src = new NormalizedSource().init(readFileSync(`src/${name}.ts`, 'utf8')).toString();
+      const src = new NormalizedSource().init(readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8')).toString();
       const gen = new NormalizedSource().init(readFileSync(`${where(name, 'ts')}/${name}.ts`, 'utf8')).toString();
       expect(gen, name).toBe(src);
     }
@@ -287,8 +287,11 @@ describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the
       for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
       writeFileSync(`${root}/Real.ts`, '');
       writeFileSync(`${root}/MOF/M1/M1Machinery.ts`, '');
+      writeFileSync(`${root}/MOF/M2/M2Machinery.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: exemptions honoured (M1, M2 — M3 is catalogued since spec-11 inc-3)
       writeFileSync(`${root}/MOF/M3/M3Machinery.ts`, '');
-      expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: exemptions honoured
+      expect(new M1SourceFiles().init(root).names()).toEqual(['M3Machinery', 'Real']); // M3 is NO LONGER exempt: an uncatalogued M3 file is SEEN
+      rmSync(`${root}/MOF/M3/M3Machinery.ts`);
       writeFileSync(`${root}/MOF/Loose.ts`, ''); // the seed
       expect(new M1SourceFiles().init(root).names()).toEqual(['Loose', 'Real']); // SEEN -> the exact-match gate would RED
       expect(readdirSync(root).filter((f) => f.endsWith('.ts'))).toEqual(['Real.ts']); // the OLD flat scan is blind to it

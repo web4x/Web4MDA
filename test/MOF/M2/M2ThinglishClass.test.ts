@@ -67,7 +67,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived, never a hand list (gating canon)
     expect(interfaces.length).toBeGreaterThanOrEqual(8);
     for (const name of interfaces) {
-      const src = readFileSync(`src/${name}.ts`, 'utf8');
+      const src = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8');
       expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<T>)? extends (Interface|Tree|Unit|File|Container<\\w+>)( implements [\\w<>, ]+)? \\{$`, 'm'));
       expect(src, name).not.toMatch(/^export interface/m);
     }

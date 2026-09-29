@@ -17,6 +17,10 @@ export class M3Class extends M3Element<ClassModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { M3Element: [ClassModel] };
+  }
+
   override init(json: Init<ClassModel> | ClassModel = this.defaults()): this {
     super.init(json);
     this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init()), this.contains(new M3Relationship().init())];
@@ -39,15 +43,14 @@ export class M3Class extends M3Element<ClassModel> {
     });
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { M3Element: [ClassModel] };
-  }
-
   protected override defaults(): Init<ClassModel> {
     return {
       name: 'M3Class',
       level: 'M3',
       language: '',
+      namespace: '',
     };
   }
 }
+
+M3Class.start();

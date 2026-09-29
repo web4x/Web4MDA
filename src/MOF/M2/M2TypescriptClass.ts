@@ -34,6 +34,7 @@ export class M2TypescriptClass extends M2ES2020Class {
         name: '',
         level: '',
         language: '',
+        namespace: '',
       });
     }
     const name = m[2] ?? '';
@@ -47,6 +48,7 @@ export class M2TypescriptClass extends M2ES2020Class {
       name,
       level: '',
       language: 'TypeScript',
+      namespace: '',
       isAbstract: m[1] !== undefined,
       typeParameters: (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== ''),
       typeArguments,
@@ -71,6 +73,7 @@ export class M2TypescriptClass extends M2ES2020Class {
       ...super.defaults(),
       name: 'M2TypescriptClass',
       language: 'TypeScript',
+      namespace: '',
     };
   }
 

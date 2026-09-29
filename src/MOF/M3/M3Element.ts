@@ -15,3 +15,5 @@ export abstract class M3Element<M extends Model = Model> extends UcpComponent<M>
     return ['M'];
   }
 }
+
+M3Element.start();

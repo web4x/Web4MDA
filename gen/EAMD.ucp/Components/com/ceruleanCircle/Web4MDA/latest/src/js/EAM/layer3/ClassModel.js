@@ -8,6 +8,7 @@ import { TypeAliasModel } from './TypeAliasModel.js';
 export class ClassModel extends ItemModel {
   level = '';
   language = '';
+  namespace = '';
   isAbstract = false;
   isInterface = false;
   isEntry = false;
@@ -30,6 +31,10 @@ export class ClassModel extends ItemModel {
 
   get interfaces() {
     return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));
+  }
+
+  get sourceUnit() {
+    return `${this.namespace === '' ? '' : `${this.namespace.replace(/\./g, '/')}/`}${this.name}`;
   }
 
   bound(target) {

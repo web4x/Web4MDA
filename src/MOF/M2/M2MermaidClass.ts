@@ -49,6 +49,7 @@ export class M2MermaidClass extends M2ES2020Class {
       ...super.defaults(),
       name: 'M2MermaidClass',
       language: 'Mermaid',
+      namespace: '',
     };
   }
 

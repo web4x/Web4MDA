@@ -77,7 +77,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     for (const f of new Sources().init('src').files) expect(rule.blobs(readFileSync(f, 'utf8')), f).toEqual([]);
     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })")).toHaveLength(1);
     const catalog = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
-    const order = ['uuid', 'name', 'level', 'language', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
+    const order = ['uuid', 'name', 'level', 'language', 'namespace', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
     for (const entry of catalog.matchAll(/return new ClassModel\(\)\.init\(\{\n((?:      \w+: .*\n|(?:      \S.*\n))*?)    \}\);/g)) {
       const keys = [...(entry[1] ?? '').matchAll(/^      (\w+): /gm)].map((m) => m[1] ?? '');
       expect(keys.slice(0, 2)).toEqual(['uuid', 'name']);
@@ -120,14 +120,14 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     for (const name of ['Web4MDA', 'ItemModel', 'Defaults']) {
       const c = catalog.classes().find((x) => x.name === name);
       expect(c, name).toBeDefined();
-      expect(norm(ts.create(c as NonNullable<typeof c>).toSource()), name).toBe(norm(readFileSync(`src/${name}.ts`, 'utf8')));
+      expect(norm(ts.create(c as NonNullable<typeof c>).toSource()), name).toBe(norm(readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8')));
     }
     expect(new FileModel().init({ name: 'x' })).toBeInstanceOf(ItemModel);
   });
 });
 
 describe('spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation', () => {
-  const order = ['uuid', 'name', 'level', 'language', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'superclass', 'interfaces', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
+  const order = ['uuid', 'name', 'level', 'language', 'namespace', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'superclass', 'interfaces', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
   const keysOf = (literal: string): string[] => [...literal.matchAll(/^ *(\w+): /gm)].map((m) => m[1] ?? '');
   const uuidNameFirst = (keys: string[]): boolean => keys[0] === 'uuid' && keys[1] === 'name';
   const declaredOrder = (keys: string[]): boolean => [...keys].sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(',') === keys.join(',');

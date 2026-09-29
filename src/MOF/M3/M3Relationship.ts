@@ -13,6 +13,10 @@ export class M3Relationship extends M3Element<RelationshipModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { M3Element: [RelationshipModel] };
+  }
+
   get kind(): RelationshipModel['kind'] {
     return this.model.kind ?? '';
   }
@@ -23,10 +27,6 @@ export class M3Relationship extends M3Element<RelationshipModel> {
 
   get target(): string {
     return this.model.target ?? '';
-  }
-
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { M3Element: [RelationshipModel] };
   }
 
   protected override defaults(): Init<RelationshipModel> {
@@ -40,3 +40,5 @@ export class M3Relationship extends M3Element<RelationshipModel> {
     };
   }
 }
+
+M3Relationship.start();

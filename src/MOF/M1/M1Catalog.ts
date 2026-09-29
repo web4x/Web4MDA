@@ -139,6 +139,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.versionClass(),
       this.web4MDAModelClass(),
       this.web4MDAClass(),
+      this.m3ElementClass(),
+      this.m3AttributeClass(),
+      this.m3MethodClass(),
+      this.m3RelationshipClass(),
+      this.m3ClassClass(),
     ];
   }
 
@@ -162,6 +167,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Interface',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       methods: [
         new MethodModel().init({
@@ -197,6 +203,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Unit',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       imports: [
@@ -237,6 +244,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Tree',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       imports: [
@@ -276,6 +284,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Container',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       typeParameters: ['T'],
@@ -310,6 +319,389 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
   }
 
+  /** `src/MOF/M3/M3Element.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3ElementClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '71982e01-9595-4124-bf11-a766f724a71a',
+      name: 'M3Element',
+      level: 'M3',
+      language: '',
+      namespace: 'MOF.M3',
+      isAbstract: true,
+      isEntry: true,
+      typeParameters: ['M extends Model = Model'],
+      typeArguments: { UcpComponent: ['M'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'af8630e7-503e-402b-83fb-53cea8066f2f',
+          name: 'Model',
+          declaredBy: 'Model',
+        }),
+        new ImportModel().init({
+          uuid: 'e88f1b64-e997-4be7-8b8e-e7b32ced2665',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '536e6026-09cb-4749-bfde-25941d9cde5d',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/MOF/M3/M3Attribute.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3AttributeClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '11ae0e62-285f-4228-916e-eba4921eebbc',
+      name: 'M3Attribute',
+      level: 'M3',
+      language: '',
+      namespace: 'MOF.M3',
+      isEntry: true,
+      typeArguments: { M3Element: ['AttributeModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '4fd31586-f250-4766-b58e-ee2ee8f06ab5',
+          name: 'AttributeModel',
+          declaredBy: 'AttributeModel',
+        }),
+        new ImportModel().init({
+          uuid: '8b37d49b-ba28-4be1-b321-e0b06feb802e',
+          name: 'Init',
+          declaredBy: 'Model',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '1a9b3264-0f70-46be-943d-940fc53b918b',
+          name: 'M3Element',
+          declaredBy: 'M3Element',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '4ecbfcbd-9113-4a80-9835-5f4c0651dd90',
+          name: 'defaults',
+          returnType: 'Init<AttributeModel>',
+          body: [
+            'return {',
+            '  name: \'M3Attribute\',',
+            '  type: \'\',',
+            '  visibility: \'public\',',
+            '  initializer: \'\',',
+            '};',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'f9efd9a5-74ea-44a9-803f-f8d6d35a0407',
+          name: 'extends M3Element',
+          kind: 'generalization',
+          source: '',
+          target: 'M3Element',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/MOF/M3/M3Method.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3MethodClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'a327baa8-578b-4277-aa7b-8f4af74f0acb',
+      name: 'M3Method',
+      level: 'M3',
+      language: '',
+      namespace: 'MOF.M3',
+      isEntry: true,
+      typeArguments: { M3Element: ['MethodModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'ab86ad2e-1650-48aa-a2ec-8c7ab72e3f5a',
+          name: 'MethodModel',
+          declaredBy: 'MethodModel',
+        }),
+        new ImportModel().init({
+          uuid: 'd951238c-eab2-4275-a55a-aba64f47677c',
+          name: 'Init',
+          declaredBy: 'Model',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '8dca6bd4-0a51-4a1a-b2f3-928e241f87ca',
+          name: 'M3Element',
+          declaredBy: 'M3Element',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '08d8ef74-c1ae-48fd-8fc9-e7865792b353',
+          name: 'defaults',
+          returnType: 'Init<MethodModel>',
+          body: [
+            'return {',
+            '  name: \'M3Method\',',
+            '  returnType: \'\',',
+            '  visibility: \'public\',',
+            '};',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'b375a569-989d-45a1-beef-8968b12a5c9b',
+          name: 'extends M3Element',
+          kind: 'generalization',
+          source: '',
+          target: 'M3Element',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/MOF/M3/M3Relationship.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3RelationshipClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '890d337b-2bcd-4d4f-a1de-7c096250818d',
+      name: 'M3Relationship',
+      level: 'M3',
+      language: '',
+      namespace: 'MOF.M3',
+      isEntry: true,
+      typeArguments: { M3Element: ['RelationshipModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'fd9305dd-7a6c-444d-a594-7525d55a1c2b',
+          name: 'RelationshipModel',
+          declaredBy: 'RelationshipModel',
+        }),
+        new ImportModel().init({
+          uuid: '27c0268f-96e3-435c-bcea-a972c90e8a7f',
+          name: 'Init',
+          declaredBy: 'Model',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '4825c7ab-0d58-4971-bd2e-0310601aaa46',
+          name: 'M3Element',
+          declaredBy: 'M3Element',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '2d7f9de4-8d13-48e3-aa91-b3d5fe81dc8c',
+          name: 'kind',
+          returnType: 'RelationshipModel[\'kind\']',
+          body: [
+            'return this.model.kind ?? \'\';',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '7a8a0490-4333-4ec9-8f8e-5b6954452117',
+          name: 'source',
+          returnType: 'string',
+          body: [
+            'return this.model.source ?? \'\';',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ebcb7a6e-59fb-4a6d-82d0-ba777ff99af9',
+          name: 'target',
+          returnType: 'string',
+          body: [
+            'return this.model.target ?? \'\';',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e8794e0b-7919-4bbb-b749-308dcb7efd70',
+          name: 'defaults',
+          returnType: 'Init<RelationshipModel>',
+          body: [
+            'return {',
+            '  name: \'M3Relationship\',',
+            '  kind: \'\',',
+            '  source: \'\',',
+            '  target: \'\',',
+            '  multiplicity: \'\',',
+            '  redefines: \'\',',
+            '};',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9fea2386-c146-4b91-9c31-d7fcddc7b327',
+          name: 'extends M3Element',
+          kind: 'generalization',
+          source: '',
+          target: 'M3Element',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/MOF/M3/M3Class.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3ClassClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'bd610094-dbe2-486d-8682-063df0410e15',
+      name: 'M3Class',
+      level: 'M3',
+      language: '',
+      namespace: 'MOF.M3',
+      isEntry: true,
+      typeArguments: { M3Element: ['ClassModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'ff0fbb5f-b70f-4d28-8eec-d9bd79d43296',
+          name: 'ClassModel',
+          declaredBy: 'ClassModel',
+        }),
+        new ImportModel().init({
+          uuid: '7f1c5a47-52e7-4305-b0bf-84b7075fa364',
+          name: 'M3Attribute',
+          declaredBy: 'M3Attribute',
+        }),
+        new ImportModel().init({
+          uuid: '16e18f28-90ff-4239-8669-7a33e5e098ad',
+          name: 'Init',
+          declaredBy: 'Model',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '092b4daa-5de4-4d23-ac88-14f268dc9511',
+          name: 'M3Element',
+          declaredBy: 'M3Element',
+        }),
+        new ImportModel().init({
+          uuid: 'f0498ecd-2b9c-4833-92a7-b7be88a50e07',
+          name: 'M3Method',
+          declaredBy: 'M3Method',
+        }),
+        new ImportModel().init({
+          uuid: '79bcd346-2fe8-4723-a1d4-a2f8a86a73d2',
+          name: 'M3Relationship',
+          declaredBy: 'M3Relationship',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '65b19c18-5335-4b2d-a123-cc543773963b',
+          name: 'relationships',
+          type: 'M3Relationship[]',
+          visibility: 'private',
+          initializer: '[]',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '6b303151-ff59-462d-b138-9c1540a2f15b',
+          name: 'init',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '7485dfe1-511c-4948-b34c-929dae41b72d',
+              name: 'json',
+              type: 'Init<ClassModel> | ClassModel',
+              defaultValue: 'this.defaults()',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'super.init(json);',
+            'this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init()), this.contains(new M3Relationship().init())];',
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b58f9404-55e6-4dc7-939d-c7192b0787d7',
+          name: 'contained',
+          returnType: 'M3Relationship[]',
+          body: [
+            'return this.relationships;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5dfb7d64-9b0b-4459-868a-c1b27740597c',
+          name: 'contains',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '45ca1a4d-52f2-4434-8513-83c5a20c038e',
+              name: 'target',
+              type: 'M3Element',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'M3Relationship',
+          body: [
+            'return new M3Relationship().init({',
+            '  name: `${this.name} contains ${target.name}`,',
+            '  kind: \'contains\',',
+            '  source: this.name,',
+            '  target: target.name,',
+            '  multiplicity: \'0..n\',',
+            '  redefines: \'\',',
+            '});',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: 'c7df6d3b-1fe5-417f-9f10-6d7803f4d829',
+          name: 'defaults',
+          returnType: 'Init<ClassModel>',
+          body: [
+            'return {',
+            '  name: \'M3Class\',',
+            '  level: \'M3\',',
+            '  language: \'\',',
+            '  namespace: \'\',',
+            '};',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9828fa9f-efef-47f2-aa1e-4993b3d0466f',
+          name: 'extends M3Element',
+          kind: 'generalization',
+          source: '',
+          target: 'M3Element',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   /** `src/Model.ts` */
   modelClass(): ClassModel {
     return new ClassModel().init({
@@ -317,6 +709,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Model',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       imports: [
         new ImportModel().init({
@@ -407,6 +800,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'TypedModel',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       imports: [
         new ImportModel().init({
@@ -452,6 +846,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'ItemModel',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       imports: [
         new ImportModel().init({
@@ -544,6 +939,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Displayable',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       imports: [
@@ -616,6 +1012,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Component',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       imports: [
@@ -678,6 +1075,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'View',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       imports: [
@@ -708,6 +1106,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Defaults',
       level: 'M1',
       language: '',
+      namespace: '',
       methods: [
         new MethodModel().init({
           uuid: '2d45661d-4f66-4f4d-be44-e4d0ba2dccc3',
@@ -782,6 +1181,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Mof',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',
@@ -1018,6 +1418,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'UcpUnit',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
       imports: [
@@ -1219,6 +1620,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'File',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       imports: [
@@ -1260,6 +1662,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Folder',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       isInterface: true,
       typeArguments: { Container: ['File'] },
@@ -1346,6 +1749,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'UcpComponent',
       level: 'M1',
       language: '',
+      namespace: '',
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
       typeArguments: { Container: ['File'], UcpUnit: ['M'] },
@@ -1603,6 +2007,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'AttributeModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '41c46056-c410-4d90-ab1c-2c1be6a0167f',
@@ -1675,6 +2080,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'ParameterModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '0812b76f-135b-4416-9477-c4a4fd0518e7',
@@ -1726,6 +2132,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'ImportModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'f27b41cb-ee73-48a0-a2f3-c81824a0e87a',
@@ -1777,6 +2184,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'MethodModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '96963db2-3d84-44c0-96eb-1e9e530f385c',
@@ -1882,6 +2290,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'RelationshipModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '26745538-9fb4-4948-be2c-2a055cf4b296',
@@ -1947,6 +2356,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'TypeAliasModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '39e4cbbb-bfa8-4703-a3ea-6598b767652a',
@@ -1991,6 +2401,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'ClassModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
@@ -2034,6 +2445,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new AttributeModel().init({
           uuid: '93c82e04-22f8-4e65-84b1-aa6d2034b15b',
           name: 'language',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'dd22c2fa-c304-45e5-bbc9-4dfde6ae96ce',
+          name: 'namespace',
           type: '',
           visibility: 'public',
           initializer: "''",
@@ -2133,6 +2551,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '4205ac70-8389-41ce-abab-c6bcb19837c5',
+          name: 'sourceUnit',
+          returnType: 'string',
+          body: [
+            "return `${this.namespace === '' ? '' : `${this.namespace.replace(/\\./g, '/')}/`}${this.name}`;",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '126f9e78-1cc5-49ec-8fba-8e6204d7e80e',
           name: 'bound',
           parameters: [
@@ -2173,6 +2601,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'FileModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',
@@ -2201,6 +2630,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'DefaultFile',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -2256,6 +2686,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'DefaultFolder',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -2311,6 +2742,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'PackageModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '6118b605-73e1-4c41-b384-651e91675b07',
@@ -2339,6 +2771,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Package',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['PackageModel'], Container: ['UcpComponent'] },
       imports: [
@@ -2403,6 +2836,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'NpmDependencyModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'b60c9d36-23d7-4b09-a4bd-76411233f78b',
@@ -2447,6 +2881,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'NpmDependency',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmDependencyModel'] },
       imports: [
@@ -2504,6 +2939,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'NpmPackageModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'c2f92e27-1a48-4a5e-8eff-e0c1d57794a7',
@@ -2597,6 +3033,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'NpmPackage',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmPackageModel'] },
       imports: [
@@ -2845,6 +3282,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'PlantUmlServerModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '02509a37-81d1-4053-bdd2-ed5a61bbad77',
@@ -2882,6 +3320,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'PlantUmlServer',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['PlantUmlServerModel'] },
       imports: [
@@ -3053,6 +3492,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'RadicalOopGateModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'f442e3d6-9bdb-49d4-b545-b72eeab745c9',
@@ -3081,6 +3521,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'RadicalOopGate',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['RadicalOopGateModel'] },
       imports: [
@@ -3143,6 +3584,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'NodeShell',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       imports: [
         new ImportModel().init({
@@ -3329,6 +3771,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Web4MDAModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: 'ace8fd52-06ac-436d-80ec-6e783507c649',
@@ -3399,6 +3842,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'OoshUnitModel',
       level: 'M1',
       language: '',
+      namespace: '',
       imports: [
         new ImportModel().init({
           uuid: '7f025488-cf67-4984-9df5-355c1f1689e0',
@@ -3427,6 +3871,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'OoshUnit',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['OoshUnitModel'] },
       imports: [
@@ -3652,6 +4097,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Namespace',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       imports: [
         new ImportModel().init({
@@ -3787,6 +4233,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Version',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       imports: [
         new ImportModel().init({
@@ -3889,6 +4336,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'Web4MDA',
       level: 'M1',
       language: '',
+      namespace: '',
       isEntry: true,
       typeArguments: { UcpComponent: ['Web4MDAModel'] },
       imports: [

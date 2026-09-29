@@ -76,9 +76,9 @@ export class M1Layout extends UcpComponent<FileModel> {
     for (const c of catalog.classes()) probe.models.set(c.name, c);
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
-      const specifier = `../../${c.name}.js`; // computed: resolved by the runtime (tsx / vitest), never rewritten at build time
+      const specifier = `../../${c.sourceUnit}.js`; // computed: resolved by the runtime (tsx / vitest), never rewritten at build time
       const ctor = ((await import(/* @vite-ignore */ specifier)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
-      if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.name}.ts does not export a class '${c.name}'`);
+      if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.sourceUnit}.ts does not export a class '${c.name}'`);
       M1Layout.components.set(c.name, ctor);
     }
   }
@@ -93,7 +93,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   /** The component (or the Package) whose `src` holds a class (rule 6). */
   ownerOf(c: ClassModel): string {
     if (c.name === this.packageName) return this.packageName;
-    if (this.descends(c.name, 'UcpComponent')) return c.name;
+    if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
@@ -154,7 +154,7 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   private versionOf(owner: string): UcpComponent {
     if (owner === this.packageName) return this.version;
-    const component = this.version.children.find((f) => f instanceof UcpComponent && f.name === owner);
+    const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);
     if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);
     return Version.latest(component);
   }
@@ -165,7 +165,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     const folder = new ctor().init({
       name: name,
     });
-    this.version.add(folder);
+    this.parentOf(name).add(folder);
     Version.latest(folder);
   }
 
@@ -185,8 +185,19 @@ export class M1Layout extends UcpComponent<FileModel> {
     return created;
   }
 
+  /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder. */
   private isComponent(name: string): boolean {
-    return name !== this.packageName && this.descends(name, 'UcpComponent');
+    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent');
+  }
+
+  /**
+   * Where a component's folder hangs (plan standard 5): under its NAMESPACE declared inside the Package's latest
+   * (`MOF.M3` → `latest/MOF/M3/`), or directly under latest when the namespace is ''. Namespace.declare is
+   * check-before-create, so asking again answers the same folder.
+   */
+  private parentOf(name: string): UcpComponent {
+    const namespace = this.models.get(name)?.namespace ?? '';
+    return namespace === '' ? this.version : Namespace.declare(namespace, this.version);
   }
 
   private boundModel(name: string): string {

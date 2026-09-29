@@ -3,6 +3,7 @@ classDiagram
   class ClassModel {
     +'M1' | 'M2' | 'M3' | '' level
     +language
+    +namespace
     +isAbstract
     +isInterface
     +isEntry
@@ -16,6 +17,7 @@ classDiagram
     +constructor()
     +superclass string
     +interfaces string[]
+    +sourceUnit string
     -bound(target) string
   }
   ItemModel <|-- ClassModel

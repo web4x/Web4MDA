@@ -120,6 +120,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
       name: 'M2ES2020Class',
       level: 'M2',
       language: 'ES2020',
+      namespace: '',
     };
   }
 

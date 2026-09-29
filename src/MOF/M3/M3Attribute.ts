@@ -25,3 +25,5 @@ export class M3Attribute extends M3Element<AttributeModel> {
     };
   }
 }
+
+M3Attribute.start();

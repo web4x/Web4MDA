@@ -46,6 +46,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
       name: 'greeter',
       level: 'M1',
       language: 'OOSH',
+      namespace: '',
       imports: [new ImportModel().init({ name: 'line', declaredBy: 'line' })],
       methods: [
         new MethodModel().init({

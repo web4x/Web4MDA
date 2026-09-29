@@ -38,6 +38,7 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
       ...super.defaults(),
       name: 'M2ThinglishTypescriptClass',
       language: 'Thinglish',
+      namespace: '',
     };
   }
 }

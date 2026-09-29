@@ -132,7 +132,7 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
   it('AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)', async () => {
     const units: Array<{ owner: string; json: Record<string, unknown> }> = [];
     for (const c of new M1Catalog().init().classes().filter((m) => m.name.endsWith('Model') && !m.isAbstract)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.name}.ts`).href)) as Record<string, new () => { toJSON(): Record<string, unknown> }>)[c.name];
+      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, new () => { toJSON(): Record<string, unknown> }>)[c.name];
       if (ctor !== undefined) units.push({ owner: c.name, json: new ctor().toJSON() });
     }
     const sample = new Web4MDA().init().sample();

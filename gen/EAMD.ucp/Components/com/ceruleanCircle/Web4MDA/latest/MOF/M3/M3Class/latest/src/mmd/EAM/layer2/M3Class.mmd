@@ -1,0 +1,11 @@
+classDiagram
+  %% M3Class — M1 class bd610094-dbe2-486d-8682-063df0410e15
+  class M3Class {
+    -M3Relationship~~ relationships
+    +constructor()
+    +init(json) this
+    +contained M3Relationship[]
+    -contains(target) M3Relationship
+    #defaults() Init<ClassModel>
+  }
+  M3Element <|-- M3Class

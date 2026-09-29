@@ -101,7 +101,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
       .init()
       .classes()
       .filter((c) => !c.isInterface && !c.isAbstract && c.interfaces.some((i) => i === 'File' || i === 'Folder'))
-      .map((c) => `src/${c.name}.ts`);
+      .map((c) => `src/${c.sourceUnit}.ts`);
     expect(leaves.sort()).toEqual(['src/DefaultFile.ts', 'src/DefaultFolder.ts']); // today's ground truth; the scan itself is derived
     for (const f of leaves) {
       const src = readFileSync(f, 'utf8').replace(/\/\*\*[\s\S]*?\*\//g, '');
@@ -111,11 +111,11 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
       expect(src, f).toMatch(/static override get typeArguments\(\)[^{]*\{\n\s*return \{ UcpComponent: \[FileModel\] \};/);
     }
     const catalog = new M1Catalog().init();
-    for (const f of leaves) expect(catalog.classes().find((c) => `src/${c.name}.ts` === f)?.methods.map((m) => m.name), f).toEqual([]);
+    for (const f of leaves) expect(catalog.classes().find((c) => `src/${c.sourceUnit}.ts` === f)?.methods.map((m) => m.name), f).toEqual([]);
   });
 
   it('AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member', () => {
-    for (const f of new M1Catalog().init().classes().map((c) => `src/${c.name}.ts`)) {
+    for (const f of new M1Catalog().init().classes().map((c) => `src/${c.sourceUnit}.ts`)) {
       const src = readFileSync(f, 'utf8');
       for (const getter of src.matchAll(/static (?:override )?get (implements|typeArguments)\(\)[^{]*\{([\s\S]*?)\n  \}/g)) expect(getter[2], `${f} ${getter[1]}`).not.toContain('super.');
     }

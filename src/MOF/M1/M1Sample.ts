@@ -127,6 +127,7 @@ export class M1Sample extends UcpComponent<ClassModel> {
       name: 'Web4MDA-sample',
       level: '',
       language: '',
+      namespace: '',
     };
   }
 

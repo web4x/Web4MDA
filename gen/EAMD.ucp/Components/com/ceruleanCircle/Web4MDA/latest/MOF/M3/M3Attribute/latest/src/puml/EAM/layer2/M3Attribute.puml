@@ -1,0 +1,7 @@
+@startuml
+' M3Attribute — M1 class 11ae0e62-285f-4228-916e-eba4921eebbc
+class M3Attribute extends M3Element {
+  +constructor()
+  #defaults(): Init<AttributeModel>
+}
+@enduml

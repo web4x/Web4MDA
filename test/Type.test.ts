@@ -73,7 +73,7 @@ class Loaded {
     const catalog = new M1Catalog().init();
     this.classes = catalog.classes();
     for (const c of this.classes) {
-      const url = pathToFileURL(`${process.cwd()}/src/${c.name}.ts`).href;
+      const url = pathToFileURL(`${process.cwd()}/src/${c.sourceUnit}.ts`).href;
       const module = (await import(/* @vite-ignore */ url)) as Record<string, unknown>;
       this.byName.set(c.name, module[c.name]);
     }
@@ -103,7 +103,8 @@ class Loaded {
 
   /** The catalogued classes that are components — AC7's scope, derived from the RUNTIME prototype chain. */
   get components(): string[] {
-    return this.classes.filter((c) => this.instance(c.name) !== undefined).map((c) => c.name);
+    // an ABSTRACT class is constructible at runtime (TS erases `abstract`), so abstractness is read as DECLARED data
+    return this.classes.filter((c) => !c.isAbstract && this.instance(c.name) !== undefined).map((c) => c.name);
   }
 
   /** The same set derived INDEPENDENTLY from the MODEL side: a concrete class whose superclass chain reaches UcpComponent. */
@@ -123,6 +124,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     const loaded = await new Loaded().init();
     const checked: string[] = [];
     for (const model of loaded.models) {
+      if (model.isAbstract) continue; // DECLARED abstract (TS erases the keyword, so the runtime would still construct it)
       const instance = loaded.instance(model.name);
       if (instance === undefined) continue; // abstract or interface: no instance to ask
       expect(instance.type, model.name).toBeDefined();
@@ -200,7 +202,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     const unattached = new M1Catalog().init().attach();
     expect(loaded.components.filter((n) => unattached.includes(n)), 'a loaded component must always receive its model').toEqual([]);
     for (const name of loaded.components) {
-      const source = readFileSync(`src/${name}.ts`, 'utf8');
+      const source = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8');
       expect(source.trimEnd().endsWith(`${name}.start();`), `${name}.ts must end with its process constructor (bootstrap.md rule 6)`).toBe(true);
     }
     expect(loaded.components.sort()).toEqual(loaded.modelledComponents.sort());

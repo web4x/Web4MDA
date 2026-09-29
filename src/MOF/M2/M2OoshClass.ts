@@ -74,6 +74,7 @@ export class M2OoshClass extends M2ES2020Class {
       name,
       level: 'M1',
       language: 'OOSH',
+      namespace: '',
     });
     const lines = source.split('\n');
     let seenFunction = false;
@@ -285,6 +286,7 @@ export class M2OoshClass extends M2ES2020Class {
       ...super.defaults(),
       name: 'M2OoshClass',
       language: 'OOSH',
+      namespace: '',
     };
   }
 

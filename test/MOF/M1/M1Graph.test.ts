@@ -50,7 +50,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   it('the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)', () => {
     const ts = new M2TypescriptClass().init();
     for (const c of graph.classes) {
-      const onDisk = ts.parseDeclaration(readFileSync(`src/${c.name}.ts`, 'utf8'));
+      const onDisk = ts.parseDeclaration(readFileSync(`src/${c.sourceUnit}.ts`, 'utf8'));
       expect([onDisk.name, onDisk.isAbstract, onDisk.superclass, onDisk.interfaces, onDisk.typeParameters], c.name).toEqual([c.name, c.isAbstract, c.superclass, c.interfaces, c.typeParameters]);
     }
   });

@@ -3,6 +3,7 @@
 class ClassModel extends ItemModel {
   +level: 'M1' | 'M2' | 'M3' | '' = ''
   +language = ''
+  +namespace = ''
   +isAbstract = false
   +isInterface = false
   +isEntry = false
@@ -16,6 +17,7 @@ class ClassModel extends ItemModel {
   +constructor()
   +superclass: string
   +interfaces: string[]
+  +sourceUnit: string
   -bound(target: string): string
 }
 @enduml

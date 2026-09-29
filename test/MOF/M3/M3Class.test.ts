@@ -8,6 +8,7 @@ import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
 import { M2MermaidClass } from '../../../src/MOF/M2/M2MermaidClass.js';
 import { M2PlantUmlClass } from '../../../src/MOF/M2/M2PlantUmlClass.js';
 import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
+import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M3Class } from '../../../src/MOF/M3/M3Class.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
@@ -90,6 +91,23 @@ class Factories {
   }
 }
 
+/** Source with comments + blank lines removed and import specifiers normalised to the imported NAME (eamd-ucp AC7). */
+class Reproduced {
+  private text = '';
+  constructor() {}
+  init(source: string): this {
+    this.text = source
+      .split('\n')
+      .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      .map((l) => l.replace(/^(import (?:type )?\{[^}]*\} from )'[^']*\/([A-Za-z0-9]+)(?:\.class|\.interface)?\.js';$/, "$1'$2';"))
+      .join('\n');
+    return this;
+  }
+  toString(): string {
+    return this.text;
+  }
+}
+
 describe('M3Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {
     expect(new RadicalOopGate().init().check(M3Class)).toEqual([]);
@@ -166,6 +184,29 @@ describe('M3Class', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('spec-11 inc-3 (M3 chunk): EVERY src/MOF/M3 file equals the TypeScript its catalog entry generates, modulo imports — M3 is reproduced, the catalog is the source', () => {
+    const catalog = new M1Catalog().init();
+    const ts = new M2TypescriptClass().init();
+    const files = readdirSync('src/MOF/M3').filter((f) => f.endsWith('.ts')).map((f) => f.replace(/\.ts$/, '')); // derived from disk
+    expect(files.length).toBeGreaterThan(0);
+    for (const name of files) {
+      const entry = catalog.classes().find((c) => c.name === name && c.namespace === 'MOF.M3');
+      expect(entry, `${name} has no MOF.M3 catalog entry`).toBeDefined();
+      if (entry === undefined) continue;
+      expect(new Reproduced().init(ts.create(entry).toSource()).toString(), name).toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+    }
+  });
+
+  it('the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED)', () => {
+    const entry = new M1Catalog().init().classes().find((c) => c.name === 'M3Method');
+    if (entry === undefined) throw new Error('fixture: no M3Method entry');
+    const drifted = entry.methods.find((m) => m.name === 'defaults');
+    if (drifted === undefined) throw new Error('fixture: no defaults()');
+    drifted.body = ['return {', "  name: 'M3Drifted',", '};']; // the seed
+    const generated = new Reproduced().init(new M2TypescriptClass().init().create(entry).toSource()).toString();
+    expect(generated).not.toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
   });
 
   it('every M2 class is constructed like any class — new M2X().init() — with no factory in between (AC1)', () => {

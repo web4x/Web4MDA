@@ -53,7 +53,7 @@ class RuntimeComponents {
     return this;
   }
   async names(): Promise<string[]> {
-    const url = (name: string): string => pathToFileURL(`src/${name}.ts`).href;
+    const url = (name: string): string => pathToFileURL(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`).href;
     const { UcpComponent } = (await import(url('UcpComponent'))) as { UcpComponent: abstract new () => object };
     const found: string[] = [];
     for (const name of this.names_) {

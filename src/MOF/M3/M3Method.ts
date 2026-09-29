@@ -23,3 +23,5 @@ export class M3Method extends M3Element<MethodModel> {
     };
   }
 }
+
+M3Method.start();

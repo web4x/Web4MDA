@@ -107,6 +107,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
         name: 'Web4MDA-interfaces',
         level: '',
         language: '',
+        namespace: '',
       })
       .fromModel()
       .focus('Web4MDA');
@@ -134,6 +135,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
       name: 'Web4MDA-graph',
       level: '',
       language: '',
+      namespace: '',
     };
   }
 
