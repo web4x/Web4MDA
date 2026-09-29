@@ -13,3 +13,5 @@ export class M2ES2020Attribute extends M2AbstractAttribute {
     return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;
   }
 }
+
+M2ES2020Attribute.start();

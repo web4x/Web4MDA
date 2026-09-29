@@ -63,6 +63,11 @@ export class M1Layout extends UcpComponent<FileModel> {
     for (const c of catalog.classes()) this.models.set(c.name, c);
     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+    const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+    this.models.set(placed.name, placed);
+    this.layers.set(placed.name, this.layerOf(placed));
+    this.owners.set(placed.name, this.ownerOf(placed));
+    M1Layout.components.set(placed.name, catalog.placedClass);
     for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
     return this;
   }
@@ -77,7 +82,8 @@ export class M1Layout extends UcpComponent<FileModel> {
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
       const specifier = `../../${c.sourceUnit}.js`; // computed: resolved by the runtime (tsx / vitest), never rewritten at build time
-      const ctor = ((await import(/* @vite-ignore */ specifier)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
+      const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature
+      const ctor = module[c.name];
       if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.sourceUnit}.ts does not export a class '${c.name}'`);
       M1Layout.components.set(c.name, ctor);
     }
@@ -119,17 +125,24 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   /** A folder of the Package's own `latest` that is not a class unit (the package diagrams, the M0 sample). */
   packageFolder(...segments: string[]): UcpComponent {
-    return segments.reduce((folder: UcpComponent, segment) => this.plain(folder, segment), this.version);
+    return this.descend(this.version, segments);
+  }
+
+  /** One structural folder per segment, each under the last — check-before-create all the way down. */
+  private descend(folder: UcpComponent, segments: string[]): UcpComponent {
+    const [first, ...rest] = segments;
+    return first === undefined ? folder : this.descend(this.plain(folder, first), rest);
   }
 
   /** Every Folder in the tree, root first — the layout's own inventory. */
   folders(): UcpComponent[] {
-    const all: UcpComponent[] = [];
-    const visit = (f: UcpComponent): void => {
-      all.push(f);
-      for (const child of f.children) if (child instanceof UcpComponent) visit(child);
-    };
-    if (this.root !== undefined) visit(this.root);
+    return this.root === undefined ? [] : this.collect(this.root, []);
+  }
+
+  /** Root first: a Folder, then every Folder below it. */
+  private collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[] {
+    all.push(f);
+    for (const child of f.children) if (child instanceof UcpComponent) this.collect(child, all);
     return all;
   }
 
@@ -210,7 +223,7 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   /** Whether `ancestor` is on the superclass chain of `name` (walked through the catalog's own generalizations). */
   private descends(name: string, ancestor: string): boolean {
-    const seen = new Set<string>();
+    const seen = new Set(['']); // typed by its element; '' is never a superclass (the loop stops on it)
     for (let s = this.bare(this.models.get(name)?.superclass ?? ''); s !== '' && !seen.has(s); s = this.bare(this.models.get(s)?.superclass ?? '')) {
       if (s === ancestor) return true;
       seen.add(s);
@@ -229,3 +242,5 @@ export class M1Layout extends UcpComponent<FileModel> {
     return type.replace(/<.*$/, '');
   }
 }
+
+M1Layout.start();

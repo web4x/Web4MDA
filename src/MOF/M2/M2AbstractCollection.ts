@@ -25,3 +25,5 @@ export class M2AbstractCollection extends M2AbstractRelationship {
     };
   }
 }
+
+M2AbstractCollection.start();

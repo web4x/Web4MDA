@@ -36,7 +36,7 @@ export class M2OoshClass extends M2ES2020Class {
 
   /** Renders an M1 class model as an OOSH script. */
   override sourceOf(c: ClassModel): string {
-    const lines: string[] = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
+    const lines = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
     if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word
     const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.declaredBy)];
     if (sources.length > 0) {
@@ -116,7 +116,7 @@ export class M2OoshClass extends M2ES2020Class {
     const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
     const layout = new M1Catalog().init().layout(root);
-    const written: string[] = [];
+    const written = [];
     for (const name of names) {
       const path = `${sourceDir}/${name}`;
       if (!fs.existsSync(path)) {
@@ -170,8 +170,8 @@ export class M2OoshClass extends M2ES2020Class {
 
   /** From `# <params> # description`, extract the ParameterModels and the description. */
   private parseDoc(doc: string): { parameters: ParameterModel[]; description: string } {
-    const parameters: ParameterModel[] = [];
-    if (!doc.startsWith('#')) return { parameters, description: '' };
+    if (!doc.startsWith('#')) return { parameters: [], description: '' };
+    const parameters = [];
     const parts = doc.replace(/^#\s?/, '').split('#');
     const paramSection = parts[0] ?? '';
     const description = parts.length > 1 ? parts.slice(1).join('#').trim() : '';
@@ -203,7 +203,7 @@ export class M2OoshClass extends M2ES2020Class {
 
   /** Capture the body between matched braces, verbatim. Naive brace counting (best-effort on heredocs/strings). */
   private captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number } {
-    const body: string[] = [];
+    const body = [];
     let depth = 0;
     for (let k = braceLine; k < lines.length; k += 1) {
       const text = k === braceLine ? braceLineText : (lines[k] ?? '');
@@ -235,19 +235,22 @@ export class M2OoshClass extends M2ES2020Class {
     while (bytes.length % 64 !== 56) bytes.push(0);
     for (let i = 7; i >= 0; i -= 1) bytes.push(Math.floor(bitLength / 2 ** (8 * i)) & 0xff);
     const h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
-    const w = new Array<number>(80).fill(0);
-    const rotl = (x: number, n: number): number => ((x << n) | (x >>> (32 - n))) >>> 0;
+    const w = new Array(80).fill(0);
     for (let c = 0; c < bytes.length; c += 64) {
       for (let t = 0; t < 16; t += 1) w[t] = (((bytes[c + 4 * t] ?? 0) << 24) | ((bytes[c + 4 * t + 1] ?? 0) << 16) | ((bytes[c + 4 * t + 2] ?? 0) << 8) | (bytes[c + 4 * t + 3] ?? 0)) >>> 0;
-      for (let t = 16; t < 80; t += 1) w[t] = rotl((w[t - 3] ?? 0) ^ (w[t - 8] ?? 0) ^ (w[t - 14] ?? 0) ^ (w[t - 16] ?? 0), 1);
-      let [a, b, cc, d, e] = h as [number, number, number, number, number];
+      for (let t = 16; t < 80; t += 1) w[t] = this.rotl((w[t - 3] ?? 0) ^ (w[t - 8] ?? 0) ^ (w[t - 14] ?? 0) ^ (w[t - 16] ?? 0), 1);
+      let a = h[0] ?? 0;
+      let b = h[1] ?? 0;
+      let cc = h[2] ?? 0;
+      let d = h[3] ?? 0;
+      let e = h[4] ?? 0;
       for (let t = 0; t < 80; t += 1) {
         const f = t < 20 ? (b & cc) | (~b & d) : t < 40 ? b ^ cc ^ d : t < 60 ? (b & cc) | (b & d) | (cc & d) : b ^ cc ^ d;
         const k = t < 20 ? 0x5a827999 : t < 40 ? 0x6ed9eba1 : t < 60 ? 0x8f1bbcdc : 0xca62c1d6;
-        const temp = (rotl(a, 5) + (f >>> 0) + e + k + (w[t] ?? 0)) >>> 0;
+        const temp = (this.rotl(a, 5) + (f >>> 0) + e + k + (w[t] ?? 0)) >>> 0;
         e = d;
         d = cc;
-        cc = rotl(b, 30);
+        cc = this.rotl(b, 30);
         b = a;
         a = temp;
       }
@@ -258,6 +261,11 @@ export class M2OoshClass extends M2ES2020Class {
       h[4] = ((h[4] ?? 0) + e) >>> 0;
     }
     return h.map((x) => x.toString(16).padStart(8, '0')).join('');
+  }
+
+  /** 32-bit left rotation, the SHA-1 primitive. */
+  private rotl(x: number, n: number): number {
+    return ((x << n) | (x >>> (32 - n))) >>> 0;
   }
 
   /** A deterministic v4-shaped uuid from a seed (stable across runs; passes the uuid gate). */

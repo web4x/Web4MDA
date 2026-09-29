@@ -14,3 +14,5 @@ export class M2PlantUmlAttribute extends M2AbstractAttribute {
     return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.isStatic ? '{static} ' : ''}${a.name}${type} = ${a.initializer}`;
   }
 }
+
+M2PlantUmlAttribute.start();

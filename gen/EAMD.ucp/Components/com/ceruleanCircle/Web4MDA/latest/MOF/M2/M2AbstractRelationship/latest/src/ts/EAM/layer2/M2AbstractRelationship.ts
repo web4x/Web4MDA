@@ -1,0 +1,64 @@
+import { Model } from '../../../../../../../../src/ts/EAM/layer3/Model.js';
+import type { Init } from '../../../../../../../../src/ts/EAM/layer3/Model.js';
+import { RelationshipModel } from '../../../../../../../../src/ts/EAM/layer3/RelationshipModel.js';
+import { UcpComponent } from '../../../../../../../../src/ts/EAM/layer2/UcpComponent.js';
+import { M3Relationship } from '../../../../../../../M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.js';
+
+export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [RelationshipModel] };
+  }
+
+  get relationship(): RelationshipModel {
+    return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();
+  }
+
+  get kind(): RelationshipModel['kind'] {
+    return this.relationship.kind;
+  }
+
+  get source(): string {
+    return this.relationship.source;
+  }
+
+  get target(): string {
+    return this.relationship.target;
+  }
+
+  get redefines(): string {
+    return this.relationship.redefines;
+  }
+
+  get multiplicity(): RelationshipModel['multiplicity'] {
+    return this.relationship.multiplicity === '' ? '0..1' : this.relationship.multiplicity;
+  }
+
+  get isMany(): boolean {
+    return this.multiplicity.endsWith('n');
+  }
+
+  get isOptional(): boolean {
+    return this.multiplicity.startsWith('0');
+  }
+
+  toSource(): string {
+    return `${this.name}: ${this.target} ${this.multiplicity}`;
+  }
+
+  protected override defaults(): Init<RelationshipModel> {
+    return {
+      name: '',
+      kind: '',
+      source: '',
+      target: '',
+      multiplicity: '0..1',
+      redefines: '',
+    };
+  }
+}
+
+M2AbstractRelationship.start();

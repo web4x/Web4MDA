@@ -1,0 +1,11 @@
+classDiagram
+  %% M2ThinglishTypescriptClass — M1 class 9a81823f-e8bc-42ae-8ae8-02b93ad44948
+  class M2ThinglishTypescriptClass {
+    -M2ThinglishClass js
+    +constructor()
+    +directory string
+    +extensionOf(c) string
+    +importFileOf(i) string
+    #defaults() Init<ClassModel>
+  }
+  M2TypescriptClass <|-- M2ThinglishTypescriptClass

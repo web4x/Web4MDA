@@ -1,0 +1,22 @@
+classDiagram
+  %% M1Sample — M1 class ede1a9d3-3625-4802-aaa1-3401385c3fd8
+  class M1Sample {
+    -UcpComponent | undefined root
+    +constructor()
+    +fromModel() this
+    +units UcpUnit[]
+    -collect(u, out) UcpUnit[]
+    +links RelationshipModel[]
+    +toSource() string
+    +markdownOf(file) string
+    +generate(root) Promise<string[]>
+    +start(argv, entry)$ boolean
+    #defaults() Init<ClassModel>
+    -implemented(u) unknown[]
+    -declaresFile(u) boolean
+    -declaresFolder(u) boolean
+    -containments(u) RelationshipModel[]
+    -ends(models, name, found) RelationshipModel[]
+    -held(u, end) UcpUnit[]
+  }
+  UcpComponent <|-- M1Sample

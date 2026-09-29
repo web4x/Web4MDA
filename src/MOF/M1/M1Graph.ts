@@ -24,6 +24,10 @@ export class M1Graph extends UcpComponent<ClassModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
   /** Takes the graph from the catalog's models — superclass, interfaces, type parameters, kind are all theirs. */
   fromModel(catalog: M1Catalog = new M1Catalog().init()): this {
     this.nodes = [...catalog.classes()].sort((a, b) => a.name.localeCompare(b.name));
@@ -36,17 +40,19 @@ export class M1Graph extends UcpComponent<ClassModel> {
    * interface family (every Thinglish interface and the `Interface` marker). A filter on the model, nothing added.
    */
   focus(centre: string): this {
-    const keep = new Set<string>(this.nodes.filter((n) => n.isInterface || n.name === 'Interface').map((n) => n.name));
-    const visit = (name: string): void => {
-      const n = this.nodes.find((x) => x.name === name);
-      if (n === undefined || keep.has(n.name)) return;
-      keep.add(n.name);
-      if (n.superclass !== '') visit(this.bare(n.superclass));
-      for (const i of n.interfaces) visit(this.bare(i));
-    };
-    visit(centre);
+    const keep = new Set(this.nodes.filter((n) => n.isInterface || n.name === 'Interface').map((n) => n.name));
+    this.visit(centre, keep);
     this.nodes = this.nodes.filter((n) => keep.has(n.name));
     return this;
+  }
+
+  /** The type-closure walk of focus(): a node, its superclass chain, every interface along it and THEIR chains. */
+  private visit(name: string, keep: Set<string>): void {
+    const n = this.nodes.find((x) => x.name === name);
+    if (n === undefined || keep.has(n.name)) return;
+    keep.add(n.name);
+    if (n.superclass !== '') this.visit(this.bare(n.superclass), keep);
+    for (const i of n.interfaces) this.visit(this.bare(i), keep);
   }
 
   get classes(): ClassModel[] {
@@ -55,15 +61,19 @@ export class M1Graph extends UcpComponent<ClassModel> {
 
   /** The hierarchy edges — the MODELLED generalization / realization relationships of the nodes, between present nodes. */
   get edges(): RelationshipModel[] {
-    const present = (name: string): boolean => this.nodes.some((n) => n.name === this.bare(name));
-    const edges: RelationshipModel[] = [];
+    const edges = [];
     for (const n of this.nodes) {
       for (const r of n.relationships) {
         if (r.kind !== 'generalization' && r.kind !== 'realization') continue;
-        if (present(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
+        if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
       }
     }
     return edges;
+  }
+
+  /** Whether a (possibly bound) type name is one of the present nodes. */
+  private isPresent(name: string): boolean {
+    return this.nodes.some((n) => n.name === this.bare(name));
   }
 
   /** Classes that extend nothing. */
@@ -124,10 +134,6 @@ export class M1Graph extends UcpComponent<ClassModel> {
       .then(() => M1Graph.interfacesOfWeb4MDA().generate())
       .then((paths) => paths.forEach((p) => console.log(p)));
     return true;
-  }
-
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { UcpComponent: [ClassModel] };
   }
 
   protected override defaults(): Init<ClassModel> {

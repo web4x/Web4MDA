@@ -24,6 +24,10 @@ export class M1Sample extends UcpComponent<ClassModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
   /** Lets Web4MDA create the sample; nothing here invents objects. */
   fromModel(): this {
     this.root = new Web4MDA().init().sample();
@@ -32,18 +36,19 @@ export class M1Sample extends UcpComponent<ClassModel> {
 
   /** Every unit reachable from the sample root along the model's containment ends, root first. */
   get units(): UcpUnit[] {
-    const out: UcpUnit[] = [];
-    const visit = (u: UcpUnit): void => {
-      out.push(u);
-      for (const end of this.containments(u)) for (const child of this.held(u, end.name)) visit(child);
-    };
-    if (this.root !== undefined) visit(this.root);
+    return this.root === undefined ? [] : this.collect(this.root, []);
+  }
+
+  /** Depth-first, root first: a unit, then every unit held along its containment ends. */
+  private collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[] {
+    out.push(u);
+    for (const end of this.containments(u)) for (const child of this.held(u, end.name)) this.collect(child, out);
     return out;
   }
 
   /** The M0 instances of the containment relationships: source uuid → target uuid, named by the end. */
   get links(): RelationshipModel[] {
-    const out: RelationshipModel[] = [];
+    const out = [];
     for (const u of this.units) {
       for (const end of this.containments(u)) {
         for (const child of this.held(u, end.name)) {
@@ -79,7 +84,7 @@ export class M1Sample extends UcpComponent<ClassModel> {
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);
-    const written: string[] = [];
+    const written = [];
     const pumlDir = layout.packageFolder('src', 'puml').path;
     fs.mkdirSync(pumlDir, { recursive: true });
     const puml = `${pumlDir}/${this.name}.puml`;
@@ -118,10 +123,6 @@ export class M1Sample extends UcpComponent<ClassModel> {
     return true;
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { UcpComponent: [ClassModel] };
-  }
-
   protected override defaults(): Init<ClassModel> {
     return {
       name: 'Web4MDA-sample',
@@ -149,20 +150,20 @@ export class M1Sample extends UcpComponent<ClassModel> {
   /** The containment ends the MODEL declares for a unit's class (and its superclasses). */
   private containments(u: UcpUnit): RelationshipModel[] {
     const models = new M1Catalog().init().classes();
-    const ends: RelationshipModel[] = [];
-    let name: string = u.constructor.name;
-    while (name !== '') {
-      const c = models.find((m) => m.name === name);
-      if (c === undefined) break;
-      ends.push(...c.relationships.filter((r) => r.kind === 'contains' && !ends.some((e) => e.name === r.name)));
-      name = c.superclass.replace(/<.*>$/, '');
-    }
-    return ends;
+    return this.ends(models, u.constructor.name, []);
+  }
+
+  /** The containment ends of class `name` and its superclass chain, first declaration of a name wins. */
+  private ends(models: ClassModel[], name: string, found: RelationshipModel[]): RelationshipModel[] {
+    const c = models.find((m) => m.name === name);
+    if (name === '' || c === undefined) return found;
+    found.push(...c.relationships.filter((r) => r.kind === 'contains' && !found.some((e) => e.name === r.name)));
+    return this.ends(models, c.superclass.replace(/<.*>$/, ''), found);
   }
 
   private held(u: UcpUnit, end: string): UcpUnit[] {
     const value = Reflect.get(u, end);
-    return Array.isArray(value) ? value.filter((v): v is UcpUnit => v instanceof UcpUnit) : [];
+    return Array.isArray(value) ? value.filter((v) => v instanceof UcpUnit) : [];
   }
 }
 

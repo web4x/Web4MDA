@@ -1,0 +1,29 @@
+@startuml
+' M2TypescriptClass — M1 class 734e2013-c7fa-4f22-a1d2-8d02f36be893
+class M2TypescriptClass extends M2ES2020Class {
+  +constructor()
+  +extension: string
+  +parseDeclaration(source: string): ClassModel
+  -hierarchy(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel
+  #defaults(): Init<ClassModel>
+  #classHeader(c: ClassModel): string
+  #importLines(c: ClassModel): string[]
+  #typeAliasLines(c: ClassModel): string[]
+  #renders(_m: MethodModel): boolean
+  #methodLines(m: MethodModel, c: ClassModel): string[]
+  #endType(end: M2AbstractRelationship): string
+  #relationshipFieldLines(end: M2AbstractRelationship): string[]
+  #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
+  #bodyLine(line: string): string
+  #implementsReturnType(): string
+  #overrideKeyword(c: ClassModel): string
+  #typeParametersReturnType(): string
+  #typeArgumentsReturnType(): string
+  #attributeLine(a: AttributeModel): string
+  #parameterText(p: ParameterModel): string
+  #methodTypeParametersText(m: MethodModel): string
+  #returnTypeText(m: MethodModel): string
+  #visibilityText(m: MethodModel): string
+  #overrideText(m: MethodModel): string
+}
+@enduml

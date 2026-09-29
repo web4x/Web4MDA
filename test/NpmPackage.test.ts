@@ -49,14 +49,14 @@ describe('NpmPackage — package.json under unit management (spec/bootstrap.md r
     expect(NpmPackage.implements.map((i) => i.name)).toEqual(['Displayable', 'Component', 'Folder']);
     expect(pkg).toBeInstanceOf(UcpUnit);
     expect(pkg.uuid).toMatch(/^[0-9a-f-]{36}$/);
-    expect(pkg.dependencies.map((d) => d.name)).toEqual(['@types/node', 'tsx', 'typescript', 'vitest']);
+    expect(pkg.dependencies.map((d) => d.name)).toEqual(['@types/node', 'esbuild', 'tsx', 'typescript', 'vitest']); // esbuild: the placed M1Catalog's JS compile (design (a))
     for (const d of pkg.dependencies) {
       expect(d, d.name).toBeInstanceOf(NpmDependency);
       expect(d.uuid, d.name).toMatch(/^[0-9a-f-]{36}$/);
       expect(d.range, d.name).toMatch(/^\^\d/);
       expect(d.isDev, d.name).toBe(true);
     }
-    expect(new Set(pkg.dependencies.map((d) => d.uuid)).size).toBe(4);
+    expect(new Set(pkg.dependencies.map((d) => d.uuid)).size).toBe(pkg.dependencies.length); // every uuid distinct — derived, not a pinned count
   });
 
   it('AC2 by CONSTRUCTION: the model has no `scripts` field, only the two verb fields, so a THIRD verb is UNREPRESENTABLE — the gate is the proof, not the defence', () => {

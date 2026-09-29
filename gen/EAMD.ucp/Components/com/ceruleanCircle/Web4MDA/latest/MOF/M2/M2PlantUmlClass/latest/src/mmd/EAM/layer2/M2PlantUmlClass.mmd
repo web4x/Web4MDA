@@ -1,0 +1,19 @@
+classDiagram
+  %% M2PlantUmlClass — M1 class 56f0c3f8-cabc-44cd-bb72-4947f62fb459
+  class M2PlantUmlClass {
+    +constructor()
+    +extension string
+    +sourceOf(c) string
+    +graphSource(title, nodes, edges) string
+    -alias(units, uuid) string
+    +objectSource(title, units, links) string
+    +derived(m1, layout) Promise<string[]>
+    #defaults() Init<ClassModel>
+    #classHeader(c) string
+    -nodeHeader(c) string
+    #interfaceSource(c) string
+    #attributeLine(a) string
+    #relationshipMemberLines(end, _c) string[]
+    #methodLines(m, _c) string[]
+  }
+  M2ES2020Class <|-- M2PlantUmlClass

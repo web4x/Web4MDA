@@ -4,6 +4,7 @@ export class ParameterModel extends ItemModel {
   type = '';
   defaultValue = '';
   isOptional = false;
+  isRest = false;
   constructor() {
     super();
   }

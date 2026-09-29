@@ -1,0 +1,44 @@
+import type { Init } from '../../../../../../../../src/ts/EAM/layer3/Model.js';
+import { ClassModel } from '../../../../../../../../src/ts/EAM/layer3/ClassModel.js';
+import { UcpComponent } from '../../../../../../../../src/ts/EAM/layer2/UcpComponent.js';
+import type { M2ES2020Class } from '../../../../../../../M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+
+export class M1Class extends UcpComponent<ClassModel> {
+  private metaclass: M2ES2020Class | undefined = undefined;
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  override init(model?: Init<ClassModel> | ClassModel, metaclass?: M2ES2020Class): this {
+    super.init(model);
+    this.metaclass = metaclass;
+    return this;
+  }
+
+  get classModel(): ClassModel {
+    return this.model instanceof ClassModel ? this.model : new ClassModel();
+  }
+
+  get extension(): string {
+    return this.metaclass === undefined ? '' : this.metaclass.extensionOf(this.classModel);
+  }
+
+  toSource(): string {
+    return this.metaclass === undefined ? '' : this.metaclass.sourceOf(this.classModel);
+  }
+
+  async save(dir: string): Promise<string> {
+    const source = this.toSource();
+    if (source === '') return '';
+    const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+    fs.writeFileSync(path, source);
+    return path;
+  }
+}
+
+M1Class.start();

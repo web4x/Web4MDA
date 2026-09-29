@@ -1,0 +1,9 @@
+classDiagram
+  %% M2AbstractClass — M1 class 464ba3b0-bb38-4966-baba-f6d15fde48d2
+  class M2AbstractClass {
+    +constructor()
+    +create(classModel) M1Class
+    +createExisting(catalog) M1Class[]
+    #defaults() Init<ClassModel>
+  }
+  M2TypescriptClass <|-- M2AbstractClass

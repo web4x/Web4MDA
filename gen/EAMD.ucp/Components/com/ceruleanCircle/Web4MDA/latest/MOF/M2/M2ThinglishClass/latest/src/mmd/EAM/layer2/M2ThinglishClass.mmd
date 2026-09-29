@@ -1,0 +1,13 @@
+classDiagram
+  %% M2ThinglishClass — M1 class 8202e598-b04e-432a-bf3d-3da7a7f56ccb
+  class M2ThinglishClass {
+    +constructor()
+    +directory string
+    +extensionOf(c) string
+    +importFileOf(i) string
+    #renders(_m) boolean
+    #relationshipMemberLines(end, c) string[]
+    #methodLines(m, c) string[]
+    #defaults() Init<ClassModel>
+  }
+  M2ES2020Class <|-- M2ThinglishClass

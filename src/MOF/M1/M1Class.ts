@@ -48,3 +48,5 @@ export class M1Class extends UcpComponent<ClassModel> {
     return path;
   }
 }
+
+M1Class.start();

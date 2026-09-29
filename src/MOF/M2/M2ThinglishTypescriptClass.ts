@@ -42,3 +42,5 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
     };
   }
 }
+
+M2ThinglishTypescriptClass.start();

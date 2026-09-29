@@ -15,11 +15,13 @@ import { RelationshipModel } from '../../../src/RelationshipModel.js';
 class Generated {
   private root = '';
   constructor() {}
-  init(): this {
+  async init(): Promise<this> {
     this.root = mkdtempSync(`${tmpdir()}/web4mda-thinglish-`);
     const catalog = new M1Catalog().init();
     for (const language of [new M2ThinglishTypescriptClass().init(), new M2ThinglishClass().init()]) {
       mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
+      const placed = catalog.placedModel(); // the ONE placed MOF unit (design (a)): the flat tree holds it like any class its importers need
+      writeFileSync(`${this.root}/${language.directory}/${placed.name}.${language.extensionOf(placed)}`, await catalog.placedSource(language));
       for (const m1 of language.createExisting(catalog)) writeFileSync(`${this.root}/${language.directory}/${m1.name}.${m1.extension}`, m1.toSource()); // save() is async now; this sync helper writes the rendered source itself
     }
     return this;
@@ -46,7 +48,9 @@ class Generated {
 
 describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts', () => {
   const gen = new Generated();
-  beforeAll(() => gen.init());
+  beforeAll(async () => {
+    await gen.init();
+  });
   afterAll(() => gen.drop());
 
   it('both dialects have the §3 shape, create themselves through M3, and file one type per file by kind', () => {

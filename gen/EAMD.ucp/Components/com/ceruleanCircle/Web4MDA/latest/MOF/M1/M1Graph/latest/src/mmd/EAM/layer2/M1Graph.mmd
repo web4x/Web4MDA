@@ -1,0 +1,21 @@
+classDiagram
+  %% M1Graph — M1 class b09ecd95-6aa6-4df8-ba40-63e70cea6f1a
+  class M1Graph {
+    -ClassModel~~ nodes
+    +constructor()
+    +fromModel(catalog) this
+    +focus(centre) this
+    -visit(name, keep) void
+    +classes ClassModel[]
+    +edges RelationshipModel[]
+    -isPresent(name) boolean
+    +roots ClassModel[]
+    +toSource() string
+    +generate(root) Promise<string[]>
+    +interfacesOfWeb4MDA()$ M1Graph
+    +start(argv, entry)$ boolean
+    #defaults() Init<ClassModel>
+    -bare(type) string
+    -edge(source, target, kind) RelationshipModel
+  }
+  UcpComponent <|-- M1Graph

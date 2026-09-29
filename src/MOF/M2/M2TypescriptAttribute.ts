@@ -16,3 +16,5 @@ export class M2TypescriptAttribute extends M2AbstractAttribute {
     return `${visibility}${modifiers}${a.name}${type} = ${a.initializer};`;
   }
 }
+
+M2TypescriptAttribute.start();

@@ -1,0 +1,11 @@
+@startuml
+' M2ThinglishTypescriptClass — M1 class 9a81823f-e8bc-42ae-8ae8-02b93ad44948
+class M2ThinglishTypescriptClass extends M2TypescriptClass {
+  -js: M2ThinglishClass = new M2ThinglishClass().init()
+  +constructor()
+  +directory: string
+  +extensionOf(c: ClassModel): string
+  +importFileOf(i: ImportModel): string
+  #defaults(): Init<ClassModel>
+}
+@enduml

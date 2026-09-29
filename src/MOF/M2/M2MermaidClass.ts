@@ -67,3 +67,5 @@ export class M2MermaidClass extends M2ES2020Class {
     return [`    ${m.visibility === 'private' ? '-' : m.visibility === 'protected' ? '#' : '+'}${signature} ${m.returnType}`];
   }
 }
+
+M2MermaidClass.start();

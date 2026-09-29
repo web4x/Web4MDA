@@ -1,0 +1,25 @@
+import { Model } from '../../../../../../../../src/js/EAM/layer3/Model.js';
+import { AttributeModel } from '../../../../../../../../src/js/EAM/layer3/AttributeModel.js';
+import { UcpComponent } from '../../../../../../../../src/js/EAM/layer2/UcpComponent.js';
+import { M3Attribute } from '../../../../../../../M3/M3Attribute/latest/src/js/EAM/layer2/M3Attribute.js';
+
+export class M2AbstractAttribute extends UcpComponent {
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [AttributeModel] };
+  }
+
+  get attribute() {
+    return this.model instanceof AttributeModel ? this.model : new AttributeModel();
+  }
+
+  toSource() {
+    const a = this.attribute;
+    return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
+  }
+}
+
+M2AbstractAttribute.start();

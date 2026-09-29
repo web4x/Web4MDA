@@ -101,6 +101,7 @@ class Imports {
 describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8)', () => {
   const catalog = new M1Catalog().init();
   const classes = catalog.classes();
+  const units = classes.length + 1; // + the ONE placed MOF unit, M1Catalog (Tron d2cf919, design (a)): a layout module like any other
   const generated = new Tree().init('gen/EAMD.ucp').files;
   const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
 
@@ -109,13 +110,16 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
-    const oracle = await new LayoutOracle().init(classes);
-    const expected = classes.flatMap((c) => oracle.files(c.name, c.isInterface)).sort();
+    const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()]); // the placed unit's folder is derived like any component's
+    // + the ONE placed MOF unit (design (a)): the oracle derives its folder like any component's; placed in the CODE languages only
+    const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f));
+    expect(placed).toHaveLength(4);
+    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].sort();
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
     const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
     expect(classFiles).toEqual(expected);
     const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
-    expect(report).toEqual({ CHECKED: classes.length * 7, SKIPPED: skipped.length, TOTAL: classes.length * 7 + skipped.length });
+    expect(report).toEqual({ CHECKED: classes.length * 7 + placed.length, SKIPPED: skipped.length, TOTAL: classes.length * 7 + placed.length + skipped.length });
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
@@ -164,7 +168,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC7 / rule 8 — every generated import RESOLVES to an existing layout file', () => {
-    expect(modules.length).toBe(classes.length * 4);
+    expect(modules.length).toBe(units * 4);
     const broken = modules.flatMap((f) => new Imports().unresolved(f, readFileSync(f, 'utf8')));
     expect(broken).toEqual([]);
     expect(modules.some((f) => /from '\.\.\//.test(readFileSync(f, 'utf8')))).toBe(true); // cross-folder imports exist and were checked
@@ -180,7 +184,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
 
   it('AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class', async () => {
     const js = modules.filter((f) => /\/src\/(js|thinglish\.js)\//.test(f));
-    expect(js.length).toBe(classes.length * 2);
+    expect(js.length).toBe(units * 2);
     for (const f of js) {
       const name = (f.split('/').pop() ?? '').replace(/(\.class|\.interface)?\.js$/, '');
       const module = (await import(pathToFileURL(f).href)) as Record<string, unknown>;

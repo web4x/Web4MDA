@@ -13,6 +13,10 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [AttributeModel] };
+  }
+
   get attribute(): AttributeModel {
     return this.model instanceof AttributeModel ? this.model : new AttributeModel();
   }
@@ -23,7 +27,6 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { UcpComponent: [AttributeModel] };
-  }
 }
+
+M2AbstractAttribute.start();

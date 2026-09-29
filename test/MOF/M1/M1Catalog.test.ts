@@ -1,5 +1,6 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../src/ImportModel.js';
@@ -29,8 +30,9 @@ class NormalizedSource {
 }
 
 /**
- * The M1 class files under a source root, found RECURSIVELY (spec/eamd-ucp.md AC1). The ONLY exemption is the three
- * meta-level folders `MOF/M1`, `MOF/M2`, `MOF/M3` — the machinery, not M1 classes. Anything else, at any depth
+ * The M1 class files under a source root, found RECURSIVELY (spec/eamd-ucp.md AC1). The ONLY exemption is ONE FILE,
+ * `MOF/M1/M1Catalog.ts` (Tron ruling d2cf919: it cannot catalogue itself; it is PLACED, not generated) — by exact path.
+ * The meta-level folders are catalogued since spec-11 inc-3 (M3 chunk abeefea, M1+M2 after it). Anything else, at any depth
  * (a loose `MOF/Loose.ts` included), is an M1 class and must be catalogued. The former flat `readdirSync('src')`
  * could not see below `src/`, which is how `MOF/OoshUnit.ts` escaped the catalog.
  */
@@ -42,17 +44,17 @@ class M1SourceFiles {
     return this;
   }
   get exempt(): string[] {
-    return ['MOF/M1', 'MOF/M2']; // spec-11 inc-3 chunk 1: M3 is catalogued and reproduced — its exemption is LIFTED
+    return ['MOF/M1/M1Catalog.ts']; // spec-11 inc-3: M3, M1, M2 catalogued and reproduced — ONE file stays exempt (d2cf919)
   }
   names(): string[] {
     return this.walk('').sort();
   }
   private walk(relative: string): string[] {
-    if (this.exempt.includes(relative)) return [];
     const dir = relative === '' ? this.root : `${this.root}/${relative}`;
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = relative === '' ? e.name : `${relative}/${e.name}`;
       if (e.isDirectory()) return this.walk(path);
+      if (this.exempt.includes(path)) return [];
       return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
     });
   }
@@ -106,7 +108,7 @@ describe('M1Catalog', () => {
     expect(Object.keys(pkg.scripts), 'exactly the TWO verbs start and test (bootstrap.md AC2, amended 2026-09-28)').toEqual(['start', 'test']);
   });
 
-  it('lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only MOF/M1|M2|M3 (measured on disk; eamd-ucp AC1)', () => {
+  it('lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919)', () => {
     const onDisk = new M1SourceFiles().init().names();
     const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
     expect(catalogued).toEqual(onDisk);
@@ -154,11 +156,16 @@ describe('M1Catalog', () => {
     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
+    const placed = 'M1Catalog'; // the ONE placed MOF unit (Tron d2cf919, design (a) 4e9ae61): after the catalogued classes, in every CODE language
     const expected = [
       ...names.map((n) => at(n, 'ts', `${n}.ts`)),
+      at(placed, 'ts', `${placed}.ts`),
       ...names.map((n) => at(n, 'js', `${n}.js`)),
+      at(placed, 'js', `${placed}.js`),
       ...names.map((n) => at(n, 'thinglish.ts', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`)),
+      at(placed, 'thinglish.ts', `${placed}.class.ts`),
       ...names.map((n) => at(n, 'thinglish.js', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`)),
+      at(placed, 'thinglish.js', `${placed}.class.js`),
       ...names.flatMap((n) => (svgReachable ? [at(n, 'puml', `${n}.puml`), at(n, 'svg', `${n}.svg`)] : [at(n, 'puml', `${n}.puml`)])),
       ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
     ];
@@ -196,13 +203,54 @@ describe('M1Catalog', () => {
   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
     for (const name of names) {
       const js = readFileSync(`${where(name, 'js')}/${name}.js`, 'utf8');
-      const code = js.replace(/'[^']*'/g, "''"); // keywords are gated in CODE, not inside string literals ('public' is a legal value)
-      expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b(?!\.)/); // ': this.' is a property access, never a type
-      expect(code, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
+      // "no types, no TS keywords" is judged by a JAVASCRIPT PARSER, not by spelling: every annotation, generic argument,
+      // cast, type predicate and TS modifier is a syntax error in JS, while the same words as DATA (the TS renderer's
+      // templates hold 'abstract', 'override', ': string') are legal — the spelling regex REDed on data and was blind to
+      // `: RelationshipModel[]`, `new Set<string>()`, `as X` (spec-11 inc-3 M1/M2 chunk measured all of them).
+      expect(() => transformSync(js, { loader: 'js', format: 'esm' }), name).not.toThrow();
       expect(js, name).not.toMatch(/from 'node:/);
       expect(js, name).not.toMatch(/(?<![.\w])process\./);
       expect(js, name).toMatch(/^(import .* from '(?:\.\/|(?:\.\.\/)+)[\w./]+\.js';\n)*\n?export class \w+/);
     }
+  });
+
+  it('the browser JS gate is failable: a JS parser REDs every TS residue the M1/M2 bodies carried, and stays GREEN on the same words as data (seed -> RED)', () => {
+    const parses = (js: string): boolean => {
+      try {
+        transformSync(js, { loader: 'js', format: 'esm' });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const residue = [
+      'const lines: string[] = [];',
+      'const edges: RelationshipModel[] = [];',
+      'const seen = new Set<string>();',
+      'const visit = (name: string): void => {};',
+      'const ctor = (m as Record<string, X>)[k];',
+      'const us = xs.filter((v): v is U => v instanceof U);',
+      'class A { private x = 1; }',
+      'abstract class B {}',
+      'class C extends D { override y = 1; }',
+    ];
+    for (const seed of residue) expect(parses(`export class S {\n  m() {\n    ${seed}\n  }\n}\n`), seed).toBe(false);
+    expect(parses("export class S {\n  m(a) {\n    return `export abstract class ${a}: string { private override x }`;\n  }\n}\n")).toBe(true); // words as DATA
+  });
+
+  it('design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN', () => {
+    const specifierless = (t: string): string => t.replace(/^(import (?:type )?\{ \w+ \} from ')[^']*(';)$/gm, '$1$2');
+    const src = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
+    const ts = readFileSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`, 'utf8');
+    expect(specifierless(ts)).toBe(specifierless(src));
+    expect(ts).not.toBe(src); // the imports ARE re-pointed: the placed location is not src's
+    const js = readFileSync(`${where('M1Catalog', 'js')}/M1Catalog.js`, 'utf8');
+    expect(() => transformSync(js, { loader: 'js', format: 'esm' })).not.toThrow();
+    expect(js).toMatch(/^(export )?class M1Catalog extends UcpComponent \{$/m);
+    expect(js).toMatch(/^export class M1Catalog |^export \{[^}]*\bM1Catalog\b[^}]*\};?$/m); // exported, in either ESM spelling
+    const drift = ts.replace('placedModel(): ClassModel {', 'placedModel(): ClassModel { // drift'); // the seed
+    expect(drift).not.toBe(ts);
+    expect(specifierless(drift)).not.toBe(specifierless(src));
   });
 
   it('generated JS is semantically identical: it executes as ES modules with the same behaviour', async () => {
@@ -281,17 +329,24 @@ describe('M1Catalog', () => {
 });
 
 describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan', () => {
-  it('eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN by the recursive scan; the meta-level folders are not', () => {
+  it('eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs', () => {
     const root = mkdtempSync(`${tmpdir()}/web4mda-src-`);
     try {
       for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
       writeFileSync(`${root}/Real.ts`, '');
-      writeFileSync(`${root}/MOF/M1/M1Machinery.ts`, '');
-      writeFileSync(`${root}/MOF/M2/M2Machinery.ts`, '');
-      expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: exemptions honoured (M1, M2 — M3 is catalogued since spec-11 inc-3)
-      writeFileSync(`${root}/MOF/M3/M3Machinery.ts`, '');
-      expect(new M1SourceFiles().init(root).names()).toEqual(['M3Machinery', 'Real']); // M3 is NO LONGER exempt: an uncatalogued M3 file is SEEN
-      rmSync(`${root}/MOF/M3/M3Machinery.ts`);
+      writeFileSync(`${root}/MOF/M1/M1Catalog.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: the ONE exemption is honoured
+      for (const level of ['M1', 'M2', 'M3']) {
+        writeFileSync(`${root}/MOF/${level}/${level}Machinery.ts`, ''); // the seed: a 2nd uncatalogued MOF file, at every level
+        expect(new M1SourceFiles().init(root).names()).toEqual([`${level}Machinery`, 'Real']); // SEEN -> the exact-match gate would RED
+        rmSync(`${root}/MOF/${level}/${level}Machinery.ts`);
+      }
+      mkdirSync(`${root}/MOF/M2/M1`, { recursive: true });
+      writeFileSync(`${root}/MOF/M2/M1Catalog.ts`, ''); // same NAME, other folder: the exemption is the exact PATH, never the name
+      writeFileSync(`${root}/MOF/M2/M1/M1Catalog.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['M1Catalog', 'M1Catalog', 'Real']);
+      rmSync(`${root}/MOF/M2/M1Catalog.ts`);
+      rmSync(`${root}/MOF/M2/M1`, { recursive: true });
       writeFileSync(`${root}/MOF/Loose.ts`, ''); // the seed
       expect(new M1SourceFiles().init(root).names()).toEqual(['Loose', 'Real']); // SEEN -> the exact-match gate would RED
       expect(readdirSync(root).filter((f) => f.endsWith('.ts'))).toEqual(['Real.ts']); // the OLD flat scan is blind to it

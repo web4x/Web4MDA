@@ -34,3 +34,5 @@ export class M2AbstractClass extends M2TypescriptClass {
     };
   }
 }
+
+M2AbstractClass.start();

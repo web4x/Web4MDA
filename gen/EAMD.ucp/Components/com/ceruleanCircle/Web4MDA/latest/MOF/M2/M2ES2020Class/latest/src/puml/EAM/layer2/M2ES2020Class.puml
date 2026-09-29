@@ -1,0 +1,45 @@
+@startuml
+' M2ES2020Class — M1 class bcfb1c93-fe8e-496a-a9ba-602554d1f936
+class M2ES2020Class extends UcpComponent {
+  -layout: M1Layout | undefined = undefined
+  +constructor()
+  +language: string
+  +extension: string
+  +extensionOf(_c: ClassModel): string
+  +directory: string
+  +within(layout: M1Layout): this
+  +importFileOf(i: ImportModel): string
+  +specifier(c: ClassModel, i: ImportModel): string
+  +create(classModel: ClassModel): M1Class
+  +createExisting(catalog: M1Catalog): M1Class[]
+  +derived(_m1: M1Class, _layout: M1Layout): Promise<string[]>
+  +sourceOf(c: ClassModel): string
+  #defaults(): Init<ClassModel>
+  #importLines(c: ClassModel): string[]
+  +importLine(i: ImportModel, c: ClassModel): string
+  #ends(c: ClassModel): RelationshipModel[]
+  #end(r: RelationshipModel): M2AbstractRelationship
+  #relationshipFieldLines(end: M2AbstractRelationship): string[]
+  #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
+  #typeAliasLines(_c: ClassModel): string[]
+  #renders(m: MethodModel): boolean
+  #implementsLines(c: ClassModel): string[]
+  #overrideKeyword(_c: ClassModel): string
+  #implementsReturnType(): string
+  #classHeader(c: ClassModel): string
+  #bare(type: string): string
+  #templateLines(c: ClassModel): string[]
+  #typeParametersReturnType(): string
+  #typeArgumentsReturnType(): string
+  #attributeLine(a: AttributeModel): string
+  #constructorLines(c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+  #bodyLine(line: string): string
+  #parameterText(p: ParameterModel): string
+  #returnTypeText(_m: MethodModel): string
+  #visibilityText(_m: MethodModel): string
+  #overrideText(_m: MethodModel): string
+  #signature(m: MethodModel): string
+  #methodTypeParametersText(_m: MethodModel): string
+}
+@enduml

@@ -199,17 +199,25 @@ describe('M3Class', () => {
     }
   });
 
-  it('spec-11 inc-3 (M3 chunk): EVERY src/MOF/M3 file equals the TypeScript its catalog entry generates, modulo imports — M3 is reproduced, the catalog is the source', () => {
+  it('spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)', () => {
     const catalog = new M1Catalog().init();
     const ts = new M2TypescriptClass().init();
-    const files = readdirSync('src/MOF/M3').filter((f) => f.endsWith('.ts')).map((f) => f.replace(/\.ts$/, '')); // derived from disk
-    expect(files.length).toBeGreaterThan(0);
-    for (const name of files) {
-      const entry = catalog.classes().find((c) => c.name === name && c.namespace === 'MOF.M3');
-      expect(entry, `${name} has no MOF.M3 catalog entry`).toBeDefined();
-      if (entry === undefined) continue;
-      expect(new Reproduced().init(ts.create(entry).toSource()).toString(), name).toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+    const exempt = ['M1/M1Catalog']; // the ONE placed, uncatalogued MOF unit — by exact path, never a pattern
+    let reproduced = 0;
+    for (const level of ['M1', 'M2', 'M3']) {
+      const files = readdirSync(`src/MOF/${level}`).filter((f) => f.endsWith('.ts')).map((f) => f.replace(/\.ts$/, '')); // derived from disk
+      expect(files.length, level).toBeGreaterThan(0);
+      for (const name of files) {
+        if (exempt.includes(`${level}/${name}`)) continue;
+        const entry = catalog.classes().find((c) => c.name === name && c.namespace === `MOF.${level}`);
+        expect(entry, `${level}/${name} has no MOF.${level} catalog entry`).toBeDefined();
+        if (entry === undefined) continue;
+        expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${level}/${name}`).toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+        reproduced++;
+      }
     }
+    expect(catalog.classes().some((c) => c.name === 'M1Catalog')).toBe(false); // the exempt unit is NOT catalogued (it cannot catalogue itself)
+    expect(reproduced).toBeGreaterThan(20); // derived above; this guard only stops a vacuous pass
   });
 
   it('the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED)', () => {
@@ -220,6 +228,20 @@ describe('M3Class', () => {
     drifted.body = ['return {', "  name: 'M3Drifted',", '};']; // the seed
     const generated = new Reproduced().init(new M2TypescriptClass().init().create(entry).toSource()).toString();
     expect(generated).not.toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+  });
+
+  it('the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED)', () => {
+    for (const level of ['MOF.M1', 'MOF.M2']) {
+      const entry = new M1Catalog().init().classes().find((c) => c.namespace === level && c.methods.some((m) => m.body.length > 0));
+      if (entry === undefined) throw new Error(`fixture: no ${level} entry with a method body`);
+      const src = new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString();
+      const ts = new M2TypescriptClass().init();
+      expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${entry.name} GREEN before the seed`).toBe(src);
+      const drifted = entry.methods.find((m) => m.body.length > 0);
+      if (drifted === undefined) throw new Error('fixture');
+      drifted.body = [...drifted.body.slice(0, -1), 'void 0;', ...drifted.body.slice(-1)]; // the seed: CODE (the normalizer strips comment lines)
+      expect(new Reproduced().init(ts.create(entry).toSource()).toString(), entry.name).not.toBe(src);
+    }
   });
 
   it('every M2 class is constructed like any class — new M2X().init() — with no factory in between (AC1)', () => {

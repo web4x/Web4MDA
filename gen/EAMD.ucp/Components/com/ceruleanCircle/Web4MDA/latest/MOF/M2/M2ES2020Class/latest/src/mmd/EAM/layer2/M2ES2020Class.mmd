@@ -1,0 +1,45 @@
+classDiagram
+  %% M2ES2020Class — M1 class bcfb1c93-fe8e-496a-a9ba-602554d1f936
+  class M2ES2020Class {
+    -M1Layout | undefined layout
+    +constructor()
+    +language string
+    +extension string
+    +extensionOf(_c) string
+    +directory string
+    +within(layout) this
+    +importFileOf(i) string
+    +specifier(c, i) string
+    +create(classModel) M1Class
+    +createExisting(catalog) M1Class[]
+    +derived(_m1, _layout) Promise<string[]>
+    +sourceOf(c) string
+    #defaults() Init<ClassModel>
+    #importLines(c) string[]
+    +importLine(i, c) string
+    #ends(c) RelationshipModel[]
+    #end(r) M2AbstractRelationship
+    #relationshipFieldLines(end) string[]
+    #relationshipMemberLines(_end, _c) string[]
+    #typeAliasLines(_c) string[]
+    #renders(m) boolean
+    #implementsLines(c) string[]
+    #overrideKeyword(_c) string
+    #implementsReturnType() string
+    #classHeader(c) string
+    #bare(type) string
+    #templateLines(c) string[]
+    #typeParametersReturnType() string
+    #typeArgumentsReturnType() string
+    #attributeLine(a) string
+    #constructorLines(c) string[]
+    #methodLines(m, _c) string[]
+    #bodyLine(line) string
+    #parameterText(p) string
+    #returnTypeText(_m) string
+    #visibilityText(_m) string
+    #overrideText(_m) string
+    #signature(m) string
+    #methodTypeParametersText(_m) string
+  }
+  UcpComponent <|-- M2ES2020Class

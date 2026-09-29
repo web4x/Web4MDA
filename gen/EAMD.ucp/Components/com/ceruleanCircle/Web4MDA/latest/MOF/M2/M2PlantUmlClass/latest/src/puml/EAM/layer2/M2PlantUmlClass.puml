@@ -1,0 +1,19 @@
+@startuml
+' M2PlantUmlClass — M1 class 56f0c3f8-cabc-44cd-bb72-4947f62fb459
+class M2PlantUmlClass extends M2ES2020Class {
+  +constructor()
+  +extension: string
+  +sourceOf(c: ClassModel): string
+  +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string
+  -alias(units: UcpUnit[], uuid: string): string
+  +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string
+  +derived(m1: M1Class, layout: M1Layout): Promise<string[]>
+  #defaults(): Init<ClassModel>
+  #classHeader(c: ClassModel): string
+  -nodeHeader(c: ClassModel): string
+  #interfaceSource(c: ClassModel): string
+  #attributeLine(a: AttributeModel): string
+  #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+}
+@enduml

@@ -27,6 +27,10 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
   get language(): string {
     return this.model.language ?? '';
   }
@@ -91,7 +95,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   /** Renders an M1 class model as source in this metaclass's language. */
   sourceOf(c: ClassModel): string {
-    const lines: string[] = this.importLines(c);
+    const lines = this.importLines(c);
     if (lines.length > 0) lines.push('');
     lines.push(...this.typeAliasLines(c));
     lines.push(this.classHeader(c));
@@ -109,10 +113,6 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
       lines.push(`${c.name}.start();`);
     }
     return lines.join('\n') + '\n';
-  }
-
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { UcpComponent: [ClassModel] };
   }
 
   protected override defaults(): Init<ClassModel> {
@@ -198,7 +198,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
    * framework merges the chain (a later binding of the same template wins).
    */
   protected templateLines(c: ClassModel): string[] {
-    const lines: string[] = [];
+    const lines = [];
     if (c.typeParameters.length > 0) {
       const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` → `M`
       const genericSuper = c.superclass.includes('<'); // only a generic superclass declares typeParameters already
@@ -242,7 +242,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   protected parameterText(p: ParameterModel): string {
-    return `${p.name}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
+    return `${p.isRest ? '...' : ''}${p.name}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
   }
 
   protected returnTypeText(_m: MethodModel): string {
@@ -270,3 +270,5 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return '';
   }
 }
+
+M2ES2020Class.start();

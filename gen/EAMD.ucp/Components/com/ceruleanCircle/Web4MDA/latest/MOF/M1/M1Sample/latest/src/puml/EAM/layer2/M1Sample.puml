@@ -1,0 +1,22 @@
+@startuml
+' M1Sample — M1 class ede1a9d3-3625-4802-aaa1-3401385c3fd8
+class M1Sample extends UcpComponent {
+  -root: UcpComponent | undefined = undefined
+  +constructor()
+  +fromModel(): this
+  +units: UcpUnit[]
+  -collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[]
+  +links: RelationshipModel[]
+  +toSource(): string
+  +markdownOf(file: UcpComponent): string
+  +generate(root): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+  -implemented(u: UcpUnit): unknown[]
+  -declaresFile(u: UcpUnit): boolean
+  -declaresFolder(u: UcpUnit): boolean
+  -containments(u: UcpUnit): RelationshipModel[]
+  -ends(models: ClassModel[], name: string, found: RelationshipModel[]): RelationshipModel[]
+  -held(u: UcpUnit, end: string): UcpUnit[]
+}
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+' M2AbstractRelationship — M1 class b6ffc2b0-44d5-426e-af90-95f1f8d28465
+class M2AbstractRelationship extends UcpComponent {
+  +constructor()
+  +relationship: RelationshipModel
+  +kind: RelationshipModel['kind']
+  +source: string
+  +target: string
+  +redefines: string
+  +multiplicity: RelationshipModel['multiplicity']
+  +isMany: boolean
+  +isOptional: boolean
+  +toSource(): string
+  #defaults(): Init<RelationshipModel>
+}
+@enduml

@@ -14,3 +14,5 @@ export class M2MermaidAttribute extends M2AbstractAttribute {
     return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${type}${a.name}${a.isStatic ? '$' : ''}`;
   }
 }
+
+M2MermaidAttribute.start();

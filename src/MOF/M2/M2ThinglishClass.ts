@@ -54,3 +54,5 @@ export class M2ThinglishClass extends M2ES2020Class {
     };
   }
 }
+
+M2ThinglishClass.start();

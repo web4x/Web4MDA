@@ -1,0 +1,32 @@
+import { ClassModel } from '../../../../../../../../src/js/EAM/layer3/ClassModel.js';
+import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
+import { M2TypescriptClass } from '../../../../../../M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js';
+import { M3Class } from '../../../../../../../M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
+
+export class M2AbstractClass extends M2TypescriptClass {
+  constructor() {
+    super();
+  }
+
+  create(classModel) {
+    const m1 = new ClassModel().init({
+      ...classModel.toJSON(),
+      isAbstract: true,
+    });
+    return super.create(m1);
+  }
+
+  createExisting(catalog) {
+    return catalog.abstractClasses().map((c) => this.create(c));
+  }
+
+  defaults() {
+    return {
+      ...super.defaults(),
+      name: 'M2AbstractClass',
+      isAbstract: true,
+    };
+  }
+}
+
+M2AbstractClass.start();

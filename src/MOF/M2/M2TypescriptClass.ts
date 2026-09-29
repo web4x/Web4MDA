@@ -38,12 +38,14 @@ export class M2TypescriptClass extends M2ES2020Class {
       });
     }
     const name = m[2] ?? '';
-    const written = [...(m[4] === undefined ? [] : [[m[4], 'generalization'] as const]), ...(m[5] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '').map((x) => [x, 'realization'] as const)];
-    const typeArguments: Record<string, string[]> = {};
-    for (const [w] of written) {
-      const bound = /^(\w+)<([\w, ]+)>$/.exec(w);
-      if (bound !== null) typeArguments[bound[1] ?? ''] = (bound[2] ?? '').split(',').map((t) => t.trim());
-    }
+    const extended = m[4] === undefined ? [] : [m[4]];
+    const implemented = (m[5] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '');
+    const typeArguments = Object.fromEntries(
+      [...extended, ...implemented]
+        .map((w) => /^(\w+)<([\w, ]+)>$/.exec(w))
+        .filter((b) => b !== null)
+        .map((b) => [b[1] ?? '', (b[2] ?? '').split(',').map((t) => t.trim())]),
+    );
     return new ClassModel().init({
       name,
       level: '',
@@ -52,7 +54,7 @@ export class M2TypescriptClass extends M2ES2020Class {
       isAbstract: m[1] !== undefined,
       typeParameters: (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== ''),
       typeArguments,
-      relationships: written.map(([w, kind]) => this.hierarchy(name, w.replace(/<.*>$/, ''), kind)),
+      relationships: [...extended.map((w) => this.hierarchy(name, w.replace(/<.*>$/, ''), 'generalization')), ...implemented.map((w) => this.hierarchy(name, w.replace(/<.*>$/, ''), 'realization'))],
     });
   }
 
@@ -91,7 +93,7 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   /** The type aliases a class owns, before its header: `export type Json<M> = …;` — TypeScript only (erased at build). */
   protected override typeAliasLines(c: ClassModel): string[] {
-    const lines: string[] = [];
+    const lines = [];
     for (const t of c.typeAliases) {
       const generic = t.typeParameters.length === 0 ? '' : `<${t.typeParameters.join(', ')}>`;
       lines.push(`export type ${t.name}${generic} = ${t.definition};`, '');
@@ -150,7 +152,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected override parameterText(p: ParameterModel): string {
-    return `${p.name}${p.isOptional ? '?' : ''}: ${p.type}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
+    return `${p.isRest ? '...' : ''}${p.name}${p.isOptional ? '?' : ''}${p.type === '' ? '' : `: ${p.type}`}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
   }
 
   protected override methodTypeParametersText(m: MethodModel): string {
@@ -169,3 +171,5 @@ export class M2TypescriptClass extends M2ES2020Class {
     return m.isOverride ? 'override ' : '';
   }
 }
+
+M2TypescriptClass.start();

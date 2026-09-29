@@ -14,6 +14,10 @@ export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
     super();
   }
 
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [RelationshipModel] };
+  }
+
   get relationship(): RelationshipModel {
     return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();
   }
@@ -54,10 +58,6 @@ export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
     return `${this.name}: ${this.target} ${this.multiplicity}`;
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { UcpComponent: [RelationshipModel] };
-  }
-
   protected override defaults(): Init<RelationshipModel> {
     return {
       name: '',
@@ -69,3 +69,5 @@ export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
     };
   }
 }
+
+M2AbstractRelationship.start();

@@ -53,15 +53,19 @@ export class M2PlantUmlClass extends M2ES2020Class {
    * ONE object diagram of M0 instances: each unit as `object "<name> : <Class>"` with its model's fields, each
    * containment link (an M0 relationship instance: source uuid → target uuid, named by the end) as `*--`.
    */
+  /** The object-diagram alias of a unit: `o<1-based position>`. */
+  private alias(units: UcpUnit[], uuid: string): string {
+    return `o${units.findIndex((u) => u.uuid === uuid) + 1}`;
+  }
+
   objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string {
-    const alias = (uuid: string): string => `o${units.findIndex((u) => u.uuid === uuid) + 1}`;
     const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];
     for (const u of units) {
-      lines.push(`object "${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}" as ${alias(u.uuid)} {`);
+      lines.push(`object "${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
       for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);
       lines.push('}');
     }
-    for (const l of links) lines.push(`${alias(l.source)} *-- ${alias(l.target)} : ${l.name}`);
+    for (const l of links) lines.push(`${this.alias(units, l.source)} *-- ${this.alias(units, l.target)} : ${l.name}`);
     lines.push('@enduml');
     return lines.join('\n') + '\n';
   }
@@ -118,9 +122,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
 
   protected override methodLines(m: MethodModel, _c: ClassModel): string[] {
     const modifier = `${m.isStatic ? '{static} ' : ''}${m.isAbstract ? '{abstract} ' : ''}`;
-    const params = m.parameters.map((p) => `${p.name}: ${p.type}`).join(', ');
+    const params = m.parameters.map((p) => (p.type === '' ? p.name : `${p.name}: ${p.type}`)).join(', ');
     const generic = m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`;
     const signature = m.isGetter ? `${m.name}` : `${m.name}${generic}(${params})`;
     return [`  ${m.visibility === 'private' ? '-' : m.visibility === 'protected' ? '#' : '+'}${modifier}${signature}: ${m.returnType}`];
   }
 }
+
+M2PlantUmlClass.start();

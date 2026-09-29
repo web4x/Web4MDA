@@ -18,10 +18,12 @@ class OneEntryPoint {
   callSites(files: string[]): Array<{ file: string; method: string }> {
     const out: Array<{ file: string; method: string }> = [];
     for (const file of files) {
+      // ONE left-to-right tokenizer per line: each string ('…', "…", `…`) and each // comment is consumed WHOLE, so a
+      // "''" literal can never shift the pairing of the next '…' (the whole-file /'[^']*'/ pass did exactly that once the
+      // M1/M2 entries added "''" defaults: it exposed UcpUnit's modelled body string 'Mof.register(this);' as a call).
       const lines = readFileSync(file, 'utf8')
-        .replace(/'[^']*'/g, "''")
-        .replace(/`[^`]*`/g, '``')
-        .split('\n');
+        .split('\n')
+        .map((l) => l.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`|\/\/.*$/g, (t) => (t.startsWith('//') ? '' : `${t[0]}${t[0]}`)));
       let method = '';
       for (const line of lines) {
         const declared = /^\s+(?:static |override |async |private |protected )*(\w+)\(/.exec(line);

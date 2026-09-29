@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 48 modelled classes, 52 edges
+title Web4MDA-graph: 67 modelled classes, 71 edges
 class AttributeModel
 class ClassModel
 interface Component
@@ -15,6 +15,25 @@ interface Folder
 class ImportModel
 abstract class Interface
 abstract class ItemModel
+class M1Class
+class M1Graph
+class M1Layout
+class M1Sample
+class M2AbstractAttribute
+class M2AbstractClass
+class M2AbstractCollection
+class M2AbstractRelationship
+class M2ES2020Attribute
+class M2ES2020Class
+class M2MermaidAttribute
+class M2MermaidClass
+class M2OoshClass
+class M2PlantUmlAttribute
+class M2PlantUmlClass
+class M2ThinglishClass
+class M2ThinglishTypescriptClass
+class M2TypescriptAttribute
+class M2TypescriptClass
 class M3Attribute
 class M3Class
 abstract class M3Element<M>
@@ -64,6 +83,25 @@ File <|-- Folder
 Container <|.. Folder
 ItemModel <|-- ImportModel
 TypedModel <|-- ItemModel
+UcpComponent <|-- M1Class
+UcpComponent <|-- M1Graph
+UcpComponent <|-- M1Layout
+UcpComponent <|-- M1Sample
+UcpComponent <|-- M2AbstractAttribute
+M2TypescriptClass <|-- M2AbstractClass
+M2AbstractRelationship <|-- M2AbstractCollection
+UcpComponent <|-- M2AbstractRelationship
+M2AbstractAttribute <|-- M2ES2020Attribute
+UcpComponent <|-- M2ES2020Class
+M2AbstractAttribute <|-- M2MermaidAttribute
+M2ES2020Class <|-- M2MermaidClass
+M2ES2020Class <|-- M2OoshClass
+M2AbstractAttribute <|-- M2PlantUmlAttribute
+M2ES2020Class <|-- M2PlantUmlClass
+M2ES2020Class <|-- M2ThinglishClass
+M2TypescriptClass <|-- M2ThinglishTypescriptClass
+M2AbstractAttribute <|-- M2TypescriptAttribute
+M2ES2020Class <|-- M2TypescriptClass
 M3Element <|-- M3Attribute
 M3Element <|-- M3Class
 UcpComponent <|-- M3Element
