@@ -86,7 +86,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     const dirty = execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
     expect(dirty, 'the real pipeline changed committed gen/ — commit the regenerate, or the model and gen/ drifted').toBe('');
     expect(printed.length).toBeGreaterThan(200);
-  }, 60000);
+  }, 15000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
     const scratch = new Scratch().init();
@@ -98,7 +98,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     } finally {
       scratch.drop();
     }
-  }, 60000);
+  }, 20000); // max 6.3s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a step removed from the `generate` chain — its artifacts are not produced → RED', () => {
     const scratch = new Scratch().init();
@@ -111,7 +111,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     } finally {
       scratch.drop();
     }
-  }, 60000);
+  }, 15000); // max 4.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED', () => {
     const scratch = new Scratch().init();
@@ -125,7 +125,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     } finally {
       scratch.drop();
     }
-  }, 60000);
+  }, 20000); // max 6.4s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
     const scratch = new Scratch().init();
@@ -138,7 +138,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     } finally {
       scratch.drop();
     }
-  }, 60000);
+  }, 20000); // max 6.1s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)', () => {
     const scratch = new Scratch().init();
