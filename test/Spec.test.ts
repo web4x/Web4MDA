@@ -41,6 +41,10 @@ class Docs {
     const struck = phantom.filter((s) => !unmarked.includes(s));
     return { violations: unmarked, allowed: struck.map((s) => `${s} [struck]`) };
   }
+  /** The allowance MULTISET keyed FILE + TOKEN + MARKER: line numbers stripped (an edit that shifts lines must not RED), COUNT kept (a duplicated allowance is a change). */
+  keyedAllowances(allowed: string[]): string[] {
+    return allowed.map((a) => a.replace(/:\d+ /, ' ')).sort();
+  }
   scan(files = this.docFiles(), pkg?: string): { violations: string[]; allowed: string[] } {
     const defined = this.packageScripts(pkg);
     const violations: string[] = [];
@@ -76,19 +80,31 @@ describe('spec + README stay TRUE by construction (doc-rot gate — derived from
     console.log(`doc-rot ARM3 allowances (${allowed.length}) — every marked phantom, printed so no allowance hides:\n${allowed.join('\n')}`);
     expect(violations).toEqual([]);
   });
-  it('ARM3 GREEN direction on REAL disk: the docs legitimately name abolished scripts, and each is SEEN + allowed by a structural marker (not merely absent)', () => {
-    const { allowed } = new Docs().init().scan();
-    // keyed on FILE + TOKEN + MARKER, never a line number: a spec edit that shifts lines must not false-RED (42cfed6 did)
-    const keyed = new Set(allowed.map((a) => a.replace(/:\d+ /, ' ')));
-    for (const k of [
-      'spec/bootstrap.md build [blockquote]', // Tron's verbatim quote
-      'spec/bootstrap.md generate:oosh [struck]', // the abolished four-step chain (before-state)
-      'spec/bootstrap.md generate:graph [struck]',
-      'spec/bootstrap.md generate:sample [struck]',
-      'spec/bootstrap.md build [struck]', // rule 1: no npm run build
-      'spec/index.md build [struck]', // the index row
-    ]) expect(keyed.has(k), k).toBe(true);
+  /** The EXACT asserted allowance multiset (oopPO ruling): every structurally-marked phantom the docs may name, and NOTHING else. */
+  const ALLOWANCES = [
+    'spec/bootstrap.md build [blockquote]', // Tron's verbatim quote
+    'spec/bootstrap.md build [struck]', // rule 1: no npm run build
+    'spec/bootstrap.md build [struck]', // AC18's own allowance prose names it, struck — a MULTISET: the old Set collapsed this duplicate
+    'spec/bootstrap.md generate:graph [struck]', // the abolished four-step chain (before-state)
+    'spec/bootstrap.md generate:oosh [struck]',
+    'spec/bootstrap.md generate:sample [struck]',
+    'spec/index.md build [struck]', // the index row
+  ].sort();
+
+  it('ARM3 GREEN direction on REAL disk: the allowance set is EXACT — an ADDED or a REMOVED allowance REDs (a marker is a disclosed exemption, never a silent one)', () => {
+    const docs = new Docs().init();
+    expect(docs.keyedAllowances(docs.scan().allowed)).toEqual(ALLOWANCES);
   });
+
+  it('ARM3 exact allowance set is failable BOTH ways: added, removed and duplicated allowances all differ from the asserted multiset', () => {
+    const docs = new Docs().init();
+    const real = ALLOWANCES.map((k, i) => k.replace(' ', `:${i + 1} `));
+    expect(docs.keyedAllowances(real)).toEqual(ALLOWANCES); // line numbers stripped
+    expect(docs.keyedAllowances([...real, 'spec/mof.md:9 generate [struck]'])).not.toEqual(ALLOWANCES); // ADDED
+    expect(docs.keyedAllowances(real.slice(1))).not.toEqual(ALLOWANCES); // REMOVED
+    expect(docs.keyedAllowances([...real, real[0] ?? ''])).not.toEqual(ALLOWANCES); // DUPLICATED (multiset count)
+  });
+
   it('ARM3 RED direction is failable: a plain current-tense phantom instruction is a VIOLATION, a marked one is ALLOWED', () => {
     const docs = new Docs().init();
     const defined = ['start'];
