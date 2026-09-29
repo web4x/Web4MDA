@@ -36,4 +36,16 @@ describe('Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC
     expect(leaf.namespace).toBe('org.com.ceruleanCircle');
     expect(Namespace.declare('org.com.ceruleanCircle', root)).toBe(leaf); // and declare finds it at its new place
   });
+
+  it('names are unique per parent REGARDLESS of kind: a same-named non-Namespace sibling is a NAMED error, never a 2nd sibling', () => {
+    const root = new DefaultFolder().init({ name: 'src' });
+    root.add(new DefaultFolder().init({ name: 'com' })); // a plain folder already holds the name
+    expect(() => Namespace.declare('com.ceruleanCircle', root)).toThrow(/'com' under 'src' is a DefaultFolder, not a Namespace — names are unique per parent/);
+    expect(root.children.filter((c) => c instanceof DefaultFolder && c.name === 'com')).toHaveLength(1); // no second sibling was added
+  });
+
+  it('a missing `under` is a NAMED error, never a raw TypeError', () => {
+    const declare = Namespace.declare as (dotted: string, under?: DefaultFolder) => Namespace;
+    expect(() => declare('com.ceruleanCircle')).toThrow(/Namespace.declare: no `under` given — the parent folder is REQUIRED/);
+  });
 });

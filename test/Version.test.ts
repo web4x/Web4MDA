@@ -3,6 +3,7 @@ import { DefaultFolder } from '../src/DefaultFolder.js';
 import { Namespace } from '../src/Namespace.js';
 import { RadicalOopGate } from '../src/RadicalOopGate.js';
 import { Version } from '../src/Version.js';
+import { Web4MDA } from '../src/Web4MDA.js';
 
 /** The Versions a component folder holds. */
 class Versions {
@@ -47,5 +48,21 @@ describe('Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md
     expect(new Versions().init(component).names()).toEqual(['latest', '1.0.0']);
     expect(tag.children).toEqual([]); // a semver tag is ONE folder, never split into 1/0/0
     expect(Version.named('1.0.0', component)).toBe(tag);
+  });
+
+  it('Version.latest over an existing NON-Version child named latest is a NAMED error — one latest per component', () => {
+    const component = new DefaultFolder().init({ name: 'GoogleMap' });
+    component.add(new Namespace().init({ name: 'latest' })); // a plain Namespace already holds the name
+    expect(() => Version.latest(component)).toThrow(/'latest' under 'GoogleMap' is a Namespace, not a Version — names are unique per parent/);
+    expect(new Versions().init(component).names()).toEqual([]);
+  });
+
+  it('AC3 — a component version namespace is com.ceruleanCircle.Web4MDA.latest: Namespaces, the component and its Version; plain folders are not segments', () => {
+    const components = new DefaultFolder().init({ name: 'Components' });
+    const mda = new Web4MDA().init();
+    Namespace.declare('com.ceruleanCircle', components).add(mda);
+    const latest = Version.latest(mda);
+    expect(latest.namespace).toBe('com.ceruleanCircle.Web4MDA.latest');
+    expect(latest.path).toBe('Components/com/ceruleanCircle/Web4MDA/latest');
   });
 });

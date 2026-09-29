@@ -12,9 +12,12 @@ export class Namespace extends DefaultFolder {
     super();
   }
 
-  /** The dotted name: the Namespaces of the breadcrumb, root → self, joined by `.`. */
+  /**
+   * The dotted name: the Namespaces (Versions included) AND the components of the breadcrumb, root → self, joined by
+   * `.` — plain folders (`Components`, `src`) are not segments. A component's version: `com.ceruleanCircle.Web4MDA.latest`.
+   */
   get namespace(): string {
-    return this.breadcrumb.filter((f) => f instanceof Namespace).map((f) => f.name).join('.');
+    return this.breadcrumb.filter((f) => f instanceof Namespace || !(f instanceof DefaultFolder)).map((f) => f.name).join('.');
   }
 
   /**
@@ -23,16 +26,18 @@ export class Namespace extends DefaultFolder {
    * through, so `Version.declare('latest', c)` yields a Version; every segment above it is a plain Namespace.
    */
   static declare(dotted: string, under: UcpComponent): Namespace {
+    if (under === undefined) throw new Error('Namespace.declare: no `under` given — the parent folder is REQUIRED, there is no global root (spec/eamd-ucp.md rule 2)');
     const segments = dotted.split('.');
     const leaf = segments.pop() ?? '';
     const parent = segments.reduce((folder, segment) => Namespace.child(folder, segment, Namespace), under);
     return Namespace.child(parent, leaf, this);
   }
 
-  /** Check-before-create: `under`'s existing child of this name AND kind, else a new one, added to `under`. */
+  /** Check-before-create: `under`'s child of this name is REUSED if it is of this kind, a NAMED ERROR if it is anything else, else created. */
   protected static child(under: UcpComponent, name: string, kind: typeof Namespace): Namespace {
-    const existing = under.children.find((c) => c instanceof kind && c.name === name);
+    const existing = under.children.find((c) => c instanceof UcpComponent && c.name === name);
     if (existing instanceof kind) return existing;
+    if (existing !== undefined) throw new Error(`Namespace.declare: '${name}' under '${under.path}' is a ${existing.constructor.name}, not a ${kind.name} — names are unique per parent regardless of kind (spec/eamd-ucp.md rule 2)`);
     const created = new kind().init({
       name: name,
     });
