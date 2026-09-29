@@ -244,9 +244,9 @@ A level imports the level *above* it, never below: M1 → M2 → M3. The same ho
 
 ```ts
 // M3 — knows nothing of M2
-instantiate<T>(ctor: new () => T & { init(): T }): T { return new ctor().init(); }
+// ~~instantiate<T>(ctor: new () => T & { init(): T }): T { return new ctor().init(); }~~  REMOVED 2026-09-29 (mof-self.md): no factories
 
-// M2 — uses M3 to instantiate itself
+// M2 — ~~uses M3 to instantiate itself~~ SUPERSEDED 2026-09-29: constructed by new M2X().init(modelJSON)
 // ~~static create(): M2AbstractClass { return new M3Class().init().instantiate(M2AbstractClass); }~~  SUPERSEDED 2026-09-29 (Tron, spec 11 mof-self.md): no factories - construct with new M2AbstractClass().init(modelJSON)
 ```
 
