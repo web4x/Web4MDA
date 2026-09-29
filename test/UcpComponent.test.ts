@@ -5,6 +5,7 @@ import { ClassModel } from '../src/ClassModel.js';
 import { DefaultFile } from '../src/DefaultFile.js';
 import { DefaultFolder } from '../src/DefaultFolder.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { NpmPackage } from '../src/NpmPackage.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
@@ -28,17 +29,37 @@ class StoredPathNames {
 class StoredPathValues {
   private units: Array<{ owner: string; json: Record<string, unknown> }> = [];
   readonly allowed: string[] = [];
+  checked = 0;
   constructor() {}
   init(units: Array<{ owner: string; json: Record<string, unknown> }>): this {
     this.units = units;
     return this;
   }
+  /**
+   * EXPLICIT allowances, by owner + field (oopPO ruling 2026-09-29): npm's own manifest contract — `main`, `types`
+   * and the two verb commands point at repo files by npm's definition, not at our tree. Counted and asserted exercised,
+   * never a silent skip. (Inc 3: any of them pointing INTO gen must be derived from the layout.)
+   */
+  get npmManifest(): string[] {
+    return ['NpmPackage.of().main', 'NpmPackage.of().types', 'NpmPackage.of().startCommand', 'NpmPackage.of().testCommand'];
+  }
+  get total(): number {
+    return this.checked + this.allowed.length;
+  }
   violations(): string[] {
     return this.units.flatMap((u) =>
       Object.entries(u.json).flatMap(([key, value]) => {
-        if (typeof value !== 'string' || !value.includes('/')) return [];
+        if (typeof value !== 'string') return [];
+        if (!value.includes('/')) {
+          this.checked += 1;
+          return [];
+        }
         if (value.includes('://')) {
           this.allowed.push(`${u.owner}.${key} = ${value} [url]`);
+          return [];
+        }
+        if (this.npmManifest.includes(`${u.owner}.${key}`)) {
+          this.allowed.push(`${u.owner}.${key} = ${value} [npm manifest]`);
           return [];
         }
         return [`${u.owner}.${key} = ${value}`];
@@ -90,7 +111,7 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     expect(new StoredPathNames().init(classes).violations()).toEqual(['FileModel.filePath']);
   });
 
-  it('AC2 — no field CARRIES a path value: every catalogued concrete model and the real sample tree (URLs printed as allowed)', async () => {
+  it('AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)', async () => {
     const units: Array<{ owner: string; json: Record<string, unknown> }> = [];
     for (const c of new M1Catalog().init().classes().filter((m) => m.name.endsWith('Model') && !m.isAbstract)) {
       const ctor = ((await import(pathToFileURL(`src/${c.name}.ts`).href)) as Record<string, new () => { toJSON(): Record<string, unknown> }>)[c.name];
@@ -98,12 +119,19 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     }
     const sample = new Web4MDA().init().sample();
     for (const u of [sample, ...sample.children]) if (u instanceof UcpComponent) units.push({ owner: `sample:${u.name}`, json: JSON.parse(JSON.stringify(u.unit)) as Record<string, unknown> });
+    units.push({ owner: 'NpmPackage.of()', json: JSON.parse(JSON.stringify(NpmPackage.of().unit)) as Record<string, unknown> });
     const scan = new StoredPathValues().init(units);
     expect(scan.violations()).toEqual([]);
     expect(units.length).toBeGreaterThan(10); // the scan saw real data, not an empty list
-    expect(scan.allowed.length).toBeGreaterThan(0); // the allowance is exercised and SHOWN, never a silent skip
-    expect(scan.allowed.every((x) => x.endsWith('[url]'))).toBe(true);
-    console.log(`AC2 value scan: ${units.length} units, allowed: ${scan.allowed.join(' | ') || 'none'}`);
+    // every allowance is EXERCISED and NAMED — never a silent skip: each npm manifest field was met carrying a path, and a URL was met
+    const allowedFields = scan.allowed.map((x) => x.split(' = ')[0]);
+    for (const field of scan.npmManifest) expect(allowedFields, field).toContain(field);
+    expect(scan.allowed.filter((x) => x.endsWith('[npm manifest]'))).toHaveLength(scan.npmManifest.length);
+    expect(scan.allowed.filter((x) => x.endsWith('[url]')).length).toBeGreaterThan(0);
+    // CHECKED / ALLOWED / TOTAL — asserted, since passing-test console output is hidden here
+    expect(scan.checked).toBeGreaterThan(0);
+    expect(scan.total).toBe(scan.checked + scan.allowed.length);
+    console.log(`AC2 value scan: CHECKED ${scan.checked} / ALLOWED ${scan.allowed.length} / TOTAL ${scan.total} — ${scan.allowed.join(' | ')}`);
   });
 
   it('AC2 value scan is failable: a path smuggled into `description` is RED, named', () => {
@@ -142,5 +170,16 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     }
     expect(violations).toEqual(['after b.path: a/b (want c/b)', 'after readme.path: a/b/readme.md (want c/b/readme.md)']);
     expect(new ReparentCheck().init().violations()).toEqual([]); // restored: the real class is green again
+  });
+});
+
+describe('UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29)', () => {
+  it('a path in an npm field NOT on the named list is RED; the same value on a listed field is ALLOWED and counted', () => {
+    const scan = new StoredPathValues().init([
+      { owner: 'NpmPackage.of()', json: { main: 'dist/X.js', bin: 'dist/cli.js' } },
+    ]);
+    expect(scan.violations()).toEqual(['NpmPackage.of().bin = dist/cli.js']);
+    expect(scan.allowed).toEqual(['NpmPackage.of().main = dist/X.js [npm manifest]']);
+    expect([scan.checked, scan.allowed.length, scan.total]).toEqual([0, 1, 1]);
   });
 });
