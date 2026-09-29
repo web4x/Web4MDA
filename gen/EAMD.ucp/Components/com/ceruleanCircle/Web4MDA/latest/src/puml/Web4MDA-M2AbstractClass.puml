@@ -1,0 +1,11 @@
+@startuml
+' Web4MDA-M2AbstractClass — the class graph of the MODEL (M1Catalog), generated top-down, never from source
+title Web4MDA-M2AbstractClass: 4 modelled classes, 3 edges
+class M2AbstractClass
+class M2ES2020Class
+class M2TypescriptClass
+abstract class UcpComponent<M>
+M2TypescriptClass <|-- M2AbstractClass
+UcpComponent <|-- M2ES2020Class : <ClassModel>
+M2ES2020Class <|-- M2TypescriptClass
+@enduml

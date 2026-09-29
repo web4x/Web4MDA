@@ -34,9 +34,16 @@ export class M2PlantUmlClass extends M2ES2020Class {
   graphSource(title, nodes, edges) {
     const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
     for (const n of nodes) lines.push(this.nodeHeader(n));
-    for (const e of edges) lines.push(`${this.bare(e.target)} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
+    for (const e of edges) lines.push(this.edgeLine(e, nodes));
     lines.push('@enduml');
     return lines.join('\n') + '\n';
+  }
+
+  edgeLine(e, nodes) {
+    const args = nodes.find((n) => n.name === e.source)?.typeArguments[this.bare(e.target)];
+    const label = args === undefined || args.length === 0 ? '' : ` : <${args.join(', ')}>`;
+    if (e.kind === 'instanceOf') return `${e.source} ..> ${this.bare(e.target)} : <<instanceOf>>`;
+    return `${this.bare(e.target)} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}${label}`;
   }
 
   alias(units, uuid) {

@@ -18,14 +18,14 @@ Tree <|-- Container
 Interface <|-- Displayable
 Unit <|-- File
 File <|-- Folder
-Container <|.. Folder
+Container <|.. Folder : <File>
 Interface <|-- Tree
-UcpUnit <|-- UcpComponent
+UcpUnit <|-- UcpComponent : <M>
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent
 Folder <|.. UcpComponent
 Unit <|.. UcpUnit
 Interface <|-- Unit
 Interface <|-- View
-UcpComponent <|-- Web4MDA
+UcpComponent <|-- Web4MDA : <Web4MDAModel>
 @enduml

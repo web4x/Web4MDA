@@ -6,16 +6,20 @@ class M1Graph extends UcpComponent {
   +fromModel(catalog: M1Catalog): this
   +focus(centre: string): this
   -visit(name: string, keep: Set<string>): void
+  +mof(): this
+  +chain(centre: string, top: string): this
   +classes: ClassModel[]
   +edges: RelationshipModel[]
   -isPresent(name: string): boolean
   +roots: ClassModel[]
   +toSource(): string
   +generate(root): Promise<string[]>
+  +{static} mofOfWeb4MDA(): M1Graph
+  +{static} m2AbstractClassChain(): M1Graph
   +{static} interfacesOfWeb4MDA(): M1Graph
   +{static} start(argv: readonly string[], entry: string): boolean
   #defaults(): Init<ClassModel>
   -bare(type: string): string
-  -edge(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel
+  -edge(source: string, target: string, kind: 'generalization' | 'realization' | 'instanceOf'): RelationshipModel
 }
 @enduml

@@ -55,16 +55,35 @@ export class M1Graph extends UcpComponent<ClassModel> {
     for (const i of n.interfaces) this.visit(this.bare(i), keep);
   }
 
+  /** The MOF view (spec/mof-self.md AC4): keeps exactly the catalogued MOF classes — every node whose namespace is MOF.*. */
+  mof(): this {
+    this.nodes = this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.'));
+    return this;
+  }
+
+  /** A CHAIN view: the centre and its superclass chain up to and including `top` — a filter on the model, nothing added. */
+  chain(centre: string, top: string): this {
+    const keep = new Set([centre]);
+    let current = this.nodes.find((n) => n.name === centre);
+    while (current !== undefined && current.name !== top && current.superclass !== '') {
+      const parent = this.bare(current.superclass);
+      keep.add(parent);
+      current = this.nodes.find((n) => n.name === parent);
+    }
+    this.nodes = this.nodes.filter((n) => keep.has(n.name));
+    return this;
+  }
+
   get classes(): ClassModel[] {
     return this.nodes;
   }
 
-  /** The hierarchy edges — the MODELLED generalization / realization relationships of the nodes, between present nodes. */
+  /** The hierarchy edges — the MODELLED generalization / realization / instanceOf relationships of the nodes, between present nodes. */
   get edges(): RelationshipModel[] {
     const edges = [];
     for (const n of this.nodes) {
       for (const r of n.relationships) {
-        if (r.kind !== 'generalization' && r.kind !== 'realization') continue;
+        if (r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'instanceOf') continue;
         if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
       }
     }
@@ -110,6 +129,32 @@ export class M1Graph extends UcpComponent<ClassModel> {
     return [puml, svg];
   }
 
+  /** The whole-MOF diagram `Web4MDA-MOF` (AC4): the catalogued MOF classes and their modelled relationships. */
+  static mofOfWeb4MDA(): M1Graph {
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-MOF',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .mof();
+  }
+
+  /** The focused `M2AbstractClass` diagram (AC4): its superclass chain to `UcpComponent<ClassModel>`. */
+  static m2AbstractClassChain(): M1Graph {
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-M2AbstractClass',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .chain('M2AbstractClass', 'UcpComponent');
+  }
+
   /** The focused interface graph around Web4MDA, as its own artifact `Web4MDA-interfaces`. */
   static interfacesOfWeb4MDA(): M1Graph {
     return new M1Graph()
@@ -132,6 +177,10 @@ export class M1Graph extends UcpComponent<ClassModel> {
       .generate()
       .then((paths) => paths.forEach((p) => console.log(p)))
       .then(() => M1Graph.interfacesOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.mofOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.m2AbstractClassChain().generate())
       .then((paths) => paths.forEach((p) => console.log(p)));
     return true;
   }
@@ -149,9 +198,9 @@ export class M1Graph extends UcpComponent<ClassModel> {
     return type.replace(/<.*>$/, '');
   }
 
-  private edge(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel {
+  private edge(source: string, target: string, kind: 'generalization' | 'realization' | 'instanceOf'): RelationshipModel {
     return new RelationshipModel().init({
-      name: `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`,
+      name: `${source} ${kind === 'generalization' ? 'extends' : kind === 'realization' ? 'implements' : 'instanceOf'} ${target}`,
       kind,
       source,
       target,

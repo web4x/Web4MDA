@@ -1,7 +1,7 @@
 @startuml
 ' RelationshipModel — M1 class 2e178ab2-9874-4947-8497-9143fbda4f23
 class RelationshipModel extends ItemModel {
-  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | '' = ''
+  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | '' = ''
   +source = ''
   +target = ''
   +multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''

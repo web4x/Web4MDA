@@ -72,27 +72,27 @@ ItemModel <|-- AttributeModel
 ItemModel <|-- ClassModel
 Tree <|-- Component
 Tree <|-- Container
-UcpComponent <|-- DefaultFile
+UcpComponent <|-- DefaultFile : <FileModel>
 File <|.. DefaultFile
-UcpComponent <|-- DefaultFolder
+UcpComponent <|-- DefaultFolder : <FileModel>
 Folder <|.. DefaultFolder
 Interface <|-- Displayable
 Unit <|-- File
 ItemModel <|-- FileModel
 File <|-- Folder
-Container <|.. Folder
+Container <|.. Folder : <File>
 ItemModel <|-- ImportModel
 TypedModel <|-- ItemModel
-UcpComponent <|-- M1Class
-UcpComponent <|-- M1Graph
-UcpComponent <|-- M1Layout
-UcpComponent <|-- M1Sample
-UcpComponent <|-- M2AbstractAttribute
+UcpComponent <|-- M1Class : <ClassModel>
+UcpComponent <|-- M1Graph : <ClassModel>
+UcpComponent <|-- M1Layout : <FileModel>
+UcpComponent <|-- M1Sample : <ClassModel>
+UcpComponent <|-- M2AbstractAttribute : <AttributeModel>
 M2TypescriptClass <|-- M2AbstractClass
 M2AbstractRelationship <|-- M2AbstractCollection
-UcpComponent <|-- M2AbstractRelationship
+UcpComponent <|-- M2AbstractRelationship : <RelationshipModel>
 M2AbstractAttribute <|-- M2ES2020Attribute
-UcpComponent <|-- M2ES2020Class
+UcpComponent <|-- M2ES2020Class : <ClassModel>
 M2AbstractAttribute <|-- M2MermaidAttribute
 M2ES2020Class <|-- M2MermaidClass
 M2ES2020Class <|-- M2OoshClass
@@ -102,34 +102,34 @@ M2ES2020Class <|-- M2ThinglishClass
 M2TypescriptClass <|-- M2ThinglishTypescriptClass
 M2AbstractAttribute <|-- M2TypescriptAttribute
 M2ES2020Class <|-- M2TypescriptClass
-M3Element <|-- M3Attribute
-M3Element <|-- M3Class
-UcpComponent <|-- M3Element
-M3Element <|-- M3Method
-M3Element <|-- M3Relationship
+M3Element <|-- M3Attribute : <AttributeModel>
+M3Element <|-- M3Class : <ClassModel>
+UcpComponent <|-- M3Element : <M>
+M3Element <|-- M3Method : <MethodModel>
+M3Element <|-- M3Relationship : <RelationshipModel>
 ItemModel <|-- MethodModel
 Unit <|-- Model
 DefaultFolder <|-- Namespace
 UcpUnit <|-- NodeShell
-UcpComponent <|-- NpmDependency
+UcpComponent <|-- NpmDependency : <NpmDependencyModel>
 ItemModel <|-- NpmDependencyModel
-UcpComponent <|-- NpmPackage
+UcpComponent <|-- NpmPackage : <NpmPackageModel>
 ItemModel <|-- NpmPackageModel
-UcpComponent <|-- OoshUnit
+UcpComponent <|-- OoshUnit : <OoshUnitModel>
 ItemModel <|-- OoshUnitModel
-UcpComponent <|-- Package
-Container <|.. Package
+UcpComponent <|-- Package : <PackageModel>
+Container <|.. Package : <UcpComponent>
 ItemModel <|-- PackageModel
 ItemModel <|-- ParameterModel
-UcpComponent <|-- PlantUmlServer
+UcpComponent <|-- PlantUmlServer : <PlantUmlServerModel>
 ItemModel <|-- PlantUmlServerModel
-UcpComponent <|-- RadicalOopGate
+UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
 ItemModel <|-- RadicalOopGateModel
 ItemModel <|-- RelationshipModel
 Interface <|-- Tree
 ItemModel <|-- TypeAliasModel
 Model <|-- TypedModel
-UcpUnit <|-- UcpComponent
+UcpUnit <|-- UcpComponent : <M>
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent
 Folder <|.. UcpComponent
@@ -137,6 +137,6 @@ Unit <|.. UcpUnit
 Interface <|-- Unit
 Namespace <|-- Version
 Interface <|-- View
-UcpComponent <|-- Web4MDA
+UcpComponent <|-- Web4MDA : <Web4MDAModel>
 ItemModel <|-- Web4MDAModel
 @enduml

@@ -36,6 +36,23 @@ export class M1Graph extends UcpComponent {
     for (const i of n.interfaces) this.visit(this.bare(i), keep);
   }
 
+  mof() {
+    this.nodes = this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.'));
+    return this;
+  }
+
+  chain(centre, top) {
+    const keep = new Set([centre]);
+    let current = this.nodes.find((n) => n.name === centre);
+    while (current !== undefined && current.name !== top && current.superclass !== '') {
+      const parent = this.bare(current.superclass);
+      keep.add(parent);
+      current = this.nodes.find((n) => n.name === parent);
+    }
+    this.nodes = this.nodes.filter((n) => keep.has(n.name));
+    return this;
+  }
+
   get classes() {
     return this.nodes;
   }
@@ -44,7 +61,7 @@ export class M1Graph extends UcpComponent {
     const edges = [];
     for (const n of this.nodes) {
       for (const r of n.relationships) {
-        if (r.kind !== 'generalization' && r.kind !== 'realization') continue;
+        if (r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'instanceOf') continue;
         if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
       }
     }
@@ -84,6 +101,30 @@ export class M1Graph extends UcpComponent {
     return [puml, svg];
   }
 
+  static mofOfWeb4MDA() {
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-MOF',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .mof();
+  }
+
+  static m2AbstractClassChain() {
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-M2AbstractClass',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .chain('M2AbstractClass', 'UcpComponent');
+  }
+
   static interfacesOfWeb4MDA() {
     return new M1Graph()
       .init({
@@ -104,6 +145,10 @@ export class M1Graph extends UcpComponent {
       .generate()
       .then((paths) => paths.forEach((p) => console.log(p)))
       .then(() => M1Graph.interfacesOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.mofOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.m2AbstractClassChain().generate())
       .then((paths) => paths.forEach((p) => console.log(p)));
     return true;
   }
@@ -123,7 +168,7 @@ export class M1Graph extends UcpComponent {
 
   edge(source, target, kind) {
     return new RelationshipModel().init({
-      name: `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`,
+      name: `${source} ${kind === 'generalization' ? 'extends' : kind === 'realization' ? 'implements' : 'instanceOf'} ${target}`,
       kind,
       source,
       target,

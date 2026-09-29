@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
@@ -170,5 +170,109 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     const real = new M1Catalog().init();
     const dropped = new M1Graph().init().fromModel(new Losing().init());
     expect(new CatalogOracle().init(real).setDifferences(dropped.classes.map((c) => c.name))).toEqual([`missing ${real.classes()[0]?.name ?? ''}`]);
+  });
+});
+
+/** Every class file under src/MOF, RECURSIVELY — the ground truth on disk (independent of the catalog), minus the ONE placed unit. */
+class MofOnDisk {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  names(): string[] {
+    const exempt = `${new M1Catalog().init().placedModel().sourceUnit}.ts`; // derived, never a hand path
+    return this.walk('src/MOF')
+      .filter((f) => f !== `src/${exempt}`)
+      .map((f) => (f.split('/').pop() ?? '').replace(/\.ts$/, ''))
+      .sort();
+  }
+  private walk(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.walk(`${dir}/${e.name}`) : e.name.endsWith('.ts') ? [`${dir}/${e.name}`] : []));
+  }
+}
+
+describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/', () => {
+  const gen = new Generated().init();
+  const catalog = new M1Catalog().init();
+  const mof = M1Graph.mofOfWeb4MDA();
+  const chain = M1Graph.m2AbstractClassChain();
+  const kinds = ['generalization', 'realization', 'instanceOf'];
+
+  it('Web4MDA-MOF: nodes == the MOF classes on DISK (independent oracle), and == the catalogued MOF-namespace classes', () => {
+    const nodes = mof.classes.map((c) => c.name).sort();
+    expect(nodes.length).toBeGreaterThan(20);
+    expect(nodes, 'vs src/MOF on disk').toEqual(new MofOnDisk().init().names());
+    expect(nodes, 'vs the catalog').toEqual(catalog.classes().filter((c) => c.namespace.startsWith('MOF.')).map((c) => c.name).sort());
+  });
+
+  it('Web4MDA-MOF: edges == every generalization / realization / instanceOf relationship the catalog models between MOF nodes (derived), each rendered', () => {
+    const names = new Set(mof.classes.map((c) => c.name));
+    const expected = catalog
+      .classes()
+      .filter((c) => names.has(c.name))
+      .flatMap((c) => c.relationships.filter((r) => kinds.includes(r.kind) && names.has(r.target.replace(/<.*>$/, ''))).map((r) => `${c.name} ${r.kind} ${r.target.replace(/<.*>$/, '')}`))
+      .sort();
+    expect(expected.length).toBeGreaterThan(10);
+    expect(mof.edges.map((e) => `${e.source} ${e.kind} ${e.target.replace(/<.*>$/, '')}`).sort()).toEqual(expected);
+    const source = mof.toSource();
+    expect(source).toContain(`title Web4MDA-MOF: ${names.size} modelled classes, ${expected.length} edges`);
+    for (const e of mof.edges) expect(source, e.name).toContain(`${e.target.replace(/<.*>$/, '')} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}`);
+  });
+
+  it('the focused M2AbstractClass diagram is its superclass CHAIN to UcpComponent<ClassModel> — derived from the model, the binding shown', () => {
+    const expected = ['M2AbstractClass'];
+    for (let c = catalog.classes().find((k) => k.name === 'M2AbstractClass'); c !== undefined && c.name !== 'UcpComponent' && c.superclass !== ''; ) {
+      const parent = c.superclass.replace(/<.*>$/, '');
+      expected.push(parent);
+      c = catalog.classes().find((k) => k.name === parent);
+    }
+    expect(expected[expected.length - 1]).toBe('UcpComponent');
+    expect(chain.classes.map((c) => c.name).sort()).toEqual([...expected].sort());
+    expect(chain.edges).toHaveLength(expected.length - 1);
+    const source = chain.toSource();
+    const binder = expected[expected.length - 2] ?? '';
+    expect(source).toContain(`UcpComponent <|-- ${binder} : <ClassModel>`);
+  });
+
+  it('the committed puml of BOTH diagrams IS what the model renders (reproduce), and each svg is a real rendering (skipped visibly without a server)', async (ctx) => {
+    for (const g of [mof, chain]) expect(readFileSync(gen.packageFile(`${g.name}.puml`, 'src', 'puml'), 'utf8'), g.name).toBe(g.toSource());
+    if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
+    for (const g of [mof, chain]) {
+      const svg = readFileSync(gen.packageFile(`${g.name}.svg`, 'src', 'svg'), 'utf8');
+      expect(svg, g.name).toMatch(/^<svg /);
+      expect(svg, g.name).not.toContain('Welcome to PlantUML');
+      for (const c of g.classes) expect(svg, `${g.name}: ${c.name}`).toContain(c.name);
+    }
+  });
+
+  it('is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED)', () => {
+    const dropped = new M1Graph().init().fromModel().mof();
+    const first = dropped.classes[0]?.name ?? '';
+    const lost = new M1Graph().init().fromModel(new (class extends M1Catalog {
+      override classes() {
+        return super.classes().filter((c) => c.name !== first);
+      }
+    })().init()).mof();
+    expect(lost.classes.map((c) => c.name).sort()).not.toEqual(new MofOnDisk().init().names()); // the disk oracle sees the loss
+    const seeded = new M1Graph().init().fromModel().mof();
+    const target = seeded.classes.find((c) => c.name === 'M3Class');
+    if (target === undefined) throw new Error('fixture: no M3Class');
+    target.relationships.push(new RelationshipModel().init({ name: 'M3Class instanceOf M3Element', kind: 'instanceOf', source: 'M3Class', target: 'M3Element', multiplicity: '1', redefines: '' }));
+    expect(seeded.edges.length).toBe(mof.edges.length + 1);
+    expect(seeded.toSource()).toContain('M3Class ..> M3Element : <<instanceOf>>');
+    expect(seeded.toSource()).not.toBe(mof.toSource());
+  });
+
+  it('the MOF diagram is produced from the MODEL: a MOF class present only in a catalog (not on disk) IS a node — the producer never looks at src/', () => {
+    const ghost = new M1Graph().init().fromModel(new (class extends M1Catalog {
+      override classes() {
+        const extra = super.classes().find((c) => c.name === 'M3Class');
+        if (extra === undefined) return super.classes();
+        const copy = Object.assign(Object.create(Object.getPrototypeOf(extra)), extra);
+        copy.name = 'M3Ghost';
+        return [...super.classes(), copy];
+      }
+    })().init()).mof();
+    expect(ghost.classes.map((c) => c.name)).toContain('M3Ghost');
   });
 });

@@ -5,6 +5,7 @@ class M2PlantUmlClass extends M2ES2020Class {
   +extension: string
   +sourceOf(c: ClassModel): string
   +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[]): string
+  -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
   -alias(units: UcpUnit[], uuid: string): string
   +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string
   +derived(m1: M1Class, layout: M1Layout): Promise<string[]>
