@@ -50,6 +50,16 @@ This ruling supersedes [mof.md](mof.md) §B point 3 for the MOF classes. That po
 4. MOF diagrams — AC4. Placed **before** 5 so Tron sees the diagram early.
 5. Layout under `MOF/Mx` — AC5.
 
+## Open for Tron — does "no factories" cover the INSTANCE `language.create(classModel)`?
+
+Asked 2026-09-29 with a safe-default first option. The answer returned "Not decided yet", so the status quo holds until Tron rules.
+
+Measured by oopExpert on `bb0656d`:
+- 2 definitions: `M2ES2020Class:70`, with an override at `M2AbstractClass:17`.
+- 4 `src` call sites and ~60 test call sites.
+- The factory-free equivalent is `new M1Class().init(classModel, language)`. `M1Class.init` already takes the metaclass as its second argument.
+- AC1's gate matches only STATIC `create(` and `.instantiate(`, so it would widen if Tron rules this in.
+
 ## Out of scope
 
 - The store (iii) — still held.
