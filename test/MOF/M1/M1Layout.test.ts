@@ -101,7 +101,8 @@ class Imports {
 describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8)', () => {
   const catalog = new M1Catalog().init();
   const classes = catalog.classes();
-  const units = classes.length + 1; // + the ONE placed MOF unit, M1Catalog (Tron d2cf919, design (a)): a layout module like any other
+  const placedUnits = [catalog.placedModel()]; // the placed MOF unit(s) (Tron d2cf919, design (a)): layout modules like any other
+  const units = [...classes, ...placedUnits].length; // DERIVED from the models, never a hand +1
   const generated = new Tree().init('gen/EAMD.ucp').files;
   const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
 

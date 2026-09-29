@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../src/ImportModel.js';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { Web4MDA } from '../../../src/Web4MDA.js';
@@ -44,7 +44,7 @@ class M1SourceFiles {
     return this;
   }
   get exempt(): string[] {
-    return ['MOF/M1/M1Catalog.ts']; // spec-11 inc-3: M3, M1, M2 catalogued and reproduced — ONE file stays exempt (d2cf919)
+    return [`${new M1Catalog().init().placedModel().sourceUnit}.ts`]; // the ONE placed MOF unit (Tron d2cf919) — DERIVED from its model, never a hand path
   }
   names(): string[] {
     return this.walk('').sort();
@@ -90,6 +90,10 @@ class CatalogSplit {
 describe('M1Catalog', () => {
   const root = mkdtempSync(`${tmpdir()}/web4mda-gen-`);
   afterAll(() => rmSync(root, { recursive: true, force: true }));
+  let generated: string[] = []; // produced ONCE before any arm: every test that reads the tree is self-sufficient (runs alone under -t)
+  beforeAll(async () => {
+    generated = await new M1Catalog().init().generate(root);
+  }, 120000);
 
   it('has the radical-OOP shape (spec §3)', () => {
     expect(new RadicalOopGate().init().check(M1Catalog)).toEqual([]);
@@ -153,7 +157,7 @@ describe('M1Catalog', () => {
   const where = (name: string, directory: string): string => layout.classFolder(name, directory).path;
 
   it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
-    const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
+    const written = generated.map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
     const placed = 'M1Catalog'; // the ONE placed MOF unit (Tron d2cf919, design (a) 4e9ae61): after the catalogued classes, in every CODE language
@@ -240,7 +244,7 @@ describe('M1Catalog', () => {
 
   it('design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN', () => {
     const specifierless = (t: string): string => t.replace(/^(import (?:type )?\{ \w+ \} from ')[^']*(';)$/gm, '$1$2');
-    const src = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
+    const src = readFileSync(`src/${new M1Catalog().init().placedModel().sourceUnit}.ts`, 'utf8');
     const ts = readFileSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`, 'utf8');
     expect(specifierless(ts)).toBe(specifierless(src));
     expect(ts).not.toBe(src); // the imports ARE re-pointed: the placed location is not src's
@@ -334,7 +338,7 @@ describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the
     try {
       for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
       writeFileSync(`${root}/Real.ts`, '');
-      writeFileSync(`${root}/MOF/M1/M1Catalog.ts`, '');
+      writeFileSync(`${root}/${new M1Catalog().init().placedModel().sourceUnit}.ts`, ''); // the exempt path, DERIVED
       expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: the ONE exemption is honoured
       for (const level of ['M1', 'M2', 'M3']) {
         writeFileSync(`${root}/MOF/${level}/${level}Machinery.ts`, ''); // the seed: a 2nd uncatalogued MOF file, at every level

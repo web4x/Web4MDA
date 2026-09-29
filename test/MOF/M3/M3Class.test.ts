@@ -202,13 +202,13 @@ describe('M3Class', () => {
   it('spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)', () => {
     const catalog = new M1Catalog().init();
     const ts = new M2TypescriptClass().init();
-    const exempt = ['M1/M1Catalog']; // the ONE placed, uncatalogued MOF unit — by exact path, never a pattern
+    const exempt = [catalog.placedModel().sourceUnit]; // the ONE placed, uncatalogued MOF unit — DERIVED from its model, by exact path
     let reproduced = 0;
     for (const level of ['M1', 'M2', 'M3']) {
       const files = readdirSync(`src/MOF/${level}`).filter((f) => f.endsWith('.ts')).map((f) => f.replace(/\.ts$/, '')); // derived from disk
       expect(files.length, level).toBeGreaterThan(0);
       for (const name of files) {
-        if (exempt.includes(`${level}/${name}`)) continue;
+        if (exempt.includes(`MOF/${level}/${name}`)) continue;
         const entry = catalog.classes().find((c) => c.name === name && c.namespace === `MOF.${level}`);
         expect(entry, `${level}/${name} has no MOF.${level} catalog entry`).toBeDefined();
         if (entry === undefined) continue;
