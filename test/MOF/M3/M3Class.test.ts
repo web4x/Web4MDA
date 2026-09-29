@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -142,6 +143,18 @@ describe('M3Class', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class', async () => {
+    const scan = new Factories().init('src');
+    const onDisk = execFileSync('find', ['src', '-name', '*.ts', '!', '-name', '*.test.ts'], { encoding: 'utf8' })
+      .split('\n')
+      .filter((f) => f !== '')
+      .sort();
+    expect(onDisk.filter((f) => f.startsWith('src/MOF/')).length).toBeGreaterThan(0); // non-empty: src/MOF is in the enumeration
+    expect(scan.files().sort()).toEqual(onDisk); // the walk reaches exactly what is on disk
+    const withClass = new Set((await scan.classes()).map((c) => c.file));
+    expect(onDisk.filter((f) => !withClass.has(f))).toEqual([]); // no file is silently skipped by the runtime load
   });
 
   it('AC1 secondary — the file scan also catches the four spellings (generic, async, arrow property, generic call)', () => {
