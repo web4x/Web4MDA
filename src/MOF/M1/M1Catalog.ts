@@ -1,4 +1,3 @@
-import { mkdirSync } from 'node:fs';
 import { Mof } from '../../Mof.js';
 import { Model } from '../../Model.js';
 import { AttributeModel } from '../../AttributeModel.js';
@@ -62,6 +61,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * language's derived files (the `svg` from PlantUML). Returns the written paths.
    */
   async generate(root = 'gen'): Promise<string[]> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     await M1Layout.load(this);
     const layout = this.layout(root);
     const written: string[] = [];
@@ -69,8 +69,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       language.within(layout);
       for (const m1 of language.createExisting(this)) {
         const folder = layout.classFolder(m1.name, language.directory);
-        mkdirSync(folder.path, { recursive: true });
-        const path = m1.save(folder.path);
+        fs.mkdirSync(folder.path, { recursive: true });
+        const path = await m1.save(folder.path);
         if (path !== '') written.push(path);
         written.push(...(await language.derived(m1, layout)));
       }

@@ -1,4 +1,3 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
 import { File } from '../../File.js';
 import { Folder } from '../../Folder.js';
@@ -76,23 +75,24 @@ export class M1Sample extends UcpComponent<ClassModel> {
 
   /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
   async generate(root = 'gen'): Promise<string[]> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);
     const written: string[] = [];
     const pumlDir = layout.packageFolder('src', 'puml').path;
-    mkdirSync(pumlDir, { recursive: true });
+    fs.mkdirSync(pumlDir, { recursive: true });
     const puml = `${pumlDir}/${this.name}.puml`;
-    writeFileSync(puml, this.toSource());
+    fs.writeFileSync(puml, this.toSource());
     written.push(puml);
     // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
     const base = layout.packageFolder('test').path;
     for (const u of this.units) {
       if (!(u instanceof UcpComponent)) continue;
       if (this.declaresFile(u)) {
-        writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
+        fs.writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
         written.push(`${base}/${u.path}`);
-      } else if (this.declaresFolder(u)) mkdirSync(`${base}/${u.path}`, { recursive: true });
+      } else if (this.declaresFolder(u)) fs.mkdirSync(`${base}/${u.path}`, { recursive: true });
     }
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
@@ -100,9 +100,9 @@ export class M1Sample extends UcpComponent<ClassModel> {
       return written;
     }
     const svgDir = layout.packageFolder('src', 'svg').path;
-    mkdirSync(svgDir, { recursive: true });
+    fs.mkdirSync(svgDir, { recursive: true });
     const svg = `${svgDir}/${this.name}.svg`;
-    writeFileSync(svg, await server.svg(this.toSource()));
+    fs.writeFileSync(svg, await server.svg(this.toSource()));
     written.push(svg);
     return written;
   }

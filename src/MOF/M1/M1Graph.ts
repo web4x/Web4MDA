@@ -1,4 +1,3 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
 import type { Init } from '../../Model.js';
 import { PlantUmlServer } from '../../PlantUmlServer.js';
@@ -81,22 +80,23 @@ export class M1Graph extends UcpComponent<ClassModel> {
    * `latest/src/svg`) of the EAMD.ucp layout — a package-level view, not a class unit, so it has no layer (AC5).
    */
   async generate(root = 'gen'): Promise<string[]> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);
     const pumlDir = layout.packageFolder('src', 'puml').path;
-    mkdirSync(pumlDir, { recursive: true });
+    fs.mkdirSync(pumlDir, { recursive: true });
     const puml = `${pumlDir}/${this.name}.puml`;
-    writeFileSync(puml, this.toSource());
+    fs.writeFileSync(puml, this.toSource());
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
       console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
       return [puml];
     }
     const svgDir = layout.packageFolder('src', 'svg').path;
-    mkdirSync(svgDir, { recursive: true });
+    fs.mkdirSync(svgDir, { recursive: true });
     const svg = `${svgDir}/${this.name}.svg`;
-    writeFileSync(svg, await server.svg(this.toSource()));
+    fs.writeFileSync(svg, await server.svg(this.toSource()));
     return [puml, svg];
   }
 

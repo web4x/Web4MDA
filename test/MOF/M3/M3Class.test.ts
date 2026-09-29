@@ -111,6 +111,33 @@ describe('M3Class', () => {
     for (const seed of ['  static create<T>(): T {', '  static async create(): Promise<X> {', '  static readonly create = () => new X();', 'x.instantiate<X>(X)', '  static override create(model?: Model): M2X {']) expect(factory.test(seed), seed).toBe(true);
   });
 
+  it('spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC node: import; node capability is a dynamic import', () => {
+    const staticNode = /^\s*(?:import|export)\b[^;]*?\bfrom\s*['"]node:|^\s*import\s*['"]node:/m;
+    const files = new Factories().init('src').files();
+    expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreaterThan(20); // MOF is IN the scan, not exempt
+    expect(files.filter((f) => staticNode.test(readFileSync(f, 'utf8')))).toEqual([]);
+    expect(files.some((f) => /await import\('node:fs'\)/.test(readFileSync(f, 'utf8')))).toBe(true); // the sanctioned form exists and is NOT flagged
+  });
+
+  it('inc 2 gate is failable: REAL seed files with each static node: form are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
+    const staticNode = /^\s*(?:import|export)\b[^;]*?\bfrom\s*['"]node:|^\s*import\s*['"]node:/m;
+    const dir = mkdtempSync(`${tmpdir()}/web4mda-inc2-`);
+    try {
+      const seeds: Record<string, string> = {
+        'Named.ts': "import { writeFileSync } from 'node:fs';\nexport class Named {\n  constructor() {}\n}\n",
+        'Type.ts': "import type { Stats } from 'node:fs';\nexport class Type {\n  constructor() {}\n}\n",
+        'Bare.ts': "import 'node:process';\nexport class Bare {\n  constructor() {}\n}\n",
+        'ReExport.ts': "export { createHash } from 'node:crypto';\n",
+        'Dynamic.ts': "export class Dynamic {\n  constructor() {}\n  async read(): Promise<string> {\n    const fs = await import('node:fs');\n    return fs.readFileSync('x', 'utf8');\n  }\n}\n",
+      };
+      for (const [f, text] of Object.entries(seeds)) writeFileSync(`${dir}/${f}`, text);
+      const red = new Factories().init(dir).files().filter((f) => staticNode.test(readFileSync(f, 'utf8'))).map((f) => f.replace(`${dir}/`, '')).sort();
+      expect(red).toEqual(['Bare.ts', 'Named.ts', 'ReExport.ts', 'Type.ts']); // Dynamic.ts is GREEN: the sanctioned form
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('every M2 class is constructed like any class — new M2X().init() — with no factory in between (AC1)', () => {
     const abstract = new M2AbstractClass().init();
     expect(abstract).toBeInstanceOf(M2AbstractClass);

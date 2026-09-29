@@ -181,12 +181,12 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     expect(g2).toBe(g1); // the reproduce-consistency LOGIC, env-independent (committed==regen relies on this)
   });
 
-  it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', () => {
+  it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', async () => {
     const dir = process.env['OOSH_DIR'] ?? '/root/oosh';
     if (!existsSync(`${dir}/odocker`) || !existsSync(`${dir}/oo`)) return;
     const lang = new M2OoshClass().init();
-    const odocker = lang.parseFile(`${dir}/odocker`);
-    const oo = lang.parseFile(`${dir}/oo`);
+    const odocker = await lang.parseFile(`${dir}/odocker`);
+    const oo = await lang.parseFile(`${dir}/oo`);
     // every parsed method has a name; odocker's object.verb surface is recovered (log + its completion sibling)
     expect(odocker.methods.every((m) => m.name !== '')).toBe(true);
     expect(odocker.methods.some((m) => m.name === 'log')).toBe(true);

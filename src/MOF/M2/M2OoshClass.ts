@@ -1,5 +1,3 @@
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { ClassModel } from '../../ClassModel.js';
 import type { Init } from '../../Model.js';
 import { Defaults } from '../../Defaults.js';
@@ -102,9 +100,10 @@ export class M2OoshClass extends M2ES2020Class {
   }
 
   /** Parse the OOSH script at `path` (the file basename is the object name). */
-  parseFile(path: string): ClassModel {
+  async parseFile(path: string): Promise<ClassModel> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const name = path.slice(path.lastIndexOf('/') + 1);
-    return this.parse(name, readFileSync(path, 'utf8'));
+    return this.parse(name, fs.readFileSync(path, 'utf8'));
   }
 
   /**
@@ -112,23 +111,24 @@ export class M2OoshClass extends M2ES2020Class {
    * M2 → M1: the M2 target (`new M2OoshClass().init()`) makes the M1 class, M1 saves.
    * Returns the written paths.
    */
-  generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
+  async generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): Promise<string[]> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
     const layout = new M1Catalog().init().layout(root);
     const written: string[] = [];
     for (const name of names) {
       const path = `${sourceDir}/${name}`;
-      if (!existsSync(path)) {
+      if (!fs.existsSync(path)) {
         const msg = `generate:oosh — SKIPPED ${name}: no source at ${path}`;
         if (!allowMissing) throw new Error(msg);
         console.warn(msg); // VISIBLE skip, never silent (spec/oosh-mda.md; a gate/pipeline that skips silently is blind)
         continue;
       }
-      const model = this.parseFile(path);
+      const model = await this.parseFile(path);
       const m2 = new M2OoshClass().init(); // M3 → M2 (top-down)
       const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
-      mkdirSync(dir, { recursive: true });
-      written.push(m2.create(model).save(dir)); // M2 → M1 → disk
+      fs.mkdirSync(dir, { recursive: true });
+      written.push(await m2.create(model).save(dir)); // M2 → M1 → disk
     }
     return written;
   }
@@ -226,9 +226,42 @@ export class M2OoshClass extends M2ES2020Class {
     return { body, next: lines.length };
   }
 
+  /** SHA-1 hex of a UTF-8 string, pure ES2020 — the same digest node:crypto gives, without a node import. */
+  private sha1(text: string): string {
+    const bytes = [...new TextEncoder().encode(text)];
+    const bitLength = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i -= 1) bytes.push(Math.floor(bitLength / 2 ** (8 * i)) & 0xff);
+    const h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+    const w = new Array<number>(80).fill(0);
+    const rotl = (x: number, n: number): number => ((x << n) | (x >>> (32 - n))) >>> 0;
+    for (let c = 0; c < bytes.length; c += 64) {
+      for (let t = 0; t < 16; t += 1) w[t] = (((bytes[c + 4 * t] ?? 0) << 24) | ((bytes[c + 4 * t + 1] ?? 0) << 16) | ((bytes[c + 4 * t + 2] ?? 0) << 8) | (bytes[c + 4 * t + 3] ?? 0)) >>> 0;
+      for (let t = 16; t < 80; t += 1) w[t] = rotl((w[t - 3] ?? 0) ^ (w[t - 8] ?? 0) ^ (w[t - 14] ?? 0) ^ (w[t - 16] ?? 0), 1);
+      let [a, b, cc, d, e] = h as [number, number, number, number, number];
+      for (let t = 0; t < 80; t += 1) {
+        const f = t < 20 ? (b & cc) | (~b & d) : t < 40 ? b ^ cc ^ d : t < 60 ? (b & cc) | (b & d) | (cc & d) : b ^ cc ^ d;
+        const k = t < 20 ? 0x5a827999 : t < 40 ? 0x6ed9eba1 : t < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+        const temp = (rotl(a, 5) + (f >>> 0) + e + k + (w[t] ?? 0)) >>> 0;
+        e = d;
+        d = cc;
+        cc = rotl(b, 30);
+        b = a;
+        a = temp;
+      }
+      h[0] = ((h[0] ?? 0) + a) >>> 0;
+      h[1] = ((h[1] ?? 0) + b) >>> 0;
+      h[2] = ((h[2] ?? 0) + cc) >>> 0;
+      h[3] = ((h[3] ?? 0) + d) >>> 0;
+      h[4] = ((h[4] ?? 0) + e) >>> 0;
+    }
+    return h.map((x) => x.toString(16).padStart(8, '0')).join('');
+  }
+
   /** A deterministic v4-shaped uuid from a seed (stable across runs; passes the uuid gate). */
   private hashUuid(seed: string): string {
-    const h = createHash('sha1').update(seed).digest('hex');
+    const h = this.sha1(seed); // pure (no node:crypto): identical digest, so the uuids are byte-identical
     const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);
     return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
   }
@@ -268,7 +301,7 @@ export class M2OoshClass extends M2ES2020Class {
       return true;
     }
     void M1Layout.load(new M1Catalog().init()).then(() => {
-      for (const p of new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
+      void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true).then((paths) => paths.forEach((p) => console.log(p)));
     });
     return true;
   }

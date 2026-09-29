@@ -1,4 +1,3 @@
-import { writeFileSync } from 'node:fs';
 import type { Init } from '../../Model.js';
 import { ClassModel } from '../../ClassModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
@@ -40,11 +39,12 @@ export class M1Class extends UcpComponent<ClassModel> {
   }
 
   /** Writes this class to `<dir>/<name>.<extension>` and returns the path — '' when this language has no artifact for it. */
-  save(dir: string): string {
+  async save(dir: string): Promise<string> {
     const source = this.toSource();
     if (source === '') return '';
     const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;
-    writeFileSync(path, source);
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+    fs.writeFileSync(path, source);
     return path;
   }
 }

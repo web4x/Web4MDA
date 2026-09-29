@@ -22,16 +22,16 @@ const c2Functions = (file: string): string =>
     `export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=$(mktemp -d); ` +
       `source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${file}`,
   );
-const regen = (root: string, names = NAMES): void => {
-  new M2OoshClass().init().generate(OOSH_DIR, names, root);
+const regen = async (root: string, names = NAMES): Promise<void> => {
+  await new M2OoshClass().init().generate(OOSH_DIR, names, root);
 };
 
 describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
-  it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', (ctx) => {
+  it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);
-    regen(tmp);
+    await regen(tmp);
     for (const name of NAMES) {
       expect(existsSync(gen.oosh(name)), `committed ${gen.oosh(name)}`).toBe(true);
       expect(readFileSync(gen.oosh(name), 'utf8'), name).toBe(readFileSync(new Generated().init(tmp).oosh(name), 'utf8'));
@@ -39,10 +39,10 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     rmSync(tmp, { recursive: true, force: true });
   });
 
-  it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', (ctx) => {
+  it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const truth = mkdtempSync(`${tmpdir()}/oosh-truth-`);
-    regen(truth);
+    await regen(truth);
     const truthOosh = new Generated().init(truth).ooshFolder();
     const seeded = mkdtempSync(`${tmpdir()}/oosh-seeded-`);
     cpSync(gen.ooshFolder(), `${seeded}/oosh`, { recursive: true });
@@ -62,10 +62,10 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     expect(out.split('\n').filter((l) => /^\s*odocker\.[\w.]+\(\)/.test(l)).length).toBeGreaterThanOrEqual(30); // measured 32 public verbs
   });
 
-  it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', (ctx) => {
+  it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-c2fail-`);
-    regen(tmp, ['odocker']);
+    await regen(tmp, ['odocker']);
     const file = new Generated().init(tmp).oosh('odocker');
     const dropped = readFileSync(file, 'utf8').replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
     writeFileSync(file, dropped);

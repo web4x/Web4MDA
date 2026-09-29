@@ -20,7 +20,7 @@ class Generated {
     const catalog = new M1Catalog().init();
     for (const language of [new M2ThinglishTypescriptClass().init(), new M2ThinglishClass().init()]) {
       mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
-      for (const m1 of language.createExisting(catalog)) m1.save(`${this.root}/${language.directory}`);
+      for (const m1 of language.createExisting(catalog)) writeFileSync(`${this.root}/${language.directory}/${m1.name}.${m1.extension}`, m1.toSource()); // save() is async now; this sync helper writes the rendered source itself
     }
     return this;
   }

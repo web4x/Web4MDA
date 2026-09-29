@@ -1,4 +1,3 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
 import type { Init } from '../../Model.js';
@@ -69,10 +68,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
 
   /** The SVG rendering of an M1 class, in its layout Folder for `svg` (spec/eamd-ucp.md AC5 — the tree is the address). */
   override async derived(m1: M1Class, layout: M1Layout): Promise<string[]> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const dir = layout.classFolder(m1.name, 'svg').path;
-    mkdirSync(dir, { recursive: true });
+    fs.mkdirSync(dir, { recursive: true });
     const path = `${dir}/${m1.name}.svg`;
-    writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
+    fs.writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
     return [path];
   }
 
