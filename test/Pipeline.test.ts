@@ -150,5 +150,5 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     } finally {
       scratch.drop();
     }
-  });
+  }, 15000); // an EXPLICIT budget sized to its cost (~4.1s measured under full load) - never the 2.5s default, never 60s (that would hide a 10x slowdown)
 });
