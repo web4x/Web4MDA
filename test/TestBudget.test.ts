@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import config from '../vitest.config.ts';
+import config from '../vitest.config.js';
 
 /** One child vitest run of the budget fixture under the REAL config (vitest.config.ts via the fixture config). */
 class BudgetRun {

@@ -1,14 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
 /**
  * One `tsc --noEmit --listFiles` run over a tsconfig: its exit status, its named errors, and the source files it
- * actually compiled. vitest transpiles WITHOUT types, so without this nothing checks src/ types (measured: a real
- * TS2322 in src/ left the whole suite green). Spec rule 1: package.json keeps exactly start + test — the check lives
- * in a test, never a third npm script.
+ * actually compiled. vitest transpiles WITHOUT types, so without this nothing checks types (measured: a real TS2322
+ * in src/ left the whole suite green; two TS5097 in test/ went unseen for a day). Spec rule 1: package.json keeps
+ * exactly start + test — the check lives in a test, never a third npm script.
  */
 class TypeCheck {
   private exitStatus = -1;
@@ -36,26 +36,26 @@ class TypeCheck {
     return this.output.split('\n').filter((l) => /error TS\d+/.test(l));
   }
 
-  /** The src/**\/*.ts files under `root` that tsc compiled (declaration files excluded), relative to `root` — the proof the run was not vacuous. */
-  compiled(root: string): string[] {
+  /** The `<dir>/**\/*.ts` files under `root` that tsc compiled (declaration files excluded), relative to `root` — the proof the run was not vacuous. */
+  compiled(root: string, dir: string): string[] {
     return this.output
       .split('\n')
-      .filter((l) => l.startsWith(`${root}/src/`) && l.endsWith('.ts') && !l.endsWith('.d.ts'))
+      .filter((l) => l.startsWith(`${root}/${dir}/`) && l.endsWith('.ts') && !l.endsWith('.d.ts'))
       .map((l) => relative(root, l))
       .sort();
   }
 }
 
-/** Every .ts file under a directory, relative to it — DERIVED from disk, never a hand list. */
+/** Every .ts file under a directory, as `<dir>/…` — DERIVED from disk, never a hand list. */
 class SourceFiles {
   private files: string[] = [];
 
   constructor() {}
 
-  init(root: string): this {
-    this.files = (readdirSync(root, { recursive: true }) as string[])
+  init(dir: string): this {
+    this.files = (readdirSync(dir, { recursive: true }) as string[])
       .filter((f) => f.endsWith('.ts'))
-      .map((f) => `src/${f}`)
+      .map((f) => `${dir}/${f}`)
       .sort();
     return this;
   }
@@ -65,54 +65,107 @@ class SourceFiles {
   }
 }
 
-describe('src/ is TYPE-CHECKED — tsc --noEmit over the real tsconfig (oopTester, oopPO queue 2026-09-29 #1)', () => {
-  const scratch = mkdtempSync(`${tmpdir()}/w4mda-src-tsc-`);
+/** A tsconfig that extends the REAL one but covers src/ AND test/ under `root` (tests live outside the real rootDir: src). */
+class WholeTreeConfig {
+  private path = '';
+
+  constructor() {}
+
+  init(root: string, at: string): this {
+    this.path = `${at}/tsconfig.whole.json`;
+    writeFileSync(
+      this.path,
+      JSON.stringify({
+        extends: `${process.cwd()}/tsconfig.json`,
+        compilerOptions: { rootDir: root, noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] },
+        include: [`${root}/src/**/*.ts`, `${root}/test/**/*.ts`],
+      }),
+    );
+    return this;
+  }
+
+  get file(): string {
+    return this.path;
+  }
+}
+
+/** A throwaway copy of real src/ + test/ that still resolves `vitest` and node types (node_modules symlinked, never written). */
+class Mirror {
+  private root = '';
+
+  constructor() {}
+
+  init(root: string): this {
+    this.root = root;
+    for (const d of ['src', 'test']) cpSync(d, `${root}/${d}`, { recursive: true });
+    cpSync('vitest.config.ts', `${root}/vitest.config.ts`);
+    writeFileSync(`${root}/package.json`, '{ "type": "module" }');
+    symlinkSync(`${process.cwd()}/node_modules`, `${root}/node_modules`);
+    return this;
+  }
+
+  /** Replace an exact anchor in a mirrored file; returns the original so the caller can restore it. */
+  seed(file: string, anchor: string, replacement: string): string {
+    const original = readFileSync(`${this.root}/${file}`, 'utf8');
+    const seeded = original.replace(anchor, replacement);
+    expect(seeded, `the seed must actually land in ${file}`).not.toBe(original);
+    writeFileSync(`${this.root}/${file}`, seeded);
+    return original;
+  }
+
+  restore(file: string, original: string): void {
+    writeFileSync(`${this.root}/${file}`, original);
+  }
+}
+
+describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/)', () => {
+  const scratch = mkdtempSync(`${tmpdir()}/w4mda-tsc-`);
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
-  it('the real src/ compiles with ZERO type errors, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous)', () => {
+  it('the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous)', () => {
     const check = new TypeCheck().init('tsconfig.json');
     expect(check.errors).toEqual([]);
     expect(check.status).toBe(0);
     const onDisk = new SourceFiles().init('src').all;
     expect(onDisk.length).toBeGreaterThan(0);
-    expect(check.compiled(process.cwd())).toEqual(onDisk);
+    expect(check.compiled(process.cwd(), 'src')).toEqual(onDisk);
   });
 
-  it('is failable through the SAME guard: a type error seeded into a copy of real src/ is RED and NAMED; restored, GREEN', () => {
-    cpSync('src', `${scratch}/src`, { recursive: true });
-    writeFileSync(`${scratch}/package.json`, '{ "type": "module" }');
-    writeFileSync(
-      `${scratch}/tsconfig.json`,
-      JSON.stringify({
-        extends: `${process.cwd()}/tsconfig.json`,
-        compilerOptions: {
-          rootDir: `${scratch}/src`,
-          noEmit: true,
-          declaration: false,
-          declarationMap: false,
-          sourceMap: false,
-          typeRoots: [`${process.cwd()}/node_modules/@types`],
-        },
-        include: [`${scratch}/src/**/*.ts`],
-      }),
-    );
-    const target = `${scratch}/src/MOF/M2/M2PlantUmlClass.ts`;
-    const original = readFileSync(target, 'utf8');
+  it('the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous)', () => {
+    const at = mkdtempSync(`${scratch}/whole-`);
+    const check = new TypeCheck().init(new WholeTreeConfig().init(process.cwd(), at).file);
+    expect(check.errors).toEqual([]);
+    expect(check.status).toBe(0);
+    const onDisk = new SourceFiles().init('test').all;
+    expect(onDisk.length).toBeGreaterThan(0);
+    expect(check.compiled(process.cwd(), 'test')).toEqual(onDisk);
+  });
 
-    const clean = new TypeCheck().init(`${scratch}/tsconfig.json`);
+  it('is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN', () => {
+    const root = mkdtempSync(`${scratch}/mirror-`);
+    const mirror = new Mirror().init(root);
+    const config = new WholeTreeConfig().init(root, root).file;
+
+    const clean = new TypeCheck().init(config);
     expect(clean.errors, 'the copy compiles clean first — a RED below is the seed, never the harness').toEqual([]);
-    expect(clean.compiled(scratch)).toEqual(new SourceFiles().init('src').all);
+    expect(clean.compiled(root, 'test')).toEqual(new SourceFiles().init('test').all);
 
-    const seeded = original.replace("    return 'puml';", "    const seedTypeError: number = 'seed-not-a-number';\n    return 'puml';");
-    expect(seeded, 'the seed must actually land in the real file content').not.toBe(original);
-    writeFileSync(target, seeded);
-    const red = new TypeCheck().init(`${scratch}/tsconfig.json`);
-    expect(red.status).not.toBe(0);
-    expect(red.errors.some((l) => l.includes('src/MOF/M2/M2PlantUmlClass.ts') && l.includes('TS2322'))).toBe(true);
+    const src = 'src/MOF/M2/M2PlantUmlClass.ts';
+    const srcOriginal = mirror.seed(src, "    return 'puml';", "    const seedTypeError: number = 'seed-not-a-number';\n    return 'puml';");
+    const srcRed = new TypeCheck().init(config);
+    expect(srcRed.status).not.toBe(0);
+    expect(srcRed.errors.some((l) => l.includes(src) && l.includes('TS2322'))).toBe(true);
+    mirror.restore(src, srcOriginal);
 
-    writeFileSync(target, original);
-    const restored = new TypeCheck().init(`${scratch}/tsconfig.json`);
+    const test = 'test/Model.test.ts';
+    const testOriginal = mirror.seed(test, "describe('Model', () => {", "const seedTypeError: number = 'seed-not-a-number';\ndescribe('Model', () => {");
+    const testRed = new TypeCheck().init(config);
+    expect(testRed.status).not.toBe(0);
+    expect(testRed.errors.some((l) => l.includes(test) && l.includes('TS2322'))).toBe(true);
+    mirror.restore(test, testOriginal);
+
+    const restored = new TypeCheck().init(config);
     expect(restored.errors).toEqual([]);
     expect(restored.status).toBe(0);
-  });
+  }, 10000); // max 2.5s over 2 full-load runs (5 tsc runs + a mirror copy); budget = 2.5x max rounded up to 5s
 });

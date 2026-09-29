@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import base from '../../../vitest.config.ts';
+import base from '../../../vitest.config.js';
 
 /** The REAL config's test options (so its default testTimeout governs), aimed at the budget fixture only. */
 export default defineConfig({
