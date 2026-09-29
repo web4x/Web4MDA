@@ -1,0 +1,90 @@
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * spec/mof-self.md AC2 — "the generated MOF JS executes under PLAIN node" (oopTester, spec-11 inc-3 dispatch 2).
+ * The REAL pipeline, not an in-process import: a child `node` (process.execPath — the engine node under `npm test`,
+ * no tsx, no vitest loader) imports EVERY committed MOF module under gen/, constructs every exported class with
+ * `new X()` and calls `init()` on it. The expected population is DERIVED from src/MOF on disk, never a count.
+ */
+class PlainNodeMof {
+  private root = '';
+  constructor() {}
+  init(root: string): this {
+    this.root = root;
+    return this;
+  }
+  /**
+   * The probe runs in a separate plain-node process; it prints ONE JSON line. It finds each named class's JS BY NAME
+   * anywhere under a src/js folder in gen — never by an assumed folder (M3Element is laid out at the component root, the
+   * other MOF units under MOF/<level>/<Name>/: an assumed '/MOF/' path silently missed it).
+   */
+  run(names: string[]): { files: string[]; ok: string[]; fail: string[] } {
+    const probe = `
+      import { readdirSync } from 'node:fs';
+      import { pathToFileURL } from 'node:url';
+      const files = [];
+      const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = d + '/' + e.name;
+        if (e.isDirectory()) walk(p); else if (p.includes('/src/js/') && p.endsWith('.js') && wanted.has(p.split('/').pop().slice(0, -3))) files.push(p); } };
+      const wanted = new Set(JSON.parse(process.argv[2]));
+      walk(process.argv[1] + '/gen');
+      const ok = []; const fail = [];
+      for (const f of files.sort()) {
+        const name = f.split('/').pop().replace(/\\.js$/, '');
+        try {
+          const m = await import(pathToFileURL(f).href);
+          const cs = Object.values(m).filter((v) => typeof v === 'function' && v.prototype !== undefined);
+          if (cs.length === 0) throw new Error('no exported class');
+          for (const C of cs) { const o = new C(); if (typeof o.init === 'function') o.init(); }
+          ok.push(name);
+        } catch (e) { fail.push(name + ': ' + String(e && e.message).split('\\n')[0]); }
+      }
+      console.log(JSON.stringify({ files: files.map((f) => f.split('/').pop().replace(/\\.js$/, '')), ok, fail }));`;
+    const r = spawnSync(process.execPath, ['--input-type=module', '-e', probe, this.root, JSON.stringify(names)], { encoding: 'utf8' });
+    const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
+    if (line === '') throw new Error(`plain-node probe produced no result: ${r.stderr}`);
+    return JSON.parse(line) as { files: string[]; ok: string[]; fail: string[] };
+  }
+}
+
+/** Every class file under src/MOF — the population the generated MOF JS must cover (ground truth, not a count). */
+const mofOnDisk = (): string[] => {
+  const out: string[] = [];
+  const walk = (d: string): void => {
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (e.isDirectory()) walk(`${d}/${e.name}`);
+      else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts')) out.push(e.name.replace(/\.ts$/, ''));
+    }
+  };
+  walk('src/MOF');
+  return out.sort();
+};
+
+describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)', () => {
+  it('every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process', () => {
+    const expected = mofOnDisk();
+    expect(expected.length).toBeGreaterThan(20); // non-empty: the whole MOF, M1 + M2 + M3
+    const result = new PlainNodeMof().init(process.cwd()).run(expected);
+    expect(result.files.sort()).toEqual(expected); // coverage: every MOF class (incl. the placed M1Catalog) has exactly ONE JS file
+    expect(result.fail).toEqual([]);
+    expect(result.ok.sort()).toEqual(expected);
+  });
+
+  it('is failable: a MOF module that throws under plain node is SEEN and named (seed -> RED)', () => {
+    const root = mkdtempSync(`${tmpdir()}/web4mda-mofnode-`);
+    try {
+      const dir = `${root}/gen/EAMD.ucp/Components/x/MOF/M9/Broken/latest/src/js/EAM/layer2`;
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(`${dir}/Broken.js`, 'export class Broken {\n  constructor() {}\n  init() {\n    return notDefinedAnywhere(this);\n  }\n}\n');
+      writeFileSync(`${dir}/Fine.js`, 'export class Fine {\n  constructor() {}\n  init() {\n    return this;\n  }\n}\n');
+      const result = new PlainNodeMof().init(root).run(['Broken', 'Fine']);
+      expect(result.ok).toEqual(['Fine']);
+      expect(result.fail).toHaveLength(1);
+      expect(result.fail[0]).toMatch(/^Broken: notDefinedAnywhere is not defined$/);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
