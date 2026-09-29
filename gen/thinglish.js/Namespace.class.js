@@ -7,7 +7,7 @@ export class Namespace extends DefaultFolder {
   }
 
   get namespace() {
-    return this.breadcrumb.filter((f) => f instanceof Namespace || !(f instanceof DefaultFolder)).map((f) => f.name).join('.');
+    return this.breadcrumb.filter((f) => f.constructor !== DefaultFolder).map((f) => f.name).join('.');
   }
 
   static declare(dotted, under) {

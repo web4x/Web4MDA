@@ -54,7 +54,7 @@ class StoredPathValues {
           this.checked += 1;
           return [];
         }
-        if (value.includes('://')) {
+        if (/^https?:\/\//.test(value)) {
           this.allowed.push(`${u.owner}.${key} = ${value} [url]`);
           return [];
         }
@@ -181,5 +181,11 @@ describe('UcpComponent — the value-scan ALLOWANCES are named and failable (oop
     expect(scan.violations()).toEqual(['NpmPackage.of().bin = dist/cli.js']);
     expect(scan.allowed).toEqual(['NpmPackage.of().main = dist/X.js [npm manifest]']);
     expect([scan.checked, scan.allowed.length, scan.total]).toEqual([0, 1, 1]);
+  });
+
+  it('the URL allowance is http/https ONLY: a file: URL is a filesystem path — RED (oopTester finding A)', () => {
+    const scan = new StoredPathValues().init([{ owner: 'X', json: { a: 'file:///x', b: 'https://example.com/p' } }]);
+    expect(scan.violations()).toEqual(['X.a = file:///x']);
+    expect(scan.allowed).toEqual(['X.b = https://example.com/p [url]']);
   });
 });

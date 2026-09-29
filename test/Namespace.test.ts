@@ -48,4 +48,13 @@ describe('Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC
     const declare = Namespace.declare as (dotted: string, under?: DefaultFolder) => Namespace;
     expect(() => declare('com.ceruleanCircle')).toThrow(/Namespace.declare: no `under` given — the parent folder is REQUIRED/);
   });
+
+  it('a plain folder is identified by EXACT class: a component that builds on DefaultFolder IS a namespace segment (oopTester finding C)', () => {
+    class Widget extends DefaultFolder {} // a future component whose base happens to be DefaultFolder
+    const root = new DefaultFolder().init({ name: 'Components' });
+    const widget = new Widget().init({ name: 'Widget' });
+    Namespace.declare('com.ceruleanCircle', root).add(widget);
+    const inner = Namespace.declare('parts', widget);
+    expect(inner.namespace).toBe('com.ceruleanCircle.Widget.parts'); // the old `instanceof DefaultFolder` test dropped Widget
+  });
 });

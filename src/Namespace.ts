@@ -14,10 +14,10 @@ export class Namespace extends DefaultFolder {
 
   /**
    * The dotted name: the Namespaces (Versions included) AND the components of the breadcrumb, root → self, joined by
-   * `.` — plain folders (`Components`, `src`) are not segments. A component's version: `com.ceruleanCircle.Web4MDA.latest`.
+   * `.` — a PLAIN folder (exactly a DefaultFolder: `Components`, `src`) is not a segment; a component that merely builds on DefaultFolder is. A component's version: `com.ceruleanCircle.Web4MDA.latest`.
    */
   get namespace(): string {
-    return this.breadcrumb.filter((f) => f instanceof Namespace || !(f instanceof DefaultFolder)).map((f) => f.name).join('.');
+    return this.breadcrumb.filter((f) => f.constructor !== DefaultFolder).map((f) => f.name).join('.');
   }
 
   /**

@@ -3592,7 +3592,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           name: 'namespace',
           returnType: "string",
           body: [
-            "return this.breadcrumb.filter((f) => f instanceof Namespace || !(f instanceof DefaultFolder)).map((f) => f.name).join('.');",
+            "return this.breadcrumb.filter((f) => f.constructor !== DefaultFolder).map((f) => f.name).join('.');",
           ],
           visibility: 'public',
           isGetter: true,
