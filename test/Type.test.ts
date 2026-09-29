@@ -2,9 +2,9 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import type { Node } from 'typescript/unstable/ast';
-import { isCallExpression, isIdentifier, isMethodDeclaration, isPropertyAccessExpression } from 'typescript/unstable/ast';
+import { isElementAccessExpression, isIdentifier, isMethodDeclaration, isPropertyAccessExpression, isTypeReferenceNode } from 'typescript/unstable/ast';
 import { API } from 'typescript/unstable/sync';
-import type { Checker } from 'typescript/unstable/sync';
+import type { Checker, Program, Type } from 'typescript/unstable/sync';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ClassModel.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
@@ -12,69 +12,136 @@ import { Mof } from '../src/Mof.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
+/** ONE type-checked program over a list of files (the TS7 checker, `typescript/unstable/sync`): opened, used, closed. */
+class CheckedProgram {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /** Type-check `files` (+ `extra` source texts, written beside them) as one program and hand `use` its program + checker. */
+  with<T>(files: string[], extra: Record<string, string>, use: (program: Program, checker: Checker, absolute: string[], dir: string) => T): T {
+    const dir = mkdtempSync(`${tmpdir()}/web4mda-checked-`);
+    const config = `${dir}/tsconfig.json`;
+    const absolute = files.map((f) => (f.startsWith('/') ? f : `${process.cwd()}/${f}`));
+    for (const [name, text] of Object.entries(extra)) writeFileSync(`${dir}/${name}`, text);
+    writeFileSync(config, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true }, include: [...absolute, ...Object.keys(extra).map((n) => `${dir}/${n}`)] }));
+    const api = new API({ cwd: process.cwd() });
+    try {
+      const project = api.updateSnapshot({ openProject: config }).getProject(config);
+      if (project === undefined) throw new Error(`no project for ${config}`);
+      return use(project.program, project.checker, absolute, dir);
+    } finally {
+      api.close();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  /** Every node of a file with the name of its enclosing method ('' at module level), depth first. */
+  nodes(root: Node): Array<{ node: Node; method: string }> {
+    const out: Array<{ node: Node; method: string }> = [];
+    this.walk(root, '', out);
+    return out;
+  }
+  private walk(node: Node, method: string, out: Array<{ node: Node; method: string }>): void {
+    const inside = isMethodDeclaration(node) && isIdentifier(node.name) ? node.name.text : method;
+    out.push({ node, method: inside });
+    node.forEachChild((c) => {
+      this.walk(c, inside, out);
+      return undefined;
+    });
+  }
+}
+
 /**
- * Where `Mof.register` is CALLED — resolved by the TypeScript CHECKER, never by spelling (oopTester inc-3 gate: a
- * spelling scan stays GREEN on `Mof['register'](this)`, `Mof.register.call(…)`, an alias `r = Mof.register; r(this)`,
- * a regex literal before the call …). A call is a site when the checker's type of its callee — or of `x` in
- * `x.call/apply/bind(…)` — is the function type DECLARED by `Mof.register` (identity of the declaration's symbol).
- * Strings, comments and modelled body strings are not calls by construction: the AST has no call there.
+ * Where `Mof.register` is REFERENCED — resolved by the TypeScript CHECKER, never by spelling. Round 1 (956abc8) looked
+ * only at CALLEES; oopTester's round 2 found the escape class "the function passed as a VALUE is never a callee"
+ * (`Reflect.apply(Mof.register, …)`, `Function.prototype.call.call(Mof.register, …)`, `[this].forEach(Mof.register)`).
+ * So: ANY identifier / element access whose symbol IS the `register` declaration, or whose VALUE TYPE is that method's
+ * function type (an alias, a destructured binding, a holder field, `T | undefined`), is a site — wherever it stands.
+ * The declaration's own name is not a reference. Strings/comments/modelled bodies are not nodes that resolve.
  */
 class OneEntryPoint {
   constructor() {}
   init(): this {
     return this;
   }
-  /** Every call site of `Mof.register` in `files` (all type-checked as ONE program), with the enclosing method name. */
+  /** Every (file, method) that references `Mof.register` in `files` — deduplicated, in scan order. */
   callSites(files: string[]): Array<{ file: string; method: string }> {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-ac8-project-`);
-    const config = `${dir}/tsconfig.json`;
-    const absolute = files.map((f) => (f.startsWith('/') ? f : `${process.cwd()}/${f}`));
-    writeFileSync(config, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true }, include: absolute }));
-    const api = new API({ cwd: process.cwd() });
-    try {
-      const project = api.updateSnapshot({ openProject: config }).getProject(config);
-      if (project === undefined) throw new Error(`AC8: no project for ${config}`);
-      const { program, checker } = project;
-      const mof = program.getSourceFile(`${process.cwd()}/src/Mof.ts`);
+    return new CheckedProgram().init().with(files, {}, (program, checker, absolute) => {
+      const mofFile = `${process.cwd()}/src/Mof.ts`;
+      const mof = program.getSourceFile(mofFile);
       if (mof === undefined) throw new Error('AC8: src/Mof.ts is not in the program — the declaration cannot be resolved');
-      const register = this.declared(mof, checker);
-      if (register === undefined) throw new Error('AC8: no Mof.register declaration found');
+      const name = new CheckedProgram().init().nodes(mof).map((n) => n.node).find((n) => isIdentifier(n) && n.text === 'register' && isMethodDeclaration(n.parent));
+      const register = name === undefined ? undefined : checker.getSymbolAtLocation(name)?.id;
+      if (name === undefined || register === undefined) throw new Error('AC8: no Mof.register declaration found');
       const out: Array<{ file: string; method: string }> = [];
       for (const file of absolute) {
         const source = program.getSourceFile(file);
-        if (source !== undefined) this.visit(source, '', checker, register, file.replace(`${process.cwd()}/`, ''), out);
+        if (source === undefined) continue;
+        const candidates = new CheckedProgram()
+          .init()
+          .nodes(source)
+          .filter((n) => (isIdentifier(n.node) || isElementAccessExpression(n.node)) && !(file === mofFile && n.node.pos === name.pos));
+        const symbols = checker.getSymbolAtLocation(candidates.map((c) => c.node));
+        const types = checker.getTypeAtLocation(candidates.map((c) => c.node));
+        candidates.forEach((c, i) => {
+          if (!(symbols[i]?.id === register || this.hasRegisterType(types[i], checker, register))) return;
+          const site = { file: file.replace(`${process.cwd()}/`, ''), method: c.method };
+          if (!out.some((o) => o.file === site.file && o.method === site.method)) out.push(site);
+        });
       }
       return out;
-    } finally {
-      api.close();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  }
-  /** The symbol id of the `register` method declared in src/Mof.ts. */
-  private declared(node: Node, checker: Checker): number | undefined {
-    if (isMethodDeclaration(node) && isIdentifier(node.name) && node.name.text === 'register') return checker.getSymbolAtLocation(node.name)?.id;
-    return node.forEachChild((c) => this.declared(c, checker));
-  }
-  private visit(node: Node, method: string, checker: Checker, register: number, file: string, out: Array<{ file: string; method: string }>): void {
-    const inside = isMethodDeclaration(node) && isIdentifier(node.name) ? node.name.text : method;
-    if (isCallExpression(node)) {
-      const callees = [node.expression];
-      if (isPropertyAccessExpression(node.expression) && ['call', 'apply', 'bind'].includes(node.expression.name.text)) callees.push(node.expression.expression);
-      if (callees.some((c) => this.isRegister(c, checker, register))) out.push({ file, method: inside });
-    }
-    node.forEachChild((c) => {
-      this.visit(c, inside, checker, register, file, out);
-      return undefined;
     });
   }
-  private isRegister(callee: Node, checker: Checker, register: number): boolean {
-    const type = checker.getTypeAtLocation(callee);
+  private hasRegisterType(type: Type | undefined, checker: Checker, register: number): boolean {
     if (type === undefined) return false;
-    return (checker.getNonNullableType(type) ?? type).getSymbol()?.id === register; // `f?.(this)` over `T | undefined` too
+    const own = type.getSymbol();
+    if (own !== undefined) return own.id === register;
+    return checker.getNonNullableType(type)?.getSymbol()?.id === register; // `T | undefined` (f?.()) has no symbol of its own
   }
-  /** Is the file's single `static start(` the method holding its one site? (the method NAME comes from the checker scan) */
+  /** Is there exactly ONE `static start(` in the file? (the site's METHOD name comes from the checker scan) */
   hasSingleStart(file: string): boolean {
     return [...readFileSync(file, 'utf8').matchAll(/^\s+static start\(/gm)].length === 1;
+  }
+}
+
+/**
+ * NO DYNAMIC CODE in src (oopPO, AC8 round 2): `eval` and constructing code from a string defeat ANY static proof, so
+ * they are a hazard of their own. Resolved by the checker against the GLOBAL symbols themselves (taken from a probe
+ * file, never by name): ANY reference to `eval` is a violation; a reference to the `Function` value is a violation
+ * unless it is exactly `Function.prototype` (a prototype-chain walk) not followed by `.constructor`, or a type position.
+ */
+class NoDynamicCode {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  violations(files: string[]): Array<{ file: string; method: string; name: string }> {
+    const probe = 'export const probeEval = eval;\nexport const probeFunction = Function;\n';
+    return new CheckedProgram().init().with(files, { 'Probe.ts': probe }, (program, checker, absolute, dir) => {
+      const probeFile = program.getSourceFile(`${dir}/Probe.ts`);
+      if (probeFile === undefined) throw new Error('NoDynamicCode: probe not in the program');
+      const ids = new CheckedProgram().init().nodes(probeFile).map((n) => n.node).filter((n) => isIdentifier(n) && (n.text === 'eval' || n.text === 'Function'));
+      const [evalSymbol, functionSymbol] = checker.getSymbolAtLocation(ids).map((sym) => sym?.id);
+      if (evalSymbol === undefined || functionSymbol === undefined) throw new Error('NoDynamicCode: the global eval/Function symbols did not resolve');
+      const out: Array<{ file: string; method: string; name: string }> = [];
+      for (const file of absolute) {
+        const source = program.getSourceFile(file);
+        if (source === undefined) continue;
+        const candidates = new CheckedProgram().init().nodes(source).filter((n) => isIdentifier(n.node));
+        const symbols = checker.getSymbolAtLocation(candidates.map((c) => c.node));
+        candidates.forEach((c, i) => {
+          const id = symbols[i]?.id;
+          const hit = id === evalSymbol || (id === functionSymbol && !this.isPrototypeWalk(c.node) && !isTypeReferenceNode(c.node.parent));
+          if (hit) out.push({ file: file.replace(`${process.cwd()}/`, ''), method: c.method, name: id === evalSymbol ? 'eval' : 'Function' });
+        });
+      }
+      return out;
+    });
+  }
+  private isPrototypeWalk(node: Node): boolean {
+    const up = node.parent;
+    if (!isPropertyAccessExpression(up) || up.expression !== node || up.name.text !== 'prototype') return false;
+    return !(isPropertyAccessExpression(up.parent) && up.parent.name.text === 'constructor');
   }
 }
 
@@ -191,35 +258,77 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     expect(rule.hasSingleStart('src/UcpUnit.ts'), 'the ONE static start()').toBe(true);
   });
 
-  it('AC8 is failable: EVERY bypass spelling of a second registration path REDs — element access, .call, alias, regex-before, optional call — and a control does not', () => {
+  it('AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site', () => {
     const rule = new OneEntryPoint().init();
     const scratch = mkdtempSync(`${tmpdir()}/web4mda-ac8-`);
     const src = `${process.cwd()}/src`;
+    const header = `import { Mof } from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\n`;
     try {
-      const seeds: Record<string, string> = {
-        element: "Mof['register'](this);",
-        call: 'Mof.register.call(Mof, this);',
-        alias: 'const r = Mof.register;\n    r(this);',
-        regexBefore: "const re = /x'/;\n    Mof.register(this);\n    void re;",
-        optional: 'const f = [Mof.register][0];\n    f?.(this);',
+      const seeds: Record<string, [string, string]> = {
+        element: [header, "Mof['register'](this);"],
+        call: [header, 'Mof.register.call(Mof, this);'],
+        apply: [header, 'Mof.register.apply(Mof, [this]);'],
+        bind: [header, 'Mof.register.bind(Mof)(this);'],
+        alias: [header, 'const r = Mof.register;\n    r(this);'],
+        regexBefore: [header, "const re = /x'/;\n    Mof.register(this);\n    void re;"],
+        optional: [header, 'const f = [Mof.register][0];\n    f?.(this);'],
+        reflectApply: [header, 'Reflect.apply(Mof.register, Mof, [this]);'],
+        callCall: [header, 'Function.prototype.call.call(Mof.register, Mof, this);'],
+        forEach: [header, '[this].forEach(Mof.register);'],
+        destructure: [header, 'const { register } = Mof;\n    register(this);'],
+        constKey: [header, "const k = 'register' as const;\n    Mof[k](this);"],
+        templateKey: [header, 'Mof[`register`](this);'],
+        paren: [header, '(Mof.register)(this);'],
+        comma: [header, '(0, Mof.register)(this);'],
+        holder: [header, 'const o = { f: Mof.register };\n    o.f(this);'],
+        callback: [header, 'setTimeout(Mof.register, 0, this);'],
+        renamedImport: [`import { Mof as M } from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\n`, 'M.register(this);'],
+        namespaceImport: [`import * as NS from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\n`, 'NS.Mof.register(this);'],
       };
       const files: string[] = [];
-      for (const [name, body] of Object.entries(seeds)) {
+      for (const [name, [head, body]] of Object.entries(seeds)) {
         const file = `${scratch}/${name}.ts`;
-        writeFileSync(file, `import { Mof } from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\nexport class Seed_${name} extends UcpComponent {\n  static boot${name}(): void {\n    ${body}\n  }\n}\n`);
+        writeFileSync(file, `${head}export class Seed_${name} extends UcpComponent {\n  static boot${name}(): void {\n    ${body}\n  }\n}\n`);
         files.push(file);
       }
-      const control = `${scratch}/control.ts`; // a modelled body STRING and a sibling primitive: not a registration
-      writeFileSync(control, `import { Mof } from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\nexport class Control extends UcpComponent {\n  static quiet(): void {\n    const body = 'Mof.register(this);';\n    void body;\n    Mof.of(this);\n  }\n}\n`);
+      const control = `${scratch}/control.ts`; // a modelled body STRING and a sibling primitive: not a reference to register
+      writeFileSync(control, `${header}export class Control extends UcpComponent {\n  static quiet(): void {\n    const body = 'Mof.register(this);';\n    void body;\n    Mof.of(this);\n  }\n}\n`);
       const sites = rule.callSites([...new Sources().init('src').files, ...files, control]);
       const seeded = sites.filter((site) => site.file.startsWith(scratch)).map((site) => site.method).sort();
-      expect(seeded, 'each seed is a site, named by its METHOD').toEqual(Object.keys(seeds).map((n) => `boot${n}`).sort());
-      expect(sites.filter((site) => site.file === 'src/UcpUnit.ts')).toHaveLength(1); // the real one is still seen
+      expect(seeded, 'each of the 19 seeds is a site, named by its METHOD').toEqual(Object.keys(seeds).map((n) => `boot${n}`).sort());
+      expect(sites.filter((site) => site.file === 'src/UcpUnit.ts')).toEqual([{ file: 'src/UcpUnit.ts', method: 'start' }]); // the real one is still seen
       expect(sites.some((site) => site.file === control), 'the control is not a site').toBe(false);
     } finally {
       rmSync(scratch, { recursive: true, force: true });
     }
-  }, 60000);
+  }, 120000);
+
+  it('NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof)', () => {
+    const files = new Sources().init('src').files;
+    expect(files.length).toBeGreaterThan(40);
+    expect(new NoDynamicCode().init().violations(files)).toEqual([]);
+  }, 120000);
+
+  it('NO DYNAMIC CODE is failable: eval (direct, via globalThis) and Function (new, call, Reflect.construct, alias) all RED; Function.prototype and a type position stay GREEN', () => {
+    const scratch = mkdtempSync(`${tmpdir()}/web4mda-dyn-`);
+    try {
+      const seeds: Record<string, string> = {
+        evalString: "eval('1 + 1');",
+        globalThisEval: "globalThis.eval('1 + 1');",
+        newFunction: "new Function('return 1')();",
+        callFunction: "Function('return 1')();",
+        reflectConstruct: "Reflect.construct(Function, ['return 1']);",
+        aliasFunction: "const F = Function;\n    new F('return 1');",
+      };
+      for (const [name, body] of Object.entries(seeds)) writeFileSync(`${scratch}/${name}.ts`, `export class Dyn_${name} {\n  constructor() {}\n  run${name}(): void {\n    ${body}\n  }\n}\n`);
+      writeFileSync(`${scratch}/control.ts`, "export class Quiet {\n  constructor() {}\n  walk(c: object, f: Function): boolean {\n    return Object.getPrototypeOf(c) === Function.prototype && typeof f === 'function' && 'eval' !== '';\n  }\n}\n");
+      const found = new NoDynamicCode().init().violations([...Object.keys(seeds).map((n) => `${scratch}/${n}.ts`), `${scratch}/control.ts`]);
+      expect([...new Set(found.map((v) => v.method))].sort(), 'each seed is a violation, named by its method').toEqual(Object.keys(seeds).map((n) => `run${n}`).sort());
+      expect(found.some((v) => v.method === 'walk'), 'Function.prototype, a Function TYPE and the word eval in a string are not violations').toBe(false);
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
+  }, 120000);
 
   it('AC8 at RUNTIME: a class is NOT registered until its start() runs — start() IS the initialisation path, by behaviour', () => {
     class LateBloomer extends UcpComponent {
