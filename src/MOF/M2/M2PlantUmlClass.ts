@@ -122,7 +122,8 @@ export class M2PlantUmlClass extends M2ES2020Class {
   protected override methodLines(m: MethodModel, _c: ClassModel): string[] {
     const modifier = `${m.isStatic ? '{static} ' : ''}${m.isAbstract ? '{abstract} ' : ''}`;
     const params = m.parameters.map((p) => `${p.name}: ${p.type}`).join(', ');
-    const signature = m.isGetter ? `${m.name}` : `${m.name}(${params})`;
+    const generic = m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`;
+    const signature = m.isGetter ? `${m.name}` : `${m.name}${generic}(${params})`;
     return [`  ${m.visibility === 'private' ? '-' : m.visibility === 'protected' ? '#' : '+'}${modifier}${signature}: ${m.returnType}`];
   }
 }

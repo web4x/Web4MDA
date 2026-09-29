@@ -11,6 +11,7 @@ export class MethodModel extends ItemModel {
   isAbstract = false;
   isAsync = false;
   isGetter = false;
+  typeParameters: string[] = [];
   constructor() {
     super();
   }

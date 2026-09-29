@@ -1,7 +1,6 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Init } from '../Model.js';
-import { Model } from '../Model.js';
-import { UcpComponent } from '../UcpComponent.js';
+import type { Init } from './Model.js';
+import { Model } from './Model.js';
+import { UcpComponent } from './UcpComponent.js';
 
 /**
  * OoshUnit — the OOSH `.env` scenario unit as a CLASS (Tron: a unit IS a unit class; MimeType-class-first:
@@ -14,6 +13,10 @@ import { UcpComponent } from '../UcpComponent.js';
  * of that attribute (`JSON.stringify`) — the SAME JSON format as the prettified `init({…})` units, decomposed
  * per attribute into sh-sourceable assignments (one-store: a transport of the one JSON, never a parallel format).
  * The reader reads a unit INTO a model; it never becomes the store (one-store iii stays held).
+ *
+ * A catalogued M1 class in `src/` (spec/eamd-ucp.md AC1): like every `src/` class it carries NO static `node:`
+ * import (bootstrap rule 3 — the generated JS stays browser-clean), so LOAD/SAVE reach `node:fs` through a dynamic
+ * import and are therefore async; `render`/`parse` are pure text and stay synchronous.
  */
 export class OoshUnit extends UcpComponent {
   constructor() {
@@ -36,7 +39,7 @@ export class OoshUnit extends UcpComponent {
    */
   parse<M extends Model>(text: string, model: M): M {
     const declared = new Set(Object.keys(model.toJSON())); // from the LIVE instance prototype (R3: generated-from-model, never parsed-from-source)
-    const json: Record<string, unknown> = {};
+    const json = Object.create(null);
     for (const raw of text.split('\n')) {
       const line = raw.trim();
       if (line === '' || line.startsWith('#')) continue; // comments + blanks are allowed (§4a AC-R1)
@@ -50,16 +53,18 @@ export class OoshUnit extends UcpComponent {
   }
 
   /** LOAD — read the unit at `path` (REQUIRED, no default — §4a AC-R5) into `model`. Missing path = a loud, named error. */
-  parseFile<M extends Model>(path: string, model: M): M {
+  async parseFile<M extends Model>(path: string, model: M): Promise<M> {
     if (path === '') throw new Error('OoshUnit.parseFile: no unit path given — the path is a required parameter, there is no machine default (§4a AC-R5)');
-    if (!existsSync(path)) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
-    return this.parse(readFileSync(path, 'utf8'), model);
+    const fs = await import('node:fs');
+    if (!fs.existsSync(path)) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
+    return this.parse(fs.readFileSync(path, 'utf8'), model);
   }
 
   /** SAVE — write `model` as a `.env` unit to `path` (REQUIRED, no default). */
-  writeFile(model: Model, path: string): string {
+  async writeFile(model: Model, path: string): Promise<string> {
     if (path === '') throw new Error('OoshUnit.writeFile: no unit path given — the path is a required parameter (§4a AC-R5)');
-    writeFileSync(path, this.render(model));
+    const fs = await import('node:fs');
+    fs.writeFileSync(path, this.render(model));
     return path;
   }
 
@@ -74,4 +79,10 @@ export class OoshUnit extends UcpComponent {
     if (rhs.length >= 2 && rhs.startsWith('"') && rhs.endsWith('"')) return rhs.slice(1, -1);
     throw new Error(`OoshUnit.parse: value is not a quoted unit value: ${line}`);
   }
+
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    return super.start(argv, entry);
+  }
 }
+
+OoshUnit.start();

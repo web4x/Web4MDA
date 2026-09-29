@@ -228,8 +228,8 @@ describe('ARM4 — the README State table is derivable from disk (built = class 
     expect(r.violations).toEqual([]);
   });
   it('ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified)', () => {
-    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/MOF/OoshUnit.ts` yet |'));
-    expect(r.violations).toContain('[x] artifact path src/MOF/OoshUnit.ts EXISTS but the row says specified only');
+    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/OoshUnit.ts` yet |'));
+    expect(r.violations).toContain('[x] artifact path src/OoshUnit.ts EXISTS but the row says specified only');
   });
   it('ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated)', () => {
     const r = new StatusTable().init().check(table('| x | **built and gated** — `OoshUnit`; gate `test/MOF/M1/M1Graph.test.ts` |'));

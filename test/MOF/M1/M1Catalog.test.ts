@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -24,6 +24,36 @@ class NormalizedSource {
   }
 }
 
+/**
+ * The M1 class files under a source root, found RECURSIVELY (spec/eamd-ucp.md AC1). The ONLY exemption is the three
+ * meta-level folders `MOF/M1`, `MOF/M2`, `MOF/M3` — the machinery, not M1 classes. Anything else, at any depth
+ * (a loose `MOF/Loose.ts` included), is an M1 class and must be catalogued. The former flat `readdirSync('src')`
+ * could not see below `src/`, which is how `MOF/OoshUnit.ts` escaped the catalog.
+ */
+class M1SourceFiles {
+  private root = 'src';
+  constructor() {}
+  init(root: string = 'src'): this {
+    this.root = root;
+    return this;
+  }
+  get exempt(): string[] {
+    return ['MOF/M1', 'MOF/M2', 'MOF/M3'];
+  }
+  names(): string[] {
+    return this.walk('').sort();
+  }
+  private walk(relative: string): string[] {
+    if (this.exempt.includes(relative)) return [];
+    const dir = relative === '' ? this.root : `${this.root}/${relative}`;
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const path = relative === '' ? e.name : `${relative}/${e.name}`;
+      if (e.isDirectory()) return this.walk(path);
+      return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
+    });
+  }
+}
+
 describe('M1Catalog', () => {
   const root = mkdtempSync(`${tmpdir()}/web4mda-gen-`);
   afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -45,11 +75,8 @@ describe('M1Catalog', () => {
     expect(Object.keys(pkg.scripts), 'exactly the TWO verbs start and test (bootstrap.md AC2, amended 2026-09-28)').toEqual(['start', 'test']);
   });
 
-  it('lists exactly the M1 classes that exist as files in src/ (measured on disk)', () => {
-    const onDisk = readdirSync('src')
-      .filter((f) => f.endsWith('.ts'))
-      .map((f) => f.replace(/\.ts$/, ''))
-      .sort();
+  it('lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only MOF/M1|M2|M3 (measured on disk; eamd-ucp AC1)', () => {
+    const onDisk = new M1SourceFiles().init().names();
     const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
     expect(catalogued).toEqual(onDisk);
   });
@@ -67,7 +94,7 @@ describe('M1Catalog', () => {
     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
     const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'Web4MDAModel', 'Web4MDA']);
+    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'OoshUnit', 'Web4MDAModel', 'Web4MDA']);
   });
 
   const names = new M1Catalog().init().classes().map((c) => c.name); // derived from ground truth, never a hand list (AC4 coverage law)
@@ -201,12 +228,33 @@ describe('M1Catalog', () => {
   });
 });
 
-describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY-readdirSync(src)', () => {
+describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan', () => {
+  it('eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN by the recursive scan; the meta-level folders are not', () => {
+    const root = mkdtempSync(`${tmpdir()}/web4mda-src-`);
+    try {
+      for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
+      writeFileSync(`${root}/Real.ts`, '');
+      writeFileSync(`${root}/MOF/M1/M1Machinery.ts`, '');
+      writeFileSync(`${root}/MOF/M3/M3Machinery.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: exemptions honoured
+      writeFileSync(`${root}/MOF/Loose.ts`, ''); // the seed
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Loose', 'Real']); // SEEN -> the exact-match gate would RED
+      expect(readdirSync(root).filter((f) => f.endsWith('.ts'))).toEqual(['Real.ts']); // the OLD flat scan is blind to it
+      // recursive EVERYWHERE, not just MOF: an off-list depth is seen
+      mkdirSync(`${root}/some/deep`, { recursive: true });
+      writeFileSync(`${root}/some/deep/Deep.ts`, '');
+      // the exemption is POSITIONAL BY DIRECTORY (equality, never a prefix): look-alikes of MOF/M1 are seen
+      writeFileSync(`${root}/MOF/M1Loose.ts`, '');
+      mkdirSync(`${root}/MOF/M1x`, { recursive: true });
+      writeFileSync(`${root}/MOF/M1x/Lookalike.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Deep', 'Lookalike', 'Loose', 'M1Loose', 'Real']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry', () => {
-    const onDisk = readdirSync('src')
-      .filter((f) => f.endsWith('.ts'))
-      .map((f) => f.replace(/\.ts$/, ''))
-      .sort();
+    const onDisk = new M1SourceFiles().init().names();
     const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
     expect(catalogued).toEqual(onDisk); // the gate, green on the real tree
     expect(catalogued).not.toEqual([...onDisk, 'M2Ghost'].sort()); // an uncatalogued src class WOULD break it

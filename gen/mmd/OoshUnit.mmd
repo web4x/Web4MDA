@@ -1,0 +1,13 @@
+classDiagram
+  %% OoshUnit — M1 class 0890b8bd-4585-4fe6-91a4-07a9677cb040
+  class OoshUnit {
+    +constructor()
+    +render(model) string
+    +parse(text, model) M
+    +parseFile(path, model) Promise<M>
+    +writeFile(model, path) Promise<string>
+    -quote(s) string
+    -unquote(rhs, line) string
+    +start(argv, entry)$ boolean
+  }
+  UcpComponent <|-- OoshUnit

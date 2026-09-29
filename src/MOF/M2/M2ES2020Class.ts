@@ -214,7 +214,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {
     const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${this.overrideText(m)}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
     const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
-    return [`  ${prefix}${m.name}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${this.bodyLine(l)}`), '  }'];
+    return [`  ${prefix}${m.name}${this.methodTypeParametersText(m)}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${this.bodyLine(l)}`), '  }'];
   }
 
   /** A body line in this language: ES2020 has no type assertions — `expr as Type` is `expr` (TypeScript keeps the line). */
@@ -243,6 +243,11 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   /** `name(params): ret` — the signature a method shows in a declaration. */
   protected signature(m: MethodModel): string {
     const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
-    return `${m.isGetter ? 'get ' : ''}${m.name}(${params})${this.returnTypeText(m)}`;
+    return `${m.isGetter ? 'get ' : ''}${m.name}${this.methodTypeParametersText(m)}(${params})${this.returnTypeText(m)}`;
+  }
+
+  /** A generic method's type parameters (`<M extends Model>`): type-only, so ES2020 renders nothing — no runtime getter. */
+  protected methodTypeParametersText(_m: MethodModel): string {
+    return '';
   }
 }

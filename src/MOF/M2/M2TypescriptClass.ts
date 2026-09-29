@@ -155,6 +155,10 @@ export class M2TypescriptClass extends M2ES2020Class {
     return `${p.name}${p.isOptional ? '?' : ''}: ${p.type}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
   }
 
+  protected override methodTypeParametersText(m: MethodModel): string {
+    return m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`;
+  }
+
   protected override returnTypeText(m: MethodModel): string {
     return m.returnType === '' ? '' : `: ${m.returnType}`;
   }

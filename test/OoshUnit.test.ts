@@ -1,9 +1,9 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../../src/AttributeModel.js';
-import { FileModel } from '../../src/FileModel.js';
-import { OoshUnit } from '../../src/MOF/OoshUnit.js';
+import { AttributeModel } from '../src/AttributeModel.js';
+import { FileModel } from '../src/FileModel.js';
+import { OoshUnit } from '../src/OoshUnit.js';
 
 /** A real FileModel unit (strings only). */
 const fileModel = (): FileModel => new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: 'readme.md', path: 'readme.md' });
@@ -50,15 +50,19 @@ describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, 
     expect(new OoshUnit().render(new OoshUnit().parse(unit, new FileModel()))).toBe(unit);
   });
 
-  it('AC-R5 — no machine defaults: the unit path is a required parameter; absent → loud error', () => {
-    expect(() => new OoshUnit().parseFile('', new FileModel())).toThrow(/no unit path given/);
-    expect(() => new OoshUnit().parseFile('/no/such/web4mda/unit.env', new FileModel())).toThrow(/no unit at/);
+  it('AC-R5 — no machine defaults: the unit path is a required parameter; absent → loud error', async () => {
+    await expect(new OoshUnit().parseFile('', new FileModel())).rejects.toThrow(/no unit path given/);
+    await expect(new OoshUnit().parseFile('/no/such/web4mda/unit.env', new FileModel())).rejects.toThrow(/no unit at/);
+    await expect(new OoshUnit().writeFile(fileModel(), '')).rejects.toThrow(/no unit path given/);
     // and it loads a real file when the path IS given
     const dir = mkdtempSync(`${tmpdir()}/web4mda-oosh-unit-`);
     try {
       const path = `${dir}/readme.env`;
       writeFileSync(path, new OoshUnit().render(fileModel()));
-      expect(new OoshUnit().parseFile(path, new FileModel()).name).toBe('readme.md');
+      expect((await new OoshUnit().parseFile(path, new FileModel())).name).toBe('readme.md');
+      const saved = `${dir}/saved.env`;
+      expect(await new OoshUnit().writeFile(fileModel(), saved)).toBe(saved);
+      expect((await new OoshUnit().parseFile(saved, new FileModel())).name).toBe('readme.md');
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
