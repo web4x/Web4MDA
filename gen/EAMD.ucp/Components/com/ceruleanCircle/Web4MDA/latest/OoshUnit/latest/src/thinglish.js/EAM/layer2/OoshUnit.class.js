@@ -1,9 +1,14 @@
 import { Model } from '../../../../../../src/thinglish.js/EAM/layer3/Model.class.js';
+import { OoshUnitModel } from '../layer3/OoshUnitModel.class.js';
 import { UcpComponent } from '../../../../../../src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
 export class OoshUnit extends UcpComponent {
   constructor() {
     super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [OoshUnitModel] };
   }
 
   render(model) {

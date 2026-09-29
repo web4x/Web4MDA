@@ -2,7 +2,6 @@ import type { ClassModel } from '../../ClassModel.js';
 import { DefaultFolder } from '../../DefaultFolder.js';
 import { FileModel } from '../../FileModel.js';
 import { Namespace } from '../../Namespace.js';
-import { Package } from '../../Package.js';
 import { UcpComponent } from '../../UcpComponent.js';
 import { Version } from '../../Version.js';
 import { Web4MDA } from '../../Web4MDA.js';
@@ -23,6 +22,8 @@ import type { M1Catalog } from './M1Catalog.js';
  * - import specifiers (rule 8): the RELATIVE walk between two Folders' breadcrumbs, never concatenated.
  */
 export class M1Layout extends UcpComponent<FileModel> {
+  /** The REAL component classes, loaded once by `load()` — explicit, never whatever happened to be imported. */
+  private static components: Map<string, new () => UcpComponent> = new Map();
   private root: DefaultFolder | undefined = undefined;
   private pkg: UcpComponent | undefined = undefined;
   private latest: Version | undefined = undefined;
@@ -45,10 +46,9 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   /**
    * Lays out the tree for every catalogued class. `rootDirectory` is where `EAMD.ucp` lives (rule 7: the caller
-   * passes the repository's `gen`, found not assumed; a test passes a scratch directory). Each component folder is a
-   * `Package` — "a UcpComponent folder whose children are UcpComponents" (its Versions) — named after the class.
-   * NOT the real component instance: measured 2026-09-29, 2 of 10 components (RadicalOopGate, OoshUnit) declare no
-   * model class, so a real instance cannot carry its own name; one uniform folder class never depends on that.
+   * passes the repository's `gen`, found not assumed; a test passes a scratch directory). Each component folder IS
+   * the component — a real instance of its class carrying its own name (D1: every UcpComponent has a model, so every
+   * one can). The classes must be loaded first (`await M1Layout.load(catalog)`); a missing one is a named error.
    */
   layOut(catalog: M1Catalog, rootDirectory = 'gen'): this {
     this.root = new DefaultFolder().init({
@@ -65,6 +65,22 @@ export class M1Layout extends UcpComponent<FileModel> {
     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
     for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
     return this;
+  }
+
+  /**
+   * Loads the REAL class of every component the catalog derives (a class descending from UcpComponent), by its
+   * file name (file = class). Explicit and once per process: the tree never depends on incidental imports.
+   */
+  static async load(catalog: M1Catalog): Promise<void> {
+    const probe = new M1Layout().init();
+    for (const c of catalog.classes()) probe.models.set(c.name, c);
+    for (const c of catalog.classes()) {
+      if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
+      const specifier = `../../${c.name}.js`; // computed: resolved by the runtime (tsx / vitest), never rewritten at build time
+      const ctor = ((await import(/* @vite-ignore */ specifier)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
+      if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.name}.ts does not export a class '${c.name}'`);
+      M1Layout.components.set(c.name, ctor);
+    }
   }
 
   /** The layer of a class, derived from its model (rule 5). */
@@ -144,7 +160,9 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   private component(name: string): void {
-    const folder = new Package().init({
+    const ctor = M1Layout.components.get(name);
+    if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
+    const folder = new ctor().init({
       name: name,
     });
     this.version.add(folder);

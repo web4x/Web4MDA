@@ -1,10 +1,15 @@
 import type { Init } from '../../../../../../src/ts/EAM/layer3/Model.js';
 import { Model } from '../../../../../../src/ts/EAM/layer3/Model.js';
+import { OoshUnitModel } from '../layer3/OoshUnitModel.js';
 import { UcpComponent } from '../../../../../../src/ts/EAM/layer2/UcpComponent.js';
 
-export class OoshUnit extends UcpComponent {
+export class OoshUnit extends UcpComponent<OoshUnitModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [OoshUnitModel] };
   }
 
   render(model: Model): string {

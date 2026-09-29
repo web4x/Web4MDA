@@ -1,3 +1,4 @@
+import { RadicalOopGateModel } from './RadicalOopGateModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
 /**
@@ -6,9 +7,13 @@ import { UcpComponent } from './UcpComponent.js';
  * instance and flips `isInitialized`. Returns the violations; an empty list is green.
  * Method bodies are plain ES2020 so the generated JS gate runs in a browser too.
  */
-export class RadicalOopGate extends UcpComponent {
+export class RadicalOopGate extends UcpComponent<RadicalOopGateModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [RadicalOopGateModel] };
   }
 
   check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[] {

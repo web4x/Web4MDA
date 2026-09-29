@@ -1,5 +1,6 @@
 import type { Init } from './Model.js';
 import { Model } from './Model.js';
+import { OoshUnitModel } from './OoshUnitModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
 /**
@@ -18,9 +19,13 @@ import { UcpComponent } from './UcpComponent.js';
  * import (bootstrap rule 3 — the generated JS stays browser-clean), so LOAD/SAVE reach `node:fs` through a dynamic
  * import and are therefore async; `render`/`parse` are pure text and stay synchronous.
  */
-export class OoshUnit extends UcpComponent {
+export class OoshUnit extends UcpComponent<OoshUnitModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [OoshUnitModel] };
   }
 
   /** WRITE — a model → a `.env` unit. Each `toJSON()` attribute → `KEY='<JSON.stringify(value)>'`, stable order (§4a R4). */

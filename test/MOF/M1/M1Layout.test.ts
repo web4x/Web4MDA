@@ -116,21 +116,33 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
-  it('D1 pin — the concrete components that CANNOT carry their own name (no model class) are exactly the known list; a new one is caught', async () => {
+  it('D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail', async () => {
     const modelless: string[] = [];
     let concrete = 0;
     for (const c of classes.filter((m) => !m.isAbstract)) {
       const ctor = ((await import(pathToFileURL(`src/${c.name}.ts`).href)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
       if (ctor === undefined || !(ctor.prototype instanceof UcpComponent)) continue;
       concrete += 1;
+      const probe = `${c.name}Probe`; // DISTINCT from the class name: `name` falls back to constructor.name, so the own name proves nothing (oopTester F1)
       try {
-        if (new ctor().init({ name: c.name }).name !== c.name) modelless.push(c.name);
+        if (new ctor().init({ name: probe }).name !== probe) modelless.push(c.name);
       } catch {
-        modelless.push(c.name); // "no model class declared" — the instance cannot carry its name (radical-oop §3)
+        modelless.push(c.name); // "no model class declared" — radical-oop §3 violated
       }
     }
-    expect(concrete).toBe(11); // the derivation saw every concrete component, not an empty list
-    expect(modelless.sort()).toEqual(['OoshUnit', 'RadicalOopGate']);
+    expect(concrete).toBeGreaterThan(0); // DERIVED from the catalog (F2): the probe saw real components, never a pinned count
+    expect(modelless).toEqual([]); // was exactly [OoshUnit, RadicalOopGate] at the pin 8cdc464; both now have model classes
+  });
+
+  it('D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name', () => {
+    const layout = catalog.layout('gen');
+    const owners = new Set(classes.map((c) => layout.ownerOf(c)).filter((o) => o !== 'Web4MDA'));
+    expect(owners.size).toBeGreaterThan(0);
+    const version = layout.packageFolder();
+    for (const owner of owners) {
+      const folder = version.children.find((f) => f instanceof UcpComponent && f.name === owner);
+      expect(folder?.constructor.name, owner).toBe(owner);
+    }
   });
 
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {

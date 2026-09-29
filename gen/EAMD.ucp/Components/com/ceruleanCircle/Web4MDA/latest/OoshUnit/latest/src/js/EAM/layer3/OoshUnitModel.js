@@ -1,0 +1,7 @@
+import { ItemModel } from '../../../../../../src/js/EAM/layer3/ItemModel.js';
+
+export class OoshUnitModel extends ItemModel {
+  constructor() {
+    super();
+  }
+}

@@ -62,6 +62,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * language's derived files (the `svg` from PlantUML). Returns the written paths.
    */
   async generate(root = 'gen'): Promise<string[]> {
+    await M1Layout.load(this);
     const layout = this.layout(root);
     const written: string[] = [];
     for (const language of this.languages()) {
@@ -129,8 +130,10 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.npmPackageClass(),
       this.plantUmlServerModelClass(),
       this.plantUmlServerClass(),
+      this.radicalOopGateModelClass(),
       this.radicalOopGateClass(),
       this.nodeShellClass(),
+      this.ooshUnitModelClass(),
       this.ooshUnitClass(),
       this.namespaceClass(),
       this.versionClass(),
@@ -3043,6 +3046,34 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
   }
 
+  /** `src/RadicalOopGateModel.ts` */
+  radicalOopGateModelClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'ac478859-bcff-42a1-9163-1764c00e4011',
+      name: 'RadicalOopGateModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'f442e3d6-9bdb-49d4-b545-b72eeab745c9',
+          name: 'ItemModel',
+          declaredBy: 'ItemModel',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '7df50be3-eeb8-4619-891d-1f8488f340ef',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   /** `src/RadicalOopGate.ts` */
   radicalOopGateClass(): ClassModel {
     return new ClassModel().init({
@@ -3051,7 +3082,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       level: 'M1',
       language: '',
       isEntry: true,
+      typeArguments: { UcpComponent: ['RadicalOopGateModel'] },
       imports: [
+        new ImportModel().init({
+          uuid: '1bd455ab-80bc-41d8-a1ff-01b3ec9df35b',
+          name: 'RadicalOopGateModel',
+          declaredBy: 'RadicalOopGateModel',
+        }),
         new ImportModel().init({
           uuid: 'e01eec03-c86c-45c7-be92-89f2004366af',
           name: 'UcpComponent',
@@ -3355,6 +3392,34 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   }
 
   /** `src/Web4MDA.ts` */
+  /** `src/OoshUnitModel.ts` */
+  ooshUnitModelClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '23009bcc-93cc-423c-a38d-1979fa7ac18b',
+      name: 'OoshUnitModel',
+      level: 'M1',
+      language: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '7f025488-cf67-4984-9df5-355c1f1689e0',
+          name: 'ItemModel',
+          declaredBy: 'ItemModel',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '31e5ba3b-3540-446f-98d2-810baa4d37dd',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   /** `src/OoshUnit.ts` — the OOSH `.env` scenario unit (oosh-mda.md §4a), catalogued by spec/eamd-ucp.md AC1. */
   ooshUnitClass(): ClassModel {
     return new ClassModel().init({
@@ -3363,6 +3428,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       level: 'M1',
       language: '',
       isEntry: true,
+      typeArguments: { UcpComponent: ['OoshUnitModel'] },
       imports: [
         new ImportModel().init({
           uuid: '169e40dc-6bfa-49d1-b9b7-7de8bbc4a447',
@@ -3374,6 +3440,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           uuid: 'aa7610fe-4b5a-41f8-89cb-5f544ab7fd68',
           name: 'Model',
           declaredBy: 'Model',
+        }),
+        new ImportModel().init({
+          uuid: '371a9e3b-437a-461c-b25b-5d95b64c26a2',
+          name: 'OoshUnitModel',
+          declaredBy: 'OoshUnitModel',
         }),
         new ImportModel().init({
           uuid: '59a597c9-2646-457a-8f6e-5156100aab82',

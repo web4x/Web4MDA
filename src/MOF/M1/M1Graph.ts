@@ -6,6 +6,7 @@ import { RelationshipModel } from '../../RelationshipModel.js';
 import { UcpComponent } from '../../UcpComponent.js';
 import { M1Catalog } from './M1Catalog.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
+import { M1Layout } from './M1Layout.js';
 
 /**
  * M1Graph — the class graph of the MODEL: every class the catalog models as a node, every `extends` and
@@ -80,7 +81,9 @@ export class M1Graph extends UcpComponent<ClassModel> {
    * `latest/src/svg`) of the EAMD.ucp layout — a package-level view, not a class unit, so it has no layer (AC5).
    */
   async generate(root = 'gen'): Promise<string[]> {
-    const layout = new M1Catalog().init().layout(root);
+    const catalog = new M1Catalog().init();
+    await M1Layout.load(catalog);
+    const layout = catalog.layout(root);
     const pumlDir = layout.packageFolder('src', 'puml').path;
     mkdirSync(pumlDir, { recursive: true });
     const puml = `${pumlDir}/${this.name}.puml`;

@@ -1,8 +1,13 @@
+import { RadicalOopGateModel } from '../layer3/RadicalOopGateModel.js';
 import { UcpComponent } from '../../../../../../src/ts/EAM/layer2/UcpComponent.js';
 
-export class RadicalOopGate extends UcpComponent {
+export class RadicalOopGate extends UcpComponent<RadicalOopGateModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [RadicalOopGateModel] };
   }
 
   check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[] {

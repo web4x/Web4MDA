@@ -1,9 +1,14 @@
 import { Model } from '../../../../../../src/js/EAM/layer3/Model.js';
+import { OoshUnitModel } from '../layer3/OoshUnitModel.js';
 import { UcpComponent } from '../../../../../../src/js/EAM/layer2/UcpComponent.js';
 
 export class OoshUnit extends UcpComponent {
   constructor() {
     super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [OoshUnitModel] };
   }
 
   render(model) {

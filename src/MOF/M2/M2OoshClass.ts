@@ -9,6 +9,7 @@ import { ParameterModel } from '../../ParameterModel.js';
 import { M2ES2020Class } from './M2ES2020Class.js';
 import { M3Class } from '../M3/M3Class.js';
 import { M1Catalog } from '../M1/M1Catalog.js';
+import { M1Layout } from '../M1/M1Layout.js';
 
 /**
  * M2 — the OOSH class concept (Tron, spec/oosh-mda.md): OOSH (pseudo-OOP Bash) as a Web4MDA generation
@@ -271,7 +272,9 @@ export class M2OoshClass extends M2ES2020Class {
       console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');
       return true;
     }
-    for (const p of M2OoshClass.create().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
+    void M1Layout.load(new M1Catalog().init()).then(() => {
+      for (const p of M2OoshClass.create().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
+    });
     return true;
   }
 }

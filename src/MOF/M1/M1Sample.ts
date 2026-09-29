@@ -10,6 +10,7 @@ import { UcpUnit } from '../../UcpUnit.js';
 import { Web4MDA } from '../../Web4MDA.js';
 import { M1Catalog } from './M1Catalog.js';
 import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
+import { M1Layout } from './M1Layout.js';
 
 /**
  * M1Sample — the M0 sample of this repository: the DefaultFolder + readme.md DefaultFile (a child, like any subfolder would be) that `Web4MDA.sample()` creates, walked
@@ -75,7 +76,9 @@ export class M1Sample extends UcpComponent<ClassModel> {
 
   /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
   async generate(root = 'gen'): Promise<string[]> {
-    const layout = new M1Catalog().init().layout(root);
+    const catalog = new M1Catalog().init();
+    await M1Layout.load(catalog);
+    const layout = catalog.layout(root);
     const written: string[] = [];
     const pumlDir = layout.packageFolder('src', 'puml').path;
     mkdirSync(pumlDir, { recursive: true });

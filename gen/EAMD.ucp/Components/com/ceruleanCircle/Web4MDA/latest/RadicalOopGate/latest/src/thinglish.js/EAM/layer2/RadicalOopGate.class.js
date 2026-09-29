@@ -1,8 +1,13 @@
+import { RadicalOopGateModel } from '../layer3/RadicalOopGateModel.class.js';
 import { UcpComponent } from '../../../../../../src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
 export class RadicalOopGate extends UcpComponent {
   constructor() {
     super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [RadicalOopGateModel] };
   }
 
   check(ctor) {

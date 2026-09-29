@@ -1,8 +1,13 @@
+import { RadicalOopGateModel } from '../layer3/RadicalOopGateModel.js';
 import { UcpComponent } from '../../../../../../src/js/EAM/layer2/UcpComponent.js';
 
 export class RadicalOopGate extends UcpComponent {
   constructor() {
     super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [RadicalOopGateModel] };
   }
 
   check(ctor) {
