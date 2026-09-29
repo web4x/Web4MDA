@@ -59,7 +59,7 @@ Tron, 2026-09-24: *"the target is to have under gen an EAMD.ucp folder later stu
 
 `gen/` is heading toward a **`gen/EAMD.ucp/`** tree laid out exactly as `/var/dev/EAMD.ucp` (`Components/<tla>/EAM/<layer>/<Name>/<Version>/…`), and that tree may sit anywhere on any machine. Rule 8 exists so this arc cannot contradict that destination.
 
-**DEFERRED to its own spec and plan** (Tron: *"but that is to big for one plan"*) — named here so the direction is on the record and nobody starts them by accident: **Namespaces · UcpComponentFolders · VersionFolders · Unit storage for all of a component's units.** Those four produce the `EAMD.ucp` structure. This spec stops at the entry point, package.json-as-a-unit, and the `type()` reflection contract.
+**DEFERRED to its own spec and plan — NOW WRITTEN: [eamd-ucp.md](eamd-ucp.md), spec 10 (2026-09-29).** (Tron: *"but that is to big for one plan"*) — named here so the direction is on the record and nobody starts them by accident: **Namespaces · UcpComponentFolders · VersionFolders · Unit storage for all of a component's units.** Those four produce the `EAMD.ucp` structure. This spec stops at the entry point, package.json-as-a-unit, and the `type()` reflection contract.
 
 Also still held, unchanged by this spec: the one-store (`mof.md` endgame iii), self-description **B** in full, folder population, `UcpUnit` generics.
 

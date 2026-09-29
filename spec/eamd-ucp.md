@@ -1,0 +1,89 @@
+# EAMD.ucp — the repository layout (Namespaces · UcpComponent folders · Version folders)
+
+*Spec 10 — the spec [bootstrap.md](bootstrap.md) deferred on 2026-09-24 ("Namespaces · UcpComponentFolders · VersionFolders · Unit storage … to big for one plan"). Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
+
+## Tron's directive (verbatim, 2026-09-29)
+
+> "why are some files there and one in MOF. we need to start to set standards. … We need to introduce Namspace and Namspace.declare. A Namespace is a Folder. in the gen folder we want to create a Web4 main folder EAMD.ucp. in it the Folders "Component" and "Scenarios". in the Component folder the Namespaces: "com.ceruleanCircle" and in it the Web4MDA package. a package is also a UcpComponent containintg more UcpComponents. each UcpComponent is a Folder. we need to introduce a Version which is a namespace inside the UcpComponent. so "com.ceruleanCircle.Web4MDA.<version>" where version is the checked out branch or git commit hash or version tag. the default <version> is "latest" which is a synonym to git HEAD. there might be diffrent taged semantic version namespaces next to "latest" like "1.0.0" or "2.4.5" just as examples. Folders dont have a path string, but path getters that traverse the parent folders till root and return the path string or Breadcrumb as and array of folders. Some of the Folders may be UcpComponents, Version namespaces or simple Folders. a UcpComponent folder contains a "src" and a "test" folder which contain the language name folders like "ts", "js", "puml", "thinglish" folders like in gen and then the files inside. each UcpComponent is again its own UcpComponent subfolder with a "latest" version. the files mus comply this EAMD.ucp repository layout. … add it to the spec"
+
+**Tron's rulings on the open points (2026-09-29, answered in oopPO's plan):**
+- The top folder is `Components`, as in the real tree. `/var/dev` is an **outdated** root: an EAMD.ucp is best looked for in the OS shared directory (`/home/shared`, `/Users/Shared`, or the OS equivalent), though it may sit under any prefix.
+- Namespace segments are **nested** folders: `com.ceruleanCircle` → `com/ceruleanCircle/`.
+- Every class that extends `UcpComponent` is its own component folder; its units live inside it.
+- Files are sorted by **EAM layer**, as `src/<lang>/EAM/layerN/`. The layers are:
+  - **layer1**: ONCE, the base infrastructure.
+  - **layer2**: classes.
+  - **layer3**: interfaces **and models** ("models are belonging to the interface").
+  - **layer4**: Processes, the classes that orchestrate interfaces.
+  - **layer5**: views.
+- The flat `gen/*` language directories are **replaced in one go**, not phased.
+
+## Why now — the defect that made the standard necessary
+
+`src/MOF/OoshUnit.ts` sits loose under `MOF/`, uncatalogued. That contradicts [mof.md](mof.md) §17 (`MOF/` holds ONLY `M3/`, `M2/`, `M1/`; every other class is a catalogued M1 class in `src/`). It escaped because the catalog gate reads `src/` **non-recursively**, so a gate hole let a standard lapse. This spec states the standard and closes the hole (AC1).
+
+## The layout
+
+```
+gen/EAMD.ucp/
+  Components/                       Folder
+    com/                            Namespace
+      ceruleanCircle/               Namespace      ← Namespace.declare('com.ceruleanCircle')
+        Web4MDA/                    Package        ← a UcpComponent folder whose children are UcpComponents
+          latest/                   Version        ← default; synonym for git HEAD
+            src/<lang>/EAM/layerN/  the package's own units (shared interfaces + models → layer3)
+            test/<lang>/EAM/layerN/
+            <Component>/            UcpComponent   ← each class extending UcpComponent
+              latest/               Version
+                src/<lang>/EAM/layerN/<Name>.<kind>.<ext>
+                test/<lang>/EAM/layerN/
+  Scenarios/                        Folder         ← the scenario store; contents HELD (see Out of scope)
+```
+
+`<lang>` keeps today's generated language directory names unchanged: `ts`, `js`, `thinglish.ts`, `thinglish.js`, `puml`, `svg`, `mmd`, `oosh`. File names keep each language's existing rule ([thinglish.md](thinglish.md) convention 4: `X.class.*` / `X.interface.*`).
+
+## Rules
+
+1. **A Folder has no path string.** `path` (a string) and `breadcrumb` (an array of Folders, root → self) are **derived getters** that walk `parent` up to the root. No model stores a path. A file's path is its folder's path plus its own name. `FileModel.path` is removed, and `UcpComponent.path` becomes derived.
+2. **Namespace is a Folder** — one Namespace per dotted segment. `static Namespace.declare(dotted, under)` returns the leaf Namespace and is **idempotent**: an existing child of the same name is reused, never duplicated (check-before-create). `namespace` (the dotted string) is derived from the breadcrumb. This honours real ONCE 4.3.0, whose `Namespace.declare` derives the dotted name from the path with the version folder as a segment ([once.md](once.md)).
+3. **Version is a Namespace inside a UcpComponent folder.** Its default name is `latest`, a synonym for git HEAD. The model admits siblings named after a semver tag (`1.0.0`, `2.4.5`), a branch or a commit hash. Only `latest` is generated now.
+4. **A UcpComponent is a Folder** (it already `implements Folder`). Its content is `<Version>/{src,test}/<lang>/EAM/layerN/<file>`. A **Package** is a UcpComponent whose children are UcpComponents (it already binds `Container<UcpComponent>`). Every nested component again has its own `latest`.
+5. **The layer is derived from the ClassModel, never from a hand list:**
+   - interface or model → **layer3**
+   - a class that implements `View` → **layer5**
+   - any other class → **layer2**
+
+   **layer1** (ONCE, infrastructure) and **layer4** (Processes, classes that orchestrate interfaces) are defined, but no class in this repository is one yet. Their derivation marker is specified when the first such class arrives. Until then, a class is never *guessed* into those layers.
+6. **Component grouping is derived.**
+   - A class extending `UcpComponent` → its own component folder.
+   - That component's models (what its `defaultModel()` returns), and interfaces realised only by it → units inside that folder.
+   - Interfaces and models shared by several components → units of the Package.
+7. **The root is found, not assumed.** Generation writes `<repository root>/gen/EAMD.ucp` (bootstrap rule 8: always relative to the repository, no absolute path literal in `src/`). Looking for an *external* EAMD.ucp in the OS shared directories is a **structural exemption** owned by exactly one class — and it is **deferred**.
+8. **No loose file under `src/MOF/`.** Only `M1/`, `M2/`, `M3/` sit there. Every other `src/**/*.ts` is a catalogued M1 class.
+
+## Acceptance criteria (all failable: seed → RED → revert → GREEN, on an isolated clone of the named sha)
+
+- **AC1 — the gate hole is closed.** The catalog gate scans `src/` recursively, exempting only `src/MOF/M1|M2|M3`. Seed a loose `src/MOF/Loose.ts` → RED. OoshUnit lives in `src/` and is catalogued.
+- **AC2 — paths are derived.** No model stores a path: checked by a catalog attribute scan (seed a `path` attribute → RED). Re-parenting a folder changes the `path` and `breadcrumb` of every descendant.
+- **AC3 — Namespace.declare is idempotent and nested.** `declare('com.ceruleanCircle')` twice → one `com` → one `ceruleanCircle`. The derived `namespace` is `com.ceruleanCircle`.
+- **AC4 — Version.** A new component folder holds exactly one `latest` Version.
+- **AC5 — the tree is the only writer's address.** Every generated file is written to its Folder's derived `path`. No generator concatenates `gen/<lang>` or any other layout string (a derived scan).
+- **AC6 — layout conformance.** The set of generated file locations equals the set derived from rules 4–6 for every catalogued class. The expectation is derived, never hand-listed. Report CHECKED/SKIPPED/TOTAL.
+- **AC7 — replaced, not doubled.** After `npm start` no flat `gen/{ts,js,thinglish.ts,thinglish.js,puml,svg,mmd,oosh,sample}` remains. The committed `gen/` equals pipeline output. `src/X.ts` still equals the generated TypeScript at its layout path.
+- **AC8 — nothing else broke.** Full suite green on an isolated clone. Cold `npm test` still green ([bootstrap.md](bootstrap.md) AC19).
+
+## Increments (ranked by oopPO; one at a time)
+
+0. This spec, plus the in-place amendments ([bootstrap.md](bootstrap.md) deferral → here; [once.md](once.md) `/var/dev` outdated; [mof.md](mof.md) cross-reference; [index.md](index.md) row 10).
+1. Standards fix — AC1.
+2. The folder model: `Namespace`, `Namespace.declare`, `Version`, derived `path` and `breadcrumb` — AC2–AC4.
+3. Generation into the layout, replacing the flat directories and repointing every path-hardcoding test in the same commit — AC5–AC8.
+
+## Out of scope (named so nobody starts it by accident)
+
+- Generating versions other than `latest` (reading a branch, hash or tag from git — nothing reads git today).
+- The external EAMD.ucp lookup in the OS shared directories.
+- The contents of `Scenarios/` — that is the ONE scenario store, still **held** for Tron.
+- Generated contents of `test/` — tests are not units yet, so `test/<lang>/…` exists per the layout and stays empty.
+- The MOF machinery (`M1/`, `M2/`, `M3/`) as components — it is not catalogued.
+- layer1 and layer4 membership (no such classes yet).
