@@ -50,6 +50,16 @@ This ruling supersedes [mof.md](mof.md) §B point 3 for the MOF classes. That po
 4. MOF diagrams — AC4. Placed **before** 5 so Tron sees the diagram early.
 5. Layout under `MOF/Mx` — AC5.
 
+## Ruling — the M1Catalog exemption (Tron, 2026-09-29, via a safe-default dialog: chose "Exempt M1Catalog now")
+
+**Finding (oopExpert, measured; confirmed by oopPO on disk):** after the M3 chunk (abeefea) every remaining MOF class depends on `M1Catalog` — `M1Layout`, `M1Graph`, `M1Sample` import it, and `M2ES2020Class` (base of every M2 language class) and `M2AbstractClass`, `M2OoshClass` import it. `M1Catalog` cannot catalogue itself: it is 4645 lines, 94% entry-builder data, and its own entry would have to contain its own bodies including that entry — an infinite regress no split breaks. Only models held as DATA (the held scenario store) terminate it.
+
+**Ruling:** `src/MOF/M1/M1Catalog.ts` is the **ONE** uncatalogued file in `src/MOF`.
+- The exemption is **named and gated**: the catalog gate exempts exactly that path. A second uncatalogued `src/MOF` file → RED.
+- Imports of `M1Catalog` from catalogued classes are rendered from its fixed layout location. This is the single amendment to [eamd-ucp.md](eamd-ucp.md) rule 8 (derive-from-tree) — exactly this one target, nothing else.
+- Everything else in `src/MOF` (M1 without the catalog, all of M2) is catalogued as planned. The M1↔M2 import cycle (`M1Class` ↔ `M2ES2020Class`) lands as one step.
+- **The scenario store (endgame iii) removes the exemption later**: once models are data, `M1Catalog` shrinks to a small catalogable loader.
+
 ## Open for Tron — does "no factories" cover the INSTANCE `language.create(classModel)`?
 
 Asked 2026-09-29 with a safe-default first option. The answer returned "Not decided yet", so the status quo holds until Tron rules.
