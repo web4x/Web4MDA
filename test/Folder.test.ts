@@ -41,6 +41,29 @@ const realization = (target: string): RelationshipModel => {
   return r;
 };
 
+/**
+ * Which catalogued classes ARE components at runtime: their compiled class has UcpComponent on its prototype chain.
+ * The oracle the model-derived component set is judged against (INC-1b) — measured on the real classes, not stated.
+ */
+class RuntimeComponents {
+  private names_: string[] = [];
+  constructor() {}
+  init(names: string[]): this {
+    this.names_ = names;
+    return this;
+  }
+  async names(): Promise<string[]> {
+    const url = (name: string): string => pathToFileURL(`src/${name}.ts`).href;
+    const { UcpComponent } = (await import(url('UcpComponent'))) as { UcpComponent: abstract new () => object };
+    const found: string[] = [];
+    for (const name of this.names_) {
+      const ctor = ((await import(url(name))) as Record<string, unknown>)[name];
+      if (typeof ctor === 'function' && ctor !== UcpComponent && ctor.prototype instanceof UcpComponent) found.push(name);
+    }
+    return found.sort();
+  }
+}
+
 describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A)', () => {
   it('File and Folder are interfaces: abstract classes rooted in Interface (File extends Unit); Folder extends File and is a Container<File>', () => {
     expect(Object.getPrototypeOf(File)).toBe(Unit);
@@ -205,7 +228,7 @@ describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, desi
     expect(M2ThinglishClass.create().create(folderModel).toSource(), 'DefaultFolder').not.toBe(folderGood); // drop Folder realization -> RED
   });
 
-  it('EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization', () => {
+  it('EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization', async () => {
     const catalog = new M1Catalog().init();
     const models = catalog.classes();
     const descendsUcp = (name: string): boolean => {
@@ -215,7 +238,11 @@ describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, desi
       return sup === 'UcpComponent' || descendsUcp(sup);
     };
     const components = models.filter((c) => descendsUcp(c.name));
-    expect(components.map((c) => c.name).sort()).toEqual(['DefaultFile', 'DefaultFolder', 'NpmDependency', 'NpmPackage', 'OoshUnit', 'Package', 'PlantUmlServer', 'RadicalOopGate', 'Web4MDA']); // the 6 top-level components, DERIVED (a new one auto-joins; MOF machinery lives in subdirs, not catalogued)
+    // INC-1b: the model-derived set is judged against the RUNTIME classes (prototype chain), never a pinned list
+    const runtime = await new RuntimeComponents().init(models.map((c) => c.name)).names();
+    expect(components.map((c) => c.name).sort()).toEqual(runtime);
+    expect(runtime.length).toBeGreaterThan(0);
+    expect(components.slice(1).map((c) => c.name).sort(), 'FAILABLE: a derivation that drops one component').not.toEqual(runtime);
     expect(catalog.ucpComponentClass().relationships.some((r) => r.kind === 'realization' && r.target === 'Folder')).toBe(true);
   });
 

@@ -5,6 +5,7 @@ import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
 import { M2PlantUmlClass } from '../../../src/MOF/M2/M2PlantUmlClass.js';
+import { CatalogOracle } from '../../CatalogOracle.js';
 
 /** Source with comment lines and blank lines removed — what the generator is gated against. */
 class NormalizedSource {
@@ -29,7 +30,7 @@ describe('M2TypescriptClass', () => {
 
   it('creates the existing M1 classes of this repository', () => {
     const m1s = new M2TypescriptClass().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'OoshUnit', 'Web4MDAModel', 'Web4MDA']);
+    expect(new CatalogOracle().init().differences(m1s.map((c) => c.name)), 'renderer output vs the catalog').toEqual([]);
     expect(m1s.every((c) => c.isInitialized && c.classModel.level === 'M1' && c.classModel.language === 'TypeScript')).toBe(true);
   });
 
@@ -64,5 +65,16 @@ describe('M2TypescriptClass', () => {
     parse.typeParameters = []; // the seed: the model loses the field -> the TS rendering no longer matches src
     expect(new M2TypescriptClass().init().create(c).toSource()).not.toContain('parse<M extends Model>');
     expect(readFileSync('src/OoshUnit.ts', 'utf8')).toContain('  parse<M extends Model>(text: string, model: M): M {');
+  });
+
+  it('INC-1b: the catalog oracle is FAILABLE — a M2TypescriptClass that drops one class is RED (output vs catalog, never output vs itself)', () => {
+    class Dropping extends M2TypescriptClass {
+      override createExisting(catalog: M1Catalog): ReturnType<M2TypescriptClass['createExisting']> {
+        return super.createExisting(catalog).slice(1);
+      }
+    }
+    const catalog = new M1Catalog().init();
+    const produced = new Dropping().init().createExisting(catalog).map((c) => c.name);
+    expect(new CatalogOracle().init(catalog).differences(produced)).toEqual([`missing ${catalog.classes()[0]?.name ?? ''}`]);
   });
 });

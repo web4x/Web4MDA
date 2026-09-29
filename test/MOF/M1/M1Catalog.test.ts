@@ -7,6 +7,7 @@ import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { Web4MDA } from '../../../src/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { CatalogOracle } from '../../CatalogOracle.js';
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
 class NormalizedSource {
@@ -54,6 +55,33 @@ class M1SourceFiles {
   }
 }
 
+/**
+ * The abstract/concrete split judged by LAW (INC-1b): every catalogued class is filed exactly once, abstract iff its
+ * own model says `isAbstract`, and interfaces are a subset of the abstract ones. The truth is each model's flag —
+ * never a pinned list, and never the split compared with itself.
+ */
+class CatalogSplit {
+  private catalog: M1Catalog = new M1Catalog().init();
+  constructor() {}
+  init(catalog: M1Catalog): this {
+    this.catalog = catalog;
+    return this;
+  }
+  violations(): string[] {
+    const abstract = this.catalog.abstractClasses();
+    const concrete = this.catalog.concreteClasses();
+    const filed = [...abstract, ...concrete].map((c) => c.name);
+    const all = new CatalogOracle().init(new M1Catalog().init()).names;
+    return [
+      ...all.filter((n) => !filed.includes(n)).map((n) => `unfiled ${n}`),
+      ...all.filter((n) => filed.filter((f) => f === n).length > 1).map((n) => `twice ${n}`),
+      ...abstract.filter((c) => !c.isAbstract).map((c) => `abstract-listed but not abstract ${c.name}`),
+      ...concrete.filter((c) => c.isAbstract).map((c) => `concrete-listed but abstract ${c.name}`),
+      ...this.catalog.interfaceClasses().filter((c) => !abstract.some((a) => a.name === c.name)).map((c) => `interface not abstract-listed ${c.name}`),
+    ];
+  }
+}
+
 describe('M1Catalog', () => {
   const root = mkdtempSync(`${tmpdir()}/web4mda-gen-`);
   afterAll(() => rmSync(root, { recursive: true, force: true }));
@@ -88,13 +116,27 @@ describe('M1Catalog', () => {
     expect(new M1Catalog().init().classes().map((c) => c.uuid)).toEqual(uuids);
   });
 
-  it('splits abstract and concrete classes', () => {
+  it('splits abstract and concrete classes — the PARTITION LAW against the flags of every model, never a pinned list (INC-1b)', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.abstractClasses().map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'File', 'Folder', 'UcpComponent']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
+    expect(new CatalogSplit().init(catalog).violations()).toEqual([]);
     const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
     expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
-    expect(catalog.concreteClasses().map((c) => c.name)).toEqual(['Defaults', 'Mof', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'OoshUnit', 'Web4MDAModel', 'Web4MDA']);
+  });
+
+  it('INC-1b: the partition law is FAILABLE — a split that drops a concrete class, or files a concrete class as abstract, is RED', () => {
+    class Dropping extends M1Catalog {
+      override concreteClasses(): ReturnType<M1Catalog['concreteClasses']> {
+        return super.concreteClasses().slice(1);
+      }
+    }
+    const first = new M1Catalog().init().concreteClasses()[0]?.name ?? '';
+    expect(new CatalogSplit().init(new Dropping().init()).violations()).toEqual([`unfiled ${first}`]);
+    class Misfiling extends M1Catalog {
+      override abstractClasses(): ReturnType<M1Catalog['abstractClasses']> {
+        return [...super.abstractClasses(), ...super.concreteClasses().slice(0, 1)];
+      }
+    }
+    expect(new CatalogSplit().init(new Misfiling().init()).violations()).toEqual([`twice ${first}`, `abstract-listed but not abstract ${first}`]);
   });
 
   const names = new M1Catalog().init().classes().map((c) => c.name); // derived from ground truth, never a hand list (AC4 coverage law)

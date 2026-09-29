@@ -3,6 +3,7 @@ import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
 import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
+import { CatalogOracle } from '../../CatalogOracle.js';
 
 describe('M2ES2020Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {
@@ -12,7 +13,7 @@ describe('M2ES2020Class', () => {
 
   it('creates the existing M1 classes as ES2020: no types, no visibility, no abstract', () => {
     const m1s = new M2ES2020Class().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'OoshUnit', 'Web4MDAModel', 'Web4MDA']);
+    expect(new CatalogOracle().init().differences(m1s.map((c) => c.name)), 'renderer output vs the catalog').toEqual([]);
     const sources = m1s.map((c) => c.toSource());
     const web4mda = m1s.find((c) => c.name === 'Web4MDA')?.toSource() ?? '';
     const ucp = m1s.find((c) => c.name === 'UcpUnit')?.toSource() ?? '';
@@ -50,5 +51,16 @@ describe('M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types', () 
     expect(ts).toContain('uuid: string'); // TS carries the type
     expect(es).toContain('uuid ='); // ES2020 dropped it
     expect(es).not.toMatch(/: (string|Model|boolean|this)\b/); // ES2020 carries NO type -> gate green + discriminating
+  });
+
+  it('INC-1b: the catalog oracle is FAILABLE — a M2ES2020Class that drops one class is RED (output vs catalog, never output vs itself)', () => {
+    class Dropping extends M2ES2020Class {
+      override createExisting(catalog: M1Catalog): ReturnType<M2ES2020Class['createExisting']> {
+        return super.createExisting(catalog).slice(1);
+      }
+    }
+    const catalog = new M1Catalog().init();
+    const produced = new Dropping().init().createExisting(catalog).map((c) => c.name);
+    expect(new CatalogOracle().init(catalog).differences(produced)).toEqual([`missing ${catalog.classes()[0]?.name ?? ''}`]);
   });
 });

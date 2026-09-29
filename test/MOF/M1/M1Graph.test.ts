@@ -6,6 +6,7 @@ import { RelationshipModel } from '../../../src/RelationshipModel.js';
 import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
 import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { CatalogOracle } from '../../CatalogOracle.js';
 
 describe('M1Graph — the class graph of the MODEL, generated top-down into gen/puml/Web4MDA-graph.puml (never from a source scan)', () => {
   const catalog = new M1Catalog().init();
@@ -21,11 +22,9 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
 
   it('every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less', () => {
     const models = catalog.classes();
-    expect(graph.classes.map((c) => c.name).sort()).toEqual(models.map((c) => c.name).sort());
-    expect(graph.classes.length).toBe(39);
+    expect(new CatalogOracle().init(catalog).setDifferences(graph.classes.map((c) => c.name)), 'graph nodes vs the catalog').toEqual([]);
     expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(models.filter((c) => c.superclass !== '').length);
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
-    expect([graph.edges.filter((e) => e.kind === 'generalization').length, graph.edges.filter((e) => e.kind === 'realization').length]).toEqual([35, 8]);
   });
 
   it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {
@@ -158,5 +157,16 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
     c.relationships = c.relationships.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization
     expect(c.superclass).toBe(''); // the derived getter is now empty -> RED
     expect(M2TypescriptClass.create().create(c).toSource()).not.toContain('extends File'); // TS loses its extends clause -> RED
+  });
+
+  it('INC-1b: the node oracle is FAILABLE — a graph produced from a catalog that loses one class is RED against the REAL catalog', () => {
+    class Losing extends M1Catalog {
+      override classes(): ReturnType<M1Catalog['classes']> {
+        return super.classes().slice(1);
+      }
+    }
+    const real = new M1Catalog().init();
+    const dropped = new M1Graph().init().fromModel(new Losing().init());
+    expect(new CatalogOracle().init(real).setDifferences(dropped.classes.map((c) => c.name))).toEqual([`missing ${real.classes()[0]?.name ?? ''}`]);
   });
 });

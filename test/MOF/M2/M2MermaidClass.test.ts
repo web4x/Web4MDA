@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M2MermaidClass } from '../../../src/MOF/M2/M2MermaidClass.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { CatalogOracle } from '../../CatalogOracle.js';
 
 describe('M2MermaidClass', () => {
   it('has the radical-OOP shape (spec §3)', () => {
@@ -14,7 +15,7 @@ describe('M2MermaidClass', () => {
   it('renders every existing M1 class as a Mermaid classDiagram carrying its uuid', () => {
     const catalog = new M1Catalog().init();
     const m1s = new M2MermaidClass().init().createExisting(catalog);
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Container', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'Defaults', 'Mof', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'AttributeModel', 'ParameterModel', 'ImportModel', 'MethodModel', 'RelationshipModel', 'TypeAliasModel', 'ClassModel', 'FileModel', 'DefaultFile', 'DefaultFolder', 'PackageModel', 'Package', 'NpmDependencyModel', 'NpmDependency', 'NpmPackageModel', 'NpmPackage', 'PlantUmlServerModel', 'PlantUmlServer', 'RadicalOopGate', 'NodeShell', 'OoshUnit', 'Web4MDAModel', 'Web4MDA']);
+    expect(new CatalogOracle().init().differences(m1s.map((c) => c.name)), 'renderer output vs the catalog').toEqual([]);
     for (const [i, m1] of m1s.entries()) {
       const mmd = m1.toSource();
       expect(mmd, m1.name).toMatch(/^classDiagram\n/);
@@ -54,5 +55,16 @@ describe('M2MermaidClass', () => {
     const catalog = new M1Catalog().init();
     const m1 = new M2MermaidClass().init().create(catalog.modelClass());
     expect(await new M2MermaidClass().init().derived(m1, '/nonexistent')).toEqual([]);
+  });
+
+  it('INC-1b: the catalog oracle is FAILABLE — a M2MermaidClass that drops one class is RED (output vs catalog, never output vs itself)', () => {
+    class Dropping extends M2MermaidClass {
+      override createExisting(catalog: M1Catalog): ReturnType<M2MermaidClass['createExisting']> {
+        return super.createExisting(catalog).slice(1);
+      }
+    }
+    const catalog = new M1Catalog().init();
+    const produced = new Dropping().init().createExisting(catalog).map((c) => c.name);
+    expect(new CatalogOracle().init(catalog).differences(produced)).toEqual([`missing ${catalog.classes()[0]?.name ?? ''}`]);
   });
 });
