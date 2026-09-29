@@ -93,10 +93,10 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     expect(item).toContain('badge = Defaults.badge;');
     expect(item).toContain('description = Defaults.description;');
     expect(item).toContain('displayName = Defaults.displayNameOf(this.name);');
-    const f = new FileModel().init({ name: 'readme.md', path: 'sample/readme.md' });
+    const f = new FileModel().init({ name: 'readme.md' });
     expect([f.displayName, f.icon, f.badge, f.description]).toEqual(['readme.md', Defaults.icon, Defaults.badge, Defaults.description]);
     expect(new Web4MDAModel().init({ name: 'Web4MDAModel', version: '1' }).displayName).toBe('Web4 MDA'); // a class's own override wins over the derived default
-    expect(new FileModel().init({ name: 'GoogleMapModel', path: 'x' }).displayName).toBe('Google Map Model');
+    expect(new FileModel().init({ name: 'GoogleMapModel' }).displayName).toBe('Google Map Model');
     expect(Defaults.displayNameOf('GoogleMapModel')).toBe('Google Map Model');
     const before = Defaults.icon;
     Object.defineProperty(Defaults, 'icon', { get: () => 'symbol-changed', configurable: true });
@@ -122,7 +122,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
       expect(c, name).toBeDefined();
       expect(norm(ts.create(c as NonNullable<typeof c>).toSource()), name).toBe(norm(readFileSync(`src/${name}.ts`, 'utf8')));
     }
-    expect(new FileModel().init({ name: 'x', path: 'y' })).toBeInstanceOf(ItemModel);
+    expect(new FileModel().init({ name: 'x' })).toBeInstanceOf(ItemModel);
   });
 });
 

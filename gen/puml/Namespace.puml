@@ -1,0 +1,10 @@
+@startuml
+' Namespace — M1 class 83b1307d-5bb0-45ad-97d9-3996917c5458
+class Namespace extends DefaultFolder {
+  +constructor()
+  +namespace: string
+  +{static} declare(dotted: string, under: UcpComponent): Namespace
+  #{static} child(under: UcpComponent, name: string, kind: typeof Namespace): Namespace
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+@enduml

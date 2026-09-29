@@ -69,17 +69,17 @@ class SourceFiles {
 
 describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21)', () => {
   it('AC8 — component-level typed init: new DefaultFolder().init({ … }) yields a FileModel, populated; the JSON is tsc-checked against FileModel', () => {
-    const folder = new DefaultFolder().init({ name: 'sample', path: 'sample' });
+    const folder = new DefaultFolder().init({ name: 'sample' });
     expect(folder.unit).toBeInstanceOf(FileModel);
     expect([folder.name, folder.path, folder.displayName]).toEqual(['sample', 'sample', 'sample']);
     expect(folder.uuid).toMatch(/^[0-9a-f-]{36}$/);
     const tsc = new Tsc().init();
     const imp = `import { DefaultFolder } from '${process.cwd()}/src/DefaultFolder.js';\n`;
     try {
-      expect(tsc.check('exact', `${imp}new DefaultFolder().init({ name: 'a', path: 'b' });\n`)).toBe('GREEN');
-      expect(tsc.check('unknownKey', `${imp}new DefaultFolder().init({ name: 'a', path: 'b', extra: 1 });\n`)).toContain("'extra' does not exist");
-      expect(tsc.check('wrongType', `${imp}new DefaultFolder().init({ name: 'a', path: 2 });\n`)).toContain("Type 'number' is not assignable to type 'string'");
-      expect(tsc.check('missing', `${imp}new DefaultFolder().init({ name: 'a' });\n`)).toContain("Property 'path' is missing");
+      expect(tsc.check('exact', `${imp}new DefaultFolder().init({ name: 'a' });\n`)).toBe('GREEN');
+      expect(tsc.check('unknownKey', `${imp}new DefaultFolder().init({ name: 'a', extra: 1 });\n`)).toContain("'extra' does not exist");
+      expect(tsc.check('wrongType', `${imp}new DefaultFolder().init({ name: 2 });\n`)).toContain("Type 'number' is not assignable to type 'string'");
+      expect(tsc.check('missing', `${imp}new DefaultFolder().init({ displayName: 'a' });\n`)).toContain("Property 'name' is missing");
     } finally {
       tsc.drop();
     }
@@ -166,7 +166,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
         return { UcpComponent: [PackageModel] };
       }
     }
-    expect(new Wrong().init({ name: 'n', path: 'p' }).unit).toBeInstanceOf(PackageModel);
-    expect(new Wrong().init({ name: 'n', path: 'p' }).unit).not.toBeInstanceOf(FileModel);
+    expect(new Wrong().init({ name: 'n' }).unit).toBeInstanceOf(PackageModel);
+    expect(new Wrong().init({ name: 'n' }).unit).not.toBeInstanceOf(FileModel);
   });
 });

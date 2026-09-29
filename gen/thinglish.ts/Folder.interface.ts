@@ -19,4 +19,6 @@ export abstract class Folder extends File implements Container<File> {
   abstract get parent(): Tree | undefined;
 
   abstract get children(): File[];
+
+  abstract get breadcrumb(): Folder[];
 }

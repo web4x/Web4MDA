@@ -40,7 +40,7 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
     expect(puml).toContain('title Web4MDA-sample: 2 objects, 1 links');
     expect(puml).toContain('object "sample : DefaultFolder" as o1 {');
     expect(puml).toContain('object "readme.md : DefaultFile" as o2 {');
-    expect(puml).toContain('  path = sample/readme.md');
+    expect(puml).not.toContain('path = '); // no STORED path (eamd-ucp rule 1): where readme.md is, is the children link below
     expect(puml).toContain('  uuid = c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04');
     expect(puml).toContain('o1 *-- o2 : children');
   });

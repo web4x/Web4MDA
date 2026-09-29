@@ -24,16 +24,13 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     const folder = new DefaultFolder().init({
       uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',
       name: 'sample',
-      path: 'sample',
     });
-    folder.children.push(
+    return folder.add(
       new DefaultFile().init({
         uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',
         name: 'readme.md',
-        path: 'sample/readme.md',
       }),
     );
-    return folder;
   }
 
   get isNode(): boolean {

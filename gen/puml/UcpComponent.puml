@@ -10,7 +10,9 @@ abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements 
   +icon: string
   +badge: string
   +description: string
+  +breadcrumb: UcpComponent[]
   +path: string
+  +add(child: File): this
   -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
 }
 @enduml

@@ -23,4 +23,8 @@ export class Folder extends File {
   get children() {
     throw new Error('Folder.children: interface member');
   }
+
+  get breadcrumb() {
+    throw new Error('Folder.breadcrumb: interface member');
+  }
 }

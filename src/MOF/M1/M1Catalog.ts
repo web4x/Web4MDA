@@ -124,6 +124,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.radicalOopGateClass(),
       this.nodeShellClass(),
       this.ooshUnitClass(),
+      this.namespaceClass(),
+      this.versionClass(),
       this.web4MDAModelClass(),
       this.web4MDAClass(),
     ];
@@ -1275,6 +1277,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           isInterface: true,
         }),
       ],
+      methods: [
+        new MethodModel().init({
+          uuid: '442b6e33-e1df-4a87-932e-fbcba2b669fd',
+          name: 'breadcrumb',
+          returnType: "Folder[]",
+          visibility: 'public',
+          isGetter: true,
+          isAbstract: true,
+        }),
+      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '5f3d9f6a-4c8f-405d-88de-0c6c9dc5ac87',
@@ -1349,11 +1361,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           name: 'File',
           from: './File.js',
           isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '76829207-9051-4129-8b29-540d7ff05ebb',
-          name: 'FileModel',
-          from: './FileModel.js',
         }),
         new ImportModel().init({
           uuid: '97a467c4-1a1c-4bef-9496-062b473a10fc',
@@ -1462,14 +1469,44 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '52cd2a0d-8c51-44cf-8318-9ca1aa950f5f',
+          name: 'breadcrumb',
+          returnType: "UcpComponent[]",
+          body: [
+            "const above = this.parent instanceof UcpComponent ? this.parent.breadcrumb : [];",
+            "return [...above, this];",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '76246beb-128c-442f-8c42-6a8021b1821e',
           name: 'path',
           returnType: 'string',
           body: [
-            "return this.model instanceof FileModel ? this.model.path : '';",
+            "return this.breadcrumb.map((f) => f.name).join('/');",
           ],
           visibility: 'public',
           isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '94f42cdc-509b-4068-8260-2aa36a8d3e8a',
+          name: 'add',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '0979d2d4-0205-4a89-9aeb-7a14f3f849ca',
+              name: 'child',
+              type: "File",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "this",
+          body: [
+            "if (child instanceof UcpComponent) child.parent = this;",
+            "this.children.push(child);",
+            "return this;",
+          ],
+          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: '51ffabe4-aece-4160-af86-e1ae9916ba11',
@@ -2130,15 +2167,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',
           name: 'ItemModel',
           from: './ItemModel.js',
-        }),
-      ],
-      attributes: [
-        new AttributeModel().init({
-          uuid: '151e2e1c-5132-47ab-a150-012a4c864645',
-          name: 'path',
-          type: '',
-          visibility: 'public',
-          initializer: "''",
         }),
       ],
       relationships: [
@@ -3539,6 +3567,241 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
   }
 
+  namespaceClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '83b1307d-5bb0-45ad-97d9-3996917c5458',
+      name: 'Namespace',
+      level: 'M1',
+      language: '',
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '22bfca3f-9a59-4dad-b5db-f13136208d7a',
+          name: 'DefaultFolder',
+          from: './DefaultFolder.js',
+        }),
+        new ImportModel().init({
+          uuid: 'b8f68117-f852-4eb9-bee4-6c6239593415',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'bfc2b535-41d6-413c-a342-38861ace4d5b',
+          name: 'namespace',
+          returnType: "string",
+          body: [
+            "return this.breadcrumb.filter((f) => f instanceof Namespace).map((f) => f.name).join('.');",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '2efcfc80-2638-40a0-a954-72b95f860cf4',
+          name: 'declare',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9ed0545e-ec4e-42a1-811b-18489f8d4441',
+              name: 'dotted',
+              type: "string",
+              defaultValue: "",
+            }),
+            new ParameterModel().init({
+              uuid: '64c3e35a-411a-46e8-941e-cac0e4050264',
+              name: 'under',
+              type: "UcpComponent",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "Namespace",
+          body: [
+            "const segments = dotted.split('.');",
+            "const leaf = segments.pop() ?? '';",
+            "const parent = segments.reduce((folder, segment) => Namespace.child(folder, segment, Namespace), under);",
+            "return Namespace.child(parent, leaf, this);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '8ba8c9be-30ca-45be-86f8-8bfd386a8f58',
+          name: 'child',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '3f401376-5dee-4ba7-b8b5-c4f656fed03b',
+              name: 'under',
+              type: "UcpComponent",
+              defaultValue: "",
+            }),
+            new ParameterModel().init({
+              uuid: 'ea1dfbac-7378-4c50-b309-f2582e13182e',
+              name: 'name',
+              type: "string",
+              defaultValue: "",
+            }),
+            new ParameterModel().init({
+              uuid: '534235cf-7e2f-4b91-869b-93437d22af98',
+              name: 'kind',
+              type: "typeof Namespace",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "Namespace",
+          body: [
+            "const existing = under.children.find((c) => c instanceof kind && c.name === name);",
+            "if (existing instanceof kind) return existing;",
+            "const created = new kind().init({",
+            "  name: name,",
+            "});",
+            "under.add(created);",
+            "return created;",
+          ],
+          visibility: 'protected',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '4b6e4d71-280a-4503-8f32-d0265d9c9382',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'ca5f0b97-5d0e-47a2-a0aa-261f5983b98b',
+              name: 'argv',
+              type: "readonly string[]",
+              defaultValue: "globalThis.process?.argv ?? []",
+            }),
+            new ParameterModel().init({
+              uuid: 'e0287d2f-72cd-4d88-b7d5-81a25ef122cd',
+              name: 'entry',
+              type: "string",
+              defaultValue: "import.meta.url",
+            }),
+          ],
+          returnType: "boolean",
+          body: [
+            "return super.start(argv, entry);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '1eb3c863-8c0d-4379-b463-84f52d8024f0',
+          name: 'extends DefaultFolder',
+          kind: 'generalization',
+          source: '',
+          target: 'DefaultFolder',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  versionClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '80bf6119-f313-413c-af01-aeab48cb7767',
+      name: 'Version',
+      level: 'M1',
+      language: '',
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '1541c8db-9822-46fd-a0fe-921522fa6287',
+          name: 'Namespace',
+          from: './Namespace.js',
+        }),
+        new ImportModel().init({
+          uuid: '7d7cb5f5-0f8f-455a-b515-916763ebd334',
+          name: 'UcpComponent',
+          from: './UcpComponent.js',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '8fa89cde-3cd1-47c8-969d-5332a0a51e79',
+          name: 'latest',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '18e1c635-e11e-4792-886d-a514b5bc9abe',
+              name: 'component',
+              type: "UcpComponent",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "Version",
+          body: [
+            "return Version.named('latest', component);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '54b2bd8c-a359-41c3-a21d-1af7aded2e34',
+          name: 'named',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'd063bfc6-ac40-4199-812e-832376daa30b',
+              name: 'tag',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '2e6e3f5b-a624-4cbb-aab6-5b6543b94923',
+              name: 'component',
+              type: 'UcpComponent',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Version',
+          body: [
+            'return Version.child(component, tag, Version) as Version;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '4677ba36-3052-4424-8c4e-0a1dc08a5475',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'ca5f0b97-5d0e-47a2-a0aa-261f5983b98b',
+              name: 'argv',
+              type: "readonly string[]",
+              defaultValue: "globalThis.process?.argv ?? []",
+            }),
+            new ParameterModel().init({
+              uuid: 'e0287d2f-72cd-4d88-b7d5-81a25ef122cd',
+              name: 'entry',
+              type: "string",
+              defaultValue: "import.meta.url",
+            }),
+          ],
+          returnType: "boolean",
+          body: [
+            "return super.start(argv, entry);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'e12937d5-dfc9-4d44-88d5-fa830fc2e750',
+          name: 'extends Namespace',
+          kind: 'generalization',
+          source: '',
+          target: 'Namespace',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   web4MDAClass(): ClassModel {
     return new ClassModel().init({
       uuid: '19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0',
@@ -3608,16 +3871,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             'const folder = new DefaultFolder().init({',
             "  uuid: '5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13',",
             "  name: 'sample',",
-            "  path: 'sample',",
             '});',
-            'folder.children.push(',
+            'return folder.add(',
             '  new DefaultFile().init({',
             "    uuid: 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04',",
             "    name: 'readme.md',",
-            "    path: 'sample/readme.md',",
             '  }),',
             ');',
-            'return folder;',
           ],
           visibility: 'public',
         }),

@@ -1,7 +1,6 @@
 @startuml
 ' FileModel — M1 class 20d20b09-fc32-4519-96ad-89f59e84dce5
 class FileModel extends ItemModel {
-  +path = ''
   +constructor()
 }
 @enduml

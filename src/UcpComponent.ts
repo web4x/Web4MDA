@@ -2,7 +2,6 @@ import { ClassModel } from './ClassModel.js';
 import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
 import { File } from './File.js';
-import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
@@ -73,9 +72,22 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return this.display('description');
   }
 
-  /** Where this component's folder is: its model's path when the model is a FileModel, else '' (no store yet). */
+  /** Root → self: every component above this one and this one, found by walking `parent` — never stored (spec/eamd-ucp.md rule 1). */
+  get breadcrumb(): UcpComponent[] {
+    const above = this.parent instanceof UcpComponent ? this.parent.breadcrumb : [];
+    return [...above, this];
+  }
+
+  /** Where this component is: its breadcrumb's names joined by `/` — derived, so re-parenting moves every descendant. */
   get path(): string {
-    return this.model instanceof FileModel ? this.model.path : '';
+    return this.breadcrumb.map((f) => f.name).join('/');
+  }
+
+  /** Holds `child` in this folder: it becomes a child AND this becomes its parent, so its path is derived from here. */
+  add(child: File): this {
+    if (child instanceof UcpComponent) child.parent = this;
+    this.children.push(child);
+    return this;
   }
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {

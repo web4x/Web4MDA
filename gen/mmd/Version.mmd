@@ -1,0 +1,9 @@
+classDiagram
+  %% Version — M1 class 80bf6119-f313-413c-af01-aeab48cb7767
+  class Version {
+    +constructor()
+    +latest(component)$ Version
+    +named(tag, component)$ Version
+    +start(argv, entry)$ boolean
+  }
+  Namespace <|-- Version

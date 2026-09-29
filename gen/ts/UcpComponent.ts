@@ -2,7 +2,6 @@ import { ClassModel } from './ClassModel.js';
 import { Component } from './Component.js';
 import { Displayable } from './Displayable.js';
 import { File } from './File.js';
-import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
 import { ItemModel } from './ItemModel.js';
@@ -57,8 +56,19 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return this.display('description');
   }
 
+  get breadcrumb(): UcpComponent[] {
+    const above = this.parent instanceof UcpComponent ? this.parent.breadcrumb : [];
+    return [...above, this];
+  }
+
   get path(): string {
-    return this.model instanceof FileModel ? this.model.path : '';
+    return this.breadcrumb.map((f) => f.name).join('/');
+  }
+
+  add(child: File): this {
+    if (child instanceof UcpComponent) child.parent = this;
+    this.children.push(child);
+    return this;
   }
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {

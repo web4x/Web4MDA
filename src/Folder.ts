@@ -25,4 +25,7 @@ export abstract class Folder extends File implements Container<File> {
   abstract get parent(): Tree | undefined;
 
   abstract get children(): File[];
+
+  /** Root → self, walking `parent` (spec/eamd-ucp.md rule 1): a Folder has no stored path. */
+  abstract get breadcrumb(): Folder[];
 }

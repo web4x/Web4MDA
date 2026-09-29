@@ -1,0 +1,9 @@
+@startuml
+' Version — M1 class 80bf6119-f313-413c-af01-aeab48cb7767
+class Version extends Namespace {
+  +constructor()
+  +{static} latest(component: UcpComponent): Version
+  +{static} named(tag: string, component: UcpComponent): Version
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+@enduml

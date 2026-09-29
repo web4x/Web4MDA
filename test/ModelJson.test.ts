@@ -50,10 +50,10 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
   it('AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run)', () => {
     const tsc = new Tsc().init();
     try {
-      expect(tsc.check('exact', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', path: 'b', displayName: '', icon: '', badge: '', description: '' });\n`)).toBe('GREEN');
-      expect(tsc.check('unknownKey', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', path: 'b', displayName: '', icon: '', badge: '', description: '', extra: 1 });\n`)).toContain("'extra' does not exist");
-      expect(tsc.check('wrongType', `${importModel}new FileModel().init({ uuid: 'u', name: 1, path: 'b', displayName: '', icon: '', badge: '', description: '' });\n`)).toContain("Type 'number' is not assignable to type 'string'");
-      expect(tsc.check('missing', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '' });\n`)).toContain("Property 'path' is missing");
+      expect(tsc.check('exact', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '' });\n`)).toBe('GREEN');
+      expect(tsc.check('unknownKey', `${importModel}new FileModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', extra: 1 });\n`)).toContain("'extra' does not exist");
+      expect(tsc.check('wrongType', `${importModel}new FileModel().init({ uuid: 'u', name: 1, displayName: '', icon: '', badge: '', description: '' });\n`)).toContain("Type 'number' is not assignable to type 'string'");
+      expect(tsc.check('missing', `${importModel}new FileModel().init({ uuid: 'u', displayName: '', icon: '', badge: '', description: '' });\n`)).toContain("Property 'name' is missing");
       expect(tsc.check('roundTrip', `${importModel}new FileModel().init(new FileModel().toJSON());\n`)).toBe('GREEN');
     } finally {
       tsc.drop();
@@ -63,9 +63,8 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
   it('AC2 — toJSON() == attributes: exactly the model\'s data keys, no methods; adding an attribute adds a key', () => {
     const f = new FileModel();
     f.name = 'readme.md';
-    f.path = 'sample/readme.md';
-    expect(Object.keys(f.toJSON()).sort()).toEqual(['badge', 'description', 'displayName', 'icon', 'name', 'path', 'uuid']);
-    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, name: 'readme.md', displayName: '', icon: 'symbol-misc', badge: 'M1', description: 'a Web4MDA unit', path: 'sample/readme.md' }); // displayName derives from name in init(); a field-set name leaves it as born ('')
+    expect(Object.keys(f.toJSON()).sort()).toEqual(['badge', 'description', 'displayName', 'icon', 'name', 'uuid']);
+    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, name: 'readme.md', displayName: '', icon: 'symbol-misc', badge: 'M1', description: 'a Web4MDA unit' }); // displayName derives from name in init(); a field-set name leaves it as born ('')
     expect('toJSON' in f.toJSON()).toBe(false);
     expect('init' in f.toJSON()).toBe(false);
     class Extended extends FileModel {
@@ -130,9 +129,9 @@ describe('spec/model-json.md · re-gate FAILABILITY arms (oopTester)', () => {
     const tsc = new Tsc().init();
     try {
       const decl = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\nclass MimeModel extends FileModel {\n  mime = '';\n}\n`;
-      const oldLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', path: 'p' });\n`;
+      const oldLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '' });\n`;
       expect(tsc.check('mutatedOld', oldLiteral)).not.toBe('GREEN'); // old literal misses 'mime' -> RED
-      const newLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', path: 'p', mime: 'text/md' });\n`;
+      const newLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', mime: 'text/md' });\n`;
       expect(tsc.check('mutatedNew', newLiteral)).toBe('GREEN'); // the updated literal type-checks
     } finally {
       tsc.drop();

@@ -51,7 +51,7 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(mda.init(model).uuid).toBe(model.uuid);
     expect(mda.parent).toBeUndefined();
     expect(mda.children).toEqual([]);
-    expect(mda.path).toBe('');
+    expect(mda.path).toBe(mda.name); // derived: a root's path is its own name (eamd-ucp rule 1)
   });
 
   it('C: the tree: Container<T> extends Tree extends Interface; Folder extends File extends Unit; a component has a parent (its Package) — the Package holds it', () => {

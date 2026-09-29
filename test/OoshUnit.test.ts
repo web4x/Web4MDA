@@ -6,7 +6,7 @@ import { FileModel } from '../src/FileModel.js';
 import { OoshUnit } from '../src/OoshUnit.js';
 
 /** A real FileModel unit (strings only). */
-const fileModel = (): FileModel => new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: 'readme.md', path: 'readme.md' });
+const fileModel = (): FileModel => new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: 'readme.md', description: 'the sample readme' });
 
 describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6)', () => {
   it('AC-R2 — read returns a rehydrated MODEL instance (the sh twin of init(json))', () => {
@@ -14,7 +14,7 @@ describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, 
     const read = new OoshUnit().parse(unit, new FileModel());
     expect(read).toBeInstanceOf(FileModel);
     expect(read.name).toBe('readme.md');
-    expect(read.path).toBe('readme.md');
+    expect(read.description).toBe('the sample readme');
     expect(read.uuid).toBe('5b1c2e0a-1111-4222-8333-444455556666');
   });
 
@@ -44,7 +44,7 @@ describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, 
   });
 
   it('AC-R4 — a value containing a single quote (apostrophe) round-trips (sh escape)', () => {
-    const m = new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: "Tron's file", path: 'x' });
+    const m = new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: "Tron's file" });
     const unit = new OoshUnit().render(m);
     expect(new OoshUnit().parse(unit, new FileModel()).name).toBe("Tron's file");
     expect(new OoshUnit().render(new OoshUnit().parse(unit, new FileModel()))).toBe(unit);

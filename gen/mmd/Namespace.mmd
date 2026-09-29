@@ -1,0 +1,10 @@
+classDiagram
+  %% Namespace — M1 class 83b1307d-5bb0-45ad-97d9-3996917c5458
+  class Namespace {
+    +constructor()
+    +namespace string
+    +declare(dotted, under)$ Namespace
+    #child(under, name, kind)$ Namespace
+    +start(argv, entry)$ boolean
+  }
+  DefaultFolder <|-- Namespace

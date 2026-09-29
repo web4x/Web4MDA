@@ -104,7 +104,8 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
       expect(instance.parent, ctor.name).toBeUndefined();
       expect(typeof instance.path, ctor.name).toBe('string');
     }
-    expect(new Web4MDA().init().path).toBe('');
+    const root = new Web4MDA().init();
+    expect(root.path).toBe(root.name); // a root's path is DERIVED: its own name (eamd-ucp rule 1), no stored path
   });
 
   it('DefaultFile implements File and DefaultFolder implements Folder — both UcpComponents with a FileModel; implements is a SET (no duplicate Folder)', () => {
@@ -119,9 +120,9 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
     expect(DefaultFolder.mof.implements).toEqual([Unit, Displayable, Component, Folder]);
     const model = new FileModel();
     model.name = 'oo';
-    model.path = '/root/oosh/oo';
     const f = new DefaultFile().init(model);
-    expect([f.uuid, f.name, f.displayName, f.path]).toEqual([model.uuid, 'oo', 'oo', '/root/oosh/oo']);
+    new DefaultFolder().init({ name: 'oosh' }).add(f); // no stored path: the path is DERIVED from the parent chain (eamd-ucp rule 1)
+    expect([f.uuid, f.name, f.displayName, f.path]).toEqual([model.uuid, 'oo', 'oo', 'oosh/oo']);
   });
 
   it('a Package is a Folder: its children are components (a component IS a Folder, hence a File) — the redefinition of children', () => {
@@ -185,8 +186,8 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
     expect((DefaultFileJs as { mof: { implements: unknown[] } }).mof.implements).toEqual([UnitJs, DisplayableJs, ComponentJs, FolderJs, FileJs]);
     expect((Web4MDAJs as { mof: { implements: unknown[] } }).mof.implements).toContain(FolderJs);
     expect((Web4MDAJs as { mof: { typeArguments: Record<string, unknown[]> } }).mof.typeArguments['Container']).toEqual([FileJs]);
-    const folder = new (DefaultFolderJs as new () => { init(): { children: unknown[]; parent: unknown; path: string } })().init();
-    expect([folder.children, folder.parent, folder.path]).toEqual([[], undefined, '']);
+    const folder = new (DefaultFolderJs as new () => { init(): { children: unknown[]; parent: unknown; path: string; name: string } })().init();
+    expect([folder.children, folder.parent, folder.path]).toEqual([[], undefined, folder.name]); // the generated JS derives the path too
     rmSync(root, { recursive: true, force: true });
   });
 
