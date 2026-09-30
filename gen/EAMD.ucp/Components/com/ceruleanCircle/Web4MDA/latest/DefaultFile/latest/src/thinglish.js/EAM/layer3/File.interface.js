@@ -1,6 +1,6 @@
-import { Unit } from '../../../../../../src/thinglish.js/EAM/layer3/Unit.interface.js';
+import { Tree } from '../../../../../../src/thinglish.js/EAM/layer3/Tree.interface.js';
 
-export class File extends Unit {
+export class File extends Tree {
   constructor() {
     super();
   }

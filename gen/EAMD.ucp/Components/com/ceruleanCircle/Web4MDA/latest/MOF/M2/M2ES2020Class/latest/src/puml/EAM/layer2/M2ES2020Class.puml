@@ -18,6 +18,7 @@ class M2ES2020Class extends UcpComponent {
   #importLines(c: ClassModel): string[]
   +importLine(i: ImportModel, c: ClassModel): string
   #ends(c: ClassModel): RelationshipModel[]
+  #fieldEnds(c: ClassModel): RelationshipModel[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]

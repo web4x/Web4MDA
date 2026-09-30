@@ -1,26 +1,22 @@
-import { Container } from './Container.js';
-import { Interface } from './Interface.js';
 import { PackageModel } from './PackageModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
 /**
  * Package — the P of UCP (Tron): "a package is a folder" — a component (hence a Folder) composed of COMPONENTS: it
- * REDEFINES the folder's `children: File[]` as components (sound: every component is a Folder, hence a File).
+ * REDEFINES the component's `children: UcpUnit[]` as components (sound: every component is a UcpUnit).
  * Its name is the package path (later: `com.google.EAM.layer2`).
  */
-export class Package extends UcpComponent<PackageModel> implements Container<UcpComponent> {
-  override children: UcpComponent[] = [];
-
+export class Package extends UcpComponent<PackageModel> {
   constructor() {
     super();
   }
 
-  static override get implements(): Array<typeof Interface> {
-    return [Container];
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [PackageModel] };
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { UcpComponent: [PackageModel], Container: [UcpComponent] };
+  override get children(): UcpComponent[] {
+    return this.heldUnits.filter((c) => c instanceof UcpComponent);
   }
 }
 

@@ -7,6 +7,7 @@ import { Model } from '../../../src/Model.js';
 import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
 import { M1Layout } from '../../../src/MOF/M1/M1Layout.js';
 import { UcpComponent } from '../../../src/UcpComponent.js';
+import { UcpUnit } from '../../../src/UcpUnit.js';
 import { View } from '../../../src/View.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
@@ -34,6 +35,14 @@ class LayoutOracle {
     const c = this.ctors.get(n);
     return c !== undefined && c !== ancestor && c.prototype instanceof ancestor;
   }
+  /**
+   * An interface, read from the RUNTIME: it descends Interface and is NOT a unit implementation. Since UcpUnit extends
+   * File (Tron 2026-09-30) every component also descends Interface (through File → Tree), so "descends Interface"
+   * alone would call every component an interface; UcpUnit and below are classes, whatever interface they extend.
+   */
+  private isInterface(n: string): boolean {
+    return this.is(n, Interface) && n !== 'UcpUnit' && !this.is(n, UcpUnit);
+  }
   private implementsOf(n: string): Array<typeof Interface> {
     const all: Array<typeof Interface> = [];
     for (let c: Ctor | undefined = this.ctors.get(n); c !== undefined && c !== Object; c = Object.getPrototypeOf(c) as Ctor | undefined) {
@@ -43,7 +52,7 @@ class LayoutOracle {
     return all;
   }
   layer(n: string): string {
-    if (this.is(n, Interface) || this.is(n, Model) || n === 'Model') return 'layer3';
+    if (this.isInterface(n) || this.is(n, Model) || n === 'Model') return 'layer3';
     if (this.implementsOf(n).includes(View)) return 'layer5';
     return 'layer2';
   }
@@ -54,7 +63,7 @@ class LayoutOracle {
     const binders = components.filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
     const realisers = [...this.ctors.keys()].filter((k) => Object.prototype.hasOwnProperty.call(this.ctors.get(k), 'implements') && (this.ctors.get(k)?.implements ?? []).some((i) => i.name === n));
-    if (this.is(n, Interface) && realisers.length === 1 && realisers[0] !== undefined && components.includes(realisers[0])) return realisers[0];
+    if (this.isInterface(n) && realisers.length === 1 && realisers[0] !== undefined && components.includes(realisers[0])) return realisers[0];
     return 'Web4MDA';
   }
   files(n: string, isInterface: boolean): string[] {

@@ -1,12 +1,18 @@
+import { File } from '../../../../DefaultFile/latest/src/js/EAM/layer3/File.js';
 import { Model } from '../layer3/Model.js';
 import { Interface } from './Interface.js';
 import { Mof } from './Mof.js';
+import { Tree } from '../layer3/Tree.js';
+import { TypedModel } from '../layer3/TypedModel.js';
 import { Unit } from '../layer3/Unit.js';
 
-export class UcpUnit {
+export class UcpUnit extends File {
   model = {};
   initialized = false;
-  constructor() {}
+  parent = undefined;
+  constructor() {
+    super();
+  }
 
   static get implements() {
     return [Unit];
@@ -14,10 +20,6 @@ export class UcpUnit {
 
   static get typeParameters() {
     return ['M'];
-  }
-
-  static get typeArguments() {
-    return {};
   }
 
   static get mof() {
@@ -44,6 +46,24 @@ export class UcpUnit {
 
   get uuid() {
     return this.model.uuid ?? '';
+  }
+
+  get children() {
+    return [];
+  }
+
+  get name() {
+    const name = this.model instanceof TypedModel ? this.model.name : '';
+    return name === '' ? this.constructor.name : name;
+  }
+
+  get breadcrumb() {
+    const above = this.parent instanceof UcpUnit ? this.parent.breadcrumb : [];
+    return [...above, this];
+  }
+
+  get path() {
+    return this.breadcrumb.map((f) => f.name).join('/');
   }
 
   get unit() {

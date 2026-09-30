@@ -73,33 +73,32 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect([parent.toSource(), children.toSource()]).toEqual(['parent: Tree 0..1', 'children: Tree 0..n']);
   });
 
-  it('src/Tree.ts is the fundamental tree node (parent 0..1, extends Interface); Container<T> extends Tree adds children 0..n — reproduced from them', () => {
+  it('src/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Container retired — reproduced from the model', () => {
     const catalog = new M1Catalog().init();
-    const container = catalog.containerClass();
     const tree = catalog.treeClass();
-    expect([container.isInterface, tree.isInterface]).toEqual([true, true]);
-    expect([container.methods, tree.methods]).toEqual([[], []]);
-    expect(container.typeParameters).toEqual(['T']);
+    expect(tree.isInterface).toBe(true);
+    expect(tree.methods).toEqual([]);
+    expect(tree.typeParameters).toEqual(['C extends Tree<any> = Tree<any>']);
     const ends = (c: ClassModel): RelationshipModel[] => c.relationships.filter((r) => r.kind === 'contains' || r.kind === 'containedBy');
-    expect(ends(container).map((r) => [r.name, r.target, r.multiplicity, r.kind])).toEqual([['children', 'T', '0..n', 'contains']]);
+    expect(ends(tree).map((r) => [r.name, r.target, r.multiplicity, r.kind])).toEqual([
+      ['parent', 'Tree', '0..1', 'containedBy'],
+      ['children', 'C', '0..n', 'contains'],
+    ]);
     expect(tree.typeArguments).toEqual({});
     expect(tree.superclass).toBe('Interface');
-    expect(container.superclass).toBe('Tree');
-    expect(ends(tree).map((r) => [r.name, r.target, r.multiplicity, r.kind])).toEqual([['parent', 'Tree', '0..1', 'containedBy']]);
     expect(tree.relationships.filter((r) => r.kind === 'generalization').map((r) => r.target)).toEqual(['Interface']);
-    expect(container.relationships.filter((r) => r.kind === 'generalization').map((r) => r.target)).toEqual(['Tree']);
+    expect(catalog.classes().some((c) => c.name === 'Container')).toBe(false);
     const ts = new M2TypescriptClass().init();
-    expect(ts.create(container).toSource()).toContain('export abstract class Container<T> extends Tree {');
-    expect(ts.create(container).toSource()).toContain('  abstract get children(): T[];');
-    expect(ts.create(tree).toSource()).toContain('export abstract class Tree extends Interface {');
+    expect(ts.create(tree).toSource()).toContain('export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {');
     expect(ts.create(tree).toSource()).toContain('  abstract get parent(): Tree | undefined;');
+    expect(ts.create(tree).toSource()).toContain('  abstract get children(): C[];');
     expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get parent(): Tree | undefined;');
-    expect(readFileSync('src/Container.ts', 'utf8')).toContain('  abstract get children(): T[];');
+    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get children(): C[];');
   });
 
   it('every language renders a relationship end its own way; the same two ends, five renderings', () => {
     const catalog = new M1Catalog().init();
-    const render = (language: M2ES2020Class): string => language.create(catalog.treeClass()).toSource() + language.create(catalog.containerClass()).toSource();
+    const render = (language: M2ES2020Class): string => language.create(catalog.treeClass()).toSource();
     const rendered = {
       es2020: render(new M2ES2020Class().init()),
       thinglish: render(new M2ThinglishClass().init()),
@@ -107,18 +106,18 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
       mermaid: render(new M2MermaidClass().init()),
     };
     expect(rendered.es2020).not.toContain('parent');
-    expect(rendered.es2020).toContain('export class Container extends Tree {');
+    expect(rendered.es2020).not.toContain('children');
+    expect(rendered.es2020).toContain('export class Tree extends Interface {');
     expect(rendered.thinglish).toContain("  get parent() {\n    throw new Error('Tree.parent: interface member');\n  }");
-    expect(rendered.thinglish).toContain("  get children() {\n    throw new Error('Container.children: interface member');\n  }");
+    expect(rendered.thinglish).toContain("  get children() {\n    throw new Error('Tree.children: interface member');\n  }");
     expect(rendered.plantuml).toContain('  +parent: Tree [0..1]');
-    expect(rendered.plantuml).toContain('  +children: T [0..n]');
-    expect(rendered.plantuml).toContain('interface Container<T> extends Tree {');
+    expect(rendered.plantuml).toContain('  +children: C [0..n]');
     expect(rendered.mermaid).toContain('    +Tree parent');
-    expect(rendered.mermaid).toContain('    +List~T~ children');
-    expect(rendered.mermaid).toContain('  class Container~T~ {');
+    expect(rendered.mermaid).toContain('    +List~C~ children');
+    expect(rendered.mermaid).toContain('  class Tree~C~ {');
   });
 
-  it('in a CLASS (not an interface) an end is a field: parent = undefined, children = []; a redefined end is `override`', () => {
+  it('in a CLASS (not an interface) an end is a field: parent = undefined, children = []; an end the class implements by its OWN accessor is that accessor', () => {
     const catalog = new M1Catalog().init();
     const c = catalog.treeClass();
     c.isInterface = false;
@@ -127,13 +126,18 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     c.relationships = c.relationships.filter((r) => r.kind !== 'generalization');
     c.imports = [];
     c.typeArguments = {};
-    c.relationships.push(...catalog.containerClass().relationships.filter((r) => r.kind === 'contains'));
-    expect(new M2TypescriptClass().init().create(c).toSource()).toContain('  parent: Tree | undefined = undefined;\n  children: T[] = [];');
+    expect(new M2TypescriptClass().init().create(c).toSource()).toContain('  parent: Tree | undefined = undefined;\n  children: C[] = [];');
     expect(new M2ES2020Class().init().create(c).toSource()).toContain('  parent = undefined;\n  children = [];');
     const pkg = catalog.packageClass();
     expect(pkg.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpComponent', 'children']]);
-    expect(new M2TypescriptClass().init().create(pkg).toSource()).toContain('  override children: UcpComponent[] = [];');
-    expect(new M2ES2020Class().init().create(pkg).toSource()).toContain('  children = [];');
+    const ts = new M2TypescriptClass().init().create(pkg).toSource();
+    expect(ts).toContain('  override get children(): UcpComponent[] {');
+    expect(ts).not.toContain('  override children: UcpComponent[] = [];'); // the getter IS the end: no second, field member
+    const es = new M2ES2020Class().init().create(pkg).toSource();
+    expect(es).toContain('  get children() {');
+    expect(es).not.toContain('  children = [];');
+    pkg.methods = pkg.methods.filter((m) => m.name !== 'children'); // the seed: drop the accessor
+    expect(new M2TypescriptClass().init().create(pkg).toSource()).toContain('  override children: UcpComponent[] = [];'); // the end is a field again
   });
 
   it('is failable: a seeded 1..n end renders as many and required', () => {

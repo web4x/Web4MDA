@@ -1,14 +1,22 @@
 import { Interface } from './Interface.js';
 
 /**
- * Tree — the fundamental tree node (Tron: "container extends tree extends interface"): a node knows its
- * parent — at most one (`parent`, multiplicity 0..1). What a node CONTAINS is the Container's business:
- * `Container<T> extends Tree` adds typed `children`. A Thinglish interface.
+ * Tree — the TreeNode (Tron, 2026-09-30: "Tree is a TreeNode … parent: Tree and children: Tree[] as default types"):
+ * a node knows its parent — at most one (`parent`, 0..1) — and its `children` of kind C (0..n, C = Tree by default).
+ * A tree IS a container: the former `Container<T>` retired into Tree's child type parameter C. A LEAF (a File) is a
+ * tree whose children are always empty. A Thinglish interface (spec/thinglish.md convention 5: `typeParameters`).
  */
-export abstract class Tree extends Interface {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the ONE self-referential bound: `C extends Tree = Tree` is a circular default (TS2716)
+export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {
   constructor() {
     super();
   }
 
+  static get typeParameters(): string[] {
+    return ['C'];
+  }
+
   abstract get parent(): Tree | undefined;
+
+  abstract get children(): C[];
 }

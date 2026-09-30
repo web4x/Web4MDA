@@ -75,9 +75,9 @@ export class M2ES2020Class extends UcpComponent {
     lines.push(...this.typeAliasLines(c));
     lines.push(this.classHeader(c));
     for (const a of c.attributes) lines.push(this.attributeLine(a));
-    if (!c.isInterface) for (const r of this.ends(c)) lines.push(...this.relationshipFieldLines(this.end(r)));
+    if (!c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipFieldLines(this.end(r)));
     lines.push(...this.constructorLines(c));
-    if (c.isInterface) for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    if (c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods.filter((m) => this.renders(m))) {
       lines.push('');
       lines.push(...this.methodLines(m, c));
@@ -109,6 +109,10 @@ export class M2ES2020Class extends UcpComponent {
 
   ends(c) {
     return c.relationships.filter((r) => r.kind === 'contains' || r.kind === 'containedBy');
+  }
+
+  fieldEnds(c) {
+    return this.ends(c).filter((r) => !c.methods.some((m) => m.name === r.name));
   }
 
   end(r) {
@@ -155,7 +159,8 @@ export class M2ES2020Class extends UcpComponent {
 
   templateLines(c) {
     const lines = [];
-    if (c.typeParameters.length > 0) {
+    if (c.typeParameters.length > 0 && !c.methods.some((m) => m.name === 'typeParameters')) {
+      // a class that declares its OWN typeParameters getter (an override the superclass spelling cannot reveal) is not synthesized
       const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` → `M`
       const genericSuper = c.superclass.includes('<'); // only a generic superclass declares typeParameters already
       lines.push('', `  static ${genericSuper ? this.overrideKeyword(c) : ''}get typeParameters()${this.typeParametersReturnType()} {`, `    return [${bare.map((t) => `'${t}'`).join(', ')}];`, '  }');

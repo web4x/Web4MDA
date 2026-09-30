@@ -64,15 +64,15 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const catalog = new M1Catalog().init();
     expect([js.extensionOf(catalog.displayableClass()), js.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.js', 'class.js']);
     expect([ts.extensionOf(catalog.displayableClass()), ts.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.ts', 'class.ts']);
-    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder']);
+    expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Displayable', 'Component', 'View', 'File', 'Folder']); // Container retired into Tree (2026-09-30)
   });
 
   it('EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {
     const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived, never a hand list (gating canon)
-    expect(interfaces.length).toBeGreaterThanOrEqual(8);
+    expect(interfaces.length).toBeGreaterThanOrEqual(7);
     for (const name of interfaces) {
       const src = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8');
-      expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<T>)? extends (Interface|Tree|Unit|File|Container<\\w+>)( implements [\\w<>, ]+)? \\{$`, 'm'));
+      expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<C extends Tree<any> = Tree<any>>)? extends (Interface|Tree|Unit|File)( implements [\\w<>, ]+)? \\{$`, 'm'));
       expect(src, name).not.toMatch(/^export interface/m);
     }
     expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
@@ -150,36 +150,34 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect(() => execFileSync('node_modules/.bin/tsc', ['-p', `${gen.dir}/tsconfig.json`], { stdio: 'pipe' })).not.toThrow();
   });
 
-  it('convention 5 — templates: typeParameters on the template, typeArguments on the binder, in both dialects, at runtime', async () => {
-    const containerJs = readFileSync(gen.js('Container'), 'utf8');
-    expect(containerJs).toContain('export class Container extends Tree {');
-    expect(containerJs).toContain("  static get typeParameters() {\n    return ['T'];\n  }");
+  it('convention 5 — templates: typeParameters on the template (Tree<C>), typeArguments on the binder (Package), in both dialects, at runtime', async () => {
+    const treeJs = readFileSync(gen.js('Tree'), 'utf8');
+    expect(treeJs).toContain('export class Tree extends Interface {');
+    expect(treeJs).toContain("  static get typeParameters() {\n    return ['C'];\n  }");
     const folderJs = readFileSync(gen.js('Folder'), 'utf8');
     expect(folderJs).toContain('export class Folder extends File {');
-    expect(folderJs).toContain('  static get typeArguments() {\n    return { Container: [File] };\n  }');
+    expect(folderJs).not.toContain('typeArguments'); // Folder binds nothing: it narrows the leaf's children, no template left to bind
     expect(folderJs).toContain("import { File } from './File.interface.js';");
     expect(readFileSync(gen.js('Component'), 'utf8')).toContain('export class Component extends Tree {');
-    const containerTs = readFileSync(gen.ts('Container'), 'utf8');
-    expect(containerTs).toContain('export abstract class Container<T> extends Tree {');
-    expect(containerTs).toContain("  static get typeParameters(): string[] {\n    return ['T'];\n  }");
-    expect(containerTs).toContain('  abstract get children(): T[];');
+    expect(readFileSync(gen.js('File'), 'utf8')).toContain('export class File extends Tree {');
+    const treeTs = readFileSync(gen.ts('Tree'), 'utf8');
+    expect(treeTs).toContain('export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {');
+    expect(treeTs).toContain("  static get typeParameters(): string[] {\n    return ['C'];\n  }");
+    expect(treeTs).toContain('  abstract get children(): C[];');
     const folderTs = readFileSync(gen.ts('Folder'), 'utf8');
-    expect(folderTs).toContain('export abstract class Folder extends File implements Container<File> {');
-    expect(folderTs).toContain('  static override get typeArguments(): Record<string, Array<abstract new () => object>> {\n    return { Container: [File] };\n  }');
+    expect(folderTs).toContain('export abstract class Folder extends File {');
+    expect(folderTs).toContain('  abstract override get children(): File[];');
     expect(readFileSync(gen.ts('Component'), 'utf8')).toContain('export abstract class Component extends Tree {');
-    expect(readFileSync(gen.ts('Package'), 'utf8')).toContain('  override children: UcpComponent[] = [];');
-    const { Container } = await gen.load('Container');
+    expect(readFileSync(gen.ts('Package'), 'utf8')).toContain('  override get children(): UcpComponent[] {');
+    const { Tree } = await gen.load('Tree');
     const { Component } = await gen.load('Component');
     const { Package } = await gen.load('Package');
-    const { UcpComponent } = await gen.load('UcpComponent');
-    const { Unit } = await gen.load('Unit');
-    expect((Container as { typeParameters: string[] }).typeParameters).toEqual(['T']);
+    expect((Tree as { typeParameters: string[] }).typeParameters).toEqual(['C']);
     const { Folder } = await gen.load('Folder');
-    const { File } = await gen.load('File');
     expect((Component as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({});
-    expect((Folder as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ Container: [File] });
+    expect((Folder as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({});
     const { PackageModel } = await gen.load('PackageModel');
-    expect((Package as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ UcpComponent: [PackageModel], Container: [UcpComponent] });
+    expect((Package as { typeArguments: Record<string, unknown[]> }).typeArguments).toEqual({ UcpComponent: [PackageModel] });
   });
 
   it('ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them', () => {

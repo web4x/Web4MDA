@@ -1,7 +1,10 @@
+import { File } from './File.js';
 import { Model } from './Model.js';
 import type { Init } from './Model.js';
 import { Interface } from './Interface.js';
 import { Mof } from './Mof.js';
+import { Tree } from './Tree.js';
+import { TypedModel } from './TypedModel.js';
 import { Unit } from './Unit.js';
 
 /**
@@ -13,25 +16,26 @@ import { Unit } from './Unit.js';
  * model (typed `Init<M>`), asks the MOF model of this class (`Mof.of`, initialized after the class code loaded)
  * for the correct model class — the chain's `UcpUnit`/`UcpComponent` binding — builds it, inits it, assigns it.
  * A subclass declares `extends UcpComponent<XModel>` + `typeArguments { UcpComponent: [XModel] }` and nothing else.
+ *
+ * spec/ucp.md (Tron, 2026-09-30: "a file is not a unit. So it is UcpUnit extends File"): a UcpUnit is a FILE that is
+ * also a Unit — a tree LEAF with a `parent` (0..1) and a derived `path`; its `children` are always empty, by value.
  */
-export abstract class UcpUnit<M extends Model = Model> implements Unit {
+export abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected model: Partial<M> = {};
   private initialized = false;
+  parent: Tree | undefined = undefined;
 
-  constructor() {}
+  constructor() {
+    super();
+  }
 
-  static get implements(): Array<typeof Interface> {
+  static override get implements(): Array<typeof Interface> {
     return [Unit];
   }
 
   /** The template: `M` — the class of this unit's model. */
-  static get typeParameters(): string[] {
+  static override get typeParameters(): string[] {
     return ['M'];
-  }
-
-  /** A root binds nothing: declared so that every descendant's binding is an `override` (the generator's rule). */
-  static get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return {};
   }
 
   /** The MOF model of this class — initialized by the framework after the class code loaded (R5). */
@@ -70,6 +74,27 @@ export abstract class UcpUnit<M extends Model = Model> implements Unit {
   /** A unit with a model: its identity is its model's. Empty until init(). */
   get uuid(): string {
     return this.model.uuid ?? '';
+  }
+
+  /** A leaf: no children, ever — a FRESH empty array each time, so nothing pushed into it is ever held (by value). */
+  get children(): Tree[] {
+    return [];
+  }
+
+  get name(): string {
+    const name = this.model instanceof TypedModel ? this.model.name : '';
+    return name === '' ? this.constructor.name : name;
+  }
+
+  /** Root → self: every unit above this one and this one, found by walking `parent` — never stored (spec/eamd-ucp.md rule 1). */
+  get breadcrumb(): UcpUnit[] {
+    const above = this.parent instanceof UcpUnit ? this.parent.breadcrumb : [];
+    return [...above, this];
+  }
+
+  /** Where this unit is: its breadcrumb's names joined by `/` — derived, so re-parenting moves every descendant. */
+  get path(): string {
+    return this.breadcrumb.map((f) => f.name).join('/');
   }
 
   /** The unit as data: the model, read-only — what an object diagram or a store sees of this thing. */

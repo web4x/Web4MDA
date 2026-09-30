@@ -8,7 +8,7 @@ import { Generated } from './Generated.js';
 
 /**
  * The M0 sample gate (oopTester): Web4MDA.sample() builds a DefaultFolder with a readme.md DefaultFile in its children
- * (a file, like any subfolder would be — a Folder is a Container<File>), rendered by M1Sample
+ * (a file, like any subfolder would be — a Folder narrows a Tree's children to Files), rendered by M1Sample
  * into the Package src/puml/Web4MDA-sample.puml (EAMD.ucp layout). Model/render-derived, source-independent; each arm failable.
  */
 describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model', () => {
@@ -41,7 +41,7 @@ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile i
 
   it('is failable: a sample folder with the readme.md child dropped renders WITHOUT it (seed -> RED)', () => {
     const folder = new Web4MDA().init().sample();
-    folder.children = []; // seed: remove the readme.md DefaultFile from the folder
+    folder.children.splice(0); // seed: remove the readme.md DefaultFile from the folder (children is the held array, read through its getter)
     const seeded = new M1Sample().init();
     (seeded as unknown as { root: DefaultFolder }).root = folder;
     const without = seeded.toSource();

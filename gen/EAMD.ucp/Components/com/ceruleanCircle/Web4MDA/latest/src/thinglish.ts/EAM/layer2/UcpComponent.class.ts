@@ -1,19 +1,15 @@
 import { ClassModel } from '../layer3/ClassModel.class.js';
 import { Component } from '../layer3/Component.interface.js';
 import { Displayable } from '../layer3/Displayable.interface.js';
-import { File } from '../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.js';
 import { Folder } from '../layer3/Folder.interface.js';
 import { Interface } from './Interface.class.js';
 import { ItemModel } from '../layer3/ItemModel.class.js';
 import { Mof } from './Mof.class.js';
 import { Model } from '../layer3/Model.class.js';
-import { Tree } from '../layer3/Tree.interface.js';
-import { TypedModel } from '../layer3/TypedModel.class.js';
 import { UcpUnit } from './UcpUnit.class.js';
 
 export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implements Displayable, Component, Folder {
-  parent: Tree | undefined = undefined;
-  children: File[] = [];
+  protected heldUnits: UcpUnit[] = [];
   constructor() {
     super();
   }
@@ -26,17 +22,8 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return ['M'];
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return { Container: [File] };
-  }
-
   get type(): ClassModel | undefined {
     return Mof.of(this.constructor).classModel;
-  }
-
-  get name(): string {
-    const name = this.model instanceof TypedModel ? this.model.name : '';
-    return name === '' ? this.constructor.name : name;
   }
 
   get displayName(): string {
@@ -56,18 +43,14 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return this.display('description');
   }
 
-  get breadcrumb(): UcpComponent[] {
-    const above = this.parent instanceof UcpComponent ? this.parent.breadcrumb : [];
-    return [...above, this];
+  override get children(): UcpUnit[] {
+    return this.heldUnits;
   }
 
-  get path(): string {
-    return this.breadcrumb.map((f) => f.name).join('/');
-  }
-
-  add(child: File): this {
-    if (child instanceof UcpComponent) child.parent = this;
-    this.children.push(child);
+  add(child: UcpUnit): this {
+    if (!(child instanceof UcpUnit)) throw new Error(`${this.name}: a UcpComponent holds UcpUnits only — ${String(child)} is not one`);
+    child.parent = this;
+    this.heldUnits.push(child);
     return this;
   }
 

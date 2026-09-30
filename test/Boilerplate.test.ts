@@ -3,7 +3,6 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { Component } from '../src/Component.js';
-import { Container } from '../src/Container.js';
 import { DefaultFile } from '../src/DefaultFile.js';
 import { DefaultFolder } from '../src/DefaultFolder.js';
 import { Displayable } from '../src/Displayable.js';
@@ -121,8 +120,8 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     }
     expect(DefaultFile.implements).toEqual([File]);
     expect(DefaultFile.mof.implements).toEqual([Unit, Displayable, Component, Folder, File]);
-    expect(Package.mof.implements).toEqual([Unit, Displayable, Component, Folder, Container]);
-    expect(Package.mof.typeArguments).toEqual({ Container: [UcpComponent], UcpComponent: [PackageModel] });
+    expect(Package.mof.implements).toEqual([Unit, Displayable, Component, Folder]); // Container retired into Tree (2026-09-30)
+    expect(Package.mof.typeArguments).toEqual({ UcpComponent: [PackageModel] });
     class Seeded extends UcpComponent<FileModel> {
       constructor() {
         super();

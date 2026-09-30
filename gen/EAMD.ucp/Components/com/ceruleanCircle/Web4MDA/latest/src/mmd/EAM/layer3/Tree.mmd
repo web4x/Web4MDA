@@ -1,7 +1,8 @@
 classDiagram
   %% Tree — M1 interface 9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6
-  class Tree {
+  class Tree~C~ {
     <<interface>>
     +Tree parent
+    +List~C~ children
   }
   Interface <|-- Tree

@@ -18,15 +18,16 @@ describe('M2ES2020Class', () => {
     const sources = m1s.map((c) => c.toSource());
     const web4mda = m1s.find((c) => c.name === 'Web4MDA')?.toSource() ?? '';
     const ucp = m1s.find((c) => c.name === 'UcpUnit')?.toSource() ?? '';
+    const model = m1s.find((c) => c.name === 'Model')?.toSource() ?? ''; // by NAME: a list index shifts when a class retires (Container, 2026-09-30)
     expect(sources[0]).toContain('export class Interface {\n  constructor() {}\n');
     expect(sources[0]).toContain('  static get implements() {\n    return [];\n  }');
-    expect(sources[4]).toContain("import { Unit } from './Unit.js';\n\nexport class Model extends Unit {\n  constructor() {\n    super();\n  }");
-    expect(sources[4]).not.toContain('export type');
-    expect(sources[4]).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
-    expect(sources[4]).not.toContain(' as Json');
+    expect(model).toContain("import { Unit } from './Unit.js';\n\nexport class Model extends Unit {\n  constructor() {\n    super();\n  }");
+    expect(model).not.toContain('export type');
+    expect(model).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
+    expect(model).not.toContain(' as Json');
     expect(ucp).toContain('  model = {};');
     expect(ucp).toContain('  init(json) {');
-    expect(ucp).toContain('export class UcpUnit {');
+    expect(ucp).toContain('export class UcpUnit extends File {'); // UcpUnit extends File (Tron 2026-09-30)
     expect(ucp).toContain("import { Unit } from './Unit.js';");
     expect(ucp).toContain('  static get implements() {\n    return [Unit];\n  }');
     const component = m1s.find((c) => c.name === 'UcpComponent')?.toSource() ?? '';

@@ -1,7 +1,8 @@
 @startuml
 ' Package — M1 class 08fc43c4-9149-4351-a281-b95aa5fbf31b
-class Package extends UcpComponent implements Container {
+class Package extends UcpComponent {
   +constructor()
   +children: UcpComponent [0..n]
+  +children: UcpComponent[]
 }
 @enduml

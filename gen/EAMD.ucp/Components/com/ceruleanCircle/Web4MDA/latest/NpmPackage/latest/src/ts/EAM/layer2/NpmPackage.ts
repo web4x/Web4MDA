@@ -1,16 +1,19 @@
 import { NodeShell } from '../../../../../../src/ts/EAM/layer2/NodeShell.js';
 import { NpmDependency } from '../../../../../../NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.js';
-import { NpmPackageModel } from '../layer3/NpmPackageModel.js';
+import { NpmPackageModel } from '../../../../../latest/src/ts/EAM/layer3/NpmPackageModel.js';
 import { UcpComponent } from '../../../../../../src/ts/EAM/layer2/UcpComponent.js';
 
 export class NpmPackage extends UcpComponent<NpmPackageModel> {
-  override children: NpmDependency[] = [];
   constructor() {
     super();
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [NpmPackageModel] };
+  }
+
+  override get children(): NpmDependency[] {
+    return this.heldUnits.filter((c) => c instanceof NpmDependency);
   }
 
   get dependencies(): NpmDependency[] {
@@ -79,13 +82,14 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
       isPrivate: true,
       moduleType: 'module',
     });
-    pkg.children.push(
+    for (const dependency of [
       NpmPackage.dependency('4a3c1f90-2b57-4e8a-9d31-6c0f2b8e5a17', '@types/node', '^26.5.1'),
       NpmPackage.dependency('0eaa0f07-a0b9-4804-abaf-6a19eced8537', 'esbuild', '^0.28.2'),
       NpmPackage.dependency('7d2e8b41-9c05-4f63-8a27-1e5b3d9c6f02', 'tsx', '^4.23.13'),
       NpmPackage.dependency('e1f5a63c-4d82-4b09-95ae-2c7b8f0d31a6', 'typescript', '^7.0.2'),
       NpmPackage.dependency('3c9b7e05-8f21-4a6d-b4e3-7d0a1c5f9b28', 'vitest', '^5.0.0'),
-    );
+    ])
+      pkg.add(dependency);
     return pkg;
   }
 

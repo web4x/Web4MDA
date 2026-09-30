@@ -36,7 +36,7 @@ export class M2MermaidClass extends M2ES2020Class {
 
   /** `<<interface>>` stereotype, no constructor. */
   protected interfaceSource(c: ClassModel): string {
-    const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.join(', ')}~`} {`, '    <<interface>>'];
+    const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`, '    <<interface>>'];
     for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods) lines.push(...this.methodLines(m, c));
     lines.push('  }');

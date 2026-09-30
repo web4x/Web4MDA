@@ -1,6 +1,6 @@
-import { Unit } from '../../../../../../src/js/EAM/layer3/Unit.js';
+import { Tree } from '../../../../../../src/js/EAM/layer3/Tree.js';
 
-export class File extends Unit {
+export class File extends Tree {
   constructor() {
     super();
   }

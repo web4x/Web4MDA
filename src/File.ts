@@ -1,11 +1,12 @@
-import { Unit } from './Unit.js';
+import { Tree } from './Tree.js';
 
 /**
- * File — "in linux everything is a file, and files implement Unit" (Tron): the contract of a file — a Unit (uuid)
- * with a `path`. Later (MimeType-class-first law) a File owns its binary, parser and MimeType. A Thinglish interface;
- * DefaultFile is its default component, and every UcpComponent is a File through Folder.
+ * File — a tree LEAF (Tron, 2026-09-30: "files are tree leaves with no children … a file is not a unit"): a Tree
+ * whose `children` are always empty — by VALUE, not by type, so a Folder can narrow them — with a derived `path`.
+ * NOT a Unit: a raw file (what a Node.js fs file is) has no uuid. `UcpUnit extends File implements Unit` is the file
+ * that is ALSO a unit. Later (MimeType-class-first law) a File owns its binary, parser and MimeType. A Thinglish interface.
  */
-export abstract class File extends Unit {
+export abstract class File extends Tree {
   constructor() {
     super();
   }

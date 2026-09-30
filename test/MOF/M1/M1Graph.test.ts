@@ -30,22 +30,23 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
   });
 
-  it('ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces', () => {
-    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'Interface', 'Mof', 'UcpUnit']);
+  it('ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 7 interfaces', () => {
+    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'Interface', 'Mof']); // UcpUnit is no longer a root: it extends File
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
-    expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual(['Container<File>']);
+    expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual([]);
+    expect(graph.classes.find((c) => c.name === 'UcpUnit')?.superclass).toBe('File');
     expect(graph.classes.find((c) => c.name === 'Folder')?.superclass).toBe('File');
-    expect(graph.classes.find((c) => c.name === 'File')?.superclass).toBe('Unit');
+    expect(graph.classes.find((c) => c.name === 'File')?.superclass).toBe('Tree'); // a File is NOT a Unit (Tron 2026-09-30)
     expect(graph.classes.find((c) => c.name === 'DefaultFile')?.superclass).toBe('UcpComponent<FileModel>');
     expect(graph.classes.find((c) => c.name === 'UcpComponent')?.interfaces).toEqual(['Displayable', 'Component', 'Folder']);
     expect(graph.classes.find((c) => c.name === 'Component')?.superclass).toBe('Tree');
-    expect(graph.classes.find((c) => c.name === 'Package')?.interfaces).toEqual(['Container<UcpComponent>']);
+    expect(graph.classes.find((c) => c.name === 'Package')?.interfaces).toEqual([]);
     expect(graph.classes.find((c) => c.name === 'Model')?.superclass).toBe('Unit');
 
-    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Container', 'Displayable', 'File', 'Folder', 'Tree', 'Unit', 'View']);
+    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Tree', 'Unit', 'View']);
     expect(graph.classes.find((c) => c.name === 'Model')?.isInterface).toBe(false);
     expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Interface');
-    expect(graph.classes.find((c) => c.name === 'Container')?.superclass).toBe('Tree');
+    expect(graph.classes.find((c) => c.name === 'Container')).toBeUndefined(); // retired into Tree
   });
 
   it('the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)', () => {
@@ -59,11 +60,13 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   it('the PlantUML carries every node with its kind and generics, and every edge', () => {
     expect(puml).toMatch(/^@startuml\n/);
     expect(puml).toContain('generated top-down, never from source');
-    expect(puml).toContain('interface Container<T>');
+    expect(puml).toContain('interface Tree<C');
+    expect(puml).not.toContain('Container');
     expect(puml).toContain('abstract class UcpComponent');
     expect(puml).toContain('class Web4MDA\n');
     expect(puml).toContain('Unit <|-- Model');
-    expect(puml).toContain('Tree <|-- Container');
+    expect(puml).toContain('Tree <|-- File');
+    expect(puml).toContain('File <|-- UcpUnit');
     expect(puml).toContain('Interface <|-- Tree');
     expect(puml).toContain('Displayable <|.. UcpComponent');
     for (const c of graph.classes) expect(puml, c.name).toMatch(new RegExp(`^(interface|abstract class|class) ${c.name}(<[\\w, ]+>)?$`, 'm'));

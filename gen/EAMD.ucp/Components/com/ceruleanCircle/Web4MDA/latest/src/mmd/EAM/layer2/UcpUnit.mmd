@@ -5,14 +5,20 @@ classDiagram
     #Partial~M~ model
     -initialized
     +constructor()
-    +typeArguments$ Record<string, Array<abstract new () => object>>
+    +Tree parent
+    +typeParameters$ string[]
     +mof$ Mof
     +start(argv, entry)$ boolean
     +init(json) this
     +isInitialized boolean
     +uuid string
+    +children Tree[]
+    +name string
+    +breadcrumb UcpUnit[]
+    +path string
     +unit Partial<M>
     #defaults() Init<M>
     -build(json) Partial<M>
   }
+  File <|-- UcpUnit
   Unit <|.. UcpUnit

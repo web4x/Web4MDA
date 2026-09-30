@@ -19,7 +19,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   parseDeclaration(source: string): ClassModel {
-    const m = /^export (abstract )?class (\w+)(?:<([\w, =]+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
+    const m = /^export (abstract )?class (\w+)(?:<((?:[\w, =]|<[\w, ]*>)+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
     if (m === null) {
       return new ClassModel().init({
         name: '',
@@ -107,7 +107,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
-    return ['', `  abstract get ${end.name}(): ${this.endType(end)};`];
+    return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${this.endType(end)};`];
   }
 
   protected override bodyLine(line: string): string {

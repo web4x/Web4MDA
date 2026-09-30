@@ -1,10 +1,9 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 67 modelled classes, 86 edges
+title Web4MDA-graph: 66 modelled classes, 84 edges
 class AttributeModel
 class ClassModel
 interface Component
-interface Container<T>
 class DefaultFile
 class DefaultFolder
 class Defaults
@@ -58,7 +57,7 @@ class PlantUmlServerModel
 class RadicalOopGate
 class RadicalOopGateModel
 class RelationshipModel
-interface Tree
+interface Tree<C>
 class TypeAliasModel
 abstract class TypedModel
 abstract class UcpComponent<M>
@@ -71,16 +70,14 @@ class Web4MDAModel
 ItemModel <|-- AttributeModel
 ItemModel <|-- ClassModel
 Tree <|-- Component
-Tree <|-- Container
 UcpComponent <|-- DefaultFile : <FileModel>
 File <|.. DefaultFile
 UcpComponent <|-- DefaultFolder : <FileModel>
 Folder <|.. DefaultFolder
 Interface <|-- Displayable
-Unit <|-- File
+Tree <|-- File
 ItemModel <|-- FileModel
 File <|-- Folder
-Container <|.. Folder : <File>
 ItemModel <|-- ImportModel
 TypedModel <|-- ItemModel
 UcpComponent <|-- M1Class : <ClassModel>
@@ -133,7 +130,6 @@ ItemModel <|-- NpmPackageModel
 UcpComponent <|-- OoshUnit : <OoshUnitModel>
 ItemModel <|-- OoshUnitModel
 UcpComponent <|-- Package : <PackageModel>
-Container <|.. Package : <UcpComponent>
 ItemModel <|-- PackageModel
 ItemModel <|-- ParameterModel
 UcpComponent <|-- PlantUmlServer : <PlantUmlServerModel>
@@ -148,6 +144,7 @@ UcpUnit <|-- UcpComponent : <M>
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent
 Folder <|.. UcpComponent
+File <|-- UcpUnit
 Unit <|.. UcpUnit
 Interface <|-- Unit
 Namespace <|-- Version

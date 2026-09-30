@@ -1,24 +1,26 @@
+import { File } from '../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.js';
 import { Model } from '../layer3/Model.class.js';
 import type { Init } from '../layer3/Model.class.js';
 import { Interface } from './Interface.class.js';
 import { Mof } from './Mof.class.js';
+import { Tree } from '../layer3/Tree.interface.js';
+import { TypedModel } from '../layer3/TypedModel.class.js';
 import { Unit } from '../layer3/Unit.interface.js';
 
-export abstract class UcpUnit<M extends Model = Model> implements Unit {
+export abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected model: Partial<M> = {};
   private initialized = false;
-  constructor() {}
+  parent: Tree | undefined = undefined;
+  constructor() {
+    super();
+  }
 
-  static get implements(): Array<typeof Interface> {
+  static override get implements(): Array<typeof Interface> {
     return [Unit];
   }
 
-  static get typeParameters(): string[] {
+  static override get typeParameters(): string[] {
     return ['M'];
-  }
-
-  static get typeArguments(): Record<string, Array<abstract new () => object>> {
-    return {};
   }
 
   static get mof(): Mof {
@@ -45,6 +47,24 @@ export abstract class UcpUnit<M extends Model = Model> implements Unit {
 
   get uuid(): string {
     return this.model.uuid ?? '';
+  }
+
+  get children(): Tree[] {
+    return [];
+  }
+
+  get name(): string {
+    const name = this.model instanceof TypedModel ? this.model.name : '';
+    return name === '' ? this.constructor.name : name;
+  }
+
+  get breadcrumb(): UcpUnit[] {
+    const above = this.parent instanceof UcpUnit ? this.parent.breadcrumb : [];
+    return [...above, this];
+  }
+
+  get path(): string {
+    return this.breadcrumb.map((f) => f.name).join('/');
   }
 
   get unit(): Partial<M> {

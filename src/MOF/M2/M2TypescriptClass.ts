@@ -28,7 +28,7 @@ export class M2TypescriptClass extends M2ES2020Class {
    * Header only; bodies are the store's business. Returns an empty ClassModel (name '') when there is none.
    */
   parseDeclaration(source: string): ClassModel {
-    const m = /^export (abstract )?class (\w+)(?:<([\w, =]+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
+    const m = /^export (abstract )?class (\w+)(?:<((?:[\w, =]|<[\w, ]*>)+)>)?(?: extends ([\w<>, ]+?))?(?: implements ([\w<>, ]+))? \{$/m.exec(source);
     if (m === null) {
       return new ClassModel().init({
         name: '',
@@ -123,7 +123,7 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   /** In an interface: `abstract get parent(): Tree | undefined;`. */
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
-    return ['', `  abstract get ${end.name}(): ${this.endType(end)};`];
+    return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${this.endType(end)};`];
   }
 
   /** TypeScript keeps a body line as written — type assertions included. */

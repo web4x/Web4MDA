@@ -1,6 +1,6 @@
 @startuml
 ' File — M1 interface 7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f
-interface File extends Unit {
+interface File extends Tree {
   +{abstract} path: string
 }
 @enduml

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { Component } from '../src/Component.js';
-import { Container } from '../src/Container.js';
 import { Displayable } from '../src/Displayable.js';
 import { Interface } from '../src/Interface.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
@@ -38,12 +37,13 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
   it('C: a component is a TREE NODE, a unit — and a FOLDER (Tron, design A): Component extends Tree; UcpComponent implements Folder, holding its unit class + model files', () => {
     expect(Object.getPrototypeOf(Component)).toBe(Tree);
     expect(Component.typeArguments).toEqual({}); // inherited from the Interface root: no binding of its own
-    expect(Container.typeParameters).toEqual(['T']);
+    expect(Tree.typeParameters).toEqual(['C']); // Container<T> retired: a tree IS a container of C (Tron 2026-09-30)
     expect(UcpComponent.implements).toEqual([Displayable, Component, Folder]); // own additions (declarative, R4)
     expect(UcpComponent.mof.implements).toEqual([Unit, Displayable, Component, Folder]); // the framework's union
-    expect(UcpComponent.typeArguments).toEqual({ Container: [File] });
-    expect(UcpComponent.mof.typeArguments).toEqual({ Container: [File] });
+    expect(UcpComponent.typeArguments).toEqual({});
+    expect(UcpComponent.mof.typeArguments).toEqual({});
     expect(Object.getPrototypeOf(UcpComponent)).toBe(UcpUnit);
+    expect(Object.getPrototypeOf(UcpUnit)).toBe(File); // "UcpUnit extends File" (Tron 2026-09-30)
     expect(UcpUnit.implements).toEqual([Unit]);
     const mda = new Web4MDA();
     expect(mda.uuid).toBe('');
@@ -54,16 +54,16 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(mda.path).toBe(mda.name); // derived: a root's path is its own name (eamd-ucp rule 1)
   });
 
-  it('C: the tree: Container<T> extends Tree extends Interface; Folder extends File extends Unit; a component has a parent (its Package) — the Package holds it', () => {
-    expect(Object.getPrototypeOf(Container)).toBe(Tree);
+  it('C: the tree: Tree extends Interface; File extends Tree; Folder extends File; a component has a parent (its Package) — the Package holds it', () => {
+    expect(Object.getPrototypeOf(File)).toBe(Tree);
     expect(Object.getPrototypeOf(Tree)).toBe(Interface);
     expect(UcpComponent.implements).not.toContain(Tree);
     const mda = new Web4MDA().init();
     expect(mda.parent).toBeUndefined();
     const pkg = new Package().init();
-    pkg.children.push(mda);
-    mda.parent = pkg;
+    pkg.add(mda);
     expect(mda.parent).toBe(pkg);
+    expect(pkg.children).toEqual([mda]);
     expect(Tree.typeArguments).toEqual({}); // inherited from the Interface root: no binding of its own
   });
 
@@ -75,20 +75,17 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     expect(p.init().name).toBe('Package');
   });
 
-  it('P: a package is the COMPONENT container — a component whose children are components (Container<UcpComponent>)', () => {
-    expect(Package.typeArguments).toEqual({ UcpComponent: [PackageModel], Container: [UcpComponent] });
+  it('P: a package is the COMPONENT container — a component whose children are components (it narrows children: UcpComponent[])', () => {
+    expect(Package.typeArguments).toEqual({ UcpComponent: [PackageModel] });
     const pkg = new Package().init();
     expect(pkg).toBeInstanceOf(UcpComponent);
     const a = new Web4MDA().init();
     const b = new PlantUmlServer().init();
     const inner = new Package().init();
-    pkg.children.push(a, inner, b);
+    pkg.add(a).add(inner).add(b);
     expect(pkg.children).toEqual([a, inner, b]);
-    const bound = Package.typeArguments['Container']?.[0];
-    expect(bound).toBe(UcpComponent);
-    expect(pkg.children.every((c) => bound !== undefined && c instanceof bound)).toBe(true);
-    expect(Package.implements).toEqual([Container]);
-    expect(Package.mof.implements).toEqual([Unit, Displayable, Component, Folder, Container]);
+    expect(pkg.children.every((c) => c instanceof UcpComponent)).toBe(true);
+    expect(Package.mof.implements).toEqual([Unit, Displayable, Component, Folder]);
     expect(a.children).toEqual([]);
   });
 

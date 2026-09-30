@@ -1,8 +1,8 @@
 @startuml
 ' NpmPackage — M1 class ed3f1811-a247-4ef9-b2fc-745a6cadd865
 class NpmPackage extends UcpComponent {
-  +children: NpmDependency[] = []
   +constructor()
+  +children: NpmDependency[]
   +dependencies: NpmDependency[]
   +seed: string[]
   +missingSeed(json: Record<string, unknown>): string[]

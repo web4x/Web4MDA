@@ -7,6 +7,7 @@ import { DefaultFolder } from '../src/DefaultFolder.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
 import { NpmPackage } from '../src/NpmPackage.js';
 import { UcpComponent } from '../src/UcpComponent.js';
+import { UcpUnit } from '../src/UcpUnit.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
 /** AC2 name scan: every catalogued model attribute whose NAME contains `path` (any case, anywhere — `filePath` too). */
@@ -170,14 +171,14 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     expect(new ReparentCheck().init().violations()).toEqual([]);
   });
 
-  it('AC2 re-parenting is failable against the REAL class: memoizing UcpComponent.prototype.path makes the check RED', () => {
-    const real = Object.getOwnPropertyDescriptor(UcpComponent.prototype, 'path');
+  it('AC2 re-parenting is failable against the REAL class: memoizing UcpUnit.prototype.path (where path lives since UcpUnit extends File) makes the check RED', () => {
+    const real = Object.getOwnPropertyDescriptor(UcpUnit.prototype, 'path');
     const get = real?.get;
-    if (real === undefined || get === undefined) throw new Error('fixture: UcpComponent.path getter');
+    if (real === undefined || get === undefined) throw new Error('fixture: UcpUnit.path getter');
     const memo = new WeakMap<object, string>();
-    Object.defineProperty(UcpComponent.prototype, 'path', {
+    Object.defineProperty(UcpUnit.prototype, 'path', {
       configurable: true,
-      get(this: UcpComponent): string {
+      get(this: UcpUnit): string {
         if (!memo.has(this)) memo.set(this, get.call(this) as string); // the seed: a path captured once and kept
         return memo.get(this) ?? '';
       },
@@ -186,7 +187,7 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     try {
       violations = new ReparentCheck().init().violations();
     } finally {
-      Object.defineProperty(UcpComponent.prototype, 'path', real);
+      Object.defineProperty(UcpUnit.prototype, 'path', real);
     }
     expect(violations).toEqual(['after b.path: a/b (want c/b)', 'after readme.path: a/b/readme.md (want c/b/readme.md)']);
     expect(new ReparentCheck().init().violations()).toEqual([]); // restored: the real class is green again

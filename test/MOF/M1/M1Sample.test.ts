@@ -15,7 +15,7 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
   const sample = new M1Sample().init().fromModel();
   const puml = sample.toSource();
 
-  it('Web4MDA.sample() creates a Folder with a readme.md File among its children (Container<File>); uuids minted once', () => {
+  it('Web4MDA.sample() creates a Folder with a readme.md File among its children (a Folder narrows children to Files); uuids minted once', () => {
     const folder = new Web4MDA().init().sample();
     expect(folder).toBeInstanceOf(DefaultFolder);
     expect(folder.path).toBe('sample');
@@ -26,7 +26,7 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
     expect(md?.path).toBe('sample/readme.md');
     expect([folder.uuid, md?.uuid]).toEqual(['5b1c2e0a-7d3f-4c8e-9a61-2f0b7c4d8e13', 'c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04']);
     expect(new Web4MDA().init().sample().uuid).toBe(folder.uuid);
-    expect(Folder.typeArguments).toEqual({ Container: [File] });
+    expect(Folder.typeArguments).toEqual({}); // Container retired into Tree: nothing left to bind
   });
 
   it('M1Sample walks the sample along the MODEL\'s containment ends: 2 units, 1 link named by the end', () => {

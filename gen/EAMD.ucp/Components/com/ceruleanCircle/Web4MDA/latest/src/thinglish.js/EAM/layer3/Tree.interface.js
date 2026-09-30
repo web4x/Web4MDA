@@ -5,7 +5,15 @@ export class Tree extends Interface {
     super();
   }
 
+  static get typeParameters() {
+    return ['C'];
+  }
+
   get parent() {
     throw new Error('Tree.parent: interface member');
+  }
+
+  get children() {
+    throw new Error('Tree.children: interface member');
   }
 }

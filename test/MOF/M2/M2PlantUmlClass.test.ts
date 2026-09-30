@@ -32,7 +32,7 @@ describe('M2PlantUmlClass', () => {
     expect(m2.create(catalog.typedModelClass()).toSource()).toContain('abstract class TypedModel extends Model {');
     const ucp = m2.create(catalog.ucpUnitClass()).toSource();
     expect(m2.create(catalog.ucpComponentClass()).toSource()).toContain('abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {');
-    expect(ucp).toContain('abstract class UcpUnit<M extends Model = Model> implements Unit {');
+    expect(ucp).toContain('abstract class UcpUnit<M extends Model = Model> extends File implements Unit {');
     expect(ucp).toContain('  #model: Partial<M> = {}');
     expect(ucp).toContain('  +init(json: Init<M> | M): this');
     expect(ucp).toContain('  +isInitialized: boolean');
