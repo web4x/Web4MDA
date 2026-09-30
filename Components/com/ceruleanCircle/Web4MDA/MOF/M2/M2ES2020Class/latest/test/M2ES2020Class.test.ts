@@ -19,8 +19,9 @@ describe('M2ES2020Class', () => {
     const web4mda = m1s.find((c) => c.name === 'Web4MDA')?.toSource() ?? '';
     const ucp = m1s.find((c) => c.name === 'UcpUnit')?.toSource() ?? '';
     const model = m1s.find((c) => c.name === 'Model')?.toSource() ?? ''; // by NAME: a list index shifts when a class retires (Container, 2026-09-30)
-    expect(sources[0]).toContain('export class Interface {\n  constructor() {}\n');
-    expect(sources[0]).toContain('  static get implements() {\n    return [];\n  }');
+    const iface = m1s.find((c) => c.name === 'Interface')?.toSource() ?? ''; // by NAME: classes() is derived from the tree (spec 12 rule 5), its order is not a spec
+    expect(iface).toContain('export class Interface {\n  constructor() {}\n');
+    expect(iface).toContain('  static get implements() {\n    return [];\n  }');
     expect(model).toContain("import { Unit } from './Unit.js';\n\nexport class Model extends Unit {\n  constructor() {\n    super();\n  }");
     expect(model).not.toContain('export type');
     expect(model).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');

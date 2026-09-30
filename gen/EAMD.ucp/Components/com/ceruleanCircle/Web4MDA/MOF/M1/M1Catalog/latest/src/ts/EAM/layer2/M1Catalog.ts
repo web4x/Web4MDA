@@ -219,13 +219,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return M1Catalog.definitions;
   }
 
-  /** The model of class `name` from its loaded `XDefinition` — a FRESH ClassModel per call, like every catalog answer. */
-  private defined(name: string): ClassModel {
-    const definition = M1Catalog.loaded.get(name);
-    if (definition === undefined) throw new Error(`M1Catalog: no model source '${name}Definition' was loaded`);
-    return definition.model;
-  }
-
   /** The catalogued class named `name` (a fresh ClassModel) — THROWS for an unknown name. */
   classNamed(name: string): ClassModel {
     const found = this.classes().find((c) => c.name === name);
@@ -233,85 +226,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return found;
   }
 
-  /** All existing M1 classes, in dependency order — each a PRETTIFIED typed JSON (spec/model-json.md AC5/AC6): the proto scenario units. */
+  /**
+   * All existing M1 classes — each a FRESH ClassModel from its loaded model source (spec 12 rule 5: derived from the component
+   * tree, never a hand list), in the tree's own order (NodeJSFolder lists by name). THROWS before `load()`.
+   */
   classes(): ClassModel[] {
-    M1Catalog.loaded; // rule 5: THROWS before load()
-    return [
-      this.defined('Interface'),
-      this.defined('Unit'),
-      this.defined('Tree'),
-      this.defined('Model'),
-      this.defined('TypedModel'),
-      this.defined('ItemModel'),
-      this.defined('Displayable'),
-      this.defined('Component'),
-      this.defined('View'),
-      this.defined('Defaults'),
-      this.defined('Mof'),
-      this.defined('UcpUnit'),
-      this.defined('File'),
-      this.defined('Folder'),
-      this.defined('UcpComponent'),
-      this.defined('AttributeModel'),
-      this.defined('ParameterModel'),
-      this.defined('ImportModel'),
-      this.defined('MethodModel'),
-      this.defined('RelationshipModel'),
-      this.defined('TypeAliasModel'),
-      this.defined('ClassModel'),
-      this.defined('FileModel'),
-      this.defined('DefaultFile'),
-      this.defined('DefaultFolder'),
-      this.defined('Process'),
-      this.defined('FileServerModel'),
-      this.defined('FileServer'),
-      this.defined('BrowserFile'),
-      this.defined('BrowserFolder'),
-      this.defined('NodeJSFile'),
-      this.defined('NodeJSFolder'),
-      this.defined('PackageModel'),
-      this.defined('Package'),
-      this.defined('NpmDependencyModel'),
-      this.defined('NpmDependency'),
-      this.defined('NpmPackageModel'),
-      this.defined('NpmPackage'),
-      this.defined('PlantUmlServerModel'),
-      this.defined('PlantUmlServer'),
-      this.defined('RadicalOopGateModel'),
-      this.defined('RadicalOopGate'),
-      this.defined('NodeShellModel'),
-      this.defined('NodeShell'),
-      this.defined('OoshUnitModel'),
-      this.defined('OoshUnit'),
-      this.defined('Namespace'),
-      this.defined('Version'),
-      this.defined('Web4MDAModel'),
-      this.defined('Web4MDA'),
-      this.defined('M3Element'),
-      this.defined('M3Attribute'),
-      this.defined('M3Method'),
-      this.defined('M3Relationship'),
-      this.defined('M3Class'),
-      this.defined('M1Class'),
-      this.defined('M1Graph'),
-      this.defined('M1Layout'),
-      this.defined('M1Sample'),
-      this.defined('M2AbstractAttribute'),
-      this.defined('M2AbstractClass'),
-      this.defined('M2AbstractCollection'),
-      this.defined('M2AbstractRelationship'),
-      this.defined('M2ES2020Attribute'),
-      this.defined('M2ES2020Class'),
-      this.defined('M2MermaidAttribute'),
-      this.defined('M2MermaidClass'),
-      this.defined('M2OoshClass'),
-      this.defined('M2PlantUmlAttribute'),
-      this.defined('M2PlantUmlClass'),
-      this.defined('M2ThinglishClass'),
-      this.defined('M2ThinglishTypescriptClass'),
-      this.defined('M2TypescriptAttribute'),
-      this.defined('M2TypescriptClass'),
-    ];
+    return [...M1Catalog.loaded.values()].map((definition) => definition.model);
   }
 
   abstractClasses(): ClassModel[] {

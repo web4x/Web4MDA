@@ -13,8 +13,8 @@ describe('M2AbstractClass', () => {
 
   it('creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent', () => {
     const m1s = new M2AbstractClass().init().createExisting(new M1Catalog().init());
-    expect(m1s.map((c) => c.name)).toEqual(['Interface', 'Unit', 'Tree', 'Model', 'TypedModel', 'ItemModel', 'Displayable', 'Component', 'View', 'UcpUnit', 'File', 'Folder', 'UcpComponent', 'Process', 'M3Element']); // Process: the layer-4 marker interface (spec 12 inc 3)
-    const source = m1s[0]?.toSource() ?? '';
+    expect(m1s.map((c) => c.name).sort()).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Interface', 'ItemModel', 'M3Element', 'Model', 'Process', 'Tree', 'TypedModel', 'UcpComponent', 'UcpUnit', 'Unit', 'View']); // a SET: classes() order is the tree's (spec 12 rule 5); // Process: the layer-4 marker interface (spec 12 inc 3)
+    const source = m1s.find((c) => c.name === 'Interface')?.toSource() ?? ''; // by NAME: classes() order is the tree's (spec 12 rule 5)
     expect(source).toContain('export abstract class Interface {\n  constructor() {}\n');
     expect(source).toContain('  static get implements(): Array<typeof Interface> {\n    return [];\n  }');
     expect(readFileSync(new Source().init().of('Interface'), 'utf8')).toContain(source.trimEnd());

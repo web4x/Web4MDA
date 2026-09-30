@@ -238,6 +238,25 @@ describe('M3Class', () => {
     expect(reproduced).toBeGreaterThan(20); // derived above; this guard only stops a vacuous pass
   });
 
+  it('spec 12 AC5 (inc 5b B2): for EVERY catalogued class of EVERY component (derived from the loaded catalog), the committed src equals the TypeScript its model source generates, modulo imports', () => {
+    const catalog = new M1Catalog().init();
+    const ts = new M2TypescriptClass().init();
+    const classes = catalog.classes();
+    expect(classes.length).toBeGreaterThan(60);
+    const drifted = classes.filter((c) => new Reproduced().init(ts.create(c).toSource()).toString() !== new Reproduced().init(readFileSync(new Source().init().of(c.name), 'utf8')).toString()).map((c) => c.name);
+    expect(drifted).toEqual([]);
+  });
+
+  it('spec 12 AC5 is failable: a HAND-EDIT seeded into a committed src (a copy — never the served tree) no longer equals its model\'s rendering (seed -> RED)', () => {
+    const entry = new M1Catalog().init().classNamed('FileServer');
+    const src = readFileSync(new Source().init().of('FileServer'), 'utf8');
+    const rendered = new Reproduced().init(new M2TypescriptClass().init().create(entry).toSource()).toString();
+    expect(rendered).toBe(new Reproduced().init(src).toString());
+    const handEdited = src.replace(/^(export class FileServer\b[^\n]*\n)/m, '$1  handEdit = 1;\n'); // the seed: a hand-written attribute in src
+    expect(handEdited).not.toBe(src);
+    expect(rendered).not.toBe(new Reproduced().init(handEdited).toString());
+  });
+
   it('the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED)', () => {
     const entry = new M1Catalog().init().classes().find((c) => c.name === 'M3Method');
     if (entry === undefined) throw new Error('fixture: no M3Method entry');

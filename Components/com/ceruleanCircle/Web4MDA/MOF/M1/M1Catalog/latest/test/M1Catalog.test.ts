@@ -11,6 +11,7 @@ import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServe
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
 import { Source } from '../../../../../latest/test/Source.js';
+import { Child } from '../../../../../latest/test/Child.js';
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
 class NormalizedSource {
@@ -394,4 +395,69 @@ describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the
     expect(catalogued).not.toEqual([...onDisk, 'M2Ghost'].sort()); // an uncatalogued src class WOULD break it
     expect(catalogued.slice(0, -1)).not.toEqual(onDisk); // a DROPPED catalog entry WOULD break it
   });
+});
+
+/**
+ * What M1Catalog may HOLD once the models are the components' own (spec 12 rules 4+5, inc 5b B2): no model data and no
+ * literal list. Judged over its SOURCE TEXT against the LOADED catalog (derived): exactly ONE `new ClassModel().init({`
+ * (its own placedModel — the placed unit cannot come from a model source it is the loader of), and no catalogued class
+ * name as a string literal (a hand list of names, a per-class entry method, a `defined('X')` slot — every spelling holds one).
+ */
+class CatalogHoldings {
+  private names: string[] = [];
+  constructor() {}
+  init(names: string[]): this {
+    this.names = names;
+    return this;
+  }
+  entryLiterals(text: string): number {
+    return [...text.matchAll(/new ClassModel\(\)\.init\(\{/g)].length;
+  }
+  /** Literal names in CODE: comments stripped, and the ONE sanctioned held model — placedModel()'s body, cut by its method boundary — excepted positionally. */
+  namedLiterals(text: string): string[] {
+    const start = text.indexOf('  placedModel(): ClassModel {\n');
+    const end = start < 0 ? -1 : text.indexOf('\n  }\n', start);
+    const code = (start < 0 || end < 0 ? text : text.slice(0, start) + text.slice(end + 4))
+      .split('\n')
+      .filter((l) => !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      .join('\n');
+    return this.names.filter((n) => new RegExp(`['"\`]${n}['"\`]`).test(code));
+  }
+}
+
+describe('M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; oopPO: the A claim "classNamed replaces the 74 entry methods" was false at A — 72 remained until B1)', () => {
+  const names = new M1Catalog().init().classes().map((c) => c.name);
+  const text = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
+
+  it('GREEN on the real source: ONE init literal (placedModel) and NO catalogued name as a literal — every per-class entry method is gone', () => {
+    expect(names.length).toBeGreaterThan(60);
+    const holdings = new CatalogHoldings().init(names);
+    expect(holdings.entryLiterals(text)).toBe(1);
+    expect(holdings.namedLiterals(text)).toEqual([]);
+    expect(text).not.toMatch(/^  \w+Class\(\): ClassModel \{$/m);
+  });
+
+  it('is failable: a seeded per-class entry method, a seeded literal name list and a seeded defined() slot are each SEEN (seed -> RED)', () => {
+    const holdings = new CatalogHoldings().init(names);
+    const entry = text.replace('  classes(): ClassModel[] {', "  fileServerClass(): ClassModel {\n    return new ClassModel().init({\n      name: 'FileServer',\n    });\n  }\n\n  classes(): ClassModel[] {");
+    expect(holdings.entryLiterals(entry)).toBe(2);
+    expect(holdings.namedLiterals(entry)).toEqual(['FileServer']);
+    const list = text.replace('  classes(): ClassModel[] {', "  order = ['Model', 'FileServer'];\n\n  classes(): ClassModel[] {");
+    expect(holdings.namedLiterals(list).sort()).toEqual(['FileServer', 'Model']);
+    const slot = text.replace('  classes(): ClassModel[] {', '  classes(): ClassModel[] {\n    this.defined(`UcpUnit`);');
+    expect(holdings.namedLiterals(slot)).toEqual(['UcpUnit']);
+    const outside = text.replace('  placedModel(): ClassModel {', "  extra = 'Folder';\n\n  placedModel(): ClassModel {"); // right beside the excepted body: still SEEN
+    expect(holdings.namedLiterals(outside)).toEqual(['Folder']);
+  });
+
+  it('rule 5: a process that NEVER loads gets classes() -> THROW (exit 1, the message); a loaded control exits 0 (through Child, the sanctioned spawner)', () => {
+    const url = pathToFileURL(new Source().init().of('M1Catalog')).href;
+    const run = (code: string) => Child.spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', `import { M1Catalog } from '${url}';\n${code}`], { encoding: 'utf8' });
+    const unloaded = run('new M1Catalog().init().classes();');
+    expect(unloaded.status).toBe(1);
+    expect(unloaded.stderr).toContain('M1Catalog: not loaded — await M1Catalog.load() once per process before classes() (spec 12 rule 5)');
+    const loaded = run('await M1Catalog.load();\nprocess.stdout.write(String(new M1Catalog().init().classes().length));');
+    expect(loaded.status).toBe(0);
+    expect(Number(loaded.stdout)).toBe(names.length);
+  }, 15000); // budget: two tsx child processes, 1.4 s measured alone; ~2.5x a full-load estimate
 });
