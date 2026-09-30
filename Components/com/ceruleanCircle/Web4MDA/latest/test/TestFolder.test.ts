@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { TestFolder } from './TestFolder.js';
@@ -10,12 +10,13 @@ const IMPORTER = "import { describe, expect, it } from 'vitest';\nimport { Helpe
 const W = 'Components/com/ceruleanCircle/Web4MDA';
 const T = `${W}/NodeJSFile/latest/test`;
 
-describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + DECLARED machinery (never inferred from usage)', () => {
-  it('GREEN on the real tree: the machinery present EQUALS the declared set — nothing undeclared, nothing declared-but-missing; printed', () => {
+describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage)', () => {
+  it('GREEN on the real tree: the machinery present EQUALS the declared set, byte-exact — nothing undeclared, missing or drifted; printed', () => {
     const folder = new TestFolder().init();
     process.stdout.write(`TestFolder: ${folder.tests.length} tests, ${folder.machinery.length} machinery (declared ${folder.declared.length}):\n  ${folder.machinery.join('\n  ')}\n`); // PRINTED into the run log
-    expect(folder.undeclared).toEqual([]);
-    expect(folder.missing).toEqual([]);
+    expect(folder.undeclared, 'UNDECLARED guard — a smuggled FILE').toEqual([]);
+    expect(folder.missing, 'MISSING guard — a stale declaration').toEqual([]);
+    expect(folder.drifted, 'DRIFTED guard — smuggled CONTENT in a declared file').toEqual([]);
     expect(folder.machinery).toEqual([...folder.declared].sort());
     expect(folder.tests.length).toBeGreaterThan(50); // the walk found the tests (non-vacuous)
   });
@@ -31,6 +32,18 @@ describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + DECLARED m
     for (const [name, folder, seeded] of cases) expect(folder.undeclared, name).toEqual([seeded]);
   });
 
+  it('CONTENT ARM — S5 (oopTester 73c7e15): a source class APPENDED to a DECLARED file is RED — in a helper, a probe, a fixture, and in TestFolder.ts itself', () => {
+    const t = `${W}/latest/test`;
+    for (const file of [`${t}/Scratch.ts`, `${t}/gates/ScratchClone.ts`, `${t}/fixtures/budget/Slow.fixture.ts`, `${t}/TestFolder.ts`]) {
+      const folder = new TestFolder().init().seed(file, `${readFileSync(file, 'utf8')}\n${SRC}`); // oopTester's S5: printf "\n$SRC" >> file
+      expect(folder.drifted, file).toEqual([file]);
+      expect(folder.undeclared, file).toEqual([]); // the PATH is declared — only the content pin sees it
+    }
+    // the self-pin blanks only 64-hex pin values: a changed pin VALUE is not drift of this file, but a wrong pin is RED for its target
+    const wrongPin = new TestFolder().init().seed(`${t}/Source.ts`, `${readFileSync(`${t}/Source.ts`, 'utf8')} `);
+    expect(wrongPin.drifted).toEqual([`${t}/Source.ts`]); // one trailing byte
+  });
+
   it('MISSING ARM — a declared file that is absent is RED (a stale declaration can never later cover a new file of that name unseen)', () => {
     const root = mkdtempSync(`${tmpdir()}/web4mda-testfolder-`);
     try {
@@ -39,7 +52,7 @@ describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + DECLARED m
       writeFileSync(`${t}/Source.ts`, '');
       writeFileSync(`${t}/Source.test.ts`, '');
       const folder = new TestFolder().init(root);
-      expect(folder.undeclared).toEqual([]);
+      expect(folder.undeclared, 'UNDECLARED guard — a smuggled FILE').toEqual([]);
       expect(folder.missing).toEqual(folder.declared.filter((f) => f !== `${t}/Source.ts`));
       expect(folder.missing.length).toBe(folder.declared.length - 1);
     } finally {

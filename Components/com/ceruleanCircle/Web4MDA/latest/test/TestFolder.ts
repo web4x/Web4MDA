@@ -1,12 +1,16 @@
-import { readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { normalize } from 'node:path';
 
 /**
  * What a `<Component>/latest/test/` folder may hold (AC4b, oopTester's R1 FAIL-OPEN closed): tests (`*.test.ts`) and the
- * test machinery DECLARED below — nothing else, exactly. Machinery is never INFERRED from usage (imports, path literals,
- * globs, entry shape): every such heuristic is an exemption a source class can wear (oopTester's S1b–S4b re-gate at
- * 746c6d5). A declaration is an explicit, reviewable act — adding a file to a test folder that is not a test means adding
- * it HERE, in the diff. So the ~17 source scans that skip `/latest/test/` only ever skip tests and declared machinery.
+ * test machinery DECLARED below — by PATH *and* CONTENT. Machinery is never INFERRED from usage (imports, path literals,
+ * globs, entry shape — oopTester's S1b–S4b at 746c6d5), and a path declaration alone does not cover content (S5 at
+ * 73c7e15: a source class APPENDED to a declared file). So each declared file is PINNED by the SHA-256 of its bytes:
+ * any change — an appended class included — is RED until its pin is re-declared here, in the same reviewable diff.
+ * This file pins itself like any other: its digest is taken over its text with every 64-hex pin value blanked (a pin
+ * cannot contain its own hash), so every OTHER byte of it is pinned.
+ * The ~17 source scans that skip `/latest/test/` therefore only ever skip tests and declared, byte-exact machinery.
  */
 export class TestFolder {
   private rootDirectory = 'Components';
@@ -19,24 +23,28 @@ export class TestFolder {
     return this;
   }
 
-  /** The DECLARED test machinery, repo-relative — the ONLY non-test files any test folder may hold. */
+  /** The DECLARED test machinery: file (under Web4MDA/latest/test/) → SHA-256 of its content. The ONLY non-test files a test folder may hold. */
+  get pins(): Record<string, string> {
+    return {
+      'CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
+      'Generated.ts': '489e2f976533c43d40db3e79cfd9dd3c6eb58ee01e62e7665d287ac7607725c6',
+      'LayoutSetup.ts': '94fe2f67fe9cdb41d043dffb701baa3ec5a65a6bf9ab7cdc0065d2a32cd07885',
+      'Scratch.ts': 'b5bb7fc1b9124af51a6b16e50e9fa85dd91957398ffb450186352c3f8c79c01c',
+      'Source.ts': '6a8f6b26e606748feb6a5e6b56f6614e5b0f94611accd308e93d667e72e5e9a4',
+      'TestFolder.ts': '35f5d3e1fdd703808dcffea21ffac7cd4d94b80eb1f2a69c2e443d2ee3ac5d1e',
+      'TrackedTree.ts': '2b59cffa22594be76d2460baa85bdb5df9e39456f11db7d29c803c9d4f68ce9b',
+      'fixtures/budget/Slow.fixture.ts': '63eeb9084b1997c94f653e98ef1167b4c8356e2c783148b3f7c3c74e52aa4959',
+      'fixtures/budget/vitest.budget.config.ts': 'e4deb6cebbd62c563d2db2db12fe91b029157df0f5aadf884ee9b2bf0ab4da86',
+      'fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
+      'gates/GenAtomicityProbe.ts': '9a3c27b353e172ff2ead7e6660cfc750dd8f79ff987ea8380227d1d99afbc1ea',
+      'gates/ScratchClone.ts': '838eb79b1336663530c2f0035dcfcb3fd033f42d331855485c9ed2832120e90a',
+      'gates/SuiteTreeTouchProbe.ts': '066fcdca694a928d6696126efa9fb2e3442f559c32777311e7a2ee63faf251f2',
+    };
+  }
+
+  /** The declared machinery as repo-relative paths. */
   get declared(): string[] {
-    const t = `${this.rootDirectory}/com/ceruleanCircle/Web4MDA/latest/test`;
-    return [
-      `${t}/CatalogOracle.ts`,
-      `${t}/Generated.ts`,
-      `${t}/LayoutSetup.ts`,
-      `${t}/Scratch.ts`,
-      `${t}/Source.ts`,
-      `${t}/TestFolder.ts`,
-      `${t}/TrackedTree.ts`,
-      `${t}/fixtures/budget/Slow.fixture.ts`,
-      `${t}/fixtures/budget/vitest.budget.config.ts`,
-      `${t}/fixtures/oosh/greeter`,
-      `${t}/gates/GenAtomicityProbe.ts`,
-      `${t}/gates/ScratchClone.ts`,
-      `${t}/gates/SuiteTreeTouchProbe.ts`,
-    ];
+    return Object.keys(this.pins).map((f) => this.pathOf(f));
   }
 
   /** A virtual file in the tree (repo-relative path → text) — the failability arms never write the served tree. */
@@ -60,20 +68,43 @@ export class TestFolder {
     return this.files.filter((f) => !f.endsWith('.test.ts'));
   }
 
-  /** Present in a test folder, neither a test nor declared — must be empty (a smuggled source file lands here). */
+  /** Present in a test folder, neither a test nor declared — must be empty (a smuggled FILE lands here). */
   get undeclared(): string[] {
     const declared = new Set(this.declared);
     return this.machinery.filter((f) => !declared.has(f));
   }
 
-  /** Declared but absent — must be empty (a stale declaration can never cover a later file of the same name unseen). */
+  /** Declared but absent — must be empty (a stale declaration can never later cover a new file of that name unseen). */
   get missing(): string[] {
     const present = new Set(this.machinery);
     return this.declared.filter((f) => !present.has(f));
   }
 
+  /** Declared and present, but not the pinned content — must be empty (smuggled CONTENT lands here). */
+  get drifted(): string[] {
+    const present = new Set(this.machinery);
+    return Object.entries(this.pins)
+      .filter(([f, pin]) => present.has(this.pathOf(f)) && this.digest(this.pathOf(f)) !== pin)
+      .map(([f]) => this.pathOf(f));
+  }
+
+  /** SHA-256 of a file's content; for this declaring file, over its text with every 64-hex pin value blanked. */
+  digest(path: string): string {
+    const text = this.read(path);
+    const pinned = path.endsWith('/latest/test/TestFolder.ts') ? text.replace(/'[0-9a-f]{64}'/g, "''") : text;
+    return createHash('sha256').update(pinned).digest('hex');
+  }
+
+  private pathOf(file: string): string {
+    return `${this.rootDirectory}/com/ceruleanCircle/Web4MDA/latest/test/${file}`;
+  }
+
   private isInTestFolder(file: string): boolean {
     return /(^|\/)latest\/test\//.test(file);
+  }
+
+  private read(file: string): string {
+    return this.seeds.get(normalize(file)) ?? (existsSync(file) ? readFileSync(file, 'utf8') : '');
   }
 
   private walk(dir: string): string[] {
