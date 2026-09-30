@@ -31,14 +31,14 @@ gen/EAMD.ucp/
   Components/                       Folder
     com/                            Namespace
       ceruleanCircle/               Namespace      ← Namespace.declare('com.ceruleanCircle')
-        Web4MDA/                    Package        ← a UcpComponent folder whose children are UcpComponents
+        Web4MDA/                    Package        ← a UcpComponent folder: its Versions + its sub-components, side by side
           latest/                   Version        ← default; synonym for git HEAD
             src/<lang>/EAM/layerN/  the package's own units (shared interfaces + models → layer3)
             test/<lang>/EAM/layerN/
-            <Component>/            UcpComponent   ← each class extending UcpComponent
-              latest/               Version
-                src/<lang>/EAM/layerN/<Name>.<kind>.<ext>
-                test/<lang>/EAM/layerN/
+          <Component>/              UcpComponent   ← each class extending UcpComponent — BESIDE the Version (Tron 2026-09-30)
+            latest/                 Version        ← versioned independently of the Package
+              src/<lang>/EAM/layerN/<Name>.<kind>.<ext>
+              test/<lang>/EAM/layerN/
   Scenarios/                        Folder         ← the scenario store; contents HELD (see Out of scope)
 ```
 
@@ -49,7 +49,7 @@ gen/EAMD.ucp/
 1. **A Folder has no path string.** `path` (a string) and `breadcrumb` (an array of Folders, root → self) are **derived getters** that walk `parent` up to the root. No model stores a path. A file's path is its folder's path plus its own name. `FileModel.path` is removed, and `UcpComponent.path` becomes derived. **No model stores a path under ANY name** — not `path`, not `filePath`, not smuggled into `description` or any other field (oopTester's inc-2 gate, 2026-09-29). **A root's path is its own name** — paths are relative to the tree's root, never absolute (ruled 2026-09-29, inc 2 flag 5).
 2. **Namespace is a Folder** — one Namespace per dotted segment. `static Namespace.declare(dotted, under)` — **`under` is REQUIRED**: there is no global root or registry (that would be a second namespace store through the back door; ruled 2026-09-29, inc 2 flag 2) — returns the leaf Namespace. **Names are unique per parent regardless of kind** — on disk a folder has one entry per name, so a same-named child is REUSED if it is a Namespace and is a NAMED ERROR if it is anything else; never a second sibling. A missing `under` is a named error too, never a raw TypeError and is **idempotent**: an existing child of the same name is reused, never duplicated (check-before-create). `namespace` (the dotted string) is derived from the breadcrumb: the segments BELOW `Components`, down to and including the Version, of every namespace-bearing kind — Namespace, UcpComponent (Package included), Version — skipping plain Folders. So `Components/com/ceruleanCircle/Web4MDA/latest` derives **`com.ceruleanCircle.Web4MDA.latest`**, exactly Tron's `com.ceruleanCircle.Web4MDA.<version>`. Namespace is implemented by extending `DefaultFolder` — the concrete Folder — so it IS a Folder without re-implementing UcpComponent (inc 2 flag 1). This honours real ONCE 4.3.0, whose `Namespace.declare` derives the dotted name from the path with the version folder as a segment ([once.md](once.md)).
 3. **Version is a Namespace inside a UcpComponent folder.** Its default name is `latest`, a synonym for git HEAD. The model admits siblings named after a semver tag (`1.0.0`, `2.4.5`), a branch or a commit hash. Only `latest` is generated now. **`latest` is created on demand and idempotently** (`Version.latest(component)`), never automatically: a Version is itself a component, so auto-creating `latest` would recurse (`latest/latest/…`; inc 2 flag 3). `Version.latest` over an existing non-Version child named `latest` is a named error — one `latest` per component, whatever tried to create it. A **tag is ONE segment**: `Version.named('1.0.0')` is a single folder `1.0.0`, never split into `1/0/0` (inc 2 flag 4 — a real bug caught).
-4. **A UcpComponent is a Folder** (it already `implements Folder`). Its content is `<Version>/{src,test}/<lang>/EAM/layerN/<file>`. A **Package** is a UcpComponent whose children are UcpComponents (~~it already binds `Container<UcpComponent>`~~ **via Tree's child parameter — `Container` retired 2026-09-30, [ucp.md](ucp.md) T1/T6**). A UcpComponent's children are **UcpUnits** (T6). Every nested component again has its own `latest`.
+4. **A UcpComponent is a Folder** (it already `implements Folder`). Its content is `<Version>/{src,test}/<lang>/EAM/layerN/<file>`. A **Package** is a UcpComponent whose children are UcpComponents (~~it already binds `Container<UcpComponent>`~~ **via Tree's child parameter — `Container` retired 2026-09-30, [ucp.md](ucp.md) T1/T6**). A UcpComponent's children are **UcpUnits** (T6). Every nested component again has its own `latest`. **RULED by Tron 2026-09-30: a Package's sub-components live BESIDE its Version, not inside it** — `Web4MDA/<Component>/latest/` next to `Web4MDA/latest/`; they are direct children of the Package and are versioned independently of it. So a Package's `children` are its Versions AND its sub-components, never a filtered subset (ucp.md T6).
 5. **The layer is derived from the ClassModel, never from a hand list:**
    - interface or model → **layer3**
    - a class that implements `View` → **layer5**
