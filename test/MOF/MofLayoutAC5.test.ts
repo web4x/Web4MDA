@@ -265,9 +265,26 @@ class PlacementRun {
         'opendirSync', 'opendir', 'statSync', 'stat', 'lstatSync', 'lstat', 'existsSync', 'accessSync', 'access', 'readlinkSync',
         'readlink', 'realpathSync', 'readvSync', 'readv'];
       const originals = {};
+      // L3 (oopPO): the ONE sanctioned exemption — the ESM loader FETCHING THE SOURCE (first foreign frame = getSourceSync)
+      // of a component class file that M1Layout.load imports (derived from the catalog: concrete UcpComponent descendants).
+      // M1Layout.load's own frame is NOT on that stack (measured: import()'s async boundary), so the call site is pinned by
+      // the loader frame + the exact file set. A module reading source AS DATA at its top level has ITS OWN frame first -> SEEN.
+      const models = new Map(catalog.classes().map((c) => [c.name, c]));
+      const bare = (x) => String(x ?? '').replace(/<.*>$/, '');
+      const isComponentClass = (n) => { const c = models.get(n); if (c === undefined || c.isAbstract) return false; let s = bare(c.superclass); for (let i = 0; s !== '' && i < 64; i++) { if (s === 'UcpComponent') return true; s = bare(models.get(s)?.superclass); } return false; };
+      // what load() CAUSES to load: each component class + its static import closure (measured: importing FileServer fetches
+      // FileServerModel) — derived from the catalog's ImportModels, never widened to 'any module'
+      const closure = new Set([...models.keys()].filter(isComponentClass));
+      for (const todo = [...closure]; todo.length > 0; ) for (const i of models.get(todo.pop())?.imports ?? []) if (models.has(i.declaredBy) && !closure.has(i.declaredBy)) { closure.add(i.declaredBy); todo.push(i.declaredBy); }
+      const loadedFiles = new Set([...closure].map((n) => n + '.ts'));
+      const self = import.meta.url;
+      const isSanctionedLoad = (p, stack) => {
+        const frames = stack.split('\\n').slice(1).map((l) => l.trim()).filter((l) => !l.includes('(node:fs') && !l.includes(self) && !l.includes('[eval'));
+        return /^at getSourceSync \\(node:internal\\/modules\\/esm\\/load:/.test(frames[0] ?? '') && loadedFiles.has(nodePath.basename(nodePath.resolve(pathOf(p))));
+      };
       const trap = (name, orig) => function (...args) {
         const caller = (new Error().stack ?? '').split('\\n').slice(2).find((l) => !l.includes('node:internal')) ?? '';
-        if (isSource(args[0]) && !caller.includes('/node_modules/') && !(new Error().stack ?? '').includes('node:internal/modules/')) { sourceReads.push(name + ' ' + String(args[0])); throw new Error('source read during placement: ' + name); }
+        if (isSource(args[0]) && !caller.includes('/node_modules/') && !isSanctionedLoad(args[0], new Error().stack ?? '')) { sourceReads.push(name + ' ' + String(args[0])); throw new Error('source read during placement: ' + name); }
         other++;
         return orig.apply(this, args);
       };
@@ -409,6 +426,8 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'fs.readFileSync ./': "fs.readFileSync('./Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
       'fs.readFileSync URL': "fs.readFileSync(new URL('file://' + root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts'), 'utf8')",
       'fs.statSync ../': "fs.statSync(root + '/gen/../Components/com/ceruleanCircle/Web4MDA/MOF')",
+      // S-b (oopTester, L3): a MODULE that reads source AS DATA at its top level — its read runs under module evaluation
+      'module top-level read': "{ const f = (await import('node:os')).tmpdir() + '/web4mda-sb-' + process.pid + '.mjs'; fs.writeFileSync(f, 'import fs from ' + JSON.stringify('node:fs') + '; fs.readFileSync(' + JSON.stringify(root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts') + ');'); await import('file://' + f); }",
     };
     const labels = Object.keys(seeds);
     const r = new PlacementRun().init().run({ seeds: [...Object.values(seeds), 'void (6 * 7)'] });

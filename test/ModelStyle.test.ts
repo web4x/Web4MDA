@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Defaults } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Defaults.js';
@@ -7,6 +8,16 @@ import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Cat
 import { M2TypescriptClass } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
 import { Web4MDAModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Web4MDAModel.js';
 import { Source } from './Source.js';
+
+/** The committed TypeScript sources, counted by GIT — independent of every directory walk (oopPO: a walk vs a walk is circular). */
+const TRACKED_TS = {
+  get count(): number {
+    const n = execFileSync('git', ['ls-files', '--', 'Components/*.ts'], { encoding: 'utf8' }).split('\n').filter((l) => l !== '').length;
+    if (n === 0) throw new Error('git ls-files found no Components/*.ts — the independent count is itself empty');
+    return n;
+  },
+};
+
 
 /** Every .ts under a root, recursively — the surface the style rule is gated on. */
 class Sources {
@@ -53,7 +64,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
 
   it('AC5 — style enforced: no attribute-assignment construction anywhere in src/ or the generated TypeScript of the EAMD.ucp layout (seed → RED)', () => {
     const sources = new Sources().init('Components').files;
-    expect(sources.length, 'the Components scan is non-empty AND complete').toBe(new Source().init().files.length); // guard: an emptied/wrong root cannot pass vacuously
+    expect(sources.length, 'the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count)').toBe(TRACKED_TS.count); // guard: an emptied/wrong root cannot pass vacuously
     for (const f of [...sources, ...new Sources().init('gen/EAMD.ucp').files.filter((f) => f.includes('/src/ts/'))]) expect(rule.violations(readFileSync(f, 'utf8')), f).toEqual([]);
     expect(rule.violations("const c = new ClassModel();\nc.name = 'x';\nc.level = 'M1';\n")).toHaveLength(1);
     expect(rule.violations('const m1 = new ClassModel();\nObject.assign(m1, classModel);\n')).toHaveLength(1);
@@ -78,7 +89,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
 
   it('AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class\'s declared order); a one-line blob → RED', () => {
     const scanned = new Sources().init('Components').files;
-    expect(scanned.length, 'the Components scan is non-empty AND complete').toBe(new Source().init().files.length);
+    expect(scanned.length, 'the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count)').toBe(TRACKED_TS.count);
     for (const f of scanned) expect(rule.blobs(readFileSync(f, 'utf8')), f).toEqual([]);
     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })")).toHaveLength(1);
     const catalog = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
@@ -113,7 +124,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
 
   it('AC7 — one defaults site: no other src file defines a display default; a second site → RED', () => {
     const others = new Sources().init('Components').files.filter((f) => !f.endsWith('/Defaults.ts') && !f.endsWith('/ItemModel.ts') && !f.endsWith('/Web4MDAModel.ts'));
-    expect(others.length, 'the Components scan is non-empty AND complete').toBe(new Source().init().files.length - 3);
+    expect(others.length, 'the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count)').toBe(TRACKED_TS.count - 3);
     for (const f of others) expect(readFileSync(f, 'utf8'), f).not.toMatch(/^\s+(?:override )?(icon|badge|description) = '/m);
     expect("  icon = 'symbol-x';\n").toMatch(/^\s+(?:override )?(icon|badge|description) = '/m);
     expect(new M1Catalog().init().classes().find((c) => c.name === 'Defaults')).toBeDefined();
