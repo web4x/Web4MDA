@@ -304,12 +304,26 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           name: 'Interface',
           declaredBy: 'Interface',
         }),
+        new ImportModel().init({
+          uuid: '72b725ba-6db9-4b5d-861f-3a50de72fcd4',
+          name: 'RelationshipModel',
+          declaredBy: 'RelationshipModel',
+          isTypeOnly: true,
+        }),
       ],
       methods: [
         new MethodModel().init({
           uuid: '2243342b-29f8-495f-a550-627c0d1941a9',
           name: 'uuid',
           returnType: 'string',
+          visibility: 'public',
+          isAbstract: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '765575ee-c2a5-4cba-ad34-f1fb7b669ae9',
+          name: 'references',
+          returnType: 'readonly RelationshipModel[]',
           visibility: 'public',
           isAbstract: true,
           isGetter: true,
@@ -6303,6 +6317,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           name: 'Model',
           declaredBy: 'Model',
         }),
+        new ImportModel().init({
+          uuid: '82604fd6-fe21-44ab-88f7-76b0dd5d5a49',
+          name: 'RelationshipModel',
+          declaredBy: 'RelationshipModel',
+          isTypeOnly: true,
+        }),
       ],
       attributes: [
         new AttributeModel().init({
@@ -6311,6 +6331,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           type: 'string',
           visibility: 'public',
           initializer: 'crypto.randomUUID()',
+        }),
+        new AttributeModel().init({
+          uuid: 'bf740fce-6994-431d-b7eb-5d58fa02211e',
+          name: 'references',
+          type: 'RelationshipModel[]',
+          visibility: 'public',
+          initializer: '[]',
         }),
         new AttributeModel().init({
           uuid: 'e383d6d6-d807-4d7e-9a40-82799ea380d9',
@@ -6945,6 +6972,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'Mof',
         }),
         new ImportModel().init({
+          uuid: '548aa172-7164-461f-a5e6-12e89b3f6f11',
+          name: 'RelationshipModel',
+          declaredBy: 'RelationshipModel',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
           uuid: 'cedc5956-6406-4df5-a28d-4acb5b1372f4',
           name: 'Tree',
           declaredBy: 'Tree',
@@ -7075,6 +7108,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           returnType: 'string',
           body: [
             "return this.model.uuid ?? '';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '502c609b-dea3-4c0b-af18-856c4e3e62f6',
+          name: 'references',
+          returnType: 'readonly RelationshipModel[]',
+          body: [
+            'return Object.freeze([...(this.model.references ?? [])]);',
           ],
           visibility: 'public',
           isGetter: true,

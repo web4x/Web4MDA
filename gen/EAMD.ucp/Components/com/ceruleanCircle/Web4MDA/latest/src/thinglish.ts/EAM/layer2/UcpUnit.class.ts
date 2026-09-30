@@ -3,6 +3,7 @@ import { Model } from '../layer3/Model.class.js';
 import type { Init } from '../layer3/Model.class.js';
 import { Interface } from './Interface.class.js';
 import { Mof } from './Mof.class.js';
+import type { RelationshipModel } from '../layer3/RelationshipModel.class.js';
 import { Tree } from '../layer3/Tree.interface.js';
 import { TypedModel } from '../layer3/TypedModel.class.js';
 import { Unit } from '../layer3/Unit.interface.js';
@@ -48,6 +49,10 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
 
   get uuid(): string {
     return this.model.uuid ?? '';
+  }
+
+  get references(): readonly RelationshipModel[] {
+    return Object.freeze([...(this.model.references ?? [])]);
   }
 
   get children(): readonly Tree[] {

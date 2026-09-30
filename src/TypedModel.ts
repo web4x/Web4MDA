@@ -1,4 +1,5 @@
 import { Model } from './Model.js';
+import type { RelationshipModel } from './RelationshipModel.js';
 
 /**
  * TypedModel — the typed abstract model (Tron, D1): every attribute a class's model always has
@@ -7,6 +8,7 @@ import { Model } from './Model.js';
  */
 export abstract class TypedModel extends Model {
   uuid: string = crypto.randomUUID();
+  references: RelationshipModel[] = [];
   name = '';
 
   constructor() {

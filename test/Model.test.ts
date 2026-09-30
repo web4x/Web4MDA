@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { RelationshipModel } from '../src/RelationshipModel.js';
 import { Interface } from '../src/Interface.js';
 import { Model } from '../src/Model.js';
 import { Unit } from '../src/Unit.js';
@@ -11,6 +12,9 @@ describe('Model', () => {
     class Concrete extends Model {
       get uuid(): string {
         return '00000000-0000-4000-8000-000000000000';
+      }
+      get references(): readonly RelationshipModel[] {
+        return []; // a Unit tracks where it is referenced from (spec/ucp.md T5.4) — enforced by Unit's abstract getter
       }
       constructor() {
         super();

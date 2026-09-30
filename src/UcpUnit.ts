@@ -3,6 +3,7 @@ import { Model } from './Model.js';
 import type { Init } from './Model.js';
 import { Interface } from './Interface.js';
 import { Mof } from './Mof.js';
+import type { RelationshipModel } from './RelationshipModel.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { Unit } from './Unit.js';
@@ -75,6 +76,11 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   /** A unit with a model: its identity is its model's. Empty until init(). */
   get uuid(): string {
     return this.model.uuid ?? '';
+  }
+
+  /** Where this unit is referenced from (spec/ucp.md T5.4) — TRACKED in its model, exposed as a frozen read-only view. */
+  get references(): readonly RelationshipModel[] {
+    return Object.freeze([...(this.model.references ?? [])]);
   }
 
   /** A leaf: no children, ever — ONE shared FROZEN empty array (spec/ucp.md T2), so a push into a leaf THROWS instead of vanishing. */

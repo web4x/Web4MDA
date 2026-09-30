@@ -49,6 +49,10 @@ export class UcpUnit extends File {
     return this.model.uuid ?? '';
   }
 
+  get references() {
+    return Object.freeze([...(this.model.references ?? [])]);
+  }
+
   get children() {
     Object.freeze(UcpUnit.leafChildren);
     return UcpUnit.leafChildren;

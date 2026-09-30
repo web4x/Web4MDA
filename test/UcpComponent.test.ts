@@ -299,15 +299,21 @@ class AttachSites {
 describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views', () => {
   it('every concrete catalogued UcpComponent SHOWS everything it holds — its Version included (derived from the catalog, loaded at runtime)', async () => {
     const probe = new HeldAreSeen().init();
-    let checked = 0;
+    const checked: string[] = [];
     const violations: string[] = [];
-    for (const c of new M1Catalog().init().classes().filter((m) => !m.isAbstract && !m.isInterface)) {
+    const catalog = new M1Catalog().init();
+    // the placed unit too (oopPO): M1Catalog extends UcpComponent but is not in classes() — coverage must never rest on
+    // the incidental fact that it does not override children
+    const units = [...catalog.classes(), catalog.placedModel()];
+    expect(units.some((m) => m.name === 'M1Catalog')).toBe(true);
+    for (const c of units.filter((m) => !m.isAbstract && !m.isInterface)) {
       const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
       if (typeof ctor !== 'function' || !(ctor.prototype instanceof UcpComponent)) continue;
       violations.push(...probe.violations(ctor as new () => UcpComponent));
-      checked++;
+      checked.push(c.name);
     }
-    expect(checked).toBeGreaterThan(20); // derived above; this guard only stops a vacuous pass
+    expect(checked.length).toBeGreaterThan(20); // derived above; this guard only stops a vacuous pass
+    expect(checked).toContain('M1Catalog'); // the placed unit was PROBED, not merely listed
     expect(violations).toEqual([]);
   });
 

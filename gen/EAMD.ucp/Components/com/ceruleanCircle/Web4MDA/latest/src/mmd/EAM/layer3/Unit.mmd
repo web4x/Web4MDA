@@ -3,5 +3,6 @@ classDiagram
   class Unit {
     <<interface>>
     +uuid* string
+    +references* readonly RelationshipModel[]
   }
   Interface <|-- Unit

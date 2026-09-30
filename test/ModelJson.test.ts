@@ -65,8 +65,8 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
   it('AC2 — toJSON() == attributes: exactly the model\'s data keys, no methods; adding an attribute adds a key', () => {
     const f = new FileModel();
     f.name = 'readme.md';
-    expect(Object.keys(f.toJSON()).sort()).toEqual(['badge', 'description', 'displayName', 'icon', 'name', 'uuid']);
-    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, name: 'readme.md', displayName: '', icon: 'symbol-misc', badge: 'M1', description: 'a Web4MDA unit' }); // displayName derives from name in init(); a field-set name leaves it as born ('')
+    expect(Object.keys(f.toJSON()).sort()).toEqual(['badge', 'description', 'displayName', 'icon', 'name', 'references', 'uuid']); // references: the unit's tracked references (ucp.md T5.4)
+    expect(f.toJSON()).toStrictEqual({ uuid: f.uuid, references: [], name: 'readme.md', displayName: '', icon: 'symbol-misc', badge: 'M1', description: 'a Web4MDA unit' }); // displayName derives from name in init(); a field-set name leaves it as born ('')
     expect('toJSON' in f.toJSON()).toBe(false);
     expect('init' in f.toJSON()).toBe(false);
     class Extended extends FileModel {
