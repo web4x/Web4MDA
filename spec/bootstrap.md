@@ -72,7 +72,7 @@ Also still held, unchanged by this spec: the one-store (`mof.md` endgame iii), s
 - **AC19 — cold TEST works, as seamless as cold start (NEW 2026-09-28, Tron).** On a tree with **no `node_modules`**, bare `npm test` provisions its own units through the SAME path as `npm start` (one provisioning method, not a second copy) and runs the whole suite. Four arms, all through the REAL `npm test` in a child process (never an in-process call):
   - (a) **cold + green:** no `node_modules` → `npm test` exits **0** and the suite actually RAN (the runner's own test count is > 0 — an exit 0 with zero tests is a vacuous pass, not green);
   - (b) **the verb cannot false-green:** seed ONE failing test → `npm test` exits **non-zero**, and that exit is the TEST RUNNER's, not the bootstrap's (seed a missing dependency → non-zero too, and the two must be distinguishable in the output);
-  - (c) **testing never mutates the committed tree:** `git status --porcelain`, read WHOLE (AC14), is identical before and after `npm test`;
+  - (c) **testing never mutates the committed tree:** ~~`git status --porcelain`, read WHOLE (AC14), is identical before and after `npm test`~~ **CORRECTED 2026-09-30 (oopPO, from oopTester's measurement): `git status` is BLIND to a content-identical rewrite (the suite rewrote 536 tracked files and left 0 dirty) — assert inode+mtime of every tracked file is unchanged, and keep the porcelain check as a second net;**
   - (d) **warm path unchanged:** with `node_modules` present `npm test` does not reinstall.
   Prove every arm failable (seed → RED → revert → GREEN) on an **isolated extract**, never the live tree.
 - **AC3 — every step awaited.** When `start()` resolves, all four generate targets exist on disk; seed a dropped `await` → **RED**.
