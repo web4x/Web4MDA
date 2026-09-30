@@ -24,10 +24,12 @@ import { M1Class } from '../../src/MOF/M1/M1Class.js';
 const PKG = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
 const DOT = 'com.ceruleanCircle.Web4MDA';
 /**
- * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load on
- * e5b8c8b: one child ~650ms typical, G2a — two children — 1068ms typical and >2900ms once, which blew the 2500ms default).
+ * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load).
+ * ONE child: re-measured 2026-09-30 as the suite grew — 449..801 ms typical over 5 full runs on 9850d5a, but a tail of
+ * 4085 ms (9850d5a) and 4367 ms (f785c57) timed the old 4000 ms budget out: 2.5 x 4367 = 10918 -> 11000.
+ * TWO children (G2a): 1068 ms typical, >2900 ms once on e5b8c8b, 1574 ms max on 9850d5a: 8000 still holds.
  */
-const ONE_CHILD_MS = 4000;
+const ONE_CHILD_MS = 11000;
 const TWO_CHILDREN_MS = 8000;
 
 /** One MOF component the model says must exist: where, and under which dotted name. */
