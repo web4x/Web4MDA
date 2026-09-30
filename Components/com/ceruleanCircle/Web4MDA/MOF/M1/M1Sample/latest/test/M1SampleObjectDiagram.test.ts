@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DefaultFile } from '../../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
-import { File } from '../../../../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
-import { DefaultFolder } from '../../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
-import { Folder } from '../../../../../../../latest/src/ts/EAM/layer3/Folder.js';
-import { M1Sample } from '../../../src/ts/EAM/layer2/M1Sample.js';
-import { PlantUmlServer } from '../../../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
-import { RadicalOopGate } from '../../../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
-import { Web4MDA } from '../../../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
-import { Generated } from '../../../../../../../latest/test/Generated.js';
+import { DefaultFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { File } from '../../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { Folder } from '../../../../../latest/src/ts/EAM/layer3/Folder.js';
+import { M1Sample } from '../src/ts/EAM/layer2/M1Sample.js';
+import { PlantUmlServer } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Generated } from '../../../../../latest/test/Generated.js';
 
 describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units', () => {
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
