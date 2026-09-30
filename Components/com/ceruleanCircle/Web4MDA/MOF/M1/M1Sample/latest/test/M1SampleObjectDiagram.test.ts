@@ -11,7 +11,7 @@ import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
 
 describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units', () => {
-  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   const sample = new M1Sample().init().fromModel();
   const puml = sample.toSource();
 

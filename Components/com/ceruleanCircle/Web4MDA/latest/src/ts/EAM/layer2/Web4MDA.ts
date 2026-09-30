@@ -71,18 +71,17 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
   /**
    * Every generation target of this repository, in order, EVERY STEP AWAITED (bootstrap.md rule 2):
    * the catalogued classes in all languages, the OOSH target, the class graphs, the sample.
-   * Answers the written paths; in a browser it answers none and touches nothing.
+   * Answers the produced targets — proven by every step exiting 0, never by probing gen/ (spec 12 AC6); in a browser
+   * it answers none and touches nothing.
    */
   async generate(root: string = 'gen'): Promise<string[]> {
     const shell = this.shell();
     if (shell === undefined) return [];
-    const written = [];
     for (const step of this.steps) {
       const status = await shell.run(`npx tsx ${step}`);
       if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
     }
-    for (const target of this.targets) if (await shell.exists(`${root}/${target}`)) written.push(`${root}/${target}`);
-    return written;
+    return this.targets.map((target) => `${root}/${target}`); // every step exited 0: the step list IS the proof — nothing reads gen/ (spec 12 AC6)
   }
 
   /** The four generation steps, in order — the former `generate` chain, owned here instead of by package.json. */

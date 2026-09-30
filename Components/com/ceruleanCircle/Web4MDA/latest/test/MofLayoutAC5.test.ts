@@ -97,7 +97,8 @@ class LayoutOnDisk {
     const mxFound = existsSync(`${pkg}/MOF`) ? readdirSync(`${pkg}/MOF`).sort() : [];
     if (JSON.stringify(mxFound) !== JSON.stringify(mxWant)) v.push(`C: MOF/ holds ${JSON.stringify(mxFound)}, model wants ${JSON.stringify(mxWant)}`);
     for (const u of expected.packageUnits) {
-      if (!this.files(`${pkg}/latest/src/ts`).some((f) => f.endsWith(`/${u.name}.ts`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/ts`);
+      // read in a GENERATED language (js): the TypeScript is the components' own src, no longer mirrored into gen/ (spec 12 AC6)
+      if (!this.files(`${pkg}/latest/src/js`).some((f) => f.endsWith(`/${u.name}.js`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/js`);
     }
     return v;
   }
@@ -439,7 +440,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'dropped component': [(p) => rmSync(`${p}/MOF/M1/M1Sample`, { recursive: true }), /^C: missing MOF\/M1\/M1Sample$/],
       'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
       'gen/ pollution': [(_p, g) => mkdirSync(`${g}/stray`), /^F: gen\/ holds/],
-      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/ts/EAM`)) rmSync(`${p}/latest/src/ts/EAM/${d}/M3Element.ts`, { force: true }); }, /^A: package unit M3Element missing/],
+      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/js/EAM`)) rmSync(`${p}/latest/src/js/EAM/${d}/M3Element.js`, { force: true }); }, /^A: package unit M3Element missing/],
     };
     for (const [label, [seed, guard]] of Object.entries(seeds)) {
       const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);

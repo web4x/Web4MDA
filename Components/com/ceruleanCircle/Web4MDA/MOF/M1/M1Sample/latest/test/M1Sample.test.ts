@@ -12,7 +12,7 @@ import { Generated } from '../../../../../latest/test/Generated.js';
  * into the Package src/puml/Web4MDA-sample.puml (EAMD.ucp layout). Model/render-derived, source-independent; each arm failable.
  */
 describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model', () => {
-  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   const rendered = new M1Sample().init().fromModel().toSource();
 
   it('Web4MDA.sample() is a DefaultFolder named sample with ONE child: a plain readme.md DefaultFile (not a subfolder)', () => {

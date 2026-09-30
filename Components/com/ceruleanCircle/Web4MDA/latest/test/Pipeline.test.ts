@@ -70,7 +70,7 @@ class InodeStamps {
 }
 
 describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
-  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
     const svgReachable = await new PlantUmlServer().init().isReachable();
     const committed = Child.execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
@@ -139,12 +139,12 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit(gen.classFile('Web4MDA', 'ts', 'Web4MDA.ts'), /export class Web4MDA/, '// STALE\nexport class Web4MDA');
+      scratch.edit(gen.classFile('Web4MDA', 'js', 'Web4MDA.js'), /export class Web4MDA/, '// STALE\nexport class Web4MDA');
       const pipeline = new Pipeline().init(scratch.root);
       const before = pipeline.fingerprint();
       pipeline.run();
       expect(pipeline.fingerprint()).not.toBe(before);
-      expect(readFileSync(`${scratch.root}/${gen.classFile('Web4MDA', 'ts', 'Web4MDA.ts')}`, 'utf8')).not.toContain('// STALE');
+      expect(readFileSync(`${scratch.root}/${gen.classFile('Web4MDA', 'js', 'Web4MDA.js')}`, 'utf8')).not.toContain('// STALE');
     } finally {
       scratch.drop();
     }

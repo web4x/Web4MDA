@@ -100,7 +100,9 @@ class Imports {
   constructor() {}
   unresolved(file: string, text: string): string[] {
     const out: string[] = [];
-    for (const m of text.matchAll(/from '(\.{1,2}\/[^']+)'/g)) {
+    // an IMPORT STATEMENT (a line beginning import/export, or the `} from` closing a wrapped one) — never import-shaped text
+    // inside a comment or a template (a component's doc comment may show `./X.js`; generated files carry no comments)
+    for (const m of text.matchAll(/^(?:(?:import|export)\b|\})[^\n]*? from '(\.{1,2}\/[^']+)';?$/gm)) {
       const spec = m[1] ?? '';
       const target = join(dirname(file), spec);
       const tsTwin = target.replace(/\.js$/, '.ts'); // a TS module imports its sibling by the RUNTIME name (.js)
@@ -116,6 +118,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   const placedUnits = [catalog.placedModel()]; // the placed MOF unit(s) (Tron d2cf919, design (a)): layout modules like any other
   const units = [...classes, ...placedUnits].length; // DERIVED from the models, never a hand +1
   const generated = new Tree().init('gen/EAMD.ucp').files;
+  const held = catalog.heldLanguage.directory; // what the components HOLD (their own src/ts): never generated into gen/ (spec 12 AC6)
   const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
 
   it('M1Layout has the radical-OOP shape', () => {
@@ -125,14 +128,17 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
     const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()]); // the placed unit's folder is derived like any component's
     // + the ONE placed MOF unit (design (a)): the oracle derives its folder like any component's; placed in the CODE languages only
-    const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f));
-    expect(placed).toHaveLength(4);
-    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].sort();
+    const notHeld = (f: string): boolean => !f.includes(`/src/${held}/`); // the held language is the components' own src, not a gen/ file
+    const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f)).filter(notHeld);
+    expect(placed).toHaveLength(3);
+    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).sort();
+    expect(generated.filter((f) => !notHeld(f)), `no ${held} file in gen/`).toEqual([]);
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
     const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
     expect(classFiles).toEqual(expected);
     const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
-    expect(report).toEqual({ CHECKED: classes.length * 7 + placed.length, SKIPPED: skipped.length, TOTAL: classes.length * 7 + placed.length + skipped.length });
+    expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skipped.length, TOTAL: expected.length + skipped.length });
+    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * 6 + placed.length);
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
@@ -184,10 +190,17 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC7 / rule 8 — every generated import RESOLVES to an existing layout file', () => {
-    expect(modules.length).toBe(units * 4);
+    expect(modules.length).toBe(units * 3); // js, thinglish.ts, thinglish.js — the held ts lives in the components (below)
     const broken = modules.flatMap((f) => new Imports().unresolved(f, readFileSync(f, 'utf8')));
     expect(broken).toEqual([]);
     expect(modules.some((f) => /from '\.\.\//.test(readFileSync(f, 'utf8')))).toBe(true); // cross-folder imports exist and were checked
+  });
+
+  it('AC7 / rule 8 — every import of the components\' OWN src/ts resolves too (the held language, read where it lives, never from gen/)', () => {
+    const own = new Tree().init('Components').files.filter((f) => f.includes(`/src/${held}/`) && f.endsWith('.ts'));
+    expect(own.length).toBeGreaterThanOrEqual(units - 1); // every catalogued class's src (+ the placed M1Catalog)
+    expect(own.flatMap((f) => new Imports().unresolved(f, readFileSync(f, 'utf8')))).toEqual([]);
+    expect(own.some((f) => /from '\.\.\//.test(readFileSync(f, 'utf8')))).toBe(true);
   });
 
   it('AC7 / rule 8 is failable: a seeded WRONG specifier is reported unresolved — RED', () => {

@@ -6,7 +6,7 @@ import { PlantUmlServer } from '../../PlantUmlServer/latest/src/ts/EAM/layer2/Pl
 import { Generated } from './Generated.js';
 
 describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml', () => {
-  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   const graph = M1Graph.interfacesOfWeb4MDA();
   const puml = graph.toSource();
 

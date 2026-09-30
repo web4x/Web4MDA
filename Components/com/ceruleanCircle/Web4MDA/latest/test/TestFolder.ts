@@ -28,7 +28,7 @@ export class TestFolder {
     return {
       'CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
       'Child.ts': 'ad76fd9a5f8f5d3237f22781496ff74671c32ed84c2c0885009d113f0602d300',
-      'Generated.ts': '489e2f976533c43d40db3e79cfd9dd3c6eb58ee01e62e7665d287ac7607725c6',
+      'Generated.ts': '9c1c44fe469d268597d4d8a6c054c31925de04160b11c2b77d8214fbf44caaf7',
       'LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
       'Scratch.ts': 'b5bb7fc1b9124af51a6b16e50e9fa85dd91957398ffb450186352c3f8c79c01c',
       'Source.ts': 'cd4e6a70048e0f0976cdb2d1ab8aa11cfe92d36b37d075080b793dbdf77623a0',

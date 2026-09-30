@@ -33,7 +33,7 @@ const NODE22 = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
 const scripts = (): string[] => Object.keys((JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts);
 
 describe('node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")', () => {
-  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error', (ctx) => {
     const shell = new Shell().init(AMBIENT);
     if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution

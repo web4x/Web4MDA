@@ -46,6 +46,15 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return unattached;
   }
 
+  /**
+   * The language the components are WRITTEN in — their own `src/ts` holds it, so a generated copy in gen/ would only
+   * mirror them (spec 12 AC6, rule 6: gen/EAMD.ucp is retired for whatever the component folders hold). generate()
+   * never writes it; the reproduce gate proves catalog -> TypeScript == the components' src.
+   */
+  get heldLanguage(): M2ES2020Class {
+    return new M2TypescriptClass().init();
+  }
+
   /** The languages every M1 class is generated in. */
   languages(): M2ES2020Class[] {
     return [
@@ -68,7 +77,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     await M1Layout.load(this);
     const layout = this.layout(root);
     const written: string[] = [];
-    for (const language of this.languages()) {
+    for (const language of this.languages().filter((l) => l.directory !== this.heldLanguage.directory)) {
       language.within(layout);
       for (const m1 of language.createExisting(this)) {
         const folder = layout.classFolder(m1.name, language.directory);

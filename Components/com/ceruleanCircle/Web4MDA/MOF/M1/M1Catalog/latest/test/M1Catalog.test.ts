@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname } from 'node:path';
 import { transformSync } from 'esbuild';
@@ -169,14 +169,13 @@ describe('M1Catalog', () => {
   const layout = new M1Catalog().init().layout(root);
   const where = (name: string, directory: string): string => layout.classFolder(name, directory).path;
 
-  it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
+  it('generate() writes every class in every language the components do NOT hold: js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd — never ts (spec 12 AC6)', async () => {
     const written = generated.map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
     const placed = 'M1Catalog'; // the ONE placed MOF unit (Tron d2cf919, design (a) 4e9ae61): after the catalogued classes, in every CODE language
+    expect(written.filter((p) => p.includes('/src/ts/')), 'no TypeScript in gen/: the components hold it (spec 12 AC6, rule 6)').toEqual([]);
     const expected = [
-      ...names.map((n) => at(n, 'ts', `${n}.ts`)),
-      at(placed, 'ts', `${placed}.ts`),
       ...names.map((n) => at(n, 'js', `${n}.js`)),
       at(placed, 'js', `${placed}.js`),
       ...names.map((n) => at(n, 'thinglish.ts', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`)),
@@ -209,11 +208,14 @@ describe('M1Catalog', () => {
     }
   });
 
-  it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
+  it('the TypeScript rendering is the components\' own src (modulo comments/blank lines) — rendered in memory, never read back from gen/ (spec 12 AC6)', () => {
+    const catalog = new M1Catalog().init();
+    const ts = catalog.heldLanguage;
+    ts.within(catalog.layout('gen')); // address math only: the repo MIRRORS the layout, so the rendered specifiers are src's
     for (const name of names) {
       const src = new NormalizedSource().init(readFileSync(new Source().init().of(name), 'utf8')).toString();
-      const gen = new NormalizedSource().init(readFileSync(`${where(name, 'ts')}/${name}.ts`, 'utf8')).toString();
-      expect(gen, name).toBe(src);
+      const rendered = new NormalizedSource().init(ts.create(catalog.classNamed(name)).toSource()).toString();
+      expect(rendered, name).toBe(src);
     }
   });
 
@@ -255,12 +257,13 @@ describe('M1Catalog', () => {
     expect(parses("export class S {\n  m(a) {\n    return `export abstract class ${a}: string { private override x }`;\n  }\n}\n")).toBe(true); // words as DATA
   });
 
-  it('design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN', () => {
+  it('design (a): the PLACED M1Catalog is the src file re-pointed — its thinglish.ts equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; no TS copy (the component holds it); a drift is SEEN', () => {
     const specifierless = (t: string): string => t.replace(/^(import (?:type )?\{ \w+ \} from ')[^']*(';)$/gm, '$1$2');
     const src = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
-    const ts = readFileSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`, 'utf8');
+    expect(existsSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`), 'no placed TypeScript mirror (spec 12 AC6)').toBe(false);
+    const ts = readFileSync(`${where('M1Catalog', 'thinglish.ts')}/M1Catalog.class.ts`, 'utf8');
     expect(specifierless(ts)).toBe(specifierless(src));
-    expect(ts).toBe(src); // AC4: the repo MIRRORS the layout, so the placed copy IS its source, byte for byte (spec/mof-self.md design (a))
+    expect(ts).not.toBe(src); // re-pointed: the thinglish specifiers name .class.js files
     const js = readFileSync(`${where('M1Catalog', 'js')}/M1Catalog.js`, 'utf8');
     expect(() => transformSync(js, { loader: 'js', format: 'esm' })).not.toThrow();
     expect(js).toMatch(/^(export )?class M1Catalog extends UcpComponent \{$/m);

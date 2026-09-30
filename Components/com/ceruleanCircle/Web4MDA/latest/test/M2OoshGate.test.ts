@@ -27,7 +27,7 @@ const regen = async (root: string, names = NAMES): Promise<void> => {
 };
 
 describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
-  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);

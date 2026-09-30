@@ -8,11 +8,11 @@ import type { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1
  */
 export class Generated {
   private layout: M1Layout | undefined = undefined;
-  private root = 'gen';
+  private root = '';
 
   constructor() {}
 
-  init(root = 'gen'): this {
+  init(root: string): this {
     this.root = root;
     this.layout = new M1Catalog().init().layout(root);
     return this;

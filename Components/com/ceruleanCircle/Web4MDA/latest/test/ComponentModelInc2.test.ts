@@ -60,12 +60,13 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
     expect(definitions.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')))).toEqual([]); // … and are not an import
   });
 
-  it('the GENERATED surface (ts, js, thinglish.ts, thinglish.js — derived walk): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {
+  it('the GENERATED surface (js, thinglish.ts, thinglish.js — derived walk; ts is the components\' own src, scanned above, never mirrored into gen/): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {
     const files = WALK.files('gen').filter((f) => LANGUAGES.test(f) && /\.(ts|js)$/.test(f));
     expect(files.length).toBeGreaterThan(100);
     const hits = files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')));
     expect([...new Set(hits.map(unitOf))].sort()).toEqual(NODE_UNITS);
-    expect(hits.map((f) => LANGUAGES.exec(f)?.[1] ?? '').sort()).toEqual(['js', 'js', 'thinglish.js', 'thinglish.js', 'thinglish.ts', 'thinglish.ts', 'ts', 'ts']);
+    expect(hits.map((f) => LANGUAGES.exec(f)?.[1] ?? '').sort()).toEqual(['js', 'js', 'thinglish.js', 'thinglish.js', 'thinglish.ts', 'thinglish.ts']);
+    expect(files.filter((f) => f.includes('/src/ts/')), 'no TypeScript mirror in gen/ (spec 12 AC6)').toEqual([]);
   });
 
   it('the declared semantic edge — exists() tolerates ENOENT only — keeps the real caller working: NodeShell.exists answers false for a missing path, true for node_modules', async () => {
