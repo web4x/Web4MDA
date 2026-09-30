@@ -48,7 +48,7 @@ describe('Web4MDA', () => {
   // 5s default, so load variance timed it out (5044ms). 15s still REDs a 3x slowdown — no regression masked. This test only.
   // AC2b (b): this test once ran the REAL chain here — generate + package.json write — in the REPO ROOT, rewriting 536
   // tracked files every suite run. What it claims is start()'s DISPATCH; the chain's output is gated where it may run:
-  // test/Pipeline.test.ts runs the real `npm start` (this same entry) in a SCRATCH copy and compares gen/ byte for byte.
+  // test/Pipeline.test.ts runs the real `npm start` (this same entry) in a SCRATCH copy and compares the generated files byte for byte.
   it('start() runs the chain when this module is the entry point, and exposes it as Web4MDA.running — without writing the repo', async () => {
     const chain = Promise.resolve(true);
     const main = vi.spyOn(Web4MDA.prototype, 'main').mockReturnValue(chain);

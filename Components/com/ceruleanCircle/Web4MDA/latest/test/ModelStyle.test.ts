@@ -65,7 +65,7 @@ class StyleRule {
 describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central', () => {
   const rule = new StyleRule();
 
-  it('AC5 — style enforced: no attribute-assignment construction anywhere in the components\' src/ (the TypeScript they hold — no longer mirrored into gen/, spec 12 AC6) (seed → RED)', () => {
+  it('AC5 — style enforced: no attribute-assignment construction anywhere in the components\' src/ (the TypeScript they hold — never mirrored, spec 12 AC6) (seed → RED)', () => {
     const sources = new Sources().init('Components').files.filter((f) => !f.includes('/latest/test/'));
     expect(sources.length, 'the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count)').toBe(TRACKED_TS.count); // guard: an emptied/wrong root cannot pass vacuously
     for (const f of sources) expect(rule.violations(readFileSync(f, 'utf8')), f).toEqual([]);

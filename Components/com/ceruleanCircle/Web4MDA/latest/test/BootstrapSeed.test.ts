@@ -7,7 +7,7 @@ import { NpmPackage } from '../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage
 /**
  * The two bootstrap arms oopExpert did not claim (oopPO routed them to oopTester): AC6's COLD half
  * (the seed suffices on a real no-node_modules tree) and AC5 at the ROOT via the WRITE path
- * (package.json byte-identity outside gen/, which the ROOT GATE — git ls-files gen — cannot see).
+ * (package.json byte-identity outside the generated files, which the ROOT GATE cannot see).
  * Both proven failable (seed -> RED). Cold arm uses a REAL tree, never the node_modules-symlink fixture.
  */
 const seedOf = (fullText: string): string => {
@@ -20,7 +20,7 @@ describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
     const full = readFileSync('package.json', 'utf8');
     const dir = mkdtempSync(`${tmpdir()}/web4mda-seed-`);
     for (const f of ['tsconfig.json', 'package-lock.json']) if (existsSync(f)) cpSync(f, `${dir}/${f}`);
-    for (const d of ['Components', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true }); // gen/ is retired (spec 12 inc 6 C4)
+    for (const d of ['Components', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true }); // the whole tree: every generated language lives in Components/ (spec 12 inc 6 C4)
     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY — node_modules ABSENT, never symlinked (real cold shape)
     const r = Child.spawnSync('npm', ['start'], { cwd: dir, encoding: 'utf8', stdio: 'pipe', timeout: 300000 });
     expect(r.status, `npm start exit (stderr: ${(r.stderr ?? '').slice(-300)})`).toBe(0); // child status, never shell $? after a pipe
@@ -34,7 +34,7 @@ describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
     expect(incomplete).not.toBe(full); // the byte-identity gate catches an incomplete cold regeneration
   });
 
-  it('AC5 at the ROOT (outside gen/): the atomic WRITE path produces bytes byte-identical to the committed root package.json', async () => {
+  it('AC5 at the ROOT (outside the generated files): the atomic WRITE path produces bytes byte-identical to the committed root package.json', async () => {
     const dir = mkdtempSync(`${tmpdir()}/web4mda-write-`);
     await NpmPackage.of().write(dir); // real write path (temp + rename) to a scratch root, never the served repo
     expect(readFileSync(`${dir}/package.json`, 'utf8')).toBe(readFileSync('package.json', 'utf8'));

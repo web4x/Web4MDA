@@ -72,7 +72,7 @@ export class M2OoshClass extends M2ES2020Class {
   /** Parse an OOSH script's source text into an M1 ClassModel. `name` is the object (the script/noun). */
   parse(name: string, source: string): ClassModel {
     const c = new ClassModel().init({
-      uuid: this.stableUuid(name), // deterministic so gen/oosh does not churn (only the class uuid reaches the output)
+      uuid: this.stableUuid(name), // deterministic so the generated oosh does not churn (only the class uuid reaches the output)
       name,
       level: 'M1',
       language: 'OOSH',
@@ -306,7 +306,7 @@ export class M2OoshClass extends M2ES2020Class {
     };
   }
 
-  /** Constructor-of-the-process: `tsx M2OoshClass.ts` → parse odocker + oo → gen/oosh/. No-op on import. */
+  /** Constructor-of-the-process: `tsx M2OoshClass.ts` → parse odocker + oo → the Package's latest/src/oosh/. No-op on import. */
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     if (!super.start(argv, entry)) return false;
     // OOSH is an EXTERNAL product: Web4MDA cannot compute its install path from its own root, so the location is
@@ -315,7 +315,7 @@ export class M2OoshClass extends M2ES2020Class {
     // guess in an env-var costume and silently wrong off this box. Absent → the step SKIPS VISIBLY, never silently.
     const sourceDir = globalThis.process?.env['OOSH_DIR'] ?? '';
     if (sourceDir === '') {
-      console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');
+      console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so the OOSH target is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');
       return true;
     }
     void M1Catalog.load()

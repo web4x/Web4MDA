@@ -5,11 +5,11 @@ import { ScratchClone } from './ScratchClone.js';
 
 /**
  * GenAtomicityProbe — oopTester's gate for spec/component-model.md AC2b (a): "every generated file is written with
- * writeAtomic — a reader never sees a half-written gen/ file". It runs the REAL `npm start` in a ScratchClone of the
+ * writeAtomic — a reader never sees a half-written generated file". It runs the REAL `npm start` in a ScratchClone of the
  * committed HEAD and measures TWO independent ways:
- * 1. DETERMINISTIC — inode + mtime of EVERY gen/ file before vs after. A temp-file + rename write gives a NEW inode; an
+ * 1. DETERMINISTIC — inode + mtime of EVERY generated file before vs after. A temp-file + rename write gives a NEW inode; an
  *    untouched file keeps its mtime. SAME inode + NEW mtime = rewritten IN PLACE = a reader could see a partial file.
- * 2. OBSERVED — while npm start runs, gen/ files are read in rotation and compared with the bytes before the run; any
+ * 2. OBSERVED — while npm start runs, generated files are read in rotation and compared with the bytes before the run; any
  *    difference (empty, partial, absent) is counted.
  * GREEN = npm start exit 0, 0 in place, 0 mismatched reads, 0 drifted, 0 added. RED baseline, measured on ebdf7d6
  * before the fix: 535 of 535 rewritten in place, 9 mismatched reads.

@@ -180,7 +180,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
       .focus('Web4MDA');
   }
 
-  /** Constructor-of-the-process: `npm run generate:graph` → the model's graph + the focused interface graph into gen/. No-op on import. */
+  /** Constructor-of-the-process: `npm run generate:graph` → the model's graph + the focused interface graph into the Package's latest/src/puml|svg. No-op on import. */
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
     if (!super.start(argv, entry)) return false;
     void M1Catalog.load()

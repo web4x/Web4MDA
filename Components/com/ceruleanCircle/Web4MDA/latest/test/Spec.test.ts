@@ -240,7 +240,7 @@ describe('spec + README stay TRUE by construction (doc-rot gate — derived from
 /**
  * ARM4 — the README State table as EVIDENCE, every claim derivable from disk (never a hand list).
  * Only the State cell is read: that is where each row cites its evidence in backticks.
- * BUILT row: every cited class resolves to exactly one src/**\/Name.ts, every cited src/gen/spec path and test exists,
+ * BUILT row: every cited class resolves to exactly one src/**\/Name.ts, every cited src/spec path and test exists,
  * and classes and tests are LINKED both ways — each cited class is imported by >=1 cited test, each cited test
  * imports >=1 cited class (import specifiers resolved relative to the test file, .js -> .ts; a name in a comment or
  * string does not count). SPECIFIED-ONLY row: its cited spec exists and its cited artifact class does NOT exist yet.
@@ -328,7 +328,7 @@ class StatusTable {
 }
 
 describe('ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent)', () => {
-  it('ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL', () => {
+  it('ARM4: every State row checks out against src/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL', () => {
     const r = new StatusTable().init().check();
     console.log(`ARM4 status table: CHECKED ${r.checked} / SKIPPED ${r.skipped.length} / TOTAL ${r.total}${r.skipped.length ? `\n${r.skipped.join('\n')}` : ''}`);
     expect(r.violations).toEqual([]);

@@ -46,7 +46,7 @@ class Placement {
   }
   /** The ORACLE, from the MODEL only: every concrete, non-interface UcpComponent descendant but the Package itself. */
   expected(catalog: M1Catalog, packageName: string): string[] {
-    // the component tree: the placed M1Catalog is a real component folder too (spec 12 rule 6 (a); gen/ is retired, inc 6 C4)
+    // the component tree: the placed M1Catalog is a real component folder too (spec 12 rule 6 (a), inc 6 C4)
     const models = [...catalog.classes(), catalog.placedModel()];
     const byName = new Map(models.map((m) => [m.name, m]));
     const isComponent = (m: ClassModel): boolean => {
@@ -197,7 +197,7 @@ describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc s
 });
 
 describe('T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopTester)', () => {
-  const gen = new Walk().init().files('Components').filter((f) => f.includes('/src/js/') && f.endsWith('.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js), not gen/
+  const gen = new Walk().init().files('Components').filter((f) => f.includes('/src/js/') && f.endsWith('.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js)
   const find = (name: string): string => {
     const hits = gen.filter((f) => f.endsWith(`/${name}.js`));
     if (hits.length !== 1) throw new Error(`generated ${name}.js: expected exactly one under /src/js/, found ${hits.length}`);

@@ -71,7 +71,7 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
   /**
    * Every generation target of this repository, in order, EVERY STEP AWAITED (bootstrap.md rule 2):
    * the catalogued classes in all languages, the OOSH target, the class graphs, the sample.
-   * Answers the produced targets — proven by every step exiting 0, never by probing gen/ (spec 12 AC6); in a browser
+   * Answers the produced targets — proven by every step exiting 0, never by probing the output (spec 12 AC6); in a browser
    * it answers none and touches nothing.
    */
   async generate(): Promise<string[]> {
@@ -89,7 +89,7 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return ['Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts'];
   }
 
-  /** What every step together must have produced: the repository's component tree (spec 12 rule 6) — every generated language lives in its component; gen/ is retired. */
+  /** What every step together must have produced: the repository's component tree (spec 12 rule 6) — every generated language lives in its component. */
   get targets(): string[] {
     return ['Components'];
   }

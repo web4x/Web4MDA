@@ -36,8 +36,8 @@ class M1Catalog extends UcpComponent {
     return unattached;
   }
   /**
-   * The language the components are WRITTEN in — their own `src/ts` holds it, so a generated copy in gen/ would only
-   * mirror them (spec 12 AC6, rule 6: gen/EAMD.ucp is retired for whatever the component folders hold). generate()
+   * The language the components are WRITTEN in — their own `src/ts` holds it, so a generated copy would only
+   * mirror them (spec 12 AC6, rule 6: nothing mirrors whatever the component folders hold). generate()
    * never writes it; the reproduce gate proves catalog -> TypeScript == the components' src.
    */
   get heldLanguage() {
@@ -81,8 +81,8 @@ class M1Catalog extends UcpComponent {
   }
   /**
    * The generated languages that already LIVE IN THEIR COMPONENT (spec 12 rule 6, Tron (a)): written to
-   * `<Owner>/latest/src/<language>/…` beside the TypeScript, never to gen/. inc 6 C2 moved the code languages, C3 the
-   * rest — the diagrams (puml, their derived svg, mmd), the OOSH target and the M0 sample — and C4 deleted gen/EAMD.ucp.
+   * `<Owner>/latest/src/<language>/…` beside the TypeScript. inc 6 C2 moved the code languages, C3 the
+   * rest — the diagrams (puml, their derived svg, mmd), the OOSH target and the M0 sample — and C4 retired the separate generated tree.
    */
   get homeDirectories() {
     return ["js", "thinglish.ts", "thinglish.js", "puml", "svg", "mmd", "oosh", "sample"];

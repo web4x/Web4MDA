@@ -7,7 +7,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 /**
  * spec/mof-self.md AC2 — "the generated MOF JS executes under PLAIN node" (oopTester, spec-11 inc-3 dispatch 2).
  * The REAL pipeline, not an in-process import: a child `node` (process.execPath — the engine node under `npm test`,
- * no tsx, no vitest loader) imports EVERY committed MOF module under gen/, constructs every exported class with
+ * no tsx, no vitest loader) imports EVERY committed MOF module in its component, constructs every exported class with
  * `new X()` and calls `init()` on it. The expected population is DERIVED from src/MOF on disk, never a count.
  */
 class PlainNodeMof {
@@ -31,7 +31,7 @@ class PlainNodeMof {
         if (e.isDirectory()) walk(p); else if (p.includes('/src/js/') && p.endsWith('.js') && wanted.has(p.split('/').pop().slice(0, -3))) files.push(p); } };
       const wanted = new Set(JSON.parse(process.argv[2]));
       const abstracts = new Set(JSON.parse(process.argv[3]));
-      walk(process.argv[1] + '/Components'); // spec 12 rule 6 (a): the generated MOF js lives in its component, not gen/
+      walk(process.argv[1] + '/Components'); // spec 12 rule 6 (a): the generated MOF js lives in its component
       const ok = []; const fail = [];
       for (const f of files.sort()) {
         const name = f.split('/').pop().replace(/\\.js$/, '');
@@ -71,7 +71,7 @@ const mofOnDisk = (): string[] => {
 };
 
 describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)', () => {
-  it('every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process', () => {
+  it('every src/MOF class has committed JS in its component, and ALL of it imports, constructs and init()s under a plain-node child process', () => {
     const expected = mofOnDisk();
     expect(expected.length).toBeGreaterThan(20); // non-empty: the whole MOF, M1 + M2 + M3
     const abstracts = new M1Catalog().init().classes().filter((c) => c.isAbstract).map((c) => c.name); // DERIVED from the model

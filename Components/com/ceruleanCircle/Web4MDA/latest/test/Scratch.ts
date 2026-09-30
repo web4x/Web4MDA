@@ -2,14 +2,14 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { expect } from 'vitest';
 
-/** A scratch copy of the repository to seed breakage into — the real scripts run there, the real gen/ stays untouched. */
+/** A scratch copy of the repository to seed breakage into — the real scripts run there, the real tree stays untouched. */
 export class Scratch {
   private dir = '';
   constructor() {}
   init(): this {
     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${this.dir}/${f}`);
-    for (const d of ['Components', 'scripts']) cpSync(d, `${this.dir}/${d}`, { recursive: true }); // gen/ is retired (spec 12 inc 6 C4)
+    for (const d of ['Components', 'scripts']) cpSync(d, `${this.dir}/${d}`, { recursive: true }); // every generated language lives in Components/ (spec 12 inc 6 C4)
     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_modules`);
     return this;
   }

@@ -18,7 +18,7 @@ import { Source } from './Source.js';
  *  B/C every component at Components/…/Web4MDA/MOF/<Mx>/<Name>/ (beside the Version), found set == expected set BOTH ways (missing or extra = RED)
  *  D  the producer's stated dotted name (the component's Version `namespace`) == the model-derived dotted name
  *  E  the model Mx agrees with RUNTIME LINEAGE (never a source parse); 0 or 2 lineages = CONFOUND
- *  F  Components/ holds only the root namespace `com` (gen/ is retired, spec 12 inc 6 C4)
+ *  F  Components/ holds only the root namespace `com` (spec 12 inc 6 C4)
  *  G1 zero source reads while the producer loads + lays out (every fs read API trapped, in a child process)
  *  G2 placement is a function of the MODEL only: invariant under cwd/root relocation; follows a changed model field
  */

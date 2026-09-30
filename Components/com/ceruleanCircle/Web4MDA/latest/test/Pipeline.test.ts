@@ -25,7 +25,7 @@ const SURFACE = {
 
 /**
  * The REAL generation pipeline as a child process — bare `npm start`, the ONE verb (the chain lives in `Web4MDA.generate()`, not package.json) —
- * never the in-process shortcut (an in-process gate was blind twice: e822a9f dropped gen/oosh, a dropped
+ * never the in-process shortcut (an in-process gate was blind twice: e822a9f dropped the OOSH output, a dropped
  * `M1Catalog.start()` made step 1 a silent no-op while tests stayed green). spec/mof.md §6 root gate.
  */
 class Pipeline {
@@ -44,7 +44,7 @@ class Pipeline {
     const out = Child.execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
     return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // every language written into Components/ (spec 12 rule 6 a); a gen/ path is kept so a regression to it is SEEN as uncommitted output
   }
-  /** Every GENERATED file, relative, sorted: the generated languages in Components/ (spec 12 rule 6 a; gen/ is retired, inc 6 C4). */
+  /** Every GENERATED file, relative, sorted: the generated languages in Components/ (spec 12 rule 6 a, inc 6 C4). */
   files(): string[] {
     const out: string[] = [];
     const walk = (dir: string): void => {

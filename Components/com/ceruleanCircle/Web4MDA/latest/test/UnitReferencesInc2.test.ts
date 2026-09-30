@@ -262,7 +262,7 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
 describe('T5.4 · ed15542 · the GENERATED JS executes it (oopTester)', () => {
   it('generated NodeShell (layout js): references [] by default, frozen, non-live; tracks what its model holds', async () => {
     const walk = (root: string): string[] => readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${root}/${e.name}`) : [`${root}/${e.name}`]));
-    const hits = walk('Components').filter((f) => f.includes('/src/js/') && f.endsWith('/NodeShell.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js), not gen/
+    const hits = walk('Components').filter((f) => f.includes('/src/js/') && f.endsWith('/NodeShell.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js)
     expect(hits).toHaveLength(1);
     const G = ((await import(pathToFileURL(`${process.cwd()}/${hits[0] ?? ''}`).href)) as Record<string, new () => { init(): { references: unknown[] } }>)['NodeShell'];
     if (G === undefined) throw new Error('generated NodeShell not exported');

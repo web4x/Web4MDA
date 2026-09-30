@@ -35,7 +35,7 @@ npm test
 
 Both resolve a Node ≥ 22 and provision the project's own npm units through the **same** stage-0 path (`scripts/bootstrap.mjs`), then hand over to `Web4MDA.start()`. `npm start` generates every target; `npm test` runs the suite and exits with the test runner's own code, writing nothing to the tree (`npm test -- test/X.test.ts` runs selected files). Everything else that used to be an npm script is a **method on the owning class** — `install()`, `generate()`, `build()`, `typecheck()`, `test()` — so the behaviour is in code that can be gated, not in `package.json`.
 
-Generation runs four steps in order (the catalogued classes, the OOSH target, the class graphs, the sample) and writes every target INTO ITS COMPONENT, `Components/…/<Owner>/latest/src/<language>/` beside the TypeScript (spec 12 rule 6; `gen/` is retired), which **is committed**: the generated output is readable on GitHub, and a model change shows up as a diff of its own output.
+Generation runs four steps in order (the catalogued classes, the OOSH target, the class graphs, the sample) and writes every target INTO ITS COMPONENT, `Components/…/<Owner>/latest/src/<language>/` beside the TypeScript (spec 12 rule 6), which **is committed**: the generated output is readable on GitHub, and a model change shows up as a diff of its own output.
 
 The suite and the typechecker are invoked through the same Node-22 shim:
 

@@ -21,7 +21,7 @@ import { Unit } from '../src/ts/EAM/layer3/Unit.js';
 
 /**
  * spec/ucp.md T1-T8, INCREMENT 1 (Tree = TreeNode, File a non-unit leaf, UcpUnit extends File) — oopTester gate at
- * 6dca1cb, on the PRODUCTION classes and on the GENERATED JS. Scan lists are DERIVED (catalog, src/ and gen/ walks).
+ * 6dca1cb, on the PRODUCTION classes and on the GENERATED JS. Scan lists are DERIVED (catalog, src/ and generated-file walks).
  * SKIPPED visibly: T5.2-T5.5 (the Unit/scenario store — HELD; references — increment 2), T8's async fs wrapping and
  * BrowserFile (not built yet).
  */
@@ -192,7 +192,7 @@ describe('T1-T8 · increment 1 · production classes (oopTester)', () => {
 });
 
 describe('T2/T4/T6 · increment 1 · the GENERATED JS executes the same rules (oopTester)', () => {
-  const gen = new Walk().init().files('Components').filter((f) => f.includes('/src/js/') && f.endsWith('.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js), not gen/
+  const gen = new Walk().init().files('Components').filter((f) => f.includes('/src/js/') && f.endsWith('.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js)
   const find = (name: string): string => {
     const hits = gen.filter((f) => f.endsWith(`/${name}.js`));
     if (hits.length !== 1) throw new Error(`generated ${name}.js: expected exactly one under /src/js/, found ${hits.length}`);

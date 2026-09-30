@@ -64,7 +64,7 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
     expect(definitions.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')))).toEqual([]); // … and are not an import
   });
 
-  it('the GENERATED surface (js, thinglish.ts, thinglish.js — derived walk; ts is the components\' own src, scanned above, never mirrored into gen/): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {
+  it('the GENERATED surface (js, thinglish.ts, thinglish.js — derived walk; ts is the components\' own src, scanned above, never mirrored): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {
     const files = WALK.files('Components').filter((f) => GENERATOR.isGenerated(f) && LANGUAGES.test(f) && /\.(ts|js)$/.test(f)); // spec 12 rule 6 (a): the generated languages live in their components
     expect(files.length).toBeGreaterThan(100);
     const hits = files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')));

@@ -199,7 +199,7 @@ export class M2OoshClassDefinition {
           returnType: 'ClassModel',
           body: [
             'const c = new ClassModel().init({',
-            '  uuid: this.stableUuid(name), // deterministic so gen/oosh does not churn (only the class uuid reaches the output)',
+            '  uuid: this.stableUuid(name), // deterministic so the generated oosh does not churn (only the class uuid reaches the output)',
             '  name,',
             "  level: 'M1',",
             "  language: 'OOSH',",
@@ -691,7 +691,7 @@ export class M2OoshClassDefinition {
             '// guess in an env-var costume and silently wrong off this box. Absent → the step SKIPS VISIBLY, never silently.',
             "const sourceDir = globalThis.process?.env['OOSH_DIR'] ?? '';",
             "if (sourceDir === '') {",
-            "  console.log('generate:oosh \u2014 SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');",
+            "  console.log('generate:oosh \u2014 SKIPPED: OOSH_DIR is not set, so the OOSH target is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');",
             '  return true;',
             '}',
             'void M1Catalog.load()',

@@ -177,7 +177,7 @@ describe('M1Catalog', () => {
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
     const placed = 'M1Catalog'; // the ONE placed MOF unit (Tron d2cf919, design (a) 4e9ae61): after the catalogued classes, in every CODE language
-    expect(written.filter((p) => p.includes('/src/ts/')), 'no TypeScript in gen/: the components hold it (spec 12 AC6, rule 6)').toEqual([]);
+    expect(written.filter((p) => p.includes('/src/ts/')), 'no TypeScript is generated: the components hold it (spec 12 AC6, rule 6)').toEqual([]);
     const expected = [
       ...names.map((n) => at(n, 'js', `${n}.js`)),
       at(placed, 'js', `${placed}.js`),
@@ -211,7 +211,7 @@ describe('M1Catalog', () => {
     }
   });
 
-  it('the TypeScript rendering is the components\' own src (modulo comments/blank lines) — rendered in memory, never read back from gen/ (spec 12 AC6)', () => {
+  it('the TypeScript rendering is the components\' own src (modulo comments/blank lines) — rendered in memory, never read back from generated output (spec 12 AC6)', () => {
     const catalog = new M1Catalog().init();
     const ts = catalog.heldLanguage;
     ts.within(catalog.homeLayout()); // address math only: the repo MIRRORS the layout, so the rendered specifiers are src's

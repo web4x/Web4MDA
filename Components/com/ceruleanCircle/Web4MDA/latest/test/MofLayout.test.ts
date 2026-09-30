@@ -9,7 +9,7 @@ import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
 /**
  * spec/mof-self.md AC5 + rule 5 — MOF in the layout. Every MOF component sits at
  * `Web4MDA/MOF/<Mx>/<Component>/latest/…`, placed by its MODEL namespace (never a path read at runtime); its
- * version's dotted name is exact; `gen/` is retired (spec 12 inc 6 C4). Every expectation is DERIVED from the catalog.
+ * version's dotted name is exact; everything lives in the component tree (spec 12 inc 6 C4). Every expectation is DERIVED from the catalog.
  */
 class MofComponents {
   private catalog = new M1Catalog();
