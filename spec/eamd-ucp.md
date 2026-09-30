@@ -55,7 +55,9 @@ gen/EAMD.ucp/
    - a class that implements `View` → **layer5**
    - any other class → **layer2**
 
-   **layer1** (ONCE, infrastructure) and **layer4** (Processes, classes that orchestrate interfaces) are defined, but no class in this repository is one yet. Their derivation marker is specified when the first such class arrives. Until then, a class is never *guessed* into those layers.
+   - a class that implements `Process` → **layer4** (RULED 2026-09-30 by oopPO when the first such class arrived — spec 12 inc 3 `BrowserFile`/`BrowserFolder`, which [component-model.md](component-model.md) item 3 already places at layer4; `Process` is a Thinglish interface, mirroring `View` → layer5. Overrulable by Tron. **OPEN for Tron:** whether `FileServer` is a Process too — until he rules it stays layer2, never guessed.)
+
+   **layer1** (ONCE, infrastructure) is defined, but no class in this repository is one yet; its derivation marker is specified when the first such class arrives. Until then, a class is never *guessed* into that layer. ~~**layer4** … marker is specified when the first such class arrives~~ — specified above.
 6. **Component grouping is derived.**
    - A class extending `UcpComponent` → its own component folder.
    - That component's models (what its `defaultModel()` returns), and interfaces realised only by it → units inside that folder.
