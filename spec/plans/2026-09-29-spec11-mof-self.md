@@ -1,5 +1,7 @@
 <!-- PLAN RECORD. Approved by Tron via Claude Code plan mode at 2026-09-29T13:48:05.902Z. Original location: /root/.claude/plans/toasty-knitting-token.md (that single plan file was OVERWRITTEN by each later plan, so this copy was RECOVERED verbatim from session transcript ~/.claude/projects/-var-dev-Workspaces-AI-Claude/1bae1524-edff-450c-9ed4-17f77511ea3e.jsonl line 12299, 2026-09-30, by oopPO). Kept as history: the spec is the authority; where they differ, the spec's later in-place amendments win. -->
 
+> **SUPERSEDED IN PART 2026-09-30 (oopPO):** every layout path below of the form `Web4MDA/latest/<Namespace or Component>/…` is replaced by Tron's ruling that sub-components sit BESIDE the Version — `Web4MDA/<Namespace or Component>/…`, next to `Web4MDA/latest/` ([eamd-ucp.md](../eamd-ucp.md) rule 4, built 7a7304c). The package's OWN units stay in `Web4MDA/latest/src|test/`. This plan is kept as the approved history; the spec is the current rule.
+
 # Plan: the self-describing MOF — MOF classes as catalogued UcpComponents under Web4MDA/latest/MOF/Mx/, no factories, generated MOF diagrams (Web4MDA)
 
 ## Context

@@ -29,7 +29,7 @@ This ruling supersedes [mof.md](mof.md) §B point 3 for the MOF classes. That po
 4. **No catalogued class has a static `node:` import, MOF included.** Node capability is reached by a dynamic import inside an async method ([bootstrap.md](bootstrap.md) rule 3, widened from `Web4MDA.ts` to all of `src/`).
 5. **A class's namespace is a MODEL field, never a path read at runtime.**
    - `ClassModel.namespace` (for example `'MOF.M2'`, default `''`) is filled by the reader **once**, at migration.
-   - The layout places the component folder under `Namespace.declare(namespace, packageLatest)`, so `M2AbstractClass` lives at `Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/<lang>/EAM/layerN/…` with dotted name `com.ceruleanCircle.Web4MDA.latest.MOF.M2.M2AbstractClass.latest`.
+   - ~~The layout places the component folder under `Namespace.declare(namespace, packageLatest)`, so `M2AbstractClass` lives at `Web4MDA/latest/MOF/M2/M2AbstractClass/latest/…` with dotted name `com.ceruleanCircle.Web4MDA.latest.MOF.M2.M2AbstractClass.latest`.~~ **SUPERSEDED 2026-09-30 (Tron: sub-components BESIDE the Version, [eamd-ucp.md](eamd-ucp.md) rule 4; built 7a7304c):** the component folder hangs on the Package beside `latest` — `Web4MDA/MOF/M2/M2AbstractClass/latest/src/<lang>/EAM/layerN/…`, dotted name `com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest` (gated test/MOF/MofLayout.test.ts:50). Tron's 2026-09-29 quote above (`…/Web4MDA/latest/MOF/…`) is kept verbatim as history; this ruling supersedes its path.
 6. **The reader is a one-time migration, never a producer.** After the import, no producer scans `src/` ([mof.md](mof.md): "never from a scan of `src/`").
 
 ## Acceptance criteria (each failable: seed → RED → revert → GREEN, on an isolated clone of the named sha)
@@ -41,7 +41,7 @@ This ruling supersedes [mof.md](mof.md) §B point 3 for the MOF classes. That po
   - A whole-MOF diagram (`Web4MDA-MOF`) has nodes equal to the catalogued MOF classes (derived) and edges equal to their `generalization`, `realization` and `instanceOf` relationships.
   - A focused `M2AbstractClass` diagram shows its chain to `UcpComponent<ClassModel>`.
   - Both come from catalog ClassModels, never from `src/`.
-- **AC5 — MOF in the layout.** Every MOF component sits at `Web4MDA/latest/MOF/<Mx>/<Component>/latest/…` (the derived oracle nests by namespace). The dotted name is exact, and `gen/` still holds only `EAMD.ucp`.
+- **AC5 — MOF in the layout.** Every MOF component sits at ~~`Web4MDA/latest/MOF/<Mx>/<Component>/latest/…`~~ **`Web4MDA/MOF/<Mx>/<Component>/latest/…` (beside the Version, 2026-09-30)** (the derived oracle nests by namespace). The dotted name is exact, and `gen/` still holds only `EAMD.ucp`.
 
 ## Increments (ranked by oopPO; one at a time)
 
