@@ -171,7 +171,22 @@ describe('M3Class', () => {
     const files = new Factories().init('src').files();
     expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreaterThan(20); // MOF is IN the scan, not exempt
     expect(files.filter((f) => staticNode.in(readFileSync(f, 'utf8')))).toEqual([]);
-    expect(files.some((f) => /await import\('node:fs(\/promises)?'\)/.test(readFileSync(f, 'utf8')))).toBe(true); // the sanctioned form exists and is NOT flagged (node:fs/promises since spec 12: NodeJSFile/NodeJSFolder)
+    // the sanctioned form exists AS CODE and is NOT flagged (node:fs/promises since spec 12: NodeJSFile/NodeJSFolder).
+    // oopTester (gate owner, 57927eb): read CODE, not text — M1Catalog's MODELLED body strings contain the same text as
+    // data, so a raw-text check stayed green with the form removed from every real file (seed measured on a clone).
+    const sanctionedAsCode = (text: string): boolean => {
+      const literals: string[] = [];
+      const code = text
+        .replace(/\/\*[\s\S]*?\*\//g, ' ')
+        .replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1 ')
+        .replace(/`(?:\\[\s\S]|[^`\\])*`|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"/g, (lit) => {
+          literals.push(lit.slice(1, -1));
+          return ` S${literals.length - 1} `;
+        });
+      return [...code.matchAll(/\bawait\s+import\s*\(\s*S(\d+)\b/g)].some((m) => /^node:fs(\/promises)?$/.test(literals[Number(m[1])] ?? ''));
+    };
+    expect(files.some((f) => sanctionedAsCode(readFileSync(f, 'utf8')))).toBe(true);
+    expect(sanctionedAsCode("body: ['const fs = await import(\\'node:fs/promises\\');'],")).toBe(false); // a modelled body string is DATA
   });
 
   it('inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
