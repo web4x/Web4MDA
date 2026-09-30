@@ -49,11 +49,11 @@ Thinglish.ts keeps the generics (`Container<T>`, `implements Container<File>`) *
 | `Displayable` | `name`, `displayName`, `icon`, `badge`, `description` (getters) | `UcpComponent` (from its `ItemModel`; `name` defaults to the class name, `displayName` to `name`) |
 | `Component` | `extends Tree` — a tree node (`parent`) — + `init(model: Model): this`, `isInitialized` (the radical-oop §3 contract) | `UcpComponent` (and so DefaultFile, DefaultFolder, Package, Web4MDA) |
 | `View` | marker — members arrive with the first view class | — |
-| `Tree` | `extends Interface`: `parent` (a relationship, `0..1`) — the fundamental tree node (Tron: "container extends tree extends interface") | `Container<T>` by extension; hence every component |
-| `Container<T>` | `extends Tree`: adds `children: T[]` (a collection, `0..n`) — a tree node with typed children; the template (convention 5) | `Folder` (`Container<File>`, and so every component), `Package` (re-bound to `Container<UcpComponent>`) |
-| `File` | `extends Unit`: `path` — the contract of a file ([ucp.md](ucp.md)) | `DefaultFile`; every component through `Folder` |
-| `Folder` | `extends File implements Container<File>`: `parent`, `children: File[]` — a file that contains | `UcpComponent` (every component is a folder), `DefaultFolder` |
-| `Unit` | `uuid` — a unit enforces its uuid ([ucp.md](ucp.md)) | `Model` (by `extends`; the uuid is minted in `TypedModel`), `UcpUnit` (its uuid is its model's) and so `UcpComponent`, `File`, `Folder` |
+| `Tree<C = Tree>` | **REVISED 2026-09-30 ([ucp.md](ucp.md) T1): a TreeNode AND a container** — `parent: Tree` (`0..1`) + `children: C[]` (`0..n`, the template parameter `C`, default `Tree`). ~~`extends Interface`: `parent` only~~ | every File (as a leaf), Folder, every component |
+| ~~`Container<T>`~~ **RETIRED 2026-09-30 into `Tree` (T1)** | `extends Tree`: adds `children: T[]` (a collection, `0..n`) — a tree node with typed children; the template (convention 5) | `Folder` (`Container<File>`, and so every component), `Package` (re-bound to `Container<UcpComponent>`) |
+| `File` | **`extends Tree`, a LEAF, NOT a Unit (T2)**: children always empty, no `add`, derived `path` — the contract of a raw file ([ucp.md](ucp.md)). ~~`extends Unit`~~ | `DefaultFile`; every component through `Folder` |
+| `Folder` | `extends File`, a container (T3): `parent`, `children: File[]`, `add` — a file that contains. ~~`implements Container<File>`~~ | `UcpComponent` (every component is a folder), `DefaultFolder` |
+| `Unit` | `uuid` — a unit enforces its uuid ([ucp.md](ucp.md)) | `Model` (by `extends`; the uuid is minted in `TypedModel`), `UcpUnit` (its uuid is its model's; **`UcpUnit extends File implements Unit`, T4**) and so `UcpComponent` — ~~`File`, `Folder`~~ (**a File is not a Unit, T2**) |
 
 ## 3. What Thinglish does NOT change
 
@@ -64,7 +64,7 @@ Thinglish.ts is `M2TypescriptClass` (types, visibility, `abstract`, `override`, 
 1. Both dialects have the §3 shape, create themselves through `M3Class`, `language` = `Thinglish`, `directory` = `thinglish.js` / `thinglish.ts`, `extensionOf` by kind; the catalog's `interfaceClasses()` are exactly `Displayable`, `Component`, `View`, all abstract and extending `Interface`.
 2. `src/` obeys the convention: no `export interface` anywhere; each interface file is `export abstract class X extends Interface`.
 3. Thinglish.js: `Displayable.interface.js` imports `./Interface.class.js`, its members throw with the agreed message, no `interface`/`implements`/`abstract` keyword in code; loaded, `Object.getPrototypeOf(Displayable) === Interface`, `Interface.prototype` owns only `constructor`.
-4. Thinglish.js: `UcpComponent.class.js` carries kind-named value imports (none ending in bare `.js`) and the exact getter; loaded, `UcpComponent.implements` deep-equals `[Displayable, Component]`, each element's prototype is `Interface`, `Web4MDA.implements` inherits it; `Model.class.js` has no getter; `Web4MDA` behaves as in ES2020.
+4. Thinglish.js: `UcpComponent.class.js` carries kind-named value imports (none ending in bare `.js`) and the exact getter; loaded, `UcpComponent.implements` deep-equals ~~`[Displayable, Component]`~~ **its current cumulative set (read it from the class, [ucp.md](ucp.md) — stale literal fixed 2026-09-30)**, each element's prototype is `Interface`, `Web4MDA.implements` inherits it; `Model.class.js` has no getter; `Web4MDA` behaves as in ES2020.
 5. Thinglish.ts: `.class.ts` / `.interface.ts` files keep `abstract` members and the typed getter — and the whole `gen/thinglish.ts/` **type-checks under this repository's strict `tsconfig`** (`tsc --noEmit`, run by the test).
 6. Plain ES2020 renders an interface as its abstract class *without* members; Thinglish keeps them.
 7. Failable: a seeded interface appears in the getter (.js) and the `implements` clause (.ts).

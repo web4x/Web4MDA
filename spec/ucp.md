@@ -1,14 +1,39 @@
 # UCP — Unit · Component · Package
 
-*Spec 5. **Read the body for the current shape** (`Component extends Tree`; `Container<T> extends Tree`, decoupled; `UcpComponent implements Folder` — Design A, 2026-09-17). The quotes below are the HISTORY of the directives, in order; the first is superseded by Design A and kept as Tron's words, not as the premise. — Tron, 2026-09-15 (superseded 2026-09-17): "Components are unit containers, but not component containers. Container needs to be a templated class — not supported by TypeScript nor JavaScript — so we add it as a convention to Thinglish. Component containers are packages." — and, earlier the same day: "Classes and model classes and all files are units. Define an interface Unit implemented by Model — units enforce the uuid — so Model extends Unit. Components are composed from units and need to comply to 4 principles which we evaluate later. Packages are components composed of components. Components obviously implement Tree."*
+*Spec 5. ★ **2026-09-30: the section "REVISED 2026-09-30" under U supersedes every statement below that a File is a Unit, that files are units, that `Container` exists, or that `UcpComponent.children` are `File[]`.** Earlier text is kept struck or marked as history. **Read the body for the current shape** (`Component extends Tree`; `Container<T> extends Tree`, decoupled; `UcpComponent implements Folder` — Design A, 2026-09-17). The quotes below are the HISTORY of the directives, in order; the first is superseded by Design A and kept as Tron's words, not as the premise. — Tron, 2026-09-15 (superseded 2026-09-17): "Components are unit containers, but not component containers. Container needs to be a templated class — not supported by TypeScript nor JavaScript — so we add it as a convention to Thinglish. Component containers are packages." — and, earlier the same day: "Classes and model classes and all files are units. Define an interface Unit implemented by Model — units enforce the uuid — so Model extends Unit. Components are composed from units and need to comply to 4 principles which we evaluate later. Packages are components composed of components. Components obviously implement Tree."*
 
 UCP is the composition law of Web4MDA: what a thing IS at each grain. Every UCP term is a class or a Thinglish interface in `src/` ([thinglish.md](thinglish.md)) and therefore a catalogued, generated M1 class ([mof.md](mof.md)).
 
 ## U — Unit
 
+### REVISED 2026-09-30 — Tree = TreeNode · File ≠ Unit · UcpUnit extends File (Tron)
+
+Tron, verbatim: *"Tree should be like a TreeNode, but keep the name Tree. but a TreeNode has a parent of type TreeNode and an array of children[] :TreeNode as default types. so Folder is a tree node but also file is a tree node. UcpComponents are TreeNodes but of UcpUnits. also a UcpUnit is a File"* · *"a tree is a container. as a folder is a container. files are tree leaves with no children. UcpComponents are Folders and containers and trees"* · *"a file is not a unit. so it is UcpUnit extends File. files are not by default units. units are unique and have a uuid and live in a central place only once. they can be referenced as ln links in linux at multiple places and track their references in the UnitModel. files can have copies. unit copies stay in sync, either because they are local ln links or remote synchronized on changes. … on the basis of these properties we will later design the Unit and scenario store."* · *"nodejs files do not have a uuid.... but DefaultFile which is a UcpComponent should have a uuid and be a unit. EAM layer2 is the radical OOP UcpComponent wrapper for nodejs asynchronous file functions. the EAM layer4 is the browser loadable version of a BrowserFile which operations are executed on the server side DefaultFile or NodeJSFile in our special case."*
+
+**Rules:**
+- **T1 — Tree is a TreeNode and a container.** `parent: Tree | undefined` and `children: C[]` with `C extends Tree = Tree` (a template, [thinglish.md](thinglish.md) convention 5). **`Container` is RETIRED into Tree** — its job is Tree's child type parameter.
+- **T2 — A File is a tree LEAF and NOT a Unit.** Its `children` are always empty (frozen, by value) and it has no `add()`; `path` and `breadcrumb` are derived by walking `parent` ([eamd-ucp.md](eamd-ucp.md) rule 1). A File has **no uuid** — a Node.js filesystem file is exactly this. **Files can have independent copies.**
+- **T3 — A Folder is a File that contains:** `Folder extends File`, `children: File[]`, `add()`.
+- **T4 — `UcpUnit extends File implements Unit`:** a unit is a file that is ALSO unique; files are not units by default.
+- **T5 — Unit properties** (the foundation of the future Unit and scenario store):
+  1. A unit is **unique**: it has a **uuid**.
+  2. It **lives in ONE central place, only once**.
+  3. It may be **referenced from many places as `ln` links**. Property: every reference resolves to the one unit, and an edit through any reference changes that one unit. Mechanism (recommended: a symbolic link pointing at the central location, since a hard link has no distinguished original) belongs to the store spec.
+  4. It **tracks its references in its model (`UnitModel`)**.
+  5. **Unit "copies" stay in sync** — locally because they are `ln` links, remotely by synchronisation on change. (Contrast T2: file copies are independent.)
+- **T6 — `UcpComponent extends UcpUnit implements Folder, Component, Displayable`:** a container **of UcpUnits** — `children: UcpUnit[]`. **`Package`**: `children: UcpComponent[]` (a UcpComponent is a UcpUnit).
+- **T7 — `Model extends Unit` (Tron 2026-09-15) STANDS:** every object with a model is a unit; raw filesystem files are not objects with models, so they carry no uuid.
+- **T8 — `DefaultFile` is a `UcpComponent`**, therefore a unit (uuid) and a folder — Design A stands. **EAM layer2:** `DefaultFile` is the radical-OOP UcpComponent wrapper of **Node.js asynchronous file functions**. **EAM layer4 (Processes):** a browser-loadable **`BrowserFile`** whose operations are **executed server-side** by the `DefaultFile` — a `NodeJSFile` in our Node.js case. *Open:* the class name `DefaultFile` vs `NodeJSFile`; *not built yet:* the async fs wrapping and `BrowserFile`.
+- **HELD:** the central place, the `ln` mechanism and remote synchronisation are the **Unit and scenario store**, designed later on T5.
+
+**Increments (oopPO ranks; oopExpert builds; oopTester gates; Tron rules DONE):** (1) T1–T4, T6 reshape — Container retired, File a non-unit leaf, `UcpUnit extends File`, `UcpComponent.children: UcpUnit[]`, the catalog/runtime `typeArguments` mismatch fixed; (2) T5.4 — `references` in the unit's model (`RelationshipModel` kind `references`), properties only, no store; later: T8's async wrapper and `BrowserFile`.
+
+**Acceptance (all failable, on an isolated clone of the named sha):** a File's `children` are empty and frozen and File has no `add` (seed either → RED) · `File` reaches neither `Unit` in its chain nor in `implements`, `UcpUnit` is `instanceof File` and realises `Unit` (seed `File extends Unit` → RED) · a non-UcpUnit File as a UcpComponent child is refused (type + runtime guard) · no `Container` anywhere in `src/`, the catalog, `implements` or `typeArguments` (derived scan) · the whole-MOF diagram regenerates from the model with `File → Tree` and `UcpUnit → File` · cold `npm test` stays green.
+
+
 *The JSON form of every model — `toJSON()` + typed `init(json)` — is spec/model-json.md (oopPO-owned); a component-folder's model file is that output.*
 
-**A unit is anything with a uuid.** Classes, model classes, files, attributes, methods, relationships, imports — all units.
+**A unit is anything with a uuid.** Classes, model classes, ~~files,~~ attributes, methods, relationships, imports — all units. *(files: SUPERSEDED 2026-09-30, T2 — a file is not a unit.)*
 
 - `Unit` (`src/Unit.ts`) is a Thinglish interface: `abstract class Unit extends Interface { abstract get uuid(): string; }`. It *enforces* the uuid: nothing can be a `Unit` without one.
 - `Model extends Unit` (`src/Model.ts`): every model is a unit. `TypedModel` is where the uuid is minted (`crypto.randomUUID()` at birth, D1); every `XModel` inherits it. The catalog gate walks every class model and every attribute / method / relationship / import model inside it and asserts a v4 uuid on each.
@@ -20,14 +45,14 @@ UCP is the composition law of Web4MDA: what a thing IS at each grain. Every UCP 
 
 *(2026-09-17, later the same day: with File a complete component, `UcpUnit` has `UcpComponent` as its only subclass. It stays — the unit machinery and the component behaviour are different things, and the layering is what let File move up without duplicating anything. Collapsing it is a one-line design call for Tron if he prefers.)*
 
-Tron: *"in linux everything is a file, and files implement Unit."* A File has a model and therefore a uuid. The §3 machinery does not live only in `UcpComponent`: `UcpUnit` (`src/UcpUnit.ts`, abstract, `implements Unit`) is the base of **every class with a model** — `model: Partial<Model>`, `init()`, `isInitialized`, `uuid` (its model's), `defaultModel()` — and nothing else. `UcpComponent extends UcpUnit` adds Displayable + Component. This refines the DRY law of radical-oop §3: *classes with models extend `UcpUnit`; components extend `UcpComponent`*. `implements` is cumulative up the chain ([thinglish.md](thinglish.md) convention 3): `UcpUnit.implements = [Unit]`, `UcpComponent.implements = [Unit, Displayable, Component]`.
+~~Tron: *"in linux everything is a file, and files implement Unit."* A File has a model and therefore a uuid.~~ *(SUPERSEDED by Tron 2026-09-30: "a file is not a unit" — T2/T4; kept as history.)* The §3 machinery does not live only in `UcpComponent`: `UcpUnit` (`src/UcpUnit.ts`, abstract, `implements Unit`) is the base of **every class with a model** — `model: Partial<Model>`, `init()`, `isInitialized`, `uuid` (its model's), `defaultModel()` — and nothing else. `UcpComponent extends UcpUnit` adds Displayable + Component. This refines the DRY law of radical-oop §3: *classes with models extend `UcpUnit`; components extend `UcpComponent`*. `implements` is cumulative up the chain ([thinglish.md](thinglish.md) convention 3): `UcpUnit.implements = [Unit]`, `UcpComponent.implements = [Unit, Displayable, Component]`.
 
 ### File and Folder
 
 | | is | has | implements |
 |---|---|---|---|
-| `File` (interface, `extends Unit`) | the contract of a file: a unit with a `path` (later its MimeType) | — | implemented by `DefaultFile` and, through `Folder`, by every component |
-| `Folder` (interface, `extends File implements Container<File>`) | the contract of a file that contains: `parent`, `children: File[]` | — | implemented by `UcpComponent` (every component) and `DefaultFolder` |
+| `File` (interface, ~~`extends Unit`~~ **`extends Tree`, a leaf, not a Unit — T2**) | the contract of a file: a unit with a `path` (later its MimeType) | — | implemented by `DefaultFile` and, through `Folder`, by every component |
+| `Folder` (interface, `extends File`, ~~`implements Container<File>`~~ **a container, `children: File[]` — T3**) | the contract of a file that contains: `parent`, `children: File[]` | — | implemented by `UcpComponent` (every component) and `DefaultFolder` |
 | `DefaultFile extends UcpComponent implements File` | the default file component (`FileModel`) | `uuid`, `name`, `path`, `parent`, `children` (a component is a folder) | `[Unit, Displayable, Component, Folder, File]` |
 | `DefaultFolder extends UcpComponent implements Folder` | the default folder component (`FileModel`) | the same | `[Unit, Displayable, Component, Folder]` |
 
