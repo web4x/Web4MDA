@@ -38,6 +38,14 @@ export class Source {
     return hit;
   }
 
+  /**
+   * The class names of one META-LEVEL (`M1`, `M2`, `M3`) over the WHOLE tree — by the level's naming law, never by folder:
+   * since AC4 an abstract meta class (M3Element) sits in the Package's own src, so a folder walk DROPS it (oopPO L1).
+   */
+  atLevel(level: 'M1' | 'M2' | 'M3'): string[] {
+    return this.names.filter((n) => new RegExp(`^${level}[A-Z]`).test(n));
+  }
+
   /** The class names under one namespace folder (`MOF/M3`) — the former `src/MOF/M3` listing. */
   namesIn(namespace: string): string[] {
     return this.files

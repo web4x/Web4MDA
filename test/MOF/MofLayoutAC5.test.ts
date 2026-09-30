@@ -244,6 +244,7 @@ class PlacementRun {
     const root = process.cwd();
     const probe = `
       import fs from 'node:fs';
+      import nodePath from 'node:path';
       import { syncBuiltinESMExports } from 'node:module';
       import { pathToFileURL } from 'node:url';
       const [root, genRoot, seedsJson, renJson] = process.argv.slice(1);
@@ -253,14 +254,20 @@ class PlacementRun {
       const ren = JSON.parse(renJson);
       const sourceReads = [];
       let other = 0;
-      const isSource = (p) => { const s = String(p); return s.startsWith(root + '/Components') || s === 'Components' || s.startsWith('Components/') || s.startsWith('./src'); };
+      // A read made BY THE MODULE LOADER (stack through node:internal/modules/ — e.g. M1Layout.load's sanctioned import() of a
+      // component) is code loading, not reading source as data; it surfaced only once file: URLs resolved (FileServer.ts).
+      // L2 (oopPO): decided by the RESOLVED path under the root — URL, file: string, ./, ../ or absolute spelling all resolve
+      // first (root realpath'd too, before any trap is installed), so no spelling of a source path can escape the detector.
+      const sourceRoots = [nodePath.resolve(root, 'Components'), fs.realpathSync(nodePath.resolve(root, 'Components'))];
+      const pathOf = (p) => (p instanceof URL ? decodeURIComponent(p.pathname) : String(p).startsWith('file:') ? decodeURIComponent(new URL(String(p)).pathname) : String(p));
+      const isSource = (p) => { if (typeof p === 'number') return false; const abs = nodePath.resolve(pathOf(p)); return sourceRoots.some((r) => abs === r || abs.startsWith(r + '/')); };
       const names = ['readFileSync', 'readFile', 'readdirSync', 'readdir', 'openSync', 'open', 'createReadStream', 'readSync', 'read',
         'opendirSync', 'opendir', 'statSync', 'stat', 'lstatSync', 'lstat', 'existsSync', 'accessSync', 'access', 'readlinkSync',
         'readlink', 'realpathSync', 'readvSync', 'readv'];
       const originals = {};
       const trap = (name, orig) => function (...args) {
         const caller = (new Error().stack ?? '').split('\\n').slice(2).find((l) => !l.includes('node:internal')) ?? '';
-        if (isSource(args[0]) && !caller.includes('/node_modules/')) { sourceReads.push(name + ' ' + String(args[0])); throw new Error('source read during placement: ' + name); }
+        if (isSource(args[0]) && !caller.includes('/node_modules/') && !(new Error().stack ?? '').includes('node:internal/modules/')) { sourceReads.push(name + ' ' + String(args[0])); throw new Error('source read during placement: ' + name); }
         other++;
         return orig.apply(this, args);
       };
@@ -398,6 +405,10 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       "import('node:fs')": "(await import('node:fs')).readFileSync(root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
       'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readdirSync(root + '/Components')",
       'fs.promises.readdir': "await fs.promises.readdir('Components')",
+      // L2 escape spellings — each a REAL source read the old prefix detector did not see (./, file: URL, a ../ detour)
+      'fs.readFileSync ./': "fs.readFileSync('./Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
+      'fs.readFileSync URL': "fs.readFileSync(new URL('file://' + root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts'), 'utf8')",
+      'fs.statSync ../': "fs.statSync(root + '/gen/../Components/com/ceruleanCircle/Web4MDA/MOF')",
     };
     const labels = Object.keys(seeds);
     const r = new PlacementRun().init().run({ seeds: [...Object.values(seeds), 'void (6 * 7)'] });

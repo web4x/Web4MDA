@@ -117,7 +117,9 @@ describe('M3Class', () => {
   });
 
   it('M3 MUST NOT depend on M2 (Tron): no file in src/MOF/M3 imports from M2', () => {
-    for (const f of new Source().init().namesIn('MOF/M3')) {
+    const m3 = new Source().init().atLevel('M3'); // by META-LEVEL over the whole tree — M3Element (Package src) included
+    expect(m3).toContain('M3Element');
+    for (const f of m3) {
       expect(new Imports().init(new Source().init().of(f)).referencing('/M2/'), f).toEqual([]);
     }
   });
@@ -220,8 +222,8 @@ describe('M3Class', () => {
     const ts = new M2TypescriptClass().init();
     const exempt = [catalog.placedModel().sourceUnit]; // the ONE placed, uncatalogued MOF unit — DERIVED from its model, by exact path
     let reproduced = 0;
-    for (const level of ['M1', 'M2', 'M3']) {
-      const files = new Source().init().namesIn(`MOF/${level}`); // derived from disk
+    for (const level of ['M1', 'M2', 'M3'] as const) {
+      const files = new Source().init().atLevel(level); // by META-LEVEL over the whole tree, not by folder (L1): M3Element included // derived from disk
       expect(files.length, level).toBeGreaterThan(0);
       for (const name of files) {
         if (exempt.includes(`MOF/${level}/${name}`)) continue;
