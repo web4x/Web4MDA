@@ -50,7 +50,7 @@ export class UcpComponent extends UcpUnit {
   }
 
   get children() {
-    return this.heldUnits;
+    return Object.freeze([...this.heldUnits]);
   }
 
   add(child) {

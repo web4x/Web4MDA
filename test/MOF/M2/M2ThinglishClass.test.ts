@@ -163,10 +163,10 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const treeTs = readFileSync(gen.ts('Tree'), 'utf8');
     expect(treeTs).toContain('export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {');
     expect(treeTs).toContain("  static get typeParameters(): string[] {\n    return ['C'];\n  }");
-    expect(treeTs).toContain('  abstract get children(): C[];');
+    expect(treeTs).toContain('  abstract get children(): readonly C[];'); // a many-end read through an accessor is a READ-ONLY view (ucp.md T6)
     const folderTs = readFileSync(gen.ts('Folder'), 'utf8');
     expect(folderTs).toContain('export abstract class Folder extends File {');
-    expect(folderTs).toContain('  abstract override get children(): File[];');
+    expect(folderTs).toContain('  abstract override get children(): readonly File[];');
     expect(readFileSync(gen.ts('Component'), 'utf8')).toContain('export abstract class Component extends Tree {');
     const packageTs = readFileSync(gen.ts('Package'), 'utf8'); // the binder: children are NEVER narrowed (ucp.md T6, 2026-09-30) — the narrowing is a NAMED view
     expect(packageTs).not.toContain('get children()');

@@ -5962,7 +5962,7 @@ class M1Catalog extends UcpComponent {
           ],
           returnType: "string[]",
           body: [
-            "return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${this.endType(end)};`];"
+            "return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${end.isMany ? 'readonly ' : ''}${this.endType(end)};`]; // a many-end read through an accessor is a read-only VIEW (ucp.md T6)"
           ],
           visibility: "protected",
           isOverride: true
@@ -7042,7 +7042,7 @@ class M1Catalog extends UcpComponent {
         new MethodModel().init({
           uuid: "5dd688bf-f7c0-4d64-8308-de5fa8292741",
           name: "children",
-          returnType: "Tree[]",
+          returnType: "readonly Tree[]",
           body: [
             "Object.freeze(UcpUnit.leafChildren);",
             "return UcpUnit.leafChildren;"
@@ -7391,9 +7391,9 @@ class M1Catalog extends UcpComponent {
         new MethodModel().init({
           uuid: "4ca70017-90ed-44cb-abef-0ab78c9e01db",
           name: "children",
-          returnType: "UcpUnit[]",
+          returnType: "readonly UcpUnit[]",
           body: [
-            "return this.heldUnits;"
+            "return Object.freeze([...this.heldUnits]);"
           ],
           visibility: "public",
           isGetter: true,

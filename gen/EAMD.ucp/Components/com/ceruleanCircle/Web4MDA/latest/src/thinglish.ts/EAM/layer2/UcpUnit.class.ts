@@ -50,7 +50,7 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return this.model.uuid ?? '';
   }
 
-  get children(): Tree[] {
+  get children(): readonly Tree[] {
     Object.freeze(UcpUnit.leafChildren);
     return UcpUnit.leafChildren;
   }

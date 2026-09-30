@@ -91,9 +91,9 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     const ts = new M2TypescriptClass().init();
     expect(ts.create(tree).toSource()).toContain('export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {');
     expect(ts.create(tree).toSource()).toContain('  abstract get parent(): Tree | undefined;');
-    expect(ts.create(tree).toSource()).toContain('  abstract get children(): C[];');
+    expect(ts.create(tree).toSource()).toContain('  abstract get children(): readonly C[];');
     expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get parent(): Tree | undefined;');
-    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get children(): C[];');
+    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get children(): readonly C[];');
   });
 
   it('every language renders a relationship end its own way; the same two ends, five renderings', () => {
@@ -133,7 +133,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     const component = catalog.ucpComponentClass();
     expect(component.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpUnit', 'children']]);
     const ts = new M2TypescriptClass().init().create(component).toSource();
-    expect(ts).toContain('  override get children(): UcpUnit[] {');
+    expect(ts).toContain('  override get children(): readonly UcpUnit[] {');
     expect(ts).not.toContain('  override children: UcpUnit[] = [];'); // the getter IS the end: no second, field member
     const es = new M2ES2020Class().init().create(component).toSource();
     expect(es).toContain('  get children() {');

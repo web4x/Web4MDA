@@ -11,5 +11,5 @@ export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {
 
   abstract get parent(): Tree | undefined;
 
-  abstract get children(): C[];
+  abstract get children(): readonly C[];
 }

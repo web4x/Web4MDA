@@ -78,7 +78,7 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   }
 
   /** A leaf: no children, ever — ONE shared FROZEN empty array (spec/ucp.md T2), so a push into a leaf THROWS instead of vanishing. */
-  get children(): Tree[] {
+  get children(): readonly Tree[] {
     Object.freeze(UcpUnit.leafChildren);
     return UcpUnit.leafChildren;
   }

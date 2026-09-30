@@ -60,6 +60,7 @@ class TreeRules {
     const node = new ctor();
     let threw = false;
     try {
+      // @ts-expect-error — children is a READ-ONLY view (ucp.md T6): tsc refuses the push; the runtime must THROW too
       node.children.push(new Leaf());
     } catch {
       threw = true;
@@ -106,6 +107,7 @@ describe('spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit
     expect('add' in UcpUnit.prototype).toBe(false);
     expect(new Leaf().children).toBe(new Leaf().children); // ONE shared array for every leaf …
     expect(Object.isFrozen(new Leaf().children)).toBe(true); // … frozen
+    // @ts-expect-error — a read-only view: tsc refuses; the runtime push THROWS (never a silent success)
     expect(() => new Leaf().children.push(new Leaf())).toThrow(TypeError); // so a push into a leaf THROWS (never a silent success)
     expect(new Leaf().children).toEqual([]);
   });

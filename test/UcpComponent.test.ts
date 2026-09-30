@@ -7,6 +7,7 @@ import { ClassModel } from '../src/ClassModel.js';
 import { DefaultFile } from '../src/DefaultFile.js';
 import { DefaultFolder } from '../src/DefaultFolder.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { NodeShell } from '../src/NodeShell.js';
 import { NpmDependency } from '../src/NpmDependency.js';
 import { NpmPackage } from '../src/NpmPackage.js';
 import { Package } from '../src/Package.js';
@@ -247,13 +248,27 @@ class HeldAreSeen {
     container.add(folder);
     const version = Version.latest(container); // attaches through add() — the ONE path
     const missing = [folder, version].filter((held) => !container.children.includes(held));
-    return missing.map((held) => `${ctor.name}: holds ${held.constructor.name} '${held.name}' but its children HIDE it`);
+    const out = missing.map((held) => `${ctor.name}: holds ${held.constructor.name} '${held.name}' but its children HIDE it`);
+    // ONE attach path, measured on the REAL getter (oopTester on 7a7304c): a push through `children` must THROW and
+    // leave the held set untouched — a live array would admit a unit PAST add()'s refusal
+    const before = container.children.length;
+    let threw = false;
+    try {
+      (container.children as UcpUnit[]).push(new NodeShell().init()); // the cast is the PROBE's: it asks the runtime, not tsc
+    } catch {
+      threw = true;
+    }
+    if (!threw) out.push(`${ctor.name}: children ACCEPTS a push — a second attach path past add()`);
+    if (container.children.length !== before) out.push(`${ctor.name}: a push through children CHANGED what it holds (${before} -> ${container.children.length})`);
+    return out;
   }
 }
 
 /**
  * ONE attach path (ucp.md T6): the folder tree is written ONLY in UcpComponent.add — `heldUnits` mutated or a `parent`
- * assigned anywhere else is a second path that can bypass a narrowed add's refusal. Strings and comments are consumed
+ * assigned anywhere else is a second path that can bypass a narrowed add's refusal. This scan sees SPELLINGS in src
+ * only; it was blind to the live array `children` handed to ANY caller (7a7304c) — the runtime probe (HeldAreSeen)
+ * owns that hazard on every real class. Strings and comments are consumed
  * by a per-line tokenizer first, so a MODELLED body string (the catalog's `'this.heldUnits.push(child);'`) is not a site.
  */
 class AttachSites {
@@ -296,10 +311,22 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
     expect(violations).toEqual([]);
   });
 
+  it('is failable: a LIVE children getter (the 7a7304c shape: `return this.heldUnits`) is REPORTED — the push lands past add() (seed -> RED)', () => {
+    class Live extends UcpComponent {
+      override get children(): readonly UcpUnit[] {
+        return this.heldUnits; // the seed: hand out the held array itself
+      }
+      protected override defaultModel(): never {
+        throw new Error('probe');
+      }
+    }
+    expect(new HeldAreSeen().init().violations(Live)).toEqual(['Live: children ACCEPTS a push — a second attach path past add()', 'Live: a push through children CHANGED what it holds (2 -> 3)']);
+  });
+
   it('is failable: a FILTERING children getter (the pre-2026-09-30 Package/NpmPackage shape) is REPORTED (seed -> RED)', () => {
     class Filtering extends UcpComponent {
-      override get children(): UcpUnit[] {
-        return super.children.filter((c) => !(c instanceof Version)); // the seed: hide the Version
+      override get children(): readonly UcpUnit[] {
+        return Object.freeze(super.children.filter((c) => !(c instanceof Version))); // the seed: hide the Version (frozen: only the HIDING is seeded)
       }
       protected override defaultModel(): never {
         throw new Error('probe');
@@ -312,7 +339,7 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
     const sites = new AttachSites().init();
     const files = sites.sources();
     expect(files.length).toBeGreaterThan(60);
-    expect(sites.in(files)).toEqual(['src/UcpComponent.ts:77 in add()', 'src/UcpComponent.ts:78 in add()']);
+    expect(sites.in(files).map((s) => s.replace(/:\d+ in /, ' in '))).toEqual(['src/UcpComponent.ts in add()', 'src/UcpComponent.ts in add()']); // WHERE, not which line
   });
 
   it('ONE attach path is failable: a second path — a parent assignment, a heldUnits write, a push onto a children view — is SEEN (seed -> RED)', () => {

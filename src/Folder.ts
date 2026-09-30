@@ -10,7 +10,7 @@ export abstract class Folder extends File {
     super();
   }
 
-  abstract override get children(): File[];
+  abstract override get children(): readonly File[];
 
   abstract add(child: File): this;
 }

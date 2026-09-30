@@ -107,7 +107,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
-    return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${this.endType(end)};`];
+    return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${end.isMany ? 'readonly ' : ''}${this.endType(end)};`]; // a many-end read through an accessor is a read-only VIEW (ucp.md T6)
   }
 
   protected override bodyLine(line: string): string {

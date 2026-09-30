@@ -40,8 +40,12 @@ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile i
   });
 
   it('is failable: a sample folder with the readme.md child dropped renders WITHOUT it (seed -> RED)', () => {
-    const folder = new Web4MDA().init().sample();
-    folder.children.splice(0); // seed: remove the readme.md DefaultFile from the folder (children is the held array, read through its getter)
+    const sample = new Web4MDA().init().sample();
+    const folder = new DefaultFolder().init({
+      name: sample.name,
+    });
+    for (const c of sample.children) if (c.name !== 'readme.md') folder.add(c); // seed: the same folder WITHOUT readme.md, built through add() (children is read-only)
+    expect(folder.children.length).toBe(sample.children.length - 1); // the seed really dropped exactly one child
     const seeded = new M1Sample().init();
     (seeded as unknown as { root: DefaultFolder }).root = folder;
     const without = seeded.toSource();

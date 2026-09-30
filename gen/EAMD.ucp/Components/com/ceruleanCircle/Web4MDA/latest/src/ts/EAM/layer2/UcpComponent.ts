@@ -49,8 +49,8 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return new modelClass() as M;
   }
 
-  override get children(): UcpUnit[] {
-    return this.heldUnits;
+  override get children(): readonly UcpUnit[] {
+    return Object.freeze([...this.heldUnits]);
   }
 
   add(child: UcpUnit): this {

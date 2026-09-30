@@ -12,7 +12,7 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   +init(json: Init<M> | M): this
   +isInitialized: boolean
   +uuid: string
-  +children: Tree[]
+  +children: readonly Tree[]
   +name: string
   +breadcrumb: UcpUnit[]
   +path: string

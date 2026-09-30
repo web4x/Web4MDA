@@ -144,9 +144,10 @@ describe('T4 + T6 · 7a7304c · production classes (oopTester)', () => {
     for (const d of npm.dependencies) expect(npm.children).not.toContain(d);
   });
 
-  it.skip('FINDING T6 one-path (measured on 7a7304c, NOT in the green count): `children` returns the live held array, so `pkg.children.push(leaf)` admits a leaf PAST Package.add\'s refusal; tsc accepts it too (children: UcpUnit[]). Owner: oopExpert (e.g. children as a readonly frozen copy). Flip to a real test when fixed.', () => {
+  it('FINDING T6 one-path (oopTester, measured on 7a7304c) — FIXED: children is a FROZEN read-only view, so a push past Package.add THROWS and tsc refuses it; nothing lands', () => {
     const pkg = new Package().init({ name: 'P' });
-    expect(() => pkg.children.push(new NodeShell().init())).toThrow();
+    // @ts-expect-error — tsc refuses: children is readonly UcpUnit[] (the directive itself is failable: TS2578 if the push ever type-checks again)
+    expect(() => pkg.children.push(new NodeShell().init())).toThrow(TypeError);
     expect(pkg.children).toEqual([]);
   });
 });

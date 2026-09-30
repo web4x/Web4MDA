@@ -63,7 +63,7 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
   it('is failable: a second file and a subfolder appear as more objects and links; an emptied folder renders none', () => {
     const folder = new Web4MDA().init().sample();
     const sub = new DefaultFolder().init();
-    folder.children.push(sub, new DefaultFile().init());
+    folder.add(sub).add(new DefaultFile().init()); // attach through add() — the ONE path (children is a read-only view)
     const seeded = new (class extends M1Sample {
       override fromModel(): this {
         Reflect.set(this, 'root', folder);
@@ -73,7 +73,7 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
     expect(seeded.units).toHaveLength(4);
     expect(seeded.links).toHaveLength(3);
     expect(seeded.toSource()).not.toBe(puml);
-    folder.children.length = 0;
+    Reflect.set(seeded, 'root', new DefaultFolder().init()); // an EMPTIED folder: a fresh one (a held set is never mutated through children)
     expect(seeded.links).toHaveLength(0);
   });
 });

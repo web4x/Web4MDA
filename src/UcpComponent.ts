@@ -66,9 +66,12 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return new modelClass() as M;
   }
 
-  /** A container: the UcpUnits it holds (Tron, 2026-09-30: "their children are UcpUnits"). */
-  override get children(): UcpUnit[] {
-    return this.heldUnits;
+  /**
+   * A container: the UcpUnits it holds (Tron, 2026-09-30: "their children are UcpUnits") — a FROZEN read-only view,
+   * never the held array itself: a push THROWS (tsc: readonly) — attach ONLY through add(), the ONE path (ucp.md T6).
+   */
+  override get children(): readonly UcpUnit[] {
+    return Object.freeze([...this.heldUnits]);
   }
 
   /** Holds `child`: it becomes a child AND this becomes its parent, so its path is derived from here. A raw File is refused. */
