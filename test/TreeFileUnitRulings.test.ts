@@ -1,0 +1,259 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { M1Layout } from '../src/MOF/M1/M1Layout.js';
+import type { ClassModel } from '../src/ClassModel.js';
+import { Namespace } from '../src/Namespace.js';
+import { NodeShell } from '../src/NodeShell.js';
+import { NpmPackage } from '../src/NpmPackage.js';
+import { Package } from '../src/Package.js';
+import { UcpComponent } from '../src/UcpComponent.js';
+import { Version } from '../src/Version.js';
+
+/**
+ * spec/ucp.md T4 + T6 and spec/eamd-ucp.md rule 4, as RULED by Tron 2026-09-30 and built at 7a7304c — oopTester gate.
+ * Resolves my two increment-1 findings by VERIFYING, never inheriting: (F1) a unit always has its model, hence a uuid;
+ * (F2) a container's `children` is NEVER a filtered view, ONE attach path, `Package.add` refuses a leaf.
+ * LAYOUT: a Package's sub-components live BESIDE its Version. Every scan list is DERIVED (catalog, gen walk).
+ * FINDING (not in the green count, skipped visibly): `children` hands out the live array — a second attach path.
+ */
+class Placement {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /** Every directory under `root`, descending INTO every folder (a nested `latest` must be visible). */
+  dirs(root: string): string[] {
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? [`${root}/${e.name}`, ...this.dirs(`${root}/${e.name}`)] : []));
+  }
+  /** The component placements below the Package folder P: `<ns...>/<C>/latest`, the Package's own `latest` excluded. */
+  measured(p: string): string[] {
+    return this.dirs(p)
+      .filter((d) => d.endsWith('/latest'))
+      .map((d) => d.slice(p.length + 1))
+      .filter((d) => d !== 'latest')
+      .sort();
+  }
+  /** A `latest` folder with a `latest` above it = the OLD in-Version placement (eamd-ucp.md rule 4 forbids it). */
+  nested(p: string): string[] {
+    return this.dirs(p)
+      .map((d) => d.slice(p.length + 1))
+      .filter((d) => /(^|\/)latest\/(.+\/)?latest$/.test(d));
+  }
+  /** The ORACLE, from the MODEL only: every concrete, non-interface UcpComponent descendant but the Package itself. */
+  expected(catalog: M1Catalog, packageName: string): string[] {
+    const models = [...catalog.classes(), catalog.placedModel()];
+    const byName = new Map(models.map((m) => [m.name, m]));
+    const isComponent = (m: ClassModel): boolean => {
+      let s = m.superclass.replace(/<.*/, '');
+      while (s !== '') {
+        if (s === 'UcpComponent') return true;
+        s = (byName.get(s)?.superclass ?? '').replace(/<.*/, '');
+      }
+      return false;
+    };
+    return models
+      .filter((m) => !m.isAbstract && !m.isInterface && m.name !== packageName && isComponent(m))
+      .map((m) => `${m.sourceUnit}/latest`)
+      .sort();
+  }
+}
+
+class Walk {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  files(root: string): string[] {
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+  }
+}
+
+const V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+const PLACE = new Placement().init();
+
+describe('T4 + T6 · 7a7304c · production classes (oopTester)', () => {
+  it('T4 (F1): every concrete LEAF unit (UcpUnit, not UcpComponent — derived from the catalog) has its model and a v4 uuid', async () => {
+    const catalog = new M1Catalog().init();
+    const models = [...catalog.classes(), catalog.placedModel()];
+    const byName = new Map(models.map((m) => [m.name, m]));
+    const chain = (m: ClassModel): string[] => {
+      const out: string[] = [];
+      let s = m.superclass.replace(/<.*/, '');
+      while (s !== '') {
+        out.push(s);
+        s = (byName.get(s)?.superclass ?? '').replace(/<.*/, '');
+      }
+      return out;
+    };
+    const leaves = models.filter((m) => !m.isAbstract && !m.isInterface && chain(m).includes('UcpUnit') && !chain(m).includes('UcpComponent'));
+    expect(leaves.map((m) => m.name)).toContain('NodeShell'); // the unit that had no uuid (finding 1) is in the derived set
+    for (const m of leaves) {
+      const url = pathToFileURL(`${process.cwd()}/src/${m.sourceUnit}.ts`).href;
+      const k = (await import(/* @vite-ignore */ url))[m.name] as new () => { init(): { uuid: string } };
+      expect(k.name, m.name).toBe(m.name);
+      expect(new k().init().uuid, m.name).toMatch(V4);
+    }
+    expect(new NodeShell().init().uuid).toMatch(V4);
+  });
+
+  it('T6 (F2): a Package\'s children is EVERYTHING held — its Version AND its sub-components; `components` is the NAMED narrower view', () => {
+    const pkg = new Package().init({ name: 'P' });
+    const version = Version.latest(pkg);
+    const sub = new Package().init({ name: 'Sub' });
+    pkg.add(sub);
+    expect(pkg.children).toEqual([version, sub]);
+    expect(pkg.components).toEqual([sub]);
+    expect(pkg.children.length).toBeGreaterThan(pkg.components.length); // narrowing happens in the named view, never in children
+    expect(version).toBeInstanceOf(Namespace);
+  });
+
+  it('T6 (F2): ONE attach path — Version.latest attaches THROUGH add, and is minted once', () => {
+    class Refusing extends Package {
+      override add(_child: UcpComponent): this {
+        throw new Error('sentinel: add was called');
+      }
+    }
+    expect(() => Version.latest(new Refusing().init({ name: 'R' }))).toThrow('sentinel: add was called');
+    const pkg = new Package().init({ name: 'P' });
+    const a = Version.latest(pkg);
+    const b = Version.latest(pkg);
+    expect(b).toBe(a);
+    expect(pkg.children.filter((c) => c instanceof Version)).toHaveLength(1);
+  });
+
+  it('T6 (F2): Package.add REFUSES a leaf at runtime, and nothing is silently kept', () => {
+    const pkg = new Package().init({ name: 'P' });
+    const leaf = new NodeShell().init();
+    expect(() => (pkg as unknown as { add(x: unknown): void }).add(leaf)).toThrow(/holds UcpComponents only/);
+    expect(pkg.children).toEqual([]);
+    expect(leaf.parent).toBeUndefined();
+  });
+
+  it('T6 (F2): NpmPackage.dependencies is its OWN relationship — not a filter over children', () => {
+    const npm = NpmPackage.of();
+    expect(npm.dependencies.length).toBeGreaterThan(0);
+    expect(npm.children).toEqual([]);
+    const before = npm.dependencies.length;
+    npm.depend(NpmPackage.dependency('5f0c1e2a-3b4d-4e6f-8a9b-0c1d2e3f4a5b', 'seed-dep', '^1.0.0'));
+    expect(npm.dependencies).toHaveLength(before + 1);
+    expect(npm.children).toEqual([]);
+    for (const d of npm.dependencies) expect(npm.children).not.toContain(d);
+  });
+
+  it.skip('FINDING T6 one-path (measured on 7a7304c, NOT in the green count): `children` returns the live held array, so `pkg.children.push(leaf)` admits a leaf PAST Package.add\'s refusal; tsc accepts it too (children: UcpUnit[]). Owner: oopExpert (e.g. children as a readonly frozen copy). Flip to a real test when fixed.', () => {
+    const pkg = new Package().init({ name: 'P' });
+    expect(() => pkg.children.push(new NodeShell().init())).toThrow();
+    expect(pkg.children).toEqual([]);
+  });
+});
+
+describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways)', () => {
+  it('tsc: a model-less concrete UcpUnit does not compile (F1); Package.add rejects a leaf, accepts a component (F2)', () => {
+    const dir = mkdtempSync(`${tmpdir()}/rulings-tsc-`);
+    const root = process.cwd();
+    try {
+      writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
+      writeFileSync(
+        `${dir}/tsconfig.json`,
+        JSON.stringify({
+          extends: `${root}/tsconfig.json`,
+          compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${root}/node_modules/@types`] },
+          include: [`${dir}/*.ts`],
+        }),
+      );
+      const head = [
+        `import { UcpUnit } from '${root}/src/UcpUnit.js';`,
+        `import { NodeShellModel } from '${root}/src/NodeShellModel.js';`,
+        `import { NodeShell } from '${root}/src/NodeShell.js';`,
+        `import { Package } from '${root}/src/Package.js';`,
+      ].join('\n');
+      const programs: Record<string, string> = {
+        control: `${head}\nexport class Good extends UcpUnit<NodeShellModel> {\n  protected defaultModel(): NodeShellModel {\n    return new NodeShellModel();\n  }\n}\nnew Package().init().add(new Package().init());\n`,
+        'model-less unit': `${head}\nexport class Bare extends UcpUnit {}\nnew Bare();\n`,
+        'leaf into a Package': `${head}\nnew Package().init().add(new NodeShell().init());\n`,
+      };
+      const result: Record<string, boolean> = {};
+      for (const [label, code] of Object.entries(programs)) {
+        writeFileSync(`${dir}/probe.ts`, code);
+        try {
+          execFileSync(`${root}/node_modules/.bin/tsc`, ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
+          result[label] = true;
+        } catch {
+          result[label] = false;
+        }
+      }
+      expect(result).toEqual({ control: true, 'model-less unit': false, 'leaf into a Package': false });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
+});
+
+describe('T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopTester)', () => {
+  const gen = new Walk().init().files('gen').filter((f) => f.includes('/src/js/') && f.endsWith('.js'));
+  const find = (name: string): string => {
+    const hits = gen.filter((f) => f.endsWith(`/${name}.js`));
+    if (hits.length !== 1) throw new Error(`generated ${name}.js: expected exactly one under /src/js/, found ${hits.length}`);
+    return hits[0] ?? '';
+  };
+  const load = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${process.cwd()}/${find(name)}`).href)) as Record<string, unknown>;
+
+  it('generated: NodeShell has a v4 uuid; Package keeps Version + sub-component in children, names the view, refuses a leaf; latest once; npm deps are not children', async () => {
+    type Node = { init(j?: unknown): Node; add(c: unknown): Node; children: unknown[]; components: unknown[]; uuid: string; dependencies: unknown[] };
+    const GShell = (await load('NodeShell'))['NodeShell'] as new () => Node;
+    const GPackage = (await load('Package'))['Package'] as new () => Node;
+    const GVersion = (await load('Version'))['Version'] as { latest(c: unknown): unknown };
+    const GNpm = (await load('NpmPackage'))['NpmPackage'] as { of(): Node };
+    expect(new GShell().init().uuid).toMatch(V4);
+    const pkg = new GPackage().init({ name: 'P' });
+    const version = GVersion.latest(pkg);
+    const sub = new GPackage().init({ name: 'Sub' });
+    pkg.add(sub);
+    expect(pkg.children).toEqual([version, sub]);
+    expect(pkg.components).toEqual([sub]);
+    expect(GVersion.latest(pkg)).toBe(version);
+    expect(() => pkg.add(new GShell().init())).toThrow(/holds UcpComponents only/);
+    expect(pkg.children).toHaveLength(2);
+    const npm = GNpm.of();
+    expect(npm.dependencies.length).toBeGreaterThan(0);
+    expect(npm.children).toEqual([]);
+  });
+});
+
+describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (committed gen, model-derived oracle)', () => {
+  const packageName = new M1Layout().init().packageName;
+  const anchors = PLACE.dirs('gen/EAMD.ucp/Components').filter((d) => d.endsWith(`/${packageName}`));
+  const p = anchors[0] ?? '';
+
+  it('the Package folder is found (exactly one) and holds its own Version `latest` as a direct child', () => {
+    expect(anchors).toHaveLength(1);
+    expect(readdirSync(p)).toContain('latest');
+  });
+
+  it('BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does', () => {
+    const expected = PLACE.expected(new M1Catalog().init(), packageName);
+    expect(expected.length).toBeGreaterThan(0);
+    expect(PLACE.measured(p)).toEqual(expected);
+  });
+
+  it('the OLD in-Version placement is absent: no `latest` folder anywhere below another `latest`', () => {
+    expect(PLACE.nested(p)).toEqual([]);
+  });
+
+  it('is failable: the same predicates go RED on a seeded old in-Version placement and on a dropped component', () => {
+    const t = mkdtempSync(`${tmpdir()}/rulings-layout-`);
+    try {
+      mkdirSync(`${t}/latest/PlantUmlServer/latest`, { recursive: true });
+      mkdirSync(`${t}/Namespace/latest`, { recursive: true });
+      expect(PLACE.nested(t)).toEqual(['latest/PlantUmlServer/latest']);
+      expect(PLACE.measured(t)).not.toEqual(['Namespace/latest', 'PlantUmlServer/latest']);
+      expect(PLACE.measured(t)).toContain('latest/PlantUmlServer/latest');
+    } finally {
+      rmSync(t, { recursive: true, force: true });
+    }
+  });
+});
