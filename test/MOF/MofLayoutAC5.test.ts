@@ -349,7 +349,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
         rmSync(dir, { recursive: true, force: true });
       }
     }
-  });
+  }, 7000); // measured 2.0-2.8s under full load: budget = 2.5x max, rounded up (vitest.config budget rule)
 
   it('E: every MOF class\'s model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND', async () => {
     const lineage = await new RuntimeLineage().init(expected);

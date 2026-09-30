@@ -62,9 +62,11 @@ class GenPoll {
     this.files = files;
     return this;
   }
-  async run(): Promise<{ reads: number; torn: string[] }> {
+  async run(): Promise<{ reads: number; torn: string[]; printed: string[] }> {
     const expected = new Map(this.files.map((f) => [f, readFileSync(f, 'utf8')]));
-    const child = spawn('npm', ['start'], { cwd: this.root, stdio: 'ignore', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
+    const child = spawn('npm', ['start'], { cwd: this.root, stdio: ['ignore', 'pipe', 'ignore'], env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
+    let out = '';
+    child.stdout?.on('data', (c: Buffer) => (out += String(c)));
     let done = false;
     const exited = new Promise<number | null>((resolve) => child.on('exit', (code) => ((done = true), resolve(code))));
     let reads = 0;
@@ -78,24 +80,12 @@ class GenPoll {
       await new Promise((resolve) => setImmediate(resolve));
     }
     expect(await exited, 'npm start in the scratch copy').toBe(0);
-    return { reads, torn: [...torn] };
+    return { reads, torn: [...torn], printed: out.split('\n').filter((l) => l.startsWith('gen/')).sort() };
   }
 }
 
 describe('AC2b (a) — every generated file is written ATOMICALLY: a reader never sees an empty or half-written gen/ file', () => {
   const classFiles = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((f) => /\/src\/(ts|js)\/EAM\//.test(f)); // M1Class.save's output — derived
-
-  it('GREEN: polling every generated ts/js class file through a real npm start reads the committed bytes EVERY time', async () => {
-    expect(classFiles.length).toBeGreaterThan(100);
-    const scratch = new Scratch().init();
-    try {
-      const { reads, torn } = await new GenPoll().init(scratch.root, classFiles).run();
-      expect(reads, 'the poll really ran during the regenerate').toBeGreaterThan(classFiles.length * 3);
-      expect(torn, 'an empty or partial gen/ read — a non-atomic write').toEqual([]);
-    } finally {
-      scratch.drop();
-    }
-  }, 60000);
 
   it('is failable: seeded back to the non-atomic write in M1Class.save, the same poll CATCHES torn reads (seed -> RED)', async () => {
     const scratch = new Scratch().init();
@@ -118,7 +108,13 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     expect(clean, 'the working gen/ must BE the committed gen/ for the comparison below to mean "committed"').toBe('');
     const scratch = new Scratch().init();
     try {
-      const printed = new Pipeline().init(scratch.root).run();
+      // ONE real npm start serves two gates: the pipeline output below AND AC2b (a) — every generated ts/js class file is
+      // polled throughout that run and must read the committed bytes every time (atomic writes; seeded arm below)
+      const classFiles = committed.filter((f) => /\/src\/(ts|js)\/EAM\//.test(f));
+      expect(classFiles.length).toBeGreaterThan(100);
+      const { reads, torn, printed } = await new GenPoll().init(scratch.root, classFiles).run();
+      expect(reads, 'the poll really ran during the regenerate').toBeGreaterThan(classFiles.length * 3);
+      expect(torn, 'an empty or partial gen/ read — a non-atomic write').toEqual([]);
       const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
       const notProduced = expected.filter((f) => !printed.includes(f));
       expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
@@ -131,7 +127,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     } finally {
       scratch.drop();
     }
-  }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
+  }, 60000); // one real npm start + a continuous poll of every class file (was two separate npm-start tests) // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
     const scratch = new Scratch().init();

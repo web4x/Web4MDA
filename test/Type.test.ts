@@ -367,7 +367,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     expect(sites, 'registration happens in exactly one place').toHaveLength(1);
     expect(sites.map((site) => site.method), 'and that place is start()').toEqual(['start']);
     expect(rule.hasSingleStart('src/UcpUnit.ts'), 'the ONE static start()').toBe(true);
-  });
+  }, 8000); // measured 1.7-2.9s under full load (941-1039ms alone) as the catalog grew: budget = 2.5x max, rounded up (vitest.config budget rule)
 
   it('AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site', () => {
     const rule = new OneEntryPoint().init();
