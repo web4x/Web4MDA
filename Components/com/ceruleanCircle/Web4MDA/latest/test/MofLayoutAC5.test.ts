@@ -234,13 +234,16 @@ class PlacementRun {
    * window before layOut (failability); `renamespace` rewrites one model's namespace AFTER load and BEFORE layOut (G2b: load resolves each class from its
    * namespace-derived unit, so a renamed-but-unmoved class cannot load — the placement step is isolated instead).
    */
-  run(opts: { cwd?: string; genRoot?: string; seeds?: string[]; renamespace?: [string, string] } = {}): {
+  run(opts: { cwd?: string; genRoot?: string; seeds?: string[]; preSeeds?: string[]; renamespace?: [string, string] } = {}): {
     placed: Array<{ name: string; rel: string; dotted: string }>;
     sourceReads: string[];
     sourceLoads: string[];
     sanctionedLoads: number;
+    catalogSanctioned: number;
+    modelFiles: number;
     other: number;
     seeded: Array<{ sourceReads: string[]; sourceLoads: string[]; error: string }>;
+    preSeeded: Array<{ sourceLoads: string[]; error: string }>;
     error: string;
   } {
     const root = process.cwd();
@@ -250,12 +253,13 @@ class PlacementRun {
       import { register, syncBuiltinESMExports } from 'node:module';
       import { MessageChannel } from 'node:worker_threads';
       import { pathToFileURL } from 'node:url';
-      const [root, genRoot, seedsJson, renJson] = process.argv.slice(1);
+      const [root, genRoot, seedsJson, renJson, preSeedsJson] = process.argv.slice(1);
       // S-a (spec-12 AC5, inc 5a): a MODULE LOAD of a source file reads source too, and the fs traps below never see it (the
       // ESM loader fetches it). A module.register LOAD hook reports every loaded URL with the PHASE it happened in — the
       // named call site. The phase lives in SHARED memory, set synchronously before each step, so it is exact at load time
-      // (a message would race the load). Sanctioned: ONLY phase M1Layout.load AND a file of its derived component closure.
-      const PHASES = ['setup', 'seed', 'M1Layout.load', 'layOut'];
+      // (a message would race the load). Sanctioned: a QUERY-FREE load in phase M1Layout.load of a file of its derived component
+      // closure, or in phase M1Catalog.load of a model file it imports (spec 12 AC5, 5b chunk C) — each scoped to its call site.
+      const PHASES = ['setup', 'seed', 'M1Catalog.load', 'M1Layout.load', 'layOut'];
       const phase = new Int32Array(new SharedArrayBuffer(4));
       const { port1, port2 } = new MessageChannel();
       const loads = [];
@@ -267,7 +271,29 @@ class PlacementRun {
       const drain = () => new Promise((resolve) => { flushed = resolve; port1.postMessage('flush'); });
       const { M1Catalog } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts').href);
       const { M1Layout } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts').href);
-      await M1Catalog.load(); // spec 12 rule 5: the model sources load ONCE, in the setup phase — before the window
+      // one seed = one async body (fs, root, at); a seed may enter a phase to prove a guard INSIDE it, the phase is reset after
+      const runSeed = async (code) => {
+        const from = loads.length;
+        let e2 = '';
+        try { await new (Object.getPrototypeOf(async () => undefined).constructor)('fs', 'root', 'at', code)(fs, root, at); }
+        catch (e) { e2 = String(e && e.message).split('\\n')[0]; }
+        at('seed');
+        await drain();
+        return { from, to: loads.length, error: e2 };
+      };
+      // PRE-load seeds run BEFORE M1Catalog.load: the only moment a model source can be loaded FRESH outside its call site
+      at('seed');
+      const preRuns = [];
+      for (const code of JSON.parse(preSeedsJson)) preRuns.push(await runSeed(code));
+      // spec 12 rule 5 + AC5 chunk C: the model sources load ONCE, in their OWN phase — a sanctioned window scoped to this
+      // named call site (was: the unreported setup phase). fs traps are not armed here (NodeJSFolder's walk is the loader's
+      // listing, before the placement window); every MODULE load in it is judged below.
+      const catalogFrom = loads.length;
+      at('M1Catalog.load');
+      await M1Catalog.load();
+      at('setup');
+      await drain();
+      const catalogLoads = loads.slice(catalogFrom);
       const catalog = new M1Catalog().init();
       const ren = JSON.parse(renJson);
       const sourceReads = [];
@@ -300,6 +326,9 @@ class PlacementRun {
       pathLayout.standIn = true;
       pathLayout.layOut(catalog, 'gen');
       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).slice('gen/EAMD.ucp/'.length) + '/' + n + '.ts')));
+      // M1Catalog.load's set, derived INDEPENDENTLY of its walk: each catalogued class's Definition at its owner's
+      // <Owner>/latest/model/<Name>Definition.ts (spec 12, Tron Q1) — the owner folder from the same path-only layout
+      const modelFiles = new Set(catalog.classes().map((c) => nodePath.resolve(root, String(pathLayout.classFolder(c.name, 'ts').path).slice('gen/EAMD.ucp/'.length).replace(/\\/latest\\/src\\/.*$/, '/latest/model/') + c.name + 'Definition.ts')));
       const self = import.meta.url;
       const isSanctionedLoad = (p, stack) => {
         const frames = stack.split('\\n').slice(1).map((l) => l.trim()).filter((l) => !l.includes('(node:fs') && !l.includes(self) && !l.includes('[eval'));
@@ -318,19 +347,27 @@ class PlacementRun {
         syncBuiltinESMExports();
       };
       const isSourceLoad = (l) => String(l.url).startsWith('file:') && isSource(l.url) && new URL(l.url).pathname.endsWith('.ts');
-      const isSanctionedModuleLoad = (l) => PHASES[l.phase] === 'M1Layout.load' && loadedFiles.has(nodePath.resolve(new URL(l.url).pathname));
-      const reported = (xs) => xs.filter((l) => PHASES[l.phase] !== 'setup' && isSourceLoad(l) && !isSanctionedModuleLoad(l)).map((l) => PHASES[l.phase] + ' ' + new URL(l.url).pathname.replace(root + '/', ''));
+      const pathOfLoad = (l) => nodePath.resolve(decodeURIComponent(new URL(l.url).pathname));
+      // 5a residual (b), closed: the match was path-only, so a cache-busted SECOND instance (ClassModel.ts?r1=…) of a
+      // sanctioned file loaded inside the window counted sanctioned. Only a QUERY-FREE URL is the load its call site causes.
+      const isQueryFree = (l) => new URL(l.url).search === '';
+      const sanctionedSets = { 'M1Layout.load': loadedFiles, 'M1Catalog.load': modelFiles };
+      const isSanctionedModuleLoad = (l) => isQueryFree(l) && (sanctionedSets[PHASES[l.phase]]?.has(pathOfLoad(l)) ?? false);
+      // every report NAMES the guard that rejected it
+      const why = (l) => {
+        const p = pathOfLoad(l);
+        if (!loadedFiles.has(p) && !modelFiles.has(p)) return 'not in a sanctioned set';
+        return isQueryFree(l) ? 'outside its call site' : 'cache-busted instance ' + new URL(l.url).search;
+      };
+      const reported = (xs) => xs.filter((l) => PHASES[l.phase] !== 'setup' && isSourceLoad(l) && !isSanctionedModuleLoad(l)).map((l) => PHASES[l.phase] + ' ' + pathOfLoad(l).replace(root + '/', '') + ' — ' + why(l));
+      const preSeeded = preRuns.map((r) => ({ sourceLoads: reported(loads.slice(r.from, r.to)), error: r.error }));
       const seeded = [];
       at('seed');
       arm();
       for (const code of JSON.parse(seedsJson)) {
         sourceReads.length = 0;
-        let e2 = '';
-        const from = loads.length;
-        try { await new (Object.getPrototypeOf(async () => undefined).constructor)('fs', 'root', code)(fs, root); }
-        catch (e) { e2 = String(e && e.message).split('\\n')[0]; }
-        await drain();
-        seeded.push({ sourceReads: [...sourceReads], sourceLoads: reported(loads.slice(from)), error: e2 });
+        const run = await runSeed(code);
+        seeded.push({ sourceReads: [...sourceReads], sourceLoads: reported(loads.slice(run.from, run.to)), error: run.error });
       }
       sourceReads.length = 0;
       other = 0;
@@ -353,13 +390,14 @@ class PlacementRun {
         }
       } catch (e) { error = String(e && e.message).split('\\n')[0]; }
       await drain();
-      const sourceLoads = reported(loads.slice(window));
+      const sourceLoads = reported([...catalogLoads, ...loads.slice(window)]);
       const sanctionedLoads = loads.slice(window).filter((l) => isSourceLoad(l) && isSanctionedModuleLoad(l)).length;
+      const catalogSanctioned = catalogLoads.filter((l) => isSourceLoad(l) && isSanctionedModuleLoad(l)).length;
       port1.close();
-      console.log(JSON.stringify({ placed, sourceReads, sourceLoads, sanctionedLoads, other, seeded, error }));`;
+      console.log(JSON.stringify({ placed, sourceReads, sourceLoads, sanctionedLoads, catalogSanctioned, modelFiles: modelFiles.size, other, seeded, preSeeded, error }));`;
     const r = Child.spawnSync(
       process.execPath,
-      ['--import', pathToFileURL(`${root}/node_modules/tsx/dist/loader.mjs`).href, '--input-type=module', '-e', probe, root, opts.genRoot ?? 'gen', JSON.stringify(opts.seeds ?? []), JSON.stringify(opts.renamespace ?? [])],
+      ['--import', pathToFileURL(`${root}/node_modules/tsx/dist/loader.mjs`).href, '--input-type=module', '-e', probe, root, opts.genRoot ?? 'gen', JSON.stringify(opts.seeds ?? []), JSON.stringify(opts.renamespace ?? []), JSON.stringify(opts.preSeeds ?? [])],
       { encoding: 'utf8', cwd: opts.cwd ?? root },
     );
     const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
@@ -369,8 +407,11 @@ class PlacementRun {
       sourceReads: string[];
       sourceLoads: string[];
       sanctionedLoads: number;
+      catalogSanctioned: number;
+      modelFiles: number;
       other: number;
       seeded: Array<{ sourceReads: string[]; sourceLoads: string[]; error: string }>;
+      preSeeded: Array<{ sourceLoads: string[]; error: string }>;
       error: string;
     };
   }
@@ -443,6 +484,10 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     expect(r.sourceReads).toEqual([]);
     expect(r.sourceLoads, 'S-a: NO module load of a source file in the window outside M1Layout.load\'s sanctioned closure').toEqual([]);
     expect(r.sanctionedLoads, 'the load hook SAW the sanctioned loads (non-vacuous)').toBeGreaterThan(0);
+    // chunk C: M1Catalog.load is its own sanctioned window — EVERY independently derived model file was loaded there,
+    // query-free, and nothing else (sourceLoads above already includes that window)
+    expect(r.modelFiles, 'the derived model-file set is not vacuous').toBeGreaterThan(0);
+    expect(r.catalogSanctioned, 'M1Catalog.load loaded exactly the derived model files — derivation and loader agree').toBe(r.modelFiles);
     expect(r.error).toBe('');
     const byName = new Map(r.placed.map((p) => [p.name, p]));
     for (const c of expected.components) {
@@ -498,6 +543,29 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     });
     expect(r.seeded[labels.length], 'control seed stays clean').toEqual({ sourceReads: [], sourceLoads: [], error: '' });
     expect(r.sourceLoads, 'the window itself stays clean after the seeds').toEqual([]);
+  }, ONE_CHILD_MS);
+
+  it('is failable (spec-12 AC5, 5b chunk C): a model file loaded OUTSIDE M1Catalog.load, and a cache-busted SECOND instance INSIDE a sanctioned window, are REPORTED — each by its NAMED guard', () => {
+    const W = "root + '/Components/com/ceruleanCircle/Web4MDA";
+    const model = `${W}/latest/model/Web4MDAModelDefinition.ts'`; // a model file M1Catalog.load imports
+    const closure = `${W}/latest/src/ts/EAM/layer3/ClassModel.ts'`; // a file of M1Layout.load's closure (the residual's own example)
+    const r = new PlacementRun().init().run({
+      // pre-load seed: the model file loaded FRESH, query-free, in phase 'seed' — before M1Catalog.load can load it
+      preSeeds: [`await import('file://' + ${model})`, 'void (6 * 7)'],
+      seeds: [
+        // residual (b): a ?r1= second instance loaded INSIDE the sanctioned window — the file IS in the set, so only the query guard can catch it
+        `at('M1Catalog.load'); await import('file://' + ${model.slice(0, -1)}?r1=' + Date.now());`,
+        `at('M1Layout.load'); await import('file://' + ${closure.slice(0, -1)}?r1=' + Date.now());`,
+        'void (6 * 7)',
+      ],
+    });
+    expect(r.preSeeded[0]?.sourceLoads, 'model file outside its call site').toEqual(['seed Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDAModelDefinition.ts — outside its call site']);
+    expect(r.preSeeded[1], 'control pre-seed stays clean').toEqual({ sourceLoads: [], error: '' });
+    expect(r.catalogSanctioned, 'the pre-loaded model file is no longer loaded by M1Catalog.load (cached) — the seed really took its load').toBe(r.modelFiles - 1);
+    expect(r.seeded[0]?.sourceLoads, 'cache-busted model file inside M1Catalog.load').toEqual([expect.stringMatching(/^M1Catalog\.load Components\/com\/ceruleanCircle\/Web4MDA\/latest\/model\/Web4MDAModelDefinition\.ts — cache-busted instance \?r1=\d+$/)]);
+    expect(r.seeded[1]?.sourceLoads, 'cache-busted closure file inside M1Layout.load').toEqual([expect.stringMatching(/^M1Layout\.load Components\/com\/ceruleanCircle\/Web4MDA\/latest\/src\/ts\/EAM\/layer3\/ClassModel\.ts — cache-busted instance \?r1=\d+$/)]);
+    expect(r.seeded[2], 'control seed stays clean').toEqual({ sourceReads: [], sourceLoads: [], error: '' });
+    expect(r.sourceLoads, 'the windows themselves stay clean after the seeds').toEqual([]);
   }, ONE_CHILD_MS);
 
   it('S-a boundary, measured and stated: re-import()ing a module ALREADY in the module cache loads nothing and reads nothing — neither the hook nor the fs traps fire (no source is read)', () => {
