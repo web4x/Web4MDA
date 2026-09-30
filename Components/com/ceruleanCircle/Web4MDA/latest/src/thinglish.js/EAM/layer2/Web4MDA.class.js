@@ -46,14 +46,14 @@ export class Web4MDA extends UcpComponent {
     return shell === undefined ? false : await shell.install();
   }
 
-  async generate(root = 'gen') {
+  async generate() {
     const shell = this.shell();
     if (shell === undefined) return [];
     for (const step of this.steps) {
       const status = await shell.run(`npx tsx ${step}`);
       if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
     }
-    return this.targets.map((target) => `${root}/${target}`); // every step exited 0: the step list IS the proof — nothing reads gen/ (spec 12 AC6)
+    return this.targets; // every step exited 0: the step list IS the proof — nothing reads the output back (spec 12 AC6)
   }
 
   get steps() {
@@ -61,7 +61,7 @@ export class Web4MDA extends UcpComponent {
   }
 
   get targets() {
-    return ['EAMD.ucp'];
+    return ['Components'];
   }
 
   async compile() {

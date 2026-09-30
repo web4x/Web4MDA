@@ -46,9 +46,8 @@ class Placement {
   }
   /** The ORACLE, from the MODEL only: every concrete, non-interface UcpComponent descendant but the Package itself. */
   expected(catalog: M1Catalog, packageName: string): string[] {
-    // gen/ only: the placed M1Catalog is written in the CODE languages only (ts is its own src, js/thinglish.* are homeDirectories),
-    // so since spec 12 inc 6 C2 it has NO folder under gen/ — it lives in its component (M1Catalog's placed-copy gate asserts it)
-    const models = catalog.classes();
+    // the component tree: the placed M1Catalog is a real component folder too (spec 12 rule 6 (a); gen/ is retired, inc 6 C4)
+    const models = [...catalog.classes(), catalog.placedModel()];
     const byName = new Map(models.map((m) => [m.name, m]));
     const isComponent = (m: ClassModel): boolean => {
       let s = m.superclass.replace(/<.*/, '');
@@ -228,9 +227,9 @@ describe('T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopT
   });
 });
 
-describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (committed gen, model-derived oracle)', () => {
+describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle)', () => {
   const packageName = new M1Layout().init().packageName;
-  const anchors = PLACE.dirs('gen/EAMD.ucp/Components').filter((d) => d.endsWith(`/${packageName}`));
+  const anchors = PLACE.dirs('Components').filter((d) => d.endsWith(`/${packageName}`));
   const p = anchors[0] ?? '';
 
   it('the Package folder is found (exactly one) and holds its own Version `latest` as a direct child', () => {

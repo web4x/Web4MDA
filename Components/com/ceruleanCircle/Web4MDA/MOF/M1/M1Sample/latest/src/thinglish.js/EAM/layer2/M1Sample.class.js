@@ -67,11 +67,11 @@ export class M1Sample extends UcpComponent {
     return `# ${name}\n\nA sample file created by Web4MDA at M0.\n\n- uuid: ${file.uuid}\n- path: ${file.path}\n- class: ${file.constructor.name}\n`;
   }
 
-  async generate(root = 'gen') {
+  async generate(home = '') {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
-    const layout = catalog.layout(root);
+    const layout = catalog.homeLayout(home);
     const written = [];
     const pumlDir = new NodeJSFolder().init({
       name: layout.packageFolder('src', 'puml').path,
@@ -80,8 +80,8 @@ export class M1Sample extends UcpComponent {
     const puml = pumlDir.file(`${this.name}.puml`);
     await puml.writeAtomic(this.toSource());
     written.push(puml.path);
-    // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
-    const base = layout.packageFolder('test').path;
+    // the M0 sample is INSTANCES, not class units: it lives at the Package's own `latest/src/sample` beside every generated target (spec 12 AC6)
+    const base = layout.packageFolder('src').path;
     for (const u of this.units) {
       if (!(u instanceof UcpComponent)) continue;
       if (this.declaresFile(u)) {

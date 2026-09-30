@@ -136,35 +136,6 @@ export class M1LayoutDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
-          uuid: '7eea98f0-c600-4837-817c-ea285283b77a',
-          name: 'layOut',
-          parameters: [
-            new ParameterModel().init({
-              uuid: '5c58119e-b281-4d31-a8be-29ccfd172e7d',
-              name: 'catalog',
-              type: 'M1Catalog',
-              defaultValue: '',
-            }),
-            new ParameterModel().init({
-              uuid: '9c04108a-51ab-40af-9cb0-d0e6a3bb3d41',
-              name: 'rootDirectory',
-              type: '',
-              defaultValue: "'gen'",
-            }),
-          ],
-          returnType: 'this',
-          body: [
-            'this.root = new DefaultFolder().init({',
-            '  name: rootDirectory,',
-            '});',
-            "const eamd = this.plain(this.root, 'EAMD.ucp');",
-            "const components = this.plain(eamd, 'Components');",
-            "this.plain(eamd, 'Scenarios');",
-            'return this.populate(catalog, components);',
-          ],
-          visibility: 'public',
-        }),
-        new MethodModel().init({
           uuid: '063f9354-fee5-424c-9b8c-25d0f2331e97',
           name: 'layOutHome',
           parameters: [
@@ -240,7 +211,7 @@ export class M1LayoutDefinition {
           body: [
             'const probe = new M1Layout().init();',
             'probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads',
-            'probe.layOut(catalog);',
+            'probe.layOutHome(catalog);',
             'for (const c of catalog.classes()) {',
             '  if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;',
             "  const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)",

@@ -85,11 +85,11 @@ export class M1Graph extends UcpComponent<ClassModel> {
     return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges, this.placed);
   }
 
-  async generate(root = 'gen'): Promise<string[]> {
+  async generate(home = ''): Promise<string[]> {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
-    const layout = catalog.layout(root);
+    const layout = catalog.homeLayout(home);
     const pumlDir = new NodeJSFolder().init({
       name: layout.packageFolder('src', 'puml').path,
     });

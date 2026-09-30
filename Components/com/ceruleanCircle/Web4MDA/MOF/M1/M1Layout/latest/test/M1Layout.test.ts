@@ -70,7 +70,7 @@ class LayoutOracle {
     return 'Web4MDA';
   }
   files(n: string, isInterface: boolean): string[] {
-    const base = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // a component sits BESIDE the Package's Version (rule 4, Tron 2026-09-30)
+    const base = 'Components/com/ceruleanCircle/Web4MDA'; // the repository's component tree (spec 12 rule 6 (a)); a component sits BESIDE the Package's Version (rule 4)
     const owner = this.owner(n);
     const ns = (this.declared.get(owner)?.namespace ?? '').split('.').filter((x) => x !== '').map((x) => `${x}/`).join('');
     const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
@@ -117,10 +117,8 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   const classes = catalog.classes();
   const placedUnits = [catalog.placedModel()]; // the placed MOF unit(s) (Tron d2cf919, design (a)): layout modules like any other
   const units = [...classes, ...placedUnits].length; // DERIVED from the models, never a hand +1
-  // spec 12 rule 6 (a): the HOME languages are generated into the components (Components/…/latest/src/<language>), the rest into gen/
-  const generated = [...new Tree().init('gen/EAMD.ucp').files, ...new Tree().init('Components').files.filter((f) => catalog.isGenerated(f))];
-  /** An oracle path (gen/EAMD.ucp/…) where the file really is: a home language lives at the MIRRORED path in the repo's Components/. */
-  const located = (f: string): string => (catalog.isGenerated(f) ? f.replace(/^gen\/EAMD\.ucp\//, '') : f);
+  // spec 12 rule 6 (a): EVERY generated language lives in its component (Components/…/latest/src/<language>) — gen/ is retired (inc 6 C4)
+  const generated = new Tree().init('Components').files.filter((f) => catalog.isGenerated(f));
   const held = catalog.heldLanguage.directory; // what the components HOLD (their own src/ts): never generated into gen/ (spec 12 AC6)
   const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
 
@@ -134,15 +132,15 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const notHeld = (f: string): boolean => !f.includes(`/src/${held}/`); // the held language is the components' own src, not a gen/ file
     const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f)).filter(notHeld);
     expect(placed).toHaveLength(3);
-    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).map(located).sort();
-    expect(generated.filter((f) => !notHeld(f)), `no ${held} file in gen/`).toEqual([]);
+    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).sort();
+    expect(generated.filter((f) => !notHeld(f)), `the held ${held} is never GENERATED`).toEqual([]);
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
     const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
     expect([...classFiles].sort()).toEqual(expected);
     const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
     expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skipped.length, TOTAL: expected.length + skipped.length });
     expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * 6 + placed.length);
-    expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
+    expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/src\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
   it('D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail', async () => {
@@ -164,7 +162,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name', () => {
-    const layout = catalog.layout('gen');
+    const layout = catalog.homeLayout('');
     const owners = new Set(classes.map((c) => layout.ownerOf(c)).filter((o) => o !== 'Web4MDA'));
     expect(owners.size).toBeGreaterThan(0);
     for (const owner of owners) {
@@ -187,9 +185,9 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(expected.has(right.replace('/NpmPackage/latest/', '/'))).toBe(false); // hoisted out of its component
   });
 
-  it('AC7 — replaced, not doubled: gen/ holds ONLY EAMD.ucp; no flat ts/js/thinglish/puml/svg/mmd/oosh/sample remains', () => {
-    expect(readdirSync('gen')).toEqual(['EAMD.ucp']);
-    expect(readdirSync('gen/EAMD.ucp').sort()).toEqual(['Components', 'Scenarios'].filter((d) => existsSync(`gen/EAMD.ucp/${d}`)));
+  it('AC7 — retired, not doubled: gen/ does NOT exist (spec 12 inc 6 C4); every generated language lives in its component', () => {
+    expect(existsSync('gen'), 'gen/ is retired: no generator targets it').toBe(false);
+    for (const d of ['js', 'thinglish.ts', 'thinglish.js', 'puml', 'svg', 'mmd', 'oosh', 'sample']) expect(generated.some((f) => f.includes(`/latest/src/${d}/`)), d).toBe(true); // each target present at HOME — not vacuous
   });
 
   it('AC7 / rule 8 — every generated import RESOLVES to an existing layout file', () => {

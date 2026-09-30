@@ -125,14 +125,7 @@ export class Web4MDADefinition {
         new MethodModel().init({
           uuid: 'bb5809f7-68f8-4971-bb28-3acf393deac3',
           name: 'generate',
-          parameters: [
-            new ParameterModel().init({
-              uuid: 'bfa228d5-8ba8-4e10-b8ab-0737fa52fb5f',
-              name: 'root',
-              type: 'string',
-              defaultValue: "'gen'",
-            }),
-          ],
+          parameters: [],
           returnType: 'Promise<string[]>',
           body: [
             'const shell = this.shell();',
@@ -141,7 +134,7 @@ export class Web4MDADefinition {
             '  const status = await shell.run(`npx tsx ${step}`);',
             '  if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);',
             '}',
-            'return this.targets.map((target) => `${root}/${target}`); // every step exited 0: the step list IS the proof — nothing reads gen/ (spec 12 AC6)',
+            'return this.targets; // every step exited 0: the step list IS the proof — nothing reads the output back (spec 12 AC6)',
           ],
           visibility: 'public',
           isAsync: true,
@@ -161,7 +154,7 @@ export class Web4MDADefinition {
           name: 'targets',
           returnType: 'string[]',
           body: [
-            "return ['EAMD.ucp'];",
+            "return ['Components'];",
           ],
           visibility: 'public',
           isGetter: true,

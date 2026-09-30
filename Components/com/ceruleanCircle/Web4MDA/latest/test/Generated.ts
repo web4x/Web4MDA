@@ -3,34 +3,26 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 import type { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 
 /**
- * Generated — where a generated file IS, answered by the EAMD.ucp layout (spec/eamd-ucp.md AC5), never by a pinned
- * path string. Every test that reads generated output asks this class, so a layout change moves the tests with it.
+ * Generated — where a generated file IS, answered by the component layout (spec 12 rule 6 (a): every generated
+ * language lives in its component, `[<home>/]Components/…/<Owner>/latest/src/<language>`), never by a pinned path
+ * string. Every test that reads generated output asks this class, so a layout change moves the tests with it.
  */
 export class Generated {
-  private layout: M1Layout | undefined = undefined;
   private home: M1Layout | undefined = undefined;
-  private homeDirectories: string[] = [];
-  private root = '';
+  private base = '';
 
   constructor() {}
 
-  /**
-   * `root` = where the gen/ languages were written; `home` = the base of the component tree the HOME languages were
-   * written to (spec 12 rule 6 (a): `[<home>/]Components/…/<Owner>/latest/src/<language>`) — '' = the repository's own.
-   */
-  init(root: string, home = ''): this {
-    const catalog = new M1Catalog().init();
-    this.root = root;
-    this.layout = catalog.layout(root);
-    this.home = catalog.homeLayout(home);
-    this.homeDirectories = catalog.homeDirectories;
+  /** `home` = the base of the component tree the generator wrote to — '' = the repository's own (a test passes its scratch base); no default: every reader NAMES it. */
+  init(home: string): this {
+    this.base = home;
+    this.home = new M1Catalog().init().homeLayout(home);
     return this;
   }
 
-  /** A catalogued class's file in one language directory: `<its Folder>/<file>` — in its component for a HOME language, in gen/ otherwise. */
+  /** A catalogued class's file in one language directory: `<its Folder in its component>/<file>`. */
   classFile(name: string, directory: string, file: string): string {
-    const tree = this.homeDirectories.includes(directory) ? this.homeTree : this.tree;
-    return `${tree.classFolder(name, directory).path}/${file}`;
+    return `${this.tree.classFolder(name, directory).path}/${file}`;
   }
 
   /** A package-level file (the package diagrams, the M0 sample): `<Package latest>/<segments…>/<file>`. */
@@ -47,18 +39,13 @@ export class Generated {
     return this.tree.packageUnitFolder(new ClassModel(), 'oosh').path;
   }
 
-  /** The same path relative to the root directory (what a printed/committed file list shows under `gen/`). */
+  /** The same path relative to the home base (what a printed/committed file list shows). */
   relative(path: string): string {
-    return path.startsWith(`${this.root}/`) ? path.slice(this.root.length + 1) : path;
-  }
-
-  private get homeTree(): M1Layout {
-    if (this.home === undefined) throw new Error('Generated: call init(root) first');
-    return this.home;
+    return this.base !== '' && path.startsWith(`${this.base}/`) ? path.slice(this.base.length + 1) : path;
   }
 
   private get tree(): M1Layout {
-    if (this.layout === undefined) throw new Error('Generated: call init(root) first');
-    return this.layout;
+    if (this.home === undefined) throw new Error('Generated: call init() first');
+    return this.home;
   }
 }

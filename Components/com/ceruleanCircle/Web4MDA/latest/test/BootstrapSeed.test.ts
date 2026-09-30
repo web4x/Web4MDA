@@ -20,7 +20,7 @@ describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
     const full = readFileSync('package.json', 'utf8');
     const dir = mkdtempSync(`${tmpdir()}/web4mda-seed-`);
     for (const f of ['tsconfig.json', 'package-lock.json']) if (existsSync(f)) cpSync(f, `${dir}/${f}`);
-    for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true });
+    for (const d of ['Components', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true }); // gen/ is retired (spec 12 inc 6 C4)
     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY — node_modules ABSENT, never symlinked (real cold shape)
     const r = Child.spawnSync('npm', ['start'], { cwd: dir, encoding: 'utf8', stdio: 'pipe', timeout: 300000 });
     expect(r.status, `npm start exit (stderr: ${(r.stderr ?? '').slice(-300)})`).toBe(0); // child status, never shell $? after a pipe

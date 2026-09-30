@@ -56,7 +56,7 @@ class M1SourceFiles {
   static get placedPath(): string {
     const catalog = new M1Catalog().init();
     const name = catalog.placedModel().name;
-    return `${catalog.layout('gen').classFolder(name, 'ts').path.replace(/^gen\/EAMD\.ucp\/Components\//, '')}/${name}.ts`;
+    return `${catalog.homeLayout().classFolder(name, 'ts').path.replace(/^Components\//, '')}/${name}.ts`;
   }
   names(): string[] {
     return this.walk('').sort();
@@ -107,7 +107,7 @@ describe('M1Catalog', () => {
   afterAll(() => rmSync(root, { recursive: true, force: true }));
   let generated: string[] = []; // produced ONCE before any arm: every test that reads the tree is self-sufficient (runs alone under -t)
   beforeAll(async () => {
-    generated = await new M1Catalog().init().generate(root, root); // home = the tmp root too: a test NEVER writes the real Components/ tree
+    generated = await new M1Catalog().init().generate(root); // home = the tmp root: a test NEVER writes the real Components/ tree
   }, 120000);
 
   it('has the radical-OOP shape (spec §3)', () => {
@@ -169,9 +169,8 @@ describe('M1Catalog', () => {
 
   // eamd-ucp AC5: the generated tree is the ONLY address — every read asks the layout for the class's Folder.
   const catalog = new M1Catalog().init();
-  const layout = catalog.layout(root);
-  const home = catalog.homeLayout(root); // spec 12 rule 6 (a): home languages live in their component (<root>/Components/…)
-  const where = (name: string, directory: string): string => (catalog.homeDirectories.includes(directory) ? home : layout).classFolder(name, directory).path;
+  const home = catalog.homeLayout(root); // spec 12 rule 6 (a): EVERY generated language lives in its component (<root>/Components/…)
+  const where = (name: string, directory: string): string => home.classFolder(name, directory).path;
 
   it('generate() writes every class in every language the components do NOT hold: js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd — never ts (spec 12 AC6)', async () => {
     const written = generated.map((p) => p.slice(root.length + 1));
@@ -215,7 +214,7 @@ describe('M1Catalog', () => {
   it('the TypeScript rendering is the components\' own src (modulo comments/blank lines) — rendered in memory, never read back from gen/ (spec 12 AC6)', () => {
     const catalog = new M1Catalog().init();
     const ts = catalog.heldLanguage;
-    ts.within(catalog.layout('gen')); // address math only: the repo MIRRORS the layout, so the rendered specifiers are src's
+    ts.within(catalog.homeLayout()); // address math only: the repo MIRRORS the layout, so the rendered specifiers are src's
     for (const name of names) {
       const src = new NormalizedSource().init(readFileSync(new Source().init().of(name), 'utf8')).toString();
       const rendered = new NormalizedSource().init(ts.create(catalog.classNamed(name)).toSource()).toString();
@@ -348,7 +347,7 @@ describe('M1Catalog', () => {
     const js = catalog.languages()[1]?.create(c).toSource() ?? '';
     expect(js).not.toMatch(/from 'node:/);
     expect(js).toContain("import { pathToFileURL } from './node:url.js';");
-    expect(() => catalog.languages()[1]?.within(layout).create(c).toSource()).toThrow(/'node:url' is not a catalogued class/);
+    expect(() => catalog.languages()[1]?.within(home).create(c).toSource()).toThrow(/'node:url' is not a catalogued class/);
   });
 });
 

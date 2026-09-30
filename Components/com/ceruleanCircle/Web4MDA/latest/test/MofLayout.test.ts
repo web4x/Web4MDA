@@ -9,7 +9,7 @@ import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
 /**
  * spec/mof-self.md AC5 + rule 5 — MOF in the layout. Every MOF component sits at
  * `Web4MDA/MOF/<Mx>/<Component>/latest/…`, placed by its MODEL namespace (never a path read at runtime); its
- * version's dotted name is exact; `gen/` holds only `EAMD.ucp`. Every expectation is DERIVED from the catalog.
+ * version's dotted name is exact; `gen/` is retired (spec 12 inc 6 C4). Every expectation is DERIVED from the catalog.
  */
 class MofComponents {
   private catalog = new M1Catalog();
@@ -35,7 +35,7 @@ class MofComponents {
 
 describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5)', () => {
   const catalog = new M1Catalog().init();
-  const layout = catalog.layout('gen');
+  const layout = catalog.homeLayout();
   const mof = new MofComponents().init(catalog);
 
   it('every MOF component sits at Web4MDA/MOF/<Mx>/<Component>/latest/src/… and its dotted name is EXACT', () => {
@@ -50,18 +50,17 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     expect(mof.version(layout, 'M2AbstractClass').namespace).toBe('com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest'); // the spec's own example, verbatim
   });
 
-  it('the committed gen/ holds exactly the derived MOF components per <Mx> folder, and gen/ holds only EAMD.ucp', () => {
-    expect(readdirSync('gen')).toEqual(['EAMD.ucp']);
-    const pkg = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the Package: its Version `latest` and, BESIDE it, MOF/ (rule 4)
+  it('the component tree holds exactly the derived MOF components per <Mx> folder, and gen/ is retired (spec 12 inc 6 C4)', () => {
+    expect(existsSync('gen')).toBe(false);
+    const pkg = 'Components/com/ceruleanCircle/Web4MDA'; // the Package: its Version `latest` and, BESIDE it, MOF/ (rule 4)
     const models = mof.models(layout);
     const levels = [...new Set(models.map((c) => c.namespace))].sort();
     expect(levels).toEqual(['MOF.M1', 'MOF.M2', 'MOF.M3']);
     expect(readdirSync(`${pkg}/MOF`).sort()).toEqual(levels.map((l) => l.split('.')[1]));
     expect(existsSync(`${pkg}/latest/MOF`)).toBe(false); // never INSIDE the Version (the pre-b8269f9 placement)
-    const placed = new M1Catalog().init().placedModel().name; // since spec 12 inc 6 C2 ALL its languages are home languages: no gen/ folder
     for (const level of levels) {
       const onDisk = readdirSync(`${pkg}/${level.replace('.', '/')}`).sort();
-      expect(onDisk, level).toEqual(models.filter((c) => c.namespace === level && c.name !== placed).map((c) => c.name).sort());
+      expect(onDisk, level).toEqual(models.filter((c) => c.namespace === level).map((c) => c.name).sort()); // the placed M1Catalog is a real component folder too
     }
     expect(existsSync(`${pkg}/latest/src/ts/EAM/layer2/M2AbstractClass.ts`)).toBe(false); // not hoisted to the package
   });
@@ -74,7 +73,7 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     const moved = new ClassModel().init({ ...original.toJSON(), namespace: 'MOF.M9' }); // the seed: the MODEL field only
     const shadow = Object.create(seeded) as M1Catalog;
     shadow.classes = (): ClassModel[] => entries.map((c) => (c === original ? moved : c));
-    const relaid = shadow.layout('gen');
+    const relaid = shadow.homeLayout();
     expect(relaid.classFolder('M2AbstractClass', 'ts').path).toContain('/Web4MDA/MOF/M9/M2AbstractClass/latest/');
     expect(mof.version(relaid, 'M2AbstractClass').namespace).toBe('com.ceruleanCircle.Web4MDA.MOF.M9.M2AbstractClass.latest');
     expect(moved.sourceUnit).toBe('MOF/M9/M2AbstractClass'); // derived from the model too — nothing read the file's real location

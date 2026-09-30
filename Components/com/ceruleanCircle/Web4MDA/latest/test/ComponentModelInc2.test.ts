@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
 import { Source } from './Source.js';
@@ -70,7 +70,7 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
     const hits = files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')));
     expect([...new Set(hits.map(unitOf))].sort()).toEqual(NODE_UNITS);
     expect(hits.map((f) => LANGUAGES.exec(f)?.[1] ?? '').sort()).toEqual(['js', 'js', 'thinglish.js', 'thinglish.js', 'thinglish.ts', 'thinglish.ts']);
-    expect(WALK.files('gen').filter((f) => f.includes('/src/ts/')), 'no TypeScript mirror in gen/ (spec 12 AC6)').toEqual([]);
+    expect(existsSync('gen'), 'no TypeScript mirror anywhere outside the components: gen/ is retired (spec 12 AC6, inc 6 C4)').toBe(false);
   });
 
   it('the declared semantic edge — exists() tolerates ENOENT only — keeps the real caller working: NodeShell.exists answers false for a missing path, true for node_modules', async () => {

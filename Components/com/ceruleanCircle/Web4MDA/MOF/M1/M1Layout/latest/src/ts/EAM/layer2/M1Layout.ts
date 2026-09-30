@@ -46,25 +46,10 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   /**
-   * Lays out the tree for every catalogued class. `rootDirectory` is where `EAMD.ucp` lives (rule 7: the caller
-   * passes the repository's `gen`, found not assumed; a test passes a scratch directory). Each component folder IS
-   * the component — a real instance of its class carrying its own name (D1: every UcpComponent has a model, so every
-   * one can). The classes must be loaded first (`await M1Layout.load(catalog)`); a missing one is a named error.
-   */
-  layOut(catalog: M1Catalog, rootDirectory = 'gen'): this {
-    this.root = new DefaultFolder().init({
-      name: rootDirectory,
-    });
-    const eamd = this.plain(this.root, 'EAMD.ucp');
-    const components = this.plain(eamd, 'Components');
-    this.plain(eamd, 'Scenarios');
-    return this.populate(catalog, components);
-  }
-
-  /**
    * Lays out the REPOSITORY's own component tree (spec 12 rule 6, Tron (a)): `[<base>/]Components/com/ceruleanCircle/…`
    * — where every generated language lives, beside the TypeScript. `base` '' is the repository itself; a test passes a
-   * scratch directory. The same tree as layOut(), rooted at the components instead of gen/EAMD.ucp.
+   * scratch directory. Each component folder IS the component — a real instance of its class carrying its own name
+   * (D1). The classes must be loaded first (`await M1Layout.load(catalog)`); a missing one is a named error.
    */
   layOutHome(catalog: M1Catalog, base = ''): this {
     this.root = new DefaultFolder().init({
@@ -97,7 +82,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   static async load(catalog: M1Catalog): Promise<void> {
     const probe = new M1Layout().init();
     probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
-    probe.layOut(catalog);
+    probe.layOutHome(catalog);
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
       const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)

@@ -12,7 +12,7 @@ import { Generated } from '../../../../../latest/test/Generated.js';
 import { Source } from '../../../../../latest/test/Source.js';
 
 describe('M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan)', () => {
-  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
   const catalog = new M1Catalog().init();
   const graph = new M1Graph().init().fromModel(catalog);
   const puml = graph.toSource();
@@ -241,7 +241,7 @@ class MofOnDisk {
 }
 
 describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/', () => {
-  const gen = new Generated().init('gen');
+  const gen = new Generated().init('');
   const catalog = new M1Catalog().init();
   const mof = M1Graph.mofOfWeb4MDA();
   const chain = M1Graph.m2AbstractClassChain();

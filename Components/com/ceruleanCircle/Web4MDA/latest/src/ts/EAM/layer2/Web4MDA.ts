@@ -74,14 +74,14 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
    * Answers the produced targets — proven by every step exiting 0, never by probing gen/ (spec 12 AC6); in a browser
    * it answers none and touches nothing.
    */
-  async generate(root: string = 'gen'): Promise<string[]> {
+  async generate(): Promise<string[]> {
     const shell = this.shell();
     if (shell === undefined) return [];
     for (const step of this.steps) {
       const status = await shell.run(`npx tsx ${step}`);
       if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
     }
-    return this.targets.map((target) => `${root}/${target}`); // every step exited 0: the step list IS the proof — nothing reads gen/ (spec 12 AC6)
+    return this.targets; // every step exited 0: the step list IS the proof — nothing reads the output back (spec 12 AC6)
   }
 
   /** The four generation steps, in order — the former `generate` chain, owned here instead of by package.json. */
@@ -89,9 +89,9 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return ['Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts'];
   }
 
-  /** What every step together must have produced: the EAMD.ucp layout root (spec/eamd-ucp.md) — the flat per-language directories are gone. */
+  /** What every step together must have produced: the repository's component tree (spec 12 rule 6) — every generated language lives in its component; gen/ is retired. */
   get targets(): string[] {
-    return ['EAMD.ucp'];
+    return ['Components'];
   }
 
   /** `tsc -p tsconfig.json` — the former `build` script, as a method (`compile`, since `build` is the framework's model-builder). */

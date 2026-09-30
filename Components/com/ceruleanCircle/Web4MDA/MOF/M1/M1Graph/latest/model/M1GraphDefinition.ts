@@ -271,9 +271,9 @@ export class M1GraphDefinition {
           parameters: [
             new ParameterModel().init({
               uuid: 'cc84629b-260b-4eee-852e-cd48b52dd863',
-              name: 'root',
+              name: 'home',
               type: '',
-              defaultValue: "'gen'",
+              defaultValue: "''",
             }),
           ],
           returnType: 'Promise<string[]>',
@@ -281,7 +281,7 @@ export class M1GraphDefinition {
             'await M1Catalog.load();',
             'const catalog = new M1Catalog().init();',
             'await M1Layout.load(catalog);',
-            'const layout = catalog.layout(root);',
+            'const layout = catalog.homeLayout(home);',
             'const pumlDir = new NodeJSFolder().init({',
             "  name: layout.packageFolder('src', 'puml').path,",
             '});',

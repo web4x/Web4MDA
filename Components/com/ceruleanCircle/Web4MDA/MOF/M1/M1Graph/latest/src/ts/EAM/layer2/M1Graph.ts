@@ -115,11 +115,11 @@ export class M1Graph extends UcpComponent<ClassModel> {
    * Writes the package diagram into the Package's own `latest/src/puml` (and, when a PlantUML server is reachable,
    * `latest/src/svg`) of the EAMD.ucp layout — a package-level view, not a class unit, so it has no layer (AC5).
    */
-  async generate(root = 'gen'): Promise<string[]> {
+  async generate(home = ''): Promise<string[]> {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
-    const layout = catalog.layout(root);
+    const layout = catalog.homeLayout(home);
     const pumlDir = new NodeJSFolder().init({
       name: layout.packageFolder('src', 'puml').path,
     });

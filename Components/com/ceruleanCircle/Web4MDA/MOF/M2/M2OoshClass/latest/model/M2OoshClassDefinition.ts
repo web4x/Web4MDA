@@ -270,9 +270,9 @@ export class M2OoshClassDefinition {
             }),
             new ParameterModel().init({
               uuid: 'af8a206e-9049-43d9-8b5d-f09a68d614f7',
-              name: 'root',
+              name: 'home',
               type: '',
-              defaultValue: "'gen'",
+              defaultValue: "''",
             }),
             new ParameterModel().init({
               uuid: '55bc7c5e-bfd5-4436-a84a-af2fddf5db2d',
@@ -284,7 +284,7 @@ export class M2OoshClassDefinition {
           returnType: 'Promise<string[]>',
           body: [
             "if (sourceDir === '') throw new Error('generate:oosh \u2014 no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');",
-            'const layout = new M1Catalog().init().layout(root);',
+            'const layout = new M1Catalog().init().homeLayout(home);',
             'const written = [];',
             'for (const name of names) {',
             '  const source = new NodeJSFolder().init({',
@@ -697,7 +697,7 @@ export class M2OoshClassDefinition {
             'void M1Catalog.load()',
             '  .then(() => M1Layout.load(new M1Catalog().init()))',
             '  .then(() => {',
-            "  void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true).then((paths) => paths.forEach((p) => console.log(p)));",
+            "  void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], '', true).then((paths) => paths.forEach((p) => console.log(p)));",
             '});',
             'return true;',
           ],

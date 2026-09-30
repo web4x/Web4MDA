@@ -1,5 +1,5 @@
 import { Child } from './Child.js';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -128,25 +128,26 @@ describe('spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and
       expect(r.reads, `${r.step}: fs reads under gen/`).toEqual([]);
       expect(r.loads, `${r.step}: module loads under gen/`).toEqual([]);
     }
-    const produced = new Walk().files(`${root}/gen`);
+    const produced = existsSync(`${root}/gen`) ? new Walk().files(`${root}/gen`) : [];
     const home = new Walk().files(`${root}/Components`).filter((f) => GENERATOR.isGenerated(f)); // rebuilt: the copy held none (beforeAll)
-    expect(home.length, 'the steps really rebuilt the HOME languages in the components (non-vacuous)').toBeGreaterThan(200);
-    expect(produced.length + home.length, 'the steps really produced gen/ + the home languages from the components alone (non-vacuous)').toBeGreaterThan(400);
-    expect(produced.filter((f) => f.includes('/src/ts/')), 'no TypeScript mirror: the components hold it (rule 6)').toEqual([]);
+    expect(produced, 'gen/ is retired: no step writes anything under it (spec 12 inc 6 C4)').toEqual([]);
+    expect(home.length, 'the steps really rebuilt EVERY generated language in the components from the held sources alone (non-vacuous)').toBeGreaterThan(400);
     console.log(`AC6 G-A disclosure: metadata probes under gen/ per step (not content reads): ${results.map((r) => `${r.step.split('/').pop()}=${r.probes}`).join(', ')}`);
   });
 
   it('G-A is failable: a seeded READ of gen/ (every read shape) and a seeded IMPORT from gen/ are REPORTED; a write and a metadata probe are not; the control is clean (seed -> RED)', () => {
-    const gen = new Generated().init('gen');
-    const js = gen.classFile('M3Element', 'puml', 'M3Element.puml'); // a generated file UNDER gen/ after the steps (js is a home language now: spec 12 rule 6 a)
+    // gen/ is retired (spec 12 inc 6 C4): nothing lives there, so the seed PUTS the file its reads target (a write passes the trap)
+    mkdirSync(`${root}/gen`, { recursive: true });
+    writeFileSync(`${root}/gen/ac6-read-seed.puml`, '@startuml\n@enduml\n');
+    const js = 'gen/ac6-read-seed.puml';
     const seeds: Record<string, string> = {
       readFileSync: `import fs from 'node:fs'; fs.readFileSync(${JSON.stringify(js)}, 'utf8');`,
       'readFileSync ../ spelling': `import fs from 'node:fs'; fs.readFileSync('./scripts/../' + ${JSON.stringify(js)}, 'utf8');`,
-      'fs.promises.readdir': `const p = await import('node:fs/promises'); await p.readdir('gen/EAMD.ucp');`,
+      'fs.promises.readdir': `const p = await import('node:fs/promises'); await p.readdir('gen');`,
       openSync: `import fs from 'node:fs'; fs.closeSync(fs.openSync(${JSON.stringify(js)}, 'r'));`,
       'import()': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-import-seed.mjs', 'export const x = 1;'); await import(new URL('gen/ac6-import-seed.mjs', 'file://' + process.cwd() + '/').href);`, // no JS lives in gen/ any more: the seed writes one (writes pass), then LOADS it
       'write (passes)': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-write-seed.txt', 'x');`,
-      'probe (passes)': `import fs from 'node:fs'; fs.existsSync('gen/EAMD.ucp');`,
+      'probe (passes)': `import fs from 'node:fs'; fs.existsSync('gen/ac6-read-seed.puml');`,
       control: 'void (6 * 7);',
     };
     const run = new TrappedRun().init(root, trap);
@@ -158,7 +159,7 @@ describe('spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and
     }
     expect(out['readFileSync']?.reads).toEqual([`fs.readFileSync ${js}`]);
     expect(out['readFileSync ../ spelling']?.reads).toEqual([`fs.readFileSync ${js}`]);
-    expect(out['fs.promises.readdir']?.reads).toEqual(['fs.promises.readdir gen/EAMD.ucp']);
+    expect(out['fs.promises.readdir']?.reads).toEqual(['fs.promises.readdir gen']);
     expect(out['openSync']?.reads).toEqual([`fs.openSync ${js}`]);
     expect(out['import()']?.loads).toContain('gen/ac6-import-seed.mjs');
     for (const label of ['write (passes)', 'probe (passes)', 'control']) {

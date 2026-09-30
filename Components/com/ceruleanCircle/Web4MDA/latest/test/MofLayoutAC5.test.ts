@@ -15,14 +15,14 @@ import { Source } from './Source.js';
  * (oopTester, spec-11 inc 5). The expected set comes from the MODEL field `ClassModel.namespace`; the oracle never
  * calls Namespace.declare or the layout to compute what it expects. Arms:
  *  A  expected set = every catalogued MOF class + the placed M1Catalog; an ABSTRACT class is a Package unit (rule 6)
- *  B/C every component at gen/…/Web4MDA/MOF/<Mx>/<Name>/ (beside the Version), found set == expected set BOTH ways (missing or extra = RED)
+ *  B/C every component at Components/…/Web4MDA/MOF/<Mx>/<Name>/ (beside the Version), found set == expected set BOTH ways (missing or extra = RED)
  *  D  the producer's stated dotted name (the component's Version `namespace`) == the model-derived dotted name
  *  E  the model Mx agrees with RUNTIME LINEAGE (never a source parse); 0 or 2 lineages = CONFOUND
- *  F  gen/ holds only EAMD.ucp
+ *  F  Components/ holds only the root namespace `com` (gen/ is retired, spec 12 inc 6 C4)
  *  G1 zero source reads while the producer loads + lays out (every fs read API trapped, in a child process)
  *  G2 placement is a function of the MODEL only: invariant under cwd/root relocation; follows a changed model field
  */
-const PKG = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
+const PKG = 'Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
 const DOT = 'com.ceruleanCircle.Web4MDA';
 /**
  * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load).
@@ -58,16 +58,10 @@ class ExpectedComponent {
 /** Arm A: the expected set, read from the MODEL only. */
 class ExpectedSet {
   private models: ClassModel[] = [];
-  private placed = '';
   constructor() {}
   init(catalog: M1Catalog = new M1Catalog().init()): this {
     this.models = [...catalog.classes().filter((c) => c.namespace.startsWith('MOF.')), catalog.placedModel()];
-    this.placed = catalog.placedModel().name;
     return this;
-  }
-  /** The components with a gen/ folder: since spec 12 inc 6 C2 the placed unit's languages are ALL home languages — none in gen/. */
-  get genComponents(): ExpectedComponent[] {
-    return this.components.filter((c) => c.name !== this.placed);
   }
   get all(): ClassModel[] {
     return this.models;
@@ -80,30 +74,30 @@ class ExpectedSet {
   }
 }
 
-/** Arms A (rule-6 split), B/C and F on a gen/ tree on disk — the committed one, or a seeded copy. */
+/** Arms A (rule-6 split), B/C and F on a component tree on disk — the committed one, or a seeded copy. */
 class LayoutOnDisk {
-  private gen = 'gen';
+  private root = 'Components';
   constructor() {}
-  init(gen: string): this {
-    this.gen = gen;
+  init(root: string): this {
+    this.root = root;
     return this;
   }
   violations(expected: ExpectedSet): string[] {
     const v: string[] = [];
-    const pkg = `${this.gen}/${PKG.slice('gen/'.length)}`;
-    const top = readdirSync(this.gen).sort();
-    if (JSON.stringify(top) !== JSON.stringify(['EAMD.ucp'])) v.push(`F: gen/ holds ${JSON.stringify(top)}`);
-    const want = expected.genComponents.map((c) => c.folder).sort();
+    const pkg = `${this.root}/${PKG.slice('Components/'.length)}`;
+    const top = readdirSync(this.root).sort();
+    if (JSON.stringify(top) !== JSON.stringify(['com'])) v.push(`F: Components/ holds ${JSON.stringify(top)}`);
+    const want = expected.components.map((c) => c.folder).sort();
     const names = new Set(expected.all.map((m) => m.name));
     const found = this.dirs(pkg).filter((d) => names.has(d.split('/').pop() ?? '')).sort();
     for (const w of want) if (!found.includes(w)) v.push(`C: missing ${w}`);
     for (const f of found) if (!want.includes(f)) v.push(`C: extra ${f}`);
     for (const w of want) if (!existsSync(`${pkg}/${w}/latest/src`)) v.push(`B: ${w} has no latest/src`);
-    const mxWant = [...new Set(expected.genComponents.map((c) => c.mx))].sort();
+    const mxWant = [...new Set(expected.components.map((c) => c.mx))].sort();
     const mxFound = existsSync(`${pkg}/MOF`) ? readdirSync(`${pkg}/MOF`).sort() : [];
     if (JSON.stringify(mxFound) !== JSON.stringify(mxWant)) v.push(`C: MOF/ holds ${JSON.stringify(mxFound)}, model wants ${JSON.stringify(mxWant)}`);
     for (const u of expected.packageUnits) {
-      // read in a language that still lives in gen/ (puml): ts is the components' own src (AC6) and js/thinglish.* are home languages (rule 6 a)
+      // read in a language that is not class-per-component (puml): a package unit's diagram lives at the Package's own latest/src/puml
       if (!this.files(`${pkg}/latest/src/puml`).some((f) => f.endsWith(`/${u.name}.puml`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/puml`);
     }
     return v;
@@ -331,11 +325,11 @@ class PlacementRun {
       // layout exactly as M1Layout.load derives its specifiers — the repo mirrors the layout (rule 6)
       const pathLayout = new M1Layout().init();
       pathLayout.standIn = true;
-      pathLayout.layOut(catalog, 'gen');
-      const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).slice('gen/EAMD.ucp/'.length) + '/' + n + '.ts')));
+      pathLayout.layOutHome(catalog, '');
+      const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path) + '/' + n + '.ts')));
       // M1Catalog.load's set, derived INDEPENDENTLY of its walk: each catalogued class's Definition at its owner's
       // <Owner>/latest/model/<Name>Definition.ts (spec 12, Tron Q1) — the owner folder from the same path-only layout
-      const modelFiles = new Set(catalog.classes().map((c) => nodePath.resolve(root, String(pathLayout.classFolder(c.name, 'ts').path).slice('gen/EAMD.ucp/'.length).replace(/\\/latest\\/src\\/.*$/, '/latest/model/') + c.name + 'Definition.ts')));
+      const modelFiles = new Set(catalog.classes().map((c) => nodePath.resolve(root, String(pathLayout.classFolder(c.name, 'ts').path).replace(/\\/latest\\/src\\/.*$/, '/latest/model/') + c.name + 'Definition.ts')));
       const self = import.meta.url;
       const isSanctionedLoad = (p, stack) => {
         const frames = stack.split('\\n').slice(1).map((l) => l.trim()).filter((l) => !l.includes('(node:fs') && !l.includes(self) && !l.includes('[eval'));
@@ -389,7 +383,7 @@ class PlacementRun {
           const orig = catalog.classes.bind(catalog);
           catalog.classes = () => orig().map((c) => { if (c.name === ren[0]) c.namespace = ren[1]; return c; });
         }
-        const lay = new M1Layout().init().layOut(catalog, genRoot);
+        const lay = new M1Layout().init().layOutHome(catalog, genRoot);
         for (const f of lay.folders()) {
           const v = (f.children ?? []).find((c) => c.constructor.name === 'Version');
           if (f.constructor.name === f.name && v !== undefined && String(f.path).includes('/MOF/'))
@@ -404,7 +398,7 @@ class PlacementRun {
       console.log(JSON.stringify({ placed, sourceReads, sourceLoads, sanctionedLoads, catalogSanctioned, modelFiles: modelFiles.size, other, seeded, preSeeded, error }));`;
     const r = Child.spawnSync(
       process.execPath,
-      ['--import', pathToFileURL(`${root}/node_modules/tsx/dist/loader.mjs`).href, '--input-type=module', '-e', probe, root, opts.genRoot ?? 'gen', JSON.stringify(opts.seeds ?? []), JSON.stringify(opts.renamespace ?? []), JSON.stringify(opts.preSeeds ?? [])],
+      ['--import', pathToFileURL(`${root}/node_modules/tsx/dist/loader.mjs`).href, '--input-type=module', '-e', probe, root, opts.genRoot ?? '', JSON.stringify(opts.seeds ?? []), JSON.stringify(opts.renamespace ?? []), JSON.stringify(opts.preSeeds ?? [])],
       { encoding: 'utf8', cwd: opts.cwd ?? root },
     );
     const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
@@ -434,26 +428,26 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     expect(expected.components.every((c) => ['M1', 'M2', 'M3'].includes(c.mx))).toBe(true);
   });
 
-  it('B/C/F: the committed gen/ holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else', () => {
-    expect(new LayoutOnDisk().init('gen').violations(expected)).toEqual([]);
+  it('B/C/F: the committed component tree holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else', () => {
+    expect(new LayoutOnDisk().init('Components').violations(expected)).toEqual([]);
   });
 
-  it('is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed gen/', () => {
-    const seeds: Record<string, [(pkg: string, gen: string) => void, RegExp]> = {
+  it('is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed component tree', () => {
+    const seeds: Record<string, [(pkg: string, tree: string) => void, RegExp]> = {
       'wrong Mx': [(p) => { cpSync(`${p}/MOF/M2/M2AbstractClass`, `${p}/MOF/M3/M2AbstractClass`, { recursive: true }); rmSync(`${p}/MOF/M2/M2AbstractClass`, { recursive: true }); }, /^C: (missing|extra) MOF\/M(2|3)\/M2AbstractClass$/],
       'stray flat dir under MOF': [(p) => mkdirSync(`${p}/MOF/M2AbstractClass/latest/src`, { recursive: true }), /^C: (extra MOF\/M2AbstractClass|MOF\/ holds)/],
       'component INSIDE the Version (the pre-b8269f9 placement)': [(p) => mkdirSync(`${p}/latest/M1Graph/latest`, { recursive: true }), /^C: extra latest\/M1Graph$/],
       'dropped component': [(p) => rmSync(`${p}/MOF/M1/M1Sample`, { recursive: true }), /^C: missing MOF\/M1\/M1Sample$/],
       'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
-      'gen/ pollution': [(_p, g) => mkdirSync(`${g}/stray`), /^F: gen\/ holds/],
+      'Components/ pollution': [(_p, t) => mkdirSync(`${t}/stray`), /^F: Components\/ holds/],
       'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/puml/EAM`)) rmSync(`${p}/latest/src/puml/EAM/${d}/M3Element.puml`, { force: true }); }, /^A: package unit M3Element missing/],
     };
     for (const [label, [seed, guard]] of Object.entries(seeds)) {
       const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);
       try {
-        cpSync('gen', `${dir}/gen`, { recursive: true });
-        seed(`${dir}/${PKG}`, `${dir}/gen`);
-        const v = new LayoutOnDisk().init(`${dir}/gen`).violations(expected);
+        cpSync('Components', `${dir}/Components`, { recursive: true });
+        seed(`${dir}/${PKG}`, `${dir}/Components`);
+        const v = new LayoutOnDisk().init(`${dir}/Components`).violations(expected);
         expect(v.length, label).toBeGreaterThan(0);
         expect(v.some((x) => guard.test(x)), `${label}: ${JSON.stringify(v)}`).toBe(true);
       } finally {
@@ -517,7 +511,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       // L2 escape spellings — each a REAL source read the old prefix detector did not see (./, file: URL, a ../ detour)
       'fs.readFileSync ./': "fs.readFileSync('./Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
       'fs.readFileSync URL': "fs.readFileSync(new URL('file://' + root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts'), 'utf8')",
-      'fs.statSync ../': "fs.statSync(root + '/gen/../Components/com/ceruleanCircle/Web4MDA/MOF')",
+      'fs.statSync ../': "fs.statSync(root + '/Components/../Components/com/ceruleanCircle/Web4MDA/MOF')",
       // S-b (oopTester, L3): a MODULE that reads source AS DATA at its top level — its read runs under module evaluation
       'module top-level read': "{ const f = (await import('node:os')).tmpdir() + '/web4mda-sb-' + process.pid + '.mjs'; fs.writeFileSync(f, 'import fs from ' + JSON.stringify('node:fs') + '; fs.readFileSync(' + JSON.stringify(root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts') + ');'); await import('file://' + f); }",
     };

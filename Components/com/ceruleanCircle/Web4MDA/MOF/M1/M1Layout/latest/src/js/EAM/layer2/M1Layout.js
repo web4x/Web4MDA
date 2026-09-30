@@ -26,16 +26,6 @@ export class M1Layout extends UcpComponent {
     return 'Web4MDA';
   }
 
-  layOut(catalog, rootDirectory = 'gen') {
-    this.root = new DefaultFolder().init({
-      name: rootDirectory,
-    });
-    const eamd = this.plain(this.root, 'EAMD.ucp');
-    const components = this.plain(eamd, 'Components');
-    this.plain(eamd, 'Scenarios');
-    return this.populate(catalog, components);
-  }
-
   layOutHome(catalog, base = '') {
     this.root = new DefaultFolder().init({
       name: base === '' ? 'Components' : base,
@@ -62,7 +52,7 @@ export class M1Layout extends UcpComponent {
   static async load(catalog) {
     const probe = new M1Layout().init();
     probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
-    probe.layOut(catalog);
+    probe.layOutHome(catalog);
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
       const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}`; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)

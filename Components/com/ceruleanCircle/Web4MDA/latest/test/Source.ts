@@ -84,7 +84,7 @@ export class Source {
   private walk(dir: string): string[] {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
-      if (e.isDirectory()) return this.walk(path);
+      if (e.isDirectory()) return this.generator.isGenerated(`${path}/`) ? [] : this.walk(path); // a GENERATED folder (src/<language>/) holds no source: pruned, never descended (every language is home since spec 12 inc 6 C3)
       if (this.generator.isGenerated(path)) return []; // generated home-language output (thinglish.ts…) is never a source
       return e.name.endsWith('.ts') && path.includes('/latest/src/') ? [path] : []; // AC4b: a component's test/ sits beside its src/ — sources only
     });

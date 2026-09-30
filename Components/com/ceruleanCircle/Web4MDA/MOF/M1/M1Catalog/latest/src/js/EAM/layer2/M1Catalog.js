@@ -59,14 +59,12 @@ class M1Catalog extends UcpComponent {
    * at its Folder in the EAMD.ucp layout (`…/<owner>/latest/src/<language>/EAM/<layer>/`, spec/eamd-ucp.md) plus each
    * language's derived files (the `svg` from PlantUML). Returns the written paths.
    */
-  async generate(root = "gen", home = "") {
+  async generate(home = "") {
     await M1Catalog.load();
     await M1Layout.load(this);
-    const layout = this.layout(root);
-    const homeLayout = this.homeLayout(home);
+    const target = this.homeLayout(home);
     const written = [];
     for (const language of this.languages().filter((l) => l.directory !== this.heldLanguage.directory)) {
-      const target = this.homeDirectories.includes(language.directory) ? homeLayout : layout;
       language.within(target);
       for (const m1 of language.createExisting(this)) {
         const folder = target.classFolder(m1.name, language.directory);
@@ -75,7 +73,7 @@ class M1Catalog extends UcpComponent {
         }).create();
         const path = await m1.save(folder.path);
         if (path !== "") written.push(path);
-        written.push(...await language.derived(m1, layout));
+        written.push(...await language.derived(m1, target));
       }
       written.push(...await this.place(language, target));
     }
@@ -83,11 +81,11 @@ class M1Catalog extends UcpComponent {
   }
   /**
    * The generated languages that already LIVE IN THEIR COMPONENT (spec 12 rule 6, Tron (a)): written to
-   * `<Owner>/latest/src/<language>/…` beside the TypeScript, never to gen/. inc 6 C2 moves the code languages; C3 moves
-   * the rest (diagrams, oosh, sample) and this set becomes every language — C4 then deletes gen/EAMD.ucp.
+   * `<Owner>/latest/src/<language>/…` beside the TypeScript, never to gen/. inc 6 C2 moved the code languages, C3 the
+   * rest — the diagrams (puml, their derived svg, mmd), the OOSH target and the M0 sample — and C4 deleted gen/EAMD.ucp.
    */
   get homeDirectories() {
-    return ["js", "thinglish.ts", "thinglish.js"];
+    return ["js", "thinglish.ts", "thinglish.js", "puml", "svg", "mmd", "oosh", "sample"];
   }
   /**
    * Whether a repository path is GENERATED output of a home language (`…/latest/src/<home directory>/…`) — never
@@ -170,15 +168,11 @@ class M1Catalog extends UcpComponent {
     );
     return esbuild.transformSync(repointed, { loader: "ts", format: "esm", target: "esnext", tsconfigRaw: { compilerOptions: { verbatimModuleSyntax: true } } }).code;
   }
-  /** The EAMD.ucp layout of every catalogued class under `root` (spec/eamd-ucp.md): the only address a writer has. */
-  layout(root = "gen") {
-    return new M1Layout().init().layOut(this, root);
-  }
   /** The REPOSITORY's component layout (`[<base>/]Components/…`, spec 12 rule 6): where generated languages live. */
   homeLayout(base = "") {
     return new M1Layout().init().layOutHome(this, base);
   }
-  /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
+  /** Constructor-of-the-process: the generate step → writes every generated language into its component. No-op on import. */
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
     if (!super.start(argv, entry)) return false;
     void new M1Catalog().init().generate().then((paths) => paths.forEach((p) => console.log(p)));

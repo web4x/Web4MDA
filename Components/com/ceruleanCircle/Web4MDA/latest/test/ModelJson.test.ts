@@ -48,7 +48,7 @@ class Tsc {
 const importModel = `import { FileModel } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';\n`;
 
 describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO)', () => {
-  const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
+  const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run)', () => {
     const tsc = new Tsc().init();
     try {
