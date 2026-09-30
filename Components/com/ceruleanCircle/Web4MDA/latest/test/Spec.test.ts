@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -44,6 +45,54 @@ class Docs {
   /** The allowance MULTISET keyed FILE + TOKEN + MARKER: line numbers stripped (an edit that shifts lines must not RED), COUNT kept (a duplicated allowance is a change). */
   keyedAllowances(allowed: string[]): string[] {
     return allowed.map((a) => a.replace(/:\d+ /, ' ')).sort();
+  }
+  /**
+   * ARM5 scope, fixed STRUCTURALLY (never by what fails): a backticked REPO-FILE citation has no whitespace, glob,
+   * placeholder or ellipsis, contains '/', ends in a file extension, and is neither absolute nor a URL, nor a RELATIVE
+   * MODULE SPECIFIER (`./` or `../` — code, resolved against an importing file, not a repo path; oopPO ruling). It does
+   * NOT depend on today's top-level folders — a stale `src/...` or `test/...` citation stays IN scope (that is the rot).
+   */
+  fileCitations(line: string): string[] {
+    const out: string[] = [];
+    for (const m of line.matchAll(/`([^`\n]+)`/g)) {
+      const t = (m[1] ?? '').trim().replace(/:\d+(-\d+)?$/, '').replace(/#.*$/, '');
+      if (/\s|^https?:|[()=;,{}'"*<>|…]|^\.\.\.|^\/|^\.\.?\//.test(t)) continue;
+      if (t.includes('/') && /\.(ts|mts|mjs|cjs|js|md|json|puml|svg|mmd|sh|ya?ml|txt|html)$/.test(t)) out.push(t);
+    }
+    return out;
+  }
+  /** The tracked tree (git ls-files) as files + every ancestor directory: a citation RESOLVES iff it names either. */
+  trackedPaths(): Set<string> {
+    const paths = new Set<string>();
+    for (const f of execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean)) {
+      paths.add(f);
+      const parts = f.split('/');
+      for (let i = 1; i < parts.length; i++) paths.add(parts.slice(0, i).join('/'));
+    }
+    return paths;
+  }
+  /** One line -> unresolved citations that are VIOLATIONS (unmarked) vs ALLOWED (blockquote / struck), exactly like ARM3. */
+  classifyPaths(line: string, tracked: Set<string>): { violations: string[]; allowed: string[] } {
+    const dead = this.fileCitations(line).filter((p) => !tracked.has(p));
+    if (dead.length === 0) return { violations: [], allowed: [] };
+    if (/^\s*>/.test(line)) return { violations: [], allowed: dead.map((p) => `${p} [blockquote]`) };
+    const masked = line.replace(/~~[^~]*~~/g, (m) => ' '.repeat(m.length));
+    const unmarked = this.fileCitations(masked).filter((p) => !tracked.has(p));
+    return { violations: unmarked, allowed: dead.filter((p) => !unmarked.includes(p)).map((p) => `${p} [struck]`) };
+  }
+  scanPaths(files = this.docFiles(), tracked = this.trackedPaths()): { violations: string[]; allowed: string[] } {
+    const violations: string[] = [];
+    const allowed: string[] = [];
+    for (const file of files) {
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((line, i) => {
+          const c = this.classifyPaths(line, tracked);
+          for (const v of c.violations) violations.push(`${file}:${i + 1} ${v}`);
+          for (const a of c.allowed) allowed.push(`${file}:${i + 1} ${a}`);
+        });
+    }
+    return { violations: violations.sort(), allowed: allowed.sort() };
   }
   scan(files = this.docFiles(), pkg?: string): { violations: string[]; allowed: string[] } {
     const defined = this.packageScripts(pkg);
@@ -111,6 +160,80 @@ describe('spec + README stay TRUE by construction (doc-rot gate — derived from
     expect(docs.classify('Build it: `npm run build`, then `npm start`.', defined)).toEqual({ violations: ['build'], allowed: [] });
     expect(docs.classify('> quote: run `npm run build` first', defined)).toEqual({ violations: [], allowed: ['build [blockquote]'] });
     expect(docs.classify('the ~~`npm run build`~~ step is abolished', defined)).toEqual({ violations: [], allowed: ['build [struck]'] });
+  });
+
+  /**
+   * ARM5 (doc-rot, oopPO 2026-09-30): every backticked repo-FILE citation in README + spec/*.md RESOLVES in the tracked
+   * tree — derived, never a hand list. The AC4b move left 89/89 cited src/test paths stale while ARM1-3 stayed green.
+   * Unresolved citations are allowed ONLY struck/blockquoted (ARM3's markers) or as an ASSERTED intentional non-file,
+   * and the whole allowance multiset is asserted EXACT (a marker is a disclosed exemption, never a silent one).
+   */
+  const PATH_ALLOWANCES = [
+    'README.md src/Once.ts [unbuilt]', // spec/once.md rule 1: the fixed future name, not built yet
+    'spec/component-model.md src/X.ts [placeholder]',
+    'spec/eamd-ucp.md src/MOF/Loose.ts [seed]', // AC1's named seed ("Seed a loose src/MOF/Loose.ts -> RED"), not a file
+    'spec/eamd-ucp.md src/X.ts [placeholder]',
+    'spec/mof.md scripts/preflight.mjs [struck]', // retired 86022bf, struck at f8e7e16
+    'spec/mof.md test/Preflight.test.ts [struck]', // Preflight, retired and struck in the text
+    'spec/index.md session/base-skills/radical-oop-law.md [cross-repo]', // the Claude workspace, not this repo
+    'spec/oosh-mda.md session/base-skills/gating-canon.md [cross-repo]',
+    'spec/once.md src/Once.ts [unbuilt]',
+    'spec/ucp.md src/Container.ts [retired]',
+  ].sort();
+  /** Intentional non-files that are NOT marked in the text: file + token -> reason (asserted, exact, printed). */
+  const NON_FILES: Record<string, string> = {
+    'README.md src/Once.ts': 'unbuilt',
+    'spec/once.md src/Once.ts': 'unbuilt',
+    'spec/component-model.md src/X.ts': 'placeholder',
+    'spec/eamd-ucp.md src/MOF/Loose.ts': 'seed',
+    'spec/index.md session/base-skills/radical-oop-law.md': 'cross-repo',
+    'spec/oosh-mda.md session/base-skills/gating-canon.md': 'cross-repo',
+    'spec/eamd-ucp.md src/X.ts': 'placeholder',
+    'spec/ucp.md src/Container.ts': 'retired',
+  };
+  const pathVerdict = (r: { violations: string[]; allowed: string[] }): { violations: string[]; allowed: string[] } => {
+    const keyed = (s: string): string => s.replace(/:\d+ /, ' ');
+    const named = r.violations.filter((v) => NON_FILES[keyed(v)] !== undefined);
+    return {
+      violations: r.violations.filter((v) => !named.includes(v)),
+      allowed: [...r.allowed.map(keyed), ...named.map((v) => `${keyed(v)} [${NON_FILES[keyed(v)] ?? ''}]`)].sort(),
+    };
+  };
+
+  it('ARM5: every backticked repo-file citation in README + spec/*.md RESOLVES in the tree, except the EXACT asserted allowance set', () => {
+    const docs = new Docs().init();
+    const all = [...docs.docFiles()].flatMap((f) => readFileSync(f, 'utf8').split('\n').flatMap((l) => docs.fileCitations(l)));
+    const v = pathVerdict(docs.scanPaths());
+    console.log(`doc-rot ARM5: ${all.length} repo-file citations, ${v.allowed.length} allowed (printed so none hides):\n${v.allowed.join('\n')}`);
+    expect(all.length).toBeGreaterThan(0); // not a hollow green: the scan saw real citations
+    expect(v.violations).toEqual([]);
+    expect(v.allowed).toEqual(PATH_ALLOWANCES);
+  });
+
+  it('ARM5 RED direction is failable: a seeded stale path is a VIOLATION; struck, blockquoted and asserted non-files are ALLOWED', () => {
+    const docs = new Docs().init();
+    const tracked = new Set(['Components/X/latest/src/ts/Real.ts', 'Components/X/latest/src/ts', 'Components/X/latest/src', 'Components/X/latest', 'Components/X', 'Components']);
+    expect(docs.classifyPaths('see `Components/X/latest/src/ts/Real.ts` and `test/Gone.test.ts`', tracked)).toEqual({ violations: ['test/Gone.test.ts'], allowed: [] });
+    expect(docs.classifyPaths('> quote: `test/Gone.test.ts`', tracked)).toEqual({ violations: [], allowed: ['test/Gone.test.ts [blockquote]'] });
+    expect(docs.classifyPaths('the ~~`test/Gone.test.ts`~~ file is retired', tracked)).toEqual({ violations: [], allowed: ['test/Gone.test.ts [struck]'] });
+    expect(docs.classifyPaths('a directory `Components/X/latest/src/ts` resolves', tracked)).toEqual({ violations: [], allowed: [] });
+    expect(pathVerdict({ violations: ['spec/ucp.md:9 src/Container.ts', 'spec/ucp.md:10 src/Stale.ts'], allowed: [] })).toEqual({
+      violations: ['spec/ucp.md:10 src/Stale.ts'],
+      allowed: ['spec/ucp.md src/Container.ts [retired]'],
+    });
+  });
+
+  it('ARM5 scope is structural: patterns, placeholders, ellipses, absolute paths, URLs, relative module specifiers and bare names are not repo-file citations', () => {
+    const docs = new Docs().init();
+    expect(docs.fileCitations('`src/**/Name.ts` `<Component>/latest/test/x.ts` `.../Web4MDA.ts` `/var/dev/x.md` `https://a.b/c.md` `Model.ts` `text/plain` `src/`')).toEqual([]);
+    expect(docs.fileCitations('`./Model.class.js` `../Displayable.interface.js` `../../X.ts`')).toEqual([]); // specifiers: code, not repo paths
+    expect(docs.fileCitations('`test/Old.test.ts` and `src/Stale.ts:12`')).toEqual(['test/Old.test.ts', 'src/Stale.ts']);
+  });
+
+  it('ARM5 exact allowance set is failable BOTH ways: an added, removed or duplicated allowance differs from the asserted multiset', () => {
+    expect([...PATH_ALLOWANCES, 'spec/mof.md gen/x.puml [struck]'].sort()).not.toEqual(PATH_ALLOWANCES);
+    expect(PATH_ALLOWANCES.slice(1)).not.toEqual(PATH_ALLOWANCES);
+    expect([...PATH_ALLOWANCES, PATH_ALLOWANCES[0] ?? ''].sort()).not.toEqual(PATH_ALLOWANCES);
   });
 });
 
