@@ -45,7 +45,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.extension;
   }
 
-  /** The directory the language generates into (`gen/<directory>/`); the extension unless a dialect says otherwise. */
+  /** The directory the language generates into (`<Owner>/latest/src/<directory>/`, in its component); the extension unless a dialect says otherwise. */
   get directory(): string {
     return this.extension;
   }

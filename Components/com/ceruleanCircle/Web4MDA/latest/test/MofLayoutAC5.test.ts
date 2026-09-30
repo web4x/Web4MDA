@@ -88,8 +88,17 @@ class LayoutOnDisk {
     const top = readdirSync(this.root).sort();
     if (JSON.stringify(top) !== JSON.stringify(['com'])) v.push(`F: Components/ holds ${JSON.stringify(top)}`);
     const want = expected.components.map((c) => c.folder).sort();
-    const names = new Set(expected.all.map((m) => m.name));
-    const found = this.dirs(pkg).filter((d) => names.has(d.split('/').pop() ?? '')).sort();
+    // FOUND is DERIVED from the tree, never filtered to the model's names (a known-name filter is blind to an unknown extra):
+    // every folder at MOF/<Mx>/<X> claims to be a component, and so does every component-SHAPED folder (it has a `latest`
+    // child) at any other depth under MOF/ or anywhere below a Version (`…/latest/…`)
+    const found = this.dirs(pkg)
+      .filter((d) => {
+        const s = d.split('/');
+        const shaped = existsSync(`${pkg}/${d}/latest`);
+        if (s[0] === 'MOF') return s.length === 3 || (!s.includes('latest') && shaped);
+        return s.includes('latest') && s[s.length - 1] !== 'latest' && shaped;
+      })
+      .sort();
     for (const w of want) if (!found.includes(w)) v.push(`C: missing ${w}`);
     for (const f of found) if (!want.includes(f)) v.push(`C: extra ${f}`);
     for (const w of want) if (!existsSync(`${pkg}/${w}/latest/src`)) v.push(`B: ${w} has no latest/src`);
@@ -438,6 +447,8 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'stray flat dir under MOF': [(p) => mkdirSync(`${p}/MOF/M2AbstractClass/latest/src`, { recursive: true }), /^C: (extra MOF\/M2AbstractClass|MOF\/ holds)/],
       'component INSIDE the Version (the pre-b8269f9 placement)': [(p) => mkdirSync(`${p}/latest/M1Graph/latest`, { recursive: true }), /^C: extra latest\/M1Graph$/],
       'dropped component': [(p) => rmSync(`${p}/MOF/M1/M1Sample`, { recursive: true }), /^C: missing MOF\/M1\/M1Sample$/],
+      'UNKNOWN-named extra component (no model has this name)': [(p) => mkdirSync(`${p}/MOF/M2/Zzz/latest/src`, { recursive: true }), /^C: extra MOF\/M2\/Zzz$/],
+      'UNKNOWN-named stray folder at a component position (not component-shaped)': [(p) => mkdirSync(`${p}/MOF/M1/notes`, { recursive: true }), /^C: extra MOF\/M1\/notes$/],
       'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
       'Components/ pollution': [(_p, t) => mkdirSync(`${t}/stray`), /^F: Components\/ holds/],
       'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/puml/EAM`)) rmSync(`${p}/latest/src/puml/EAM/${d}/M3Element.puml`, { force: true }); }, /^A: package unit M3Element missing/],

@@ -11,7 +11,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 /** What the pipeline GENERATES (spec 12 rule 6 a) — derived from the generator, never a directory list. */
 const GENERATOR = new M1Catalog().init();
 
-/** The committed GENERATED surface, read from git: all of gen/ + the home-language files in Components/. */
+/** The committed GENERATED surface, read from git: the generated files in Components/ (a path under the retired gen/ stays listed, so one reappearing is SEEN). */
 const SURFACE = {
   committed(): string[] {
     const tracked = Child.execFileSync('git', ['ls-files', 'gen', 'Components'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
@@ -42,7 +42,7 @@ class Pipeline {
    */
   run(): string[] {
     const out = Child.execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
-    return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // gen/ + the HOME languages written into Components/ (spec 12 rule 6 a)
+    return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // every language written into Components/ (spec 12 rule 6 a); a gen/ path is kept so a regression to it is SEEN as uncommitted output
   }
   /** Every GENERATED file, relative, sorted: the generated languages in Components/ (spec 12 rule 6 a; gen/ is retired, inc 6 C4). */
   files(): string[] {
@@ -66,7 +66,7 @@ class Pipeline {
 
 
 /**
- * AC2b (a), checked on EVERY run and DETERMINISTICALLY (oopPO ruling): the inode of each gen/ file in a scratch tree,
+ * AC2b (a), checked on EVERY run and DETERMINISTICALLY (oopPO ruling): the inode of each generated file in a scratch tree,
  * snapshotted before the ONE real npm start of the root gate. `writeAtomic` renames a temp file into place, so a file it
  * rewrote carries a NEW inode; an in-place `write()` keeps the old one. No poll, no timing — a poll can pass by luck.
  */
@@ -85,21 +85,21 @@ class InodeStamps {
   }
 }
 
-describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
+describe('ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
   const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
-  it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
+  it('the real pipeline runs green, PRINTS every committed generated file (every artifact is produced), and reproduces them byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
     const svgReachable = await new PlantUmlServer().init().isReachable();
     const committed = SURFACE.committed();
     const clean = SURFACE.status();
-    expect(clean, 'the working gen/ must BE the committed gen/ for the comparison below to mean "committed"').toBe('');
+    expect(clean, 'the working generated files must BE the committed ones for the comparison below to mean "committed"').toBe('');
     const scratch = new Scratch().init();
     try {
       const stamps = new InodeStamps().init(scratch.root, committed);
       const printed = new Pipeline().init(scratch.root).run();
-      expect(stamps.inPlace(printed), 'AC2b (a): gen/ files rewritten IN PLACE (same inode) — a writer bypasses writeAtomic').toEqual([]);
+      expect(stamps.inPlace(printed), 'AC2b (a): generated files rewritten IN PLACE (same inode) — a writer bypasses writeAtomic').toEqual([]);
       const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
       const notProduced = expected.filter((f) => !printed.includes(f));
-      expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
+      expect(notProduced, 'committed as generated but produced by no script (orphan or lost step)').toEqual([]);
       const notCommitted = printed.filter((f) => !committed.includes(f));
       expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
       expect(Child.spawnSync('test', ['-e', `${scratch.root}/gen`]).status, 'gen/ is retired: the real pipeline creates no gen/ (spec 12 inc 6 C4)').not.toBe(0);
@@ -155,7 +155,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     }
   }, 15000); // max 4.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
-  it('is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED', () => {
+  it('is failable: a stale committed generated file — the real pipeline rewrites it, so the tree is not what was committed → RED', () => {
     const scratch = new Scratch().init();
     try {
       scratch.edit(gen.classFile('Web4MDA', 'js', 'Web4MDA.js'), /export class Web4MDA/, '// STALE\nexport class Web4MDA');

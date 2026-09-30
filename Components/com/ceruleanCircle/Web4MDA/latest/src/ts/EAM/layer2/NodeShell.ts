@@ -32,7 +32,7 @@ export class NodeShell extends UcpUnit<NodeShellModel> {
   /**
    * The nearest enclosing PACKAGE: the closest ancestor of this module carrying `package.json`. This is what every
    * caller here means — `node_modules` sits beside `package.json` by npm's own definition, commands resolve from
-   * there, and `gen/` belongs to the package. Answers the root AND the marker it was found by, so a gate can assert
+   * there, and the component tree (`Components/`) belongs to the package. Answers the root AND the marker it was found by, so a gate can assert
    * the MECHANISM instead of inferring it from where files landed (AC15 arm a). THROWS, naming every directory
    * searched, when the marker is absent anywhere up the chain — refuse rather than guess (AC15 arm b).
    */
