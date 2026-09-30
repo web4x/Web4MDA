@@ -17,8 +17,8 @@ import { UcpComponent } from './UcpComponent.js';
  * The reader reads a unit INTO a model; it never becomes the store (one-store iii stays held).
  *
  * A catalogued M1 class in `src/` (spec/eamd-ucp.md AC1): like every `src/` class it carries NO static `node:`
- * import (bootstrap rule 3 — the generated JS stays browser-clean), so LOAD/SAVE reach `node:fs` through a dynamic
- * import and are therefore async; `render`/`parse` are pure text and stay synchronous.
+ * import (bootstrap rule 3 — the generated JS stays browser-clean), so LOAD/SAVE go through the file units
+ * (`NodeJSFile`/`NodeJSFolder`, spec/component-model.md rule 2) and are therefore async; `render`/`parse` are pure text and stay synchronous.
  */
 export class OoshUnit extends UcpComponent<OoshUnitModel> {
   constructor() {
