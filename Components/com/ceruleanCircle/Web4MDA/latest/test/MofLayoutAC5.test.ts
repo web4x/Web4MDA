@@ -481,7 +481,10 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   it('is failable (S-a, spec-12 AC5): a non-sanctioned MODULE LOAD of a source file is SEEN by the load hook — whatever the file, even a sanctioned one outside its call site', () => {
     const W = "root + '/Components/com/ceruleanCircle/Web4MDA";
     const seeds: Record<string, string> = {
-      'import() of a not-yet-loaded source file': `await import('file://' + ${W}/FileServer/latest/src/ts/EAM/layer2/FileServer.ts')`,
+      // the spec's PRIMARY case (spec 12 AC5: "a non-sanctioned import() of a source file -> SEEN"): View.ts is OUTSIDE the derived
+      // closure (not a component class, imported by none) — the other seeds are all closure files and prove only the call-site scope
+      'import() of a NON-SANCTIONED source file (outside the derived closure)': `await import('file://' + ${W}/latest/src/ts/EAM/layer3/View.ts')`,
+      'import() of a SANCTIONED component file (FileServer, in the closure) outside its call site, not yet loaded': `await import('file://' + ${W}/FileServer/latest/src/ts/EAM/layer2/FileServer.ts')`,
       'import() of a SANCTIONED component file, outside M1Layout.load (cache-busted: it is already loaded via Web4MDA)': `await import('file://' + ${W}/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts?seed=' + Date.now())`,
       'import() of an already-loaded source file, cache-busted': `await import('file://' + ${W}/latest/src/ts/EAM/layer3/ClassModel.ts?seed=' + Date.now())`,
     };
