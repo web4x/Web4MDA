@@ -1,0 +1,466 @@
+import { spawnSync } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Class } from '../../MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+import { Source } from './Source.js';
+
+/**
+ * AC5 (spec/mof-self.md:42 + rules 5/6) — MOF in the layout, gated by an oracle INDEPENDENT of the producer
+ * (oopTester, spec-11 inc 5). The expected set comes from the MODEL field `ClassModel.namespace`; the oracle never
+ * calls Namespace.declare or the layout to compute what it expects. Arms:
+ *  A  expected set = every catalogued MOF class + the placed M1Catalog; an ABSTRACT class is a Package unit (rule 6)
+ *  B/C every component at gen/…/Web4MDA/MOF/<Mx>/<Name>/ (beside the Version), found set == expected set BOTH ways (missing or extra = RED)
+ *  D  the producer's stated dotted name (the component's Version `namespace`) == the model-derived dotted name
+ *  E  the model Mx agrees with RUNTIME LINEAGE (never a source parse); 0 or 2 lineages = CONFOUND
+ *  F  gen/ holds only EAMD.ucp
+ *  G1 zero source reads while the producer loads + lays out (every fs read API trapped, in a child process)
+ *  G2 placement is a function of the MODEL only: invariant under cwd/root relocation; follows a changed model field
+ */
+const PKG = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
+const DOT = 'com.ceruleanCircle.Web4MDA';
+/**
+ * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load).
+ * ONE child: re-measured 2026-09-30 as the suite grew — 449..801 ms typical over 5 full runs on 9850d5a, but a tail of
+ * 4085 ms (9850d5a) and 4367 ms (f785c57) timed the old 4000 ms budget out: 2.5 x 4367 = 10918 -> 11000.
+ * TWO children (G2a): 1068 ms typical, >2900 ms once on e5b8c8b, 1574 ms max on 9850d5a: 8000 still holds.
+ */
+const ONE_CHILD_MS = 11000;
+const TWO_CHILDREN_MS = 8000;
+
+/** One MOF component the model says must exist: where, and under which dotted name. */
+class ExpectedComponent {
+  private model: ClassModel = new ClassModel();
+  constructor() {}
+  init(model: ClassModel): this {
+    this.model = model;
+    return this;
+  }
+  get name(): string {
+    return this.model.name;
+  }
+  get mx(): string {
+    return this.model.namespace.split('.')[1] ?? '';
+  }
+  get folder(): string {
+    return `MOF/${this.mx}/${this.name}`;
+  }
+  get dotted(): string {
+    return `${DOT}.${this.model.namespace}.${this.name}.latest`;
+  }
+}
+
+/** Arm A: the expected set, read from the MODEL only. */
+class ExpectedSet {
+  private models: ClassModel[] = [];
+  constructor() {}
+  init(catalog: M1Catalog = new M1Catalog().init()): this {
+    this.models = [...catalog.classes().filter((c) => c.namespace.startsWith('MOF.')), catalog.placedModel()];
+    return this;
+  }
+  get all(): ClassModel[] {
+    return this.models;
+  }
+  get components(): ExpectedComponent[] {
+    return this.models.filter((m) => !m.isAbstract).map((m) => new ExpectedComponent().init(m));
+  }
+  get packageUnits(): ClassModel[] {
+    return this.models.filter((m) => m.isAbstract);
+  }
+}
+
+/** Arms A (rule-6 split), B/C and F on a gen/ tree on disk — the committed one, or a seeded copy. */
+class LayoutOnDisk {
+  private gen = 'gen';
+  constructor() {}
+  init(gen: string): this {
+    this.gen = gen;
+    return this;
+  }
+  violations(expected: ExpectedSet): string[] {
+    const v: string[] = [];
+    const pkg = `${this.gen}/${PKG.slice('gen/'.length)}`;
+    const top = readdirSync(this.gen).sort();
+    if (JSON.stringify(top) !== JSON.stringify(['EAMD.ucp'])) v.push(`F: gen/ holds ${JSON.stringify(top)}`);
+    const want = expected.components.map((c) => c.folder).sort();
+    const names = new Set(expected.all.map((m) => m.name));
+    const found = this.dirs(pkg).filter((d) => names.has(d.split('/').pop() ?? '')).sort();
+    for (const w of want) if (!found.includes(w)) v.push(`C: missing ${w}`);
+    for (const f of found) if (!want.includes(f)) v.push(`C: extra ${f}`);
+    for (const w of want) if (!existsSync(`${pkg}/${w}/latest/src`)) v.push(`B: ${w} has no latest/src`);
+    const mxWant = [...new Set(expected.components.map((c) => c.mx))].sort();
+    const mxFound = existsSync(`${pkg}/MOF`) ? readdirSync(`${pkg}/MOF`).sort() : [];
+    if (JSON.stringify(mxFound) !== JSON.stringify(mxWant)) v.push(`C: MOF/ holds ${JSON.stringify(mxFound)}, model wants ${JSON.stringify(mxWant)}`);
+    for (const u of expected.packageUnits) {
+      if (!this.files(`${pkg}/latest/src/ts`).some((f) => f.endsWith(`/${u.name}.ts`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/ts`);
+    }
+    return v;
+  }
+  /** Every directory below `root`, relative to it. */
+  private dirs(root: string, rel = ''): string[] {
+    const out: string[] = [];
+    for (const e of readdirSync(`${root}/${rel}`, { withFileTypes: true })) {
+      if (!e.isDirectory()) continue;
+      const r = rel === '' ? e.name : `${rel}/${e.name}`;
+      out.push(r, ...this.dirs(root, r));
+    }
+    return out;
+  }
+  private files(root: string): string[] {
+    if (!existsSync(root)) return [];
+    const out: string[] = [];
+    for (const e of readdirSync(root, { withFileTypes: true })) {
+      const p = `${root}/${e.name}`;
+      if (e.isDirectory()) out.push(...this.files(p));
+      else out.push(p);
+    }
+    return out;
+  }
+}
+
+/** Arm E: the Mx each MOF class has by RUNTIME LINEAGE — observed behaviour and prototype chains, never source text. */
+class RuntimeLineage {
+  private witnessed = new Set<string>();
+  private ctors = new Map<string, unknown>();
+  constructor() {}
+  async init(expected: ExpectedSet): Promise<this> {
+    for (const m of expected.all) {
+      const file = this.fileOf(m.name);
+      const mod = (await import(pathToFileURL(`${process.cwd()}/${file.replace(/\.ts$/, '.js')}`).href)) as Record<string, unknown>; // AC4b: absolute, independent of where this test sits
+      this.ctors.set(m.name, mod[m.name]);
+    }
+    this.observe();
+    return this;
+  }
+  /** M2 = what the pipeline uses as an M1Class's metaclass, or constructs to render an M1 attribute/relationship unit. */
+  private observe(): void {
+    const catalog = new M1Catalog().init();
+    const restore: Array<() => void> = [];
+    const m1 = M1Class.prototype as unknown as { init: (...a: unknown[]) => unknown };
+    const m1Init = m1.init;
+    const seen = this.witnessed;
+    m1.init = function (this: unknown, ...a: unknown[]) {
+      const meta = a[1];
+      if (meta !== undefined && meta !== null) seen.add((meta as object).constructor.name);
+      return m1Init.apply(this, a);
+    };
+    restore.push(() => (m1.init = m1Init));
+    for (const k of this.ctors.values()) {
+      const proto = (k as { prototype: { init?: (...a: unknown[]) => unknown } }).prototype;
+      const orig = proto.init;
+      if (typeof orig !== 'function') continue;
+      proto.init = function (this: object, ...a: unknown[]) {
+        if (a[0] instanceof AttributeModel || a[0] instanceof RelationshipModel) seen.add(this.constructor.name);
+        return orig.apply(this, a);
+      };
+      restore.push(() => (proto.init = orig));
+    }
+    try {
+      for (const language of catalog.languages()) for (const c of language.createExisting(catalog)) c.toSource();
+    } finally {
+      for (const r of restore) r();
+    }
+  }
+  private chain(k: unknown): string[] {
+    const out: string[] = [];
+    let p = Object.getPrototypeOf(k) as { name?: string } | null;
+    while (p !== null && p !== Function.prototype) {
+      out.push(p.name ?? '');
+      p = Object.getPrototypeOf(p) as { name?: string } | null;
+    }
+    return out;
+  }
+  /** M2 = witnessed ones closed under prototype lineage inside the MOF set (to a fixed point). */
+  private get m2(): Set<string> {
+    const w = new Set([...this.witnessed].filter((n) => this.ctors.has(n)));
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const [n, k] of this.ctors) {
+        if (w.has(n)) continue;
+        const up = this.chain(k).filter((u) => this.ctors.has(u));
+        const down = [...w].some((x) => this.chain(this.ctors.get(x)).includes(n));
+        if (up.some((u) => w.has(u)) || down) {
+          w.add(n);
+          grew = true;
+        }
+      }
+    }
+    return w;
+  }
+  /** The runtime Mx of one class: M2 by witness, M3 by descent from the MOF abstract (rule 6), else M1. */
+  lineageOf(name: string, abstracts: string[]): string {
+    const m2 = this.m2.has(name);
+    const m3 = !m2 && (abstracts.includes(name) || this.chain(this.ctors.get(name)).some((u) => abstracts.includes(u)));
+    const hits = [m2 ? 'M2' : '', m3 ? 'M3' : ''].filter((h) => h !== '');
+    if (m2 && (abstracts.includes(name) || this.chain(this.ctors.get(name)).some((u) => abstracts.includes(u)))) return 'CONFOUND';
+    return hits.length === 0 ? 'M1' : (hits[0] ?? 'CONFOUND');
+  }
+  get witnessCount(): number {
+    return this.witnessed.size;
+  }
+  /** The class's file on DISK (ground truth), found by name — never derived from the namespace field under test. */
+  private fileOf(name: string): string {
+    return new Source().init().of(name); // a walk of the WHOLE source tree by file name (AC4: an abstract MOF class sits in the Package's own src, not under MOF/)
+  }
+  private walk(root: string): string[] {
+    const out: string[] = [];
+    for (const e of readdirSync(root, { withFileTypes: true })) {
+      const p = `${root}/${e.name}`;
+      if (e.isDirectory()) out.push(...this.walk(p));
+      else out.push(p);
+    }
+    return out;
+  }
+}
+
+/** Arms D, G1, G2: the PRODUCER run in a child process, every fs read API trapped around load + layOut. */
+class PlacementRun {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /**
+   * Scope (written before the first run): a SOURCE read is any fs read/list/stat whose path is under `<root>/src`
+   * or a relative `src/…`, inside the window `await M1Layout.load(catalog); layOut(catalog, genRoot)`. It is recorded
+   * AND thrown — unless the read is made BY the module loader (nearest non-internal caller frame under node_modules/,
+   * e.g. tsx resolving `./X.js` to `X.ts` for `import()`): loading code is not reading source (measured: every such
+   * call is tsx `candidateDoesntExist`). Any other fs access in the window is recorded as `other` and passed through. `seeds` run inside the
+   * window before layOut (failability); `renamespace` rewrites one model's namespace AFTER load and BEFORE layOut (G2b: load resolves each class from its
+   * namespace-derived unit, so a renamed-but-unmoved class cannot load — the placement step is isolated instead).
+   */
+  run(opts: { cwd?: string; genRoot?: string; seeds?: string[]; renamespace?: [string, string] } = {}): {
+    placed: Array<{ name: string; rel: string; dotted: string }>;
+    sourceReads: string[];
+    other: number;
+    seeded: Array<{ sourceReads: string[]; error: string }>;
+    error: string;
+  } {
+    const root = process.cwd();
+    const probe = `
+      import fs from 'node:fs';
+      import nodePath from 'node:path';
+      import { syncBuiltinESMExports } from 'node:module';
+      import { pathToFileURL } from 'node:url';
+      const [root, genRoot, seedsJson, renJson] = process.argv.slice(1);
+      const { M1Catalog } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts').href);
+      const { M1Layout } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts').href);
+      const catalog = new M1Catalog().init();
+      const ren = JSON.parse(renJson);
+      const sourceReads = [];
+      let other = 0;
+      // A read made BY THE MODULE LOADER (stack through node:internal/modules/ — e.g. M1Layout.load's sanctioned import() of a
+      // component) is code loading, not reading source as data; it surfaced only once file: URLs resolved (FileServer.ts).
+      // L2 (oopPO): decided by the RESOLVED path under the root — URL, file: string, ./, ../ or absolute spelling all resolve
+      // first (root realpath'd too, before any trap is installed), so no spelling of a source path can escape the detector.
+      const sourceRoots = [nodePath.resolve(root, 'Components'), fs.realpathSync(nodePath.resolve(root, 'Components'))];
+      const pathOf = (p) => (p instanceof URL ? decodeURIComponent(p.pathname) : String(p).startsWith('file:') ? decodeURIComponent(new URL(String(p)).pathname) : String(p));
+      const isSource = (p) => { if (typeof p === 'number') return false; const abs = nodePath.resolve(pathOf(p)); return sourceRoots.some((r) => abs === r || abs.startsWith(r + '/')); };
+      const names = ['readFileSync', 'readFile', 'readdirSync', 'readdir', 'openSync', 'open', 'createReadStream', 'readSync', 'read',
+        'opendirSync', 'opendir', 'statSync', 'stat', 'lstatSync', 'lstat', 'existsSync', 'accessSync', 'access', 'readlinkSync',
+        'readlink', 'realpathSync', 'readvSync', 'readv'];
+      const originals = {};
+      // L3 (oopPO): the ONE sanctioned exemption — the ESM loader FETCHING THE SOURCE (first foreign frame = getSourceSync)
+      // of a component class file that M1Layout.load imports (derived from the catalog: concrete UcpComponent descendants).
+      // M1Layout.load's own frame is NOT on that stack (measured: import()'s async boundary), so the call site is pinned by
+      // the loader frame + the exact file set. A module reading source AS DATA at its top level has ITS OWN frame first -> SEEN.
+      const models = new Map(catalog.classes().map((c) => [c.name, c]));
+      const bare = (x) => String(x ?? '').replace(/<.*>$/, '');
+      const isComponentClass = (n) => { const c = models.get(n); if (c === undefined || c.isAbstract) return false; let s = bare(c.superclass); for (let i = 0; s !== '' && i < 64; i++) { if (s === 'UcpComponent') return true; s = bare(models.get(s)?.superclass); } return false; };
+      // what load() CAUSES to load: each component class + its static import closure (measured: importing FileServer fetches
+      // FileServerModel) — derived from the catalog's ImportModels, never widened to 'any module'
+      const closure = new Set([...models.keys()].filter(isComponentClass));
+      for (const todo = [...closure]; todo.length > 0; ) for (const i of models.get(todo.pop())?.imports ?? []) if (models.has(i.declaredBy) && !closure.has(i.declaredBy)) { closure.add(i.declaredBy); todo.push(i.declaredBy); }
+      const loadedFiles = new Set([...closure].map((n) => n + '.ts'));
+      const self = import.meta.url;
+      const isSanctionedLoad = (p, stack) => {
+        const frames = stack.split('\\n').slice(1).map((l) => l.trim()).filter((l) => !l.includes('(node:fs') && !l.includes(self) && !l.includes('[eval'));
+        return /^at getSourceSync \\(node:internal\\/modules\\/esm\\/load:/.test(frames[0] ?? '') && loadedFiles.has(nodePath.basename(nodePath.resolve(pathOf(p))));
+      };
+      const trap = (name, orig) => function (...args) {
+        const caller = (new Error().stack ?? '').split('\\n').slice(2).find((l) => !l.includes('node:internal')) ?? '';
+        if (isSource(args[0]) && !caller.includes('/node_modules/') && !isSanctionedLoad(args[0], new Error().stack ?? '')) { sourceReads.push(name + ' ' + String(args[0])); throw new Error('source read during placement: ' + name); }
+        other++;
+        return orig.apply(this, args);
+      };
+      const arm = () => {
+        for (const n of names) if (typeof fs[n] === 'function') { originals[n] = fs[n]; fs[n] = trap('fs.' + n, fs[n]); }
+        for (const n of ['readFile', 'readdir', 'open', 'opendir', 'stat', 'lstat', 'access', 'readlink', 'realpath'])
+          if (typeof fs.promises[n] === 'function') { originals['p.' + n] = fs.promises[n]; fs.promises[n] = trap('fs.promises.' + n, fs.promises[n]); }
+        syncBuiltinESMExports();
+      };
+      const seeded = [];
+      arm();
+      for (const code of JSON.parse(seedsJson)) {
+        sourceReads.length = 0;
+        let e2 = '';
+        try { await new (Object.getPrototypeOf(async () => undefined).constructor)('fs', 'root', code)(fs, root); }
+        catch (e) { e2 = String(e && e.message).split('\\n')[0]; }
+        seeded.push({ sourceReads: [...sourceReads], error: e2 });
+      }
+      sourceReads.length = 0;
+      other = 0;
+      let error = '';
+      const placed = [];
+      try {
+        await M1Layout.load(catalog);
+        if (ren.length === 2) {
+          const orig = catalog.classes.bind(catalog);
+          catalog.classes = () => orig().map((c) => { if (c.name === ren[0]) c.namespace = ren[1]; return c; });
+        }
+        const lay = new M1Layout().init().layOut(catalog, genRoot);
+        for (const f of lay.folders()) {
+          const v = (f.children ?? []).find((c) => c.constructor.name === 'Version');
+          if (f.constructor.name === f.name && v !== undefined && String(f.path).includes('/MOF/'))
+            placed.push({ name: f.name, rel: String(f.path).slice(String(f.path).indexOf('/MOF/') + 1), dotted: v.namespace });
+        }
+      } catch (e) { error = String(e && e.message).split('\\n')[0]; }
+      console.log(JSON.stringify({ placed, sourceReads, other, seeded, error }));`;
+    const r = spawnSync(
+      process.execPath,
+      ['--import', pathToFileURL(`${root}/node_modules/tsx/dist/loader.mjs`).href, '--input-type=module', '-e', probe, root, opts.genRoot ?? 'gen', JSON.stringify(opts.seeds ?? []), JSON.stringify(opts.renamespace ?? [])],
+      { encoding: 'utf8', cwd: opts.cwd ?? root },
+    );
+    const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
+    if (line === '') throw new Error(`placement probe produced no result: ${r.stderr.split('\n').slice(0, 4).join(' | ')}`);
+    return JSON.parse(line) as {
+      placed: Array<{ name: string; rel: string; dotted: string }>;
+      sourceReads: string[];
+      other: number;
+      seeded: Array<{ sourceReads: string[]; error: string }>;
+      error: string;
+    };
+  }
+}
+
+describe('AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5)', () => {
+  const expected = new ExpectedSet().init();
+
+  it('A: the expected set comes from the MODEL — MOF classes + the placed M1Catalog; abstract classes are Package units', () => {
+    expect(expected.components.length).toBeGreaterThan(20);
+    expect(expected.components.map((c) => c.name)).toContain('M1Catalog');
+    expect(expected.packageUnits.map((m) => m.name)).toEqual(['M3Element']);
+    expect(expected.components.every((c) => ['M1', 'M2', 'M3'].includes(c.mx))).toBe(true);
+  });
+
+  it('B/C/F: the committed gen/ holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else', () => {
+    expect(new LayoutOnDisk().init('gen').violations(expected)).toEqual([]);
+  });
+
+  it('is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed gen/', () => {
+    const seeds: Record<string, [(pkg: string, gen: string) => void, RegExp]> = {
+      'wrong Mx': [(p) => { cpSync(`${p}/MOF/M2/M2AbstractClass`, `${p}/MOF/M3/M2AbstractClass`, { recursive: true }); rmSync(`${p}/MOF/M2/M2AbstractClass`, { recursive: true }); }, /^C: (missing|extra) MOF\/M(2|3)\/M2AbstractClass$/],
+      'stray flat dir under MOF': [(p) => mkdirSync(`${p}/MOF/M2AbstractClass/latest/src`, { recursive: true }), /^C: (extra MOF\/M2AbstractClass|MOF\/ holds)/],
+      'component INSIDE the Version (the pre-b8269f9 placement)': [(p) => mkdirSync(`${p}/latest/M1Graph/latest`, { recursive: true }), /^C: extra latest\/M1Graph$/],
+      'dropped component': [(p) => rmSync(`${p}/MOF/M1/M1Sample`, { recursive: true }), /^C: missing MOF\/M1\/M1Sample$/],
+      'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
+      'gen/ pollution': [(_p, g) => mkdirSync(`${g}/stray`), /^F: gen\/ holds/],
+      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/ts/EAM`)) rmSync(`${p}/latest/src/ts/EAM/${d}/M3Element.ts`, { force: true }); }, /^A: package unit M3Element missing/],
+    };
+    for (const [label, [seed, guard]] of Object.entries(seeds)) {
+      const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);
+      try {
+        cpSync('gen', `${dir}/gen`, { recursive: true });
+        seed(`${dir}/${PKG}`, `${dir}/gen`);
+        const v = new LayoutOnDisk().init(`${dir}/gen`).violations(expected);
+        expect(v.length, label).toBeGreaterThan(0);
+        expect(v.some((x) => guard.test(x)), `${label}: ${JSON.stringify(v)}`).toBe(true);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }
+  }, 7000); // measured 2.0-2.8s under full load: budget = 2.5x max, rounded up (vitest.config budget rule)
+
+  it('E: every MOF class\'s model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND', async () => {
+    const lineage = await new RuntimeLineage().init(expected);
+    const abstracts = expected.packageUnits.map((m) => m.name);
+    expect(lineage.witnessCount, 'the render really ran and witnessed metaclasses').toBeGreaterThan(5);
+    const bad = expected.all
+      .map((m) => ({ name: m.name, model: m.namespace.split('.')[1] ?? '', runtime: lineage.lineageOf(m.name, abstracts) }))
+      .filter((r) => r.model !== r.runtime);
+    expect(bad).toEqual([]);
+  });
+
+  it('is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction', async () => {
+    const lineage = await new RuntimeLineage().init(expected);
+    const abstracts = expected.packageUnits.map((m) => m.name);
+    const flips: Array<[string, string]> = [['M2AbstractClass', 'MOF.M1'], ['M1Graph', 'MOF.M2'], ['M3Class', 'MOF.M2'], ['M2ES2020Attribute', 'MOF.M3']];
+    for (const [name, wrong] of flips) {
+      const seeded = new ExpectedSet().init();
+      const m = seeded.all.find((x) => x.name === name);
+      expect(m, name).toBeDefined();
+      if (m !== undefined) m.namespace = wrong;
+      const bad = seeded.all.filter((x) => (x.namespace.split('.')[1] ?? '') !== lineage.lineageOf(x.name, abstracts)).map((x) => x.name);
+      expect(bad, `${name} as ${wrong}`).toEqual([name]);
+    }
+  });
+
+  it('D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files', () => {
+    const r = new PlacementRun().init().run();
+    expect(r.sourceReads).toEqual([]);
+    expect(r.error).toBe('');
+    const byName = new Map(r.placed.map((p) => [p.name, p]));
+    for (const c of expected.components) {
+      const p = byName.get(c.name);
+      expect(p, `${c.name} placed`).toBeDefined();
+      expect(p?.rel, `${c.name} path`).toBe(`${c.folder}`);
+      expect(p?.dotted, `${c.name} dotted name`).toBe(c.dotted);
+    }
+    expect(r.placed.length, 'placement is not vacuous: exactly the expected components').toBe(expected.components.length);
+  }, ONE_CHILD_MS);
+
+  it('is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)', () => {
+    const seeds: Record<string, string> = {
+      'fs.readFileSync': "fs.readFileSync(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts', 'utf8')",
+      'fs.readdirSync': "fs.readdirSync('Components/com/ceruleanCircle/Web4MDA/MOF')",
+      'fs.statSync': "fs.statSync(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M2')",
+      "import('node:fs')": "(await import('node:fs')).readFileSync(root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
+      'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readdirSync(root + '/Components')",
+      'fs.promises.readdir': "await fs.promises.readdir('Components')",
+      // L2 escape spellings — each a REAL source read the old prefix detector did not see (./, file: URL, a ../ detour)
+      'fs.readFileSync ./': "fs.readFileSync('./Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
+      'fs.readFileSync URL': "fs.readFileSync(new URL('file://' + root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts'), 'utf8')",
+      'fs.statSync ../': "fs.statSync(root + '/gen/../Components/com/ceruleanCircle/Web4MDA/MOF')",
+      // S-b (oopTester, L3): a MODULE that reads source AS DATA at its top level — its read runs under module evaluation
+      'module top-level read': "{ const f = (await import('node:os')).tmpdir() + '/web4mda-sb-' + process.pid + '.mjs'; fs.writeFileSync(f, 'import fs from ' + JSON.stringify('node:fs') + '; fs.readFileSync(' + JSON.stringify(root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts') + ');'); await import('file://' + f); }",
+    };
+    const labels = Object.keys(seeds);
+    const r = new PlacementRun().init().run({ seeds: [...Object.values(seeds), 'void (6 * 7)'] });
+    expect(r.seeded).toHaveLength(labels.length + 1);
+    labels.forEach((label, i) => {
+      expect(r.seeded[i]?.sourceReads.length, label).toBeGreaterThan(0);
+      expect(r.seeded[i]?.error, label).toMatch(/^source read during placement: fs\./);
+    });
+    expect(r.seeded[labels.length], 'control seed stays clean').toEqual({ sourceReads: [], error: '' });
+  }, ONE_CHILD_MS);
+
+  it('G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement', () => {
+    const away = mkdtempSync(`${tmpdir()}/ac5-away-`);
+    try {
+      const home = new PlacementRun().init().run();
+      const moved = new PlacementRun().init().run({ cwd: away, genRoot: `${away}/gen` });
+      expect(moved.error).toBe('');
+      expect(moved.sourceReads).toEqual([]);
+      const key = (xs: Array<{ name: string; rel: string; dotted: string }>) => xs.map((x) => `${x.name} ${x.rel} ${x.dotted}`).sort();
+      expect(key(moved.placed)).toEqual(key(home.placed));
+      expect(statSync(away).isDirectory()).toBe(true);
+    } finally {
+      rmSync(away, { recursive: true, force: true });
+    }
+  }, TWO_CHILDREN_MS);
+
+  it('G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model', () => {
+    const r = new PlacementRun().init().run({ renamespace: ['M1Graph', 'MOF.M2'] });
+    expect(r.error).toBe('');
+    expect(r.sourceReads).toEqual([]);
+    const g = r.placed.find((p) => p.name === 'M1Graph');
+    expect(g?.rel, 'placed where the MODEL says, not where src/MOF/M1/M1Graph.ts sits').toBe('MOF/M2/M1Graph');
+    expect(g?.dotted).toBe(`${DOT}.MOF.M2.M1Graph.latest`);
+    expect(existsSync(new Source().init().of('M1Graph')), 'the source file never moved').toBe(true);
+  }, ONE_CHILD_MS);
+});
