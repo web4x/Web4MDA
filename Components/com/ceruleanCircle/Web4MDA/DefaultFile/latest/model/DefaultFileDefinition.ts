@@ -1,0 +1,135 @@
+import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `DefaultFile` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
+ */
+export class DefaultFileDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: '6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2',
+      name: 'DefaultFile',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['FileModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'c70620b9-16cc-4020-a680-ba4d762c2502',
+          name: 'File',
+          declaredBy: 'File',
+          isInterface: true,
+        }),
+        new ImportModel().init({
+          uuid: '2f05aa45-dd66-4006-84c4-0e22c9a4ec3a',
+          name: 'FileModel',
+          declaredBy: 'FileModel',
+        }),
+        new ImportModel().init({
+          uuid: '3eb36dc8-e8ec-4bc2-9650-9459cf92d374',
+          name: 'Interface',
+          declaredBy: 'Interface',
+        }),
+        new ImportModel().init({
+          uuid: 'f7932d85-a217-4cc4-8619-cf90ea56a0c3',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'b603d15d-9216-4df4-b80b-29b07bbbe2e6',
+          name: 'read',
+          returnType: 'Promise<string>',
+          body: [
+            "return this.refuse('read');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b79e02e5-107e-469e-a288-e683d0b8d76f',
+          name: 'write',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9d2a7cca-1d03-449f-b0bb-0161e36e6e5e',
+              name: '_text',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('write');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '5a09b116-d7c6-435e-9db2-553324f22a56',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "return this.refuse('exists');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c9d07819-82ed-4515-8e4f-39867e9ee64e',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('remove');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '8adaf1e1-7c2c-4d26-96cb-afb817583eae',
+          name: 'refuse',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'a438d4f3-5d83-4fc7-8942-6c77bf9e28d2',
+              name: 'operation',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'never',
+          body: [
+            "throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here \u2014 use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);",
+          ],
+          visibility: 'protected',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '7e28cd4c-dc4e-4d80-9012-2ecb388edb37',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'b46607c9-226a-4793-b4f1-77c8c943e2e4',
+          name: 'implements File',
+          kind: 'realization',
+          source: '',
+          target: 'File',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+}

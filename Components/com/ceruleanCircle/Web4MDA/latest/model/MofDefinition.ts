@@ -1,0 +1,250 @@
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+import { TypeAliasModel } from '../src/ts/EAM/layer3/TypeAliasModel.js';
+
+/**
+ * The model source of `Mof` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
+ */
+export class MofDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: '457fee95-7e5c-4d8a-8396-461070215da4',
+      name: 'Mof',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',
+          name: 'Interface',
+          declaredBy: 'Interface',
+        }),
+        new ImportModel().init({
+          uuid: '00c9acd2-bf52-4930-8ccb-ecefd8f6a7c6',
+          name: 'ClassModel',
+          declaredBy: 'ClassModel',
+        }),
+        new ImportModel().init({
+          uuid: '08b99f7a-c9e4-4421-9d24-e9ccf4933c08',
+          name: 'Model',
+          declaredBy: 'Model',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e',
+          name: 'cache',
+          type: 'WeakMap<object, Mof>',
+          visibility: 'private',
+          initializer: 'new WeakMap()',
+          isStatic: true,
+          isReadonly: true,
+        }),
+        new AttributeModel().init({
+          uuid: 'e700ec2d-eb05-43b0-94b5-59f4073542e4',
+          name: 'loaded',
+          type: 'Map<string, object>',
+          visibility: 'private',
+          initializer: 'new Map()',
+          isStatic: true,
+          isReadonly: true,
+        }),
+        new AttributeModel().init({
+          uuid: '517f0a0e-40b1-41e1-a55d-2f9cd02a7317',
+          name: 'implements',
+          type: 'Interfaces',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'bf5e3174-bf36-47eb-9682-913d5079b7e7',
+          name: 'typeArguments',
+          type: 'Bindings',
+          visibility: 'public',
+          initializer: '{}',
+        }),
+        new AttributeModel().init({
+          uuid: 'dbd25e6d-cb94-4e8d-ad09-f25a43576f22',
+          name: 'modelClass',
+          type: 'ModelClass | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+        }),
+        new AttributeModel().init({
+          uuid: '1db4605f-f401-48d8-870d-7f8aaf58576a',
+          name: 'classModel',
+          type: 'ClassModel | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'dbf302a4-4132-4d61-b213-b53782db5415',
+          name: 'of',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '77d7358a-90b4-4bd0-b1f5-455562c02479',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Mof',
+          body: [
+            'const cached = Mof.cache.get(ctor);',
+            'if (cached !== undefined) return cached;',
+            'const mof = new Mof().initialize(ctor);',
+            'Mof.cache.set(ctor, mof);',
+            'return mof;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '711722c2-a148-437e-bc4b-3cf955d88a3c',
+          name: 'register',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '40253cc5-3996-4948-89e1-6d992b6d5d9e',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'void',
+          body: [
+            "Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '53359010-f261-4c51-9e78-0f8175f4f2f4',
+          name: 'loadedClass',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '26fca5c8-47a5-4466-9156-46fdb029bea9',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'object | undefined',
+          body: [
+            'return Mof.loaded.get(name);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'da343008-2a14-4923-95d6-94b931b825b4',
+          name: 'attach',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9f052d41-2b49-4350-bcc5-a687c7756220',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '5c521d87-7f1e-4520-8584-38d497c2dafa',
+              name: 'classModel',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'const ctor = Mof.loaded.get(name);',
+            'if (ctor === undefined) return false;',
+            'Mof.of(ctor).classModel = classModel;',
+            'return true;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c1df8880-8b32-45f9-b33f-dd48cb8d3be4',
+          name: 'initialize',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '81467c63-f182-484f-8df6-d0d872fabf49',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'const chain = [ctor];',
+            'let c = Object.getPrototypeOf(ctor) as object;',
+            'while (c !== Function.prototype) {',
+            '  chain.unshift(c);',
+            '  c = Object.getPrototypeOf(c) as object;',
+            '}',
+            "const names = chain.map((x) => String(Reflect.get(x, 'name') ?? ''));",
+            'for (const [depth, x] of chain.entries()) {',
+            "  const declared = (this.own(x, 'implements') ?? []) as Interfaces;",
+            '  for (const i of declared) if (!this.implements.includes(i)) this.implements.push(i);',
+            "  const bindings = (this.own(x, 'typeArguments') ?? {}) as Bindings;",
+            '  for (const [template, args] of Object.entries(bindings)) {',
+            '    this.typeArguments[template] = args;',
+            '    if (names.slice(0, depth).includes(template)) this.modelClass = args[0] as ModelClass; // a binding of an ancestor: the model',
+            '  }',
+            '}',
+            'return this;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '04fb776e-8982-4eff-9f31-385fc941ec7e',
+          name: 'own',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'b25c9b33-41f1-4606-ae52-529e8149ac90',
+              name: 'c',
+              type: 'object',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '6478c164-05d1-4d89-93d2-599949e0a88b',
+              name: 'key',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'unknown',
+          body: [
+            'const descriptor = Object.getOwnPropertyDescriptor(c, key);',
+            'return descriptor?.get === undefined ? undefined : descriptor.get.call(c);',
+          ],
+          visibility: 'private',
+        }),
+      ],
+      typeAliases: [
+        new TypeAliasModel().init({
+          uuid: '21819680-b73a-4c25-9295-26a477e39956',
+          name: 'Interfaces',
+          definition: 'Array<typeof Interface>',
+        }),
+        new TypeAliasModel().init({
+          uuid: 'a02a43da-b148-4ba9-b582-2b05a1b18fd7',
+          name: 'Bindings',
+          definition: 'Record<string, Array<abstract new () => object>>',
+        }),
+        new TypeAliasModel().init({
+          uuid: '1decb069-e938-448e-ac72-0ee6785dd5d4',
+          name: 'ModelClass',
+          definition: 'new () => Model',
+        }),
+      ],
+    });
+  }
+}

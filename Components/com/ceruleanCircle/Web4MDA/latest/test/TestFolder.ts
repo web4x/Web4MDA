@@ -31,7 +31,7 @@ export class TestFolder {
       'Generated.ts': '489e2f976533c43d40db3e79cfd9dd3c6eb58ee01e62e7665d287ac7607725c6',
       'LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
       'Scratch.ts': 'b5bb7fc1b9124af51a6b16e50e9fa85dd91957398ffb450186352c3f8c79c01c',
-      'Source.ts': '6a8f6b26e606748feb6a5e6b56f6614e5b0f94611accd308e93d667e72e5e9a4',
+      'Source.ts': 'cd4e6a70048e0f0976cdb2d1ab8aa11cfe92d36b37d075080b793dbdf77623a0',
       'TestFolder.ts': '78584ede2bbf622b35f673f9928eaf17ba5c66b2a677c469adf8ecfecf03a967',
       'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'fixtures/budget/Slow.fixture.ts': '63eeb9084b1997c94f653e98ef1167b4c8356e2c783148b3f7c3c74e52aa4959',

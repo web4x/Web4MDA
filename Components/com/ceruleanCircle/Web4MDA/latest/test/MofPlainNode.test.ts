@@ -58,8 +58,9 @@ const mofOnDisk = (): string[] => {
   const out: string[] = [];
   const walk = (d: string): void => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
-      if (e.isDirectory()) walk(`${d}/${e.name}`);
-      else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts')) out.push(e.name.replace(/\.ts$/, ''));
+      if (e.isDirectory()) {
+        if (e.name !== 'model') walk(`${d}/${e.name}`); // spec 12 rule 4: a component's model/ holds model sources, not classes
+      } else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts')) out.push(e.name.replace(/\.ts$/, ''));
     }
   };
   walk('Components/com/ceruleanCircle/Web4MDA/MOF');

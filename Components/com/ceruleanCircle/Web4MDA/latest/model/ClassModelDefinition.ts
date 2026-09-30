@@ -1,0 +1,213 @@
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `ClassModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
+ */
+export class ClassModelDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: '8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d',
+      name: 'ClassModel',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
+          name: 'ItemModel',
+          declaredBy: 'ItemModel',
+        }),
+        new ImportModel().init({
+          uuid: '323aee12-c7a9-43a5-bc41-31063e2c6606',
+          name: 'AttributeModel',
+          declaredBy: 'AttributeModel',
+        }),
+        new ImportModel().init({
+          uuid: '80d85f94-476d-44a1-a744-4f8ca6365c5c',
+          name: 'ImportModel',
+          declaredBy: 'ImportModel',
+        }),
+        new ImportModel().init({
+          uuid: '3bc61778-baac-4016-9a4d-3ebc1c031620',
+          name: 'MethodModel',
+          declaredBy: 'MethodModel',
+        }),
+        new ImportModel().init({
+          uuid: '0f2e15ad-da42-4e4a-b34c-2a7389901e26',
+          name: 'RelationshipModel',
+          declaredBy: 'RelationshipModel',
+        }),
+        new ImportModel().init({
+          uuid: '5fd0c63f-9876-4e65-8dc8-ae5c36f10425',
+          name: 'TypeAliasModel',
+          declaredBy: 'TypeAliasModel',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'dddcbf6d-b87e-4189-9119-61e5c3604a96',
+          name: 'level',
+          type: "'M1' | 'M2' | 'M3' | ''",
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '93c82e04-22f8-4e65-84b1-aa6d2034b15b',
+          name: 'language',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'dd22c2fa-c304-45e5-bbc9-4dfde6ae96ce',
+          name: 'namespace',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'dcfec166-af27-4bd4-a878-20084d069e26',
+          name: 'isAbstract',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '9263499b-93f9-4ded-9744-835979c6ecfc',
+          name: 'isInterface',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '3950a6ec-a840-4aac-9983-d3a80c7f4716',
+          name: 'isEntry',
+          type: '',
+          visibility: 'public',
+          initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '13609271-279e-496c-95b8-672178202031',
+          name: 'typeParameters',
+          type: 'string[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: '78325541-b17e-4ac9-a4cc-eea0824fdace',
+          name: 'typeArguments',
+          type: 'Record<string, string[]>',
+          visibility: 'public',
+          initializer: '{}',
+        }),
+        new AttributeModel().init({
+          uuid: 'd4cb69ba-a870-4ee5-a4cc-2aa8aec12cfe',
+          name: 'imports',
+          type: 'ImportModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'ce8b71b8-353a-4e86-bc03-31446b102e14',
+          name: 'attributes',
+          type: 'AttributeModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: '190703f2-f746-456e-9d1f-7667870d0138',
+          name: 'methods',
+          type: 'MethodModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1',
+          name: 'relationships',
+          type: 'RelationshipModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
+          uuid: 'd684e965-640b-4060-8f05-54130080737c',
+          name: 'typeAliases',
+          type: 'TypeAliasModel[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '9b53927c-1bc8-4553-8bbc-36ea657c3535',
+          name: 'superclass',
+          returnType: 'string',
+          body: [
+            "const g = this.relationships.find((r) => r.kind === 'generalization');",
+            "if (g === undefined) return '';",
+            'return this.bound(g.target);',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '192f3c48-c1c2-4ec8-9160-01aa25a33f78',
+          name: 'interfaces',
+          returnType: 'string[]',
+          body: [
+            "return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '4205ac70-8389-41ce-abab-c6bcb19837c5',
+          name: 'sourceUnit',
+          returnType: 'string',
+          body: [
+            "return `${this.namespace === '' ? '' : `${this.namespace.replace(/\\./g, '/')}/`}${this.name}`;",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '126f9e78-1cc5-49ec-8fba-8e6204d7e80e',
+          name: 'bound',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6cf184da-9116-49c4-ad72-edad75659287',
+              name: 'target',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const args = this.typeArguments[target];',
+            'if (args === undefined) return target;',
+            "return `${target}<${args.join(', ')}>`;",
+          ],
+          visibility: 'private',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '21965708-2afe-4df6-9c16-84cb4907abde',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+}

@@ -94,7 +94,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     expect(scanned.length, 'the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count)').toBe(TRACKED_TS.count);
     for (const f of scanned) expect(rule.blobs(readFileSync(f, 'utf8')), f).toEqual([]);
     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })")).toHaveLength(1);
-    const catalog = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
+    const catalog = [new Source().init().of('M1Catalog'), ...new Source().init().definitions].map((f) => readFileSync(f, 'utf8')).join('\n'); // spec 12 rule 4: M1Catalog + the model sources
     const order = ['uuid', 'name', 'level', 'language', 'namespace', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
     for (const entry of catalog.matchAll(/return new ClassModel\(\)\.init\(\{\n((?:      \w+: .*\n|(?:      \S.*\n))*?)    \}\);/g)) {
       const keys = [...(entry[1] ?? '').matchAll(/^      (\w+): /gm)].map((m) => m[1] ?? '');
@@ -165,7 +165,7 @@ describe('spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order
   });
 
   it('the real catalog obeys both (positive, ground truth)', () => {
-    const catalog = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
+    const catalog = [new Source().init().of('M1Catalog'), ...new Source().init().definitions].map((f) => readFileSync(f, 'utf8')).join('\n'); // spec 12 rule 4: M1Catalog + the model sources
     let checked = 0;
     for (const entry of catalog.matchAll(/return new ClassModel\(\)\.init\(\{\n((?:      \w+: .*\n|(?:      .*\n)*?)+?)    \}\);/g)) {
       const keys = [...(entry[1] ?? '').matchAll(/^      (\w+): /gm)].map((m) => m[1] ?? '');

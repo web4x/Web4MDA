@@ -25,6 +25,19 @@ export class Source {
     return this.walk(this.rootDirectory).sort();
   }
 
+  /** Every MODEL source (`<Component>/latest/model/<X>Definition.ts`, spec 12 rule 4) under the root, repo-relative, sorted. */
+  get definitions(): string[] {
+    return this.walkModel(this.rootDirectory).sort();
+  }
+
+  /** The model source of class `name` — exactly ONE `<name>Definition.ts`, or it throws. */
+  definitionOf(name: string): string {
+    const hits = this.definitions.filter((f) => f.endsWith(`/latest/model/${name}Definition.ts`));
+    const hit = hits[0];
+    if (hits.length !== 1 || hit === undefined) throw new Error(`Source: ${hits.length} model sources for class '${name}' under ${this.rootDirectory}/`);
+    return hit;
+  }
+
   /** The class names of every source file (file = class). */
   get names(): string[] {
     return this.files.map((f) => this.nameOf(f)).sort();
@@ -56,6 +69,14 @@ export class Source {
 
   private nameOf(file: string): string {
     return (file.split('/').pop() ?? '').replace(/\.ts$/, '');
+  }
+
+  private walkModel(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const path = `${dir}/${e.name}`;
+      if (e.isDirectory()) return this.walkModel(path);
+      return e.name.endsWith('Definition.ts') && path.includes('/latest/model/') ? [path] : [];
+    });
   }
 
   private walk(dir: string): string[] {

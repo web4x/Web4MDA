@@ -55,8 +55,9 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
     const files = WALK.files('Components').filter((f) => f.endsWith('.ts') && !f.includes('/latest/test/'));
     expect(files.length).toBeGreaterThan(50);
     expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual([new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']);
-    expect(readFileSync(new Source().init().of('M1Catalog'), 'utf8')).toContain("import('node:fs/promises')"); // the modelled bodies ARE there …
-    expect(IMPORTS.fs(readFileSync(new Source().init().of('M1Catalog'), 'utf8'))).toBe(false); // … and are not an import
+    const definitions = new Source().init().definitions; // spec 12 rule 4: the catalog's bodies live in the per-class model sources
+    expect(definitions.map((f) => readFileSync(f, 'utf8')).join('\n')).toContain("import('node:fs/promises')"); // the modelled bodies ARE there …
+    expect(definitions.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')))).toEqual([]); // … and are not an import
   });
 
   it('the GENERATED surface (ts, js, thinglish.ts, thinglish.js — derived walk): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {

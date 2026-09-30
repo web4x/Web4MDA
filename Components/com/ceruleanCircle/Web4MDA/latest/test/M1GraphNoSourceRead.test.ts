@@ -142,7 +142,9 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
   it('differential: a MODEL change moves the render — the invariance probe is live, not blind', () => {
     const before = copy(() => undefined);
     const after = copy((root) => {
-      const file = `${root}/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts`;
+      const holders = new Source().init(`${root}/Components`).definitions.filter((f) => readFileSync(f, 'utf8').includes("target: 'M3Element'")); // spec 12 rule 4: the model lives in the per-class model sources
+      const file = holders[0] ?? '';
+      expect(holders.length).toBeGreaterThan(0);
       const text = readFileSync(file, 'utf8');
       expect(text).toContain("target: 'M3Element'");
       writeFileSync(file, text.replace("target: 'M3Element'", "target: 'M3Method'"));
