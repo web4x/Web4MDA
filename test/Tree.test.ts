@@ -29,11 +29,12 @@ class RawFile extends File {
     return undefined;
   }
   get children(): Tree[] {
-    return [];
+    return RawFile.none;
   }
   get path(): string {
     return 'raw.txt';
   }
+  private static readonly none: Tree[] = Object.freeze([]) as unknown as Tree[]; // a leaf's children: frozen (spec/ucp.md T2)
 }
 
 /** spec/ucp.md T1–T6 as checks — each answers its violations; an empty list is green. */
@@ -42,12 +43,18 @@ class TreeRules {
   init(): this {
     return this;
   }
-  /** Leaf: children always empty (nothing pushed is held), and no `add` anywhere on the chain. */
+  /** Leaf (spec/ucp.md T2): children empty and FROZEN — a push THROWS, never held, never silently lost; no `add` on the chain. */
   leaf(ctor: new () => Tree): string[] {
     const out = [];
     const node = new ctor();
-    node.children.push(new Leaf());
-    if (node.children.length !== 0) out.push(`${ctor.name}: a pushed child is HELD — not a leaf`);
+    let threw = false;
+    try {
+      node.children.push(new Leaf());
+    } catch {
+      threw = true;
+    }
+    if (!threw && node.children.length !== 0) out.push(`${ctor.name}: a pushed child is HELD — not a leaf`);
+    if (!threw && node.children.length === 0) out.push(`${ctor.name}: a push into the leaf SUCCEEDED and vanished — not frozen`);
     if ('add' in ctor.prototype) out.push(`${ctor.name}: has add() — a leaf cannot hold`);
     return out;
   }
@@ -86,10 +93,13 @@ describe('spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit
     expect(rules.leaf(RawFile)).toEqual([]);
     expect('add' in File.prototype).toBe(false);
     expect('add' in UcpUnit.prototype).toBe(false);
-    expect(new Leaf().children).not.toBe(new Leaf().children); // a FRESH empty array every time: nothing can be held
+    expect(new Leaf().children).toBe(new Leaf().children); // ONE shared array for every leaf …
+    expect(Object.isFrozen(new Leaf().children)).toBe(true); // … frozen
+    expect(() => new Leaf().children.push(new Leaf())).toThrow(TypeError); // so a push into a leaf THROWS (never a silent success)
+    expect(new Leaf().children).toEqual([]);
   });
 
-  it('LEAF is failable: a seeded File that HOLDS a pushed child, or that has add(), is reported (seed -> RED)', () => {
+  it('LEAF is failable: a seeded File that HOLDS a pushed child, that silently LOSES it (a fresh [] per read), or that has add(), is reported (seed -> RED)', () => {
     class Holding extends RawFile {
       private kept: Tree[] = [];
       constructor() {
@@ -107,7 +117,16 @@ describe('spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit
         return this;
       }
     }
+    class Vanishing extends RawFile {
+      constructor() {
+        super();
+      }
+      override get children(): Tree[] {
+        return []; // the seed: the pre-fix UcpUnit — a push succeeds and is gone
+      }
+    }
     expect(rules.leaf(Holding)).toEqual(['Holding: a pushed child is HELD — not a leaf']);
+    expect(rules.leaf(Vanishing)).toEqual(['Vanishing: a push into the leaf SUCCEEDED and vanished — not frozen']);
     expect(rules.leaf(Adding)).toEqual(['Adding: has add() — a leaf cannot hold']);
   });
 

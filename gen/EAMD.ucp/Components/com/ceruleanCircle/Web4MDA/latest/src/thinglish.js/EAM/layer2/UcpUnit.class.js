@@ -9,6 +9,7 @@ import { Unit } from '../layer3/Unit.interface.js';
 export class UcpUnit extends File {
   model = {};
   initialized = false;
+  static leafChildren = [];
   parent = undefined;
   constructor() {
     super();
@@ -49,7 +50,8 @@ export class UcpUnit extends File {
   }
 
   get children() {
-    return [];
+    Object.freeze(UcpUnit.leafChildren);
+    return UcpUnit.leafChildren;
   }
 
   get name() {

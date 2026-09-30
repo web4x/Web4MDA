@@ -6924,6 +6924,15 @@ class M1Catalog extends UcpComponent {
           type: "",
           visibility: "private",
           initializer: "false"
+        }),
+        new AttributeModel().init({
+          uuid: "e353a0b8-8906-4386-9ffa-1447665d3dab",
+          name: "leafChildren",
+          type: "Tree[]",
+          visibility: "private",
+          initializer: "[]",
+          isStatic: true,
+          isReadonly: true
         })
       ],
       methods: [
@@ -7023,7 +7032,8 @@ class M1Catalog extends UcpComponent {
           name: "children",
           returnType: "Tree[]",
           body: [
-            "return [];"
+            "Object.freeze(UcpUnit.leafChildren);",
+            "return UcpUnit.leafChildren;"
           ],
           visibility: "public",
           isGetter: true

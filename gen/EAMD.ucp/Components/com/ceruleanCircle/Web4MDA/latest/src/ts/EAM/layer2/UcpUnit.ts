@@ -10,6 +10,7 @@ import { Unit } from '../layer3/Unit.js';
 export abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected model: Partial<M> = {};
   private initialized = false;
+  private static readonly leafChildren: Tree[] = [];
   parent: Tree | undefined = undefined;
   constructor() {
     super();
@@ -50,7 +51,8 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   }
 
   get children(): Tree[] {
-    return [];
+    Object.freeze(UcpUnit.leafChildren);
+    return UcpUnit.leafChildren;
   }
 
   get name(): string {

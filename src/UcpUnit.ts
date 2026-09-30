@@ -23,6 +23,7 @@ import { Unit } from './Unit.js';
 export abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected model: Partial<M> = {};
   private initialized = false;
+  private static readonly leafChildren: Tree[] = [];
   parent: Tree | undefined = undefined;
 
   constructor() {
@@ -76,9 +77,10 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return this.model.uuid ?? '';
   }
 
-  /** A leaf: no children, ever — a FRESH empty array each time, so nothing pushed into it is ever held (by value). */
+  /** A leaf: no children, ever — ONE shared FROZEN empty array (spec/ucp.md T2), so a push into a leaf THROWS instead of vanishing. */
   get children(): Tree[] {
-    return [];
+    Object.freeze(UcpUnit.leafChildren);
+    return UcpUnit.leafChildren;
   }
 
   get name(): string {
