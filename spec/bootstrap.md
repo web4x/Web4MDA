@@ -1,5 +1,7 @@
 # Bootstrap — ONE entry point, npm units under management, and the type() reflection
 
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 8+9 plan (2026-09-24)](plans/2026-09-24-spec08-09-bootstrap-once.md) · [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md)
+
 *Spec 8 — Tron, 2026-09-23/24. **Owned by oopPO** (Tron: "no user should ever know more than npm start about a project"). Extends [radical-oop.md](radical-oop.md) §1/§2/§4, [mof.md](mof.md) §6/§6a, [model-json.md](model-json.md) R5 and [thinglish.md](thinglish.md) convention 8 — it does not restate them. The ONCE loader is [once.md](once.md) (Spec 9).*
 
 ## Tron's directive (verbatim, 2026-09-23/24)

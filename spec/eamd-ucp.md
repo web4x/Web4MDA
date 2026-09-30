@@ -1,5 +1,7 @@
 # EAMD.ucp — the repository layout (Namespaces · UcpComponent folders · Version folders)
 
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md) · [Tree/File/Unit plan (2026-09-30)](plans/2026-09-30-tree-treenode-unit.md)
+
 *Spec 10 — the spec [bootstrap.md](bootstrap.md) deferred on 2026-09-24 ("Namespaces · UcpComponentFolders · VersionFolders · Unit storage … to big for one plan"). Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
 
 ## Tron's directive (verbatim, 2026-09-29)

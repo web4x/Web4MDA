@@ -1,5 +1,7 @@
 # The self-describing MOF — MOF classes as catalogued UcpComponents, no factories
 
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 11 plan (2026-09-29)](plans/2026-09-29-spec11-mof-self.md)
+
 *Spec 11 — releases [mof.md](mof.md) §B ("the self-describing MDA", build held for Tron's program-level word) **for the MOF classes**. The store (iii) stays held. Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
 
 ## Tron's directive (verbatim, 2026-09-29)

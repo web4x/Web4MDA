@@ -1,5 +1,7 @@
 # MOF — the meta-levels of Web4MDA
 
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md) · [spec 11 plan (2026-09-29)](plans/2026-09-29-spec11-mof-self.md)
+
 *⚠ Spec 2 describes the FIRST cut (`b91fc72`), which Tron corrected: the hierarchy is inverted and keywords are strings. The target is planned in [howto-mda.md](howto-mda.md); this file is rewritten when that plan is executed.*
 
 *Spec 2 — how classes are modelled at M3 / M2 / M1 in `src/MOF/`. Every class here follows [radical-oop.md](radical-oop.md) §3 and is gated by `RadicalOopGate`. Tests live in `test/`, mirroring `src/`.*

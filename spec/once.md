@@ -1,5 +1,7 @@
 # ONCE — the loader, and the OS Web4MDA starts
 
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 8+9 plan (2026-09-24)](plans/2026-09-24-spec08-09-bootstrap-once.md) · [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md)
+
 *Spec 9 — Tron, 2026-09-24. **Owned by oopPO** (Tron: "a loader named ONCE, which is itself a UcpComponent and will be the OS that Web4MDA starts"). Depends on [bootstrap.md](bootstrap.md) (Spec 8) rules 6–8: the `static start()` contract, the `type()` reflection, and root-relative paths.*
 
 ## Tron's directive (verbatim, 2026-09-24)

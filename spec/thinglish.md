@@ -1,5 +1,7 @@
 # Thinglish — JavaScript (and TypeScript) extended by convention
 
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [Tree/File/Unit plan (2026-09-30)](plans/2026-09-30-tree-treenode-unit.md)
+
 *Spec 4 — Tron, 2026-09-15: "JavaScript does not support interfaces. That's why we create a 'new' JavaScript dialect named Thinglish. It's pure JavaScript in execution but we extend the language by convention." — and, the same day: "TS interfaces don't survive the build, so like `Model` we make them abstract classes. This is a convention for Thinglish in TypeScript: we abandon pure interfaces."*
 
 Thinglish is **not** a transpiled language. A Thinglish.js file is a plain ES module that runs unchanged in Node and in a browser; a Thinglish.ts file is strict TypeScript that `tsc` compiles to exactly that. What Thinglish adds is a set of **conventions** — classes and members with an agreed meaning — that give the language what its grammar lacks or loses at build time. **`src/` of this repository is written in Thinglish.ts.** The MDA renders every M1 class into both dialects: `M2ThinglishTypescriptClass` → `gen/thinglish.ts/`, `M2ThinglishClass` → `gen/thinglish.js/`.

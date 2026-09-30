@@ -31,3 +31,15 @@ Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every
 
 - Tron's RADICAL-OOP doctrine (Web4AI workspace, `session/base-skills/radical-oop-law.md`, 2026-09-06): *"ONLY RADICAL OOP IS ALLOWED FROM NOW ON … A ROOM IS A ROOM CLASS. A FILE IS A FILE CLASS. A UNIT IS A UNIT CLASS."*
 - OOSH (Object-Oriented Shell): the script file IS the class; `script.start()` is the constructor; methods are `script.method()`; discovery is Tab-completion of the class's own self-description.
+
+## Plans
+
+The approved Claude Code plans that drove spec changes, kept **in git** under [`spec/plans/`](plans/) so every link resolves on any clone. Each was approved by Tron in plan mode; their original home, `/root/.claude/plans/toasty-knitting-token.md`, is a single file that each later plan **overwrote**, so the earlier ones were recovered verbatim from the session transcript (provenance in each file's header). A plan is history; the spec is the authority.
+
+| Date | Plan | Changed |
+|---|---|---|
+| 2026-09-24 | [Spec 8 + 9 — one entry point, npm units, ONCE](plans/2026-09-24-spec08-09-bootstrap-once.md) | bootstrap.md, once.md |
+| 2026-09-29 | [EAMD.ucp repository layout](plans/2026-09-29-spec10-eamd-ucp.md) | eamd-ucp.md (new), bootstrap.md, once.md, mof.md |
+| 2026-09-29 | [The self-describing MOF](plans/2026-09-29-spec11-mof-self.md) | mof-self.md (new), mof.md |
+| 2026-09-30 | [Tree = TreeNode, File ≠ Unit, UcpUnit extends File](plans/2026-09-30-tree-treenode-unit.md) | ucp.md, thinglish.md, eamd-ucp.md |
+
