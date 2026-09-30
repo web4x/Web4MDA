@@ -1,0 +1,8 @@
+import { ItemModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/ItemModel.class.js';
+
+export class FileServerModel extends ItemModel {
+  port = 0;
+  constructor() {
+    super();
+  }
+}

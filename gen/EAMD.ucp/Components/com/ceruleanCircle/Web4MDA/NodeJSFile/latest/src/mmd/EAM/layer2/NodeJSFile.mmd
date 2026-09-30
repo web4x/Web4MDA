@@ -3,6 +3,7 @@ classDiagram
   class NodeJSFile {
     +constructor()
     +isMissing(error)$ boolean
+    +whereIs(unit)$ Promise<string>
     +read() Promise<string>
     +write(text) Promise<this>
     +writeAtomic(text) Promise<this>

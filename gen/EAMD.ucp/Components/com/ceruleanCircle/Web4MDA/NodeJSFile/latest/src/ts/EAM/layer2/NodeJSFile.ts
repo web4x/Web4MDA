@@ -1,4 +1,5 @@
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
 
 export class NodeJSFile extends DefaultFile {
@@ -12,6 +13,22 @@ export class NodeJSFile extends DefaultFile {
 
   static isMissing(error: unknown): boolean {
     return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';
+  }
+
+  static async whereIs(unit: DefaultFile | DefaultFolder): Promise<string> {
+    const fs = await import('node:fs/promises');
+    try {
+      return await fs.realpath(unit.path);
+    } catch (error) {
+      if (!NodeJSFile.isMissing(error)) throw error;
+    }
+    try {
+      await fs.lstat(unit.path);
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return '';
+      throw error;
+    }
+    throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);
   }
 
   override async read(): Promise<string> {

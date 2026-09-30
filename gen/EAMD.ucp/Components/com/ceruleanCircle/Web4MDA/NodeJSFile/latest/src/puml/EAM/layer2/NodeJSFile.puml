@@ -3,6 +3,7 @@
 class NodeJSFile extends DefaultFile {
   +constructor()
   +{static} isMissing(error: unknown): boolean
+  +{static} whereIs(unit: DefaultFile | DefaultFolder): Promise<string>
   +read(): Promise<string>
   +write(text: string): Promise<this>
   +writeAtomic(text: string): Promise<this>

@@ -10,15 +10,16 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
   const graph = M1Graph.interfacesOfWeb4MDA();
   const puml = graph.toSource();
 
-  it('is the closure of Web4MDA plus the interface family: exactly 11 nodes, 14 edges, from the model (Tree = TreeNode, Container retired; File a Tree leaf; UcpUnit extends File)', () => {
+  it('is the closure of Web4MDA plus the interface family: exactly 12 nodes, 15 edges, from the model (Tree = TreeNode, Container retired; File a Tree leaf; UcpUnit extends File; Process = the layer-4 marker, spec 12 inc 3)', () => {
     expect(graph.name).toBe('Web4MDA-interfaces');
-    expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Interface', 'Tree', 'UcpComponent', 'UcpUnit', 'Unit', 'View', 'Web4MDA']);
+    expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Interface', 'Process', 'Tree', 'UcpComponent', 'UcpUnit', 'Unit', 'View', 'Web4MDA']);
     expect(graph.edges.map((e) => e.name).sort()).toEqual(
       [
         'Component extends Tree',
         'Displayable extends Interface',
         'File extends Tree',
         'Folder extends File',
+        'Process extends Interface',
         'Tree extends Interface',
         'UcpComponent extends UcpUnit',
         'UcpComponent implements Displayable',
@@ -36,7 +37,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
   });
 
   it('draws it: interfaces stereotyped, generics kept, the two implements/extends families, no machinery, no models', () => {
-    expect(puml).toContain('title Web4MDA-interfaces: 11 modelled classes, 14 edges');
+    expect(puml).toContain('title Web4MDA-interfaces: 12 modelled classes, 15 edges');
     expect(puml).toContain('interface Tree<C');
     expect(puml).not.toContain('Container');
     expect(puml).toContain('abstract class Interface');

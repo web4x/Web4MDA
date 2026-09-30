@@ -1,0 +1,11 @@
+classDiagram
+  %% BrowserFile — M1 class 0133f226-e98d-4e02-9574-567469d912af
+  class BrowserFile {
+    +constructor()
+    +read() Promise<string>
+    +write(text) Promise<this>
+    +exists() Promise<boolean>
+    +remove() Promise<this>
+  }
+  DefaultFile <|-- BrowserFile
+  Process <|.. BrowserFile

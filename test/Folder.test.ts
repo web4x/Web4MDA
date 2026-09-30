@@ -155,7 +155,7 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
       return m.interfaces.length > 0 || m.methods.some((x) => x.name === 'implements' && x.isStatic) || (m.superclass !== '' && declares(m.superclass.replace(/<.*>$/, '')));
     };
     for (const c of models.filter((c) => c.interfaces.length > 0 && c.superclass !== '')) expect(declares(c.superclass.replace(/<.*>$/, '')), `${c.name} extends ${c.superclass}`).toBe(true);
-    expect(models.filter((c) => c.interfaces.length > 0).map((c) => c.name)).toEqual(['UcpUnit', 'UcpComponent', 'DefaultFile', 'DefaultFolder']); // Folder/Package realized Container, now retired into Tree
+    expect(models.filter((c) => c.interfaces.length > 0).map((c) => c.name)).toEqual(['UcpUnit', 'UcpComponent', 'DefaultFile', 'DefaultFolder', 'BrowserFile', 'BrowserFolder']); // Folder/Package realized Container, now retired into Tree; BrowserFile/BrowserFolder realize Process (spec 12 inc 3)
   });
 
   it('generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder', async () => {

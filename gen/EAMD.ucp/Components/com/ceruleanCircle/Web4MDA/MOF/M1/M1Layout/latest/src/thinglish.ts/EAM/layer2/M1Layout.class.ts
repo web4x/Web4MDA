@@ -65,6 +65,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   layerOf(c: ClassModel): string {
     if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';
     if (this.realises(c.name, 'View')) return 'layer5';
+    if (this.realises(c.name, 'Process')) return 'layer4'; // the layer-4 marker (oopPO ruling a935551; first Process: BrowserFile)
     return 'layer2';
   }
 

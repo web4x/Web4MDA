@@ -1,0 +1,223 @@
+import { spawn, type ChildProcess } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { request } from 'node:http';
+import { tmpdir } from 'node:os';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { BrowserFile } from '../src/BrowserFile.js';
+import { BrowserFolder } from '../src/BrowserFolder.js';
+import { FileServer } from '../src/FileServer.js';
+import { NodeJSFolder } from '../src/NodeJSFolder.js';
+import { NodeShell } from '../src/NodeShell.js';
+import { Process } from '../src/Process.js';
+import { RadicalOopGate } from '../src/RadicalOopGate.js';
+
+/** One raw HTTP exchange — raw so a test can send what a browser page or a rebinding attacker would (Host, Origin, type). */
+class RawExchange {
+  private port = 0;
+  constructor() {}
+  init(port: number): this {
+    this.port = port;
+    return this;
+  }
+  async post(body: string, headers: Record<string, string>): Promise<{ status: number; headers: Record<string, unknown>; body: string }> {
+    return new Promise((resolve, reject) => {
+      const req = request({ host: '127.0.0.1', port: this.port, method: 'POST', path: '/', headers }, (res) => {
+        let text = '';
+        res.setEncoding('utf8');
+        res.on('data', (c: string) => (text += c));
+        res.on('end', () => resolve({ status: res.statusCode ?? 0, headers: res.headers, body: text }));
+      });
+      req.on('error', reject);
+      req.end(body);
+    });
+  }
+  /** The headers a well-behaved same-origin client sends. */
+  get good(): Record<string, string> {
+    return { host: `127.0.0.1:${this.port}`, 'content-type': 'application/json' };
+  }
+}
+
+/** The FileServer in a CHILD process (AC3: real HTTP across a process boundary), torn down completely afterwards. */
+class ServerProcess {
+  private child: ChildProcess | undefined = undefined;
+  port = 0;
+  address: { address?: string; family?: string } = {};
+  constructor() {}
+  async init(scratch: string): Promise<this> {
+    const script = `${scratch}/serve.mts`;
+    writeFileSync(
+      script,
+      `import { FileServer } from '${process.cwd()}/src/FileServer.ts';\n` +
+        'const server = await new FileServer().init().listen();\n' +
+        'console.log(JSON.stringify({ port: server.port, address: server.address }));\n' +
+        "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",
+    );
+    const child = spawn(`${process.cwd()}/node_modules/.bin/tsx`, [script], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] });
+    this.child = child;
+    const line = await new Promise<string>((resolve, reject) => {
+      let out = '';
+      child.stdout?.on('data', (c: Buffer) => {
+        out += String(c);
+        if (out.includes('\n')) resolve(out.split('\n')[0] ?? '');
+      });
+      child.on('exit', (code) => reject(new Error(`FileServer child exited early (${String(code)})`)));
+    });
+    const started = JSON.parse(line) as { port: number; address: { address?: string; family?: string } };
+    this.port = started.port;
+    this.address = started.address;
+    return this;
+  }
+  /** Stops the child and WAITS for it to be gone — no listener outlives the test. */
+  async drop(): Promise<boolean> {
+    const child = this.child;
+    if (child === undefined || child.exitCode !== null) return true;
+    const gone = new Promise<boolean>((resolve) => child.on('exit', () => resolve(true)));
+    child.kill('SIGTERM');
+    return gone;
+  }
+}
+
+describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3)', () => {
+  const server = new ServerProcess();
+  const outside = mkdtempSync(`${tmpdir()}/web4mda-outside-`); // a real directory OUTSIDE the jail
+  let root = '';
+  let scratchName = '';
+  let scratch = '';
+  let raw = new RawExchange();
+
+  beforeAll(async () => {
+    root = await new NodeShell().init().root();
+    scratchName = `.web4mda-fileserver-${crypto.randomUUID()}`;
+    scratch = `${root}/${scratchName}`;
+    mkdirSync(scratch);
+    await server.init(scratch);
+    raw = new RawExchange().init(server.port);
+  }, 30000);
+
+  afterAll(async () => {
+    expect(await server.drop()).toBe(true);
+    rmSync(scratch, { recursive: true, force: true });
+    rmSync(outside, { recursive: true, force: true });
+  });
+
+  it('every new class has the radical-OOP shape; BrowserFile/BrowserFolder are Processes (the layer-4 marker)', () => {
+    for (const ctor of [FileServer, BrowserFile, BrowserFolder]) expect(new RadicalOopGate().init().check(ctor), ctor.name).toEqual([]);
+    expect(BrowserFile.implements).toEqual([Process]);
+    expect(BrowserFolder.implements).toEqual([Process]);
+  });
+
+  it('binds 127.0.0.1 ONLY — measured from the OS in the child process, not from a constant', () => {
+    expect(server.port).toBeGreaterThan(0);
+    expect(server.address.address).toBe('127.0.0.1');
+    expect(server.address.family).toBe('IPv4');
+  });
+
+  it('a BrowserFile/BrowserFolder round trip EQUALS the NodeJS round trip (both directions, list included)', async () => {
+    const browser = new BrowserFolder().init({ name: `http://127.0.0.1:${server.port}` }).folder(scratchName).folder('rt');
+    const node = new NodeJSFolder().init({ name: root }).folder(scratchName).folder('rt');
+    expect(await browser.exists()).toBe(false);
+    await browser.create();
+    expect(await node.exists()).toBe(true);
+    await browser.file('a.txt').write('from the browser ✓');
+    expect(await node.file('a.txt').read()).toBe('from the browser ✓');
+    await node.file('b.txt').write('from node');
+    expect(await browser.file('b.txt').read()).toBe('from node');
+    await node.folder('sub').create();
+    const b = (await browser.list()).map((u) => [u.name, u instanceof BrowserFolder ? 'folder' : 'file']);
+    const n = (await node.list()).map((u) => [u.name, u instanceof NodeJSFolder ? 'folder' : 'file']);
+    expect(b).toEqual(n);
+    expect(b).toEqual([['a.txt', 'file'], ['b.txt', 'file'], ['sub', 'folder']]);
+    expect((await browser.list()).every((u) => u instanceof BrowserFile || u instanceof BrowserFolder)).toBe(true);
+    expect(await browser.file('a.txt').exists()).toBe(true);
+    await browser.file('a.txt').remove();
+    expect(await node.file('a.txt').exists()).toBe(false);
+    await expect(browser.file('missing.txt').read()).rejects.toThrow(/FileServer 500/); // an fs error propagates, as NodeJSFile's does
+    await browser.remove();
+    expect(await node.exists()).toBe(false);
+  });
+
+  it('CONTROL: a well-formed write CHANGES the file — the side-effect probe below can see a change', async () => {
+    const target = `${scratch}/control.txt`;
+    writeFileSync(target, 'before');
+    const r = await raw.post(JSON.stringify({ operation: 'file.write', path: `${scratchName}/control.txt`, content: 'after' }), raw.good);
+    expect(r.status).toBe(200);
+    expect(readFileSync(target, 'utf8')).toBe('after');
+  });
+
+  it("AC3 escapes: '..', an absolute path and a symlink leaving the root are each REFUSED — and nothing lands outside", async () => {
+    symlinkSync(outside, `${scratch}/link`);
+    const attempts = [`${scratchName}/../../escape-dotdot.txt`, `${outside}/escape-absolute.txt`, `${scratchName}/link/escape-symlink.txt`];
+    for (const path of attempts) {
+      const r = await raw.post(JSON.stringify({ operation: 'file.write', path, content: 'pwned' }), raw.good);
+      expect(r.status, path).toBe(403);
+      expect(JSON.parse(r.body).error, path).toMatch(/FileServer refused/);
+    }
+    expect(existsSync(`${outside}/escape-absolute.txt`)).toBe(false);
+    expect(existsSync(`${outside}/escape-symlink.txt`)).toBe(false);
+    expect(existsSync(`${root}/../escape-dotdot.txt`)).toBe(false);
+    writeFileSync(`${outside}/secret.txt`, 'secret');
+    const read = await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/link/secret.txt` }), raw.good);
+    expect(read.status).toBe(403); // a READ through the link is refused too
+    expect(read.body).not.toContain('secret"');
+  });
+
+  it('AC3 hardening: text/plain, a foreign Origin and a foreign Host write are each REFUSED and leave the file UNCHANGED', async () => {
+    const target = `${scratch}/guarded.txt`;
+    writeFileSync(target, 'original');
+    const write = JSON.stringify({ operation: 'file.write', path: `${scratchName}/guarded.txt`, content: 'pwned' });
+    const hostile: Array<[string, Record<string, string>]> = [
+      ['text/plain (no preflight)', { ...raw.good, 'content-type': 'text/plain' }],
+      ['foreign Origin', { ...raw.good, origin: 'http://evil.example' }],
+      ['foreign Host (DNS rebinding)', { ...raw.good, host: `evil.example:${server.port}` }],
+      ['localhost name, not the literal', { ...raw.good, host: `localhost:${server.port}` }],
+    ];
+    for (const [label, headers] of hostile) {
+      const r = await raw.post(write, headers);
+      expect(r.status, label).toBe(403);
+      expect(readFileSync(target, 'utf8'), label).toBe('original'); // the SIDE EFFECT is absent on disk, not only the status
+    }
+    const own = await raw.post(write, { ...raw.good, origin: `http://127.0.0.1:${server.port}` }); // its OWN origin is admitted
+    expect(own.status).toBe(200);
+    expect(readFileSync(target, 'utf8')).toBe('pwned');
+  });
+
+  it('AC3 hardening: an over-cap body is REFUSED and changes nothing; an operation outside the contract is refused', async () => {
+    const target = `${scratch}/capped.txt`;
+    writeFileSync(target, 'original');
+    const huge = JSON.stringify({ operation: 'file.write', path: `${scratchName}/capped.txt`, content: 'x'.repeat(new FileServer().init().maxBody) });
+    const r = await raw.post(huge, raw.good);
+    expect(r.status).toBe(403);
+    expect(JSON.parse(r.body).error).toMatch(/exceeds/);
+    expect(readFileSync(target, 'utf8')).toBe('original');
+    const exec = await raw.post(JSON.stringify({ operation: 'shell.exec', path: 'x' }), raw.good);
+    expect(exec.status).toBe(403);
+    expect(JSON.parse(exec.body).error).toMatch(/not in the file-unit contract/);
+  }, 30000);
+
+  it('AC3 hardening: NO response carries an Access-Control-Allow-* header — refused, failed or served alike', async () => {
+    const responses = [
+      await raw.post(JSON.stringify({ operation: 'folder.exists', path: scratchName }), raw.good),
+      await raw.post('{}', { ...raw.good, origin: 'http://evil.example' }),
+      await raw.post('not json', raw.good),
+      await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/none.txt` }), raw.good),
+    ];
+    expect(responses.map((r) => r.status)).toEqual([200, 403, 500, 500]);
+    for (const r of responses) expect(Object.keys(r.headers).filter((h) => h.toLowerCase().startsWith('access-control-allow'))).toEqual([]);
+  });
+
+  it('the refusals happen BEFORE any fs touch and are failable in-process: every escape shape is named', async () => {
+    const fs = new FileServer().init();
+    for (const bad of ['/etc/passwd', '..', 'a/../b', 'a/..', '..\\x', 'C:/x', 'a\0b']) expect(() => fs.names(bad), bad).toThrow(/FileServer refused/);
+    expect(fs.names('a/./b/')).toEqual(['a', 'b']); // GREEN shape: a plain relative path passes
+    expect(() => fs.admit('GET', { host: '127.0.0.1:0', 'content-type': 'application/json' })).toThrow(/only POST/);
+    expect(() => fs.admit('POST', { host: '127.0.0.1:0', 'content-type': 'application/json; charset=utf-8' })).not.toThrow(); // port 0: not listening
+    await expect(fs.execute({ operation: 'file.write', path: '../x', content: 'y' })).rejects.toThrow(/escapes the root/);
+  });
+
+  it('close() leaves no listener: an in-process server stops accepting', async () => {
+    const fs = await new FileServer().init().listen();
+    const port = fs.port;
+    await fs.close();
+    await expect(new RawExchange().init(port).post('{}', { host: `127.0.0.1:${port}`, 'content-type': 'application/json' })).rejects.toThrow(/ECONNREFUSED/);
+  });
+});

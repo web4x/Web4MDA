@@ -14,6 +14,22 @@ export class NodeJSFile extends DefaultFile {
     return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';
   }
 
+  static async whereIs(unit) {
+    const fs = await import('node:fs/promises');
+    try {
+      return await fs.realpath(unit.path);
+    } catch (error) {
+      if (!NodeJSFile.isMissing(error)) throw error;
+    }
+    try {
+      await fs.lstat(unit.path);
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return '';
+      throw error;
+    }
+    throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);
+  }
+
   async read() {
     const fs = await import('node:fs/promises');
     return fs.readFile(this.path, 'utf8');

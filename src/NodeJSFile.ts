@@ -1,4 +1,5 @@
 import { DefaultFile } from './DefaultFile.js';
+import type { DefaultFolder } from './DefaultFolder.js';
 import { FileModel } from './FileModel.js';
 
 /**
@@ -19,6 +20,26 @@ export class NodeJSFile extends DefaultFile {
   /** Whether a Node fs error says "not there" (ENOENT) — the ONE error an existence check answers instead of throwing. */
   static isMissing(error: unknown): boolean {
     return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';
+  }
+
+  /**
+   * Where a unit REALLY is on disk — every symlink resolved; '' when nothing is there at all. A DANGLING link (the entry
+   * exists, its target does not) REJECTS: where it would land cannot be answered, so a caller confining a unit refuses it.
+   */
+  static async whereIs(unit: DefaultFile | DefaultFolder): Promise<string> {
+    const fs = await import('node:fs/promises');
+    try {
+      return await fs.realpath(unit.path);
+    } catch (error) {
+      if (!NodeJSFile.isMissing(error)) throw error;
+    }
+    try {
+      await fs.lstat(unit.path);
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return '';
+      throw error;
+    }
+    throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);
   }
 
   override async read(): Promise<string> {

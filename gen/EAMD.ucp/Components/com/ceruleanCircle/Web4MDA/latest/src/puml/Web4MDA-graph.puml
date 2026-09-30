@@ -1,7 +1,9 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 69 modelled classes, 87 edges
+title Web4MDA-graph: 74 modelled classes, 94 edges
 class AttributeModel
+class BrowserFile
+class BrowserFolder
 class ClassModel
 interface Component
 class DefaultFile
@@ -10,6 +12,8 @@ class Defaults
 interface Displayable
 interface File
 class FileModel
+class FileServer
+class FileServerModel
 interface Folder
 class ImportModel
 abstract class Interface
@@ -57,6 +61,7 @@ class PackageModel
 class ParameterModel
 class PlantUmlServer
 class PlantUmlServerModel
+interface Process
 class RadicalOopGate
 class RadicalOopGateModel
 class RelationshipModel
@@ -71,6 +76,10 @@ interface View
 class Web4MDA
 class Web4MDAModel
 ItemModel <|-- AttributeModel
+DefaultFile <|-- BrowserFile
+Process <|.. BrowserFile
+DefaultFolder <|-- BrowserFolder
+Process <|.. BrowserFolder
 ItemModel <|-- ClassModel
 Tree <|-- Component
 UcpComponent <|-- DefaultFile : <FileModel>
@@ -80,6 +89,8 @@ Folder <|.. DefaultFolder
 Interface <|-- Displayable
 Tree <|-- File
 ItemModel <|-- FileModel
+UcpComponent <|-- FileServer : <FileServerModel>
+ItemModel <|-- FileServerModel
 File <|-- Folder
 ItemModel <|-- ImportModel
 TypedModel <|-- ItemModel
@@ -140,6 +151,7 @@ ItemModel <|-- PackageModel
 ItemModel <|-- ParameterModel
 UcpComponent <|-- PlantUmlServer : <PlantUmlServerModel>
 ItemModel <|-- PlantUmlServerModel
+Interface <|-- Process
 UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
 ItemModel <|-- RadicalOopGateModel
 ItemModel <|-- RelationshipModel

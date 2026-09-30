@@ -9,6 +9,7 @@ import { M1Layout } from '../../../src/MOF/M1/M1Layout.js';
 import { UcpComponent } from '../../../src/UcpComponent.js';
 import { UcpUnit } from '../../../src/UcpUnit.js';
 import { View } from '../../../src/View.js';
+import { Process } from '../../../src/Process.js';
 import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
 
 type Ctor = (abstract new () => object) & { implements?: Array<typeof Interface>; typeArguments?: Record<string, Array<abstract new () => object>> };
@@ -54,6 +55,7 @@ class LayoutOracle {
   layer(n: string): string {
     if (this.isInterface(n) || this.is(n, Model) || n === 'Model') return 'layer3';
     if (this.implementsOf(n).includes(View)) return 'layer5';
+    if (this.implementsOf(n).includes(Process)) return 'layer4'; // oopPO ruling a935551: implements Process = layer 4
     return 'layer2';
   }
   owner(n: string): string {

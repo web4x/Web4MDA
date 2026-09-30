@@ -200,6 +200,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.fileModelClass(),
       this.defaultFileClass(),
       this.defaultFolderClass(),
+      this.processClass(),
+      this.fileServerModelClass(),
+      this.fileServerClass(),
+      this.browserFileClass(),
+      this.browserFolderClass(),
       this.nodeJSFileClass(),
       this.nodeJSFolderClass(),
       this.packageModelClass(),
@@ -1595,6 +1600,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           body: [
             "if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';",
             "if (this.realises(c.name, 'View')) return 'layer5';",
+            "if (this.realises(c.name, 'Process')) return 'layer4'; // the layer-4 marker (oopPO ruling a935551; first Process: BrowserFile)",
             "return 'layer2';",
           ],
           visibility: 'public',
@@ -8606,6 +8612,835 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
   }
 
+  /** `src/Process.ts` */
+  processClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'c0f16528-f5ea-4df4-8dcc-677242b7e616',
+      name: 'Process',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '5f384590-0e54-416b-8204-7a3fe322be5e',
+          name: 'Interface',
+          declaredBy: 'Interface',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'd6645861-17c8-418b-8d2f-e3291d61adbc',
+          name: 'extends Interface',
+          kind: 'generalization',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/FileServerModel.ts` */
+  fileServerModelClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '349f4190-7d3b-48ff-b3ab-989bb484d600',
+      name: 'FileServerModel',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      imports: [
+        new ImportModel().init({
+          uuid: 'a1026cfc-4c24-4d06-ac32-64e61f0ecb62',
+          name: 'ItemModel',
+          declaredBy: 'ItemModel',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: '1b5322c5-894a-4140-911a-9b97207ace4c',
+          name: 'port',
+          type: '',
+          visibility: 'public',
+          initializer: '0',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '00c7f1da-e797-4410-8206-cd6965f602b9',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/FileServer.ts` */
+  fileServerClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '6ac0088c-8b93-4b9b-bdde-7fe92db146e2',
+      name: 'FileServer',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['FileServerModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'e3661acf-d173-4adf-9769-897be54255b1',
+          name: 'DefaultFile',
+          declaredBy: 'DefaultFile',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '37e32824-c2ee-4fce-8971-5f81e8517070',
+          name: 'DefaultFolder',
+          declaredBy: 'DefaultFolder',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '3fcb91d1-1288-4f8e-bc6e-538cee934c4b',
+          name: 'FileServerModel',
+          declaredBy: 'FileServerModel',
+        }),
+        new ImportModel().init({
+          uuid: '3d409a6d-0d3e-462e-b36f-41e2607ba8cc',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+        new ImportModel().init({
+          uuid: '4bef87d5-8082-43f4-82a8-824b463aeb5e',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
+          uuid: '45a331e6-7a80-4208-8a47-0859b6228549',
+          name: 'NodeShell',
+          declaredBy: 'NodeShell',
+        }),
+        new ImportModel().init({
+          uuid: 'fa2d1060-cf03-47b6-bdb6-1d3a55b61c5d',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'c71df0e6-0671-42dd-9320-94ba46eff044',
+          name: 'listener',
+          type: '{ close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
+        new AttributeModel().init({
+          uuid: '332700df-3b5e-4a23-8bcb-20e547f37d96',
+          name: 'boundPort',
+          type: '',
+          visibility: 'private',
+          initializer: '0',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '3ed14692-ac34-4249-954c-5170fbfa55dd',
+          name: 'host',
+          returnType: 'string',
+          body: [
+            "return '127.0.0.1';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'cb41eadb-58de-441b-8eff-2b903da7f79d',
+          name: 'port',
+          returnType: 'number',
+          body: [
+            'return this.boundPort;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '330da7bc-3b08-4336-a7a4-b55c00080cc5',
+          name: 'origin',
+          returnType: 'string',
+          body: [
+            'return `http://${this.host}:${this.port}`;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a3b62170-3d56-4af0-8a43-bdb8c8e7da80',
+          name: 'maxBody',
+          returnType: 'number',
+          body: [
+            'return 16 * 1024 * 1024;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '33c950ce-f1fe-495e-ae04-bd504565184d',
+          name: 'operations',
+          returnType: 'string[]',
+          body: [
+            "return ['file.read', 'file.write', 'file.exists', 'file.remove', 'folder.exists', 'folder.remove', 'folder.create', 'folder.list'];",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '9d7c0787-1ec6-4bfe-ad6f-52b54bee00ba',
+          name: 'listen',
+          returnType: 'Promise<this>',
+          body: [
+            "const http = await import('node:http');",
+            'const server = http.createServer((request, response) => {',
+            '  void this.answer(request, response);',
+            '});',
+            'await new Promise((resolve, reject) => {',
+            "  server.once('error', reject);",
+            '  server.listen(this.model.port ?? 0, this.host, () => resolve(undefined));',
+            '});',
+            'const address = server.address();',
+            "this.boundPort = typeof address === 'object' && address !== null ? address.port : 0;",
+            'this.listener = server;',
+            'return this;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '1fc28e47-eb62-4dbe-a736-8eb411ee8b4a',
+          name: 'address',
+          returnType: 'unknown',
+          body: [
+            'return this.listener === undefined ? undefined : this.listener.address();',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '6ae58ca4-c0e0-43fa-af13-f6cc7c9de058',
+          name: 'close',
+          returnType: 'Promise<this>',
+          body: [
+            'const server = this.listener;',
+            'this.listener = undefined;',
+            'if (server === undefined) return this;',
+            'server.closeAllConnections();',
+            'await new Promise((resolve) => server.close(() => resolve(undefined)));',
+            'return this;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'fd7afbcb-b8ad-47c2-965b-b70541347ee4',
+          name: 'answer',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'acae9456-6751-45a7-8d64-e68bebd21359',
+              name: 'request',
+              type: 'AsyncIterable<Uint8Array> & { method?: string | undefined; headers: Record<string, string | string[] | undefined> }',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '1e10ba40-0650-405e-8ef3-a7371c1b4232',
+              name: 'response',
+              type: '{ writeHead(status: number, headers: Record<string, string>): unknown; end(body: string): unknown }',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<void>',
+          body: [
+            'let status = 200;',
+            'let body = {};',
+            'try {',
+            '  this.admit(request.method, request.headers);',
+            '  const decoder = new TextDecoder();',
+            "  let text = '';",
+            '  let size = 0;',
+            '  for await (const chunk of request) {',
+            '    size += chunk.length;',
+            '    if (size > this.maxBody) throw this.refusal(`the body exceeds ${this.maxBody} bytes`);',
+            '    text += decoder.decode(chunk, { stream: true });',
+            '  }',
+            '  text += decoder.decode();',
+            '  body = {',
+            '    result: await this.execute(JSON.parse(text)),',
+            '  };',
+            '} catch (error) {',
+            '  status = this.isRefusal(error) ? 403 : 500;',
+            '  body = {',
+            '    error: error instanceof Error ? error.message : String(error),',
+            '  };',
+            '}',
+            'response.writeHead(status, {',
+            "  'content-type': 'application/json',",
+            '});',
+            'response.end(JSON.stringify(body));',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '802bbbcb-f791-4df4-8961-ea5c6b1713e6',
+          name: 'admit',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '7fbb7b94-279c-49a0-9a05-a59a453f3e9b',
+              name: 'method',
+              type: 'string | undefined',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '7245963e-027d-4fb5-b373-9f1fe9c716de',
+              name: 'headers',
+              type: 'Record<string, string | string[] | undefined>',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'void',
+          body: [
+            "if (method !== 'POST') throw this.refusal(`method '${String(method)}' \u2014 only POST`);",
+            "if (headers['host'] !== `${this.host}:${this.port}`) throw this.refusal(`Host '${String(headers['host'])}' is not ${this.host}:${this.port}`);",
+            "const origin = headers['origin'];",
+            "if (origin !== undefined && origin !== this.origin) throw this.refusal(`Origin '${String(origin)}' is not ${this.origin}`);",
+            "const type = String(headers['content-type'] ?? '').split(';')[0]?.trim().toLowerCase();",
+            "if (type !== 'application/json') throw this.refusal(`Content-Type '${String(headers['content-type'])}' is not application/json`);",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '4aee7f7e-b7dc-40ae-89fc-f7ed349b34a9',
+          name: 'execute',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '93975029-b51b-4828-8386-e760f71f88d1',
+              name: 'request',
+              type: 'Record<string, unknown>',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<unknown>',
+          body: [
+            "const operation = String(request['operation'] ?? '');",
+            "const path = String(request['path'] ?? '');",
+            "if (!this.operations.includes(operation)) throw this.refusal(`operation '${operation}' is not in the file-unit contract`);",
+            "if (operation.startsWith('file.')) {",
+            '  const file = await this.fileAt(path);',
+            "  if (operation === 'file.read') return file.read();",
+            "  if (operation === 'file.write') return (await file.write(String(request['content'] ?? ''))) === file;",
+            "  if (operation === 'file.exists') return file.exists();",
+            '  return (await file.remove()) === file;',
+            '}',
+            'const folder = await this.folderAt(path);',
+            "if (operation === 'folder.exists') return folder.exists();",
+            "if (operation === 'folder.remove') return (await folder.remove()) === folder;",
+            "if (operation === 'folder.create') return (await folder.create()) === folder;",
+            'return (await folder.list()).map((u) => ({',
+            '  name: u.name,',
+            "  kind: u instanceof NodeJSFolder ? 'folder' : 'file',",
+            '}));',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'dd0860a2-b8d3-4bf5-9f14-6e1265eb5e58',
+          name: 'names',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6e4137b0-9224-4db5-bf8b-c62dcc6a6a20',
+              name: 'path',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            "if (path.startsWith('/') || path.includes('\\\\') || path.includes('\\0') || /^[A-Za-z]:/.test(path)) throw this.refusal(`'${path}' is not a relative path under the root`);",
+            "const names = path.split('/').filter((n) => n !== '' && n !== '.');",
+            "if (names.includes('..')) throw this.refusal(`'${path}' escapes the root ('..')`);",
+            'return names;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '4feefc57-75f8-423d-8222-ee6dab8b7ea8',
+          name: 'folderAt',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '534d3a8d-60e8-4737-9132-fec710d6f607',
+              name: 'path',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<DefaultFolder>',
+          body: [
+            'const names = this.names(path);',
+            'const root = await this.root();',
+            'const realRoot = await NodeJSFile.whereIs(root);',
+            'let folder = root;',
+            'for (const name of names) {',
+            '  folder = folder.folder(name);',
+            '  await this.confine(folder, realRoot);',
+            '}',
+            'return folder;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '9f02d87f-1473-4388-acf2-64c0a4f5630a',
+          name: 'fileAt',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '7662cf65-ef4e-4949-919c-3e3eaba2e09d',
+              name: 'path',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<DefaultFile>',
+          body: [
+            'const names = this.names(path);',
+            'const last = names.pop();',
+            "if (last === undefined) throw this.refusal(`'${path}' names no file`);",
+            "const folder = await this.folderAt(names.join('/'));",
+            'const file = folder.file(last);',
+            'await this.confine(file, await NodeJSFile.whereIs(await this.root()));',
+            'return file;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '98bdf863-ef2f-4ace-9989-20830157ec4e',
+          name: 'confine',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'b6e4f567-46c6-4ae4-b5aa-bdd926be3b4b',
+              name: 'unit',
+              type: 'DefaultFile | DefaultFolder',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '9469497d-173d-4a2f-b777-aec6cbfb2504',
+              name: 'realRoot',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<void>',
+          body: [
+            "let real = '';",
+            'try {',
+            '  real = await NodeJSFile.whereIs(unit);',
+            '} catch (error) {',
+            "  throw this.refusal(`'${unit.path}' cannot be resolved inside the root (${error instanceof Error ? error.message : String(error)})`);",
+            '}',
+            "if (real !== '' && real !== realRoot && !real.startsWith(`${realRoot}/`)) throw this.refusal(`'${unit.path}' leaves the root through a link`);",
+          ],
+          visibility: 'private',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e3bc267d-6d53-4347-a464-7b115c4cfa20',
+          name: 'root',
+          returnType: 'Promise<DefaultFolder>',
+          body: [
+            'return new NodeJSFolder().init({',
+            '  name: await new NodeShell().init().root(),',
+            '});',
+          ],
+          visibility: 'private',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '28507bc0-984b-4b64-99ff-6ce9f978b140',
+          name: 'refusal',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'c5626a39-e944-4b80-bf95-32112294ac73',
+              name: 'message',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Error',
+          body: [
+            'const error = new Error(`FileServer refused: ${message}`);',
+            "error.name = 'FileServerRefusal';",
+            'return error;',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '951756f7-ddcf-467b-9567-de6e58e724c3',
+          name: 'isRefusal',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'f78a5f42-973d-4be1-9785-2d916a38dae0',
+              name: 'error',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            "return error instanceof Error && error.name === 'FileServerRefusal';",
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '2254de95-d2ad-4e14-8969-d6d923a09c37',
+          name: 'ask',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '45b85f01-f5c1-4fe2-95b2-546929d93398',
+              name: 'unit',
+              type: 'DefaultFile | DefaultFolder',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'becbdfd4-7dea-4087-af41-2012b0c0611c',
+              name: 'operation',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '2ed5421e-bad8-46d1-aa02-578f478e28d1',
+              name: 'content',
+              type: '',
+              defaultValue: "''",
+            }),
+          ],
+          returnType: 'Promise<any>',
+          body: [
+            'const origin = new URL(unit.path).origin;',
+            'const response = await fetch(`${origin}/`, {',
+            "  method: 'POST',",
+            '  headers: {',
+            "    'content-type': 'application/json',",
+            '  },',
+            '  body: JSON.stringify({',
+            '    operation: operation,',
+            '    path: unit.path.slice(origin.length + 1),',
+            '    content: content,',
+            '  }),',
+            '});',
+            'const answer = await response.json();',
+            "if (!response.ok) throw new Error(`FileServer ${response.status}: ${String(Reflect.get(Object(answer), 'error'))}`);",
+            "return Reflect.get(Object(answer), 'result');",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '4901d81e-dd1a-4c2a-ad6f-e3ff2a285604',
+          name: 'entries',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '381e0914-378f-4e98-9749-30e8c1bbcce1',
+              name: 'folder',
+              type: 'DefaultFolder',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<Array<{ name: string; kind: string }>>',
+          body: [
+            "return FileServer.ask(folder, 'folder.list');",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isAsync: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '1a2c49a3-18ef-4d86-932b-2500cf16e5b7',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/BrowserFile.ts` */
+  browserFileClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: '0133f226-e98d-4e02-9574-567469d912af',
+      name: 'BrowserFile',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['FileModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '75fbba3f-7a11-47eb-84c7-eb52abbc2f98',
+          name: 'DefaultFile',
+          declaredBy: 'DefaultFile',
+        }),
+        new ImportModel().init({
+          uuid: '4087573e-1513-43e4-929b-41634f2e60d3',
+          name: 'FileModel',
+          declaredBy: 'FileModel',
+        }),
+        new ImportModel().init({
+          uuid: 'c54389be-aa1a-4c31-af71-6ab03582729f',
+          name: 'FileServer',
+          declaredBy: 'FileServer',
+        }),
+        new ImportModel().init({
+          uuid: '8830ecd1-4710-42f5-ae4f-ea805e231882',
+          name: 'Interface',
+          declaredBy: 'Interface',
+        }),
+        new ImportModel().init({
+          uuid: '452a1180-b53c-4f5c-a2e0-f71c52029abe',
+          name: 'Process',
+          declaredBy: 'Process',
+          isInterface: true,
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'bdb85f17-513b-4433-9da0-d81010560f64',
+          name: 'read',
+          returnType: 'Promise<string>',
+          body: [
+            "return String(await FileServer.ask(this, 'file.read'));",
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '9077f2ee-6b17-4a0e-bff5-f69c87d6d682',
+          name: 'write',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6e9e28cc-fc30-4150-814c-42b4ad260d68',
+              name: 'text',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "await FileServer.ask(this, 'file.write', text);",
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '1be21de6-0692-4b18-9de5-02708a1abda0',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "return (await FileServer.ask(this, 'file.exists')) === true;",
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '63116824-eb88-47cf-8212-82397b268ec4',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "await FileServer.ask(this, 'file.remove');",
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '7c67783b-9107-43fc-ba2d-b7a067df247a',
+          name: 'extends DefaultFile',
+          kind: 'generalization',
+          source: '',
+          target: 'DefaultFile',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'c51ce26a-410e-494a-9496-50c4c2a2935d',
+          name: 'implements Process',
+          kind: 'realization',
+          source: '',
+          target: 'Process',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/BrowserFolder.ts` */
+  browserFolderClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'b0961866-e6d4-430e-ab02-cc577916ebc4',
+      name: 'BrowserFolder',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['FileModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '59b0a5c4-4400-437c-996b-eede521ab073',
+          name: 'BrowserFile',
+          declaredBy: 'BrowserFile',
+        }),
+        new ImportModel().init({
+          uuid: 'be283035-36b8-4480-a5be-993d93dafda0',
+          name: 'DefaultFile',
+          declaredBy: 'DefaultFile',
+        }),
+        new ImportModel().init({
+          uuid: 'aacf36d1-a079-4094-b9f1-6b76f41c788e',
+          name: 'DefaultFolder',
+          declaredBy: 'DefaultFolder',
+        }),
+        new ImportModel().init({
+          uuid: '9fa0cceb-9620-4f92-aa49-8c48bfb3e3c7',
+          name: 'FileModel',
+          declaredBy: 'FileModel',
+        }),
+        new ImportModel().init({
+          uuid: 'e475220b-8d24-4e41-ad96-0603611fef45',
+          name: 'FileServer',
+          declaredBy: 'FileServer',
+        }),
+        new ImportModel().init({
+          uuid: '3ccb5243-8076-4b8a-bea7-5c55e7a65cba',
+          name: 'Interface',
+          declaredBy: 'Interface',
+        }),
+        new ImportModel().init({
+          uuid: '09df2cb0-4c83-4026-8433-e7f6350cf1f7',
+          name: 'Process',
+          declaredBy: 'Process',
+          isInterface: true,
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '74e31335-768e-42c7-b726-2ba8b73cd6b3',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "return (await FileServer.ask(this, 'folder.exists')) === true;",
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '36f2d8b8-f373-4c0e-8a00-ea8c03f88d0c',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "await FileServer.ask(this, 'folder.remove');",
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '3243f152-58dc-49dc-89bb-468a8fad5876',
+          name: 'create',
+          returnType: 'Promise<this>',
+          body: [
+            "await FileServer.ask(this, 'folder.create');",
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'd1862dc0-02ba-48bd-bcb7-c4f7df85e5d5',
+          name: 'list',
+          returnType: 'Promise<Array<DefaultFile | DefaultFolder>>',
+          body: [
+            'const entries = await FileServer.entries(this);',
+            "return entries.map((e) => (e.kind === 'folder' ? this.folder(e.name) : this.file(e.name)));",
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '92c53d55-88d8-410b-8b1e-9722449fad0f',
+          name: 'fileKind',
+          returnType: 'new () => DefaultFile',
+          body: [
+            'return BrowserFile;',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '97faa8a0-8af7-4845-a9bb-54093ded3c6d',
+          name: 'folderKind',
+          returnType: 'new () => DefaultFolder',
+          body: [
+            'return BrowserFolder;',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '1afbdf3d-dbd5-434a-be27-bfb096ccd28b',
+          name: 'extends DefaultFolder',
+          kind: 'generalization',
+          source: '',
+          target: 'DefaultFolder',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'df8bb867-56ed-4f90-b4c2-7600094cb66c',
+          name: 'implements Process',
+          kind: 'realization',
+          source: '',
+          target: 'Process',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
   /** `src/NodeJSFile.ts` */
   nodeJSFileClass(): ClassModel {
     return new ClassModel().init({
@@ -8621,6 +9456,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           uuid: '3918b3b2-061c-4f2e-9a0a-fc02ebbcb2e7',
           name: 'DefaultFile',
           declaredBy: 'DefaultFile',
+        }),
+        new ImportModel().init({
+          uuid: '90b9519a-3b9e-4763-9124-6d780b1eec0e',
+          name: 'DefaultFolder',
+          declaredBy: 'DefaultFolder',
+          isTypeOnly: true,
         }),
         new ImportModel().init({
           uuid: '0134bacf-7066-4a50-bd64-c79934d1012c',
@@ -8646,6 +9487,37 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           visibility: 'public',
           isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c4d1dbbe-5c4e-4024-bf64-2545b39b8bcd',
+          name: 'whereIs',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'a2f1b3b3-01cf-41b5-a02d-c3dd844aef7c',
+              name: 'unit',
+              type: 'DefaultFile | DefaultFolder',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<string>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'try {',
+            '  return await fs.realpath(unit.path);',
+            '} catch (error) {',
+            '  if (!NodeJSFile.isMissing(error)) throw error;',
+            '}',
+            'try {',
+            '  await fs.lstat(unit.path);',
+            '} catch (error) {',
+            "  if (NodeJSFile.isMissing(error)) return '';",
+            '  throw error;',
+            '}',
+            "throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '0185414e-ec5f-45b4-ac8f-2baf699cc9a8',

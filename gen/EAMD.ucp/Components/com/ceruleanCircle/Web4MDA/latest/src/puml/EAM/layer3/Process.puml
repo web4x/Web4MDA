@@ -1,0 +1,5 @@
+@startuml
+' Process — M1 interface c0f16528-f5ea-4df4-8dcc-677242b7e616
+interface Process extends Interface {
+}
+@enduml

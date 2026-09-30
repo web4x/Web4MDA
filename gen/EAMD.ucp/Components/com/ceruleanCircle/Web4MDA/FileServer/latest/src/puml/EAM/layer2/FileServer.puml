@@ -1,0 +1,28 @@
+@startuml
+' FileServer — M1 class 6ac0088c-8b93-4b9b-bdde-7fe92db146e2
+class FileServer extends UcpComponent {
+  -listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined
+  -boundPort = 0
+  +constructor()
+  +host: string
+  +port: number
+  +origin: string
+  +maxBody: number
+  +operations: string[]
+  +listen(): Promise<this>
+  +address: unknown
+  +close(): Promise<this>
+  +answer(request: AsyncIterable<Uint8Array> & { method?: string | undefined; headers: Record<string, string | string[] | undefined> }, response: { writeHead(status: number, headers: Record<string, string>): unknown; end(body: string): unknown }): Promise<void>
+  +admit(method: string | undefined, headers: Record<string, string | string[] | undefined>): void
+  +execute(request: Record<string, unknown>): Promise<unknown>
+  +names(path: string): string[]
+  +folderAt(path: string): Promise<DefaultFolder>
+  +fileAt(path: string): Promise<DefaultFile>
+  -confine(unit: DefaultFile | DefaultFolder, realRoot: string): Promise<void>
+  -root(): Promise<DefaultFolder>
+  -refusal(message: string): Error
+  -isRefusal(error: unknown): boolean
+  +{static} ask(unit: DefaultFile | DefaultFolder, operation: string, content): Promise<any>
+  +{static} entries(folder: DefaultFolder): Promise<Array<{ name: string; kind: string }>>
+}
+@enduml

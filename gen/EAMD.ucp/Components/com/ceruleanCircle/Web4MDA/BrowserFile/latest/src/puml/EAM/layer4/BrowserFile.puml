@@ -1,0 +1,10 @@
+@startuml
+' BrowserFile — M1 class 0133f226-e98d-4e02-9574-567469d912af
+class BrowserFile extends DefaultFile implements Process {
+  +constructor()
+  +read(): Promise<string>
+  +write(text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+}
+@enduml

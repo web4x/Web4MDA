@@ -1,0 +1,28 @@
+classDiagram
+  %% FileServer — M1 class 6ac0088c-8b93-4b9b-bdde-7fe92db146e2
+  class FileServer {
+    -{ close(done: () =~ void): unknown; closeAllConnections(): void; address(): unknown } | undefined listener
+    -boundPort
+    +constructor()
+    +host string
+    +port number
+    +origin string
+    +maxBody number
+    +operations string[]
+    +listen() Promise<this>
+    +address unknown
+    +close() Promise<this>
+    +answer(request, response) Promise<void>
+    +admit(method, headers) void
+    +execute(request) Promise<unknown>
+    +names(path) string[]
+    +folderAt(path) Promise<DefaultFolder>
+    +fileAt(path) Promise<DefaultFile>
+    -confine(unit, realRoot) Promise<void>
+    -root() Promise<DefaultFolder>
+    -refusal(message) Error
+    -isRefusal(error) boolean
+    +ask(unit, operation, content)$ Promise<any>
+    +entries(folder)$ Promise<Array<{ name: string; kind: string }>>
+  }
+  UcpComponent <|-- FileServer

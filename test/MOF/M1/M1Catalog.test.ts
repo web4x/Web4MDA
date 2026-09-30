@@ -150,7 +150,7 @@ describe('M1Catalog', () => {
 
   const names = new M1Catalog().init().classes().map((c) => c.name); // derived from ground truth, never a hand list (AC4 coverage law)
 
-  const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder'];
+  const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived from the model, never a hand list (Process joined in spec 12 inc 3)
 
   // eamd-ucp AC5: the generated tree is the ONLY address — every read asks the layout for the class's Folder.
   const layout = new M1Catalog().init().layout(root);

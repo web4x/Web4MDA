@@ -30,7 +30,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
   });
 
-  it('ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 7 interfaces', () => {
+  it('ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 8 interfaces (Process, the layer-4 marker, spec 12 inc 3)', () => {
     expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'Interface', 'Mof']); // UcpUnit is no longer a root: it extends File
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual([]);
@@ -43,7 +43,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     expect(graph.classes.find((c) => c.name === 'Package')?.interfaces).toEqual([]);
     expect(graph.classes.find((c) => c.name === 'Model')?.superclass).toBe('Unit');
 
-    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Tree', 'Unit', 'View']);
+    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Process', 'Tree', 'Unit', 'View']);
     expect(graph.classes.find((c) => c.name === 'Model')?.isInterface).toBe(false);
     expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Interface');
     expect(graph.classes.find((c) => c.name === 'Container')).toBeUndefined(); // retired into Tree

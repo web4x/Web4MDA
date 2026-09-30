@@ -1,0 +1,13 @@
+classDiagram
+  %% BrowserFolder — M1 class b0961866-e6d4-430e-ab02-cc577916ebc4
+  class BrowserFolder {
+    +constructor()
+    +exists() Promise<boolean>
+    +remove() Promise<this>
+    +create() Promise<this>
+    +list() Promise<Array<DefaultFile | DefaultFolder>>
+    #fileKind new () => DefaultFile
+    #folderKind new () => DefaultFolder
+  }
+  DefaultFolder <|-- BrowserFolder
+  Process <|.. BrowserFolder
