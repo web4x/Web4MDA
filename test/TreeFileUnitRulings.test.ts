@@ -3,15 +3,16 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { M1Layout } from '../src/MOF/M1/M1Layout.js';
-import type { ClassModel } from '../src/ClassModel.js';
-import { Namespace } from '../src/Namespace.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { NpmPackage } from '../src/NpmPackage.js';
-import { Package } from '../src/Package.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { Version } from '../src/Version.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Layout } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+import type { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { Namespace } from '../Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { NpmPackage } from '../Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../Components/com/ceruleanCircle/Web4MDA/Version/latest/src/ts/EAM/layer2/Version.js';
+import { Source } from './Source.js';
 
 /**
  * spec/ucp.md T4 + T6 and spec/eamd-ucp.md rule 4, as RULED by Tron 2026-09-30 and built at 7a7304c — oopTester gate.
@@ -92,7 +93,7 @@ describe('T4 + T6 · 7a7304c · production classes (oopTester)', () => {
     const leaves = models.filter((m) => !m.isAbstract && !m.isInterface && chain(m).includes('UcpUnit') && !chain(m).includes('UcpComponent'));
     expect(leaves.map((m) => m.name)).toContain('NodeShell'); // the unit that had no uuid (finding 1) is in the derived set
     for (const m of leaves) {
-      const url = pathToFileURL(`${process.cwd()}/src/${m.sourceUnit}.ts`).href;
+      const url = pathToFileURL(`${process.cwd()}/${new Source().init().of(m.name)}`).href;
       const k = (await import(/* @vite-ignore */ url))[m.name] as new () => { init(): { uuid: string } };
       expect(k.name, m.name).toBe(m.name);
       expect(new k().init().uuid, m.name).toMatch(V4);
@@ -167,10 +168,10 @@ describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc s
         }),
       );
       const head = [
-        `import { UcpUnit } from '${root}/src/UcpUnit.js';`,
-        `import { NodeShellModel } from '${root}/src/NodeShellModel.js';`,
-        `import { NodeShell } from '${root}/src/NodeShell.js';`,
-        `import { Package } from '${root}/src/Package.js';`,
+        `import { UcpUnit } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';`,
+        `import { NodeShellModel } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/NodeShellModel.js';`,
+        `import { NodeShell } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';`,
+        `import { Package } from '${root}/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';`,
       ].join('\n');
       const programs: Record<string, string> = {
         control: `${head}\nexport class Good extends UcpUnit<NodeShellModel> {\n  protected defaultModel(): NodeShellModel {\n    return new NodeShellModel();\n  }\n}\nnew Package().init().add(new Package().init());\n`,

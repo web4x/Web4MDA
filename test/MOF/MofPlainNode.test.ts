@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../src/MOF/M1/M1Catalog.js';
+import { M1Catalog } from '../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * spec/mof-self.md AC2 — "the generated MOF JS executes under PLAIN node" (oopTester, spec-11 inc-3 dispatch 2).
@@ -62,7 +62,7 @@ const mofOnDisk = (): string[] => {
       else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts')) out.push(e.name.replace(/\.ts$/, ''));
     }
   };
-  walk('src/MOF');
+  walk('Components/com/ceruleanCircle/Web4MDA/MOF');
   return out.sort();
 };
 

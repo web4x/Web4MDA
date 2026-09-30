@@ -1,0 +1,90 @@
+import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
+
+/**
+ * NodeJSFile — the file-unit contract (DefaultFile) over Node's `fs/promises` (spec/component-model.md rule 2, EAM
+ * layer2). Every operation is async, acts at the unit's DERIVED `path` (never passed in, never stored — re-parenting
+ * moves it), reaches `node:fs/promises` by DYNAMIC import (browser purity, bootstrap rule 3) and lets every error
+ * PROPAGATE: only `exists()` answers a missing file (ENOENT) with `false`.
+ */
+export class NodeJSFile extends DefaultFile {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [FileModel] };
+  }
+
+  /** Whether a Node fs error says "not there" (ENOENT) — the ONE error an existence check answers instead of throwing. */
+  static isMissing(error: unknown): boolean {
+    return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';
+  }
+
+  /**
+   * Where a unit REALLY is on disk — every symlink resolved; '' when nothing is there at all. A DANGLING link (the entry
+   * exists, its target does not) REJECTS: where it would land cannot be answered, so a caller confining a unit refuses it.
+   */
+  static async whereIs(unit: DefaultFile | DefaultFolder): Promise<string> {
+    const fs = await import('node:fs/promises');
+    try {
+      return await fs.realpath(unit.path);
+    } catch (error) {
+      if (!NodeJSFile.isMissing(error)) throw error;
+    }
+    try {
+      await fs.lstat(unit.path);
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return '';
+      throw error;
+    }
+    throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);
+  }
+
+  override async read(): Promise<string> {
+    const fs = await import('node:fs/promises');
+    return fs.readFile(this.path, 'utf8');
+  }
+
+  override async write(text: string): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.writeFile(this.path, text);
+    return this;
+  }
+
+  /** Replaces the text ATOMICALLY: a temp file beside it, then a rename — a reader never sees a half-written file. */
+  async writeAtomic(text: string): Promise<this> {
+    const fs = await import('node:fs/promises');
+    const temp = `${this.path}.${crypto.randomUUID()}.tmp`;
+    await fs.writeFile(temp, text);
+    try {
+      await fs.rename(temp, this.path);
+    } catch (error) {
+      await fs.rm(temp, {
+        force: true,
+      });
+      throw error;
+    }
+    return this;
+  }
+
+  override async exists(): Promise<boolean> {
+    const fs = await import('node:fs/promises');
+    try {
+      await fs.access(this.path);
+      return true;
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return false;
+      throw error;
+    }
+  }
+
+  override async remove(): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.rm(this.path);
+    return this;
+  }
+}
+
+NodeJSFile.start();

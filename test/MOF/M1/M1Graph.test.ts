@@ -1,14 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../../../src/ClassModel.js';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
-import { RelationshipModel } from '../../../src/RelationshipModel.js';
-import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
-import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { ClassModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Graph } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.js';
+import { RelationshipModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { M2TypescriptClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { PlantUmlServer } from '../../../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { CatalogOracle } from '../../CatalogOracle.js';
 import { Generated } from '../../Generated.js';
+import { Source } from '../../Source.js';
 
 describe('M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan)', () => {
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
@@ -19,7 +20,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   it('has the radical-OOP shape, is named Web4MDA, and reads NO source: no fs reading, no parsing in the producer', () => {
     expect(new RadicalOopGate().init().check(M1Graph)).toEqual([]);
     expect(graph.name).toBe('Web4MDA-graph');
-    const producer = readFileSync('src/MOF/M1/M1Graph.ts', 'utf8');
+    const producer = readFileSync(new Source().init().of('M1Graph'), 'utf8');
     expect(producer).not.toMatch(/readFileSync|readdirSync|parseDeclaration/);
   });
 
@@ -52,7 +53,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   it('the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)', () => {
     const ts = new M2TypescriptClass().init();
     for (const c of graph.classes) {
-      const onDisk = ts.parseDeclaration(readFileSync(`src/${c.sourceUnit}.ts`, 'utf8'));
+      const onDisk = ts.parseDeclaration(readFileSync(new Source().init().of(c.name), 'utf8'));
       expect([onDisk.name, onDisk.isAbstract, onDisk.superclass, onDisk.interfaces, onDisk.typeParameters], c.name).toEqual([c.name, c.isAbstract, c.superclass, c.interfaces, c.typeParameters]);
     }
   });
@@ -221,9 +222,15 @@ class MofOnDisk {
   init(): this {
     return this;
   }
+  /**
+   * Every MOF class on disk: each source file in the WHOLE tree whose class carries a meta-level name (`M1…`, `M2…`, `M3…`).
+   * Independent of the namespace field under test AND of the folder: since AC4 an abstract MOF class (M3Element) sits in
+   * the Package's own src, not under `MOF/` — a folder walk would miss it.
+   */
   names(): string[] {
-    return this.walk('src/MOF')
+    return this.walk('Components')
       .map((f) => (f.split('/').pop() ?? '').replace(/\.ts$/, ''))
+      .filter((n) => /^M[123][A-Z]/.test(n))
       .sort();
   }
   private walk(dir: string): string[] {

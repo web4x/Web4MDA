@@ -2,9 +2,10 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync }
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { NodeJSFolder } from '../src/NodeJSFolder.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { NodeJSFolder } from '../Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { Source } from './Source.js';
 
 /**
  * spec/component-model.md (spec 12) AC1, increment 1 — oopTester gate at 51eb30b. File units do I/O through METHODS on
@@ -182,7 +183,7 @@ describe('spec 12 AC1 · 51eb30b · the GENERATED JS executes the same (oopTeste
 describe('spec 12 AC1 · 51eb30b · no SYNC fallback, browser purity (oopTester)', () => {
   const nodeUnits = ['NodeJSFile', 'NodeJSFolder'];
   const contract = ['DefaultFile', 'DefaultFolder'];
-  const sources = (name: string): string[] => [`src/${name}.ts`, SURFACE.generated(name)];
+  const sources = (name: string): string[] => [new Source().init().of(name), SURFACE.generated(name)];
 
   it('the NodeJS units (src + generated JS) make NO sync fs call and import only node:fs/promises — dynamically, never statically', () => {
     for (const name of nodeUnits)

@@ -2,13 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../../../src/ClassModel.js';
-import { ImportModel } from '../../../src/ImportModel.js';
-import { MethodModel } from '../../../src/MethodModel.js';
-import { ParameterModel } from '../../../src/ParameterModel.js';
-import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
-import { M3Class } from '../../../src/MOF/M3/M3Class.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { ClassModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ParameterModel.js';
+import { M2OoshClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
+import { M3Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 /** A hand-written OOSH fixture exercising every convention the parser must read (spec/oosh-mda.md). */
 const FIXTURE = `#!/usr/bin/env bash

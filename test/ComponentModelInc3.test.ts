@@ -5,7 +5,8 @@ import { networkInterfaces, tmpdir } from 'node:os';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BrowserFolder } from '../src/BrowserFolder.js';
+import { BrowserFolder } from '../Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
+import { Source } from './Source.js';
 
 /**
  * oopTester — the independent AC3 gate of spec/component-model.md (spec 12 inc 3) at 82eb001: the FileServer over
@@ -127,7 +128,7 @@ class Served {
   constructor() {}
   async init(kind: 'src' | 'generated', scratch: string): Promise<this> {
     const generated = new Generated().init();
-    const from = (name: string): string => (kind === 'src' ? `${process.cwd()}/src/${name}.ts` : pathToFileURL(generated.file(name)).href);
+    const from = (name: string): string => (kind === 'src' ? `${process.cwd()}/${new Source().init().of(name)}` : pathToFileURL(generated.file(name)).href);
     const script = `${scratch}/serve.${kind === 'src' ? 'mts' : 'mjs'}`;
     writeFileSync(
       script,

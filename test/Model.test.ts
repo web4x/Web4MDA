@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { RelationshipModel } from '../src/RelationshipModel.js';
-import { Interface } from '../src/Interface.js';
-import { Model } from '../src/Model.js';
-import { Unit } from '../src/Unit.js';
+import type { RelationshipModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { Interface } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { Model } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
 
 describe('Model', () => {
   it('is abstract with a parameterless constructor; {} is the empty model before init(), typed Partial<Model> (spec §3)', () => {

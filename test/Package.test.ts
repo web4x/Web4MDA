@@ -1,22 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { Component } from '../src/Component.js';
-import { Displayable } from '../src/Displayable.js';
-import { Interface } from '../src/Interface.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { Model } from '../src/Model.js';
-import { Package } from '../src/Package.js';
-import { PackageModel } from '../src/PackageModel.js';
-import { PlantUmlServer } from '../src/PlantUmlServer.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
-import { Tree } from '../src/Tree.js';
-import { TypedModel } from '../src/TypedModel.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Unit } from '../src/Unit.js';
-import { Web4MDA } from '../src/Web4MDA.js';
-import { Web4MDAModel } from '../src/Web4MDAModel.js';
-import { File } from '../src/File.js';
-import { Folder } from '../src/Folder.js';
+import { Component } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.js';
+import { Displayable } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.js';
+import { Interface } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Model } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { PackageModel } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer3/PackageModel.js';
+import { PlantUmlServer } from '../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Tree } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.js';
+import { TypedModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Web4MDAModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Web4MDAModel.js';
+import { File } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { Folder } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.js';
 
 describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
   it('U: every model is a Unit and a unit enforces its uuid — every catalogued model class carries one at birth', () => {

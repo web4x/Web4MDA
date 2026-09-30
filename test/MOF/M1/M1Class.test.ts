@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
-import { M1Class } from '../../../src/MOF/M1/M1Class.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { M1Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
 
 describe('M1Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {

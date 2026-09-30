@@ -1,9 +1,9 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../src/AttributeModel.js';
-import { FileModel } from '../src/FileModel.js';
-import { OoshUnit } from '../src/OoshUnit.js';
+import { AttributeModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FileModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';
+import { OoshUnit } from '../Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 
 /** A real FileModel unit (strings only). */
 const fileModel = (): FileModel => new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: 'readme.md', description: 'the sample readme' });

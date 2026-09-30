@@ -3,21 +3,21 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { Component } from '../src/Component.js';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { Displayable } from '../src/Displayable.js';
-import { File } from '../src/File.js';
-import { Folder } from '../src/Folder.js';
-import { Interface } from '../src/Interface.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { M1Graph } from '../src/MOF/M1/M1Graph.js';
-import { Model } from '../src/Model.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { Package } from '../src/Package.js';
-import { Tree } from '../src/Tree.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Unit } from '../src/Unit.js';
+import { Component } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { Displayable } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.js';
+import { File } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { Folder } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.js';
+import { Interface } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Graph } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.js';
+import { Model } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { Tree } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
 
 /**
  * spec/ucp.md T1-T8, INCREMENT 1 (Tree = TreeNode, File a non-unit leaf, UcpUnit extends File) — oopTester gate at
@@ -88,7 +88,7 @@ describe('T1-T8 · increment 1 · production classes (oopTester)', () => {
   });
 
   it('T1: Container is RETIRED — no src file, no catalog class, no reference in any interfaces/superclass/typeArguments, not in the graph (derived scan)', () => {
-    const src = new Walk().init().files('src');
+    const src = new Walk().init().files('Components');
     expect(src.filter((f) => /\/Container\.ts$/.test(f))).toEqual([]);
     const classes = new M1Catalog().init().classes();
     expect(classes.length).toBeGreaterThan(30);
@@ -237,10 +237,10 @@ describe('T2/T3/T4/T6 · increment 1 · the TYPES refuse what the runtime refuse
         }),
       );
       const head = [
-        `import { NodeShell } from '${root}/src/NodeShell.js';`,
-        `import { DefaultFile } from '${root}/src/DefaultFile.js';`,
-        `import type { File } from '${root}/src/File.js';`,
-        `import type { Unit } from '${root}/src/Unit.js';`,
+        `import { NodeShell } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';`,
+        `import { DefaultFile } from '${root}/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';`,
+        `import type { File } from '${root}/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';`,
+        `import type { Unit } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';`,
       ].join('\n');
       const programs: Record<string, string> = {
         control: `${head}\nconst f = new DefaultFile().init();\nf.add(new NodeShell().init());\nconst u: Unit = f;\nexport { u };\n`,

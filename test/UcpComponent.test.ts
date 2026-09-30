@@ -2,19 +2,20 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../src/AttributeModel.js';
-import { ClassModel } from '../src/ClassModel.js';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { NpmDependency } from '../src/NpmDependency.js';
-import { NpmPackage } from '../src/NpmPackage.js';
-import { Package } from '../src/Package.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Version } from '../src/Version.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { AttributeModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { NpmDependency } from '../Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.js';
+import { NpmPackage } from '../Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Version } from '../Components/com/ceruleanCircle/Web4MDA/Version/latest/src/ts/EAM/layer2/Version.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from './Source.js';
 
 /** AC2 name scan: every catalogued model attribute whose NAME contains `path` (any case, anywhere — `filePath` too). */
 class StoredPathNames {
@@ -139,7 +140,7 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
   it('AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)', async () => {
     const units: Array<{ owner: string; json: Record<string, unknown> }> = [];
     for (const c of new M1Catalog().init().classes().filter((m) => m.name.endsWith('Model') && !m.isAbstract)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, new () => { toJSON(): Record<string, unknown> }>)[c.name];
+      const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, new () => { toJSON(): Record<string, unknown> }>)[c.name];
       if (ctor !== undefined) units.push({ owner: c.name, json: new ctor().toJSON() });
     }
     const sample = new Web4MDA().init().sample();
@@ -291,7 +292,7 @@ class AttachSites {
     }
     return out;
   }
-  sources(root = 'src'): string[] {
+  sources(root = 'Components'): string[] {
     return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : []));
   }
 }
@@ -307,7 +308,7 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
     const units = [...catalog.classes(), catalog.placedModel()];
     expect(units.some((m) => m.name === 'M1Catalog')).toBe(true);
     for (const c of units.filter((m) => !m.isAbstract && !m.isInterface)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+      const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, unknown>)[c.name];
       if (typeof ctor !== 'function' || !(ctor.prototype instanceof UcpComponent)) continue;
       violations.push(...probe.violations(ctor as new () => UcpComponent));
       checked.push(c.name);
@@ -345,7 +346,7 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
     const sites = new AttachSites().init();
     const files = sites.sources();
     expect(files.length).toBeGreaterThan(60);
-    expect(sites.in(files).map((s) => s.replace(/:\d+ in /, ' in '))).toEqual(['src/UcpComponent.ts in add()', 'src/UcpComponent.ts in add()']); // WHERE, not which line
+    expect(sites.in(files).map((s) => s.replace(/:\d+ in /, ' in '))).toEqual(['Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.ts in add()', 'Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.ts in add()']); // WHERE, not which line
   });
 
   it('ONE attach path is failable: a second path — a parent assignment, a heldUnits write, a push onto a children view — is SEEN (seed -> RED)', () => {

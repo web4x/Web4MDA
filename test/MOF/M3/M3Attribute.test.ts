@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../../../src/AttributeModel.js';
-import { M2AbstractAttribute } from '../../../src/MOF/M2/M2AbstractAttribute.js';
-import { M2ES2020Attribute } from '../../../src/MOF/M2/M2ES2020Attribute.js';
-import { M2MermaidAttribute } from '../../../src/MOF/M2/M2MermaidAttribute.js';
-import { M2PlantUmlAttribute } from '../../../src/MOF/M2/M2PlantUmlAttribute.js';
-import { M2TypescriptAttribute } from '../../../src/MOF/M2/M2TypescriptAttribute.js';
-import { M3Attribute } from '../../../src/MOF/M3/M3Attribute.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { AttributeModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.js';
+import { M2AbstractAttribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.js';
+import { M2ES2020Attribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.js';
+import { M2MermaidAttribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/ts/EAM/layer2/M2MermaidAttribute.js';
+import { M2PlantUmlAttribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/ts/EAM/layer2/M2PlantUmlAttribute.js';
+import { M2TypescriptAttribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.js';
+import { M3Attribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 /** One attribute model, rendered by every language — the thing Tron asked to be modelled. */
 class ModelAttribute {

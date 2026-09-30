@@ -1472,6 +1472,13 @@ class M1Catalog extends UcpComponent {
           type: "Map<string, string>",
           visibility: "private",
           initializer: "new Map()"
+        }),
+        new AttributeModel().init({
+          uuid: "a4301984-a570-4147-add3-f5afd0a3f27c",
+          name: "standIn",
+          type: "",
+          visibility: "private",
+          initializer: "false"
         })
       ],
       methods: [
@@ -1540,13 +1547,14 @@ class M1Catalog extends UcpComponent {
           returnType: "Promise<void>",
           body: [
             "const probe = new M1Layout().init();",
-            "for (const c of catalog.classes()) probe.models.set(c.name, c);",
+            "probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder \u2014 their classes are what this loads",
+            "probe.layOut(catalog);",
             "for (const c of catalog.classes()) {",
             "  if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;",
-            "  const specifier = `../../${c.sourceUnit}.js` as const; // computed but RELATIVE BY TYPE (`../../${string}.js`): resolved by the runtime (tsx / vitest), never rewritten at build time",
+            "  const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)",
             "  const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature",
             "  const ctor = module[c.name];",
-            "  if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.sourceUnit}.ts does not export a class '${c.name}'`);",
+            "  if (ctor === undefined) throw new Error(`M1Layout.load: ${specifier} does not export a class '${c.name}'`);",
             "  M1Layout.components.set(c.name, ctor);",
             "}"
           ],
@@ -1807,7 +1815,7 @@ class M1Catalog extends UcpComponent {
           ],
           returnType: "void",
           body: [
-            "const ctor = M1Layout.components.get(name);",
+            "const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);",
             "if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded \u2014 await M1Layout.load(catalog) before layOut()`);",
             "const folder = new ctor().init({",
             "  name: name,",
@@ -10216,8 +10224,8 @@ class M1Catalog extends UcpComponent {
             "  description: 'Web4 Model-Driven Architecture',",
             "  version: '0.1.0',",
             "  license: 'UNLICENSED',",
-            "  main: 'dist/Web4MDA.js',",
-            "  types: 'dist/Web4MDA.d.ts',",
+            "  main: 'dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js',",
+            "  types: 'dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.d.ts',",
             "  engineNode: '>=22.12.0',",
             `  startCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs'",`,
             `  testCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs test'",`,
@@ -11530,7 +11538,7 @@ class M1Catalog extends UcpComponent {
           name: "steps",
           returnType: "string[]",
           body: [
-            "return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];"
+            "return ['Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts'];"
           ],
           visibility: "public",
           isGetter: true

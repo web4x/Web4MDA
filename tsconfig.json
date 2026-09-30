@@ -5,7 +5,7 @@
     "moduleResolution": "NodeNext",
     "lib": ["ES2024"],
     "types": ["node"],
-    "rootDir": "src",
+    "rootDir": "Components",
     "outDir": "dist",
     "declaration": true,
     "declarationMap": true,
@@ -20,6 +20,6 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["src/**/*.ts"],
+  "include": ["Components/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }

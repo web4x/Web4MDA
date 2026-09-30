@@ -3,11 +3,12 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSy
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../../src/AttributeModel.js';
-import { ClassModel } from '../../src/ClassModel.js';
-import { RelationshipModel } from '../../src/RelationshipModel.js';
-import { M1Catalog } from '../../src/MOF/M1/M1Catalog.js';
-import { M1Class } from '../../src/MOF/M1/M1Class.js';
+import { AttributeModel } from '../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { RelationshipModel } from '../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { M1Catalog } from '../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Class } from '../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+import { Source } from '../Source.js';
 
 /**
  * AC5 (spec/mof-self.md:42 + rules 5/6) — MOF in the layout, gated by an oracle INDEPENDENT of the producer
@@ -205,9 +206,7 @@ class RuntimeLineage {
   }
   /** The class's file on DISK (ground truth), found by name — never derived from the namespace field under test. */
   private fileOf(name: string): string {
-    const hit = this.walk('src/MOF').find((p) => p.endsWith(`/${name}.ts`));
-    if (hit === undefined) throw new Error(`E: no source file for ${name}`);
-    return hit;
+    return new Source().init().of(name); // a walk of the WHOLE source tree by file name (AC4: an abstract MOF class sits in the Package's own src, not under MOF/)
   }
   private walk(root: string): string[] {
     const out: string[] = [];
@@ -248,13 +247,13 @@ class PlacementRun {
       import { syncBuiltinESMExports } from 'node:module';
       import { pathToFileURL } from 'node:url';
       const [root, genRoot, seedsJson, renJson] = process.argv.slice(1);
-      const { M1Catalog } = await import(pathToFileURL(root + '/src/MOF/M1/M1Catalog.ts').href);
-      const { M1Layout } = await import(pathToFileURL(root + '/src/MOF/M1/M1Layout.ts').href);
+      const { M1Catalog } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts').href);
+      const { M1Layout } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts').href);
       const catalog = new M1Catalog().init();
       const ren = JSON.parse(renJson);
       const sourceReads = [];
       let other = 0;
-      const isSource = (p) => { const s = String(p); return s.startsWith(root + '/src') || s === 'src' || s.startsWith('src/') || s.startsWith('./src'); };
+      const isSource = (p) => { const s = String(p); return s.startsWith(root + '/Components') || s === 'Components' || s.startsWith('Components/') || s.startsWith('./src'); };
       const names = ['readFileSync', 'readFile', 'readdirSync', 'readdir', 'openSync', 'open', 'createReadStream', 'readSync', 'read',
         'opendirSync', 'opendir', 'statSync', 'stat', 'lstatSync', 'lstat', 'existsSync', 'accessSync', 'access', 'readlinkSync',
         'readlink', 'realpathSync', 'readvSync', 'readv'];
@@ -393,12 +392,12 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
 
   it('is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)', () => {
     const seeds: Record<string, string> = {
-      'fs.readFileSync': "fs.readFileSync(root + '/src/MOF/M1/M1Layout.ts', 'utf8')",
-      'fs.readdirSync': "fs.readdirSync('src/MOF')",
-      'fs.statSync': "fs.statSync(root + '/src/MOF/M2')",
-      "import('node:fs')": "(await import('node:fs')).readFileSync(root + '/src/ClassModel.ts', 'utf8')",
-      'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readdirSync(root + '/src')",
-      'fs.promises.readdir': "await fs.promises.readdir('src')",
+      'fs.readFileSync': "fs.readFileSync(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts', 'utf8')",
+      'fs.readdirSync': "fs.readdirSync('Components/com/ceruleanCircle/Web4MDA/MOF')",
+      'fs.statSync': "fs.statSync(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M2')",
+      "import('node:fs')": "(await import('node:fs')).readFileSync(root + '/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts', 'utf8')",
+      'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readdirSync(root + '/Components')",
+      'fs.promises.readdir': "await fs.promises.readdir('Components')",
     };
     const labels = Object.keys(seeds);
     const r = new PlacementRun().init().run({ seeds: [...Object.values(seeds), 'void (6 * 7)'] });
@@ -432,6 +431,6 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     const g = r.placed.find((p) => p.name === 'M1Graph');
     expect(g?.rel, 'placed where the MODEL says, not where src/MOF/M1/M1Graph.ts sits').toBe('MOF/M2/M1Graph');
     expect(g?.dotted).toBe(`${DOT}.MOF.M2.M1Graph.latest`);
-    expect(existsSync('src/MOF/M1/M1Graph.ts'), 'the source file never moved').toBe(true);
+    expect(existsSync(new Source().init().of('M1Graph')), 'the source file never moved').toBe(true);
   }, ONE_CHILD_MS);
 });

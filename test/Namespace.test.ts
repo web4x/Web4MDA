@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { Namespace } from '../src/Namespace.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { Namespace } from '../Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 describe('Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3)', () => {
   it('has the radical-OOP shape and IS a Folder (a DefaultFolder)', () => {

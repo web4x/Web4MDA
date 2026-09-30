@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { NodeShell } from '../src/NodeShell.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { Source } from './Source.js';
 
 /**
  * spec/component-model.md (spec 12) AC2, increment 2 — oopTester gate at 57927eb: every file I/O routes through the file
@@ -51,11 +52,11 @@ const unitOf = (f: string): string => (f.split('/').pop() ?? '').replace(/(\.cla
 
 describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester)', () => {
   it('src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog\'s modelled node:fs body strings are data, not imports', () => {
-    const files = WALK.files('src').filter((f) => f.endsWith('.ts'));
+    const files = WALK.files('Components').filter((f) => f.endsWith('.ts'));
     expect(files.length).toBeGreaterThan(50);
-    expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual(['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']);
-    expect(readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8')).toContain("import('node:fs/promises')"); // the modelled bodies ARE there …
-    expect(IMPORTS.fs(readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8'))).toBe(false); // … and are not an import
+    expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual([new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']);
+    expect(readFileSync(new Source().init().of('M1Catalog'), 'utf8')).toContain("import('node:fs/promises')"); // the modelled bodies ARE there …
+    expect(IMPORTS.fs(readFileSync(new Source().init().of('M1Catalog'), 'utf8'))).toBe(false); // … and are not an import
   });
 
   it('the GENERATED surface (ts, js, thinglish.ts, thinglish.js — derived walk): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {
@@ -85,7 +86,7 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
   });
 
   it('FINDING spec 12 inc 2 (oopTester, recorded on 57927eb) — FIXED at 9b8632e: OoshUnit.ts no longer says LOAD/SAVE "reach node:fs through a dynamic import"; they go through NodeJSFile (OoshUnit imports no fs)', () => {
-    const text = readFileSync('src/OoshUnit.ts', 'utf8');
+    const text = readFileSync(new Source().init().of('OoshUnit'), 'utf8');
     expect(IMPORTS.fs(text)).toBe(false);
     expect(text).not.toMatch(/LOAD\/SAVE reach `node:fs` through a dynamic/);
   });

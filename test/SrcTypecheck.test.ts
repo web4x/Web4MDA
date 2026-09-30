@@ -97,7 +97,7 @@ class Mirror {
 
   init(root: string): this {
     this.root = root;
-    for (const d of ['src', 'test']) cpSync(d, `${root}/${d}`, { recursive: true });
+    for (const d of ['Components', 'test']) cpSync(d, `${root}/${d}`, { recursive: true });
     cpSync('vitest.config.ts', `${root}/vitest.config.ts`);
     writeFileSync(`${root}/package.json`, '{ "type": "module" }');
     symlinkSync(`${process.cwd()}/node_modules`, `${root}/node_modules`);
@@ -126,9 +126,9 @@ describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO que
     const check = new TypeCheck().init('tsconfig.json');
     expect(check.errors).toEqual([]);
     expect(check.status).toBe(0);
-    const onDisk = new SourceFiles().init('src').all;
+    const onDisk = new SourceFiles().init('Components').all;
     expect(onDisk.length).toBeGreaterThan(0);
-    expect(check.compiled(process.cwd(), 'src')).toEqual(onDisk);
+    expect(check.compiled(process.cwd(), 'Components')).toEqual(onDisk);
   });
 
   it('the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous)', () => {
@@ -150,7 +150,7 @@ describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO que
     expect(clean.errors, 'the copy compiles clean first — a RED below is the seed, never the harness').toEqual([]);
     expect(clean.compiled(root, 'test')).toEqual(new SourceFiles().init('test').all);
 
-    const src = 'src/MOF/M2/M2PlantUmlClass.ts';
+    const src = 'Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts';
     const srcOriginal = mirror.seed(src, "    return 'puml';", "    const seedTypeError: number = 'seed-not-a-number';\n    return 'puml';");
     const srcRed = new TypeCheck().init(config);
     expect(srcRed.status).not.toBe(0);

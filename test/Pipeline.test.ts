@@ -4,7 +4,7 @@ import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symli
 import { tmpdir } from 'node:os';
 import { Scratch } from './Scratch.js';
 import { describe, expect, it } from 'vitest';
-import { PlantUmlServer } from '../src/PlantUmlServer.js';
+import { PlantUmlServer } from '../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { Generated } from './Generated.js';
 
 /**
@@ -99,7 +99,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
     const scratch = new Scratch().init();
     try {
-      scratch.edit('src/MOF/M1/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
+      scratch.edit('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
       const stamps = new InodeStamps().init(scratch.root, committed);
       const printed = new Pipeline().init(scratch.root).run();
       const inPlace = stamps.inPlace(printed);
@@ -114,7 +114,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('src/MOF/M1/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
+      scratch.edit('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
       const printed = new Pipeline().init(scratch.root).run();
       expect(printed.some((p) => p.includes('/src/ts/'))).toBe(false);
       expect(printed).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // later steps still run: the loss is silent without the coverage check
@@ -126,7 +126,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a step removed from the `generate` chain — its artifacts are not produced → RED', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
+      scratch.edit('Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', "'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
       expect(printed).not.toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'));
@@ -153,7 +153,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('src/MOF/M1/M1Graph.ts', 'const puml = pumlDir.file(`${this.name}.puml`);', 'const puml = pumlDir.file(`${this.name}.wrong.puml`);'); // the writer routes through the file units since spec 12 inc 2
+      scratch.edit('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'const puml = pumlDir.file(`${this.name}.puml`);', 'const puml = pumlDir.file(`${this.name}.wrong.puml`);'); // the writer routes through the file units since spec 12 inc 2
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
       expect(printed).toContain(gen.packageFile('Web4MDA-graph.wrong.puml', 'src', 'puml'));
@@ -167,8 +167,8 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     const scratch = new Scratch().init();
     try {
       // a step that exits non-zero, injected into the chain the class owns
-      scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts'", "'src/Failing.ts', 'src/MOF/M1/M1Graph.ts'");
-      writeFileSync(`${scratch.root}/src/Failing.ts`, 'globalThis.process?.exit(1);\n');
+      scratch.edit('Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', "'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'", "'Components/Failing.ts', 'Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'");
+      writeFileSync(`${scratch.root}/Components/Failing.ts`, 'globalThis.process?.exit(1);\n');
       expect(() => new Pipeline().init(scratch.root).run()).toThrow(); // generate() throws on a non-zero step -> npm start exits non-zero -> RED
     } finally {
       scratch.drop();

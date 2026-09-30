@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { M1Sample } from '../src/MOF/M1/M1Sample.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { M1Sample } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
 import { Generated } from './Generated.js';
 
 /**

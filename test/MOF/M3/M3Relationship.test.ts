@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { RelationshipModel } from '../../../src/RelationshipModel.js';
-import { M3Attribute } from '../../../src/MOF/M3/M3Attribute.js';
-import { M3Class } from '../../../src/MOF/M3/M3Class.js';
-import { M3Method } from '../../../src/MOF/M3/M3Method.js';
-import { M3Relationship } from '../../../src/MOF/M3/M3Relationship.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { RelationshipModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { M3Attribute } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
+import { M3Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { M3Method } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.js';
+import { M3Relationship } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 describe('M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron)', () => {
   it('M3Method and M3Relationship have the radical-OOP shape (spec §3) and name themselves', () => {

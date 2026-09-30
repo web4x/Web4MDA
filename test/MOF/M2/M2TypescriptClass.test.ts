@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
-import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
-import { M2PlantUmlClass } from '../../../src/MOF/M2/M2PlantUmlClass.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2TypescriptClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { M2ES2020Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+import { M2PlantUmlClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.js';
 import { CatalogOracle } from '../../CatalogOracle.js';
+import { Source } from '../../Source.js';
 
 /** Source with comment lines and blank lines removed — what the generator is gated against. */
 class NormalizedSource {
@@ -37,7 +38,7 @@ describe('M2TypescriptClass', () => {
 
   it('renders each created M1 class to the source that exists on disk (modulo comments/blank lines)', () => {
     for (const m1 of new M2TypescriptClass().init().createExisting(new M1Catalog().init())) {
-      const onDisk = new NormalizedSource().init(readFileSync(`src/${m1.classModel.sourceUnit}.ts`, 'utf8')).toString();
+      const onDisk = new NormalizedSource().init(readFileSync(new Source().init().of(m1.classModel.name), 'utf8')).toString();
       const generated = new NormalizedSource().init(m1.toSource()).toString();
       expect(generated, m1.name).toBe(onDisk);
     }
@@ -49,7 +50,7 @@ describe('M2TypescriptClass', () => {
     if (version === undefined) throw new Error('fixture');
     version.initializer = "'9.9.9'";
     const generated = new M2TypescriptClass().init().create(c).toSource();
-    expect(generated).not.toBe(readFileSync('src/Web4MDAModel.ts', 'utf8'));
+    expect(generated).not.toBe(readFileSync(new Source().init().of('Web4MDAModel'), 'utf8'));
     expect(generated).toContain("version = '9.9.9';");
   });
 
@@ -65,7 +66,7 @@ describe('M2TypescriptClass', () => {
     expect(js).not.toMatch(/<M extends Model>|import type/);
     parse.typeParameters = []; // the seed: the model loses the field -> the TS rendering no longer matches src
     expect(new M2TypescriptClass().init().create(c).toSource()).not.toContain('parse<M extends Model>');
-    expect(readFileSync('src/OoshUnit.ts', 'utf8')).toContain('  parse<M extends Model>(text: string, model: M): M {');
+    expect(readFileSync(new Source().init().of('OoshUnit'), 'utf8')).toContain('  parse<M extends Model>(text: string, model: M): M {');
   });
 
   it('INC-1b: the catalog oracle is FAILABLE — a M2TypescriptClass that drops one class is RED (output vs catalog, never output vs itself)', () => {

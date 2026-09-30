@@ -4,14 +4,15 @@ import { builtinModules } from 'node:module';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { M2AbstractClass } from '../../../src/MOF/M2/M2AbstractClass.js';
-import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
-import { M2MermaidClass } from '../../../src/MOF/M2/M2MermaidClass.js';
-import { M2PlantUmlClass } from '../../../src/MOF/M2/M2PlantUmlClass.js';
-import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M3Class } from '../../../src/MOF/M3/M3Class.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { M2AbstractClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.js';
+import { M2ES2020Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+import { M2MermaidClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.js';
+import { M2PlantUmlClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.js';
+import { M2TypescriptClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M3Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Source } from '../../Source.js';
 
 /** The import lines of a source file — the only place a dependency can hide. */
 class Imports {
@@ -116,17 +117,17 @@ describe('M3Class', () => {
   });
 
   it('M3 MUST NOT depend on M2 (Tron): no file in src/MOF/M3 imports from M2', () => {
-    for (const f of readdirSync('src/MOF/M3')) {
-      expect(new Imports().init(`src/MOF/M3/${f}`).referencing('/M2/'), f).toEqual([]);
+    for (const f of new Source().init().namesIn('MOF/M3')) {
+      expect(new Imports().init(new Source().init().of(f)).referencing('/M2/'), f).toEqual([]);
     }
   });
 
   it('is failable: the import gate SEES an /M2/ import where one genuinely exists (M1 imports M2)', () => {
-    expect(new Imports().init('src/MOF/M1/M1Catalog.ts').referencing('/M2/').length).toBeGreaterThan(0);
+    expect(new Imports().init(new Source().init().of('M1Catalog')).referencing('/M2/').length).toBeGreaterThan(0);
   });
 
   it('spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate', async () => {
-    const scan = new Factories().init('src');
+    const scan = new Factories().init('Components');
     expect((await scan.classes()).length).toBeGreaterThan(40); // every src class was loaded, not an empty list
     expect(await scan.violations()).toEqual([]);
   });
@@ -146,12 +147,12 @@ describe('M3Class', () => {
   });
 
   it('AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class', async () => {
-    const scan = new Factories().init('src');
-    const onDisk = execFileSync('find', ['src', '-name', '*.ts', '!', '-name', '*.test.ts'], { encoding: 'utf8' })
+    const scan = new Factories().init('Components');
+    const onDisk = execFileSync('find', ['Components', '-name', '*.ts', '!', '-name', '*.test.ts'], { encoding: 'utf8' })
       .split('\n')
       .filter((f) => f !== '')
       .sort();
-    expect(onDisk.filter((f) => f.startsWith('src/MOF/')).length).toBeGreaterThan(0); // non-empty: src/MOF is in the enumeration
+    expect(onDisk.filter((f) => f.startsWith('Components/com/ceruleanCircle/Web4MDA/MOF/')).length).toBeGreaterThan(0); // non-empty: src/MOF is in the enumeration
     expect(scan.files().sort()).toEqual(onDisk); // the walk reaches exactly what is on disk
     const withClass = new Set((await scan.classes()).map((c) => c.file));
     expect(onDisk.filter((f) => !withClass.has(f))).toEqual([]); // no file is silently skipped by the runtime load
@@ -159,7 +160,7 @@ describe('M3Class', () => {
 
   it('AC1 secondary — the file scan also catches the four spellings (generic, async, arrow property, generic call)', () => {
     const factory = /\bstatic\s+(?:override\s+)?(?:async\s+)?(?:readonly\s+)?create\s*(?:<[^>]*>)?\s*[(=]|\.instantiate\s*(?:<[^>]*>)?\s*\(/;
-    const files = new Factories().init('src').files();
+    const files = new Factories().init('Components').files();
     expect(files.length).toBeGreaterThan(40);
     expect(files.filter((f) => factory.test(readFileSync(f, 'utf8')))).toEqual([]);
     for (const seed of ['  static create<T>(): T {', '  static async create(): Promise<X> {', '  static readonly create = () => new X();', 'x.instantiate<X>(X)', '  static override create(model?: Model): M2X {']) expect(factory.test(seed), seed).toBe(true);
@@ -168,7 +169,7 @@ describe('M3Class', () => {
   it('spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC import of a node builtin (node:x OR bare, from module.builtinModules); node capability is a dynamic import', () => {
     const staticNode = new StaticBuiltinImport().init();
     expect(staticNode.names).toBeGreaterThan(50); // the builtin list is DERIVED from the running node, never empty
-    const files = new Factories().init('src').files();
+    const files = new Factories().init('Components').files();
     expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreaterThan(20); // MOF is IN the scan, not exempt
     expect(files.filter((f) => staticNode.in(readFileSync(f, 'utf8')))).toEqual([]);
     // the sanctioned form exists AS CODE and is NOT flagged (node:fs/promises since spec 12: NodeJSFile/NodeJSFolder).
@@ -220,14 +221,14 @@ describe('M3Class', () => {
     const exempt = [catalog.placedModel().sourceUnit]; // the ONE placed, uncatalogued MOF unit — DERIVED from its model, by exact path
     let reproduced = 0;
     for (const level of ['M1', 'M2', 'M3']) {
-      const files = readdirSync(`src/MOF/${level}`).filter((f) => f.endsWith('.ts')).map((f) => f.replace(/\.ts$/, '')); // derived from disk
+      const files = new Source().init().namesIn(`MOF/${level}`); // derived from disk
       expect(files.length, level).toBeGreaterThan(0);
       for (const name of files) {
         if (exempt.includes(`MOF/${level}/${name}`)) continue;
         const entry = catalog.classes().find((c) => c.name === name && c.namespace === `MOF.${level}`);
         expect(entry, `${level}/${name} has no MOF.${level} catalog entry`).toBeDefined();
         if (entry === undefined) continue;
-        expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${level}/${name}`).toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+        expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${level}/${name}`).toBe(new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString());
         reproduced++;
       }
     }
@@ -242,14 +243,14 @@ describe('M3Class', () => {
     if (drifted === undefined) throw new Error('fixture: no defaults()');
     drifted.body = ['return {', "  name: 'M3Drifted',", '};']; // the seed
     const generated = new Reproduced().init(new M2TypescriptClass().init().create(entry).toSource()).toString();
-    expect(generated).not.toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+    expect(generated).not.toBe(new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString());
   });
 
   it('the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED)', () => {
     for (const level of ['MOF.M1', 'MOF.M2']) {
       const entry = new M1Catalog().init().classes().find((c) => c.namespace === level && c.methods.some((m) => m.body.length > 0));
       if (entry === undefined) throw new Error(`fixture: no ${level} entry with a method body`);
-      const src = new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString();
+      const src = new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString();
       const ts = new M2TypescriptClass().init();
       expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${entry.name} GREEN before the seed`).toBe(src);
       const drifted = entry.methods.find((m) => m.body.length > 0);

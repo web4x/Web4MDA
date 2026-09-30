@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { Model } from '../src/Model.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
+import { Model } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 describe('RadicalOopGate', () => {
   it('passes a class with the spec §3 shape', () => {

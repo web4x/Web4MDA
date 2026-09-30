@@ -2,34 +2,35 @@ import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../src/ClassModel.js';
-import { Component } from '../src/Component.js';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { Displayable } from '../src/Displayable.js';
-import { File } from '../src/File.js';
-import { FileModel } from '../src/FileModel.js';
-import { Folder } from '../src/Folder.js';
-import { Interface } from '../src/Interface.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { M1Class } from '../src/MOF/M1/M1Class.js';
-import { M1Graph } from '../src/MOF/M1/M1Graph.js';
-import { M1Sample } from '../src/MOF/M1/M1Sample.js';
-import { M2AbstractAttribute } from '../src/MOF/M2/M2AbstractAttribute.js';
-import { M2AbstractRelationship } from '../src/MOF/M2/M2AbstractRelationship.js';
-import { M2ES2020Class } from '../src/MOF/M2/M2ES2020Class.js';
-import { M2ThinglishClass } from '../src/MOF/M2/M2ThinglishClass.js';
-import { M3Class } from '../src/MOF/M3/M3Class.js';
-import { Package } from '../src/Package.js';
-import { PackageModel } from '../src/PackageModel.js';
-import { PlantUmlServer } from '../src/PlantUmlServer.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
-import { RelationshipModel } from '../src/RelationshipModel.js';
-import { Tree } from '../src/Tree.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Unit } from '../src/Unit.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { Component } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { Displayable } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.js';
+import { File } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { FileModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';
+import { Folder } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.js';
+import { Interface } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Class } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+import { M1Graph } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.js';
+import { M1Sample } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.js';
+import { M2AbstractAttribute } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.js';
+import { M2AbstractRelationship } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
+import { M2ES2020Class } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+import { M2ThinglishClass } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
+import { M3Class } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { PackageModel } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer3/PackageModel.js';
+import { PlantUmlServer } from '../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { RelationshipModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { Tree } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from './Source.js';
 
 /** A seed: a realization relationship to `target`. */
 const realization = (target: string): RelationshipModel => {
@@ -52,7 +53,7 @@ class RuntimeComponents {
     return this;
   }
   async names(): Promise<string[]> {
-    const url = (name: string): string => pathToFileURL(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`).href;
+    const url = (name: string): string => pathToFileURL(new Source().init().of(name)).href;
     const { UcpComponent } = (await import(url('UcpComponent'))) as { UcpComponent: abstract new () => object };
     const found: string[] = [];
     for (const name of this.names_) {

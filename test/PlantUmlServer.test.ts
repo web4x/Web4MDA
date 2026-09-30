@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PlantUmlServer } from '../src/PlantUmlServer.js';
-import { PlantUmlServerModel } from '../src/PlantUmlServerModel.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
+import { PlantUmlServer } from '../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { PlantUmlServerModel } from '../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer3/PlantUmlServerModel.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 describe('PlantUmlServer', () => {
   it('has the radical-OOP shape (spec §3)', () => {

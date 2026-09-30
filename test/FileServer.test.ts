@@ -3,13 +3,13 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BrowserFile } from '../src/BrowserFile.js';
-import { BrowserFolder } from '../src/BrowserFolder.js';
-import { FileServer } from '../src/FileServer.js';
-import { NodeJSFolder } from '../src/NodeJSFolder.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { Process } from '../src/Process.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
+import { BrowserFile } from '../Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/ts/EAM/layer4/BrowserFile.js';
+import { BrowserFolder } from '../Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
+import { FileServer } from '../Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.js';
+import { NodeJSFolder } from '../Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { Process } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Process.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 
 /** One raw HTTP exchange — raw so a test can send what a browser page or a rebinding attacker would (Host, Origin, type). */
 class RawExchange {
@@ -50,7 +50,7 @@ class ServerProcess {
     const script = `${scratch}/serve.mts`;
     writeFileSync(
       script,
-      `import { FileServer } from '${process.cwd()}/src/FileServer.ts';\n` +
+      `import { FileServer } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts';\n` +
         'const server = await new FileServer().init().listen();\n' +
         'console.log(JSON.stringify({ port: server.port, address: server.address }));\n' +
         "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",

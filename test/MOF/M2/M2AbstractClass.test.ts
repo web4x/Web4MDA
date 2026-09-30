@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
-import { ClassModel } from '../../../src/ClassModel.js';
-import { M2AbstractClass } from '../../../src/MOF/M2/M2AbstractClass.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { ClassModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { M2AbstractClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.js';
+import { Source } from '../../Source.js';
 
 describe('M2AbstractClass', () => {
   it('has the radical-OOP shape (spec §3)', () => {
@@ -16,7 +17,7 @@ describe('M2AbstractClass', () => {
     const source = m1s[0]?.toSource() ?? '';
     expect(source).toContain('export abstract class Interface {\n  constructor() {}\n');
     expect(source).toContain('  static get implements(): Array<typeof Interface> {\n    return [];\n  }');
-    expect(readFileSync('src/Interface.ts', 'utf8')).toContain(source.trimEnd());
+    expect(readFileSync(new Source().init().of('Interface'), 'utf8')).toContain(source.trimEnd());
     const model = m1s.find((c) => c.name === 'Model')?.toSource() ?? '';
     expect(model).toContain("import { Unit } from './Unit.js';\n\nexport type Writable<M, K extends keyof M> = ");
     expect(model).toContain('export type Json<M> = ');

@@ -1,14 +1,15 @@
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { ItemModel } from '../src/ItemModel.js';
-import { NpmDependency } from '../src/NpmDependency.js';
-import { NpmPackage } from '../src/NpmPackage.js';
-import { NpmPackageModel } from '../src/NpmPackageModel.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { ItemModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ItemModel.js';
+import { NpmDependency } from '../Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.js';
+import { NpmPackage } from '../Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { NpmPackageModel } from '../Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer3/NpmPackageModel.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from './Source.js';
 
 /** The same package with ONE field overridden — built through the public init(), never by touching a protected model. */
 class Variant {
@@ -25,8 +26,8 @@ class Variant {
       description: 'Web4 Model-Driven Architecture',
       version: '0.1.0',
       license: 'UNLICENSED',
-      main: 'dist/Web4MDA.js',
-      types: 'dist/Web4MDA.d.ts',
+      main: 'dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js',
+      types: 'dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.d.ts',
       engineNode: '>=22.12.0',
       startCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs'",
       testCommand: "node scripts/node22.mjs 'node scripts/bootstrap.mjs test'",
@@ -65,7 +66,7 @@ describe('NpmPackage — package.json under unit management (spec/bootstrap.md r
     const scripts = NpmPackage.of().toPackageJson()['scripts'] as Record<string, string>;
     expect(Object.keys(scripts)).toEqual(['start', 'test']);
     expect(scripts['test']).toBe("node scripts/node22.mjs 'node scripts/bootstrap.mjs test'");
-    expect(readFileSync('src/NpmPackageModel.ts', 'utf8')).not.toMatch(/^\s+scripts/m);
+    expect(readFileSync(new Source().init().of('NpmPackageModel'), 'utf8')).not.toMatch(/^\s+scripts/m);
   });
 
   it('AC5: the COMMITTED package.json is byte-identical to what the model renders', () => {
@@ -120,7 +121,7 @@ describe('NpmPackage — package.json under unit management (spec/bootstrap.md r
   });
 
   it('the ORDERING is a contract rule: main() regenerates package.json BEFORE install, so the dependency UNITS are what gets installed', () => {
-    const source = readFileSync('src/Web4MDA.ts', 'utf8');
+    const source = readFileSync(new Source().init().of('Web4MDA'), 'utf8');
     const write = source.indexOf('npmPackage().write()');
     const install = source.indexOf('this.install()');
     const generate = source.indexOf('this.generate()');

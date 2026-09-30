@@ -1,14 +1,16 @@
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { dirname } from 'node:path';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ImportModel } from '../../../src/ImportModel.js';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { Web4MDA } from '../../../src/Web4MDA.js';
-import { PlantUmlServer as PlantUmlServerTs } from '../../../src/PlantUmlServer.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { ImportModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Web4MDA } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { PlantUmlServer as PlantUmlServerTs } from '../../../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { CatalogOracle } from '../../CatalogOracle.js';
+import { Source } from '../../Source.js';
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
 class NormalizedSource {
@@ -37,14 +39,22 @@ class NormalizedSource {
  * could not see below `src/`, which is how `MOF/OoshUnit.ts` escaped the catalog.
  */
 class M1SourceFiles {
-  private root = 'src';
+  private root = 'Components';
   constructor() {}
-  init(root: string = 'src'): this {
+  init(root: string = 'Components'): this {
     this.root = root;
     return this;
   }
   get exempt(): string[] {
-    return [`${new M1Catalog().init().placedModel().sourceUnit}.ts`]; // the ONE placed MOF unit (Tron d2cf919) — DERIVED from its model, never a hand path
+    M1SourceFiles.placed ??= M1SourceFiles.placedPath; // derived ONCE per process (a layout per walked file blew the 2.5s budget)
+    return [M1SourceFiles.placed]; // the ONE placed MOF unit (Tron d2cf919) — DERIVED, never a hand path
+  }
+  private static placed: string | undefined = undefined;
+  /** The placed unit's file under the source root, DERIVED from the layout (the repo MIRRORS it, spec/component-model.md rule 6). */
+  static get placedPath(): string {
+    const catalog = new M1Catalog().init();
+    const name = catalog.placedModel().name;
+    return `${catalog.layout('gen').classFolder(name, 'ts').path.replace(/^gen\/EAMD\.ucp\/Components\//, '')}/${name}.ts`;
   }
   names(): string[] {
     return this.walk('').sort();
@@ -198,7 +208,7 @@ describe('M1Catalog', () => {
 
   it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
     for (const name of names) {
-      const src = new NormalizedSource().init(readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8')).toString();
+      const src = new NormalizedSource().init(readFileSync(new Source().init().of(name), 'utf8')).toString();
       const gen = new NormalizedSource().init(readFileSync(`${where(name, 'ts')}/${name}.ts`, 'utf8')).toString();
       expect(gen, name).toBe(src);
     }
@@ -244,10 +254,10 @@ describe('M1Catalog', () => {
 
   it('design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN', () => {
     const specifierless = (t: string): string => t.replace(/^(import (?:type )?\{ \w+ \} from ')[^']*(';)$/gm, '$1$2');
-    const src = readFileSync(`src/${new M1Catalog().init().placedModel().sourceUnit}.ts`, 'utf8');
+    const src = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
     const ts = readFileSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`, 'utf8');
     expect(specifierless(ts)).toBe(specifierless(src));
-    expect(ts).not.toBe(src); // the imports ARE re-pointed: the placed location is not src's
+    expect(ts).toBe(src); // AC4: the repo MIRRORS the layout, so the placed copy IS its source, byte for byte (spec/mof-self.md design (a))
     const js = readFileSync(`${where('M1Catalog', 'js')}/M1Catalog.js`, 'utf8');
     expect(() => transformSync(js, { loader: 'js', format: 'esm' })).not.toThrow();
     expect(js).toMatch(/^(export )?class M1Catalog extends UcpComponent \{$/m);
@@ -338,7 +348,8 @@ describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the
     try {
       for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
       writeFileSync(`${root}/Real.ts`, '');
-      writeFileSync(`${root}/${new M1Catalog().init().placedModel().sourceUnit}.ts`, ''); // the exempt path, DERIVED
+      mkdirSync(dirname(`${root}/${M1SourceFiles.placedPath}`), { recursive: true });
+      writeFileSync(`${root}/${M1SourceFiles.placedPath}`, ''); // the exempt path, DERIVED
       expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: the ONE exemption is honoured
       for (const level of ['M1', 'M2', 'M3']) {
         writeFileSync(`${root}/MOF/${level}/${level}Machinery.ts`, ''); // the seed: a 2nd uncatalogued MOF file, at every level

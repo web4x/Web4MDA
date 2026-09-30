@@ -9,7 +9,7 @@ export class Scratch {
   init(): this {
     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${this.dir}/${f}`);
-    for (const d of ['src', 'gen', 'scripts']) cpSync(d, `${this.dir}/${d}`, { recursive: true });
+    for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${this.dir}/${d}`, { recursive: true });
     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_modules`);
     return this;
   }

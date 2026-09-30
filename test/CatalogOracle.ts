@@ -1,4 +1,4 @@
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * CatalogOracle — the GROUND TRUTH a test compares generated output against: the catalog, never a hand list

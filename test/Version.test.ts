@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { Namespace } from '../src/Namespace.js';
-import { RadicalOopGate } from '../src/RadicalOopGate.js';
-import { Version } from '../src/Version.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { Namespace } from '../Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { RadicalOopGate } from '../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Version } from '../Components/com/ceruleanCircle/Web4MDA/Version/latest/src/ts/EAM/layer2/Version.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
 
 /** The Versions a component folder holds. */
 class Versions {

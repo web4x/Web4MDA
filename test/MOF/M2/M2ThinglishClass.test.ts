@@ -3,13 +3,14 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
-import { M2ThinglishClass } from '../../../src/MOF/M2/M2ThinglishClass.js';
-import { M2ThinglishTypescriptClass } from '../../../src/MOF/M2/M2ThinglishTypescriptClass.js';
-import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
-import { RelationshipModel } from '../../../src/RelationshipModel.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2ES2020Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+import { M2ThinglishClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
+import { M2ThinglishTypescriptClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.js';
+import { M2TypescriptClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { RelationshipModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { Source } from '../../Source.js';
 
 /** The generated Thinglish of this repository, both dialects, in a scratch root. */
 class Generated {
@@ -71,12 +72,12 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived, never a hand list (gating canon)
     expect(interfaces.length).toBeGreaterThanOrEqual(7);
     for (const name of interfaces) {
-      const src = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8');
+      const src = readFileSync(new Source().init().of(name), 'utf8');
       expect(src, name).toMatch(new RegExp(`^export abstract class ${name}(<C extends Tree<any> = Tree<any>>)? extends (Interface|Tree|Unit|File)( implements [\\w<>, ]+)? \\{$`, 'm'));
       expect(src, name).not.toMatch(/^export interface/m);
     }
-    expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
-    expect(readFileSync('src/UcpComponent.ts', 'utf8')).toContain('implements Displayable, Component, Folder {');
+    expect(readFileSync(new Source().init().of('Interface'), 'utf8')).toContain('export abstract class Interface {');
+    expect(readFileSync(new Source().init().of('UcpComponent'), 'utf8')).toContain('implements Displayable, Component, Folder {');
   });
 
   it('thinglish.js: interface members throw, Interface is an empty marker, imports name the kind', async () => {

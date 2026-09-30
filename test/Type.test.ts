@@ -7,11 +7,12 @@ import { SyntaxKind, isCallExpression, isElementAccessExpression, isIdentifier, 
 import { API, SignatureKind, TypeFlags } from 'typescript/unstable/sync';
 import type { Checker, Program, Type } from 'typescript/unstable/sync';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../src/ClassModel.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { Mof } from '../src/Mof.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Mof } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from './Source.js';
 
 /** ONE type-checked program over a list of files (the TS7 checker, `typescript/unstable/sync`): opened, used, closed. */
 class CheckedProgram {
@@ -68,7 +69,7 @@ class OneEntryPoint {
   /** Every (file, method) that references `Mof.register` in `files` — deduplicated, in scan order. */
   callSites(files: string[]): Array<{ file: string; method: string }> {
     return new CheckedProgram().init().with(files, {}, (program, checker, absolute) => {
-      const mofFile = `${process.cwd()}/src/Mof.ts`;
+      const mofFile = `${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.ts`;
       const mof = program.getSourceFile(mofFile);
       if (mof === undefined) throw new Error('AC8: src/Mof.ts is not in the program — the declaration cannot be resolved');
       const name = new CheckedProgram().init().nodes(mof).map((n) => n.node).find((n) => isIdentifier(n) && n.text === 'register' && isMethodDeclaration(n.parent));
@@ -286,7 +287,7 @@ class Loaded {
     const catalog = new M1Catalog().init();
     this.classes = catalog.classes();
     for (const c of this.classes) {
-      const url = pathToFileURL(`${process.cwd()}/src/${c.sourceUnit}.ts`).href;
+      const url = pathToFileURL(`${process.cwd()}/${new Source().init().of(c.name)}`).href;
       const module = (await import(/* @vite-ignore */ url)) as Record<string, unknown>;
       this.byName.set(c.name, module[c.name]);
     }
@@ -352,7 +353,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
   });
 
   it('the accessor consults NOTHING: type() reads the attached model, and the catalog is not imported by UcpComponent', () => {
-    const source = readFileSync('src/UcpComponent.ts', 'utf8');
+    const source = readFileSync(new Source().init().of('UcpComponent'), 'utf8');
     expect(source).not.toMatch(/M1Catalog|readFileSync|import\(/);
     expect(source).toContain('get type(): ClassModel | undefined {');
     expect(source).toContain('return Mof.of(this.constructor).classModel;');
@@ -360,20 +361,20 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
 
   it('AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named', () => {
     const rule = new OneEntryPoint().init();
-    const sites = rule.callSites(new Sources().init('src').files);
+    const sites = rule.callSites(new Sources().init('Components').files);
     // DERIVED, not a denylist: every `Mof.register(...)` in the whole tree, with string literals stripped so a
     // catalogued body-string of UcpUnit.start() is not miscounted. A second init path named ANYTHING lands here.
-    expect(sites.map((site) => site.file)).toEqual(['src/UcpUnit.ts']);
+    expect(sites.map((site) => site.file)).toEqual(['Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.ts']);
     expect(sites, 'registration happens in exactly one place').toHaveLength(1);
     expect(sites.map((site) => site.method), 'and that place is start()').toEqual(['start']);
-    expect(rule.hasSingleStart('src/UcpUnit.ts'), 'the ONE static start()').toBe(true);
+    expect(rule.hasSingleStart(new Source().init().of('UcpUnit')), 'the ONE static start()').toBe(true);
   }, 8000); // measured 1.7-2.9s under full load (941-1039ms alone) as the catalog grew: budget = 2.5x max, rounded up (vitest.config budget rule)
 
   it('AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site', () => {
     const rule = new OneEntryPoint().init();
     const scratch = mkdtempSync(`${tmpdir()}/web4mda-ac8-`);
-    const src = `${process.cwd()}/src`;
-    const header = `import { Mof } from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\n`;
+    const js = (name: string): string => `${process.cwd()}/${new Source().init().of(name).replace(/\.ts$/, '.js')}`; // AC4: the source's mirrored layout path
+    const header = `import { Mof } from '${js('Mof')}';\nimport { UcpComponent } from '${js('UcpComponent')}';\n`;
     try {
       const seeds: Record<string, [string, string]> = {
         element: [header, "Mof['register'](this);"],
@@ -393,8 +394,8 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
         comma: [header, '(0, Mof.register)(this);'],
         holder: [header, 'const o = { f: Mof.register };\n    o.f(this);'],
         callback: [header, 'setTimeout(Mof.register, 0, this);'],
-        renamedImport: [`import { Mof as M } from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\n`, 'M.register(this);'],
-        namespaceImport: [`import * as NS from '${src}/Mof.js';\nimport { UcpComponent } from '${src}/UcpComponent.js';\n`, 'NS.Mof.register(this);'],
+        renamedImport: [`import { Mof as M } from '${js('Mof')}';\nimport { UcpComponent } from '${js('UcpComponent')}';\n`, 'M.register(this);'],
+        namespaceImport: [`import * as NS from '${js('Mof')}';\nimport { UcpComponent } from '${js('UcpComponent')}';\n`, 'NS.Mof.register(this);'],
       };
       const files: string[] = [];
       for (const [name, [head, body]] of Object.entries(seeds)) {
@@ -404,10 +405,10 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
       }
       const control = `${scratch}/control.ts`; // a modelled body STRING and a sibling primitive: not a reference to register
       writeFileSync(control, `${header}export class Control extends UcpComponent {\n  static quiet(): void {\n    const body = 'Mof.register(this);';\n    void body;\n    Mof.of(this);\n  }\n}\n`);
-      const sites = rule.callSites([...new Sources().init('src').files, ...files, control]);
+      const sites = rule.callSites([...new Sources().init('Components').files, ...files, control]);
       const seeded = sites.filter((site) => site.file.startsWith(scratch)).map((site) => site.method).sort();
       expect(seeded, 'each of the 19 seeds is a site, named by its METHOD').toEqual(Object.keys(seeds).map((n) => `boot${n}`).sort());
-      expect(sites.filter((site) => site.file === 'src/UcpUnit.ts')).toEqual([{ file: 'src/UcpUnit.ts', method: 'start' }]); // the real one is still seen
+      expect(sites.filter((site) => site.file === new Source().init().of('UcpUnit'))).toEqual([{ file: new Source().init().of('UcpUnit'), method: 'start' }]); // the real one is still seen
       expect(sites.some((site) => site.file === control), 'the control is not a site').toBe(false);
     } finally {
       rmSync(scratch, { recursive: true, force: true });
@@ -415,7 +416,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
   }, 120000);
 
   it('NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof)', () => {
-    const files = new Sources().init('src').files;
+    const files = new Sources().init('Components').files;
     expect(files.length).toBeGreaterThan(40);
     expect(new NoDynamicCode().init().violations(files)).toEqual([]);
   }, 120000);
@@ -502,7 +503,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     const unattached = new M1Catalog().init().attach();
     expect(loaded.components.filter((n) => unattached.includes(n)), 'a loaded component must always receive its model').toEqual([]);
     for (const name of loaded.components) {
-      const source = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8');
+      const source = readFileSync(new Source().init().of(name), 'utf8');
       expect(source.trimEnd().endsWith(`${name}.start();`), `${name}.ts must end with its process constructor (bootstrap.md rule 6)`).toBe(true);
     }
     expect(loaded.components.sort()).toEqual(loaded.modelledComponents.sort());

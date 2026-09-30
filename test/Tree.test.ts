@@ -1,19 +1,19 @@
-import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import type { ClassModel } from '../src/ClassModel.js';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { File } from '../src/File.js';
-import { Interface } from '../src/Interface.js';
-import { ItemModel } from '../src/ItemModel.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { Package } from '../src/Package.js';
-import { Tree } from '../src/Tree.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Unit } from '../src/Unit.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import type { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { File } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { Interface } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { ItemModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ItemModel.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { Tree } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from './Source.js';
 
 class LeafModel extends ItemModel {
   constructor() {
@@ -222,7 +222,7 @@ describe('spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit
   });
 
   it('CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship', () => {
-    expect(existsSync('src/Container.ts')).toBe(false);
+    expect(new Source().init().names).not.toContain('Container'); // no Container source file anywhere in the tree
     const models = new M1Catalog().init().classes();
     expect(models.length).toBeGreaterThan(40); // derived; guards only a vacuous pass
     expect(rules.containerMentions(models)).toEqual([]);

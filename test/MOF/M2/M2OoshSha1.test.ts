@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
+import { M2OoshClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
 
 /**
  * The inputs a SHA-1 implementation gets wrong: empty, every length across the 55/56/64-byte padding boundaries and

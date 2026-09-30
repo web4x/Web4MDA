@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { REQUIRED_MAJOR, candidates, lastResort, majorOf, resolve } from '../scripts/node22.mjs';
 import { Generated } from './Generated.js';
 import { Scratch } from './Scratch.js';
+import { Source } from './Source.js';
 
 type Resolve = (list: string[], probe: (c: string) => string) => string | undefined;
 const resolveNode = resolve as Resolve;
@@ -59,7 +60,7 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
     expect(pkg.scripts['start']).toContain('scripts/bootstrap.mjs');
     expect(pkg.scripts['test']).toContain('scripts/bootstrap.mjs test'); // AC19: the SAME stage-0 path, one provisioning
     const bootstrap = readFileSync('scripts/bootstrap.mjs', 'utf8');
-    expect(bootstrap).toContain('src/Web4MDA.ts');
+    expect(bootstrap).toContain(new Source().init().of('Web4MDA'));
     expect(bootstrap).not.toContain('dist/');
     expect(bootstrap).toContain("'install'"); // stage-0 provisions before handing over (AC1)
     expect(readFileSync('scripts/node22.mjs', 'utf8')).not.toMatch(/import .* from ['"]\.\.?\/.*\.ts['"]/);

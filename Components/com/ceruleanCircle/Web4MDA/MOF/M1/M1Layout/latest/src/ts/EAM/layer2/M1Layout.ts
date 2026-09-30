@@ -1,0 +1,255 @@
+import type { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { DefaultFolder } from '../../../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { FileModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
+import { Namespace } from '../../../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../../../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
+import { Web4MDA } from '../../../../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+import type { M1Catalog } from '../../../../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+
+/**
+ * M1Layout — the EAMD.ucp layout of the generated tree as OBJECTS (spec/eamd-ucp.md, increment 3). ONE class owns
+ * the layout: it builds `<root>/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/…` from Folder, Namespace,
+ * Version and the real component instances, and every generator asks it for a Folder and writes at that Folder's
+ * derived `path` (AC5) — no generator concatenates a layout string.
+ *
+ * Everything placed is DERIVED from the catalog's own data (never a hand list):
+ * - layer (rule 5): interface or model → layer3, implements View → layer5, any other class → layer2;
+ * - grouping (rule 6): a class descending from UcpComponent → its own component folder; the model it binds (the
+ *   first `typeArguments.UcpComponent` up its chain) and the interfaces only it realises → units inside it; shared
+ *   models/interfaces and every other class → the Package's own `src`. `Web4MDA` is the Package itself, so its own
+ *   class is a unit of the Package, never a component nested inside itself.
+ * - import specifiers (rule 8): the RELATIVE walk between two Folders' breadcrumbs, never concatenated.
+ */
+export class M1Layout extends UcpComponent<FileModel> {
+  /** The REAL component classes, loaded once by `load()` — explicit, never whatever happened to be imported. */
+  private static components: Map<string, new () => UcpComponent> = new Map();
+  private root: DefaultFolder | undefined = undefined;
+  private pkg: UcpComponent | undefined = undefined;
+  private latest: Version | undefined = undefined;
+  private models: Map<string, ClassModel> = new Map();
+  private owners: Map<string, string> = new Map();
+  private layers: Map<string, string> = new Map();
+  private standIn = false;
+
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [FileModel] };
+  }
+
+  /** The package this repository IS — the Package folder of the layout. */
+  get packageName(): string {
+    return 'Web4MDA';
+  }
+
+  /**
+   * Lays out the tree for every catalogued class. `rootDirectory` is where `EAMD.ucp` lives (rule 7: the caller
+   * passes the repository's `gen`, found not assumed; a test passes a scratch directory). Each component folder IS
+   * the component — a real instance of its class carrying its own name (D1: every UcpComponent has a model, so every
+   * one can). The classes must be loaded first (`await M1Layout.load(catalog)`); a missing one is a named error.
+   */
+  layOut(catalog: M1Catalog, rootDirectory = 'gen'): this {
+    this.root = new DefaultFolder().init({
+      name: rootDirectory,
+    });
+    const eamd = this.plain(this.root, 'EAMD.ucp');
+    const components = this.plain(eamd, 'Components');
+    this.plain(eamd, 'Scenarios');
+    this.pkg = new Web4MDA().init();
+    Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
+    this.latest = Version.latest(this.pkg);
+    for (const c of catalog.classes()) this.models.set(c.name, c);
+    for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
+    for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+    const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+    this.models.set(placed.name, placed);
+    this.layers.set(placed.name, this.layerOf(placed));
+    this.owners.set(placed.name, this.ownerOf(placed));
+    M1Layout.components.set(placed.name, catalog.placedClass);
+    for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
+    return this;
+  }
+
+  /**
+   * Loads the REAL class of every component the catalog derives (a class descending from UcpComponent), by its
+   * file name (file = class). Explicit and once per process: the tree never depends on incidental imports.
+   */
+  static async load(catalog: M1Catalog): Promise<void> {
+    const probe = new M1Layout().init();
+    probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
+    probe.layOut(catalog);
+    for (const c of catalog.classes()) {
+      if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
+      const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)
+      const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature
+      const ctor = module[c.name];
+      if (ctor === undefined) throw new Error(`M1Layout.load: ${specifier} does not export a class '${c.name}'`);
+      M1Layout.components.set(c.name, ctor);
+    }
+  }
+
+  /** The layer of a class, derived from its model (rule 5). */
+  layerOf(c: ClassModel): string {
+    if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';
+    if (this.realises(c.name, 'View')) return 'layer5';
+    if (this.realises(c.name, 'Process')) return 'layer4'; // the layer-4 marker (oopPO ruling a935551; first Process: BrowserFile)
+    return 'layer2';
+  }
+
+  /** The component (or the Package) whose `src` holds a class (rule 6). */
+  ownerOf(c: ClassModel): string {
+    if (c.name === this.packageName) return this.packageName;
+    if (this.isComponent(c.name)) return c.name;
+    const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
+    if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+    const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
+    if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
+    return this.packageName;
+  }
+
+  /** The Folder a class is generated into for one language directory: `<owner>/latest/src/<dir>/EAM/<layer>`. */
+  classFolder(name: string, directory: string): UcpComponent {
+    const owner = this.owners.get(name);
+    const layer = this.layers.get(name);
+    if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);
+    return this.unitFolder(this.versionOf(owner), directory, layer);
+  }
+
+  /**
+   * The Folder of a unit that is NOT a catalogued class but still belongs to the Package (the OOSH target's parsed
+   * scripts): the Package's own `latest/src/<dir>/EAM/<layer>`, the layer derived from the unit's model (rule 5).
+   */
+  packageUnitFolder(model: ClassModel, directory: string): UcpComponent {
+    return this.unitFolder(this.version, directory, this.layerOf(model));
+  }
+
+  /** A folder of the Package's own `latest` that is not a class unit (the package diagrams, the M0 sample). */
+  packageFolder(...segments: string[]): UcpComponent {
+    return this.descend(this.version, segments);
+  }
+
+  /** One structural folder per segment, each under the last — check-before-create all the way down. */
+  private descend(folder: UcpComponent, segments: string[]): UcpComponent {
+    const [first, ...rest] = segments;
+    return first === undefined ? folder : this.descend(this.plain(folder, first), rest);
+  }
+
+  /** Every Folder in the tree, root first — the layout's own inventory. */
+  folders(): UcpComponent[] {
+    return this.root === undefined ? [] : this.collect(this.root, []);
+  }
+
+  /** Root first: a Folder, then every Folder below it. */
+  private collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[] {
+    all.push(f);
+    for (const child of f.children) if (child instanceof UcpComponent) this.collect(child, all);
+    return all;
+  }
+
+  /**
+   * The import specifier from the file of class `from` to the file `file` of class `to`, both in language
+   * `directory`: the relative walk between the two Folders' BREADCRUMBS (rule 8) — `./X.js`, `../../layer3/X.js`, …
+   */
+  specifier(from: string, to: string, directory: string, file: string): string {
+    const a = this.classFolder(from, directory).breadcrumb;
+    const b = this.classFolder(to, directory).breadcrumb;
+    let common = 0;
+    while (common < a.length && common < b.length && a[common] === b[common]) common += 1;
+    const up = a.length - common;
+    const down = b.slice(common).map((f) => `${f.name}/`).join('');
+    return `${up === 0 ? './' : '../'.repeat(up)}${down}${file}`;
+  }
+
+  private get version(): Version {
+    if (this.latest === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    return this.latest;
+  }
+
+  private versionOf(owner: string): UcpComponent {
+    if (owner === this.packageName) return this.version;
+    const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);
+    if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);
+    return Version.latest(component);
+  }
+
+  private component(name: string): void {
+    const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
+    if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
+    const folder = new ctor().init({
+      name: name,
+    });
+    this.parentOf(name).add(folder);
+    Version.latest(folder);
+  }
+
+  /** `<version>/src/<dir>/EAM/<layer>` — the ONE place the unit path shape is built (spec/eamd-ucp.md layout). */
+  private unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent {
+    return this.plain(this.plain(this.plain(this.plain(version, 'src'), directory), 'EAM'), layer);
+  }
+
+  /** A plain structural folder under `parent` — check-before-create, so asking twice answers the same Folder. */
+  private plain(parent: UcpComponent, name: string): UcpComponent {
+    const existing = parent.children.find((f) => f instanceof UcpComponent && f.name === name);
+    if (existing instanceof UcpComponent) return existing;
+    const created = new DefaultFolder().init({
+      name: name,
+    });
+    parent.add(created);
+    return created;
+  }
+
+  /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder. */
+  private isComponent(name: string): boolean {
+    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent');
+  }
+
+  /**
+   * Where a component's folder hangs (plan standard 5): BESIDE the Package's Version, never inside it (Tron 2026-09-30,
+   * eamd-ucp.md rule 4) — under its NAMESPACE declared in the Package (`MOF.M3` → `Web4MDA/MOF/M3/`), or directly in
+   * the Package when the namespace is ''. Namespace.declare is check-before-create, so asking again answers the same folder.
+   */
+  private parentOf(name: string): UcpComponent {
+    const namespace = this.models.get(name)?.namespace ?? '';
+    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+  }
+
+  /** The Package folder the layout was laid out for: its Versions AND its sub-components are its children. */
+  private get owningPackage(): UcpComponent {
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    return this.pkg;
+  }
+
+  private boundModel(name: string): string {
+    for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+      const bound = c.typeArguments['UcpComponent']?.[0];
+      if (bound !== undefined) return bound;
+    }
+    return '';
+  }
+
+  /** Whether `ancestor` is on the superclass chain of `name` (walked through the catalog's own generalizations). */
+  private descends(name: string, ancestor: string): boolean {
+    const seen = new Set(['']); // typed by its element; '' is never a superclass (the loop stops on it)
+    for (let s = this.bare(this.models.get(name)?.superclass ?? ''); s !== '' && !seen.has(s); s = this.bare(this.models.get(s)?.superclass ?? '')) {
+      if (s === ancestor) return true;
+      seen.add(s);
+    }
+    return false;
+  }
+
+  private realises(name: string, iface: string): boolean {
+    for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+      if (c.interfaces.map((i) => this.bare(i)).includes(iface)) return true;
+    }
+    return false;
+  }
+
+  private bare(type: string): string {
+    return type.replace(/<.*$/, '');
+  }
+}
+
+M1Layout.start();

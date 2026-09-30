@@ -3,15 +3,16 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import type { ClassModel } from '../src/ClassModel.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { NodeShellModel } from '../src/NodeShellModel.js';
-import { Package } from '../src/Package.js';
-import { RelationshipModel } from '../src/RelationshipModel.js';
-import { TypedModel } from '../src/TypedModel.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Unit } from '../src/Unit.js';
+import type { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { NodeShellModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/NodeShellModel.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { RelationshipModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { TypedModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
+import { Source } from './Source.js';
 
 /**
  * spec/ucp.md T5.4 + plan Increment 2 (2026-09-30-tree-treenode-unit.md) — oopTester gate at ed15542.
@@ -43,7 +44,7 @@ class Derived {
     return this.models.filter((m) => !m.isAbstract && !m.isInterface && this.chain(m).includes(ancestor));
   }
   async load(m: ClassModel): Promise<new () => unknown> {
-    const url = pathToFileURL(`${process.cwd()}/src/${m.sourceUnit}.ts`).href;
+    const url = pathToFileURL(`${process.cwd()}/${new Source().init().of(m.name)}`).href;
     return ((await import(/* @vite-ignore */ url)) as Record<string, new () => unknown>)[m.name] as new () => unknown;
   }
 }
@@ -187,7 +188,7 @@ describe('T5.4 · 87a49ef re-gate · the model FIELD is a second entry path (oop
 describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester)', () => {
   it('no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call', () => {
     const code = new Code().init();
-    const files = code.files('src');
+    const files = code.files('Components');
     expect(files.length).toBeGreaterThan(50);
     const hits = files.flatMap((f) => {
       const text = readFileSync(f, 'utf8');
@@ -235,7 +236,7 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
           include: [`${dir}/*.ts`],
         }),
       );
-      const head = [`import { NodeShell } from '${root}/src/NodeShell.js';`, `import { NodeShellModel } from '${root}/src/NodeShellModel.js';`, `import { RelationshipModel } from '${root}/src/RelationshipModel.js';`].join('\n');
+      const head = [`import { NodeShell } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';`, `import { NodeShellModel } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/NodeShellModel.js';`, `import { RelationshipModel } from '${root}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';`].join('\n');
       const programs: Record<string, string> = {
         control: `${head}\nnew NodeShellModel().references.push(new RelationshipModel());\nconst r = new NodeShell().init().references[0];\nexport const t: string | undefined = r?.target;\n`,
         'push through the view': `${head}\nnew NodeShell().init().references.push(new RelationshipModel());\n`,

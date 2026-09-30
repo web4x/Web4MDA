@@ -2,24 +2,25 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { Component } from '../src/Component.js';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { Displayable } from '../src/Displayable.js';
-import { File } from '../src/File.js';
-import { FileModel } from '../src/FileModel.js';
-import { Folder } from '../src/Folder.js';
-import { Interface } from '../src/Interface.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { M2ThinglishClass } from '../src/MOF/M2/M2ThinglishClass.js';
-import { M3Class } from '../src/MOF/M3/M3Class.js';
-import { Mof } from '../src/Mof.js';
-import { Package } from '../src/Package.js';
-import { PackageModel } from '../src/PackageModel.js';
-import { UcpComponent } from '../src/UcpComponent.js';
-import { UcpUnit } from '../src/UcpUnit.js';
-import { Unit } from '../src/Unit.js';
-import { Web4MDA } from '../src/Web4MDA.js';
+import { Component } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { Displayable } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.js';
+import { File } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { FileModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';
+import { Folder } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.js';
+import { Interface } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2ThinglishClass } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
+import { M3Class } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { Mof } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.js';
+import { Package } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.js';
+import { PackageModel } from '../Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer3/PackageModel.js';
+import { UcpComponent } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.js';
+import { Web4MDA } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from './Source.js';
 
 /** The repository's strict tsc over one seeded file — the compiler's verdict, never a runtime shim. */
 class Tsc {
@@ -51,7 +52,7 @@ class Tsc {
 class SourceFiles {
   private paths: string[] = [];
   constructor() {}
-  init(root = 'src'): this {
+  init(root = 'Components'): this {
     const walk = (dir: string): void => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
         if (e.isDirectory()) walk(`${dir}/${e.name}`);
@@ -73,7 +74,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     expect([folder.name, folder.path, folder.displayName]).toEqual(['sample', 'sample', 'sample']);
     expect(folder.uuid).toMatch(/^[0-9a-f-]{36}$/);
     const tsc = new Tsc().init();
-    const imp = `import { DefaultFolder } from '${process.cwd()}/src/DefaultFolder.js';\n`;
+    const imp = `import { DefaultFolder } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';\n`;
     try {
       expect(tsc.check('exact', `${imp}new DefaultFolder().init({ name: 'a' });\n`)).toBe('GREEN');
       expect(tsc.check('unknownKey', `${imp}new DefaultFolder().init({ name: 'a', extra: 1 });\n`)).toContain("'extra' does not exist");
@@ -85,11 +86,11 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
   }, 60000);
 
   it('AC8 — the call site is user-centric (R1): the sample and every src site pass a JSON, never a constructed model; seed the two-step call → RED', () => {
-    const sample = readFileSync('src/Web4MDA.ts', 'utf8');
+    const sample = readFileSync(new Source().init().of('Web4MDA'), 'utf8');
     expect(sample).toContain('new DefaultFolder().init({');
     expect(sample).not.toContain('new FileModel()');
     const twoStep = /new \w+\(\)\.init\(\s*new \w+Model\(\)\.init\(/;
-    const files = new SourceFiles().init('src').all; // derived from disk: every src site, not a list someone remembered
+    const files = new SourceFiles().init('Components').all; // derived from disk: every src site, not a list someone remembered
     expect(files.length).toBeGreaterThanOrEqual(57);
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(twoStep);
     expect("new DefaultFolder().init(\n  new FileModel().init({ name: 'x' }),\n)").toMatch(twoStep);
@@ -100,8 +101,8 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
       .init()
       .classes()
       .filter((c) => !c.isInterface && !c.isAbstract && c.interfaces.some((i) => i === 'File' || i === 'Folder'))
-      .map((c) => `src/${c.sourceUnit}.ts`);
-    expect(leaves.sort()).toEqual(['src/DefaultFile.ts', 'src/DefaultFolder.ts']); // today's ground truth; the scan itself is derived
+      .map((c) => new Source().init().of(c.name));
+    expect(leaves.sort()).toEqual([new Source().init().of('DefaultFile'), 'Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts']); // today's ground truth; the scan itself is derived
     for (const f of leaves) {
       const src = readFileSync(f, 'utf8').replace(/\/\*\*[\s\S]*?\*\//g, '');
       expect(src, f).not.toMatch(/new \w+Model\(\)/);
@@ -113,18 +114,18 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     // (+ the protected refusal/kind members it needs) — no model boilerplate (init/defaultModel/build/toJSON) ever
     const catalog = new M1Catalog().init();
     const contract: Record<string, string[]> = {
-      'src/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'refuse'],
-      'src/DefaultFolder.ts': ['exists', 'remove', 'create', 'list', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'],
+      'Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'refuse'],
+      'Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts': ['exists', 'remove', 'create', 'list', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'],
     };
     for (const f of leaves) {
-      const methods = catalog.classes().find((c) => `src/${c.sourceUnit}.ts` === f)?.methods.map((m) => m.name) ?? [];
+      const methods = catalog.classes().find((c) => new Source().init().of(c.name) === f)?.methods.map((m) => m.name) ?? [];
       expect(methods.filter((m) => ['init', 'defaultModel', 'build', 'toJSON'].includes(m)), f).toEqual([]);
       expect(methods, f).toEqual(contract[f]);
     }
   });
 
   it('AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member', () => {
-    for (const f of new M1Catalog().init().classes().map((c) => `src/${c.sourceUnit}.ts`)) {
+    for (const f of new M1Catalog().init().classes().map((c) => new Source().init().of(c.name))) {
       const src = readFileSync(f, 'utf8');
       for (const getter of src.matchAll(/static (?:override )?get (implements|typeArguments)\(\)[^{]*\{([\s\S]*?)\n  \}/g)) expect(getter[2], `${f} ${getter[1]}`).not.toContain('super.');
     }

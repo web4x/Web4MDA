@@ -27,4 +27,4 @@ if (!existsSync(new URL('node_modules', root))) {
   // AC19(d): the warm path says so — an OBSERVABLE no-reinstall signal, not an inference from timing.
   console.log(`Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.`);
 }
-process.exit(run('npx', ['tsx', 'src/Web4MDA.ts', ...process.argv.slice(2)]));
+process.exit(run('npx', ['tsx', 'Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', ...process.argv.slice(2)]));

@@ -1,0 +1,280 @@
+import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+import { M1Class } from '../../../../../../../M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.js';
+import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
+import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.js';
+
+/**
+ * M2 — the ES2020 class concept: a metaclass whose instances are M1 classes rendered as
+ * plain ECMAScript (no types, no visibility keywords, no `abstract`).
+ * An instance of M3Class.
+ */
+export class M2ES2020Class extends UcpComponent<ClassModel> {
+  private layout: M1Layout | undefined = undefined;
+
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  get language(): string {
+    return this.model.language ?? '';
+  }
+
+  /** The file extension of M1 classes in this language. */
+  get extension(): string {
+    return 'js';
+  }
+
+  /** The extension of ONE class's file; the language's extension unless a dialect distinguishes kinds. */
+  extensionOf(_c: ClassModel): string {
+    return this.extension;
+  }
+
+  /** The directory the language generates into (`gen/<directory>/`); the extension unless a dialect says otherwise. */
+  get directory(): string {
+    return this.extension;
+  }
+
+  /** Renders INTO a layout (spec/eamd-ucp.md rule 8): import specifiers then walk the layout's Folders. */
+  within(layout: M1Layout): this {
+    this.layout = layout;
+    return this;
+  }
+
+  /** The file an import of `i` points at, in this language's naming — the runtime module of the declaring class. */
+  importFileOf(i: ImportModel): string {
+    return `${i.declaredBy}.js`;
+  }
+
+  /**
+   * The import specifier of `i` from class `c`: DERIVED, never stored (rule 8). Inside a layout it is the relative
+   * walk between the two classes' Folders; without one it is the sibling form of the flat `src/`.
+   */
+  specifier(c: ClassModel, i: ImportModel): string {
+    const file = this.importFileOf(i);
+    return this.layout === undefined ? `./${file}` : this.layout.specifier(c.name, i.declaredBy, this.directory, file);
+  }
+
+  /** Creates an M1 class (an instance of this metaclass) from its model. */
+  create(classModel: ClassModel): M1Class {
+    const m1 = new ClassModel().init({
+      ...classModel.toJSON(),
+      level: 'M1',
+      language: this.language,
+    });
+    return new M1Class().init(m1, this);
+  }
+
+  /** Creates the classes that currently exist at M1 in this repository. */
+  createExisting(catalog: M1Catalog): M1Class[] {
+    return catalog.classes().map((c) => this.create(c));
+  }
+
+  /**
+   * Files derived from an M1 class beyond its source (e.g. an SVG rendering), written under `root`.
+   * Plain code languages derive nothing.
+   */
+  async derived(_m1: M1Class, _layout: M1Layout): Promise<string[]> {
+    return [];
+  }
+
+  /** Renders an M1 class model as source in this metaclass's language. */
+  sourceOf(c: ClassModel): string {
+    const lines = this.importLines(c);
+    if (lines.length > 0) lines.push('');
+    lines.push(...this.typeAliasLines(c));
+    lines.push(this.classHeader(c));
+    for (const a of c.attributes) lines.push(this.attributeLine(a));
+    if (!c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipFieldLines(this.end(r)));
+    lines.push(...this.constructorLines(c));
+    if (c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
+    for (const m of c.methods.filter((m) => this.renders(m))) {
+      lines.push('');
+      lines.push(...this.methodLines(m, c));
+    }
+    lines.push('}');
+    if (c.isEntry) {
+      lines.push('');
+      lines.push(`${c.name}.start();`);
+    }
+    return lines.join('\n') + '\n';
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      name: 'M2ES2020Class',
+      level: 'M2',
+      language: 'ES2020',
+      namespace: '',
+    };
+  }
+
+  protected importLines(c: ClassModel): string[] {
+    return c.imports.filter((i) => !i.isTypeOnly).map((i) => this.importLine(i, c));
+  }
+
+  /** `import { X } from '<specifier>';` — the specifier is derived (rule 8); a dialect only renames the file. */
+  importLine(i: ImportModel, c: ClassModel): string {
+    return `import { ${i.name} } from '${this.specifier(c, i)}';`;
+  }
+
+  /** The containment ENDS of a class — the relationships that are members (parent, children); hierarchy relationships are not. */
+  protected ends(c: ClassModel): RelationshipModel[] {
+    return c.relationships.filter((r) => r.kind === 'contains' || r.kind === 'containedBy');
+  }
+
+  /** The ends rendered as MEMBERS: an end the class implements through its OWN accessor (a leaf's `get children()`) is that accessor. */
+  protected fieldEnds(c: ClassModel): RelationshipModel[] {
+    return this.ends(c).filter((r) => !c.methods.some((m) => m.name === r.name));
+  }
+
+  /** The M2 relationship end an M1 relationship is an instance of: a collection when it is to many. */
+  protected end(r: RelationshipModel): M2AbstractRelationship {
+    return r.multiplicity.endsWith('n') ? new M2AbstractCollection().init(r) : new M2AbstractRelationship().init(r);
+  }
+
+  /** A relationship end in a CLASS: a field beside the attributes (`parent = undefined;`, `children = [];`). */
+  protected relationshipFieldLines(end: M2AbstractRelationship): string[] {
+    return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`];
+  }
+
+  /** A relationship end in an INTERFACE: abstract — nothing survives the build, so ES2020 renders nothing. */
+  protected relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[] {
+    return [];
+  }
+
+  /** ES2020 has no types: a class's type aliases are erased, nothing is rendered. The TypeScript family overrides this. */
+  protected typeAliasLines(_c: ClassModel): string[] {
+    return [];
+  }
+
+  /** ES2020 has no abstract members: they do not survive the build, so they are not rendered. */
+  protected renders(m: MethodModel): boolean {
+    return !m.isAbstract;
+  }
+
+  /**
+   * `static get implements() { return [A, B]; }` — Thinglish convention 3, rendered by the whole JS family.
+   * DECLARATIVE (Tron, model-json R4): a class returns ONLY what it adds and never inspects its super; the
+   * framework (`Mof.of`) walks the chain and unions. `override` when a superclass declares too (TypeScript only).
+   */
+  protected implementsLines(c: ClassModel): string[] {
+    if (c.interfaces.length === 0) return [];
+    const own = c.interfaces.map((i) => this.bare(i)).join(', ');
+    return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [${own}];`, '  }'];
+  }
+
+  /** ES2020 has no `override`; TypeScript renders it when the getter overrides an inherited one. */
+  protected overrideKeyword(_c: ClassModel): string {
+    return '';
+  }
+
+  protected implementsReturnType(): string {
+    return '';
+  }
+
+  protected classHeader(c: ClassModel): string {
+    return `export class ${c.name}${c.superclass === '' ? '' : ` extends ${this.bare(c.superclass)}`} {`;
+  }
+
+  /** `Container<Unit>` → `Container`: a template binding has no runtime form here; Thinglish declares it (typeArguments). */
+  protected bare(type: string): string {
+    return type.replace(/<.*>$/, '');
+  }
+
+  /**
+   * Thinglish convention 5, rendered by the whole JS family: a template declares `static get typeParameters()`,
+   * a class that binds one declares `static get typeArguments()` — DECLARATIVE: only its own bindings; the
+   * framework merges the chain (a later binding of the same template wins).
+   */
+  protected templateLines(c: ClassModel): string[] {
+    const lines = [];
+    if (c.typeParameters.length > 0 && !c.methods.some((m) => m.name === 'typeParameters')) {
+      // a class that declares its OWN typeParameters getter (an override the superclass spelling cannot reveal) is not synthesized
+      const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` → `M`
+      const genericSuper = c.superclass.includes('<'); // only a generic superclass declares typeParameters already
+      lines.push('', `  static ${genericSuper ? this.overrideKeyword(c) : ''}get typeParameters()${this.typeParametersReturnType()} {`, `    return [${bare.map((t) => `'${t}'`).join(', ')}];`, '  }');
+    }
+    const names = c.typeParameters.map((t) => t.split(' ')[0] ?? t);
+    const bindings = Object.entries(c.typeArguments).filter(([, args]) => !args.every((a) => names.includes(a))); // a FORWARD (`extends UcpUnit<M>`) is not a value binding
+    if (bindings.length > 0) {
+      const record = bindings.map(([template, args]) => `${template}: [${args.join(', ')}]`).join(', ');
+      lines.push('', `  static ${this.overrideKeyword(c)}get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${record} };`, '  }');
+    }
+    return lines;
+  }
+
+  protected typeParametersReturnType(): string {
+    return '';
+  }
+
+  protected typeArgumentsReturnType(): string {
+    return '';
+  }
+
+  protected attributeLine(a: AttributeModel): string {
+    return `  ${new M2ES2020Attribute().init(a).toSource()}`;
+  }
+
+  protected constructorLines(c: ClassModel): string[] {
+    const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
+    return [...ctor, ...this.implementsLines(c), ...this.templateLines(c)];
+  }
+
+  protected methodLines(m: MethodModel, _c: ClassModel): string[] {
+    const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${this.overrideText(m)}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;
+    const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
+    return [`  ${prefix}${m.name}${this.methodTypeParametersText(m)}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${this.bodyLine(l)}`), '  }'];
+  }
+
+  /** A body line in this language: ES2020 has no type assertions — `expr as Type` is `expr` (TypeScript keeps the line). */
+  protected bodyLine(line: string): string {
+    return line.replace(/ as [A-Za-z_][\w<>[\]|, .]*?(?=[;),]|$)/g, '');
+  }
+
+  protected parameterText(p: ParameterModel): string {
+    return `${p.isRest ? '...' : ''}${p.name}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;
+  }
+
+  protected returnTypeText(_m: MethodModel): string {
+    return '';
+  }
+
+  /** ES2020 has no visibility keywords; a language that has them overrides this. */
+  protected visibilityText(_m: MethodModel): string {
+    return '';
+  }
+
+  /** ES2020 has no `override`; a language that has it overrides this. */
+  protected overrideText(_m: MethodModel): string {
+    return '';
+  }
+
+  /** `name(params): ret` — the signature a method shows in a declaration. */
+  protected signature(m: MethodModel): string {
+    const params = m.parameters.map((p) => this.parameterText(p)).join(', ');
+    return `${m.isGetter ? 'get ' : ''}${m.name}${this.methodTypeParametersText(m)}(${params})${this.returnTypeText(m)}`;
+  }
+
+  /** A generic method's type parameters (`<M extends Model>`): type-only, so ES2020 renders nothing — no runtime getter. */
+  protected methodTypeParametersText(_m: MethodModel): string {
+    return '';
+  }
+}
+
+M2ES2020Class.start();

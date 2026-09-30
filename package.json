@@ -5,8 +5,8 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "main": "dist/Web4MDA.js",
-  "types": "dist/Web4MDA.d.ts",
+  "main": "dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js",
+  "types": "dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.d.ts",
   "engines": {
     "node": ">=22.12.0"
   },

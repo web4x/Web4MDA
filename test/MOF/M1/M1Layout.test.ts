@@ -2,15 +2,16 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { Interface } from '../../../src/Interface.js';
-import { Model } from '../../../src/Model.js';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M1Layout } from '../../../src/MOF/M1/M1Layout.js';
-import { UcpComponent } from '../../../src/UcpComponent.js';
-import { UcpUnit } from '../../../src/UcpUnit.js';
-import { View } from '../../../src/View.js';
-import { Process } from '../../../src/Process.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { Interface } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.js';
+import { Model } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Layout } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+import { UcpComponent } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { View } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/View.js';
+import { Process } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Process.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Source } from '../../Source.js';
 
 type Ctor = (abstract new () => object) & { implements?: Array<typeof Interface>; typeArguments?: Record<string, Array<abstract new () => object>> };
 
@@ -25,8 +26,8 @@ class LayoutOracle {
   private declared: Map<string, { unit: string; namespace: string; isAbstract: boolean }> = new Map();
   async init(classes: Array<{ name: string; sourceUnit: string; namespace: string; isAbstract: boolean }>): Promise<this> {
     for (const c of classes) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, Ctor | undefined>)[c.name];
-      if (ctor === undefined) throw new Error(`LayoutOracle: src/${c.sourceUnit}.ts exports no ${c.name}`);
+      const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, Ctor | undefined>)[c.name];
+      if (ctor === undefined) throw new Error(`LayoutOracle: ${new Source().init().of(c.name)} exports no ${c.name}`);
       this.ctors.set(c.name, ctor);
       this.declared.set(c.name, { unit: c.sourceUnit, namespace: c.namespace, isAbstract: c.isAbstract }); // DECLARED data, not layout logic
     }
@@ -139,7 +140,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const modelless: string[] = [];
     let concrete = 0;
     for (const c of classes.filter((m) => !m.isAbstract)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
+      const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, (new () => UcpComponent) | undefined>)[c.name];
       if (ctor === undefined || !(ctor.prototype instanceof UcpComponent)) continue;
       concrete += 1;
       const probe = `${c.name}Probe`; // DISTINCT from the class name: `name` falls back to constructor.name, so the own name proves nothing (oopTester F1)
@@ -209,7 +210,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
 
   it('AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file)', () => {
     const flat = /(['`])gen\/(ts|js|thinglish|puml|svg|mmd|oosh|sample)\b|\$\{root\}\/(ts|js|thinglish|puml|svg|mmd|oosh|sample)\b|\$\{root\}\/\$\{language/;
-    const src = new Tree().init('src').files.filter((f) => f.endsWith('.ts'));
+    const src = new Tree().init('Components').files.filter((f) => f.endsWith('.ts'));
     expect(src.length).toBeGreaterThan(40);
     expect(src.filter((f) => flat.test(readFileSync(f, 'utf8')))).toEqual([]);
     expect(flat.test('mkdirSync(`${root}/puml`)')).toBe(true); // failable: the pre-inc-3 writer shape is SEEN

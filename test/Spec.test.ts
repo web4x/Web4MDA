@@ -151,7 +151,7 @@ class StatusTable {
         else if (e.name.endsWith('.ts')) index.set(e.name.slice(0, -3), [...(index.get(e.name.slice(0, -3)) ?? []), p]);
       }
     };
-    walk('src');
+    walk('Components');
     this.classIndex = index;
     return index;
   }
@@ -173,7 +173,7 @@ class StatusTable {
       const label = row.what.replace(/\*/g, '').slice(0, 40);
       const tokens = [...row.state.matchAll(/`([^`]+)`/g)].map((m) => m[1] ?? '');
       const tests = tokens.filter((t) => /^test\/.+\.test\.ts$/.test(t));
-      const paths = tokens.filter((t) => /^(src|gen|spec)\//.test(t) && !tests.includes(t));
+      const paths = tokens.filter((t) => /^(src|Components|gen|spec)\//.test(t) && !tests.includes(t)); // AC4: Components/ is the source tree
       const names = tokens.filter((t) => /^[A-Z][A-Za-z0-9]*$/.test(t));
       if (/^\*\*built and gated/.test(row.state)) {
         checked++;
@@ -192,7 +192,7 @@ class StatusTable {
         checked++;
         // per row STATE: a specified row's spec must exist, but its ARTIFACT (class name or src/**.ts path) must be ABSENT
         const specs = paths.filter((p) => p.startsWith('spec/'));
-        const artifactPaths = paths.filter((p) => /^src\/.+\.ts$/.test(p));
+        const artifactPaths = paths.filter((p) => /^(src|Components)\/.+\.ts$/.test(p)); // AC4: the source tree is Components/ (a legacy src/ citation is still checked)
         if (specs.length === 0) violations.push(`[${label}] specified row cites no spec`);
         for (const p of specs) if (!existsSync(p)) violations.push(`[${label}] cited spec missing: ${p}`);
         if (names.length === 0 && artifactPaths.length === 0) violations.push(`[${label}] specified row names no artifact`);
@@ -228,8 +228,8 @@ describe('ARM4 — the README State table is derivable from disk (built = class 
     expect(r.violations).toEqual([]);
   });
   it('ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified)', () => {
-    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/OoshUnit.ts` yet |'));
-    expect(r.violations).toContain('[x] artifact path src/OoshUnit.ts EXISTS but the row says specified only');
+    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts` yet |'));
+    expect(r.violations).toContain('[x] artifact path Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts EXISTS but the row says specified only');
   });
   it('ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated)', () => {
     const r = new StatusTable().init().check(table('| x | **built and gated** — `OoshUnit`; gate `test/MOF/M1/M1Graph.test.ts` |'));

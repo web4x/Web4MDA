@@ -1,10 +1,10 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../../src/ClassModel.js';
-import { M1Catalog } from '../../src/MOF/M1/M1Catalog.js';
-import type { M1Layout } from '../../src/MOF/M1/M1Layout.js';
-import { UcpComponent } from '../../src/UcpComponent.js';
-import { Version } from '../../src/Version.js';
+import { ClassModel } from '../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import type { M1Layout } from '../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+import { UcpComponent } from '../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../../Components/com/ceruleanCircle/Web4MDA/Version/latest/src/ts/EAM/layer2/Version.js';
 
 /**
  * spec/mof-self.md AC5 + rule 5 — MOF in the layout. Every MOF component sits at

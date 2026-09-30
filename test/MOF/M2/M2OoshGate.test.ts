@@ -2,10 +2,10 @@ import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../../../src/ClassModel.js';
-import { MethodModel } from '../../../src/MethodModel.js';
-import { ParameterModel } from '../../../src/ParameterModel.js';
-import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
+import { ClassModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { MethodModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ParameterModel.js';
+import { M2OoshClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
 import { Generated } from '../../Generated.js';
 
 /**

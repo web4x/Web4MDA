@@ -2,11 +2,12 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'n
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
-import { DefaultFile } from '../src/DefaultFile.js';
-import { DefaultFolder } from '../src/DefaultFolder.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { NodeJSFile } from '../src/NodeJSFile.js';
-import { NodeJSFolder } from '../src/NodeJSFolder.js';
+import { DefaultFile } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { NodeJSFile } from '../Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from '../Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { Source } from './Source.js';
 
 /** The code of a source text with strings and comments consumed (per line, left to right) — what a scan may judge. */
 class Code {
@@ -137,7 +138,7 @@ describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = th
 
   it('NO SYNC FALLBACK, NO STATIC fs IMPORT in NodeJSFile/NodeJSFolder — fs/promises by dynamic import only (+ seed -> RED)', () => {
     const rule = new SyncFallback().init();
-    for (const f of ['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']) {
+    for (const f of [new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']) {
       const text = readFileSync(f, 'utf8');
       expect(rule.in(text), f).toEqual([]);
       expect(text, f).toMatch(/await import\('node:fs\/promises'\)/);
@@ -243,7 +244,7 @@ class FsImports {
       .split('\n')
       .flatMap((raw, i) => (/\bimport\s*\(\s*''\s*\)|\bfrom\s*''/.test(code.of(raw)) && /['"`](node:)?fs(\/promises)?['"`]/.test(raw) ? [`${file}:${i + 1}`] : []));
   }
-  sources(root = 'src'): string[] {
+  sources(root = 'Components'): string[] {
     return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : []));
   }
 }
@@ -254,7 +255,7 @@ describe('spec/component-model.md AC2 (inc 2) — every file I/O routes through 
     const files = rule.sources();
     expect(files.length).toBeGreaterThan(60); // derived; guards only a vacuous pass
     const importers = [...new Set(files.flatMap((f) => rule.in(f)).map((site) => site.replace(/:\d+$/, '')))].sort();
-    expect(importers).toEqual(['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']); // the two, by exact path — no pattern exemption
+    expect(importers).toEqual([new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']); // the two, by exact path — no pattern exemption
   });
 
   it('is failable: a raw dynamic import, a static import and a bare fs import are SEEN; a modelled body string and a comment are not (seed -> RED)', () => {

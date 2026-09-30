@@ -2,13 +2,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../src/ClassModel.js';
-import { FileModel } from '../src/FileModel.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { M2ThinglishTypescriptClass } from '../src/MOF/M2/M2ThinglishTypescriptClass.js';
-import { Model } from '../src/Model.js';
-import { RelationshipModel } from '../src/RelationshipModel.js';
-import { Web4MDAModel } from '../src/Web4MDAModel.js';
+import { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { FileModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2ThinglishTypescriptClass } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.js';
+import { Model } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { RelationshipModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { Web4MDAModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Web4MDAModel.js';
 import { Generated } from './Generated.js';
 
 /** Runs the repository's strict tsc over one seeded file; answers the compiler's verdict, never a runtime shim. */
@@ -45,7 +45,7 @@ class Tsc {
   }
 }
 
-const importModel = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\n`;
+const importModel = `import { FileModel } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';\n`;
 
 describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO)', () => {
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
@@ -130,7 +130,7 @@ describe('spec/model-json.md · re-gate FAILABILITY arms (oopTester)', () => {
   it('AC1 is failable (independent tsc): MUTATING an XModel (add an attribute) makes the OLD literal RED; the updated literal GREEN', () => {
     const tsc = new Tsc().init();
     try {
-      const decl = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\nclass MimeModel extends FileModel {\n  mime = '';\n}\n`;
+      const decl = `import { FileModel } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.js';\nclass MimeModel extends FileModel {\n  mime = '';\n}\n`;
       const oldLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '' });\n`;
       expect(tsc.check('mutatedOld', oldLiteral)).not.toBe('GREEN'); // old literal misses 'mime' -> RED
       const newLiteral = `${decl}new MimeModel().init({ uuid: 'u', name: 'a', displayName: '', icon: '', badge: '', description: '', mime: 'text/md' });\n`;

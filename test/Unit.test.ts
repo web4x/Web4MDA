@@ -1,11 +1,12 @@
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import { Model } from '../src/Model.js';
-import { NodeShell } from '../src/NodeShell.js';
-import { RelationshipModel } from '../src/RelationshipModel.js';
-import { TypedModel } from '../src/TypedModel.js';
-import { UcpUnit } from '../src/UcpUnit.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Model } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.js';
+import { NodeShell } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.js';
+import { RelationshipModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { TypedModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.js';
+import { UcpUnit } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Source } from './Source.js';
 
 /** One tracked reference (spec/ucp.md T5.4): FROM `source` TO the unit `target` — a RelationshipModel, kind `references` unless seeded. */
 class Reference {
@@ -74,7 +75,7 @@ class UnitClasses {
     const catalog = new M1Catalog().init();
     const out = [];
     for (const c of [...catalog.classes(), catalog.placedModel()].filter((m) => !m.isAbstract && !m.isInterface)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+      const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, unknown>)[c.name];
       if (typeof ctor === 'function' && ctor.prototype instanceof UcpUnit) out.push(ctor as new () => UcpUnit & { init(json?: object): UcpUnit });
     }
     return out;
@@ -169,7 +170,7 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
     const catalog = new M1Catalog().init();
     const checked: string[] = [];
     for (const c of catalog.classes().filter((m) => !m.isAbstract && !m.isInterface)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+      const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, unknown>)[c.name];
       if (typeof ctor !== 'function' || !(ctor.prototype instanceof TypedModel)) continue;
       const model = new (ctor as new () => TypedModel)();
       expect(model.references, c.name).toEqual([]);

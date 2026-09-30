@@ -1,6 +1,6 @@
-import { ClassModel } from '../src/ClassModel.js';
-import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
-import type { M1Layout } from '../src/MOF/M1/M1Layout.js';
+import { ClassModel } from '../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import type { M1Layout } from '../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 
 /**
  * Generated — where a generated file IS, answered by the EAMD.ucp layout (spec/eamd-ucp.md AC5), never by a pinned

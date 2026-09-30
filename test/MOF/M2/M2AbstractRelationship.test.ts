@@ -1,17 +1,18 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../../../src/ClassModel.js';
-import { RelationshipModel } from '../../../src/RelationshipModel.js';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M2AbstractCollection } from '../../../src/MOF/M2/M2AbstractCollection.js';
-import { M2AbstractRelationship } from '../../../src/MOF/M2/M2AbstractRelationship.js';
-import { M2ES2020Class } from '../../../src/MOF/M2/M2ES2020Class.js';
-import { M2MermaidClass } from '../../../src/MOF/M2/M2MermaidClass.js';
-import { M2PlantUmlClass } from '../../../src/MOF/M2/M2PlantUmlClass.js';
-import { M2ThinglishClass } from '../../../src/MOF/M2/M2ThinglishClass.js';
-import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
-import { M3Relationship } from '../../../src/MOF/M3/M3Relationship.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { ClassModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.js';
+import { RelationshipModel } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2AbstractCollection } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.js';
+import { M2AbstractRelationship } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
+import { M2ES2020Class } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+import { M2MermaidClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.js';
+import { M2PlantUmlClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.js';
+import { M2ThinglishClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
+import { M2TypescriptClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { M3Relationship } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Source } from '../../Source.js';
 
 /** The two ends of the fundamental tree (Tron): a parent 0..1, a children collection 0..n. */
 class TreeEnds {
@@ -73,7 +74,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect([parent.toSource(), children.toSource()]).toEqual(['parent: Tree 0..1', 'children: Tree 0..n']);
   });
 
-  it('src/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Container retired — reproduced from the model', () => {
+  it('Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Container retired — reproduced from the model', () => {
     const catalog = new M1Catalog().init();
     const tree = catalog.treeClass();
     expect(tree.isInterface).toBe(true);
@@ -92,8 +93,8 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect(ts.create(tree).toSource()).toContain('export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {');
     expect(ts.create(tree).toSource()).toContain('  abstract get parent(): Tree | undefined;');
     expect(ts.create(tree).toSource()).toContain('  abstract get children(): readonly C[];');
-    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get parent(): Tree | undefined;');
-    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get children(): readonly C[];');
+    expect(readFileSync(new Source().init().of('Tree'), 'utf8')).toContain('  abstract get parent(): Tree | undefined;');
+    expect(readFileSync(new Source().init().of('Tree'), 'utf8')).toContain('  abstract get children(): readonly C[];');
   });
 
   it('every language renders a relationship end its own way; the same two ends, five renderings', () => {

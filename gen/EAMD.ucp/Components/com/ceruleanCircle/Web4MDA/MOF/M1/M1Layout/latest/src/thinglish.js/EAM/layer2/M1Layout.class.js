@@ -13,6 +13,7 @@ export class M1Layout extends UcpComponent {
   models = new Map();
   owners = new Map();
   layers = new Map();
+  standIn = false;
   constructor() {
     super();
   }
@@ -49,13 +50,14 @@ export class M1Layout extends UcpComponent {
 
   static async load(catalog) {
     const probe = new M1Layout().init();
-    for (const c of catalog.classes()) probe.models.set(c.name, c);
+    probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
+    probe.layOut(catalog);
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
-      const specifier = `../../${c.sourceUnit}.js`; // computed but RELATIVE BY TYPE (`../../${string}.js`): resolved by the runtime (tsx / vitest), never rewritten at build time
+      const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}`; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)
       const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature
       const ctor = module[c.name];
-      if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.sourceUnit}.ts does not export a class '${c.name}'`);
+      if (ctor === undefined) throw new Error(`M1Layout.load: ${specifier} does not export a class '${c.name}'`);
       M1Layout.components.set(c.name, ctor);
     }
   }
@@ -130,7 +132,7 @@ export class M1Layout extends UcpComponent {
   }
 
   component(name) {
-    const ctor = M1Layout.components.get(name);
+    const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
     if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
     const folder = new ctor().init({
       name: name,

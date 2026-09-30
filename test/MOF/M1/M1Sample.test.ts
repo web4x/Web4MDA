@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { DefaultFile } from '../../../src/DefaultFile.js';
-import { File } from '../../../src/File.js';
-import { DefaultFolder } from '../../../src/DefaultFolder.js';
-import { Folder } from '../../../src/Folder.js';
-import { M1Sample } from '../../../src/MOF/M1/M1Sample.js';
-import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
-import { Web4MDA } from '../../../src/Web4MDA.js';
+import { DefaultFile } from '../../../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { File } from '../../../Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { DefaultFolder } from '../../../Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { Folder } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.js';
+import { M1Sample } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.js';
+import { PlantUmlServer } from '../../../Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Web4MDA } from '../../../Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js';
 import { Generated } from '../../Generated.js';
 
 describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units', () => {

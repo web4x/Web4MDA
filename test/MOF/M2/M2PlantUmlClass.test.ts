@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
-import { M2PlantUmlClass } from '../../../src/MOF/M2/M2PlantUmlClass.js';
-import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+import { M1Catalog } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2PlantUmlClass } from '../../../Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.js';
+import { RadicalOopGate } from '../../../Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { CatalogOracle } from '../../CatalogOracle.js';
 
 describe('M2PlantUmlClass', () => {

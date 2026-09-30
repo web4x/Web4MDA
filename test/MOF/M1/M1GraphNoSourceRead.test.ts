@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
+import { Source } from '../../Source.js';
 
 /**
  * spec/mof-self.md AC4 — "MOF diagrams are generated from the MODEL, never from source" — proved BEHAVIOURALLY
@@ -29,8 +30,8 @@ class RenderReads {
       import { syncBuiltinESMExports } from 'node:module';
       import { pathToFileURL } from 'node:url';
       const root = process.argv[1];
-      const { M1Graph } = await import(pathToFileURL(root + '/src/MOF/M1/M1Graph.ts').href);
-      const { M1Catalog } = await import(pathToFileURL(root + '/src/MOF/M1/M1Catalog.ts').href);
+      const { M1Graph } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts').href);
+      const { M1Catalog } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts').href);
       const reads = [];
       const trap = (name) => function (...args) { reads.push(name + ' ' + String(args[0])); throw new Error('source read during render: ' + name); };
       const sync = ['readFileSync', 'readFile', 'readdirSync', 'readdir', 'openSync', 'open', 'createReadStream', 'readSync', 'read',
@@ -81,14 +82,14 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
 
   it('is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED)', () => {
     const seeds: Record<string, string> = {
-      'fs.readFileSync': "fs.readFileSync('src/MOF/M1/M1Graph.ts', 'utf8')",
-      "fs['read' + 'FileSync']": "fs['read' + 'FileSync']('src/MOF/M1/M1Graph.ts', 'utf8')",
-      'fs.promises.readFile': "await fs.promises.readFile('src/MOF/M1/M1Graph.ts', 'utf8')",
-      "import('node:fs')": "(await import('node:fs')).readFileSync('src/MOF/M1/M1Graph.ts', 'utf8')",
-      "import('node:fs/promises')": "await (await import('node:fs/promises')).readFile('src/MOF/M1/M1Graph.ts', 'utf8')",
-      'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readFileSync('src/MOF/M1/M1Graph.ts', 'utf8')",
-      'fs.createReadStream': "fs.createReadStream('src/MOF/M1/M1Graph.ts')",
-      'fs.readdirSync': "fs.readdirSync('src/MOF')",
+      'fs.readFileSync': "fs.readFileSync('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'utf8')",
+      "fs['read' + 'FileSync']": "fs['read' + 'FileSync']('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'utf8')",
+      'fs.promises.readFile': "await fs.promises.readFile('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'utf8')",
+      "import('node:fs')": "(await import('node:fs')).readFileSync('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'utf8')",
+      "import('node:fs/promises')": "await (await import('node:fs/promises')).readFile('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'utf8')",
+      'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readFileSync('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'utf8')",
+      'fs.createReadStream': "fs.createReadStream('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts')",
+      'fs.readdirSync': "fs.readdirSync('Components/com/ceruleanCircle/Web4MDA/MOF')",
     };
     const labels = [...Object.keys(seeds), 'control'];
     const result = new RenderReads().init(process.cwd()).run([...Object.values(seeds), 'void (6 * 7)']);
@@ -114,7 +115,7 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
   const copy = (mutate: (root: string) => void): Record<string, string> => {
     const root = mkdtempSync(`${tmpdir()}/web4mda-render-`);
     try {
-      cpSync('src', `${root}/src`, { recursive: true });
+      cpSync('Components', `${root}/Components`, { recursive: true });
       mutate(root);
       const result = new RenderReads().init(root).run();
       expect(result.error).toBe('');
@@ -128,11 +129,11 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
   it('invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical', () => {
     const before = copy(() => undefined);
     const after = copy((root) => {
-      const file = `${root}/src/MOF/M3/M3Class.ts`;
+      const file = `${root}/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.ts`;
       const text = readFileSync(file, 'utf8');
       expect(text).toMatch(/^export class M3Class /m);
       writeFileSync(file, text.replace(/^export class M3Class /m, 'export class M3Class /* source-only edit */ ') + '\n// source-only tail\n');
-      writeFileSync(`${root}/src/MOF/M3/M3SourceOnly.ts`, 'export class M3SourceOnly {\n  constructor() {}\n}\n');
+      writeFileSync(`${root}/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3SourceOnly.ts`, 'export class M3SourceOnly {\n  constructor() {}\n}\n');
     });
     expect(after).toEqual(before);
   }, 12000); // budget: 2.5x the max measured under full load (4579 ms, 3 runs) - two child renders + a copy of src/
@@ -140,7 +141,7 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
   it('differential: a MODEL change moves the render — the invariance probe is live, not blind', () => {
     const before = copy(() => undefined);
     const after = copy((root) => {
-      const file = `${root}/src/MOF/M1/M1Catalog.ts`;
+      const file = `${root}/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts`;
       const text = readFileSync(file, 'utf8');
       expect(text).toContain("target: 'M3Element'");
       writeFileSync(file, text.replace("target: 'M3Element'", "target: 'M3Method'"));

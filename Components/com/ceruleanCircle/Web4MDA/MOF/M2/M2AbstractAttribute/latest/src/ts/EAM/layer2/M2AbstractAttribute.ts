@@ -1,0 +1,32 @@
+import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { M3Attribute } from '../../../../../../../M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
+
+/**
+ * M2 — an attribute, language-independent (the PIM of an attribute): uuid, name, type, visibility,
+ * initializer, override. The per-language attribute classes extend THIS and render it in their syntax.
+ * An instance of M3Attribute.
+ */
+export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [AttributeModel] };
+  }
+
+  get attribute(): AttributeModel {
+    return this.model instanceof AttributeModel ? this.model : new AttributeModel();
+  }
+
+  /** The attribute as a language-independent fact: `name[: type][ = initializer]`. */
+  toSource(): string {
+    const a = this.attribute;
+    return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
+  }
+
+}
+
+M2AbstractAttribute.start();
