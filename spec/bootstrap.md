@@ -1,5 +1,8 @@
 # Bootstrap — ONE entry point, npm units under management, and the type() reflection
 
+> **`gen/` RETIRED 2026-09-30 at `8bbf43c` (spec 12 inc 6, Tron ruling (a), oopPO):** every generated target now lives in its component at <Owner>/latest/src/<language> (ts, js, thinglish.ts, thinglish.js, puml, svg, mmd, oosh, sample); `gen/EAMD.ucp` is deleted. Read every `gen/` reference below as that component-home path; references kept as history, normative lines marked in place.
+
+
 **Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 8+9 plan (2026-09-24)](plans/2026-09-24-spec08-09-bootstrap-once.md) · [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md)
 
 *Spec 8 — Tron, 2026-09-23/24. **Owned by oopPO** (Tron: "no user should ever know more than npm start about a project"). Extends [radical-oop.md](radical-oop.md) §1/§2/§4, [mof.md](mof.md) §6/§6a, [model-json.md](model-json.md) R5 and [thinglish.md](thinglish.md) convention 8 — it does not restate them. The ONCE loader is [once.md](once.md) (Spec 9).*
@@ -67,7 +70,7 @@ Also still held, unchanged by this spec: the one-store (`mof.md` endgame iii), s
 
 ## Acceptance criteria (oopTester gates each, every one failable)
 
-- **AC1 — cold start works.** On a tree with **no `node_modules`**, bare `npm start` provisions its own units, produces every `gen/` target, and exits 0; seed a missing dependency → **RED**. It must run on a real tree in a child process; the `node_modules`-symlink fixture must **not** be used to fake it.
+- **AC1 — cold start works.** On a tree with **no `node_modules`**, bare `npm start` provisions its own units, produces every `gen/` target **[`gen/` RETIRED at 8bbf43c — this criterion now reads on the component-home paths <Owner>/latest/src/<language>]**, and exits 0; seed a missing dependency → **RED**. It must run on a real tree in a child process; the `node_modules`-symlink fixture must **not** be used to fake it.
 - **AC2 — ~~one verb~~ two verbs (AMENDED 2026-09-28).** `package.json` declares ~~exactly one script~~ **exactly the two scripts `start` and `test`, both GENERATED from model fields (a `testCommand` beside `startCommand` — a script that is not a model field is a hand-edit AC5 must catch); seed a third script → RED; seed a removed `test` → RED**. Note the gate's *role*: since `scripts` is not a model field and the model carries one `startCommand` (rule 5), a second script is **unrepresentable**, so AC2 is the **proof** of a structural property, not the barrier holding it up.
 - **AC19 — cold TEST works, as seamless as cold start (NEW 2026-09-28, Tron).** On a tree with **no `node_modules`**, bare `npm test` provisions its own units through the SAME path as `npm start` (one provisioning method, not a second copy) and runs the whole suite. Four arms, all through the REAL `npm test` in a child process (never an in-process call):
   - (a) **cold + green:** no `node_modules` → `npm test` exits **0** and the suite actually RAN (the runner's own test count is > 0 — an exit 0 with zero tests is a vacuous pass, not green);

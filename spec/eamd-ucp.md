@@ -1,5 +1,8 @@
 # EAMD.ucp — the repository layout (Namespaces · UcpComponent folders · Version folders)
 
+> **`gen/` RETIRED 2026-09-30 at `8bbf43c` (spec 12 inc 6, Tron ruling (a), oopPO):** every generated target now lives in its component at <Owner>/latest/src/<language> (ts, js, thinglish.ts, thinglish.js, puml, svg, mmd, oosh, sample); `gen/EAMD.ucp` is deleted. Read every `gen/` reference below as that component-home path; references kept as history, normative lines marked in place.
+
+
 **Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md) · [Tree/File/Unit plan (2026-09-30)](plans/2026-09-30-tree-treenode-unit.md)
 
 *Spec 10 — the spec [bootstrap.md](bootstrap.md) deferred on 2026-09-24 ("Namespaces · UcpComponentFolders · VersionFolders · Unit storage … to big for one plan"). Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
@@ -75,7 +78,7 @@ gen/EAMD.ucp/
 - **AC4 — Version.** `Version.latest(component)` is idempotent: however often it is called, the component holds exactly one `latest`; every component in the GENERATED tree has exactly one (increment 3 calls it). A semver tag stays one segment.
 - **AC5 — the tree is the only writer's address.** Every generated file is written to its Folder's derived `path`. No generator concatenates `gen/<lang>` or any other layout string. **Honest mechanism (corrected 2026-09-29 on oopTester's gate):** AC5 is a hand-listed REGEX of known writer shapes, not a derived scan — a novel writer shape (`[root,'ts'].join('/')`) passes it. The AUTHORITATIVE gate for this hazard is **AC7**, which runs the real pipeline and asserts `gen/` holds only `EAMD.ucp` — scanning the hazard, not the actors.
 - **AC6 — layout conformance.** The set of generated file locations equals the set derived from rules 4–6 for every catalogued class. The expectation is derived, never hand-listed. Report CHECKED/SKIPPED/TOTAL.
-- **AC7 — replaced, not doubled.** After `npm start` no flat `gen/{ts,js,thinglish.ts,thinglish.js,puml,svg,mmd,oosh,sample}` remains. The committed `gen/` equals pipeline output. `src/X.ts` still equals the generated TypeScript at its layout path **modulo import specifiers** — both sides normalised to the imported NAME, because `src/` is flat and the layout is not (rule 8). Normalising must not hide a broken path, so a separate arm proves **every generated import resolves to an existing layout file** and the generated layout JS **executes** (seed a wrong specifier → RED).
+- **AC7 — replaced, not doubled.** After `npm start` no flat `gen/{ **[`gen/` RETIRED at 8bbf43c — this criterion now reads on the component-home paths <Owner>/latest/src/<language>]**ts,js,thinglish.ts,thinglish.js,puml,svg,mmd,oosh,sample}` remains. The committed `gen/` equals pipeline output. `src/X.ts` still equals the generated TypeScript at its layout path **modulo import specifiers** — both sides normalised to the imported NAME, because `src/` is flat and the layout is not (rule 8). Normalising must not hide a broken path, so a separate arm proves **every generated import resolves to an existing layout file** and the generated layout JS **executes** (seed a wrong specifier → RED).
 - **AC8 — nothing else broke.** Full suite green on an isolated clone. Cold `npm test` still green ([bootstrap.md](bootstrap.md) AC19).
 
 ## Increments (ranked by oopPO; one at a time)

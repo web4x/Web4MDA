@@ -1,5 +1,8 @@
 # OOSH-MDA — OOSH as a Web4MDA generation target
 
+> **`gen/` RETIRED 2026-09-30 at `8bbf43c` (spec 12 inc 6, Tron ruling (a), oopPO):** every generated target now lives in its component at <Owner>/latest/src/<language> (ts, js, thinglish.ts, thinglish.js, puml, svg, mmd, oosh, sample); `gen/EAMD.ucp` is deleted. Read every `gen/` reference below as that component-home path; references kept as history, normative lines marked in place.
+
+
 *Spec 6 — Tron, 2026-09-15: "create a oosh MDA spec. especially research about c2 conventions for parameters and methods. ALSO RESEARCH ABOUT NOUNS AS OBJECTS and verbs as methods. also research about this and the result system on return." + "you need to understand init and config as model."*
 
 OOSH (Object-Oriented Shell) is a pseudo-OOP Bash framework: a **script file IS a class**, its functions are `scriptname.method()`, `scriptname.start()` is the constructor, and discovery is Tab-completion of the object's own self-description. This spec defines **OOSH as a Web4MDA generation TARGET** — a new M2 language, `M2OoshClass`, beside `M2TypescriptClass` / `M2ES2020Class` / `M2ThinglishClass` / `M2ThinglishTypescriptClass` / `M2PlantUmlClass` / `M2MermaidClass`. The **model is the source of truth; the OOSH script is generated from it.** It also names the OOSH **model layer** (`config` + `init`) so the same M1 model round-trips to Bash.
@@ -142,7 +145,7 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 **IMPLEMENTED** (`461ef51`, every arm proven failable — seed a real drop/perturbation → RED):
 
 *Real-oosh fidelity — `Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts` (visible `ctx.skip` when `/root/oosh` is absent; physics limit):*
-1. **reproduce-consistency:** committed `gen/oosh/*` == freshly regenerated (closes the e822a9f drop).
+1. **reproduce-consistency:** committed `gen/oosh/*` == freshly regenerated **[`gen/` RETIRED at 8bbf43c — this criterion now reads on the component-home paths <Owner>/latest/src/<language>]** (closes the e822a9f drop).
 2. **c2-discovery:** real-oosh `c2.get.functions` lists the generated `odocker` object.verbs (≥ 30 public verbs).
 3. **create.result under real oosh:** a generated greeter, sourced under `$OOSH_DIR/this`, returns via the REAL `create.result` (no shim).
 4. **import-uuid determinism on the prod surface:** `imp.uuid === memberUuid(classUuid, imp.name)` across every unit with imports (real + the greeter as a non-hollow guard).

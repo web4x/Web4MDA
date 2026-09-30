@@ -1,5 +1,8 @@
 # Web4MDA — Specification Index
 
+> **`gen/` RETIRED 2026-09-30 at `8bbf43c` (spec 12 inc 6, Tron ruling (a), oopPO):** every generated target now lives in its component at <Owner>/latest/src/<language> (ts, js, thinglish.ts, thinglish.js, puml, svg, mmd, oosh, sample); `gen/EAMD.ucp` is deleted. Read every `gen/` reference below as that component-home path; references kept as history, normative lines marked in place.
+
+
 Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every class owns its data *and* its behaviour, and the scenario unit is the model's only representation in transport. These specs are the binding rules for every line of code in this repository.
 
 | # | Spec | What it binds |

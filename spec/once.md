@@ -1,5 +1,8 @@
 # ONCE — the loader, and the OS Web4MDA starts
 
+> **`gen/` RETIRED 2026-09-30 at `8bbf43c` (spec 12 inc 6, Tron ruling (a), oopPO):** every generated target now lives in its component at <Owner>/latest/src/<language> (ts, js, thinglish.ts, thinglish.js, puml, svg, mmd, oosh, sample); `gen/EAMD.ucp` is deleted. Read every `gen/` reference below as that component-home path; references kept as history, normative lines marked in place.
+
+
 **Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 8+9 plan (2026-09-24)](plans/2026-09-24-spec08-09-bootstrap-once.md) · [spec 10 plan (2026-09-29)](plans/2026-09-29-spec10-eamd-ucp.md)
 
 *Spec 9 — Tron, 2026-09-24. **Owned by oopPO** (Tron: "a loader named ONCE, which is itself a UcpComponent and will be the OS that Web4MDA starts"). Depends on [bootstrap.md](bootstrap.md) (Spec 8) rules 6–8: the `static start()` contract, the `type()` reflection, and root-relative paths.*
@@ -31,7 +34,7 @@ Web4MDA's `gen/js` is a different world: **ESM, named exports, relative sibling 
 
 ## Acceptance criteria (oopTester gates each, every one failable)
 
-- **AC10 — bytes, not paths.** ONCE loads a `gen/` component from a **byte source**; seed a path-import shortcut → **RED**. The gate must distinguish the two (a test that passes when the loader is silently re-written to `import()` is blind and is itself a defect).
+- **AC10 — bytes, not paths.** ONCE loads a `gen/` component from a **byte source** **[`gen/` RETIRED at 8bbf43c — this criterion now reads on the component-home paths <Owner>/latest/src/<language>]**; seed a path-import shortcut → **RED**. The gate must distinguish the two (a test that passes when the loader is silently re-written to `import()` is blind and is itself a defect).
 - **AC11 — registered, and started exactly once.** Every class ONCE loads is reachable from the registry by name, and its `static start()` was invoked **once**; seed a missing registration → **RED**; seed a double start → **RED**.
 - **AC12 — ONCE is catalogued.** ONCE appears in the catalog like every other `src/` class and answers `type()`; seed its removal from the catalog → **RED**.
 - **AC13 — 4.3.0 is untouched.** Nothing in Web4MDA reads or writes anything under `/var/dev/EAMD.ucp`; seed such an access → **RED**.
