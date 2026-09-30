@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -11,7 +11,7 @@ class BudgetRun {
   init(): this {
     const dir = mkdtempSync(`${tmpdir()}/w4mda-budget-`);
     const out = `${dir}/results.json`;
-    spawnSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', '--config', 'Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts', '--reporter=json', `--outputFile=${out}`], { stdio: 'pipe' });
+    Child.spawnSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', '--config', 'Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts', '--reporter=json', `--outputFile=${out}`], { stdio: 'pipe' });
     const json = JSON.parse(readFileSync(out, 'utf8')) as { testResults: Array<{ assertionResults: Array<{ title: string; status: string; failureMessages: string[] }> }> };
     this.results = json.testResults.flatMap((f) => f.assertionResults.map((a) => ({ title: a.title, status: a.status, message: a.failureMessages.join(' ') })));
     rmSync(dir, { recursive: true, force: true });

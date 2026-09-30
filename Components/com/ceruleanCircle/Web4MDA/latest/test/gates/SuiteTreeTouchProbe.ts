@@ -1,4 +1,4 @@
-import { execFileSync, spawn } from 'node:child_process';
+import { Child } from '../Child.js';
 import { cpSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { cpus, loadavg, tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -30,7 +30,7 @@ export class SuiteTreeTouchProbe {
     const clone = new ScratchClone().init(this.origin);
     const root = clone.create('suite-tree-touch');
     try {
-      const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter((f) => f !== '');
+      const tracked = Child.execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter((f) => f !== '');
       const snapshot = (): Map<string, string> =>
         new Map(
           tracked.map((f) => {
@@ -51,7 +51,7 @@ export class SuiteTreeTouchProbe {
         const before = snapshot();
         let text = '';
         const exit = await new Promise<number>((resolve) => {
-          const child = spawn('npx', ['vitest', 'run', '--reporter=json', `--outputFile=${out}`], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
+          const child = Child.spawn('npx', ['vitest', 'run', '--reporter=json', `--outputFile=${out}`], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
           child.stdout.on('data', (c: Buffer) => (text += String(c)));
           child.stderr.on('data', (c: Buffer) => (text += String(c)));
           child.on('exit', (code) => resolve(code ?? -1));

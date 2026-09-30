@@ -1,4 +1,4 @@
-import { execSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -16,7 +16,7 @@ import { Generated } from './Generated.js';
 const OOSH_DIR = process.env['OOSH_DIR'] ?? ''; // no machine-specific default (oopPO: /root/oosh is WODA-only, /Users/donges/oosh on Mac)
 const NAMES = ['odocker', 'oo'];
 const bash = (script: string): string =>
-  execSync(script, { shell: '/bin/bash', encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  Child.execSync(script, { shell: '/bin/bash', encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const c2Functions = (file: string): string =>
   bash(
     `export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=$(mktemp -d); ` +

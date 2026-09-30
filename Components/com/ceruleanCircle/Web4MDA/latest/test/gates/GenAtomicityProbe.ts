@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { Child } from '../Child.js';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ScratchClone } from './ScratchClone.js';
@@ -49,7 +49,7 @@ export class GenAtomicityProbe {
         setImmediate(poll);
       };
       const exit = await new Promise<number>((resolve) => {
-        const child = spawn('npm', ['start'], { cwd: root, stdio: 'ignore', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
+        const child = Child.spawn('npm', ['start'], { cwd: root, stdio: 'ignore', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
         child.on('exit', (code) => {
           done = true;
           resolve(code ?? -1);

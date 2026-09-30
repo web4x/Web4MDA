@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -22,7 +22,7 @@ describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
     for (const f of ['tsconfig.json', 'package-lock.json']) if (existsSync(f)) cpSync(f, `${dir}/${f}`);
     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true });
     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY — node_modules ABSENT, never symlinked (real cold shape)
-    const r = spawnSync('npm', ['start'], { cwd: dir, encoding: 'utf8', stdio: 'pipe', timeout: 300000 });
+    const r = Child.spawnSync('npm', ['start'], { cwd: dir, encoding: 'utf8', stdio: 'pipe', timeout: 300000 });
     expect(r.status, `npm start exit (stderr: ${(r.stderr ?? '').slice(-300)})`).toBe(0); // child status, never shell $? after a pipe
     expect(readFileSync(`${dir}/package.json`, 'utf8'), 'the seed must regenerate the FULL manifest').toBe(full);
     rmSync(dir, { recursive: true, force: true });

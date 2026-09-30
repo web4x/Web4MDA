@@ -27,18 +27,19 @@ export class TestFolder {
   get pins(): Record<string, string> {
     return {
       'CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
+      'Child.ts': 'ad76fd9a5f8f5d3237f22781496ff74671c32ed84c2c0885009d113f0602d300',
       'Generated.ts': '489e2f976533c43d40db3e79cfd9dd3c6eb58ee01e62e7665d287ac7607725c6',
       'LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
       'Scratch.ts': 'b5bb7fc1b9124af51a6b16e50e9fa85dd91957398ffb450186352c3f8c79c01c',
       'Source.ts': '6a8f6b26e606748feb6a5e6b56f6614e5b0f94611accd308e93d667e72e5e9a4',
-      'TestFolder.ts': '35f5d3e1fdd703808dcffea21ffac7cd4d94b80eb1f2a69c2e443d2ee3ac5d1e',
-      'TrackedTree.ts': '2b59cffa22594be76d2460baa85bdb5df9e39456f11db7d29c803c9d4f68ce9b',
+      'TestFolder.ts': '78584ede2bbf622b35f673f9928eaf17ba5c66b2a677c469adf8ecfecf03a967',
+      'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'fixtures/budget/Slow.fixture.ts': '63eeb9084b1997c94f653e98ef1167b4c8356e2c783148b3f7c3c74e52aa4959',
       'fixtures/budget/vitest.budget.config.ts': 'e4deb6cebbd62c563d2db2db12fe91b029157df0f5aadf884ee9b2bf0ab4da86',
       'fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
-      'gates/GenAtomicityProbe.ts': '9a3c27b353e172ff2ead7e6660cfc750dd8f79ff987ea8380227d1d99afbc1ea',
-      'gates/ScratchClone.ts': '838eb79b1336663530c2f0035dcfcb3fd033f42d331855485c9ed2832120e90a',
-      'gates/SuiteTreeTouchProbe.ts': '066fcdca694a928d6696126efa9fb2e3442f559c32777311e7a2ee63faf251f2',
+      'gates/GenAtomicityProbe.ts': '3b84ffa2739bc22faf781556494af984b5c0a726bb4726ab2ff08b931cae9434',
+      'gates/ScratchClone.ts': '7b26cff1c1e9cdd68393ac73569e0c8ac1641db110dd20a90b55672a1e5a8a6b',
+      'gates/SuiteTreeTouchProbe.ts': 'bc914328a8d9a7d29a0861beb7beb78375bc8277bd08f2bc5a799086b93f1c84',
     };
   }
 

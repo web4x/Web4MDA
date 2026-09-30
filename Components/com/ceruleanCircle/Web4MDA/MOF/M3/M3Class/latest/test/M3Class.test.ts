@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from '../../../../../latest/test/Child.js';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
 import { tmpdir } from 'node:os';
@@ -150,7 +150,7 @@ describe('M3Class', () => {
 
   it('AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class', async () => {
     const scan = new Factories().init('Components');
-    const onDisk = execFileSync('find', ['Components', '-name', '*.ts', '!', '-name', '*.test.ts', '!', '-path', '*/latest/test/*'], { encoding: 'utf8' })
+    const onDisk = Child.execFileSync('find', ['Components', '-name', '*.ts', '!', '-name', '*.test.ts', '!', '-path', '*/latest/test/*'], { encoding: 'utf8' })
       .split('\n')
       .filter((f) => f !== '')
       .sort();

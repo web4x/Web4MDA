@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -357,7 +357,7 @@ class PlacementRun {
       const sanctionedLoads = loads.slice(window).filter((l) => isSourceLoad(l) && isSanctionedModuleLoad(l)).length;
       port1.close();
       console.log(JSON.stringify({ placed, sourceReads, sourceLoads, sanctionedLoads, other, seeded, error }));`;
-    const r = spawnSync(
+    const r = Child.spawnSync(
       process.execPath,
       ['--import', pathToFileURL(`${root}/node_modules/tsx/dist/loader.mjs`).href, '--input-type=module', '-e', probe, root, opts.genRoot ?? 'gen', JSON.stringify(opts.seeds ?? []), JSON.stringify(opts.renamespace ?? [])],
       { encoding: 'utf8', cwd: opts.cwd ?? root },

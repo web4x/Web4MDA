@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -182,7 +182,7 @@ describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc s
       for (const [label, code] of Object.entries(programs)) {
         writeFileSync(`${dir}/probe.ts`, code);
         try {
-          execFileSync(`${root}/node_modules/.bin/tsc`, ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
+          Child.execFileSync(`${root}/node_modules/.bin/tsc`, ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
           result[label] = true;
         } catch {
           result[label] = false;

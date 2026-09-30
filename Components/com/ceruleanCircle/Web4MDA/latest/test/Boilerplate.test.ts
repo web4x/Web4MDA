@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -35,7 +35,7 @@ class Tsc {
   check(name: string, source: string): string {
     writeFileSync(`${this.dir}/${name}.ts`, source);
     try {
-      execFileSync('node_modules/.bin/tsc', ['-p', `${this.dir}/tsconfig.json`], { stdio: 'pipe' });
+      Child.execFileSync('node_modules/.bin/tsc', ['-p', `${this.dir}/tsconfig.json`], { stdio: 'pipe' });
       return 'GREEN';
     } catch (e) {
       return String((e as { stdout: Buffer }).stdout);

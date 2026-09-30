@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -46,7 +46,7 @@ class PlainNodeMof {
       console.log(JSON.stringify({ files: files.map((f) => f.split('/').pop().replace(/\\.js$/, '')), ok, fail }));`;
     // RUNTIME BACKSTOP (oopPO, AC8 round 3): string-to-code THROWS on the executed surface whatever the spelling — the
     // static NO-DYNAMIC-CODE gate is an allowlist over src; this flag closes what any static proof leaves open here.
-    const r = spawnSync(process.execPath, ['--disallow-code-generation-from-strings', '--input-type=module', '-e', probe, this.root, JSON.stringify(names), JSON.stringify(abstracts)], { encoding: 'utf8' });
+    const r = Child.spawnSync(process.execPath, ['--disallow-code-generation-from-strings', '--input-type=module', '-e', probe, this.root, JSON.stringify(names), JSON.stringify(abstracts)], { encoding: 'utf8' });
     const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
     if (line === '') throw new Error(`plain-node probe produced no result: ${r.stderr}`);
     return JSON.parse(line) as { files: string[]; ok: string[]; fail: string[] };

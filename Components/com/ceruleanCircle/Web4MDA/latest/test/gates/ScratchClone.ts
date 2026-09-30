@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from '../Child.js';
 import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
@@ -22,7 +22,7 @@ export class ScratchClone {
   /** Clones HEAD of the origin, links its node_modules; returns the clone's root. */
   create(label: string): string {
     this.dir = mkdtempSync(`${tmpdir()}/web4mda-${label}-`);
-    execFileSync('git', ['clone', '--quiet', '--local', '--no-hardlinks', this.origin, this.dir], { stdio: 'pipe' });
+    Child.execFileSync('git', ['clone', '--quiet', '--local', '--no-hardlinks', this.origin, this.dir], { stdio: 'pipe' });
     symlinkSync(`${this.origin}/node_modules`, `${this.dir}/node_modules`);
     return this.dir;
   }
@@ -33,7 +33,7 @@ export class ScratchClone {
 
   /** The clone's HEAD sha — the provenance of every number a gate reports from it. */
   get sha(): string {
-    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: this.dir, encoding: 'utf8' }).trim();
+    return Child.execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: this.dir, encoding: 'utf8' }).trim();
   }
 
   drop(): void {

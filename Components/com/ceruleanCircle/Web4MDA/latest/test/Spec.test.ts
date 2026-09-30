@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -64,7 +64,7 @@ class Docs {
   /** The tracked tree (git ls-files) as files + every ancestor directory: a citation RESOLVES iff it names either. */
   trackedPaths(): Set<string> {
     const paths = new Set<string>();
-    for (const f of execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean)) {
+    for (const f of Child.execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean)) {
       paths.add(f);
       const parts = f.split('/');
       for (let i = 1; i < parts.length; i++) paths.add(parts.slice(0, i).join('/'));

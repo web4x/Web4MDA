@@ -1,4 +1,5 @@
-import { spawn, type ChildProcess } from 'node:child_process';
+import { Child } from '../../../latest/test/Child.js';
+import type { ChildProcess } from '../../../latest/test/Child.js';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -55,7 +56,7 @@ class ServerProcess {
         'console.log(JSON.stringify({ port: server.port, address: server.address }));\n' +
         "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",
     );
-    const child = spawn(`${process.cwd()}/node_modules/.bin/tsx`, [script], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] });
+    const child = Child.spawn(`${process.cwd()}/node_modules/.bin/tsx`, [script], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] });
     this.child = child;
     const line = await new Promise<string>((resolve, reject) => {
       let out = '';

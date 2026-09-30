@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -246,7 +246,7 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
       for (const [label, code] of Object.entries(programs)) {
         writeFileSync(`${dir}/probe.ts`, code);
         try {
-          execFileSync(`${root}/node_modules/.bin/tsc`, ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
+          Child.execFileSync(`${root}/node_modules/.bin/tsc`, ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
           result[label] = true;
         } catch {
           result[label] = false;

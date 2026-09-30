@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JS, deliberately: the launcher must run on ANY node, so it is not TypeScript
@@ -19,11 +19,11 @@ class Shell {
     return this;
   }
   get node(): string {
-    return spawnSync('node', ['--version'], { env: { ...process.env, PATH: this.path }, encoding: 'utf8' }).stdout.trim();
+    return Child.spawnSync('node', ['--version'], { env: { ...process.env, PATH: this.path }, encoding: 'utf8' }).stdout.trim();
   }
   /** `npm run <script>` in `cwd` — a SCRATCH copy for any script that writes (AC2b b: no test rewrites the committed tree). */
   run(script: string, cwd: string): { status: number; out: string } {
-    const r = spawnSync('npm', ['run', script], { cwd, env: { ...process.env, PATH: this.path }, encoding: 'utf8' });
+    const r = Child.spawnSync('npm', ['run', script], { cwd, env: { ...process.env, PATH: this.path }, encoding: 'utf8' });
     return { status: r.status ?? -1, out: `${r.stdout}\n${r.stderr}` };
   }
 }
@@ -109,7 +109,7 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
   });
 
   it('is failable: with the resolution seeded to find nothing, the launcher prints the last resort and exits 1 (proven on the current node)', () => {
-    const r = spawnSync('node', ['--input-type=module', '-e', `import { resolve, lastResort } from '${process.cwd()}/scripts/node22.mjs'; const n = resolve(['/nonexistent/node'], () => ''); if (n === undefined) { for (const l of lastResort('16.11.0')) console.error(l); process.exit(1); }`], { encoding: 'utf8' });
+    const r = Child.spawnSync('node', ['--input-type=module', '-e', `import { resolve, lastResort } from '${process.cwd()}/scripts/node22.mjs'; const n = resolve(['/nonexistent/node'], () => ''); if (n === undefined) { for (const l of lastResort('16.11.0')) console.error(l); process.exit(1); }`], { encoding: 'utf8' });
     expect(r.status).toBe(1);
     expect(r.stderr).toContain('found none on this box');
   });

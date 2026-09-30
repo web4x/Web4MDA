@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -25,7 +25,7 @@ class Pipeline {
    * package.json (spec/mof.md §6, amended by bootstrap.md).
    */
   run(): string[] {
-    const out = execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
+    const out = Child.execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
     return out.split('\n').filter((l) => l.startsWith('gen/')).sort();
   }
   /** Every file under gen/, relative, sorted. */
@@ -73,8 +73,8 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
     const svgReachable = await new PlantUmlServer().init().isReachable();
-    const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
-    const clean = execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
+    const committed = Child.execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
+    const clean = Child.execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
     expect(clean, 'the working gen/ must BE the committed gen/ for the comparison below to mean "committed"').toBe('');
     const scratch = new Scratch().init();
     try {
@@ -86,7 +86,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
       expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
       const notCommitted = printed.filter((f) => !committed.includes(f));
       expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
-      const drift = spawnSync('git', ['diff', '--no-index', '--stat', '--', 'gen', `${scratch.root}/gen`], { encoding: 'utf8' });
+      const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', 'gen', `${scratch.root}/gen`], { encoding: 'utf8' });
       expect(drift.stdout, 'the real pipeline produced a gen/ that differs from the committed one — commit the regenerate, or the model and gen/ drifted').toBe('');
       expect(drift.status).toBe(0);
       expect(printed.length).toBeGreaterThan(200);
@@ -96,7 +96,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)', () => {
-    const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+    const committed = Child.execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
     const scratch = new Scratch().init();
     try {
       scratch.edit('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed

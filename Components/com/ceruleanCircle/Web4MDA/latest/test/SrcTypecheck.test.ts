@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { relative } from 'node:path';
@@ -18,7 +18,7 @@ class TypeCheck {
 
   init(tsconfig: string): this {
     try {
-      this.output = execFileSync('node_modules/.bin/tsc', ['--noEmit', '--listFiles', '-p', tsconfig], { encoding: 'utf8', stdio: 'pipe' });
+      this.output = Child.execFileSync('node_modules/.bin/tsc', ['--noEmit', '--listFiles', '-p', tsconfig], { encoding: 'utf8', stdio: 'pipe' });
       this.exitStatus = 0;
     } catch (e) {
       const failed = e as { status?: number | null; stdout?: string };

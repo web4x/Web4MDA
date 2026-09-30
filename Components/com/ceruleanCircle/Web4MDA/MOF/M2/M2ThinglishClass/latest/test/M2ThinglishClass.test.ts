@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from '../../../../../latest/test/Child.js';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
@@ -148,7 +148,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
         include: [`${gen.dir}/thinglish.ts/**/*.ts`],
       }),
     );
-    expect(() => execFileSync('node_modules/.bin/tsc', ['-p', `${gen.dir}/tsconfig.json`], { stdio: 'pipe' })).not.toThrow();
+    expect(() => Child.execFileSync('node_modules/.bin/tsc', ['-p', `${gen.dir}/tsconfig.json`], { stdio: 'pipe' })).not.toThrow();
   });
 
   it('convention 5 — templates: typeParameters on the template (Tree<C>), typeArguments on the binder (Package), in both dialects, at runtime', async () => {
@@ -216,7 +216,7 @@ describe('thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects 
     writeFileSync(`${dir}/Bad.class.ts`, 'export class Bad {\n  value: NoSuchType = 1;\n}\n');
     let threw = false;
     try {
-      execFileSync('node_modules/.bin/tsc', ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
+      Child.execFileSync('node_modules/.bin/tsc', ['-p', `${dir}/tsconfig.json`], { stdio: 'pipe' });
     } catch {
       threw = true;
     }

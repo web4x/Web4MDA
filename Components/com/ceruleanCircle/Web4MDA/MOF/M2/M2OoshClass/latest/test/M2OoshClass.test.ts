@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from '../../../../../latest/test/Child.js';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -118,7 +118,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
       writeFileSync(path, script);
       // minimal RESULT-system shim (create.result per spec §3), then source + call the object.verb
       const harness = `create.result() { RETURN_VALUE="$1"; RESULT="$2"; }; source "${path}"; greeter.hello Tron; echo "$RESULT"`;
-      const out = execFileSync('bash', ['-c', harness], { encoding: 'utf8' }).trim();
+      const out = Child.execFileSync('bash', ['-c', harness], { encoding: 'utf8' }).trim();
       expect(out).toBe('hi Tron');
     } finally {
       rmSync(dir, { recursive: true, force: true });

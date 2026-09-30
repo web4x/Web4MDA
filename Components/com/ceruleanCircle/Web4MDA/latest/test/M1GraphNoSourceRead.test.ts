@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -66,10 +66,7 @@ class RenderReads {
         error = String(e && e.message).split('\\n')[0];
       }
       console.log(JSON.stringify({ seeded, reads, sizes, hashes, error }));`;
-    // TSX_DISABLE_CACHE: a temp-copy child's transpile cache is keyed by its throwaway path — never reusable, only pollution
-    // (measured 2026-09-30: /tmp/tsx-0 held 389,608 entries; tsx's background expireDiskCache sweep of it stalled the child's
-    // first awaited I/O — M1Catalog.load — by ~1.5 s per render child; with the cache off both trees measure ~2.4 s).
-    const r = spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', probe, this.root, JSON.stringify(seeds)], { encoding: 'utf8', env: { ...process.env, TSX_DISABLE_CACHE: '1' } });
+    const r = Child.spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', probe, this.root, JSON.stringify(seeds)], { encoding: 'utf8' }); // Child: TSX_DISABLE_CACHE=1
     const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
     if (line === '') throw new Error(`render probe produced no result: ${r.stderr}`);
     return JSON.parse(line) as { seeded: Array<{ reads: string[]; error: string }>; reads: string[]; sizes: Record<string, number>; hashes: Record<string, string>; error: string };

@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { statSync } from 'node:fs';
 
 /**
@@ -19,7 +19,7 @@ export class TrackedTree {
 
   /** Every tracked file, relative to the root (from git itself — derived, never a list). */
   get files(): string[] {
-    return execFileSync('git', ['ls-files', '-z'], { cwd: this.root }).toString().split('\0').filter((f) => f !== '');
+    return Child.execFileSync('git', ['ls-files', '-z'], { cwd: this.root }).toString().split('\0').filter((f) => f !== '');
   }
 
   /** `inode:mtimeNs`, or `absent`. */
@@ -44,7 +44,7 @@ export class TrackedTree {
 
   /** `git status --porcelain`, read WHOLE — the SECOND net (spec/bootstrap.md AC19c): it misses identical rewrites, not changes. */
   get porcelain(): string {
-    return execFileSync('git', ['status', '--porcelain'], { cwd: this.root }).toString();
+    return Child.execFileSync('git', ['status', '--porcelain'], { cwd: this.root }).toString();
   }
 
   /** vitest globalSetup: snapshot now; the returned teardown THROWS (the run goes RED) naming every touched file. */

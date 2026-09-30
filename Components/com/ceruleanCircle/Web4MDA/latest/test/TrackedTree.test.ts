@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { Child } from './Child.js';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
@@ -8,7 +8,7 @@ describe('TrackedTree — the AC2b (b) probe: a rewrite of a tracked file is SEE
   it('is failable: a content-IDENTICAL rewrite is invisible to git status yet caught by inode/mtime (seed -> RED)', async () => {
     const repo = mkdtempSync(`${tmpdir()}/web4mda-tracked-`);
     try {
-      const git = (...args: string[]): string => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args]).toString();
+      const git = (...args: string[]): string => Child.execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args]).toString();
       git('init', '-q');
       writeFileSync(`${repo}/package.json`, '{}\n');
       writeFileSync(`${repo}/gen.txt`, 'generated\n');
