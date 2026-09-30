@@ -16,5 +16,5 @@ export abstract class Unit extends Interface {
    * The places this unit is referenced FROM (spec/ucp.md T5.4): relationships of kind `references`, TRACKED in the
    * unit's model. A read-only view — properties only: no store, no `ln` linking, no sync (T5.2/3/5 HELD).
    */
-  abstract get references(): readonly RelationshipModel[];
+  abstract get references(): readonly Readonly<RelationshipModel>[];
 }

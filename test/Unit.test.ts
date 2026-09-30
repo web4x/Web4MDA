@@ -7,16 +7,16 @@ import { RelationshipModel } from '../src/RelationshipModel.js';
 import { TypedModel } from '../src/TypedModel.js';
 import { UcpUnit } from '../src/UcpUnit.js';
 
-/** One tracked reference (spec/ucp.md T5.4): FROM `source` TO the unit `target` — a RelationshipModel of kind `references`. */
+/** One tracked reference (spec/ucp.md T5.4): FROM `source` TO the unit `target` — a RelationshipModel, kind `references` unless seeded. */
 class Reference {
   constructor() {}
   init(): this {
     return this;
   }
-  from(source: string, target: string): RelationshipModel {
+  from(source: string, target: string, kind: RelationshipModel['kind'] = 'references'): RelationshipModel {
     return new RelationshipModel().init({
       name: 'references',
-      kind: 'references',
+      kind: kind,
       source: source,
       target: target,
       multiplicity: '1',
@@ -26,9 +26,9 @@ class Reference {
 }
 
 /**
- * T5.4 as a probe: a unit exposes EXACTLY the references its MODEL tracks (the same objects, in order) — read from the
- * model, never a copy it keeps, never a constant — and the exposure is READ-ONLY: a push through it throws and leaves
- * the tracked list untouched (the same one-path rule as children, ucp.md T6).
+ * T5.4 as a probe: a unit exposes exactly the references its MODEL tracks (by value), and the exposure is read-only at
+ * EVERY depth — a push into the list throws, an assignment to an entry's field throws, and the model is unchanged
+ * afterwards. The only way tracking data changes is the unit's init() (the one entry path).
  */
 class TrackedReferences {
   constructor() {}
@@ -37,28 +37,62 @@ class TrackedReferences {
   }
   violations(unit: UcpUnit): string[] {
     const name = unit.constructor.name;
-    const tracked = (Reflect.get(unit, 'model') as { references?: RelationshipModel[] }).references;
+    const tracked = (Reflect.get(unit, 'model') as { references?: readonly RelationshipModel[] }).references;
     if (tracked === undefined) return [`${name}: its model tracks no references`];
     const out = [];
-    const exposed = unit.references;
-    if (exposed.length !== tracked.length || exposed.some((r, i) => r !== tracked[i])) out.push(`${name}: references is not what its model tracks`);
-    const before = tracked.length;
-    let threw = false;
+    const before = JSON.stringify(tracked);
+    if (JSON.stringify(unit.references) !== before) out.push(`${name}: references is not what its model tracks`);
+    let pushed = true;
     try {
-      (unit.references as RelationshipModel[]).push(new Reference().init().from('probe', unit.uuid)); // the cast is the PROBE's
+      (unit.references as RelationshipModel[]).push(new Reference().init().from('probe', unit.uuid)); // the casts are the PROBE's: they ask the runtime
     } catch {
-      threw = true;
+      pushed = false;
     }
-    if (!threw) out.push(`${name}: references ACCEPTS a push`);
-    if (tracked.length !== before) out.push(`${name}: a push through references CHANGED what its model tracks (${before} -> ${tracked.length})`);
+    if (pushed) out.push(`${name}: references ACCEPTS a push`);
+    const entry = unit.references[0];
+    if (entry !== undefined) {
+      let edited = true;
+      try {
+        (entry as { target: string }).target = 'EDITED';
+      } catch {
+        edited = false;
+      }
+      if (edited) out.push(`${name}: an entry is WRITABLE through the view`);
+    }
+    if (JSON.stringify(tracked) !== before) out.push(`${name}: the model's tracked references CHANGED through the view`);
     return out;
+  }
+}
+
+/** Every concrete catalogued unit class (the placed M1Catalog included), loaded at runtime — derived, never listed. */
+class UnitClasses {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  async all(): Promise<Array<new () => UcpUnit & { init(json?: object): UcpUnit }>> {
+    const catalog = new M1Catalog().init();
+    const out = [];
+    for (const c of [...catalog.classes(), catalog.placedModel()].filter((m) => !m.isAbstract && !m.isInterface)) {
+      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+      if (typeof ctor === 'function' && ctor.prototype instanceof UcpUnit) out.push(ctor as new () => UcpUnit & { init(json?: object): UcpUnit });
+    }
+    return out;
+  }
+  /** A unit of class `ctor` born with `references` through its ONE entry path (its own model, re-initialised). */
+  born(ctor: new () => UcpUnit & { init(json?: object): UcpUnit }, references: RelationshipModel[]): UcpUnit {
+    const model = Reflect.get(new ctor().init(), 'model') as object;
+    Object.assign(model, {
+      references: references,
+    });
+    return new ctor().init(model);
   }
 }
 
 describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync)', () => {
   const ref = new Reference().init();
 
-  it('GREEN: a unit born with two references tracks them in its MODEL and exposes exactly those, read-only; the JSON carries them', () => {
+  it('GREEN: a unit born with two references tracks FROZEN SNAPSHOTS of them — equal by value, not the caller\'s objects; read-only at every depth; JSON carries them', () => {
     const shell = new NodeShell().init({
       name: 'shell',
     });
@@ -69,10 +103,15 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
       uuid: shell.uuid,
       references: [a, b],
     });
-    expect(unit.references).toEqual([a, b]);
-    expect(unit.references[0]).toBe(a); // the SAME objects the model tracks, not copies
-    expect(unit.references.every((r) => r.kind === 'references' && r.target === unit.uuid)).toBe(true);
+    expect(unit.references.map((r) => [r.kind, r.source, r.target, r.uuid])).toEqual([
+      ['references', 'Folder:alpha', shell.uuid, a.uuid],
+      ['references', 'Folder:beta', shell.uuid, b.uuid],
+    ]);
+    expect(unit.references[0]).not.toBe(a); // a SNAPSHOT: the caller keeps no handle into the tracking data …
+    a.target = 'CHANGED-BY-CALLER';
+    expect(unit.references[0]?.target).toBe(shell.uuid); // … so editing the caller's object changes nothing tracked
     expect(Object.isFrozen(unit.references)).toBe(true);
+    expect(unit.references.every((r) => Object.isFrozen(r))).toBe(true);
     expect(new TrackedReferences().init().violations(unit)).toEqual([]);
     const json = JSON.parse(JSON.stringify(Reflect.get(unit, 'model'))) as { references: Array<{ kind: string; source: string }> };
     expect(json.references.map((r) => [r.kind, r.source])).toEqual([
@@ -82,19 +121,31 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
     expect(new NodeShell().references).toEqual([]); // before init(): the empty model tracks nothing
   });
 
-  it('every concrete catalogued UNIT class (derived, loaded at runtime, the placed M1Catalog included) exposes what its model tracks', async () => {
-    const catalog = new M1Catalog().init();
+  it('KIND: a unit\'s references are kind `references` ONLY — any other kind is REFUSED at the one entry path (throws, nothing tracked)', () => {
+    for (const kind of ['contains', 'containedBy', 'generalization', 'realization', 'instanceOf', ''] as const) {
+      expect(() => new NodeShell().init({ name: 's', references: [ref.from('S', 'T', kind)] }), kind).toThrow(/kind 'references' only — refused: '/);
+    }
+    expect(() => new NodeShell().init({ name: 's', references: [ref.from('S', 'T'), ref.from('S', 'T', 'contains')] })).toThrow(/refused: 'contains'$/); // one wrong entry refuses the whole set
+    expect(new NodeShell().init({ name: 's', references: [ref.from('S', 'T')] }).references).toHaveLength(1); // GREEN direction
+  });
+
+  it('every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind', async () => {
+    const classes = new UnitClasses().init();
     const probe = new TrackedReferences().init();
     const checked: string[] = [];
     const violations: string[] = [];
-    for (const c of [...catalog.classes(), catalog.placedModel()].filter((m) => !m.isAbstract && !m.isInterface)) {
-      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
-      if (typeof ctor !== 'function' || !(ctor.prototype instanceof UcpUnit)) continue;
-      const unit = (new (ctor as new () => UcpUnit)() as UcpUnit & { init(): UcpUnit }).init();
-      const tracked = (Reflect.get(unit, 'model') as { references?: RelationshipModel[] }).references;
-      tracked?.push(ref.from('probe:tracked', unit.uuid)); // tracking is the MODEL's: write there, read through the unit
+    for (const ctor of await classes.all()) {
+      const unit = classes.born(ctor, [ref.from('probe:tracked', 'u')]);
+      if (unit.references.length !== 1) violations.push(`${ctor.name}: born with 1 reference, exposes ${unit.references.length}`);
       violations.push(...probe.violations(unit));
-      checked.push(c.name);
+      let refused = false;
+      try {
+        classes.born(ctor, [ref.from('probe:wrong', 'u', 'contains')]);
+      } catch {
+        refused = true;
+      }
+      if (!refused) violations.push(`${ctor.name}: ACCEPTS a 'contains' entry into its references`);
+      checked.push(ctor.name);
     }
     expect(checked.length).toBeGreaterThan(20); // derived; guards only a vacuous pass
     expect(checked).toContain('M1Catalog');
@@ -116,27 +167,28 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
     expect(checked).toContain('RelationshipModel'); // the tracked item is itself a model, hence a unit that can be referenced
   });
 
-  it('is failable: a STALE references (not read from the model) and a LIVE one (the model list itself) are REPORTED; a Model without references does not compile (seed -> RED)', () => {
+  it('is failable: a STALE view (not the model\'s) and a THAWED view (writable entries) are REPORTED; a Model without references does not compile (seed -> RED)', () => {
     const probe = new TrackedReferences().init();
     class Stale extends NodeShell {
-      override get references(): readonly RelationshipModel[] {
+      override get references(): readonly Readonly<RelationshipModel>[] {
         return Object.freeze([]); // the seed: exposes nothing, whatever the model tracks
       }
     }
-    class Live extends NodeShell {
-      override get references(): readonly RelationshipModel[] {
-        return (Reflect.get(this, 'model') as { references: RelationshipModel[] }).references; // the seed: hand out the tracked list itself
+    class Thawed extends NodeShell {
+      override get references(): readonly Readonly<RelationshipModel>[] {
+        return Object.freeze(super.references.map((r) => new RelationshipModel().init({ ...r }))); // the seed: unfrozen entries
       }
     }
     const stale = new Stale().init({
       name: 's',
+      references: [ref.from('x', 'u')],
     });
-    (Reflect.get(stale, 'model') as { references: RelationshipModel[] }).references.push(ref.from('x', stale.uuid));
     expect(probe.violations(stale)).toEqual(['Stale: references is not what its model tracks']);
-    const live = new Live().init({
-      name: 'l',
+    const thawed = new Thawed().init({
+      name: 't',
+      references: [ref.from('x', 'u')],
     });
-    expect(probe.violations(live)).toEqual(['Live: references ACCEPTS a push', 'Live: a push through references CHANGED what its model tracks (0 -> 1)']);
+    expect(probe.violations(thawed)).toEqual(['Thawed: an entry is WRITABLE through the view']);
     // @ts-expect-error — TS2515: a Model is a Unit and must expose references (the directive is failable: TS2578 if it ever compiles)
     class NoReferences extends Model {
       get uuid(): string {
@@ -146,19 +198,24 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
     expect(NoReferences.name).toBe('NoReferences');
   });
 
-  it('the GENERATED JavaScript executes it: layout js NodeShell + RelationshipModel track, expose read-only, and serialise references', async () => {
+  it('the GENERATED JavaScript executes it: layout js NodeShell + RelationshipModel refuse a wrong kind, track frozen snapshots, serialise', async () => {
     const layout = new M1Catalog().init().layout('gen');
     const load = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${layout.classFolder(name, 'js').path}/${name}.js`).href)) as Record<string, unknown>;
-    const Shell = (await load('NodeShell'))['NodeShell'] as new () => { init(json: object): { uuid: string; references: readonly object[] } };
-    const Relationship = (await load('RelationshipModel'))['RelationshipModel'] as new () => { init(json: object): object };
+    const Shell = (await load('NodeShell'))['NodeShell'] as new () => { init(json: object): { uuid: string; references: ReadonlyArray<{ target: string }> } };
+    const Relationship = (await load('RelationshipModel'))['RelationshipModel'] as new () => { init(json: object): { target: string } };
     const target = '11111111-1111-4111-8111-111111111111';
-    const r = new Relationship().init({ name: 'references', kind: 'references', source: 'Folder:js', target: target, multiplicity: '1', redefines: '' });
+    const at = (kind: string): { target: string } => new Relationship().init({ name: 'references', kind: kind, source: 'Folder:js', target: target, multiplicity: '1', redefines: '' });
+    const r = at('references');
     const unit = new Shell().init({ name: 'js', uuid: target, references: [r] });
     expect(unit.uuid).toBe(target);
-    expect(unit.references).toEqual([r]);
-    expect(unit.references[0]).toBe(r);
+    expect(unit.references.map((x) => x.target)).toEqual([target]);
+    expect(unit.references[0]).not.toBe(r);
     expect(() => (unit.references as object[]).push(r)).toThrow(TypeError);
-    expect(unit.references).toHaveLength(1);
+    expect(() => {
+      (unit.references[0] as { target: string }).target = 'EDITED';
+    }).toThrow(TypeError);
+    expect(unit.references[0]?.target).toBe(target);
     expect(JSON.stringify(Reflect.get(unit, 'model'))).toContain('"references":[{');
+    expect(() => new Shell().init({ name: 'js', references: [at('contains')] })).toThrow(/kind 'references' only/);
   });
 });

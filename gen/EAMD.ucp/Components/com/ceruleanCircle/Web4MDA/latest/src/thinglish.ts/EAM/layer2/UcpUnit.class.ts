@@ -3,7 +3,7 @@ import { Model } from '../layer3/Model.class.js';
 import type { Init } from '../layer3/Model.class.js';
 import { Interface } from './Interface.class.js';
 import { Mof } from './Mof.class.js';
-import type { RelationshipModel } from '../layer3/RelationshipModel.class.js';
+import { RelationshipModel } from '../layer3/RelationshipModel.class.js';
 import { Tree } from '../layer3/Tree.interface.js';
 import { TypedModel } from '../layer3/TypedModel.class.js';
 import { Unit } from '../layer3/Unit.interface.js';
@@ -39,8 +39,17 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   init(json?: Init<M> | M): this {
     if (json instanceof Model) this.model = json;
     else this.model = this.build(json);
+    Object.assign(this.model, {
+      references: this.tracked(this.model.references ?? []),
+    });
     this.initialized = true;
     return this;
+  }
+
+  private tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[] {
+    const refused = entries.filter((r) => r.kind !== 'references');
+    if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only — refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);
+    return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data
   }
 
   get isInitialized(): boolean {
@@ -51,8 +60,8 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return this.model.uuid ?? '';
   }
 
-  get references(): readonly RelationshipModel[] {
-    return Object.freeze([...(this.model.references ?? [])]);
+  get references(): readonly Readonly<RelationshipModel>[] {
+    return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
   }
 
   get children(): readonly Tree[] {

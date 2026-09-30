@@ -3,7 +3,7 @@ import { Model } from './Model.js';
 import type { Init } from './Model.js';
 import { Interface } from './Interface.js';
 import { Mof } from './Mof.js';
-import type { RelationshipModel } from './RelationshipModel.js';
+import { RelationshipModel } from './RelationshipModel.js';
 import { Tree } from './Tree.js';
 import { TypedModel } from './TypedModel.js';
 import { Unit } from './Unit.js';
@@ -65,8 +65,22 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   init(json?: Init<M> | M): this {
     if (json instanceof Model) this.model = json;
     else this.model = this.build(json);
+    Object.assign(this.model, {
+      references: this.tracked(this.model.references ?? []),
+    });
     this.initialized = true;
     return this;
+  }
+
+  /**
+   * THE entry path of a unit's references (spec/ucp.md T5.4): kind `references` ONLY — any other kind is REFUSED (a
+   * narrowed set refuses, never accepts-and-exposes); each entry is tracked as a FROZEN SNAPSHOT in a frozen list, so
+   * the tracking data changes through init() alone — never through the view, never by an edit of an entry.
+   */
+  private tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[] {
+    const refused = entries.filter((r) => r.kind !== 'references');
+    if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only — refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);
+    return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data
   }
 
   get isInitialized(): boolean {
@@ -78,9 +92,9 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return this.model.uuid ?? '';
   }
 
-  /** Where this unit is referenced from (spec/ucp.md T5.4) — TRACKED in its model, exposed as a frozen read-only view. */
-  get references(): readonly RelationshipModel[] {
-    return Object.freeze([...(this.model.references ?? [])]);
+  /** Where this unit is referenced from (spec/ucp.md T5.4) — its model's tracked FROZEN SNAPSHOTS: read-only at every depth. */
+  get references(): readonly Readonly<RelationshipModel>[] {
+    return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
   }
 
   /** A leaf: no children, ever — ONE shared FROZEN empty array (spec/ucp.md T2), so a push into a leaf THROWS instead of vanishing. */

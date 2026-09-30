@@ -10,9 +10,10 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   +{static} mof: Mof
   +{static} start(argv: readonly string[], entry: string): boolean
   +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
   +isInitialized: boolean
   +uuid: string
-  +references: readonly RelationshipModel[]
+  +references: readonly Readonly<RelationshipModel>[]
   +children: readonly Tree[]
   +name: string
   +breadcrumb: UcpUnit[]

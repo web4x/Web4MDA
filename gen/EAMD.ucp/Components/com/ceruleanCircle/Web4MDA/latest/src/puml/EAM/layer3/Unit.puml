@@ -2,6 +2,6 @@
 ' Unit — M1 interface ba6a5ee2-f99c-4079-a41c-d32b13b0577b
 interface Unit extends Interface {
   +{abstract} uuid: string
-  +{abstract} references: readonly RelationshipModel[]
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
 }
 @enduml

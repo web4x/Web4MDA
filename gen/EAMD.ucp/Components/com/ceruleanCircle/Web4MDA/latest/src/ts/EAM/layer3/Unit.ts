@@ -8,5 +8,5 @@ export abstract class Unit extends Interface {
 
   abstract get uuid(): string;
 
-  abstract get references(): readonly RelationshipModel[];
+  abstract get references(): readonly Readonly<RelationshipModel>[];
 }

@@ -114,13 +114,17 @@ describe('T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTeste
   });
 
   it('the view READS the model: what the model tracks is exactly what the unit exposes (a leaf unit and a component)', () => {
-    for (const unit of [new NodeShell().init(), new Package().init({ name: 'P' })] as UcpUnit[]) {
-      const a = ref(unit.uuid, 'Folder:a');
-      const b = ref(unit.uuid, 'Folder:b');
-      (Reflect.get(unit, 'model') as { references: RelationshipModel[] }).references.push(a, b);
-      expect(unit.references).toEqual([a, b]);
-      expect(unit.references[0]).toBe(a);
-      expect(unit.references.every((r) => r.kind === 'references' && r.target === unit.uuid)).toBe(true);
+    for (const first of [new NodeShell().init(), new Package().init({ name: 'P' })] as UcpUnit[]) {
+      const a = ref(first.uuid, 'Folder:a');
+      const b = ref(first.uuid, 'Folder:b');
+      // the ONE path (oopPO ruling on finding b): tracking data enters through init() — a push into the model's list throws
+      const model = Reflect.get(first, 'model') as { references: RelationshipModel[] };
+      expect(() => model.references.push(a)).toThrow(TypeError);
+      Object.assign(model, { references: [a, b] });
+      const unit = new (first.constructor as new () => UcpUnit & { init(m: object): UcpUnit })().init(model);
+      expect(unit.references).toEqual([a, b]); // what the model tracks, by value …
+      expect(unit.references[0]).not.toBe(a); // … as FROZEN SNAPSHOTS, never the caller's objects
+      expect(unit.references.every((r) => r.kind === 'references' && r.target === first.uuid)).toBe(true);
     }
     const born = new NodeShell().init({ references: [ref('t')] } as never);
     expect(born.references.map((r) => r.source)).toEqual(['Folder:x']);
@@ -149,13 +153,14 @@ describe('T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTeste
     expect(Object.isFrozen(live)).toBe(false);
   });
 
-  it.skip('FINDING T5.4 kind (measured on ed15542, NOT in the green count): an entry of kind `contains` is ACCEPTED into model.references and EXPOSED by Unit.references (tsc accepts too — kind is the full RelationshipModel union). Owner: oopExpert (refuse or narrow to kind `references`). Flip to a real test when fixed.', () => {
+  it('FINDING T5.4 kind (oopTester, measured on ed15542) — FIXED: an entry of kind `contains` is REFUSED at the one entry path (throws; nothing tracked, nothing exposed); a `references` entry is accepted', () => {
     const wrong = new RelationshipModel().init({ name: 'references', kind: 'contains', source: 'S', target: 'T', multiplicity: '1', redefines: '' } as never);
-    const unit = new NodeShell().init({ references: [wrong] } as never);
+    expect(() => new NodeShell().init({ references: [wrong] } as never)).toThrow(/kind 'references' only/); // a narrowed set REFUSES (never accepts-and-exposes)
+    const unit = new NodeShell().init({ references: [ref('T')] } as never);
     expect(unit.references.every((r) => r.kind === 'references')).toBe(true);
   });
 
-  it.skip('FINDING T5.4 read-only (measured on ed15542, NOT in the green count): the view is frozen ONE level deep — `unit.references[0].target = …` does not throw and REWRITES the tracked reference in the model. Owner: oopExpert (frozen entries or copies). Flip when fixed.', () => {
+  it('FINDING T5.4 read-only (oopTester, measured on ed15542) — FIXED: entries are FROZEN SNAPSHOTS; was: the view is frozen ONE level deep — `unit.references[0].target = …` does not throw and REWRITES the tracked reference in the model. Owner: oopExpert (frozen entries or copies). Flip when fixed.', () => {
     const unit = new NodeShell().init({ references: [ref('T')] } as never);
     const entry = unit.references[0] as { target: string };
     expect(() => {
@@ -183,7 +188,7 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     expect(members).toContain('UcpUnit.references'); // the concrete view (Unit's getter is ABSTRACT: no runtime member)
     const catalog = new M1Catalog().init();
     const unitModel = catalog.classes().find((m) => m.name === 'Unit');
-    expect(unitModel?.methods.filter((x) => x.name === 'references').map((x) => [x.isGetter, x.isAbstract, x.returnType])).toEqual([[true, true, 'readonly RelationshipModel[]']]);
+    expect(unitModel?.methods.filter((x) => x.name === 'references').map((x) => [x.isGetter, x.isAbstract, x.returnType])).toEqual([[true, true, 'readonly Readonly<RelationshipModel>[]']]); // entries read-only too (oopPO ruling on finding b)
     expect(members.filter((n) => MEMBER_REACH.test(n.split('.')[1] ?? ''))).toEqual([]);
     expect((unitModel?.methods ?? []).map((x) => x.name).filter((n) => MEMBER_REACH.test(n))).toEqual([]);
   });
@@ -251,8 +256,9 @@ describe('T5.4 · ed15542 · the GENERATED JS executes it (oopTester)', () => {
     expect(() => unit.references.push({})).toThrow(TypeError);
     const model = Reflect.get(unit, 'model') as { references: unknown[] };
     const entry = { kind: 'references', source: 'Folder:js', target: 'T' };
-    model.references.push(entry);
-    expect(unit.references).toEqual([entry]);
-    expect(unit.references).not.toBe(model.references);
+    expect(() => model.references.push(entry)).toThrow(TypeError); // the ONE path: not a push into the model's list …
+    const born = new (G as unknown as new () => { init(json: object): { references: ReadonlyArray<{ kind: string; source: string; target: string }> } })().init({ references: [entry] }); // … but init()
+    expect(born.references.map((r) => [r.kind, r.source, r.target])).toEqual([['references', 'Folder:js', 'T']]);
+    expect(born.references).not.toBe((Reflect.get(born, 'model') as { references: unknown[] }).references);
   });
 });

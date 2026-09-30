@@ -323,7 +323,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new MethodModel().init({
           uuid: '765575ee-c2a5-4cba-ad34-f1fb7b669ae9',
           name: 'references',
-          returnType: 'readonly RelationshipModel[]',
+          returnType: 'readonly Readonly<RelationshipModel>[]',
           visibility: 'public',
           isAbstract: true,
           isGetter: true,
@@ -6975,7 +6975,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           uuid: '548aa172-7164-461f-a5e6-12e89b3f6f11',
           name: 'RelationshipModel',
           declaredBy: 'RelationshipModel',
-          isTypeOnly: true,
         }),
         new ImportModel().init({
           uuid: 'cedc5956-6406-4df5-a28d-4acb5b1372f4',
@@ -7087,10 +7086,32 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           body: [
             'if (json instanceof Model) this.model = json;',
             'else this.model = this.build(json);',
+            'Object.assign(this.model, {',
+            '  references: this.tracked(this.model.references ?? []),',
+            '});',
             'this.initialized = true;',
             'return this;',
           ],
           visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '6bf2cdbf-c181-48bb-8782-ac7383b4f274',
+          name: 'tracked',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '410b0573-01dc-43de-b9ca-246d6811a9ea',
+              name: 'entries',
+              type: 'readonly Readonly<RelationshipModel>[]',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'readonly Readonly<RelationshipModel>[]',
+          body: [
+            "const refused = entries.filter((r) => r.kind !== 'references');",
+            "if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only \u2014 refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);",
+            'return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data',
+          ],
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: 'ed1c4276-109f-4224-aa3e-51b03056adff',
@@ -7115,9 +7136,9 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         new MethodModel().init({
           uuid: '502c609b-dea3-4c0b-af18-856c4e3e62f6',
           name: 'references',
-          returnType: 'readonly RelationshipModel[]',
+          returnType: 'readonly Readonly<RelationshipModel>[]',
           body: [
-            'return Object.freeze([...(this.model.references ?? [])]);',
+            'return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries',
           ],
           visibility: 'public',
           isGetter: true,

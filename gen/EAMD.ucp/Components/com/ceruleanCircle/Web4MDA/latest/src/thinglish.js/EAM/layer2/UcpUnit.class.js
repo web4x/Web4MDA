@@ -2,6 +2,7 @@ import { File } from '../../../../../DefaultFile/latest/src/thinglish.js/EAM/lay
 import { Model } from '../layer3/Model.class.js';
 import { Interface } from './Interface.class.js';
 import { Mof } from './Mof.class.js';
+import { RelationshipModel } from '../layer3/RelationshipModel.class.js';
 import { Tree } from '../layer3/Tree.interface.js';
 import { TypedModel } from '../layer3/TypedModel.class.js';
 import { Unit } from '../layer3/Unit.interface.js';
@@ -37,8 +38,17 @@ export class UcpUnit extends File {
   init(json) {
     if (json instanceof Model) this.model = json;
     else this.model = this.build(json);
+    Object.assign(this.model, {
+      references: this.tracked(this.model.references ?? []),
+    });
     this.initialized = true;
     return this;
+  }
+
+  tracked(entries) {
+    const refused = entries.filter((r) => r.kind !== 'references');
+    if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only — refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);
+    return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data
   }
 
   get isInitialized() {
@@ -50,7 +60,7 @@ export class UcpUnit extends File {
   }
 
   get references() {
-    return Object.freeze([...(this.model.references ?? [])]);
+    return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
   }
 
   get children() {
