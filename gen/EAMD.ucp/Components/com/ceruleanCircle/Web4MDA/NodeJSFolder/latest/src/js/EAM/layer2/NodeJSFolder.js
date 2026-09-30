@@ -47,6 +47,12 @@ export class NodeJSFolder extends DefaultFolder {
     return entries.sort((a, b) => a.name.localeCompare(b.name)).map((e) => (e.isDirectory() ? this.folder(e.name) : this.file(e.name)));
   }
 
+  file(name) {
+    const file = super.file(name);
+    if (file instanceof NodeJSFile) return file;
+    throw new Error(`NodeJSFolder.file('${name}'): expected a NodeJSFile, the folder holds a ${file.constructor.name}`);
+  }
+
   get fileKind() {
     return NodeJSFile;
   }

@@ -46,7 +46,7 @@ export class M1Class extends UcpComponent<ClassModel> {
     const file = new NodeJSFolder().init({
       name: dir,
     }).file(this.extension === '' ? this.name : `${this.name}.${this.extension}`);
-    await file.write(source);
+    await file.writeAtomic(source);
     return file.path;
   }
 }

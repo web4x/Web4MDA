@@ -1,5 +1,4 @@
 import { NodeShell } from './NodeShell.js';
-import { NodeJSFile } from './NodeJSFile.js';
 import { NodeJSFolder } from './NodeJSFolder.js';
 import { NpmDependency } from './NpmDependency.js';
 import { NpmPackageModel } from './NpmPackageModel.js';
@@ -91,7 +90,6 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
       name: root ?? (await new NodeShell().init().root()),
     });
     const manifest = directory.file('package.json');
-    if (!(manifest instanceof NodeJSFile)) throw new Error(`NpmPackage.write: '${manifest.path}' is not a NodeJS file unit`);
     await manifest.writeAtomic(this.render()); // temp beside it + rename: a reader never sees a half-written manifest
     return manifest.path;
   }

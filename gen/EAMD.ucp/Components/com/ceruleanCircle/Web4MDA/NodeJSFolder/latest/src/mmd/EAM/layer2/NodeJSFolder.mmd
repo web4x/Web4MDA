@@ -6,6 +6,7 @@ classDiagram
     +remove() Promise<this>
     +create() Promise<this>
     +list() Promise<Array<DefaultFile | DefaultFolder>>
+    +file(name) NodeJSFile
     #fileKind new () => DefaultFile
     #folderKind new () => DefaultFolder
   }

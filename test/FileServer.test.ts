@@ -20,8 +20,11 @@ class RawExchange {
     return this;
   }
   async post(body: string, headers: Record<string, string>): Promise<{ status: number; headers: Record<string, unknown>; body: string }> {
+    return this.send('POST', body, headers);
+  }
+  async send(method: string, body: string, headers: Record<string, string>): Promise<{ status: number; headers: Record<string, unknown>; body: string }> {
     return new Promise((resolve, reject) => {
-      const req = request({ host: '127.0.0.1', port: this.port, method: 'POST', path: '/', headers }, (res) => {
+      const req = request({ host: '127.0.0.1', port: this.port, method, path: '/', headers }, (res) => {
         let text = '';
         res.setEncoding('utf8');
         res.on('data', (c: string) => (text += c));
@@ -159,14 +162,24 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
     const read = await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/link/secret.txt` }), raw.good);
     expect(read.status).toBe(403); // a READ through the link is refused too
     expect(read.body).not.toContain('secret"');
+    symlinkSync(`${outside}/secret.txt`, `${scratch}/filelink.txt`); // a FILE-level link: only the final unit's confine catches it
+    const viaFile = await raw.post(JSON.stringify({ operation: 'file.write', path: `${scratchName}/filelink.txt`, content: 'pwned' }), raw.good);
+    expect(viaFile.status).toBe(403);
+    expect(readFileSync(`${outside}/secret.txt`, 'utf8')).toBe('secret'); // the target outside is UNCHANGED
+    const readViaFile = await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/filelink.txt` }), raw.good);
+    expect(readViaFile.status).toBe(403);
+    expect(readViaFile.body).not.toContain('secret"');
   });
 
-  it('AC3 hardening: text/plain, a foreign Origin and a foreign Host write are each REFUSED and leave the file UNCHANGED', async () => {
+  it('AC3 hardening: text/plain, form-urlencoded, multipart, Origin null, a foreign Origin, a foreign Host and the localhost name are each REFUSED and leave the file UNCHANGED', async () => {
     const target = `${scratch}/guarded.txt`;
     writeFileSync(target, 'original');
     const write = JSON.stringify({ operation: 'file.write', path: `${scratchName}/guarded.txt`, content: 'pwned' });
     const hostile: Array<[string, Record<string, string>]> = [
       ['text/plain (no preflight)', { ...raw.good, 'content-type': 'text/plain' }],
+      ['form-urlencoded (no preflight)', { ...raw.good, 'content-type': 'application/x-www-form-urlencoded' }],
+      ['multipart (no preflight)', { ...raw.good, 'content-type': 'multipart/form-data; boundary=x' }],
+      ['Origin null (sandboxed frame / file:)', { ...raw.good, origin: 'null' }],
       ['foreign Origin', { ...raw.good, origin: 'http://evil.example' }],
       ['foreign Host (DNS rebinding)', { ...raw.good, host: `evil.example:${server.port}` }],
       ['localhost name, not the literal', { ...raw.good, host: `localhost:${server.port}` }],
@@ -184,7 +197,10 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
   it('AC3 hardening: an over-cap body is REFUSED and changes nothing; an operation outside the contract is refused', async () => {
     const target = `${scratch}/capped.txt`;
     writeFileSync(target, 'original');
-    const huge = JSON.stringify({ operation: 'file.write', path: `${scratchName}/capped.txt`, content: 'x'.repeat(new FileServer().init().maxBody) });
+    const cap = 16 * 1024 * 1024; // the SPEC's cap (rule 3 hardening), a literal — never read from the product under test
+    const envelope = JSON.stringify({ operation: 'file.write', path: `${scratchName}/capped.txt`, content: '' });
+    const huge = envelope.replace('"content":""', `"content":"${'x'.repeat(cap + 1 - envelope.length)}"`);
+    expect(huge.length).toBe(cap + 1); // exactly one byte over the cap
     const r = await raw.post(huge, raw.good);
     expect(r.status).toBe(403);
     expect(JSON.parse(r.body).error).toMatch(/exceeds/);
@@ -193,6 +209,14 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
     expect(exec.status).toBe(403);
     expect(JSON.parse(exec.body).error).toMatch(/not in the file-unit contract/);
   }, 30000);
+
+  it('AC3 hardening: a CORS preflight (OPTIONS) is REFUSED and never answered with an allow header', async () => {
+    for (const origin of ['http://evil.example', `http://127.0.0.1:${server.port}`]) {
+      const r = await raw.send('OPTIONS', '', { host: `127.0.0.1:${server.port}`, origin, 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' });
+      expect(r.status, origin).toBe(403);
+      expect(Object.keys(r.headers).filter((h) => h.toLowerCase().startsWith('access-control-allow')), origin).toEqual([]);
+    }
+  });
 
   it('AC3 hardening: NO response carries an Access-Control-Allow-* header — refused, failed or served alike', async () => {
     const responses = [

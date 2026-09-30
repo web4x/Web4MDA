@@ -49,7 +49,7 @@ export class OoshUnit extends UcpComponent {
     const file = new NodeJSFile().init({
       name: path,
     });
-    await file.write(this.render(model));
+    await file.writeAtomic(this.render(model));
     return file.path;
   }
 

@@ -77,7 +77,7 @@ export class M1Sample extends UcpComponent {
     });
     await pumlDir.create();
     const puml = pumlDir.file(`${this.name}.puml`);
-    await puml.write(this.toSource());
+    await puml.writeAtomic(this.toSource());
     written.push(puml.path);
     // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
     const base = layout.packageFolder('test').path;
@@ -87,7 +87,7 @@ export class M1Sample extends UcpComponent {
         const file = new NodeJSFile().init({
           name: `${base}/${u.path}`,
         });
-        await file.write(this.markdownOf(u));
+        await file.writeAtomic(this.markdownOf(u));
         written.push(file.path);
       } else if (this.declaresFolder(u)) {
         await new NodeJSFolder().init({
@@ -105,7 +105,7 @@ export class M1Sample extends UcpComponent {
     });
     await svgDir.create();
     const svg = svgDir.file(`${this.name}.svg`);
-    await svg.write(await server.svg(this.toSource()));
+    await svg.writeAtomic(await server.svg(this.toSource()));
     written.push(svg.path);
     return written;
   }

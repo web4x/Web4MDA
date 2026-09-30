@@ -114,7 +114,7 @@ class M1Catalog extends UcpComponent {
     });
     await folder.create();
     const file = folder.file(`${placed.name}.${language.extensionOf(placed)}`);
-    await file.write(await this.placedSource(language));
+    await file.writeAtomic(await this.placedSource(language));
     return [file.path];
   }
   /**
@@ -882,7 +882,7 @@ class M1Catalog extends UcpComponent {
             "const file = new NodeJSFolder().init({",
             "  name: dir,",
             "}).file(this.extension === '' ? this.name : `${this.name}.${this.extension}`);",
-            "await file.write(source);",
+            "await file.writeAtomic(source);",
             "return file.path;"
           ],
           visibility: "public",
@@ -1177,7 +1177,7 @@ class M1Catalog extends UcpComponent {
             "});",
             "await pumlDir.create();",
             "const puml = pumlDir.file(`${this.name}.puml`);",
-            "await puml.write(this.toSource());",
+            "await puml.writeAtomic(this.toSource());",
             "const server = new PlantUmlServer().init();",
             "if (!(await server.isReachable())) {",
             "  console.log(`M1Graph: no PlantUML server at ${server.url} \u2014 ${this.name}.svg SKIPPED (visible skip)`);",
@@ -1188,7 +1188,7 @@ class M1Catalog extends UcpComponent {
             "});",
             "await svgDir.create();",
             "const svg = svgDir.file(`${this.name}.svg`);",
-            "await svg.write(await server.svg(this.toSource()));",
+            "await svg.writeAtomic(await server.svg(this.toSource()));",
             "return [puml.path, svg.path];"
           ],
           visibility: "public",
@@ -2243,7 +2243,7 @@ class M1Catalog extends UcpComponent {
             "});",
             "await pumlDir.create();",
             "const puml = pumlDir.file(`${this.name}.puml`);",
-            "await puml.write(this.toSource());",
+            "await puml.writeAtomic(this.toSource());",
             "written.push(puml.path);",
             "// the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 \u2014 derived)",
             "const base = layout.packageFolder('test').path;",
@@ -2253,7 +2253,7 @@ class M1Catalog extends UcpComponent {
             "    const file = new NodeJSFile().init({",
             "      name: `${base}/${u.path}`,",
             "    });",
-            "    await file.write(this.markdownOf(u));",
+            "    await file.writeAtomic(this.markdownOf(u));",
             "    written.push(file.path);",
             "  } else if (this.declaresFolder(u)) {",
             "    await new NodeJSFolder().init({",
@@ -2271,7 +2271,7 @@ class M1Catalog extends UcpComponent {
             "});",
             "await svgDir.create();",
             "const svg = svgDir.file(`${this.name}.svg`);",
-            "await svg.write(await server.svg(this.toSource()));",
+            "await svg.writeAtomic(await server.svg(this.toSource()));",
             "written.push(svg.path);",
             "return written;"
           ],
@@ -5137,7 +5137,7 @@ class M1Catalog extends UcpComponent {
             "});",
             "await folder.create();",
             "const file = folder.file(`${m1.name}.svg`);",
-            "await file.write(await new PlantUmlServer().init().svg(m1.toSource()));",
+            "await file.writeAtomic(await new PlantUmlServer().init().svg(m1.toSource()));",
             "return [file.path];"
           ],
           visibility: "public",
@@ -9664,6 +9664,26 @@ class M1Catalog extends UcpComponent {
           isAsync: true
         }),
         new MethodModel().init({
+          uuid: "4044f6b3-07b6-408f-87ba-2efee7e60c66",
+          name: "file",
+          parameters: [
+            new ParameterModel().init({
+              uuid: "a5eefcf9-5350-4617-bafd-b254f45716f6",
+              name: "name",
+              type: "string",
+              defaultValue: ""
+            })
+          ],
+          returnType: "NodeJSFile",
+          body: [
+            "const file = super.file(name);",
+            "if (file instanceof NodeJSFile) return file;",
+            "throw new Error(`NodeJSFolder.file('${name}'): expected a NodeJSFile, the folder holds a ${file.constructor.name}`);"
+          ],
+          visibility: "public",
+          isOverride: true
+        }),
+        new MethodModel().init({
           uuid: "f9d2f5e8-0b34-4e3f-aa19-56a4d9e95f48",
           name: "fileKind",
           returnType: "new () => DefaultFile",
@@ -10037,11 +10057,6 @@ class M1Catalog extends UcpComponent {
           declaredBy: "NodeShell"
         }),
         new ImportModel().init({
-          uuid: "013165ee-7af7-42db-8b65-bb94d6a53dd7",
-          name: "NodeJSFile",
-          declaredBy: "NodeJSFile"
-        }),
-        new ImportModel().init({
           uuid: "0a99b0b1-1bd1-47d6-a862-9276ebf16dab",
           name: "NodeJSFolder",
           declaredBy: "NodeJSFolder"
@@ -10184,7 +10199,6 @@ class M1Catalog extends UcpComponent {
             "  name: root ?? (await new NodeShell().init().root()),",
             "});",
             "const manifest = directory.file('package.json');",
-            "if (!(manifest instanceof NodeJSFile)) throw new Error(`NpmPackage.write: '${manifest.path}' is not a NodeJS file unit`);",
             "await manifest.writeAtomic(this.render()); // temp beside it + rename: a reader never sees a half-written manifest",
             "return manifest.path;"
           ],
@@ -11051,7 +11065,7 @@ class M1Catalog extends UcpComponent {
             "const file = new NodeJSFile().init({",
             "  name: path,",
             "});",
-            "await file.write(this.render(model));",
+            "await file.writeAtomic(this.render(model));",
             "return file.path;"
           ],
           visibility: "public",

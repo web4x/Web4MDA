@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -71,22 +71,89 @@ class Scratch {
   }
 }
 
+/**
+ * Polls gen/ files WHILE a real `npm start` regenerates them in a scratch copy (AC2b a). A regenerate writes identical
+ * bytes, so every read must equal the committed content: an empty or partial read is a non-atomic write caught in the act.
+ */
+class GenPoll {
+  private root = '';
+  private files: string[] = [];
+  constructor() {}
+  init(root: string, files: string[]): this {
+    this.root = root;
+    this.files = files;
+    return this;
+  }
+  async run(): Promise<{ reads: number; torn: string[] }> {
+    const expected = new Map(this.files.map((f) => [f, readFileSync(f, 'utf8')]));
+    const child = spawn('npm', ['start'], { cwd: this.root, stdio: 'ignore', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } });
+    let done = false;
+    const exited = new Promise<number | null>((resolve) => child.on('exit', (code) => ((done = true), resolve(code))));
+    let reads = 0;
+    const torn = new Set<string>();
+    while (!done) {
+      for (const f of this.files) {
+        const text = readFileSync(`${this.root}/${f}`, 'utf8');
+        reads += 1;
+        if (text !== expected.get(f)) torn.add(`${f} (${text.length}/${expected.get(f)?.length ?? 0} chars)`);
+      }
+      await new Promise((resolve) => setImmediate(resolve));
+    }
+    expect(await exited, 'npm start in the scratch copy').toBe(0);
+    return { reads, torn: [...torn] };
+  }
+}
+
+describe('AC2b (a) — every generated file is written ATOMICALLY: a reader never sees an empty or half-written gen/ file', () => {
+  const classFiles = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((f) => /\/src\/(ts|js)\/EAM\//.test(f)); // M1Class.save's output — derived
+
+  it('GREEN: polling every generated ts/js class file through a real npm start reads the committed bytes EVERY time', async () => {
+    expect(classFiles.length).toBeGreaterThan(100);
+    const scratch = new Scratch().init();
+    try {
+      const { reads, torn } = await new GenPoll().init(scratch.root, classFiles).run();
+      expect(reads, 'the poll really ran during the regenerate').toBeGreaterThan(classFiles.length * 3);
+      expect(torn, 'an empty or partial gen/ read — a non-atomic write').toEqual([]);
+    } finally {
+      scratch.drop();
+    }
+  }, 60000);
+
+  it('is failable: seeded back to the non-atomic write in M1Class.save, the same poll CATCHES torn reads (seed -> RED)', async () => {
+    const scratch = new Scratch().init();
+    try {
+      scratch.edit('src/MOF/M1/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
+      const { torn } = await new GenPoll().init(scratch.root, classFiles).run();
+      expect(torn.length, 'the non-atomic writer exposed no torn read — the poll would not catch the defect').toBeGreaterThan(0);
+    } finally {
+      scratch.drop();
+    }
+  }, 60000);
+});
+
 describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
-  it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty', async () => {
-    const pipeline = new Pipeline().init(process.cwd());
+  it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
     const svgReachable = await new PlantUmlServer().init().isReachable();
-    const printed = pipeline.run();
     const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
-    const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
-    const notProduced = expected.filter((f) => !printed.includes(f));
-    expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
-    const notCommitted = printed.filter((f) => !committed.includes(f));
-    expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
-    const dirty = execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
-    expect(dirty, 'the real pipeline changed committed gen/ — commit the regenerate, or the model and gen/ drifted').toBe('');
-    expect(printed.length).toBeGreaterThan(200);
-  }, 15000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
+    const clean = execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
+    expect(clean, 'the working gen/ must BE the committed gen/ for the comparison below to mean "committed"').toBe('');
+    const scratch = new Scratch().init();
+    try {
+      const printed = new Pipeline().init(scratch.root).run();
+      const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
+      const notProduced = expected.filter((f) => !printed.includes(f));
+      expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
+      const notCommitted = printed.filter((f) => !committed.includes(f));
+      expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
+      const drift = spawnSync('git', ['diff', '--no-index', '--stat', '--', 'gen', `${scratch.root}/gen`], { encoding: 'utf8' });
+      expect(drift.stdout, 'the real pipeline produced a gen/ that differs from the committed one — commit the regenerate, or the model and gen/ drifted').toBe('');
+      expect(drift.status).toBe(0);
+      expect(printed.length).toBeGreaterThan(200);
+    } finally {
+      scratch.drop();
+    }
+  }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
     const scratch = new Scratch().init();

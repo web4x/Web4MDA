@@ -93,7 +93,7 @@ export class M1Graph extends UcpComponent {
     });
     await pumlDir.create();
     const puml = pumlDir.file(`${this.name}.puml`);
-    await puml.write(this.toSource());
+    await puml.writeAtomic(this.toSource());
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
       console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
@@ -104,7 +104,7 @@ export class M1Graph extends UcpComponent {
     });
     await svgDir.create();
     const svg = svgDir.file(`${this.name}.svg`);
-    await svg.write(await server.svg(this.toSource()));
+    await svg.writeAtomic(await server.svg(this.toSource()));
     return [puml.path, svg.path];
   }
 

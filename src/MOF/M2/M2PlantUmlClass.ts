@@ -86,7 +86,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
     });
     await folder.create();
     const file = folder.file(`${m1.name}.svg`);
-    await file.write(await new PlantUmlServer().init().svg(m1.toSource()));
+    await file.writeAtomic(await new PlantUmlServer().init().svg(m1.toSource()));
     return [file.path];
   }
 
