@@ -120,8 +120,9 @@ describe('T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTeste
       // the ONE path (oopPO ruling on finding b): tracking data enters through init() — a push into the model's list throws
       const model = Reflect.get(first, 'model') as { references: RelationshipModel[] };
       expect(() => model.references.push(a)).toThrow(TypeError);
-      Object.assign(model, { references: [a, b] });
-      const unit = new (first.constructor as new () => UcpUnit & { init(m: object): UcpUnit })().init(model);
+      expect(() => Object.assign(model, { references: [a, b] })).toThrow(TypeError); // … nor a reassignment by the holder (87a49ef finding) …
+      const fresh = new (model.constructor as new () => { init(json: object): object; toJSON(): object })().init({ ...(model as unknown as { toJSON(): object }).toJSON(), references: [a, b] });
+      const unit = new (first.constructor as new () => UcpUnit & { init(m: object): UcpUnit })().init(fresh); // … but init() with a model
       expect(unit.references).toEqual([a, b]); // what the model tracks, by value …
       expect(unit.references[0]).not.toBe(a); // … as FROZEN SNAPSHOTS, never the caller's objects
       expect(unit.references.every((r) => r.kind === 'references' && r.target === first.uuid)).toBe(true);
@@ -171,12 +172,15 @@ describe('T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTeste
 });
 
 describe('T5.4 · 87a49ef re-gate · the model FIELD is a second entry path (oopTester finding)', () => {
-  it.skip('FINDING T5.4 one-entry-path (measured on 87a49ef, NOT in the green count): the kind guard and the frozen tracking run only INSIDE init(). A caller that passed its model to init() still holds it, and `m.references = [kind contains]` — type-legal, `references` is a public RelationshipModel[] field — is EXPOSED by Unit.references afterwards. Owner: oopExpert (e.g. adopt a COPY of the model, or make references init-only). Flip when fixed.', () => {
+  it('FINDING T5.4 one-entry-path (oopTester, measured on 87a49ef) — FIXED: once a unit tracks a model, an outside holder cannot reassign its references (non-writable at tracking time: the assignment THROWS); the unit exposes only kind references', () => {
     const wrong = new RelationshipModel().init({ name: 'references', kind: 'contains', source: 'S', target: 'T', multiplicity: '1', redefines: '' } as never);
     const m = new NodeShellModel();
     const unit = new NodeShell().init(m);
-    m.references = [wrong];
+    expect(() => {
+      m.references = [wrong];
+    }).toThrow(TypeError);
     expect(unit.references.every((r) => r.kind === 'references')).toBe(true);
+    expect(unit.references).toEqual([]);
   });
 });
 

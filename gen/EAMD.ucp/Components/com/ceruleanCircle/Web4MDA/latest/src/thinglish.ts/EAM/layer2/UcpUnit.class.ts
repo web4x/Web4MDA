@@ -39,8 +39,15 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   init(json?: Init<M> | M): this {
     if (json instanceof Model) this.model = json;
     else this.model = this.build(json);
-    Object.assign(this.model, {
-      references: this.tracked(this.model.references ?? []),
+    // TRACKING TIME (oopTester on 87a49ef): the model's references become a NON-WRITABLE own property, so an outside
+    // holder of the model cannot reassign them (`m.references = …` throws); still enumerable (the JSON carries them) and
+    // configurable only so init() — the ONE path — can re-track the same model. A deliberate defineProperty/Reflect
+    // rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron's question.
+    Object.defineProperty(this.model, 'references', {
+      value: this.tracked(this.model.references ?? []),
+      writable: false,
+      enumerable: true,
+      configurable: true,
     });
     this.initialized = true;
     return this;

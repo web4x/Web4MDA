@@ -7046,8 +7046,15 @@ class M1Catalog extends UcpComponent {
           body: [
             "if (json instanceof Model) this.model = json;",
             "else this.model = this.build(json);",
-            "Object.assign(this.model, {",
-            "  references: this.tracked(this.model.references ?? []),",
+            "// TRACKING TIME (oopTester on 87a49ef): the model's references become a NON-WRITABLE own property, so an outside",
+            "// holder of the model cannot reassign them (`m.references = \u2026` throws); still enumerable (the JSON carries them) and",
+            "// configurable only so init() \u2014 the ONE path \u2014 can re-track the same model. A deliberate defineProperty/Reflect",
+            "// rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron's question.",
+            "Object.defineProperty(this.model, 'references', {",
+            "  value: this.tracked(this.model.references ?? []),",
+            "  writable: false,",
+            "  enumerable: true,",
+            "  configurable: true,",
             "});",
             "this.initialized = true;",
             "return this;"
