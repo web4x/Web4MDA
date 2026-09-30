@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JS, deliberately: the launcher must run on ANY node, so it is not TypeScript
 import { REQUIRED_MAJOR, candidates, lastResort, majorOf, resolve } from '../scripts/node22.mjs';
 import { Generated } from './Generated.js';
+import { Scratch } from './Scratch.js';
 
 type Resolve = (list: string[], probe: (c: string) => string) => string | undefined;
 const resolveNode = resolve as Resolve;
@@ -19,8 +20,9 @@ class Shell {
   get node(): string {
     return spawnSync('node', ['--version'], { env: { ...process.env, PATH: this.path }, encoding: 'utf8' }).stdout.trim();
   }
-  run(script: string): { status: number; out: string } {
-    const r = spawnSync('npm', ['run', script], { env: { ...process.env, PATH: this.path }, encoding: 'utf8' });
+  /** `npm run <script>` in `cwd` — a SCRATCH copy for any script that writes (AC2b b: no test rewrites the committed tree). */
+  run(script: string, cwd: string): { status: number; out: string } {
+    const r = spawnSync('npm', ['run', script], { cwd, env: { ...process.env, PATH: this.path }, encoding: 'utf8' });
     return { status: r.status ?? -1, out: `${r.stdout}\n${r.stderr}` };
   }
 }
@@ -34,7 +36,13 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
   it('ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error', (ctx) => {
     const shell = new Shell().init(AMBIENT);
     if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution
-    const r = shell.run('start');
+    const scratch = new Scratch().init();
+    let r = { status: -1, out: '' };
+    try {
+      r = shell.run('start', scratch.root);
+    } finally {
+      scratch.drop();
+    }
     expect(r.status).toBe(0);
     expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
     expect(r.out).toContain(gen.packageFile('readme.md', 'test', 'sample'));
@@ -67,7 +75,13 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
   });
 
   it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {
-    const r = new Shell().init(NODE22).run('start');
+    const scratch = new Scratch().init();
+    let r = { status: -1, out: '' };
+    try {
+      r = new Shell().init(NODE22).run('start', scratch.root);
+    } finally {
+      scratch.drop();
+    }
     expect(r.status).toBe(0);
     expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
     expect(r.out).not.toContain('Web4MDA needs Node');

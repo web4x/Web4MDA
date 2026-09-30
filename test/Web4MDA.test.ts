@@ -46,14 +46,21 @@ describe('Web4MDA', () => {
 
   // AC3 budget (oopPO ruling 2026-09-28, oopTester measured): start() ~3.4s isolated, ~4.1s in the full suite = 80-97% of the
   // 5s default, so load variance timed it out (5044ms). 15s still REDs a 3x slowdown — no regression masked. This test only.
-  it('start() runs when this module is the entry point, and exposes the whole chain as Web4MDA.running (AC3: every step awaited)', async () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
-    expect(Web4MDA.start(['node', '/x/Web4MDA.js'], 'file:///x/Web4MDA.js')).toBe(true);
-    expect(Web4MDA.running).toBeInstanceOf(Promise);
-    await Web4MDA.running;
-    expect(log).toHaveBeenCalledWith('Web4MDA v0.1.0');
-    log.mockRestore();
-  }, 15_000);
+  // AC2b (b): this test once ran the REAL chain here — generate + package.json write — in the REPO ROOT, rewriting 536
+  // tracked files every suite run. What it claims is start()'s DISPATCH; the chain's output is gated where it may run:
+  // test/Pipeline.test.ts runs the real `npm start` (this same entry) in a SCRATCH copy and compares gen/ byte for byte.
+  it('start() runs the chain when this module is the entry point, and exposes it as Web4MDA.running — without writing the repo', async () => {
+    const chain = Promise.resolve(true);
+    const main = vi.spyOn(Web4MDA.prototype, 'main').mockReturnValue(chain);
+    try {
+      expect(Web4MDA.start(['node', '/x/Web4MDA.js'], 'file:///x/Web4MDA.js')).toBe(true);
+      expect(main).toHaveBeenCalledOnce();
+      expect(Web4MDA.running).toBe(chain); // the SAME promise the chain returned — a caller awaits the whole chain
+      await Web4MDA.running;
+    } finally {
+      main.mockRestore();
+    }
+  });
 
   it('start() sets no chain running when this module is NOT the entry point (the guard is the only path)', () => {
     Web4MDA.running = undefined;
