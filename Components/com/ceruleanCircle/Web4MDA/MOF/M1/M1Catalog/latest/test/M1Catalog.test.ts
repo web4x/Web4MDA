@@ -51,6 +51,7 @@ class M1SourceFiles {
     return [M1SourceFiles.placed]; // the ONE placed MOF unit (Tron d2cf919) — DERIVED, never a hand path
   }
   private static placed: string | undefined = undefined;
+  private static readonly generator = new M1Catalog().init(); // asked what it GENERATES — derived, never a directory list
   /** The placed unit's file under the source root, DERIVED from the layout (the repo MIRRORS it, spec/component-model.md rule 6). */
   static get placedPath(): string {
     const catalog = new M1Catalog().init();
@@ -67,6 +68,7 @@ class M1SourceFiles {
       if (e.isDirectory()) return this.walk(path);
       if (`/${path}`.includes('/latest/test/')) return []; // AC4b: a component's tests are not classes
       if (`/${path}`.includes('/latest/model/')) return []; // spec 12 rule 4: a component's model sources DEFINE classes, they are not classes
+      if (M1SourceFiles.generator.isGenerated(`/${path}`)) return []; // spec 12 rule 6 (a): GENERATED home-language output (thinglish.ts…) is not a source
       if (this.exempt.includes(path)) return [];
       return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
     });
@@ -105,7 +107,7 @@ describe('M1Catalog', () => {
   afterAll(() => rmSync(root, { recursive: true, force: true }));
   let generated: string[] = []; // produced ONCE before any arm: every test that reads the tree is self-sufficient (runs alone under -t)
   beforeAll(async () => {
-    generated = await new M1Catalog().init().generate(root);
+    generated = await new M1Catalog().init().generate(root, root); // home = the tmp root too: a test NEVER writes the real Components/ tree
   }, 120000);
 
   it('has the radical-OOP shape (spec §3)', () => {
@@ -166,8 +168,10 @@ describe('M1Catalog', () => {
   const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived from the model, never a hand list (Process joined in spec 12 inc 3)
 
   // eamd-ucp AC5: the generated tree is the ONLY address — every read asks the layout for the class's Folder.
-  const layout = new M1Catalog().init().layout(root);
-  const where = (name: string, directory: string): string => layout.classFolder(name, directory).path;
+  const catalog = new M1Catalog().init();
+  const layout = catalog.layout(root);
+  const home = catalog.homeLayout(root); // spec 12 rule 6 (a): home languages live in their component (<root>/Components/…)
+  const where = (name: string, directory: string): string => (catalog.homeDirectories.includes(directory) ? home : layout).classFolder(name, directory).path;
 
   it('generate() writes every class in every language the components do NOT hold: js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd — never ts (spec 12 AC6)', async () => {
     const written = generated.map((p) => p.slice(root.length + 1));

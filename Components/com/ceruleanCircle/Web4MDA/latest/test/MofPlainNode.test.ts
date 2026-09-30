@@ -31,7 +31,7 @@ class PlainNodeMof {
         if (e.isDirectory()) walk(p); else if (p.includes('/src/js/') && p.endsWith('.js') && wanted.has(p.split('/').pop().slice(0, -3))) files.push(p); } };
       const wanted = new Set(JSON.parse(process.argv[2]));
       const abstracts = new Set(JSON.parse(process.argv[3]));
-      walk(process.argv[1] + '/gen');
+      walk(process.argv[1] + '/Components'); // spec 12 rule 6 (a): the generated MOF js lives in its component, not gen/
       const ok = []; const fail = [];
       for (const f of files.sort()) {
         const name = f.split('/').pop().replace(/\\.js$/, '');
@@ -53,6 +53,9 @@ class PlainNodeMof {
   }
 }
 
+/** What the pipeline GENERATES (spec 12 rule 6 a) — never a class source. */
+const GENERATOR = new M1Catalog().init();
+
 /** Every class file under src/MOF — the population the generated MOF JS must cover (ground truth, not a count). */
 const mofOnDisk = (): string[] => {
   const out: string[] = [];
@@ -60,7 +63,7 @@ const mofOnDisk = (): string[] => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (e.isDirectory()) {
         if (e.name !== 'model') walk(`${d}/${e.name}`); // spec 12 rule 4: a component's model/ holds model sources, not classes
-      } else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts')) out.push(e.name.replace(/\.ts$/, ''));
+      } else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !GENERATOR.isGenerated(`${d}/`)) out.push(e.name.replace(/\.ts$/, '')); // generated thinglish.ts is output
     }
   };
   walk('Components/com/ceruleanCircle/Web4MDA/MOF');
@@ -82,7 +85,7 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   it('is failable: a MOF module that throws under plain node is SEEN and named (seed -> RED)', () => {
     const root = mkdtempSync(`${tmpdir()}/web4mda-mofnode-`);
     try {
-      const dir = `${root}/gen/EAMD.ucp/Components/x/MOF/M9/Broken/latest/src/js/EAM/layer2`;
+      const dir = `${root}/Components/x/MOF/M9/Broken/latest/src/js/EAM/layer2`;
       mkdirSync(dir, { recursive: true });
       writeFileSync(`${dir}/Broken.js`, 'export class Broken {\n  constructor() {}\n  init() {\n    return notDefinedAnywhere(this);\n  }\n}\n');
       writeFileSync(`${dir}/Fine.js`, 'export class Fine {\n  constructor() {}\n  init() {\n    return this;\n  }\n}\n');
@@ -98,7 +101,7 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   it('RUNTIME BACKSTOP is failable: string-to-code in an executed MOF module THROWS under the plain-node gate, whatever the spelling (seed -> RED); plain code runs', () => {
     const root = mkdtempSync(`${tmpdir()}/web4mda-mofnode-`);
     try {
-      const dir = `${root}/gen/EAMD.ucp/Components/x/MOF/M9/Evil/latest/src/js/EAM/layer2`;
+      const dir = `${root}/Components/x/MOF/M9/Evil/latest/src/js/EAM/layer2`;
       mkdirSync(dir, { recursive: true });
       const shapes: Record<string, string> = {
         EvilEval: "globalThis['ev' + 'al']('1 + 1')",

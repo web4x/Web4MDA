@@ -58,10 +58,16 @@ class ExpectedComponent {
 /** Arm A: the expected set, read from the MODEL only. */
 class ExpectedSet {
   private models: ClassModel[] = [];
+  private placed = '';
   constructor() {}
   init(catalog: M1Catalog = new M1Catalog().init()): this {
     this.models = [...catalog.classes().filter((c) => c.namespace.startsWith('MOF.')), catalog.placedModel()];
+    this.placed = catalog.placedModel().name;
     return this;
+  }
+  /** The components with a gen/ folder: since spec 12 inc 6 C2 the placed unit's languages are ALL home languages — none in gen/. */
+  get genComponents(): ExpectedComponent[] {
+    return this.components.filter((c) => c.name !== this.placed);
   }
   get all(): ClassModel[] {
     return this.models;
@@ -87,18 +93,18 @@ class LayoutOnDisk {
     const pkg = `${this.gen}/${PKG.slice('gen/'.length)}`;
     const top = readdirSync(this.gen).sort();
     if (JSON.stringify(top) !== JSON.stringify(['EAMD.ucp'])) v.push(`F: gen/ holds ${JSON.stringify(top)}`);
-    const want = expected.components.map((c) => c.folder).sort();
+    const want = expected.genComponents.map((c) => c.folder).sort();
     const names = new Set(expected.all.map((m) => m.name));
     const found = this.dirs(pkg).filter((d) => names.has(d.split('/').pop() ?? '')).sort();
     for (const w of want) if (!found.includes(w)) v.push(`C: missing ${w}`);
     for (const f of found) if (!want.includes(f)) v.push(`C: extra ${f}`);
     for (const w of want) if (!existsSync(`${pkg}/${w}/latest/src`)) v.push(`B: ${w} has no latest/src`);
-    const mxWant = [...new Set(expected.components.map((c) => c.mx))].sort();
+    const mxWant = [...new Set(expected.genComponents.map((c) => c.mx))].sort();
     const mxFound = existsSync(`${pkg}/MOF`) ? readdirSync(`${pkg}/MOF`).sort() : [];
     if (JSON.stringify(mxFound) !== JSON.stringify(mxWant)) v.push(`C: MOF/ holds ${JSON.stringify(mxFound)}, model wants ${JSON.stringify(mxWant)}`);
     for (const u of expected.packageUnits) {
-      // read in a GENERATED language (js): the TypeScript is the components' own src, no longer mirrored into gen/ (spec 12 AC6)
-      if (!this.files(`${pkg}/latest/src/js`).some((f) => f.endsWith(`/${u.name}.js`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/js`);
+      // read in a language that still lives in gen/ (puml): ts is the components' own src (AC6) and js/thinglish.* are home languages (rule 6 a)
+      if (!this.files(`${pkg}/latest/src/puml`).some((f) => f.endsWith(`/${u.name}.puml`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/puml`);
     }
     return v;
   }
@@ -440,7 +446,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'dropped component': [(p) => rmSync(`${p}/MOF/M1/M1Sample`, { recursive: true }), /^C: missing MOF\/M1\/M1Sample$/],
       'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
       'gen/ pollution': [(_p, g) => mkdirSync(`${g}/stray`), /^F: gen\/ holds/],
-      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/js/EAM`)) rmSync(`${p}/latest/src/js/EAM/${d}/M3Element.js`, { force: true }); }, /^A: package unit M3Element missing/],
+      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/puml/EAM`)) rmSync(`${p}/latest/src/puml/EAM/${d}/M3Element.puml`, { force: true }); }, /^A: package unit M3Element missing/],
     };
     for (const [label, [seed, guard]] of Object.entries(seeds)) {
       const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);

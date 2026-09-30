@@ -1,9 +1,9 @@
-import { DefaultFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js';
-import { FileModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
-import { Namespace } from '../../../../../../../../Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js';
-import { UcpComponent } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
-import { Version } from '../../../../../../../../Version/latest/src/thinglish.js/EAM/layer2/Version.class.js';
-import { Web4MDA } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/Web4MDA.class.js';
+import { DefaultFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
+import { FileModel } from '../../../../../../../../latest/src/js/EAM/layer3/FileModel.js';
+import { Namespace } from '../../../../../../../../Namespace/latest/src/js/EAM/layer2/Namespace.js';
+import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+import { Version } from '../../../../../../../../Version/latest/src/js/EAM/layer2/Version.js';
+import { Web4MDA } from '../../../../../../../../latest/src/js/EAM/layer2/Web4MDA.js';
 
 export class M1Layout extends UcpComponent {
   static components = new Map();
@@ -33,6 +33,17 @@ export class M1Layout extends UcpComponent {
     const eamd = this.plain(this.root, 'EAMD.ucp');
     const components = this.plain(eamd, 'Components');
     this.plain(eamd, 'Scenarios');
+    return this.populate(catalog, components);
+  }
+
+  layOutHome(catalog, base = '') {
+    this.root = new DefaultFolder().init({
+      name: base === '' ? 'Components' : base,
+    });
+    return this.populate(catalog, base === '' ? this.root : this.plain(this.root, 'Components'));
+  }
+
+  populate(catalog, components) {
     this.pkg = new Web4MDA().init();
     Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
     this.latest = Version.latest(this.pkg);

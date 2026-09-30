@@ -230,6 +230,7 @@ class MofOnDisk {
   names(): string[] {
     return this.walk('Components')
       .filter((f) => !f.includes('/latest/test/') && !f.includes('/latest/model/')) // spec 12 rule 4: model sources define classes
+      .filter((f) => !new M1Catalog().init().isGenerated(f)) // spec 12 rule 6 (a): generated thinglish.ts is output, not a class source
       .map((f) => (f.split('/').pop() ?? '').replace(/\.ts$/, ''))
       .filter((n) => /^M[123][A-Z]/.test(n))
       .sort();

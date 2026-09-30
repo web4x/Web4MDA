@@ -17,6 +17,9 @@ import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Source } from './Source.js';
 
+/** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
+const GENERATOR = new M1Catalog().init();
+
 /** AC2 name scan: every catalogued model attribute whose NAME contains `path` (any case, anywhere — `filePath` too). */
 class StoredPathNames {
   private classes: ClassModel[] = [];
@@ -293,7 +296,7 @@ class AttachSites {
     return out;
   }
   sources(root = 'Components'): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/'));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/') && !GENERATOR.isGenerated(f));
   }
 }
 

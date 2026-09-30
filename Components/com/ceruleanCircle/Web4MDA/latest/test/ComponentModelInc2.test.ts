@@ -2,6 +2,10 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
 import { Source } from './Source.js';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+
+/** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
+const GENERATOR = new M1Catalog().init();
 
 /**
  * spec/component-model.md (spec 12) AC2, increment 2 — oopTester gate at 57927eb: every file I/O routes through the file
@@ -52,7 +56,7 @@ const unitOf = (f: string): string => (f.split('/').pop() ?? '').replace(/(\.cla
 
 describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester)', () => {
   it('src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog\'s modelled node:fs body strings are data, not imports', () => {
-    const files = WALK.files('Components').filter((f) => f.endsWith('.ts') && !f.includes('/latest/test/'));
+    const files = WALK.files('Components').filter((f) => f.endsWith('.ts') && !f.includes('/latest/test/') && !GENERATOR.isGenerated(f)); // sources only: generated thinglish.ts is output
     expect(files.length).toBeGreaterThan(50);
     expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual([new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']);
     const definitions = new Source().init().definitions; // spec 12 rule 4: the catalog's bodies live in the per-class model sources
@@ -61,12 +65,12 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
   });
 
   it('the GENERATED surface (js, thinglish.ts, thinglish.js — derived walk; ts is the components\' own src, scanned above, never mirrored into gen/): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language', () => {
-    const files = WALK.files('gen').filter((f) => LANGUAGES.test(f) && /\.(ts|js)$/.test(f));
+    const files = WALK.files('Components').filter((f) => GENERATOR.isGenerated(f) && LANGUAGES.test(f) && /\.(ts|js)$/.test(f)); // spec 12 rule 6 (a): the generated languages live in their components
     expect(files.length).toBeGreaterThan(100);
     const hits = files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')));
     expect([...new Set(hits.map(unitOf))].sort()).toEqual(NODE_UNITS);
     expect(hits.map((f) => LANGUAGES.exec(f)?.[1] ?? '').sort()).toEqual(['js', 'js', 'thinglish.js', 'thinglish.js', 'thinglish.ts', 'thinglish.ts']);
-    expect(files.filter((f) => f.includes('/src/ts/')), 'no TypeScript mirror in gen/ (spec 12 AC6)').toEqual([]);
+    expect(WALK.files('gen').filter((f) => f.includes('/src/ts/')), 'no TypeScript mirror in gen/ (spec 12 AC6)').toEqual([]);
   });
 
   it('the declared semantic edge — exists() tolerates ENOENT only — keeps the real caller working: NodeShell.exists answers false for a missing path, true for node_modules', async () => {

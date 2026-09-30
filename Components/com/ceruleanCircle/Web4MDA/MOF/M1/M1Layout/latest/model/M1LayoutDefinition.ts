@@ -160,6 +160,55 @@ export class M1LayoutDefinition {
             "const eamd = this.plain(this.root, 'EAMD.ucp');",
             "const components = this.plain(eamd, 'Components');",
             "this.plain(eamd, 'Scenarios');",
+            'return this.populate(catalog, components);',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '063f9354-fee5-424c-9b8c-25d0f2331e97',
+          name: 'layOutHome',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e27ecb36-60fc-4b48-9a1d-bd5eafe6d3b9',
+              name: 'catalog',
+              type: 'M1Catalog',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '94cf8443-8b60-4165-8ca1-8d9e703c4457',
+              name: 'base',
+              type: '',
+              defaultValue: "''",
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'this.root = new DefaultFolder().init({',
+            "  name: base === '' ? 'Components' : base,",
+            '});',
+            "return this.populate(catalog, base === '' ? this.root : this.plain(this.root, 'Components'));",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'a9a257dc-f396-4d60-a5ee-88c5fe439a5e',
+          name: 'populate',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'dfce9f79-7bae-4768-be78-74a093ba1577',
+              name: 'catalog',
+              type: 'M1Catalog',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'c0993314-014a-485c-a1d1-fde400455b16',
+              name: 'components',
+              type: 'UcpComponent',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
             'this.pkg = new Web4MDA().init();',
             "Namespace.declare('com.ceruleanCircle', components).add(this.pkg);",
             'this.latest = Version.latest(this.pkg);',
@@ -174,7 +223,7 @@ export class M1LayoutDefinition {
             'for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);',
             'return this;',
           ],
-          visibility: 'public',
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: '9663f594-0998-4b7f-9b7a-63f83dd90e84',

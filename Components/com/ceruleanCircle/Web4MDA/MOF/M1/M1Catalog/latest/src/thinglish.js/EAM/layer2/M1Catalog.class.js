@@ -59,15 +59,17 @@ class M1Catalog extends UcpComponent {
    * at its Folder in the EAMD.ucp layout (`…/<owner>/latest/src/<language>/EAM/<layer>/`, spec/eamd-ucp.md) plus each
    * language's derived files (the `svg` from PlantUML). Returns the written paths.
    */
-  async generate(root = "gen") {
+  async generate(root = "gen", home = "") {
     await M1Catalog.load();
     await M1Layout.load(this);
     const layout = this.layout(root);
+    const homeLayout = this.homeLayout(home);
     const written = [];
     for (const language of this.languages().filter((l) => l.directory !== this.heldLanguage.directory)) {
-      language.within(layout);
+      const target = this.homeDirectories.includes(language.directory) ? homeLayout : layout;
+      language.within(target);
       for (const m1 of language.createExisting(this)) {
-        const folder = layout.classFolder(m1.name, language.directory);
+        const folder = target.classFolder(m1.name, language.directory);
         await new NodeJSFolder().init({
           name: folder.path
         }).create();
@@ -75,9 +77,24 @@ class M1Catalog extends UcpComponent {
         if (path !== "") written.push(path);
         written.push(...await language.derived(m1, layout));
       }
-      written.push(...await this.place(language, layout));
+      written.push(...await this.place(language, target));
     }
     return written;
+  }
+  /**
+   * The generated languages that already LIVE IN THEIR COMPONENT (spec 12 rule 6, Tron (a)): written to
+   * `<Owner>/latest/src/<language>/…` beside the TypeScript, never to gen/. inc 6 C2 moves the code languages; C3 moves
+   * the rest (diagrams, oosh, sample) and this set becomes every language — C4 then deletes gen/EAMD.ucp.
+   */
+  get homeDirectories() {
+    return ["js", "thinglish.ts", "thinglish.js"];
+  }
+  /**
+   * Whether a repository path is GENERATED output of a home language (`…/latest/src/<home directory>/…`) — never
+   * hand-written source. Derived from homeDirectories, so every source scan asks the generator what it wrote.
+   */
+  isGenerated(path) {
+    return this.homeDirectories.some((d) => path.includes(`/latest/src/${d}/`));
   }
   /**
    * The model of the ONE uncatalogued MOF unit — this class itself (Tron d2cf919: it cannot catalogue itself). Held only
@@ -156,6 +173,10 @@ class M1Catalog extends UcpComponent {
   /** The EAMD.ucp layout of every catalogued class under `root` (spec/eamd-ucp.md): the only address a writer has. */
   layout(root = "gen") {
     return new M1Layout().init().layOut(this, root);
+  }
+  /** The REPOSITORY's component layout (`[<base>/]Components/…`, spec 12 rule 6): where generated languages live. */
+  homeLayout(base = "") {
+    return new M1Layout().init().layOutHome(this, base);
   }
   /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {

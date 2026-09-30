@@ -38,7 +38,7 @@ class Generated {
     return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.walk(`${root}/${e.name}`) : [`${root}/${e.name}`]));
   }
   file(name: string): string {
-    const hits = this.walk('gen').filter((f) => f.includes('/src/js/') && f.endsWith(`/${name}.js`));
+    const hits = this.walk('Components').filter((f) => f.includes('/src/js/') && f.endsWith(`/${name}.js`)); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js), not gen/
     if (hits.length !== 1) throw new Error(`generated ${name}.js: expected exactly one under /src/js/, found ${hits.length}`);
     return `${process.cwd()}/${hits[0] ?? ''}`;
   }

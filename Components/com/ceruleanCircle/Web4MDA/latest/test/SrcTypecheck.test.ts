@@ -3,6 +3,10 @@ import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, wr
 import { tmpdir } from 'node:os';
 import { relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+
+/** What the pipeline GENERATES — never counted as a hand-written source. */
+const GENERATOR = new M1Catalog().init();
 
 /**
  * One `tsc --noEmit --listFiles` run over a tsconfig: its exit status, its named errors, and the source files it
@@ -55,6 +59,7 @@ class SourceFiles {
   init(dir: string, part: 'src' | 'test' | '' = ''): this {
     this.files = (readdirSync(dir, { recursive: true }) as string[])
       .filter((f) => f.endsWith('.ts') && `/${f}`.includes(`/latest/${part}`)) // AC4b: src and test live side by side in each <Component>/latest/
+      .filter((f) => !GENERATOR.isGenerated(`/${f}/`)) // spec 12 rule 6 (a): generated thinglish.ts is output — tsconfig excludes it (type-checked by M2ThinglishClass's own gate); the trailing / also drops the DIRECTORY named thinglish.ts (readdirSync recursive lists it and it ends in .ts)
       .map((f) => `${dir}/${f}`)
       .sort();
     return this;

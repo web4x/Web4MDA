@@ -28,10 +28,10 @@ export class TestFolder {
     return {
       'CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
       'Child.ts': 'ad76fd9a5f8f5d3237f22781496ff74671c32ed84c2c0885009d113f0602d300',
-      'Generated.ts': '9c1c44fe469d268597d4d8a6c054c31925de04160b11c2b77d8214fbf44caaf7',
+      'Generated.ts': '7e83f1ce24ee68cb211847842292304c505db479922456fd4583ee81ccd354e4',
       'LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
       'Scratch.ts': 'b5bb7fc1b9124af51a6b16e50e9fa85dd91957398ffb450186352c3f8c79c01c',
-      'Source.ts': 'cd4e6a70048e0f0976cdb2d1ab8aa11cfe92d36b37d075080b793dbdf77623a0',
+      'Source.ts': 'e3dec5c827fae8372f35b78157619166ab9cbd47c20079bff1be37eb6c1abaf2',
       'TestFolder.ts': '78584ede2bbf622b35f673f9928eaf17ba5c66b2a677c469adf8ecfecf03a967',
       'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'fixtures/budget/Slow.fixture.ts': '63eeb9084b1997c94f653e98ef1167b4c8356e2c783148b3f7c3c74e52aa4959',

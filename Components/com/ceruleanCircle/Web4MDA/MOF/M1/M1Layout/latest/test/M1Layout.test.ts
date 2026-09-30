@@ -117,7 +117,10 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   const classes = catalog.classes();
   const placedUnits = [catalog.placedModel()]; // the placed MOF unit(s) (Tron d2cf919, design (a)): layout modules like any other
   const units = [...classes, ...placedUnits].length; // DERIVED from the models, never a hand +1
-  const generated = new Tree().init('gen/EAMD.ucp').files;
+  // spec 12 rule 6 (a): the HOME languages are generated into the components (Components/…/latest/src/<language>), the rest into gen/
+  const generated = [...new Tree().init('gen/EAMD.ucp').files, ...new Tree().init('Components').files.filter((f) => catalog.isGenerated(f))];
+  /** An oracle path (gen/EAMD.ucp/…) where the file really is: a home language lives at the MIRRORED path in the repo's Components/. */
+  const located = (f: string): string => (catalog.isGenerated(f) ? f.replace(/^gen\/EAMD\.ucp\//, '') : f);
   const held = catalog.heldLanguage.directory; // what the components HOLD (their own src/ts): never generated into gen/ (spec 12 AC6)
   const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
 
@@ -131,11 +134,11 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const notHeld = (f: string): boolean => !f.includes(`/src/${held}/`); // the held language is the components' own src, not a gen/ file
     const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f)).filter(notHeld);
     expect(placed).toHaveLength(3);
-    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).sort();
+    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).map(located).sort();
     expect(generated.filter((f) => !notHeld(f)), `no ${held} file in gen/`).toEqual([]);
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
     const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
-    expect(classFiles).toEqual(expected);
+    expect([...classFiles].sort()).toEqual(expected);
     const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
     expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skipped.length, TOTAL: expected.length + skipped.length });
     expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * 6 + placed.length);

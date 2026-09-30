@@ -213,7 +213,7 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
   });
 
   it('the GENERATED JavaScript executes it: layout js NodeShell + RelationshipModel refuse a wrong kind, track frozen snapshots, serialise', async () => {
-    const layout = new M1Catalog().init().layout('gen');
+    const layout = new M1Catalog().init().homeLayout(); // spec 12 rule 6 (a): js lives in its component
     const load = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${layout.classFolder(name, 'js').path}/${name}.js`).href)) as Record<string, unknown>;
     const Shell = (await load('NodeShell'))['NodeShell'] as new () => { init(json: object): { uuid: string; references: ReadonlyArray<{ target: string }> } };
     const Relationship = (await load('RelationshipModel'))['RelationshipModel'] as new () => { init(json: object): { target: string } };

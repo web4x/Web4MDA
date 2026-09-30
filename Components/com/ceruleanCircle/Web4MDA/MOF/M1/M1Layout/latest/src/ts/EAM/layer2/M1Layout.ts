@@ -58,6 +58,23 @@ export class M1Layout extends UcpComponent<FileModel> {
     const eamd = this.plain(this.root, 'EAMD.ucp');
     const components = this.plain(eamd, 'Components');
     this.plain(eamd, 'Scenarios');
+    return this.populate(catalog, components);
+  }
+
+  /**
+   * Lays out the REPOSITORY's own component tree (spec 12 rule 6, Tron (a)): `[<base>/]Components/com/ceruleanCircle/…`
+   * — where every generated language lives, beside the TypeScript. `base` '' is the repository itself; a test passes a
+   * scratch directory. The same tree as layOut(), rooted at the components instead of gen/EAMD.ucp.
+   */
+  layOutHome(catalog: M1Catalog, base = ''): this {
+    this.root = new DefaultFolder().init({
+      name: base === '' ? 'Components' : base,
+    });
+    return this.populate(catalog, base === '' ? this.root : this.plain(this.root, 'Components'));
+  }
+
+  /** Below the components folder, the same for every root: the Package, its namespaces, one folder per component. */
+  private populate(catalog: M1Catalog, components: UcpComponent): this {
     this.pkg = new Web4MDA().init();
     Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
     this.latest = Version.latest(this.pkg);

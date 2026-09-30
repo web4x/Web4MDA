@@ -15,6 +15,8 @@ import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/
 import { Source } from '../../../../../latest/test/Source.js';
 
 /** The import lines of a source file — the only place a dependency can hide. */
+const GENERATOR = new M1Catalog().init(); // what the pipeline GENERATES (spec 12 rule 6 a) — never scanned as a source
+
 class Imports {
   private lines: string[] = [];
   constructor() {}
@@ -69,7 +71,7 @@ class Factories {
     const walk = (d: string): void => {
       for (const e of readdirSync(d, { withFileTypes: true })) {
         if (e.isDirectory()) walk(`${d}/${e.name}`);
-        else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !`${d}/`.includes('/latest/test/')) out.push(`${d}/${e.name}`); // AC4b: never a component's test/
+        else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !`${d}/`.includes('/latest/test/') && !GENERATOR.isGenerated(`${d}/`)) out.push(`${d}/${e.name}`); // AC4b: never a component's test/; never generated output (spec 12 rule 6 a)
       }
     };
     walk(this.dir);
@@ -150,7 +152,8 @@ describe('M3Class', () => {
 
   it('AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class', async () => {
     const scan = new Factories().init('Components');
-    const onDisk = Child.execFileSync('find', ['Components', '-name', '*.ts', '!', '-name', '*.test.ts', '!', '-path', '*/latest/test/*'], { encoding: 'utf8' })
+    const generated = GENERATOR.homeDirectories.flatMap((d) => ['!', '-path', `*/latest/src/${d}/*`]); // the oracle excludes what the generator WROTE — derived from it; -type f: a DIRECTORY named thinglish.ts matches -name '*.ts'
+    const onDisk = Child.execFileSync('find', ['Components', '-type', 'f', '-name', '*.ts', '!', '-name', '*.test.ts', '!', '-path', '*/latest/test/*', ...generated], { encoding: 'utf8' })
       .split('\n')
       .filter((f) => f !== '')
       .sort();

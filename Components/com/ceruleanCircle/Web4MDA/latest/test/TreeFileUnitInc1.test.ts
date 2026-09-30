@@ -192,7 +192,7 @@ describe('T1-T8 · increment 1 · production classes (oopTester)', () => {
 });
 
 describe('T2/T4/T6 · increment 1 · the GENERATED JS executes the same rules (oopTester)', () => {
-  const gen = new Walk().init().files('gen').filter((f) => f.includes('/src/js/') && f.endsWith('.js'));
+  const gen = new Walk().init().files('Components').filter((f) => f.includes('/src/js/') && f.endsWith('.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js), not gen/
   const find = (name: string): string => {
     const hits = gen.filter((f) => f.endsWith(`/${name}.js`));
     if (hits.length !== 1) throw new Error(`generated ${name}.js: expected exactly one under /src/js/, found ${hits.length}`);

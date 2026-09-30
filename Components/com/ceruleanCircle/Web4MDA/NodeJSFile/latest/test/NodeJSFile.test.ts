@@ -9,6 +9,9 @@ import { NodeJSFile } from '../src/ts/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Source } from '../../../latest/test/Source.js';
 
+/** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
+const GENERATOR = new M1Catalog().init();
+
 /** The code of a source text with strings and comments consumed (per line, left to right) — what a scan may judge. */
 class Code {
   constructor() {}
@@ -209,7 +212,7 @@ describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = th
   });
 
   it('the GENERATED JavaScript executes the contract: layout js NodeJSFolder/NodeJSFile round-trip on a temp root', async () => {
-    const layout = new M1Catalog().init().layout('gen');
+    const layout = new M1Catalog().init().homeLayout(); // spec 12 rule 6 (a): js lives in its component
     const load = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${layout.classFolder(name, 'js').path}/${name}.js`).href)) as Record<string, unknown>;
     type JsFile = { read(): Promise<string>; write(t: string): Promise<unknown>; writeAtomic(t: string): Promise<unknown>; exists(): Promise<boolean>; path: string };
     type JsFolder = { create(): Promise<unknown>; list(): Promise<Array<{ name: string }>>; file(n: string): JsFile; remove(): Promise<unknown>; exists(): Promise<boolean> };
@@ -245,7 +248,7 @@ class FsImports {
       .flatMap((raw, i) => (/\bimport\s*\(\s*''\s*\)|\bfrom\s*''/.test(code.of(raw)) && /['"`](node:)?fs(\/promises)?['"`]/.test(raw) ? [`${file}:${i + 1}`] : []));
   }
   sources(root = 'Components'): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/'));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/') && !GENERATOR.isGenerated(f));
   }
 }
 

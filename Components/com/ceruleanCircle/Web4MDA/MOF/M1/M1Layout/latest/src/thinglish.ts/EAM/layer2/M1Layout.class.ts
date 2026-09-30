@@ -1,38 +1,51 @@
-import { DefaultFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
-import { FileModel } from '../../../../../../../../latest/src/js/EAM/layer3/FileModel.js';
-import { Namespace } from '../../../../../../../../Namespace/latest/src/js/EAM/layer2/Namespace.js';
-import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
-import { Version } from '../../../../../../../../Version/latest/src/js/EAM/layer2/Version.js';
-import { Web4MDA } from '../../../../../../../../latest/src/js/EAM/layer2/Web4MDA.js';
+import type { ClassModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ClassModel.class.js';
+import { DefaultFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
+import { FileModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
+import { Namespace } from '../../../../../../../../Namespace/latest/src/thinglish.ts/EAM/layer2/Namespace.class.js';
+import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+import { Version } from '../../../../../../../../Version/latest/src/thinglish.ts/EAM/layer2/Version.class.js';
+import { Web4MDA } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/Web4MDA.class.js';
+import type { M1Catalog } from '../../../../../../M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.js';
 
-export class M1Layout extends UcpComponent {
-  static components = new Map();
-  root = undefined;
-  pkg = undefined;
-  latest = undefined;
-  models = new Map();
-  owners = new Map();
-  layers = new Map();
-  standIn = false;
+export class M1Layout extends UcpComponent<FileModel> {
+  private static components: Map<string, new () => UcpComponent> = new Map();
+  private root: DefaultFolder | undefined = undefined;
+  private pkg: UcpComponent | undefined = undefined;
+  private latest: Version | undefined = undefined;
+  private models: Map<string, ClassModel> = new Map();
+  private owners: Map<string, string> = new Map();
+  private layers: Map<string, string> = new Map();
+  private standIn = false;
   constructor() {
     super();
   }
 
-  static get typeArguments() {
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [FileModel] };
   }
 
-  get packageName() {
+  get packageName(): string {
     return 'Web4MDA';
   }
 
-  layOut(catalog, rootDirectory = 'gen') {
+  layOut(catalog: M1Catalog, rootDirectory = 'gen'): this {
     this.root = new DefaultFolder().init({
       name: rootDirectory,
     });
     const eamd = this.plain(this.root, 'EAMD.ucp');
     const components = this.plain(eamd, 'Components');
     this.plain(eamd, 'Scenarios');
+    return this.populate(catalog, components);
+  }
+
+  layOutHome(catalog: M1Catalog, base = ''): this {
+    this.root = new DefaultFolder().init({
+      name: base === '' ? 'Components' : base,
+    });
+    return this.populate(catalog, base === '' ? this.root : this.plain(this.root, 'Components'));
+  }
+
+  private populate(catalog: M1Catalog, components: UcpComponent): this {
     this.pkg = new Web4MDA().init();
     Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
     this.latest = Version.latest(this.pkg);
@@ -48,13 +61,13 @@ export class M1Layout extends UcpComponent {
     return this;
   }
 
-  static async load(catalog) {
+  static async load(catalog: M1Catalog): Promise<void> {
     const probe = new M1Layout().init();
     probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
     probe.layOut(catalog);
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
-      const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}`; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)
+      const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)
       const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature
       const ctor = module[c.name];
       if (ctor === undefined) throw new Error(`M1Layout.load: ${specifier} does not export a class '${c.name}'`);
@@ -62,14 +75,14 @@ export class M1Layout extends UcpComponent {
     }
   }
 
-  layerOf(c) {
+  layerOf(c: ClassModel): string {
     if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';
     if (this.realises(c.name, 'View')) return 'layer5';
     if (this.realises(c.name, 'Process')) return 'layer4'; // the layer-4 marker (oopPO ruling a935551; first Process: BrowserFile)
     return 'layer2';
   }
 
-  ownerOf(c) {
+  ownerOf(c: ClassModel): string {
     if (c.name === this.packageName) return this.packageName;
     if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
@@ -79,37 +92,37 @@ export class M1Layout extends UcpComponent {
     return this.packageName;
   }
 
-  classFolder(name, directory) {
+  classFolder(name: string, directory: string): UcpComponent {
     const owner = this.owners.get(name);
     const layer = this.layers.get(name);
     if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);
     return this.unitFolder(this.versionOf(owner), directory, layer);
   }
 
-  packageUnitFolder(model, directory) {
+  packageUnitFolder(model: ClassModel, directory: string): UcpComponent {
     return this.unitFolder(this.version, directory, this.layerOf(model));
   }
 
-  packageFolder(...segments) {
+  packageFolder(...segments: string[]): UcpComponent {
     return this.descend(this.version, segments);
   }
 
-  descend(folder, segments) {
+  private descend(folder: UcpComponent, segments: string[]): UcpComponent {
     const [first, ...rest] = segments;
     return first === undefined ? folder : this.descend(this.plain(folder, first), rest);
   }
 
-  folders() {
+  folders(): UcpComponent[] {
     return this.root === undefined ? [] : this.collect(this.root, []);
   }
 
-  collect(f, all) {
+  private collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[] {
     all.push(f);
     for (const child of f.children) if (child instanceof UcpComponent) this.collect(child, all);
     return all;
   }
 
-  specifier(from, to, directory, file) {
+  specifier(from: string, to: string, directory: string, file: string): string {
     const a = this.classFolder(from, directory).breadcrumb;
     const b = this.classFolder(to, directory).breadcrumb;
     let common = 0;
@@ -119,19 +132,19 @@ export class M1Layout extends UcpComponent {
     return `${up === 0 ? './' : '../'.repeat(up)}${down}${file}`;
   }
 
-  get version() {
+  private get version(): Version {
     if (this.latest === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
     return this.latest;
   }
 
-  versionOf(owner) {
+  private versionOf(owner: string): UcpComponent {
     if (owner === this.packageName) return this.version;
     const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);
     if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);
     return Version.latest(component);
   }
 
-  component(name) {
+  private component(name: string): void {
     const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
     if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
     const folder = new ctor().init({
@@ -141,11 +154,11 @@ export class M1Layout extends UcpComponent {
     Version.latest(folder);
   }
 
-  unitFolder(version, directory, layer) {
+  private unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent {
     return this.plain(this.plain(this.plain(this.plain(version, 'src'), directory), 'EAM'), layer);
   }
 
-  plain(parent, name) {
+  private plain(parent: UcpComponent, name: string): UcpComponent {
     const existing = parent.children.find((f) => f instanceof UcpComponent && f.name === name);
     if (existing instanceof UcpComponent) return existing;
     const created = new DefaultFolder().init({
@@ -155,21 +168,21 @@ export class M1Layout extends UcpComponent {
     return created;
   }
 
-  isComponent(name) {
+  private isComponent(name: string): boolean {
     return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent');
   }
 
-  parentOf(name) {
+  private parentOf(name: string): UcpComponent {
     const namespace = this.models.get(name)?.namespace ?? '';
     return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
   }
 
-  get owningPackage() {
+  private get owningPackage(): UcpComponent {
     if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
     return this.pkg;
   }
 
-  boundModel(name) {
+  private boundModel(name: string): string {
     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
       const bound = c.typeArguments['UcpComponent']?.[0];
       if (bound !== undefined) return bound;
@@ -177,7 +190,7 @@ export class M1Layout extends UcpComponent {
     return '';
   }
 
-  descends(name, ancestor) {
+  private descends(name: string, ancestor: string): boolean {
     const seen = new Set(['']); // typed by its element; '' is never a superclass (the loop stops on it)
     for (let s = this.bare(this.models.get(name)?.superclass ?? ''); s !== '' && !seen.has(s); s = this.bare(this.models.get(s)?.superclass ?? '')) {
       if (s === ancestor) return true;
@@ -186,14 +199,14 @@ export class M1Layout extends UcpComponent {
     return false;
   }
 
-  realises(name, iface) {
+  private realises(name: string, iface: string): boolean {
     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
       if (c.interfaces.map((i) => this.bare(i)).includes(iface)) return true;
     }
     return false;
   }
 
-  bare(type) {
+  private bare(type: string): string {
     return type.replace(/<.*$/, '');
   }
 }

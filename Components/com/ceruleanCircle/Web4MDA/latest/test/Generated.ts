@@ -8,19 +8,29 @@ import type { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1
  */
 export class Generated {
   private layout: M1Layout | undefined = undefined;
+  private home: M1Layout | undefined = undefined;
+  private homeDirectories: string[] = [];
   private root = '';
 
   constructor() {}
 
-  init(root: string): this {
+  /**
+   * `root` = where the gen/ languages were written; `home` = the base of the component tree the HOME languages were
+   * written to (spec 12 rule 6 (a): `[<home>/]Components/…/<Owner>/latest/src/<language>`) — '' = the repository's own.
+   */
+  init(root: string, home = ''): this {
+    const catalog = new M1Catalog().init();
     this.root = root;
-    this.layout = new M1Catalog().init().layout(root);
+    this.layout = catalog.layout(root);
+    this.home = catalog.homeLayout(home);
+    this.homeDirectories = catalog.homeDirectories;
     return this;
   }
 
-  /** A catalogued class's file in one language directory: `<its Folder>/<file>`. */
+  /** A catalogued class's file in one language directory: `<its Folder>/<file>` — in its component for a HOME language, in gen/ otherwise. */
   classFile(name: string, directory: string, file: string): string {
-    return `${this.tree.classFolder(name, directory).path}/${file}`;
+    const tree = this.homeDirectories.includes(directory) ? this.homeTree : this.tree;
+    return `${tree.classFolder(name, directory).path}/${file}`;
   }
 
   /** A package-level file (the package diagrams, the M0 sample): `<Package latest>/<segments…>/<file>`. */
@@ -40,6 +50,11 @@ export class Generated {
   /** The same path relative to the root directory (what a printed/committed file list shows under `gen/`). */
   relative(path: string): string {
     return path.startsWith(`${this.root}/`) ? path.slice(this.root.length + 1) : path;
+  }
+
+  private get homeTree(): M1Layout {
+    if (this.home === undefined) throw new Error('Generated: call init(root) first');
+    return this.home;
   }
 
   private get tree(): M1Layout {

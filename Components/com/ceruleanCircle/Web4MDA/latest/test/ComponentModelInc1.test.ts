@@ -53,7 +53,7 @@ class Surface {
   }
   /** The ONE generated JS file of `name` under a `/src/js/` folder. */
   generated(name: string): string {
-    const hits = this.walk('gen').filter((f) => f.includes('/src/js/') && f.endsWith(`/${name}.js`));
+    const hits = this.walk('Components').filter((f) => f.includes('/src/js/') && f.endsWith(`/${name}.js`)); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js), not gen/
     if (hits.length !== 1) throw new Error(`generated ${name}.js: expected exactly one under /src/js/, found ${hits.length}`);
     return hits[0] ?? '';
   }

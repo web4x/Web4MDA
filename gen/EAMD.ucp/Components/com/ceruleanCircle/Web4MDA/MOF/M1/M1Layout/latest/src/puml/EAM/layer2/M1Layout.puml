@@ -12,6 +12,8 @@ class M1Layout extends UcpComponent {
   +constructor()
   +packageName: string
   +layOut(catalog: M1Catalog, rootDirectory): this
+  +layOutHome(catalog: M1Catalog, base): this
+  -populate(catalog: M1Catalog, components: UcpComponent): this
   +{static} load(catalog: M1Catalog): Promise<void>
   +layerOf(c: ClassModel): string
   +ownerOf(c: ClassModel): string

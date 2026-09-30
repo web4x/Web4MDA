@@ -12,6 +12,8 @@ classDiagram
     +constructor()
     +packageName string
     +layOut(catalog, rootDirectory) this
+    +layOutHome(catalog, base) this
+    -populate(catalog, components) this
     +load(catalog)$ Promise<void>
     +layerOf(c) string
     +ownerOf(c) string

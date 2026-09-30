@@ -1,4 +1,5 @@
 import { readdirSync } from 'node:fs';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * Where the TypeScript SOURCE of a class lives (spec/component-model.md rule 6, AC4): the repo MIRRORS the EAMD layout,
@@ -7,6 +8,7 @@ import { readdirSync } from 'node:fs';
  */
 export class Source {
   private rootDirectory = 'Components';
+  private readonly generator = new M1Catalog().init(); // asked what it GENERATES (spec 12 rule 6 a) — derived, never a directory list
 
   constructor() {}
 
@@ -83,6 +85,7 @@ export class Source {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
       if (e.isDirectory()) return this.walk(path);
+      if (this.generator.isGenerated(path)) return []; // generated home-language output (thinglish.ts…) is never a source
       return e.name.endsWith('.ts') && path.includes('/latest/src/') ? [path] : []; // AC4b: a component's test/ sits beside its src/ — sources only
     });
   }

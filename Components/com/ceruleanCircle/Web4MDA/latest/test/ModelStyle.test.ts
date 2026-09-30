@@ -9,10 +9,13 @@ import { M2TypescriptClass } from '../../MOF/M2/M2TypescriptClass/latest/src/ts/
 import { Web4MDAModel } from '../src/ts/EAM/layer3/Web4MDAModel.js';
 import { Source } from './Source.js';
 
+/** What the pipeline GENERATES (spec 12 rule 6 a) — excluded from BOTH counts: generated thinglish.ts is output, never a source. */
+const GENERATOR = new M1Catalog().init();
+
 /** The committed TypeScript sources, counted by GIT — independent of every directory walk (oopPO: a walk vs a walk is circular). */
 const TRACKED_TS = {
   get count(): number {
-    const n = Child.execFileSync('git', ['ls-files', '--', 'Components/*.ts'], { encoding: 'utf8' }).split('\n').filter((l) => l.includes('/latest/src/') || l.includes('/latest/model/')).length; // sources only (AC4b: tests sit beside them)
+    const n = Child.execFileSync('git', ['ls-files', '--', 'Components/*.ts'], { encoding: 'utf8' }).split('\n').filter((l) => (l.includes('/latest/src/') || l.includes('/latest/model/')) && !GENERATOR.isGenerated(l)).length; // sources only (AC4b: tests sit beside them)
     if (n === 0) throw new Error('git ls-files found no Components/*.ts — the independent count is itself empty');
     return n;
   },
@@ -27,7 +30,7 @@ class Sources {
     const walk = (dir: string): void => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
         if (e.isDirectory()) walk(`${dir}/${e.name}`);
-        else if (e.name.endsWith('.ts')) this.paths.push(`${dir}/${e.name}`);
+        else if (e.name.endsWith('.ts') && !GENERATOR.isGenerated(`${dir}/`)) this.paths.push(`${dir}/${e.name}`); // generated thinglish.ts is output, not source
       }
     };
     walk(root);

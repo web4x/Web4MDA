@@ -6,6 +6,22 @@ import { Scratch } from './Scratch.js';
 import { describe, expect, it } from 'vitest';
 import { PlantUmlServer } from '../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { Generated } from './Generated.js';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+
+/** What the pipeline GENERATES (spec 12 rule 6 a) — derived from the generator, never a directory list. */
+const GENERATOR = new M1Catalog().init();
+
+/** The committed GENERATED surface, read from git: all of gen/ + the home-language files in Components/. */
+const SURFACE = {
+  committed(): string[] {
+    const tracked = Child.execFileSync('git', ['ls-files', 'gen', 'Components'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+    return tracked.filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort();
+  },
+  status(): string {
+    const lines = Child.execFileSync('git', ['status', '--porcelain', '--untracked-files=all', '--', 'gen', 'Components'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+    return lines.filter((l) => l.slice(3).startsWith('gen/') || GENERATOR.isGenerated(l.slice(3))).join('\n');
+  },
+};
 
 /**
  * The REAL generation pipeline as a child process — bare `npm start`, the ONE verb (the chain lives in `Web4MDA.generate()`, not package.json) —
@@ -26,9 +42,9 @@ class Pipeline {
    */
   run(): string[] {
     const out = Child.execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
-    return out.split('\n').filter((l) => l.startsWith('gen/')).sort();
+    return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // gen/ + the HOME languages written into Components/ (spec 12 rule 6 a)
   }
-  /** Every file under gen/, relative, sorted. */
+  /** Every GENERATED file, relative, sorted: all of gen/ + the home-language files in Components/ (spec 12 rule 6 a). */
   files(): string[] {
     const out: string[] = [];
     const walk = (dir: string): void => {
@@ -38,7 +54,9 @@ class Pipeline {
       }
     };
     walk('gen');
-    return out.sort();
+    const inGen = out.length;
+    walk('Components');
+    return [...out.slice(0, inGen), ...out.slice(inGen).filter((f) => GENERATOR.isGenerated(f))].sort();
   }
   /** A fingerprint of gen/ — content of every file. */
   fingerprint(): string {
@@ -73,8 +91,8 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   const gen = new Generated().init('gen'); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
     const svgReachable = await new PlantUmlServer().init().isReachable();
-    const committed = Child.execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
-    const clean = Child.execFileSync('git', ['status', '--porcelain', '--', 'gen'], { stdio: 'pipe' }).toString();
+    const committed = SURFACE.committed();
+    const clean = SURFACE.status();
     expect(clean, 'the working gen/ must BE the committed gen/ for the comparison below to mean "committed"').toBe('');
     const scratch = new Scratch().init();
     try {
@@ -86,9 +104,11 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
       expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
       const notCommitted = printed.filter((f) => !committed.includes(f));
       expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
-      const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', 'gen', `${scratch.root}/gen`], { encoding: 'utf8' });
-      expect(drift.stdout, 'the real pipeline produced a gen/ that differs from the committed one — commit the regenerate, or the model and gen/ drifted').toBe('');
-      expect(drift.status).toBe(0);
+      for (const dir of ['gen', 'Components']) { // Components/: the home languages are generated there; its held sources are copied, so any drift is generated drift
+        const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', dir, `${scratch.root}/${dir}`], { encoding: 'utf8' });
+        expect(drift.stdout, `the real pipeline produced a ${dir}/ that differs from the committed one — commit the regenerate, or the model and the generated files drifted`).toBe('');
+        expect(drift.status, dir).toBe(0);
+      }
       expect(printed.length).toBeGreaterThan(200);
     } finally {
       scratch.drop();
@@ -96,7 +116,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)', () => {
-    const committed = Child.execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+    const committed = SURFACE.committed();
     const scratch = new Scratch().init();
     try {
       scratch.edit('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
@@ -116,7 +136,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     try {
       scratch.edit('Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
       const printed = new Pipeline().init(scratch.root).run();
-      expect(printed.some((p) => p.includes('/src/ts/'))).toBe(false);
+      expect(printed.some((p) => GENERATOR.isGenerated(p))).toBe(false); // step 1 wrote NONE of the home languages (ts is held, never printed since C1)
       expect(printed).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // later steps still run: the loss is silent without the coverage check
     } finally {
       scratch.drop();

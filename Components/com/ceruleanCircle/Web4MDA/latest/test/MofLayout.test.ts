@@ -58,9 +58,10 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     expect(levels).toEqual(['MOF.M1', 'MOF.M2', 'MOF.M3']);
     expect(readdirSync(`${pkg}/MOF`).sort()).toEqual(levels.map((l) => l.split('.')[1]));
     expect(existsSync(`${pkg}/latest/MOF`)).toBe(false); // never INSIDE the Version (the pre-b8269f9 placement)
+    const placed = new M1Catalog().init().placedModel().name; // since spec 12 inc 6 C2 ALL its languages are home languages: no gen/ folder
     for (const level of levels) {
       const onDisk = readdirSync(`${pkg}/${level.replace('.', '/')}`).sort();
-      expect(onDisk, level).toEqual(models.filter((c) => c.namespace === level).map((c) => c.name).sort());
+      expect(onDisk, level).toEqual(models.filter((c) => c.namespace === level && c.name !== placed).map((c) => c.name).sort());
     }
     expect(existsSync(`${pkg}/latest/src/ts/EAM/layer2/M2AbstractClass.ts`)).toBe(false); // not hoisted to the package
   });
