@@ -1,0 +1,59 @@
+import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
+import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
+import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
+import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
+
+export class NodeJSFolder extends DefaultFolder {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [FileModel] };
+  }
+
+  override async exists(): Promise<boolean> {
+    const fs = await import('node:fs/promises');
+    try {
+      await fs.access(this.path);
+      return true;
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return false;
+      throw error;
+    }
+  }
+
+  override async remove(): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.rm(this.path, {
+      recursive: true,
+    });
+    return this;
+  }
+
+  override async create(): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.mkdir(this.path, {
+      recursive: true,
+    });
+    return this;
+  }
+
+  override async list(): Promise<Array<DefaultFile | DefaultFolder>> {
+    const fs = await import('node:fs/promises');
+    const entries = await fs.readdir(this.path, {
+      withFileTypes: true,
+    });
+    return entries.sort((a, b) => a.name.localeCompare(b.name)).map((e) => (e.isDirectory() ? this.folder(e.name) : this.file(e.name)));
+  }
+
+  protected override get fileKind(): new () => DefaultFile {
+    return NodeJSFile;
+  }
+
+  protected override get folderKind(): new () => DefaultFolder {
+    return NodeJSFolder;
+  }
+}
+
+NodeJSFolder.start();

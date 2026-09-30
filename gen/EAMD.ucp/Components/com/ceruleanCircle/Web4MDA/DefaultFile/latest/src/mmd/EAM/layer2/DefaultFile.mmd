@@ -2,6 +2,11 @@ classDiagram
   %% DefaultFile — M1 class 6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2
   class DefaultFile {
     +constructor()
+    +read() Promise<string>
+    +write(_text) Promise<this>
+    +exists() Promise<boolean>
+    +remove() Promise<this>
+    #refuse(operation) never
   }
   UcpComponent <|-- DefaultFile
   File <|.. DefaultFile

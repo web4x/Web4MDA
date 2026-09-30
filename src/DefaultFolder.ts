@@ -1,3 +1,4 @@
+import { DefaultFile } from './DefaultFile.js';
 import { FileModel } from './FileModel.js';
 import { Folder } from './Folder.js';
 import { Interface } from './Interface.js';
@@ -6,7 +7,12 @@ import { UcpComponent } from './UcpComponent.js';
 /**
  * DefaultFolder — the default Folder component (Tron: "defaultFolder implementing folder … being a ucpComponent"):
  * a UcpComponent of a FileModel whose children are the Files it holds — the filesystem tree, ONE collection for
- * files and sub-folders. User-centric: `new DefaultFolder().init({ name, path })`.
+ * files and sub-folders. User-centric: `new DefaultFolder().init({ name })`.
+ *
+ * The EAM layer-2 folder-unit CONTRACT (spec/component-model.md rule 1): `exists()`, `remove()`, `create()`, `list()`
+ * (async, at the derived `path` — never passed in) and the TREE operations `file(name)` / `folder(name)`: the held
+ * child of that name, created and attached through `add` (the ONE path) when absent. DefaultFolder does no I/O — the
+ * I/O operations REFUSE by rejecting with a named error; `NodeJSFolder` (and the layer-4 `BrowserFolder`) implement them.
  */
 export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
   constructor() {
@@ -19,6 +25,65 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [FileModel] };
+  }
+
+  /** Whether the folder is there. */
+  async exists(): Promise<boolean> {
+    return this.refuse('exists');
+  }
+
+  /** Removes the folder and everything below it. */
+  async remove(): Promise<this> {
+    return this.refuse('remove');
+  }
+
+  /** Creates the folder (and every missing folder above it). */
+  async create(): Promise<this> {
+    return this.refuse('create');
+  }
+
+  /** What the folder holds ON DISK, as units — each one held here (attached through `add`). */
+  async list(): Promise<Array<DefaultFile | DefaultFolder>> {
+    return this.refuse('list');
+  }
+
+  /** The held file called `name` — created as this folder's file kind and attached through `add` when absent. */
+  file(name: string): DefaultFile {
+    const held = this.children.find((c) => c.name === name);
+    if (held instanceof DefaultFile) return held;
+    if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a file`);
+    const created = new this.fileKind().init({
+      name: name,
+    });
+    this.add(created);
+    return created;
+  }
+
+  /** The held folder called `name` — created as this folder's own kind and attached through `add` when absent. */
+  folder(name: string): DefaultFolder {
+    const held = this.children.find((c) => c.name === name);
+    if (held instanceof DefaultFolder) return held;
+    if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a folder`);
+    const created = new this.folderKind().init({
+      name: name,
+    });
+    this.add(created);
+    return created;
+  }
+
+  /** The file units this folder makes: the contract's own. An I/O implementation narrows it (NodeJSFolder → NodeJSFile). */
+  protected get fileKind(): new () => DefaultFile {
+    return DefaultFile;
+  }
+
+  /** The folder units this folder makes: the contract's own. An I/O implementation narrows it to itself. */
+  protected get folderKind(): new () => DefaultFolder {
+    return DefaultFolder;
+  }
+
+  /** The contract's own answer where no I/O implementation stands behind it: a REJECTION naming the operation. */
+  protected refuse(operation: string): never {
+    throw new Error(`${this.constructor.name}.${operation}(): the folder-unit contract has no I/O here — use NodeJSFolder (Node) or BrowserFolder (browser) for '${this.path}'`);
   }
 }
 

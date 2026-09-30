@@ -194,6 +194,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       this.fileModelClass(),
       this.defaultFileClass(),
       this.defaultFolderClass(),
+      this.nodeJSFileClass(),
+      this.nodeJSFolderClass(),
       this.packageModelClass(),
       this.packageClass(),
       this.npmDependencyModelClass(),
@@ -8264,6 +8266,73 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'UcpComponent',
         }),
       ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'b603d15d-9216-4df4-b80b-29b07bbbe2e6',
+          name: 'read',
+          returnType: 'Promise<string>',
+          body: [
+            "return this.refuse('read');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b79e02e5-107e-469e-a288-e683d0b8d76f',
+          name: 'write',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9d2a7cca-1d03-449f-b0bb-0161e36e6e5e',
+              name: '_text',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('write');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '5a09b116-d7c6-435e-9db2-553324f22a56',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "return this.refuse('exists');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c9d07819-82ed-4515-8e4f-39867e9ee64e',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('remove');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '8adaf1e1-7c2c-4d26-96cb-afb817583eae',
+          name: 'refuse',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'a438d4f3-5d83-4fc7-8942-6c77bf9e28d2',
+              name: 'operation',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'never',
+          body: [
+            "throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here \u2014 use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);",
+          ],
+          visibility: 'protected',
+        }),
+      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '7e28cd4c-dc4e-4d80-9012-2ecb388edb37',
@@ -8299,6 +8368,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
         new ImportModel().init({
+          uuid: '5ec835e2-849c-4d21-bdaf-0570ad0206a5',
+          name: 'DefaultFile',
+          declaredBy: 'DefaultFile',
+        }),
+        new ImportModel().init({
           uuid: 'e63da4e1-311b-4c7c-b5d7-093725935177',
           name: 'FileModel',
           declaredBy: 'FileModel',
@@ -8320,6 +8394,133 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'UcpComponent',
         }),
       ],
+      methods: [
+        new MethodModel().init({
+          uuid: '40b78e46-40e0-4479-98a3-edfc49ea5724',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "return this.refuse('exists');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '08d27a8f-3b6c-484d-95b6-61378e556fab',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('remove');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c01ed09d-dff9-4442-b8e2-a7a63d8b9dfb',
+          name: 'create',
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('create');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ee5a04eb-19af-4d66-9359-b2be81f182a6',
+          name: 'list',
+          returnType: 'Promise<Array<DefaultFile | DefaultFolder>>',
+          body: [
+            "return this.refuse('list');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '5e59233a-f55e-4fbe-83cb-500b83b33e5e',
+          name: 'file',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8220ca78-b453-4464-857b-26cbc71617db',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'DefaultFile',
+          body: [
+            'const held = this.children.find((c) => c.name === name);',
+            'if (held instanceof DefaultFile) return held;',
+            "if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a file`);",
+            'const created = new this.fileKind().init({',
+            '  name: name,',
+            '});',
+            'this.add(created);',
+            'return created;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '2711268c-4107-4566-8474-b69a1ecc3692',
+          name: 'folder',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '012f425f-dafa-4dcf-be01-430f558e6b49',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'DefaultFolder',
+          body: [
+            'const held = this.children.find((c) => c.name === name);',
+            'if (held instanceof DefaultFolder) return held;',
+            "if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a folder`);",
+            'const created = new this.folderKind().init({',
+            '  name: name,',
+            '});',
+            'this.add(created);',
+            'return created;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '53411850-1110-4540-8d5c-92a547adf547',
+          name: 'fileKind',
+          returnType: 'new () => DefaultFile',
+          body: [
+            'return DefaultFile;',
+          ],
+          visibility: 'protected',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '046da577-4478-4c33-892b-a67a3e41b1c1',
+          name: 'folderKind',
+          returnType: 'new () => DefaultFolder',
+          body: [
+            'return DefaultFolder;',
+          ],
+          visibility: 'protected',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '03bc73ba-c54a-436b-b24c-fa6d5a8642b5',
+          name: 'refuse',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8e2e0132-f7d2-4abb-8e54-1d092efd76e4',
+              name: 'operation',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'never',
+          body: [
+            "throw new Error(`${this.constructor.name}.${operation}(): the folder-unit contract has no I/O here \u2014 use NodeJSFolder (Node) or BrowserFolder (browser) for '${this.path}'`);",
+          ],
+          visibility: 'protected',
+        }),
+      ],
       relationships: [
         new RelationshipModel().init({
           uuid: 'cc0b8070-2022-4847-9bda-c0dd6d522468',
@@ -8336,6 +8537,288 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           kind: 'realization',
           source: '',
           target: 'Folder',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/NodeJSFile.ts` */
+  nodeJSFileClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'f32ea01b-e811-466b-a5f4-19264c628c2b',
+      name: 'NodeJSFile',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['FileModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '3918b3b2-061c-4f2e-9a0a-fc02ebbcb2e7',
+          name: 'DefaultFile',
+          declaredBy: 'DefaultFile',
+        }),
+        new ImportModel().init({
+          uuid: '0134bacf-7066-4a50-bd64-c79934d1012c',
+          name: 'FileModel',
+          declaredBy: 'FileModel',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '4578d4b6-b411-45e6-8e42-c53a6f9613c1',
+          name: 'isMissing',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'fefde932-67cf-48d8-b281-ad7d2ecc106f',
+              name: 'error',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            "return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '0185414e-ec5f-45b4-ac8f-2baf699cc9a8',
+          name: 'read',
+          returnType: 'Promise<string>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            "return fs.readFile(this.path, 'utf8');",
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '6f9ad07b-b438-4afc-87df-b9a6cc385930',
+          name: 'write',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '4a460c48-8b8e-4e98-b1cd-90900c9d483d',
+              name: 'text',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'await fs.writeFile(this.path, text);',
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'fdf19f2c-0707-4143-ac45-abfdcd841426',
+          name: 'writeAtomic',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '34fa5e4f-770f-4374-b423-63a51a69f862',
+              name: 'text',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'const temp = `${this.path}.${crypto.randomUUID()}.tmp`;',
+            'await fs.writeFile(temp, text);',
+            'try {',
+            '  await fs.rename(temp, this.path);',
+            '} catch (error) {',
+            '  await fs.rm(temp, {',
+            '    force: true,',
+            '  });',
+            '  throw error;',
+            '}',
+            'return this;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b6b563b9-c9dc-4b5d-a2dc-9264d90e64c5',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'try {',
+            '  await fs.access(this.path);',
+            '  return true;',
+            '} catch (error) {',
+            '  if (NodeJSFile.isMissing(error)) return false;',
+            '  throw error;',
+            '}',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e2d91c16-c7cb-4161-a8e6-a10cd1d364bc',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'await fs.rm(this.path);',
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '6c2ffb11-0d61-452d-81a2-a437a11a5253',
+          name: 'extends DefaultFile',
+          kind: 'generalization',
+          source: '',
+          target: 'DefaultFile',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** `src/NodeJSFolder.ts` */
+  nodeJSFolderClass(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'ff69e191-0a79-4e8e-9082-5ccff418106b',
+      name: 'NodeJSFolder',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['FileModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '2aba60b1-74e2-459f-bf87-4db72a93da34',
+          name: 'DefaultFile',
+          declaredBy: 'DefaultFile',
+        }),
+        new ImportModel().init({
+          uuid: '3c5a5803-6011-42df-bc91-e76eb6a00d83',
+          name: 'DefaultFolder',
+          declaredBy: 'DefaultFolder',
+        }),
+        new ImportModel().init({
+          uuid: 'a6f345af-2823-450e-8591-22a5833b6446',
+          name: 'FileModel',
+          declaredBy: 'FileModel',
+        }),
+        new ImportModel().init({
+          uuid: 'd85b2f54-fcf6-40d1-9eaa-38b796291a06',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'd99973c9-14da-4030-ae9f-f509565bec61',
+          name: 'exists',
+          returnType: 'Promise<boolean>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'try {',
+            '  await fs.access(this.path);',
+            '  return true;',
+            '} catch (error) {',
+            '  if (NodeJSFile.isMissing(error)) return false;',
+            '  throw error;',
+            '}',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a4edc998-1d8b-468f-b391-e60872ae088d',
+          name: 'remove',
+          returnType: 'Promise<this>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'await fs.rm(this.path, {',
+            '  recursive: true,',
+            '});',
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b925cc87-0825-43f7-a4e0-b1f4e8c63e19',
+          name: 'create',
+          returnType: 'Promise<this>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'await fs.mkdir(this.path, {',
+            '  recursive: true,',
+            '});',
+            'return this;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'd6a1c351-84bd-46f1-9c69-50accff07a86',
+          name: 'list',
+          returnType: 'Promise<Array<DefaultFile | DefaultFolder>>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'const entries = await fs.readdir(this.path, {',
+            '  withFileTypes: true,',
+            '});',
+            'return entries.sort((a, b) => a.name.localeCompare(b.name)).map((e) => (e.isDirectory() ? this.folder(e.name) : this.file(e.name)));',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'f9d2f5e8-0b34-4e3f-aa19-56a4d9e95f48',
+          name: 'fileKind',
+          returnType: 'new () => DefaultFile',
+          body: [
+            'return NodeJSFile;',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '150ac7f7-2cdd-4cd0-b2d8-b2e8650666ed',
+          name: 'folderKind',
+          returnType: 'new () => DefaultFolder',
+          body: [
+            'return NodeJSFolder;',
+          ],
+          visibility: 'protected',
+          isOverride: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'b023f3c2-7c8e-4012-9f98-9c130c96ab38',
+          name: 'extends DefaultFolder',
+          kind: 'generalization',
+          source: '',
+          target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
         }),

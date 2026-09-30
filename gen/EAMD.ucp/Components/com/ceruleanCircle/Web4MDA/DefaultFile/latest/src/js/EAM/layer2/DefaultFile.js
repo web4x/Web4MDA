@@ -15,6 +15,26 @@ export class DefaultFile extends UcpComponent {
   static get typeArguments() {
     return { UcpComponent: [FileModel] };
   }
+
+  async read() {
+    return this.refuse('read');
+  }
+
+  async write(_text) {
+    return this.refuse('write');
+  }
+
+  async exists() {
+    return this.refuse('exists');
+  }
+
+  async remove() {
+    return this.refuse('remove');
+  }
+
+  refuse(operation) {
+    throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);
+  }
 }
 
 DefaultFile.start();

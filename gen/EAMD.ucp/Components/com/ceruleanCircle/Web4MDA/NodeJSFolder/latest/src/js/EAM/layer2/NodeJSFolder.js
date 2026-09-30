@@ -1,0 +1,59 @@
+import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
+import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
+import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/js/EAM/layer2/NodeJSFile.js';
+
+export class NodeJSFolder extends DefaultFolder {
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [FileModel] };
+  }
+
+  async exists() {
+    const fs = await import('node:fs/promises');
+    try {
+      await fs.access(this.path);
+      return true;
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return false;
+      throw error;
+    }
+  }
+
+  async remove() {
+    const fs = await import('node:fs/promises');
+    await fs.rm(this.path, {
+      recursive: true,
+    });
+    return this;
+  }
+
+  async create() {
+    const fs = await import('node:fs/promises');
+    await fs.mkdir(this.path, {
+      recursive: true,
+    });
+    return this;
+  }
+
+  async list() {
+    const fs = await import('node:fs/promises');
+    const entries = await fs.readdir(this.path, {
+      withFileTypes: true,
+    });
+    return entries.sort((a, b) => a.name.localeCompare(b.name)).map((e) => (e.isDirectory() ? this.folder(e.name) : this.file(e.name)));
+  }
+
+  get fileKind() {
+    return NodeJSFile;
+  }
+
+  get folderKind() {
+    return NodeJSFolder;
+  }
+}
+
+NodeJSFolder.start();

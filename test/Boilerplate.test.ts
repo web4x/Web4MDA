@@ -109,8 +109,18 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
       expect(src, f).not.toMatch(/defaultModel|Object\.assign|override init/);
       expect(src, f).toMatch(/static override get typeArguments\(\)[^{]*\{\n\s*return \{ UcpComponent: \[FileModel\] \};/);
     }
+    // "what it adds" is, since spec 12 (component-model.md rule 1, Tron 2026-09-30), EXACTLY the layer-2 file-unit CONTRACT
+    // (+ the protected refusal/kind members it needs) — no model boilerplate (init/defaultModel/build/toJSON) ever
     const catalog = new M1Catalog().init();
-    for (const f of leaves) expect(catalog.classes().find((c) => `src/${c.sourceUnit}.ts` === f)?.methods.map((m) => m.name), f).toEqual([]);
+    const contract: Record<string, string[]> = {
+      'src/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'refuse'],
+      'src/DefaultFolder.ts': ['exists', 'remove', 'create', 'list', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'],
+    };
+    for (const f of leaves) {
+      const methods = catalog.classes().find((c) => `src/${c.sourceUnit}.ts` === f)?.methods.map((m) => m.name) ?? [];
+      expect(methods.filter((m) => ['init', 'defaultModel', 'build', 'toJSON'].includes(m)), f).toEqual([]);
+      expect(methods, f).toEqual(contract[f]);
+    }
   });
 
   it('AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member', () => {

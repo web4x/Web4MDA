@@ -2,6 +2,15 @@ classDiagram
   %% DefaultFolder — M1 class 673a629c-a6c6-4ddb-bd34-110bf2c1333a
   class DefaultFolder {
     +constructor()
+    +exists() Promise<boolean>
+    +remove() Promise<this>
+    +create() Promise<this>
+    +list() Promise<Array<DefaultFile | DefaultFolder>>
+    +file(name) DefaultFile
+    +folder(name) DefaultFolder
+    #fileKind new () => DefaultFile
+    #folderKind new () => DefaultFolder
+    #refuse(operation) never
   }
   UcpComponent <|-- DefaultFolder
   Folder <|.. DefaultFolder
