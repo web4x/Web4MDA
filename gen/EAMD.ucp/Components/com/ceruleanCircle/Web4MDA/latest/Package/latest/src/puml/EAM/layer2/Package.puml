@@ -3,6 +3,7 @@
 class Package extends UcpComponent {
   +constructor()
   +children: UcpComponent [0..n]
+  +add(child: UcpComponent): this
   +children: UcpComponent[]
 }
 @enduml

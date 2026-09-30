@@ -77,12 +77,9 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return {} as Init<M>;
   }
 
+  protected abstract defaultModel(): M;
+
   private build(json: Init<M> | undefined): Partial<M> {
-    const modelClass = Mof.of(this.constructor).modelClass;
-    if (modelClass === undefined) {
-      if (json === undefined) return {};
-      throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] }) — init(json) cannot guess`);
-    }
-    return new modelClass().init((json ?? this.defaults()) as Init<Model>) as M;
+    return this.defaultModel().init(json ?? this.defaults()) as M;
   }
 }

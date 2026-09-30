@@ -150,7 +150,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
       }
     }
     expect(Guess.mof.modelClass).toBeUndefined();
-    expect(new Guess().init().unit).toEqual({}); // nothing given, nothing declared: the empty model
+    expect(() => new Guess().init()).toThrow(/no model class declared/); // nothing declared: NO unit — a unit without a uuid cannot exist (spec/ucp.md U, oopPO ruling)
     expect(() => new Guess().init({ name: 'x' } as never)).toThrow(/no model class declared/);
     for (const ctor of [Web4MDA, Package, DefaultFile, DefaultFolder]) expect(Mof.of(ctor).modelClass, ctor.name).toBeDefined();
     expect(UcpUnit.mof.modelClass).toBeUndefined(); // the root binds nothing

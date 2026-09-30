@@ -1,3 +1,4 @@
+import { NodeShellModel } from './NodeShellModel.js';
 import { UcpUnit } from './UcpUnit.js';
 
 /**
@@ -8,9 +9,18 @@ import { UcpUnit } from './UcpUnit.js';
  * It carries NO static `node:` import either: every Node module is reached by dynamic import behind the `isNode`
  * guard (rule 3), so this class is catalogued like any other and its generated JS stays browser-clean.
  */
-export class NodeShell extends UcpUnit {
+export class NodeShell extends UcpUnit<NodeShellModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpUnit: [NodeShellModel] };
+  }
+
+  /** A unit HAS a uuid (spec/ucp.md U): a NodeShell is born with its NodeShellModel. */
+  protected defaultModel(): NodeShellModel {
+    return new NodeShellModel();
   }
 
   /** Is there a Node to work with? */

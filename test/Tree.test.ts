@@ -5,7 +5,9 @@ import { DefaultFile } from '../src/DefaultFile.js';
 import { DefaultFolder } from '../src/DefaultFolder.js';
 import { File } from '../src/File.js';
 import { Interface } from '../src/Interface.js';
+import { ItemModel } from '../src/ItemModel.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { NodeShell } from '../src/NodeShell.js';
 import { Package } from '../src/Package.js';
 import { Tree } from '../src/Tree.js';
 import { UcpComponent } from '../src/UcpComponent.js';
@@ -13,10 +15,19 @@ import { UcpUnit } from '../src/UcpUnit.js';
 import { Unit } from '../src/Unit.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
-/** A plain unit that is not a component: the smallest concrete UcpUnit — a File leaf that is also a Unit. */
-class Leaf extends UcpUnit {
+class LeafModel extends ItemModel {
   constructor() {
     super();
+  }
+}
+
+/** A plain unit that is not a component: the smallest concrete UcpUnit — a File leaf that is also a Unit, WITH its model. */
+class Leaf extends UcpUnit<LeafModel> {
+  constructor() {
+    super();
+  }
+  protected defaultModel(): LeafModel {
+    return new LeafModel();
   }
 }
 
@@ -172,6 +183,39 @@ describe('spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit
     }
     expect(models.find((c) => c.name === 'UcpComponent')?.typeArguments).toEqual({ UcpUnit: ['M'] }); // the forward stays: it renders the header
     expect(UcpComponent.typeArguments).toEqual({}); // and has no runtime class — no Container, no mismatch left
+  });
+
+  it('UNIT = uuid, UNREPRESENTABLE otherwise (oopPO ruling on oopTester finding 1): a concrete UcpUnit without a model does not COMPILE; NodeShell has its model and a uuid', () => {
+    // @ts-expect-error — TS2515: UcpUnit.defaultModel() is abstract. If it ever stops being abstract this directive is UNUSED and tsc REDs (SrcTypecheck).
+    class ModelLess extends UcpUnit {
+      constructor() {
+        super();
+      }
+    }
+    expect(typeof ModelLess).toBe('function'); // the class exists only to be refused by the type checker
+    const shell = new NodeShell().init();
+    expect(shell.uuid).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(new NodeShell().init().uuid).not.toBe(shell.uuid); // minted per unit, never a shared or empty identity
+    expect(new Leaf().init().uuid).not.toBe('');
+  });
+
+  it('PACKAGE REFUSES a non-component (oopPO ruling on oopTester finding 2): held-then-hidden was a silent loss — tsc rejects, runtime throws, nothing is held', () => {
+    const pkg = new Package().init();
+    const shell = new NodeShell().init();
+    // @ts-expect-error — a NodeShell is a UcpUnit, not a UcpComponent: Package.add(child: UcpComponent) refuses it
+    expect(() => pkg.add(shell)).toThrow(/a Package holds UcpComponents only/);
+    expect(pkg.children).toEqual([]);
+    expect(shell.parent).toBeUndefined(); // refused BEFORE anything was attached
+    const mda = new Web4MDA().init();
+    expect(pkg.add(mda).children).toEqual([mda]); // a component IS accepted
+  });
+
+  it('PACKAGE REFUSES is failable: the base UcpComponent.add (the pre-fix path) ACCEPTS the NodeShell and the narrowed children HIDE it (seed -> the loss is real)', () => {
+    const pkg = new Package().init();
+    const shell = new NodeShell().init();
+    UcpComponent.prototype.add.call(pkg, shell); // the seed: bypass Package's own add — exactly what happened before the ruling
+    expect(pkg.children).toEqual([]); // hidden from children …
+    expect(shell.parent).toBe(pkg); // … though it IS held: the silent loss the guard now prevents
   });
 
   it('CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship', () => {

@@ -59,6 +59,13 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return this.display('description');
   }
 
+  /** A component's model is the class its binding names (`typeArguments { UcpComponent: [XModel] }`), read from its MOF. */
+  protected defaultModel(): M {
+    const modelClass = Mof.of(this.constructor).modelClass;
+    if (modelClass === undefined) throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] })`);
+    return new modelClass() as M;
+  }
+
   /** A container: the UcpUnits it holds (Tron, 2026-09-30: "their children are UcpUnits"). */
   override get children(): UcpUnit[] {
     return this.heldUnits;

@@ -18,6 +18,7 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   +path: string
   +unit: Partial<M>
   #defaults(): Init<M>
+  #{abstract} defaultModel(): M
   -build(json: Init<M> | undefined): Partial<M>
 }
 @enduml

@@ -10,6 +10,11 @@ export class Package extends UcpComponent<PackageModel> {
     return { UcpComponent: [PackageModel] };
   }
 
+  override add(child: UcpComponent): this {
+    if (!(child instanceof UcpComponent)) throw new Error(`${this.name}: a Package holds UcpComponents only — ${String(child)} is not one`);
+    return super.add(child);
+  }
+
   override get children(): UcpComponent[] {
     return this.heldUnits.filter((c) => c instanceof UcpComponent);
   }

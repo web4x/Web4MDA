@@ -1,8 +1,17 @@
+import { NodeShellModel } from '../layer3/NodeShellModel.class.js';
 import { UcpUnit } from './UcpUnit.class.js';
 
 export class NodeShell extends UcpUnit {
   constructor() {
     super();
+  }
+
+  static get typeArguments() {
+    return { UcpUnit: [NodeShellModel] };
+  }
+
+  defaultModel() {
+    return new NodeShellModel();
   }
 
   get isNode() {

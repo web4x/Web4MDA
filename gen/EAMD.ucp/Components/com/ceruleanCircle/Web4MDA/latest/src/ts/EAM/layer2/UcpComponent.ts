@@ -43,6 +43,12 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return this.display('description');
   }
 
+  protected defaultModel(): M {
+    const modelClass = Mof.of(this.constructor).modelClass;
+    if (modelClass === undefined) throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] })`);
+    return new modelClass() as M;
+  }
+
   override get children(): UcpUnit[] {
     return this.heldUnits;
   }

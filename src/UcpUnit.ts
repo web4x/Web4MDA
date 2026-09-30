@@ -109,13 +109,14 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return {} as Init<M>;
   }
 
-  /** The framework's boilerplate: the MOF's model class for this class, instantiated and initialized with the JSON (or the defaults). */
+  /**
+   * The model this unit is born with (spec/ucp.md U: a unit HAS a uuid — its model's). ABSTRACT, so a concrete UcpUnit
+   * without a model does not compile: a unit without a uuid is UNREPRESENTABLE (oopPO ruling on oopTester's finding).
+   */
+  protected abstract defaultModel(): M;
+
+  /** The framework's boilerplate: this unit's model, initialized with the JSON (or the defaults). */
   private build(json: Init<M> | undefined): Partial<M> {
-    const modelClass = Mof.of(this.constructor).modelClass;
-    if (modelClass === undefined) {
-      if (json === undefined) return {};
-      throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] }) — init(json) cannot guess`);
-    }
-    return new modelClass().init((json ?? this.defaults()) as Init<Model>) as M;
+    return this.defaultModel().init(json ?? this.defaults()) as M;
   }
 }

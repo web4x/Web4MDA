@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 66 modelled classes, 84 edges
+title Web4MDA-graph: 67 modelled classes, 85 edges
 class AttributeModel
 class ClassModel
 interface Component
@@ -43,6 +43,7 @@ abstract class Model
 class Mof
 class Namespace
 class NodeShell
+class NodeShellModel
 class NpmDependency
 class NpmDependencyModel
 class NpmPackage
@@ -122,7 +123,8 @@ M3Element <|-- M3Relationship : <RelationshipModel>
 ItemModel <|-- MethodModel
 Unit <|-- Model
 DefaultFolder <|-- Namespace
-UcpUnit <|-- NodeShell
+UcpUnit <|-- NodeShell : <NodeShellModel>
+ItemModel <|-- NodeShellModel
 UcpComponent <|-- NpmDependency : <NpmDependencyModel>
 ItemModel <|-- NpmDependencyModel
 UcpComponent <|-- NpmPackage : <NpmPackageModel>

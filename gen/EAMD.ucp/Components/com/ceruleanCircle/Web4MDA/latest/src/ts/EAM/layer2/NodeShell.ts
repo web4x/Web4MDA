@@ -1,8 +1,17 @@
+import { NodeShellModel } from '../layer3/NodeShellModel.js';
 import { UcpUnit } from './UcpUnit.js';
 
-export class NodeShell extends UcpUnit {
+export class NodeShell extends UcpUnit<NodeShellModel> {
   constructor() {
     super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpUnit: [NodeShellModel] };
+  }
+
+  protected defaultModel(): NodeShellModel {
+    return new NodeShellModel();
   }
 
   get isNode(): boolean {

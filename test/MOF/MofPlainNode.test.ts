@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
+import { M1Catalog } from '../../src/MOF/M1/M1Catalog.js';
 
 /**
  * spec/mof-self.md AC2 — "the generated MOF JS executes under PLAIN node" (oopTester, spec-11 inc-3 dispatch 2).
@@ -21,7 +22,7 @@ class PlainNodeMof {
    * anywhere under a src/js folder in gen — never by an assumed folder (M3Element is laid out at the component root, the
    * other MOF units under MOF/<level>/<Name>/: an assumed '/MOF/' path silently missed it).
    */
-  run(names: string[]): { files: string[]; ok: string[]; fail: string[] } {
+  run(names: string[], abstracts: string[] = []): { files: string[]; ok: string[]; fail: string[] } {
     const probe = `
       import { readdirSync } from 'node:fs';
       import { pathToFileURL } from 'node:url';
@@ -29,6 +30,7 @@ class PlainNodeMof {
       const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = d + '/' + e.name;
         if (e.isDirectory()) walk(p); else if (p.includes('/src/js/') && p.endsWith('.js') && wanted.has(p.split('/').pop().slice(0, -3))) files.push(p); } };
       const wanted = new Set(JSON.parse(process.argv[2]));
+      const abstracts = new Set(JSON.parse(process.argv[3]));
       walk(process.argv[1] + '/gen');
       const ok = []; const fail = [];
       for (const f of files.sort()) {
@@ -37,14 +39,14 @@ class PlainNodeMof {
           const m = await import(pathToFileURL(f).href);
           const cs = Object.values(m).filter((v) => typeof v === 'function' && v.prototype !== undefined);
           if (cs.length === 0) throw new Error('no exported class');
-          for (const C of cs) { const o = new C(); if (typeof o.init === 'function') o.init(); }
+          for (const C of cs) { const o = new C(); if (typeof o.init === 'function' && !abstracts.has(C.name)) o.init(); } // an abstract class (declared in the MODEL; JS erases it) is constructed, never init()ed: a unit without a model cannot init (spec/ucp.md U)
           ok.push(name);
         } catch (e) { fail.push(name + ': ' + String(e && e.message).split('\\n')[0]); }
       }
       console.log(JSON.stringify({ files: files.map((f) => f.split('/').pop().replace(/\\.js$/, '')), ok, fail }));`;
     // RUNTIME BACKSTOP (oopPO, AC8 round 3): string-to-code THROWS on the executed surface whatever the spelling — the
     // static NO-DYNAMIC-CODE gate is an allowlist over src; this flag closes what any static proof leaves open here.
-    const r = spawnSync(process.execPath, ['--disallow-code-generation-from-strings', '--input-type=module', '-e', probe, this.root, JSON.stringify(names)], { encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['--disallow-code-generation-from-strings', '--input-type=module', '-e', probe, this.root, JSON.stringify(names), JSON.stringify(abstracts)], { encoding: 'utf8' });
     const line = r.stdout.split('\n').filter((l) => l.startsWith('{')).join('');
     if (line === '') throw new Error(`plain-node probe produced no result: ${r.stderr}`);
     return JSON.parse(line) as { files: string[]; ok: string[]; fail: string[] };
@@ -68,7 +70,9 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   it('every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process', () => {
     const expected = mofOnDisk();
     expect(expected.length).toBeGreaterThan(20); // non-empty: the whole MOF, M1 + M2 + M3
-    const result = new PlainNodeMof().init(process.cwd()).run(expected);
+    const abstracts = new M1Catalog().init().classes().filter((c) => c.isAbstract).map((c) => c.name); // DERIVED from the model
+    expect(abstracts).toContain('M3Element');
+    const result = new PlainNodeMof().init(process.cwd()).run(expected, abstracts);
     expect(result.files.sort()).toEqual(expected); // coverage: every MOF class (incl. the placed M1Catalog) has exactly ONE JS file
     expect(result.fail).toEqual([]);
     expect(result.ok.sort()).toEqual(expected);

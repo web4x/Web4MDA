@@ -19,6 +19,7 @@ classDiagram
     +path string
     +unit Partial<M>
     #defaults() Init<M>
+    #defaultModel()* M
     -build(json) Partial<M>
   }
   File <|-- UcpUnit

@@ -185,6 +185,7 @@ class M1Catalog extends UcpComponent {
       this.plantUmlServerClass(),
       this.radicalOopGateModelClass(),
       this.radicalOopGateClass(),
+      this.nodeShellModelClass(),
       this.nodeShellClass(),
       this.ooshUnitModelClass(),
       this.ooshUnitClass(),
@@ -7090,6 +7091,13 @@ class M1Catalog extends UcpComponent {
           visibility: "protected"
         }),
         new MethodModel().init({
+          uuid: "b05c0188-e9a5-4d36-bfde-e8b1fd28b65f",
+          name: "defaultModel",
+          returnType: "M",
+          visibility: "protected",
+          isAbstract: true
+        }),
+        new MethodModel().init({
           uuid: "c8416d4c-b9b8-4db7-bce1-ded04b5151ce",
           name: "build",
           parameters: [
@@ -7102,12 +7110,7 @@ class M1Catalog extends UcpComponent {
           ],
           returnType: "Partial<M>",
           body: [
-            "const modelClass = Mof.of(this.constructor).modelClass;",
-            "if (modelClass === undefined) {",
-            "  if (json === undefined) return {};",
-            "  throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] }) \u2014 init(json) cannot guess`);",
-            "}",
-            "return new modelClass().init((json ?? this.defaults()) as Init<Model>) as M;"
+            "return this.defaultModel().init(json ?? this.defaults()) as M;"
           ],
           visibility: "private"
         })
@@ -7362,6 +7365,17 @@ class M1Catalog extends UcpComponent {
           ],
           visibility: "public",
           isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: "21ee23d7-396f-4127-a9b8-ce69dec4b103",
+          name: "defaultModel",
+          returnType: "M",
+          body: [
+            "const modelClass = Mof.of(this.constructor).modelClass;",
+            "if (modelClass === undefined) throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] })`);",
+            "return new modelClass() as M;"
+          ],
+          visibility: "protected"
         }),
         new MethodModel().init({
           uuid: "4ca70017-90ed-44cb-abef-0ab78c9e01db",
@@ -8221,6 +8235,34 @@ class M1Catalog extends UcpComponent {
       ]
     });
   }
+  /** `src/NodeShellModel.ts` */
+  nodeShellModelClass() {
+    return new ClassModel().init({
+      uuid: "ff707994-9d1f-491e-ac02-5b8e062f9927",
+      name: "NodeShellModel",
+      level: "M1",
+      language: "",
+      namespace: "",
+      imports: [
+        new ImportModel().init({
+          uuid: "a8a8250d-e282-41d0-94c4-0a44ff1534de",
+          name: "ItemModel",
+          declaredBy: "ItemModel"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: "a0feb034-dbf9-4bcf-9922-cb0c8846f383",
+          name: "extends ItemModel",
+          kind: "generalization",
+          source: "",
+          target: "ItemModel",
+          multiplicity: "1",
+          redefines: ""
+        })
+      ]
+    });
+  }
   /** `src/Package.ts` */
   packageClass() {
     return new ClassModel().init({
@@ -8244,6 +8286,25 @@ class M1Catalog extends UcpComponent {
         })
       ],
       methods: [
+        new MethodModel().init({
+          uuid: "c0b3e20b-cec0-4943-b343-059cae850340",
+          name: "add",
+          parameters: [
+            new ParameterModel().init({
+              uuid: "1d2b41f6-87d3-40ea-8606-b09c587d91d8",
+              name: "child",
+              type: "UcpComponent",
+              defaultValue: ""
+            })
+          ],
+          returnType: "this",
+          body: [
+            "if (!(child instanceof UcpComponent)) throw new Error(`${this.name}: a Package holds UcpComponents only \u2014 ${String(child)} is not one`);",
+            "return super.add(child);"
+          ],
+          visibility: "public",
+          isOverride: true
+        }),
         new MethodModel().init({
           uuid: "ae84ad15-1af2-45d7-a9ac-5b80a00174dd",
           name: "children",
@@ -9030,7 +9091,13 @@ class M1Catalog extends UcpComponent {
       language: "",
       namespace: "",
       isEntry: true,
+      typeArguments: { UcpUnit: ["NodeShellModel"] },
       imports: [
+        new ImportModel().init({
+          uuid: "f6e2da6e-5206-4d68-9e7a-05cf504db58e",
+          name: "NodeShellModel",
+          declaredBy: "NodeShellModel"
+        }),
         new ImportModel().init({
           uuid: "9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e",
           name: "UcpUnit",
@@ -9038,6 +9105,15 @@ class M1Catalog extends UcpComponent {
         })
       ],
       methods: [
+        new MethodModel().init({
+          uuid: "8fa1e055-aa24-41ac-8b92-3e9bde94eb92",
+          name: "defaultModel",
+          returnType: "NodeShellModel",
+          body: [
+            "return new NodeShellModel();"
+          ],
+          visibility: "protected"
+        }),
         new MethodModel().init({
           uuid: "1559fac5-092b-47a3-8264-5f39b59e8b41",
           name: "isNode",

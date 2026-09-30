@@ -43,6 +43,12 @@ export class UcpComponent extends UcpUnit {
     return this.display('description');
   }
 
+  defaultModel() {
+    const modelClass = Mof.of(this.constructor).modelClass;
+    if (modelClass === undefined) throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] })`);
+    return new modelClass();
+  }
+
   get children() {
     return this.heldUnits;
   }

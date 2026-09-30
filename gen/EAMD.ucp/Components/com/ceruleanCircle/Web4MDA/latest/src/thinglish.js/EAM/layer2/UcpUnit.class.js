@@ -76,12 +76,11 @@ export class UcpUnit extends File {
     return {};
   }
 
+  defaultModel() {
+    throw new Error('UcpUnit.defaultModel: interface member');
+  }
+
   build(json) {
-    const modelClass = Mof.of(this.constructor).modelClass;
-    if (modelClass === undefined) {
-      if (json === undefined) return {};
-      throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] }) — init(json) cannot guess`);
-    }
-    return new modelClass().init((json ?? this.defaults()));
+    return this.defaultModel().init(json ?? this.defaults());
   }
 }

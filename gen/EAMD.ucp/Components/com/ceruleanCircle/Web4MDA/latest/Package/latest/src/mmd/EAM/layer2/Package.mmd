@@ -3,6 +3,7 @@ classDiagram
   class Package {
     +constructor()
     +List~UcpComponent~ children
+    +add(child) this
     +children UcpComponent[]
   }
   UcpComponent <|-- Package
