@@ -267,6 +267,7 @@ class PlacementRun {
       const drain = () => new Promise((resolve) => { flushed = resolve; port1.postMessage('flush'); });
       const { M1Catalog } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts').href);
       const { M1Layout } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts').href);
+      await M1Catalog.load(); // spec 12 rule 5: the model sources load ONCE, in the setup phase — before the window
       const catalog = new M1Catalog().init();
       const ren = JSON.parse(renJson);
       const sourceReads = [];

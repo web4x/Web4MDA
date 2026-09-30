@@ -45,7 +45,7 @@ describe('M2ES2020Class', () => {
 
 describe('M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types', () => {
   it('is failable: the no-types check catches a TypeScript type annotation, passes clean ES2020', () => {
-    const c = new M1Catalog().init().typedModelClass();
+    const c = new M1Catalog().init().classNamed('TypedModel');
     const ts = new M2TypescriptClass().init().create(c).toSource();
     const es = new M2ES2020Class().init().create(c).toSource();
     expect(ts).toContain('uuid: string'); // TS carries the type

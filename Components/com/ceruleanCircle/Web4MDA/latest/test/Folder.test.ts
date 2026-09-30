@@ -188,12 +188,12 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
 
   it('is failable: dropping the Folder realization from UcpComponent removes Folder from the rendered implements; a seeded extra realization appears', () => {
     const catalog = new M1Catalog().init();
-    const ucp = catalog.ucpComponentClass();
+    const ucp = catalog.classNamed('UcpComponent');
     ucp.relationships = ucp.relationships.filter((r) => !(r.kind === 'realization' && r.target === 'Folder'));
     const src = new M2ThinglishClass().init().create(ucp).toSource();
     expect(src).toContain('return [Displayable, Component];');
     expect(src).not.toMatch(/super\.implements, [^\]]*Folder/);
-    const file = catalog.fileClass();
+    const file = catalog.classNamed('File');
     file.relationships.push(realization('Displayable'));
     expect(new M2ThinglishClass().init().create(file).toSource()).toContain('Displayable');
   });
@@ -201,7 +201,7 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
 
 describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A)', () => {
   it('is failable: File is a Thinglish INTERFACE — seeding its model to a concrete class flips its file kind (seed -> RED)', () => {
-    const c = new M1Catalog().init().fileClass();
+    const c = new M1Catalog().init().classNamed('File');
     expect(c.isInterface).toBe(true); // File is a Thinglish interface
     expect(new M2ThinglishClass().init().extensionOf(c)).toBe('interface.js');
     c.isInterface = false; // seed: File as a concrete class
@@ -216,10 +216,10 @@ describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, desi
       model.relationships = model.relationships.filter((r) => !(r.kind === 'realization' && r.target === target));
       return good;
     };
-    const fileModel = new M1Catalog().init().defaultFileClass();
+    const fileModel = new M1Catalog().init().classNamed('DefaultFile');
     const fileGood = drop(fileModel, 'File');
     expect(new M2ThinglishClass().init().create(fileModel).toSource(), 'DefaultFile').not.toBe(fileGood); // drop File realization -> RED
-    const folderModel = new M1Catalog().init().defaultFolderClass();
+    const folderModel = new M1Catalog().init().classNamed('DefaultFolder');
     const folderGood = drop(folderModel, 'Folder');
     expect(new M2ThinglishClass().init().create(folderModel).toSource(), 'DefaultFolder').not.toBe(folderGood); // drop Folder realization -> RED
   });
@@ -239,12 +239,12 @@ describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, desi
     expect(components.map((c) => c.name).sort()).toEqual(runtime);
     expect(runtime.length).toBeGreaterThan(0);
     expect(components.slice(1).map((c) => c.name).sort(), 'FAILABLE: a derivation that drops one component').not.toEqual(runtime);
-    expect(catalog.ucpComponentClass().relationships.some((r) => r.kind === 'realization' && r.target === 'Folder')).toBe(true);
+    expect(catalog.classNamed('UcpComponent').relationships.some((r) => r.kind === 'realization' && r.target === 'Folder')).toBe(true);
   });
 
   it('is failable: Package is a Folder THROUGH UcpComponent — dropping its generalization changes the rendering (seed -> RED)', () => {
     expect(Package.mof.implements).toContain(Folder); // runtime ground truth (union)
-    const c = new M1Catalog().init().packageClass();
+    const c = new M1Catalog().init().classNamed('Package');
     const good = new M2ThinglishClass().init().create(c).toSource();
     c.relationships = c.relationships.filter((r) => r.kind !== 'generalization');
     expect(new M2ThinglishClass().init().create(c).toSource()).not.toBe(good); // -> RED

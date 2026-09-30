@@ -76,7 +76,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
 
   it('Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Container retired — reproduced from the model', () => {
     const catalog = new M1Catalog().init();
-    const tree = catalog.treeClass();
+    const tree = catalog.classNamed('Tree');
     expect(tree.isInterface).toBe(true);
     expect(tree.methods).toEqual([]);
     expect(tree.typeParameters).toEqual(['C extends Tree<any> = Tree<any>']);
@@ -99,7 +99,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
 
   it('every language renders a relationship end its own way; the same two ends, five renderings', () => {
     const catalog = new M1Catalog().init();
-    const render = (language: M2ES2020Class): string => language.create(catalog.treeClass()).toSource();
+    const render = (language: M2ES2020Class): string => language.create(catalog.classNamed('Tree')).toSource();
     const rendered = {
       es2020: render(new M2ES2020Class().init()),
       thinglish: render(new M2ThinglishClass().init()),
@@ -120,7 +120,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
 
   it('in a CLASS (not an interface) an end is a field: parent = undefined, children = []; an end the class implements by its OWN accessor is that accessor', () => {
     const catalog = new M1Catalog().init();
-    const c = catalog.treeClass();
+    const c = catalog.classNamed('Tree');
     c.isInterface = false;
     c.isAbstract = false;
     c.name = 'Node';
@@ -131,7 +131,7 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     expect(new M2ES2020Class().init().create(c).toSource()).toContain('  parent = undefined;\n  children = [];');
     // fixture: UcpComponent — its `children` end is implemented by its OWN accessor (Package no longer redefines children:
     // a container's children is NEVER a filtered view, ucp.md T6 as ruled 2026-09-30)
-    const component = catalog.ucpComponentClass();
+    const component = catalog.classNamed('UcpComponent');
     expect(component.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpUnit', 'children']]);
     const ts = new M2TypescriptClass().init().create(component).toSource();
     expect(ts).toContain('  override get children(): readonly UcpUnit[] {');

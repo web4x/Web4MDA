@@ -143,7 +143,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     }
     expect(Mof.of(Seeded).implements).toEqual([Unit, Displayable, Component, Folder]); // UcpComponent's additions stay; the seed adds nothing
     expect(Mof.of(Seeded).implements).not.toContain(File);
-    const c = new M1Catalog().init().defaultFileClass();
+    const c = new M1Catalog().init().classNamed('DefaultFile');
     expect(new M2ThinglishClass().init().create(c).toSource()).toContain('  static get implements() {\n    return [File];\n  }');
     expect(new M2ThinglishClass().init().create(c).toSource()).not.toContain('super.');
   });

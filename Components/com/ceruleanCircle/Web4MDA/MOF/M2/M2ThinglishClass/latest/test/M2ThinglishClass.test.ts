@@ -63,8 +63,8 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect([js.language, ts.language]).toEqual(['Thinglish', 'Thinglish']);
     expect([js.directory, ts.directory]).toEqual(['thinglish.js', 'thinglish.ts']);
     const catalog = new M1Catalog().init();
-    expect([js.extensionOf(catalog.displayableClass()), js.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.js', 'class.js']);
-    expect([ts.extensionOf(catalog.displayableClass()), ts.extensionOf(catalog.web4MDAClass())]).toEqual(['interface.ts', 'class.ts']);
+    expect([js.extensionOf(catalog.classNamed('Displayable')), js.extensionOf(catalog.classNamed('Web4MDA'))]).toEqual(['interface.js', 'class.js']);
+    expect([ts.extensionOf(catalog.classNamed('Displayable')), ts.extensionOf(catalog.classNamed('Web4MDA'))]).toEqual(['interface.ts', 'class.ts']);
     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Unit', 'Tree', 'Displayable', 'Component', 'View', 'File', 'Folder', 'Process']); // Container retired into Tree (2026-09-30); Process = the layer-4 marker (spec 12 inc 3)
   });
 
@@ -185,13 +185,13 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
   it('ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them', () => {
     const catalog = new M1Catalog().init();
-    const es = new M2ES2020Class().init().create(catalog.displayableClass()).toSource();
+    const es = new M2ES2020Class().init().create(catalog.classNamed('Displayable')).toSource();
     expect(es).toBe("import { Interface } from './Interface.js';\n\nexport class Displayable extends Interface {\n  constructor() {\n    super();\n  }\n}\n");
-    expect(new M2ThinglishClass().init().create(catalog.displayableClass()).toSource()).toContain('get displayName() {');
+    expect(new M2ThinglishClass().init().create(catalog.classNamed('Displayable')).toSource()).toContain('get displayName() {');
   });
 
   it('is failable: a seeded interface shows up in implements (both dialects) and in the diagram', () => {
-    const c = new M1Catalog().init().ucpComponentClass();
+    const c = new M1Catalog().init().classNamed('UcpComponent');
     const serializable = new RelationshipModel();
     serializable.kind = 'realization';
     serializable.target = 'Serializable';

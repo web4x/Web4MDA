@@ -161,7 +161,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   });
 
   it('is failable: dropping a generalization empties the superclass getter AND the TS rendering loses extends (seed -> RED)', () => {
-    const c = new M1Catalog().init().folderClass();
+    const c = new M1Catalog().init().classNamed('Folder');
     expect(c.superclass).toBe('File'); // derived getter reads the generalization relationship
     expect(new M2TypescriptClass().init().create(c).toSource()).toContain('extends File');
     c.relationships = c.relationships.filter((r) => r.kind !== 'generalization'); // seed: drop the generalization

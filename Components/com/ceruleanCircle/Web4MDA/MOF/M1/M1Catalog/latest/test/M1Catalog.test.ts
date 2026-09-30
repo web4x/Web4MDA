@@ -65,6 +65,7 @@ class M1SourceFiles {
       const path = relative === '' ? e.name : `${relative}/${e.name}`;
       if (e.isDirectory()) return this.walk(path);
       if (`/${path}`.includes('/latest/test/')) return []; // AC4b: a component's tests are not classes
+      if (`/${path}`.includes('/latest/model/')) return []; // spec 12 rule 4: a component's model sources DEFINE classes, they are not classes
       if (this.exempt.includes(path)) return [];
       return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
     });
@@ -331,7 +332,7 @@ describe('M1Catalog', () => {
 
   it('a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module', () => {
     const catalog = new M1Catalog().init();
-    const c = catalog.web4MDAClass();
+    const c = catalog.classNamed('Web4MDA');
     const seeded = new ImportModel();
     seeded.name = 'pathToFileURL';
     seeded.declaredBy = 'node:url'; // the seed: try to smuggle a platform module in as a "class"
@@ -352,6 +353,13 @@ describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the
       mkdirSync(dirname(`${root}/${M1SourceFiles.placedPath}`), { recursive: true });
       writeFileSync(`${root}/${M1SourceFiles.placedPath}`, ''); // the exempt path, DERIVED
       expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: the ONE exemption is honoured
+      mkdirSync(`${root}/Comp/latest/model`, { recursive: true });
+      mkdirSync(`${root}/Comp/latest/src/ts/EAM/layer2`, { recursive: true });
+      writeFileSync(`${root}/Comp/latest/model/CompDefinition.ts`, ''); // a model source: not a class
+      writeFileSync(`${root}/Comp/latest/src/ts/EAM/layer2/Comp.ts`, ''); // its class: SEEN
+      writeFileSync(`${root}/Comp/latest/modelx.ts`, ''); // a look-alike beside it: SEEN (the rule is the model/ FOLDER, never a prefix)
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Comp', 'Real', 'modelx']);
+      rmSync(`${root}/Comp`, { recursive: true });
       for (const level of ['M1', 'M2', 'M3']) {
         writeFileSync(`${root}/MOF/${level}/${level}Machinery.ts`, ''); // the seed: a 2nd uncatalogued MOF file, at every level
         expect(new M1SourceFiles().init(root).names()).toEqual([`${level}Machinery`, 'Real']); // SEEN -> the exact-match gate would RED

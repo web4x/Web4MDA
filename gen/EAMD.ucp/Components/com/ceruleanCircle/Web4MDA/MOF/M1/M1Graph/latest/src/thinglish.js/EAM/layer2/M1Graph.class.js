@@ -85,6 +85,7 @@ export class M1Graph extends UcpComponent {
   }
 
   async generate(root = 'gen') {
+    await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);
@@ -147,10 +148,8 @@ export class M1Graph extends UcpComponent {
 
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
     if (!super.start(argv, entry)) return false;
-    void new M1Graph()
-      .init()
-      .fromModel()
-      .generate()
+    void M1Catalog.load()
+      .then(() => new M1Graph().init().fromModel().generate())
       .then((paths) => paths.forEach((p) => console.log(p)))
       .then(() => M1Graph.interfacesOfWeb4MDA().generate())
       .then((paths) => paths.forEach((p) => console.log(p)))

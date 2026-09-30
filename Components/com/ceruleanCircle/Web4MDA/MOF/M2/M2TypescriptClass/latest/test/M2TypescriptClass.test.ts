@@ -45,7 +45,7 @@ describe('M2TypescriptClass', () => {
   });
 
   it('is failable: a changed attribute no longer matches disk', () => {
-    const c = new M1Catalog().init().web4MDAModelClass();
+    const c = new M1Catalog().init().classNamed('Web4MDAModel');
     const version = c.attributes.find((a) => a.name === 'version');
     if (version === undefined) throw new Error('fixture');
     version.initializer = "'9.9.9'";
@@ -55,7 +55,7 @@ describe('M2TypescriptClass', () => {
   });
 
   it('MethodModel.typeParameters (eamd-ucp AC1 / OoshUnit): TypeScript + PlantUML render <…>, the JS family drops it — and it is failable', () => {
-    const c = new M1Catalog().init().ooshUnitClass();
+    const c = new M1Catalog().init().classNamed('OoshUnit');
     const parse = c.methods.find((m) => m.name === 'parse');
     if (parse === undefined) throw new Error('fixture: OoshUnit.parse');
     expect(parse.typeParameters).toEqual(['M extends Model']);

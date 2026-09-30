@@ -82,6 +82,7 @@ export class M1Sample extends UcpComponent<ClassModel> {
 
   /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
   async generate(root = 'gen'): Promise<string[]> {
+    await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);

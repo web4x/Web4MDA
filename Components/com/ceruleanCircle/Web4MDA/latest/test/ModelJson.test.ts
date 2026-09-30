@@ -86,7 +86,7 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     const back = new Web4MDAModel().init(w.toJSON());
     expect(back.toJSON()).toEqual(w.toJSON());
     expect(back.uuid).toBe(w.uuid);
-    const c = new M1Catalog().init().folderClass();
+    const c = new M1Catalog().init().classNamed('Folder');
     const again = new ClassModel().init(c.toJSON());
     expect(again.toJSON()).toEqual(c.toJSON());
     expect(again.superclass).toBe(c.superclass);

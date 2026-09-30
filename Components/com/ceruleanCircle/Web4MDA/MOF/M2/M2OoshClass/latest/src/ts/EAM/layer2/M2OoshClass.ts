@@ -318,7 +318,9 @@ export class M2OoshClass extends M2ES2020Class {
       console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');
       return true;
     }
-    void M1Layout.load(new M1Catalog().init()).then(() => {
+    void M1Catalog.load()
+      .then(() => M1Layout.load(new M1Catalog().init()))
+      .then(() => {
       void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true).then((paths) => paths.forEach((p) => console.log(p)));
     });
     return true;

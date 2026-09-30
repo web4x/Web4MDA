@@ -68,6 +68,7 @@ export class M1Sample extends UcpComponent {
   }
 
   async generate(root = 'gen') {
+    await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);

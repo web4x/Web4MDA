@@ -27,25 +27,25 @@ describe('M2MermaidClass', () => {
   it('carries abstract, inheritance, visibility, static and getters in Mermaid syntax', () => {
     const catalog = new M1Catalog().init();
     const m2 = new M2MermaidClass().init();
-    const typed = m2.create(catalog.typedModelClass()).toSource();
+    const typed = m2.create(catalog.classNamed('TypedModel')).toSource();
     expect(typed).toContain('    <<abstract>>');
     expect(typed).toContain('  Model <|-- TypedModel');
-    const ucp = m2.create(catalog.ucpUnitClass()).toSource();
+    const ucp = m2.create(catalog.classNamed('UcpUnit')).toSource();
     expect(ucp).toContain('    #Partial~M~ model');
     expect(ucp).toContain('    +init(json) this');
     expect(ucp).toContain('    +isInitialized boolean');
     expect(ucp).toContain('    #defaults() Init<M>');
     expect(ucp).toContain('  Unit <|.. UcpUnit');
-    const component = m2.create(catalog.ucpComponentClass()).toSource();
+    const component = m2.create(catalog.classNamed('UcpComponent')).toSource();
     expect(component).toContain('  Displayable <|.. UcpComponent');
     expect(component).toContain('  Component <|.. UcpComponent');
     expect(component).toContain('  UcpUnit <|-- UcpComponent');
-    const displayable = m2.create(catalog.displayableClass()).toSource();
+    const displayable = m2.create(catalog.classNamed('Displayable')).toSource();
     expect(displayable).toContain('    <<interface>>');
     expect(displayable).toContain('    +displayName* string');
     expect(displayable).toContain('  Interface <|-- Displayable');
     expect(displayable).not.toContain('constructor');
-    const web4mda = m2.create(catalog.web4MDAClass()).toSource();
+    const web4mda = m2.create(catalog.classNamed('Web4MDA')).toSource();
     expect(web4mda).toContain('  UcpComponent <|-- Web4MDA');
     expect(web4mda).toContain('    +start(argv, entry)$ boolean');
     expect(web4mda).not.toContain('<|..');
@@ -53,7 +53,7 @@ describe('M2MermaidClass', () => {
 
   it('derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively)', async () => {
     const catalog = new M1Catalog().init();
-    const m1 = new M2MermaidClass().init().create(catalog.modelClass());
+    const m1 = new M2MermaidClass().init().create(catalog.classNamed('Model'));
     expect(await new M2MermaidClass().init().derived(m1, catalog.layout('/nonexistent'))).toEqual([]);
   });
 

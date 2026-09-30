@@ -12,7 +12,7 @@ import { Source } from './Source.js';
 /** The committed TypeScript sources, counted by GIT — independent of every directory walk (oopPO: a walk vs a walk is circular). */
 const TRACKED_TS = {
   get count(): number {
-    const n = execFileSync('git', ['ls-files', '--', 'Components/*.ts'], { encoding: 'utf8' }).split('\n').filter((l) => l.includes('/latest/src/')).length; // sources only (AC4b: tests sit beside them)
+    const n = execFileSync('git', ['ls-files', '--', 'Components/*.ts'], { encoding: 'utf8' }).split('\n').filter((l) => l.includes('/latest/src/') || l.includes('/latest/model/')).length; // sources only (AC4b: tests sit beside them)
     if (n === 0) throw new Error('git ls-files found no Components/*.ts — the independent count is itself empty');
     return n;
   },
@@ -71,8 +71,10 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
   });
 
   it('AC5 — the catalog IS init literals: every entry returns new ClassModel().init({ and nested units are init({ too; no helper assignments', () => {
-    const catalog = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
-    const entries = [...catalog.matchAll(/^  (\w+)Class\(\): ClassModel \{\n    return new ClassModel\(\)\.init\(\{\n/gm)];
+    // the catalog's init literals live in M1Catalog AND in each component's model sources (spec 12 rule 4: <Owner>/latest/model/<X>Definition.ts)
+    const definitions = new Sources().init('Components').files.filter((f) => f.includes('/latest/model/'));
+    const catalog = [readFileSync(new Source().init().of('M1Catalog'), 'utf8'), ...definitions.map((f) => readFileSync(f, 'utf8'))].join('\n');
+    const entries = [...catalog.matchAll(/^  (?:(\w+)Class\(\)|get model\(\)): ClassModel \{\n    return new ClassModel\(\)\.init\(\{\n/gm)];
     expect(entries).toHaveLength(new M1Catalog().init().classes().length);
     // the model kinds a ClassModel NESTS — derived from the model itself: every `XModel[]`-typed attribute of ClassModel, transitively (MethodModel nests ParameterModel)
     const models = new M1Catalog().init().classes();

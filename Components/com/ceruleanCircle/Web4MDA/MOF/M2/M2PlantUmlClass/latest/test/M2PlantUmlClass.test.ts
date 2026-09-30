@@ -29,19 +29,19 @@ describe('M2PlantUmlClass', () => {
   it('carries abstract, extends, visibility, static and getters in PlantUML syntax', () => {
     const catalog = new M1Catalog().init();
     const m2 = new M2PlantUmlClass().init();
-    expect(m2.create(catalog.typedModelClass()).toSource()).toContain('abstract class TypedModel extends Model {');
-    const ucp = m2.create(catalog.ucpUnitClass()).toSource();
-    expect(m2.create(catalog.ucpComponentClass()).toSource()).toContain('abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {');
+    expect(m2.create(catalog.classNamed('TypedModel')).toSource()).toContain('abstract class TypedModel extends Model {');
+    const ucp = m2.create(catalog.classNamed('UcpUnit')).toSource();
+    expect(m2.create(catalog.classNamed('UcpComponent')).toSource()).toContain('abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {');
     expect(ucp).toContain('abstract class UcpUnit<M extends Model = Model> extends File implements Unit {');
     expect(ucp).toContain('  #model: Partial<M> = {}');
     expect(ucp).toContain('  +init(json: Init<M> | M): this');
     expect(ucp).toContain('  +isInitialized: boolean');
     expect(ucp).toContain('  #defaults(): Init<M>');
-    const displayable = m2.create(catalog.displayableClass()).toSource();
+    const displayable = m2.create(catalog.classNamed('Displayable')).toSource();
     expect(displayable).toContain('interface Displayable extends Interface {');
     expect(displayable).toContain('  +{abstract} displayName: string');
     expect(displayable).not.toContain('constructor');
-    const web4mda = m2.create(catalog.web4MDAClass()).toSource();
+    const web4mda = m2.create(catalog.classNamed('Web4MDA')).toSource();
     expect(web4mda).toContain('class Web4MDA extends UcpComponent {');
     expect(web4mda).toContain('  +{static} start(argv: readonly string[], entry: string): boolean');
   });
