@@ -20,7 +20,7 @@ Web4MDA's `gen/js` is a different world: **ESM, named exports, relative sibling 
 
 ## The contract
 
-1. **ONCE is a `UcpComponent`.** `src/Once.ts`, with its own model, catalogued in `src/MOF/M1/M1Catalog.ts` exactly like every other `src/` class — so ONCE is itself generated, self-describing, and answers `type()` ([bootstrap.md](bootstrap.md) rule 7).
+1. **ONCE is a `UcpComponent`.** `src/Once.ts`, with its own model, catalogued in `Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts` exactly like every other `src/` class — so ONCE is itself generated, self-describing, and answers `type()` ([bootstrap.md](bootstrap.md) rule 7).
 2. **Web4MDA starts ONCE.** `Web4MDA.start()` starts it; ONCE is the OS layer beneath the application, not a utility called from the side.
 3. **Loading is by bytestream, not by path-import.** ONCE reads a generated component's code **as bytes** and instantiates it as a module in the runtime. A convenience `import('./gen/js/X.js')` is **not** an implementation of this rule — the byte path is the contract, because it is what makes the source of a component a *stream* (a store, a socket, a package) rather than a filesystem path.
 4. **Registration with the JS runtime.** Every class obtained from a loaded stream is registered in ONCE's registry and reachable by name. This is 4.3.0's `Namespace.declare` role, expressed for ESM: a module may contribute several types, and **all** of them register (4.3.0's `declarationListPerScript` is the precedent).
