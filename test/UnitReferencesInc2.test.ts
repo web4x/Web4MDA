@@ -275,5 +275,12 @@ describe('T5.4 · ed15542 · the GENERATED JS executes it (oopTester)', () => {
     const born = new (G as unknown as new () => { init(json: object): { references: ReadonlyArray<{ kind: string; source: string; target: string }> } })().init({ references: [entry] }); // … but init()
     expect(born.references.map((r) => [r.kind, r.source, r.target])).toEqual([['references', 'Folder:js', 'T']]);
     expect(born.references).not.toBe((Reflect.get(born, 'model') as { references: unknown[] }).references);
+    // 9475602 in the GENERATED code too (oopTester re-gate: a writable seed in gen UcpUnit.js turned NOTHING red before this)
+    const held = Reflect.get(born, 'model') as { references: unknown[] };
+    expect(() => {
+      held.references = [];
+    }).toThrow(TypeError);
+    expect(Object.getOwnPropertyDescriptor(held, 'references')).toMatchObject({ writable: false, enumerable: true, configurable: true });
+    expect(born.references).toHaveLength(1);
   });
 });
