@@ -1,4 +1,4 @@
-import { File } from '../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.js';
+import { File } from '../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.js';
 import { Model } from '../layer3/Model.class.js';
 import type { Init } from '../layer3/Model.class.js';
 import { Interface } from './Interface.class.js';

@@ -5,13 +5,15 @@ import { UcpComponent } from './UcpComponent.js';
 
 /**
  * NpmPackage — this repository's npm package as a COMPONENT under unit management (spec/bootstrap.md rule 5):
- * its model is the source of truth and `package.json` is GENERATED from it; its `children` are its dependency
- * units. The file is a VIEW of the unit, never `toJSON()` of it — a model is a Unit and an ItemModel, so its JSON
+ * its model is the source of truth and `package.json` is GENERATED from it; its dependency units are its own
+ * `dependencies` relationship (its `children` are its folders — a Version like any component's). The file is a VIEW of the unit, never `toJSON()` of it — a model is a Unit and an ItemModel, so its JSON
  * carries uuid/displayName/icon/badge/description, which must never reach npm (AC17). `toPackageJson()` is that
  * projection: only npm keys, in the file's order. The writer is ATOMIC and REFUSES a render missing the seed
  * fields (AC16) — a bad render would brick the bootstrap, which is the one failure nothing inside the repo can undo.
  */
 export class NpmPackage extends UcpComponent<NpmPackageModel> {
+  private dependencyUnits: NpmDependency[] = [];
+
   constructor() {
     super();
   }
@@ -20,13 +22,15 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
     return { UcpComponent: [NpmPackageModel] };
   }
 
-  /** The dependency units this package is composed of — `children`, typed. */
-  override get children(): NpmDependency[] {
-    return this.heldUnits.filter((c) => c instanceof NpmDependency);
+  /** The dependency units this package declares — its OWN relationship (ucp.md T6), never a filter over `children`. */
+  get dependencies(): NpmDependency[] {
+    return this.dependencyUnits;
   }
 
-  get dependencies(): NpmDependency[] {
-    return this.children;
+  /** Declares a dependency — the ONE attach path of the dependencies relationship (the folder tree is `add`'s). */
+  depend(dependency: NpmDependency): this {
+    this.dependencyUnits.push(dependency);
+    return this;
   }
 
   /** The keys `package.json` must carry for `npm start` to work at all: the SEED (a subset of the full render, AC6). */
@@ -113,7 +117,7 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
       NpmPackage.dependency('e1f5a63c-4d82-4b09-95ae-2c7b8f0d31a6', 'typescript', '^7.0.2'),
       NpmPackage.dependency('3c9b7e05-8f21-4a6d-b4e3-7d0a1c5f9b28', 'vitest', '^5.0.0'),
     ])
-      pkg.add(dependency);
+      pkg.depend(dependency);
     return pkg;
   }
 

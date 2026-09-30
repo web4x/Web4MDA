@@ -168,7 +168,9 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     expect(folderTs).toContain('export abstract class Folder extends File {');
     expect(folderTs).toContain('  abstract override get children(): File[];');
     expect(readFileSync(gen.ts('Component'), 'utf8')).toContain('export abstract class Component extends Tree {');
-    expect(readFileSync(gen.ts('Package'), 'utf8')).toContain('  override get children(): UcpComponent[] {');
+    const packageTs = readFileSync(gen.ts('Package'), 'utf8'); // the binder: children are NEVER narrowed (ucp.md T6, 2026-09-30) — the narrowing is a NAMED view
+    expect(packageTs).not.toContain('get children()');
+    expect(packageTs).toContain('  get components(): UcpComponent[] {');
     const { Tree } = await gen.load('Tree');
     const { Component } = await gen.load('Component');
     const { Package } = await gen.load('Package');

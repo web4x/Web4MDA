@@ -67,10 +67,10 @@ class LayoutOracle {
     return 'Web4MDA';
   }
   files(n: string, isInterface: boolean): string[] {
-    const base = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest';
+    const base = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // a component sits BESIDE the Package's Version (rule 4, Tron 2026-09-30)
     const owner = this.owner(n);
     const ns = (this.declared.get(owner)?.namespace ?? '').split('.').filter((x) => x !== '').map((x) => `${x}/`).join('');
-    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? '' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
+    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
     return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`)];
   }
@@ -157,8 +157,11 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(owners.size).toBeGreaterThan(0);
     for (const owner of owners) {
       const namespace = classes.find((c) => c.name === owner)?.namespace ?? '';
-      const parent = namespace === '' ? layout.packageFolder() : layout.packageFolder(...namespace.split('.')); // under its Namespace (MOF.M3 → MOF/M3)
-      const folder = parent.children.find((f) => f instanceof UcpComponent && f.name === owner);
+      // BESIDE the Version (rule 4): a component hangs on the Package itself, under its Namespace (MOF.M3 → Web4MDA/MOF/M3)
+      let parent = layout.packageFolder().parent;
+      for (const segment of namespace.split('.').filter((x) => x !== '')) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
+      expect(parent, owner).toBeInstanceOf(UcpComponent);
+      const folder = parent instanceof UcpComponent ? parent.children.find((f) => f instanceof UcpComponent && f.name === owner) : undefined;
       expect(folder?.constructor.name, owner).toBe(owner);
     }
   });

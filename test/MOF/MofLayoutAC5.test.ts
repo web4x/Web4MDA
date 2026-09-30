@@ -14,15 +14,15 @@ import { M1Class } from '../../src/MOF/M1/M1Class.js';
  * (oopTester, spec-11 inc 5). The expected set comes from the MODEL field `ClassModel.namespace`; the oracle never
  * calls Namespace.declare or the layout to compute what it expects. Arms:
  *  A  expected set = every catalogued MOF class + the placed M1Catalog; an ABSTRACT class is a Package unit (rule 6)
- *  B/C every component at gen/…/latest/MOF/<Mx>/<Name>/, found set == expected set BOTH ways (missing or extra = RED)
+ *  B/C every component at gen/…/Web4MDA/MOF/<Mx>/<Name>/ (beside the Version), found set == expected set BOTH ways (missing or extra = RED)
  *  D  the producer's stated dotted name (the component's Version `namespace`) == the model-derived dotted name
  *  E  the model Mx agrees with RUNTIME LINEAGE (never a source parse); 0 or 2 lineages = CONFOUND
  *  F  gen/ holds only EAMD.ucp
  *  G1 zero source reads while the producer loads + lays out (every fs read API trapped, in a child process)
  *  G2 placement is a function of the MODEL only: invariant under cwd/root relocation; follows a changed model field
  */
-const PKG = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest';
-const DOT = 'com.ceruleanCircle.Web4MDA.latest';
+const PKG = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
+const DOT = 'com.ceruleanCircle.Web4MDA';
 /**
  * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load on
  * e5b8c8b: one child ~650ms typical, G2a — two children — 1068ms typical and >2900ms once, which blew the 2500ms default).
@@ -94,7 +94,7 @@ class LayoutOnDisk {
     const mxFound = existsSync(`${pkg}/MOF`) ? readdirSync(`${pkg}/MOF`).sort() : [];
     if (JSON.stringify(mxFound) !== JSON.stringify(mxWant)) v.push(`C: MOF/ holds ${JSON.stringify(mxFound)}, model wants ${JSON.stringify(mxWant)}`);
     for (const u of expected.packageUnits) {
-      if (!this.files(`${pkg}/src/ts`).some((f) => f.endsWith(`/${u.name}.ts`))) v.push(`A: package unit ${u.name} missing at the package root src/ts`);
+      if (!this.files(`${pkg}/latest/src/ts`).some((f) => f.endsWith(`/${u.name}.ts`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/ts`);
     }
     return v;
   }
@@ -331,11 +331,11 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     const seeds: Record<string, [(pkg: string, gen: string) => void, RegExp]> = {
       'wrong Mx': [(p) => { cpSync(`${p}/MOF/M2/M2AbstractClass`, `${p}/MOF/M3/M2AbstractClass`, { recursive: true }); rmSync(`${p}/MOF/M2/M2AbstractClass`, { recursive: true }); }, /^C: (missing|extra) MOF\/M(2|3)\/M2AbstractClass$/],
       'stray flat dir under MOF': [(p) => mkdirSync(`${p}/MOF/M2AbstractClass/latest/src`, { recursive: true }), /^C: (extra MOF\/M2AbstractClass|MOF\/ holds)/],
-      'stray flat dir under latest': [(p) => mkdirSync(`${p}/M1Graph/latest`, { recursive: true }), /^C: extra M1Graph$/],
+      'component INSIDE the Version (the pre-b8269f9 placement)': [(p) => mkdirSync(`${p}/latest/M1Graph/latest`, { recursive: true }), /^C: extra latest\/M1Graph$/],
       'dropped component': [(p) => rmSync(`${p}/MOF/M1/M1Sample`, { recursive: true }), /^C: missing MOF\/M1\/M1Sample$/],
       'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
       'gen/ pollution': [(_p, g) => mkdirSync(`${g}/stray`), /^F: gen\/ holds/],
-      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/src/ts/EAM`)) rmSync(`${p}/src/ts/EAM/${d}/M3Element.ts`, { force: true }); }, /^A: package unit M3Element missing/],
+      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/ts/EAM`)) rmSync(`${p}/latest/src/ts/EAM/${d}/M3Element.ts`, { force: true }); }, /^A: package unit M3Element missing/],
     };
     for (const [label, [seed, guard]] of Object.entries(seeds)) {
       const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);

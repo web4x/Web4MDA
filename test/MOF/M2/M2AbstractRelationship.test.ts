@@ -128,16 +128,18 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     c.typeArguments = {};
     expect(new M2TypescriptClass().init().create(c).toSource()).toContain('  parent: Tree | undefined = undefined;\n  children: C[] = [];');
     expect(new M2ES2020Class().init().create(c).toSource()).toContain('  parent = undefined;\n  children = [];');
-    const pkg = catalog.packageClass();
-    expect(pkg.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpComponent', 'children']]);
-    const ts = new M2TypescriptClass().init().create(pkg).toSource();
-    expect(ts).toContain('  override get children(): UcpComponent[] {');
-    expect(ts).not.toContain('  override children: UcpComponent[] = [];'); // the getter IS the end: no second, field member
-    const es = new M2ES2020Class().init().create(pkg).toSource();
+    // fixture: UcpComponent — its `children` end is implemented by its OWN accessor (Package no longer redefines children:
+    // a container's children is NEVER a filtered view, ucp.md T6 as ruled 2026-09-30)
+    const component = catalog.ucpComponentClass();
+    expect(component.relationships.filter((r) => r.kind === 'contains').map((r) => [r.name, r.target, r.redefines])).toEqual([['children', 'UcpUnit', 'children']]);
+    const ts = new M2TypescriptClass().init().create(component).toSource();
+    expect(ts).toContain('  override get children(): UcpUnit[] {');
+    expect(ts).not.toContain('  override children: UcpUnit[] = [];'); // the getter IS the end: no second, field member
+    const es = new M2ES2020Class().init().create(component).toSource();
     expect(es).toContain('  get children() {');
     expect(es).not.toContain('  children = [];');
-    pkg.methods = pkg.methods.filter((m) => m.name !== 'children'); // the seed: drop the accessor
-    expect(new M2TypescriptClass().init().create(pkg).toSource()).toContain('  override children: UcpComponent[] = [];'); // the end is a field again
+    component.methods = component.methods.filter((m) => m.name !== 'children'); // the seed: drop the accessor
+    expect(new M2TypescriptClass().init().create(component).toSource()).toContain('  override children: UcpUnit[] = [];'); // the end is a field again
   });
 
   it('is failable: a seeded 1..n end renders as many and required', () => {

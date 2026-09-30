@@ -1,7 +1,7 @@
-import { DefaultFile } from '../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
-import { DefaultFolder } from '../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
+import { DefaultFile } from '../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
+import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
 import { NodeShell } from './NodeShell.class.js';
-import { NpmPackage } from '../../../../NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.js';
+import { NpmPackage } from '../../../../../NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.js';
 import { UcpComponent } from './UcpComponent.class.js';
 import { Web4MDAModel } from '../layer3/Web4MDAModel.class.js';
 

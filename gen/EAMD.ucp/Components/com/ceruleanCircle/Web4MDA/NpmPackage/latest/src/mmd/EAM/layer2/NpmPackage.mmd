@@ -1,0 +1,17 @@
+classDiagram
+  %% NpmPackage — M1 class ed3f1811-a247-4ef9-b2fc-745a6cadd865
+  class NpmPackage {
+    -NpmDependency~~ dependencyUnits
+    +constructor()
+    +dependencies NpmDependency[]
+    +depend(dependency) this
+    +seed string[]
+    +missingSeed(json) string[]
+    +toPackageJson() Record<string, unknown>
+    +render() string
+    +write(root) Promise<string>
+    +of()$ NpmPackage
+    +dependency(uuid, name, range)$ NpmDependency
+    +start(argv, entry)$ boolean
+  }
+  UcpComponent <|-- NpmPackage

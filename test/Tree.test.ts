@@ -210,12 +210,13 @@ describe('spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit
     expect(pkg.add(mda).children).toEqual([mda]); // a component IS accepted
   });
 
-  it('PACKAGE REFUSES is failable: the base UcpComponent.add (the pre-fix path) ACCEPTS the NodeShell and the narrowed children HIDE it (seed -> the loss is real)', () => {
+  it('PACKAGE REFUSES is failable: the base UcpComponent.add (the pre-fix path) ACCEPTS the NodeShell — the refusal is load-bearing; and children never HIDE what is held (ucp.md T6, 2026-09-30)', () => {
     const pkg = new Package().init();
     const shell = new NodeShell().init();
     UcpComponent.prototype.add.call(pkg, shell); // the seed: bypass Package's own add — exactly what happened before the ruling
-    expect(pkg.children).toEqual([]); // hidden from children …
-    expect(shell.parent).toBe(pkg); // … though it IS held: the silent loss the guard now prevents
+    expect(shell.parent).toBe(pkg); // the base path ACCEPTS it — only Package.add stands between a leaf and a Package
+    expect(pkg.children).toEqual([shell]); // and nothing hides it any more: a held unit is always SEEN in children
+    expect(pkg.components).toEqual([]); // the NAMED narrowed view is where narrowing lives — not children
   });
 
   it('CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship', () => {

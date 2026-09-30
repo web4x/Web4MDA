@@ -1,0 +1,186 @@
+import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { M1Catalog } from '../../../../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2PlantUmlClass } from '../../../../../../../M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.js';
+import { M1Layout } from '../../../../../../M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+
+export class M1Graph extends UcpComponent<ClassModel> {
+  private nodes: ClassModel[] = [];
+  private placed: string[] = [];
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  fromModel(catalog: M1Catalog = new M1Catalog().init()): this {
+    this.nodes = [...catalog.classes()].sort((a, b) => a.name.localeCompare(b.name));
+    return this;
+  }
+
+  focus(centre: string): this {
+    const keep = new Set(this.nodes.filter((n) => n.isInterface || n.name === 'Interface').map((n) => n.name));
+    this.visit(centre, keep);
+    this.nodes = this.nodes.filter((n) => keep.has(n.name));
+    return this;
+  }
+
+  private visit(name: string, keep: Set<string>): void {
+    const n = this.nodes.find((x) => x.name === name);
+    if (n === undefined || keep.has(n.name)) return;
+    keep.add(n.name);
+    if (n.superclass !== '') this.visit(this.bare(n.superclass), keep);
+    for (const i of n.interfaces) this.visit(this.bare(i), keep);
+  }
+
+  mof(catalog: M1Catalog = new M1Catalog().init()): this {
+    const placed = catalog.placedModel();
+    this.nodes = [...this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
+    this.placed = [placed.name];
+    return this;
+  }
+
+  chain(centre: string, top: string): this {
+    const keep = new Set([centre]);
+    let current = this.nodes.find((n) => n.name === centre);
+    while (current !== undefined && current.name !== top && current.superclass !== '') {
+      const parent = this.bare(current.superclass);
+      keep.add(parent);
+      current = this.nodes.find((n) => n.name === parent);
+    }
+    this.nodes = this.nodes.filter((n) => keep.has(n.name));
+    return this;
+  }
+
+  get classes(): ClassModel[] {
+    return this.nodes;
+  }
+
+  get edges(): RelationshipModel[] {
+    const edges = [];
+    for (const n of this.nodes) {
+      for (const r of n.relationships) {
+        if (r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'instanceOf') continue;
+        if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
+      }
+    }
+    return edges;
+  }
+
+  private isPresent(name: string): boolean {
+    return this.nodes.some((n) => n.name === this.bare(name));
+  }
+
+  get roots(): ClassModel[] {
+    return this.nodes.filter((n) => n.superclass === '');
+  }
+
+  toSource(): string {
+    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges, this.placed);
+  }
+
+  async generate(root = 'gen'): Promise<string[]> {
+    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+    const catalog = new M1Catalog().init();
+    await M1Layout.load(catalog);
+    const layout = catalog.layout(root);
+    const pumlDir = layout.packageFolder('src', 'puml').path;
+    fs.mkdirSync(pumlDir, { recursive: true });
+    const puml = `${pumlDir}/${this.name}.puml`;
+    fs.writeFileSync(puml, this.toSource());
+    const server = new PlantUmlServer().init();
+    if (!(await server.isReachable())) {
+      console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+      return [puml];
+    }
+    const svgDir = layout.packageFolder('src', 'svg').path;
+    fs.mkdirSync(svgDir, { recursive: true });
+    const svg = `${svgDir}/${this.name}.svg`;
+    fs.writeFileSync(svg, await server.svg(this.toSource()));
+    return [puml, svg];
+  }
+
+  static mofOfWeb4MDA(): M1Graph {
+    const catalog = new M1Catalog().init();
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-MOF',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel(catalog)
+      .mof(catalog);
+  }
+
+  static m2AbstractClassChain(): M1Graph {
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-M2AbstractClass',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .chain('M2AbstractClass', 'UcpComponent');
+  }
+
+  static interfacesOfWeb4MDA(): M1Graph {
+    return new M1Graph()
+      .init({
+        name: 'Web4MDA-interfaces',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .focus('Web4MDA');
+  }
+
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
+    void new M1Graph()
+      .init()
+      .fromModel()
+      .generate()
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.interfacesOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.mofOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.m2AbstractClassChain().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)));
+    return true;
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      name: 'Web4MDA-graph',
+      level: '',
+      language: '',
+      namespace: '',
+    };
+  }
+
+  private bare(type: string): string {
+    return type.replace(/<.*>$/, '');
+  }
+
+  private edge(source: string, target: string, kind: 'generalization' | 'realization' | 'instanceOf'): RelationshipModel {
+    return new RelationshipModel().init({
+      name: `${source} ${kind === 'generalization' ? 'extends' : kind === 'realization' ? 'implements' : 'instanceOf'} ${target}`,
+      kind,
+      source,
+      target,
+      multiplicity: '1',
+      redefines: '',
+    });
+  }
+}
+
+M1Graph.start();

@@ -1,3 +1,5 @@
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../src/AttributeModel.js';
@@ -5,9 +7,12 @@ import { ClassModel } from '../src/ClassModel.js';
 import { DefaultFile } from '../src/DefaultFile.js';
 import { DefaultFolder } from '../src/DefaultFolder.js';
 import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
+import { NpmDependency } from '../src/NpmDependency.js';
 import { NpmPackage } from '../src/NpmPackage.js';
+import { Package } from '../src/Package.js';
 import { UcpComponent } from '../src/UcpComponent.js';
 import { UcpUnit } from '../src/UcpUnit.js';
+import { Version } from '../src/Version.js';
 import { Web4MDA } from '../src/Web4MDA.js';
 
 /** AC2 name scan: every catalogued model attribute whose NAME contains `path` (any case, anywhere — `filePath` too). */
@@ -222,5 +227,122 @@ describe('UcpComponent — the value-scan ALLOWANCES are named and failable (oop
     const scan = new StoredPathValues().init([{ owner: 'X', json: { a: 'file:///x', b: 'https://example.com/p', c: 'https:///x' } }]);
     expect(scan.violations()).toEqual(['X.a = file:///x', 'X.c = https:///x']); // a URL with no HOST is a path in disguise — RED
     expect(scan.allowed).toEqual(['X.b = https://example.com/p [url]']);
+  });
+});
+
+/**
+ * ucp.md T6 as ruled 2026-09-30 (Tron): a container's `children` is NEVER a filtered view — everything held is SEEN.
+ * The probe holds a Version AND a plain folder in a component and asks whether `children` shows both.
+ */
+class HeldAreSeen {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  violations(ctor: new () => UcpComponent): string[] {
+    const container = new ctor();
+    const folder = new DefaultFolder().init({
+      name: 'probe',
+    });
+    container.add(folder);
+    const version = Version.latest(container); // attaches through add() — the ONE path
+    const missing = [folder, version].filter((held) => !container.children.includes(held));
+    return missing.map((held) => `${ctor.name}: holds ${held.constructor.name} '${held.name}' but its children HIDE it`);
+  }
+}
+
+/**
+ * ONE attach path (ucp.md T6): the folder tree is written ONLY in UcpComponent.add — `heldUnits` mutated or a `parent`
+ * assigned anywhere else is a second path that can bypass a narrowed add's refusal. Strings and comments are consumed
+ * by a per-line tokenizer first, so a MODELLED body string (the catalog's `'this.heldUnits.push(child);'`) is not a site.
+ */
+class AttachSites {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  in(files: string[]): string[] {
+    const out: string[] = [];
+    for (const file of files) {
+      let method = '';
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((raw, i) => {
+          const line = raw.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`|\/\/.*$/g, (t) => (t.startsWith('//') ? '' : `${t[0]}${t[0]}`));
+          const declared = /^\s+(?:static |override |async |private |protected |public )*(?:get |set )?(\w+)\(/.exec(line);
+          if (declared !== null) method = declared[1] ?? '';
+          if (/\.parent\s*=[^=]|heldUnits\s*(=[^=]|\.(push|unshift|splice)\()|\.children\.(push|unshift|splice)\(/.test(line)) out.push(`${file}:${i + 1} in ${method}()`);
+        });
+    }
+    return out;
+  }
+  sources(root = 'src'): string[] {
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : []));
+  }
+}
+
+describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views', () => {
+  it('every concrete catalogued UcpComponent SHOWS everything it holds — its Version included (derived from the catalog, loaded at runtime)', async () => {
+    const probe = new HeldAreSeen().init();
+    let checked = 0;
+    const violations: string[] = [];
+    for (const c of new M1Catalog().init().classes().filter((m) => !m.isAbstract && !m.isInterface)) {
+      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+      if (typeof ctor !== 'function' || !(ctor.prototype instanceof UcpComponent)) continue;
+      violations.push(...probe.violations(ctor as new () => UcpComponent));
+      checked++;
+    }
+    expect(checked).toBeGreaterThan(20); // derived above; this guard only stops a vacuous pass
+    expect(violations).toEqual([]);
+  });
+
+  it('is failable: a FILTERING children getter (the pre-2026-09-30 Package/NpmPackage shape) is REPORTED (seed -> RED)', () => {
+    class Filtering extends UcpComponent {
+      override get children(): UcpUnit[] {
+        return super.children.filter((c) => !(c instanceof Version)); // the seed: hide the Version
+      }
+      protected override defaultModel(): never {
+        throw new Error('probe');
+      }
+    }
+    expect(new HeldAreSeen().init().violations(Filtering)).toEqual(["Filtering: holds Version 'latest' but its children HIDE it"]);
+  });
+
+  it('ONE attach path: the folder tree is written only inside UcpComponent.add (derived scan over every src file)', () => {
+    const sites = new AttachSites().init();
+    const files = sites.sources();
+    expect(files.length).toBeGreaterThan(60);
+    expect(sites.in(files)).toEqual(['src/UcpComponent.ts:77 in add()', 'src/UcpComponent.ts:78 in add()']);
+  });
+
+  it('ONE attach path is failable: a second path — a parent assignment, a heldUnits write, a push onto a children view — is SEEN (seed -> RED)', () => {
+    const dir = mkdtempSync(`${tmpdir()}/web4mda-attach-`);
+    try {
+      writeFileSync(
+        `${dir}/Sneaky.ts`,
+        "export class Sneaky {\n  attach(u) {\n    u.parent = this;\n  }\n  hold(u) {\n    this.heldUnits.splice(0, 0, u);\n  }\n  lose(u) {\n    this.children.push(u);\n  }\n  data() {\n    return 'this.heldUnits.push(x); x.parent = y'; // a STRING is not a site\n  }\n}\n",
+      );
+      expect(new AttachSites().init().in([`${dir}/Sneaky.ts`]).map((s) => s.replace(`${dir}/`, ''))).toEqual(['Sneaky.ts:3 in attach()', 'Sneaky.ts:6 in hold()', 'Sneaky.ts:9 in lose()']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('named views: Package.components = its sub-components (not its Versions); NpmPackage.dependencies is its OWN relationship, never in children', () => {
+    const pkg = new Package().init();
+    const sub = new DefaultFolder().init({
+      name: 'Sub',
+    });
+    pkg.add(sub);
+    const latest = Version.latest(pkg);
+    expect(pkg.children).toEqual([sub, latest]); // everything held, in attach order
+    expect(pkg.components).toEqual([sub]);
+    const npm = NpmPackage.of();
+    const npmLatest = Version.latest(npm); // the layout gives every component a Version — the one NpmPackage used to HIDE
+    expect(npm.children).toEqual([npmLatest]);
+    expect(npm.dependencies.length).toBeGreaterThan(0);
+    expect(npm.dependencies.every((d) => d instanceof NpmDependency)).toBe(true);
+    expect(npm.children.some((c) => c instanceof NpmDependency)).toBe(false);
+    expect(Version.latest(npm)).toBe(npmLatest); // check-before-create FINDS it now (a hiding children made it mint a 2nd)
   });
 });

@@ -1,4 +1,4 @@
-import { File } from '../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { File } from '../../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
 
 export abstract class Folder extends File {
   constructor() {

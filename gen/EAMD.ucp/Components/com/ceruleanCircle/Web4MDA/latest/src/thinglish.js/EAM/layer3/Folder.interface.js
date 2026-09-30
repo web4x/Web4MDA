@@ -1,4 +1,4 @@
-import { File } from '../../../../DefaultFile/latest/src/thinglish.js/EAM/layer3/File.interface.js';
+import { File } from '../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer3/File.interface.js';
 
 export class Folder extends File {
   constructor() {

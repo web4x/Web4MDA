@@ -204,13 +204,19 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   /**
-   * Where a component's folder hangs (plan standard 5): under its NAMESPACE declared inside the Package's latest
-   * (`MOF.M3` → `latest/MOF/M3/`), or directly under latest when the namespace is ''. Namespace.declare is
-   * check-before-create, so asking again answers the same folder.
+   * Where a component's folder hangs (plan standard 5): BESIDE the Package's Version, never inside it (Tron 2026-09-30,
+   * eamd-ucp.md rule 4) — under its NAMESPACE declared in the Package (`MOF.M3` → `Web4MDA/MOF/M3/`), or directly in
+   * the Package when the namespace is ''. Namespace.declare is check-before-create, so asking again answers the same folder.
    */
   private parentOf(name: string): UcpComponent {
     const namespace = this.models.get(name)?.namespace ?? '';
-    return namespace === '' ? this.version : Namespace.declare(namespace, this.version);
+    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+  }
+
+  /** The Package folder the layout was laid out for: its Versions AND its sub-components are its children. */
+  private get owningPackage(): UcpComponent {
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    return this.pkg;
   }
 
   private boundModel(name: string): string {

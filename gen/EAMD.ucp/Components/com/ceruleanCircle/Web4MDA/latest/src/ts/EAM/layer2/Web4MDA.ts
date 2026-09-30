@@ -1,7 +1,7 @@
-import { DefaultFile } from '../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
-import { DefaultFolder } from '../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { DefaultFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { NodeShell } from './NodeShell.js';
-import { NpmPackage } from '../../../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { NpmPackage } from '../../../../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from '../layer3/Web4MDAModel.js';
 

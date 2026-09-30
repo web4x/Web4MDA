@@ -1,0 +1,37 @@
+import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
+import { M3Element } from '../../../../../../../../latest/src/js/EAM/layer2/M3Element.js';
+
+export class M3Relationship extends M3Element {
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { M3Element: [RelationshipModel] };
+  }
+
+  get kind() {
+    return this.model.kind ?? '';
+  }
+
+  get source() {
+    return this.model.source ?? '';
+  }
+
+  get target() {
+    return this.model.target ?? '';
+  }
+
+  defaults() {
+    return {
+      name: 'M3Relationship',
+      kind: '',
+      source: '',
+      target: '',
+      multiplicity: '',
+      redefines: '',
+    };
+  }
+}
+
+M3Relationship.start();

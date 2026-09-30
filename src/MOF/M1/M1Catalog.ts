@@ -1895,9 +1895,20 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           returnType: 'UcpComponent',
           body: [
             "const namespace = this.models.get(name)?.namespace ?? '';",
-            "return namespace === '' ? this.version : Namespace.declare(namespace, this.version);",
+            "return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);",
           ],
           visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '6a898b29-324f-42c4-9dbd-f64294012db4',
+          name: 'owningPackage',
+          returnType: 'UcpComponent',
+          body: [
+            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            'return this.pkg;',
+          ],
+          visibility: 'private',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '4b002e62-4a35-4a3a-874d-6f35c0329052',
@@ -8331,6 +8342,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       typeArguments: { UcpComponent: ['PackageModel'] },
       imports: [
         new ImportModel().init({
+          uuid: '73dd011c-0cab-4c62-80c0-f8b3f21e55f2',
+          name: 'Namespace',
+          declaredBy: 'Namespace',
+        }),
+        new ImportModel().init({
           uuid: 'd5ed593a-95cb-48f2-a845-e224c8f13cad',
           name: 'PackageModel',
           declaredBy: 'PackageModel',
@@ -8362,15 +8378,14 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: 'ae84ad15-1af2-45d7-a9ac-5b80a00174dd',
-          name: 'children',
+          uuid: '3699ed32-f943-40ce-9807-31cdc12d6f77',
+          name: 'components',
           returnType: 'UcpComponent[]',
           body: [
-            'return this.heldUnits.filter((c) => c instanceof UcpComponent);',
+            'return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));',
           ],
           visibility: 'public',
           isGetter: true,
-          isOverride: true,
         }),
       ],
       relationships: [
@@ -8382,15 +8397,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
-        }),
-        new RelationshipModel().init({
-          uuid: '2aa3233d-3430-45aa-a556-6652fa4b58f0',
-          name: 'children',
-          kind: 'contains',
-          source: 'Package',
-          target: 'UcpComponent',
-          multiplicity: '0..n',
-          redefines: 'children',
         }),
       ],
     });
@@ -8625,27 +8631,43 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'UcpComponent',
         }),
       ],
-      methods: [
-        new MethodModel().init({
-          uuid: '5851168f-81b1-48e1-86e7-6356b91bd4c8',
-          name: 'children',
-          returnType: 'NpmDependency[]',
-          body: [
-            'return this.heldUnits.filter((c) => c instanceof NpmDependency);',
-          ],
-          visibility: 'public',
-          isGetter: true,
-          isOverride: true,
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a',
+          name: 'dependencyUnits',
+          type: 'NpmDependency[]',
+          visibility: 'private',
+          initializer: '[]',
         }),
+      ],
+      methods: [
         new MethodModel().init({
           uuid: '46a3a2e1-8ad2-4268-8751-2d90e56edc6c',
           name: 'dependencies',
           returnType: 'NpmDependency[]',
           body: [
-            'return this.children;',
+            'return this.dependencyUnits;',
           ],
           visibility: 'public',
           isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '3033abbd-410e-4e38-8c93-4a592d09a4a7',
+          name: 'depend',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '53b3c3d9-c3e9-4037-b01c-0cfaca3b83b0',
+              name: 'dependency',
+              type: 'NpmDependency',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'this.dependencyUnits.push(dependency);',
+            'return this;',
+          ],
+          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: '9512f0c9-6fed-473c-b561-0c778cc52ab6',
@@ -8764,7 +8786,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             "  NpmPackage.dependency('e1f5a63c-4d82-4b09-95ae-2c7b8f0d31a6', 'typescript', '^7.0.2'),",
             "  NpmPackage.dependency('3c9b7e05-8f21-4a6d-b4e3-7d0a1c5f9b28', 'vitest', '^5.0.0'),",
             '])',
-            '  pkg.add(dependency);',
+            '  pkg.depend(dependency);',
             'return pkg;',
           ],
           visibility: 'public',

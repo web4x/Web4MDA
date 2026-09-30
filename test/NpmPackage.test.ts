@@ -34,7 +34,7 @@ class Variant {
       moduleType: 'module',
     };
     const p = new NpmPackage().init({ ...base, ...this.overrides });
-    for (const d of NpmPackage.of().dependencies) p.children.push(d);
+    for (const d of NpmPackage.of().dependencies) p.depend(d);
     return p;
   }
 }

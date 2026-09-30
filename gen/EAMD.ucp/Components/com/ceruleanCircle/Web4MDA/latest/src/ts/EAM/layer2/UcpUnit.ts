@@ -1,4 +1,4 @@
-import { File } from '../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { File } from '../../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
 import { Model } from '../layer3/Model.js';
 import type { Init } from '../layer3/Model.js';
 import { Interface } from './Interface.js';
