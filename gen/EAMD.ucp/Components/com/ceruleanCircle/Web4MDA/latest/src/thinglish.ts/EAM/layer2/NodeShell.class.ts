@@ -1,4 +1,5 @@
 import { NodeShellModel } from '../layer3/NodeShellModel.class.js';
+import { NodeJSFile } from '../../../../../NodeJSFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
 import { UcpUnit } from './UcpUnit.class.js';
 
 export class NodeShell extends UcpUnit<NodeShellModel> {
@@ -27,12 +28,14 @@ export class NodeShell extends UcpUnit<NodeShellModel> {
   }
 
   private async nearest(marker: string): Promise<{ url: URL; marker: string }> {
-    const { existsSync } = await import('node:fs');
     const searched = [];
     let url = new URL('../', import.meta.url);
     for (let up = 0; up < 40; up += 1) {
       searched.push(url.pathname);
-      if (existsSync(new URL(marker, url))) return { url, marker };
+      const at = new NodeJSFile().init({
+        name: decodeURIComponent(new URL(marker, url).pathname), // a ROOT unit: its name is its absolute place
+      });
+      if (await at.exists()) return { url, marker };
       const parent = new URL('../', url);
       if (parent.href === url.href) break;
       url = parent;
@@ -45,8 +48,10 @@ export class NodeShell extends UcpUnit<NodeShellModel> {
   }
 
   async exists(relativePath: string): Promise<boolean> {
-    const { existsSync } = await import('node:fs');
-    return existsSync(new URL(relativePath, (await this.packageRoot()).url));
+    const at = new NodeJSFile().init({
+      name: decodeURIComponent(new URL(relativePath, (await this.packageRoot()).url).pathname),
+    });
+    return at.exists();
   }
 
   async installed(): Promise<boolean> {

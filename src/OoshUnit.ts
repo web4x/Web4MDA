@@ -1,5 +1,6 @@
 import type { Init } from './Model.js';
 import { Model } from './Model.js';
+import { NodeJSFile } from './NodeJSFile.js';
 import { OoshUnitModel } from './OoshUnitModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
@@ -60,17 +61,21 @@ export class OoshUnit extends UcpComponent<OoshUnitModel> {
   /** LOAD — read the unit at `path` (REQUIRED, no default — §4a AC-R5) into `model`. Missing path = a loud, named error. */
   async parseFile<M extends Model>(path: string, model: M): Promise<M> {
     if (path === '') throw new Error('OoshUnit.parseFile: no unit path given — the path is a required parameter, there is no machine default (§4a AC-R5)');
-    const fs = await import('node:fs');
-    if (!fs.existsSync(path)) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
-    return this.parse(fs.readFileSync(path, 'utf8'), model);
+    const file = new NodeJSFile().init({
+      name: path,
+    });
+    if (!(await file.exists())) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
+    return this.parse(await file.read(), model);
   }
 
   /** SAVE — write `model` as a `.env` unit to `path` (REQUIRED, no default). */
   async writeFile(model: Model, path: string): Promise<string> {
     if (path === '') throw new Error('OoshUnit.writeFile: no unit path given — the path is a required parameter (§4a AC-R5)');
-    const fs = await import('node:fs');
-    fs.writeFileSync(path, this.render(model));
-    return path;
+    const file = new NodeJSFile().init({
+      name: path,
+    });
+    await file.write(this.render(model));
+    return file.path;
   }
 
   /** sh single-quote wrapping with the `'\''` escape so a value may contain a single quote (an apostrophe in a description). */

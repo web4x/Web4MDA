@@ -130,7 +130,7 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
   it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('src/MOF/M1/M1Graph.ts', "const puml = `${pumlDir}/${this.name}.puml`;", "const puml = `${pumlDir}/${this.name}.wrong.puml`;");
+      scratch.edit('src/MOF/M1/M1Graph.ts', 'const puml = pumlDir.file(`${this.name}.puml`);', 'const puml = pumlDir.file(`${this.name}.wrong.puml`);'); // the writer routes through the file units since spec 12 inc 2
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
       expect(printed).toContain(gen.packageFile('Web4MDA-graph.wrong.puml', 'src', 'puml'));

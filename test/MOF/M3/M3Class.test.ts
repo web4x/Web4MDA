@@ -171,7 +171,7 @@ describe('M3Class', () => {
     const files = new Factories().init('src').files();
     expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreaterThan(20); // MOF is IN the scan, not exempt
     expect(files.filter((f) => staticNode.in(readFileSync(f, 'utf8')))).toEqual([]);
-    expect(files.some((f) => /await import\('node:fs'\)/.test(readFileSync(f, 'utf8')))).toBe(true); // the sanctioned form exists and is NOT flagged
+    expect(files.some((f) => /await import\('node:fs(\/promises)?'\)/.test(readFileSync(f, 'utf8')))).toBe(true); // the sanctioned form exists and is NOT flagged (node:fs/promises since spec 12: NodeJSFile/NodeJSFolder)
   });
 
   it('inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {

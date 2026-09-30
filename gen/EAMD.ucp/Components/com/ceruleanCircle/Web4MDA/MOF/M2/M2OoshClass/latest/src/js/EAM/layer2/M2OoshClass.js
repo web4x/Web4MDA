@@ -1,4 +1,6 @@
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+import { NodeJSFile } from '../../../../../../../../NodeJSFile/latest/src/js/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { Defaults } from '../../../../../../../../latest/src/js/EAM/layer2/Defaults.js';
 import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
@@ -82,19 +84,23 @@ export class M2OoshClass extends M2ES2020Class {
   }
 
   async parseFile(path) {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const name = path.slice(path.lastIndexOf('/') + 1);
-    return this.parse(name, fs.readFileSync(path, 'utf8'));
+    const file = new NodeJSFile().init({
+      name: path,
+    });
+    return this.parse(name, await file.read());
   }
 
   async generate(sourceDir, names = ['odocker', 'oo'], root = 'gen', allowMissing = false) {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
     const layout = new M1Catalog().init().layout(root);
     const written = [];
     for (const name of names) {
-      const path = `${sourceDir}/${name}`;
-      if (!fs.existsSync(path)) {
+      const source = new NodeJSFolder().init({
+        name: sourceDir,
+      }).file(name);
+      const path = source.path;
+      if (!(await source.exists())) {
         const msg = `generate:oosh — SKIPPED ${name}: no source at ${path}`;
         if (!allowMissing) throw new Error(msg);
         console.warn(msg); // VISIBLE skip, never silent (spec/oosh-mda.md; a gate/pipeline that skips silently is blind)
@@ -103,7 +109,9 @@ export class M2OoshClass extends M2ES2020Class {
       const model = await this.parseFile(path);
       const m2 = new M2OoshClass().init(); // M3 → M2 (top-down)
       const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
-      fs.mkdirSync(dir, { recursive: true });
+      await new NodeJSFolder().init({
+        name: dir,
+      }).create();
       written.push(await m2.create(model).save(dir)); // M2 → M1 → disk
     }
     return written;

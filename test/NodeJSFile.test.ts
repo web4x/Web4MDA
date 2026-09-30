@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -224,5 +224,55 @@ describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = th
     await expect(root.file('missing').read()).rejects.toThrow(/ENOENT/);
     await root.remove();
     expect(await root.exists()).toBe(false);
+  });
+});
+
+/**
+ * AC2: the ONLY classes that reach node:fs are NodeJSFile and NodeJSFolder (spec/component-model.md rule 2). A line is
+ * an fs import when its CODE (strings + comments consumed) is an import — `import('')` or `from ''` — and its raw text
+ * names fs; a MODELLED body string (the catalog's "const fs = await import('node:fs');") is data, not an import.
+ */
+class FsImports {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  in(file: string): string[] {
+    const code = new Code().init();
+    return readFileSync(file, 'utf8')
+      .split('\n')
+      .flatMap((raw, i) => (/\bimport\s*\(\s*''\s*\)|\bfrom\s*''/.test(code.of(raw)) && /['"`](node:)?fs(\/promises)?['"`]/.test(raw) ? [`${file}:${i + 1}`] : []));
+  }
+  sources(root = 'src'): string[] {
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : []));
+  }
+}
+
+describe('spec/component-model.md AC2 (inc 2) — every file I/O routes through the file units: node:fs ONLY in NodeJSFile/NodeJSFolder', () => {
+  it('a derived scan of every src file finds node:fs imported ONLY by NodeJSFile and NodeJSFolder', () => {
+    const rule = new FsImports().init();
+    const files = rule.sources();
+    expect(files.length).toBeGreaterThan(60); // derived; guards only a vacuous pass
+    const importers = [...new Set(files.flatMap((f) => rule.in(f)).map((site) => site.replace(/:\d+$/, '')))].sort();
+    expect(importers).toEqual(['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']); // the two, by exact path — no pattern exemption
+  });
+
+  it('is failable: a raw dynamic import, a static import and a bare fs import are SEEN; a modelled body string and a comment are not (seed -> RED)', () => {
+    const dir = mkdtempSync(`${tmpdir()}/web4mda-ac2-`);
+    try {
+      writeFileSync(
+        `${dir}/Raw.ts`,
+        [
+          "    const fs = await import('node:fs');",
+          "import { readFile } from 'node:fs/promises';",
+          "import { existsSync } from 'fs';",
+          '            "const fs = await import(\'node:fs\'); // a modelled body string",',
+          "// const fs = await import('node:fs'); in a comment",
+        ].join('\n'),
+      );
+      expect(new FsImports().init().in(`${dir}/Raw.ts`).map((s) => s.replace(`${dir}/`, ''))).toEqual(['Raw.ts:1', 'Raw.ts:2', 'Raw.ts:3']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

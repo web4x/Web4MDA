@@ -1,5 +1,6 @@
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import type { M2ES2020Class } from '../../../../../../../M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
 
@@ -34,10 +35,11 @@ export class M1Class extends UcpComponent<ClassModel> {
   async save(dir: string): Promise<string> {
     const source = this.toSource();
     if (source === '') return '';
-    const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
-    fs.writeFileSync(path, source);
-    return path;
+    const file = new NodeJSFolder().init({
+      name: dir,
+    }).file(this.extension === '' ? this.name : `${this.name}.${this.extension}`);
+    await file.write(source);
+    return file.path;
   }
 }
 

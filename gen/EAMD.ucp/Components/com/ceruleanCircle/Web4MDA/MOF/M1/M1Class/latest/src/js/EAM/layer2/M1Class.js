@@ -1,4 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
 
 export class M1Class extends UcpComponent {
@@ -32,10 +33,11 @@ export class M1Class extends UcpComponent {
   async save(dir) {
     const source = this.toSource();
     if (source === '') return '';
-    const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
-    fs.writeFileSync(path, source);
-    return path;
+    const file = new NodeJSFolder().init({
+      name: dir,
+    }).file(this.extension === '' ? this.name : `${this.name}.${this.extension}`);
+    await file.write(source);
+    return file.path;
   }
 }
 

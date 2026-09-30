@@ -1,4 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/js/EAM/layer2/PlantUmlServer.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
@@ -84,24 +85,27 @@ export class M1Graph extends UcpComponent {
   }
 
   async generate(root = 'gen') {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);
-    const pumlDir = layout.packageFolder('src', 'puml').path;
-    fs.mkdirSync(pumlDir, { recursive: true });
-    const puml = `${pumlDir}/${this.name}.puml`;
-    fs.writeFileSync(puml, this.toSource());
+    const pumlDir = new NodeJSFolder().init({
+      name: layout.packageFolder('src', 'puml').path,
+    });
+    await pumlDir.create();
+    const puml = pumlDir.file(`${this.name}.puml`);
+    await puml.write(this.toSource());
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
       console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
-      return [puml];
+      return [puml.path];
     }
-    const svgDir = layout.packageFolder('src', 'svg').path;
-    fs.mkdirSync(svgDir, { recursive: true });
-    const svg = `${svgDir}/${this.name}.svg`;
-    fs.writeFileSync(svg, await server.svg(this.toSource()));
-    return [puml, svg];
+    const svgDir = new NodeJSFolder().init({
+      name: layout.packageFolder('src', 'svg').path,
+    });
+    await svgDir.create();
+    const svg = svgDir.file(`${this.name}.svg`);
+    await svg.write(await server.svg(this.toSource()));
+    return [puml.path, svg.path];
   }
 
   static mofOfWeb4MDA() {

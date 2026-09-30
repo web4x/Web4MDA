@@ -1,4 +1,5 @@
 import { Model } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Model.class.js';
+import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
 import { OoshUnitModel } from '../layer3/OoshUnitModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
@@ -36,16 +37,20 @@ export class OoshUnit extends UcpComponent {
 
   async parseFile(path, model) {
     if (path === '') throw new Error('OoshUnit.parseFile: no unit path given — the path is a required parameter, there is no machine default (§4a AC-R5)');
-    const fs = await import('node:fs');
-    if (!fs.existsSync(path)) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
-    return this.parse(fs.readFileSync(path, 'utf8'), model);
+    const file = new NodeJSFile().init({
+      name: path,
+    });
+    if (!(await file.exists())) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);
+    return this.parse(await file.read(), model);
   }
 
   async writeFile(model, path) {
     if (path === '') throw new Error('OoshUnit.writeFile: no unit path given — the path is a required parameter (§4a AC-R5)');
-    const fs = await import('node:fs');
-    fs.writeFileSync(path, this.render(model));
-    return path;
+    const file = new NodeJSFile().init({
+      name: path,
+    });
+    await file.write(this.render(model));
+    return file.path;
   }
 
   quote(s) {

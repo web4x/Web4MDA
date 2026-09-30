@@ -1,4 +1,6 @@
 import { NodeShell } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/NodeShell.class.js';
+import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFolder } from '../../../../../../NodeJSFolder/latest/src/thinglish.ts/EAM/layer2/NodeJSFolder.class.js';
 import { NpmDependency } from '../../../../../../NpmDependency/latest/src/thinglish.ts/EAM/layer2/NpmDependency.class.js';
 import { NpmPackageModel } from '../layer3/NpmPackageModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
@@ -60,13 +62,13 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
     const json = this.toPackageJson();
     const missing = this.missingSeed(json);
     if (missing.length > 0) throw new Error(`NpmPackage.write: REFUSED — the render is missing seed field(s) ${missing.join(', ')}; package.json left unchanged`);
-    const fs = await import('node:fs');
-    const directory = root ?? (await new NodeShell().init().root());
-    const path = `${directory}/package.json`;
-    const temp = `${path}.generated`;
-    fs.writeFileSync(temp, this.render());
-    fs.renameSync(temp, path);
-    return path;
+    const directory = new NodeJSFolder().init({
+      name: root ?? (await new NodeShell().init().root()),
+    });
+    const manifest = directory.file('package.json');
+    if (!(manifest instanceof NodeJSFile)) throw new Error(`NpmPackage.write: '${manifest.path}' is not a NodeJS file unit`);
+    await manifest.writeAtomic(this.render()); // temp beside it + rename: a reader never sees a half-written manifest
+    return manifest.path;
   }
 
   static of(): NpmPackage {

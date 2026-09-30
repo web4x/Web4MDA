@@ -1,5 +1,7 @@
 import { Mof } from '../../../../../../../../latest/src/ts/EAM/layer2/Mof.js';
 import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { NodeJSFile } from '../../../../../../../../NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { M2ES2020Class } from '../../../../../../../M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
@@ -61,7 +63,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * language's derived files (the `svg` from PlantUML). Returns the written paths.
    */
   async generate(root = 'gen'): Promise<string[]> {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     await M1Layout.load(this);
     const layout = this.layout(root);
     const written: string[] = [];
@@ -69,7 +70,9 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       language.within(layout);
       for (const m1 of language.createExisting(this)) {
         const folder = layout.classFolder(m1.name, language.directory);
-        fs.mkdirSync(folder.path, { recursive: true });
+        await new NodeJSFolder().init({
+          name: folder.path,
+        }).create();
         const path = await m1.save(folder.path);
         if (path !== '') written.push(path);
         written.push(...(await language.derived(m1, layout)));
@@ -121,12 +124,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     });
     const importsIt = language.createExisting(this).some((m1) => m1.toSource().includes(` from '${language.specifier(m1.classModel, own)}';`));
     if (!importsIt) return [];
-    const fs = await import('node:fs');
-    const folder = layout.classFolder(placed.name, language.directory);
-    fs.mkdirSync(folder.path, { recursive: true });
-    const path = `${folder.path}/${placed.name}.${language.extensionOf(placed)}`;
-    fs.writeFileSync(path, await this.placedSource(language));
-    return [path];
+    const folder = new NodeJSFolder().init({
+      name: layout.classFolder(placed.name, language.directory).path,
+    });
+    await folder.create();
+    const file = folder.file(`${placed.name}.${language.extensionOf(placed)}`);
+    await file.write(await this.placedSource(language));
+    return [file.path];
   }
 
   /**
@@ -136,8 +140,10 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    */
   async placedSource(language: M2ES2020Class): Promise<string> {
     const placed = this.placedModel();
-    const fs = await import('node:fs');
-    const source = fs.readFileSync(new URL('./M1Catalog.ts', import.meta.url), 'utf8');
+    const own = new NodeJSFile().init({
+      name: decodeURIComponent(new URL('./M1Catalog.ts', import.meta.url).pathname),
+    });
+    const source = await own.read();
     const repointed = source.replace(/^(import (?:type )?\{ (\w+) \} from ')[^']*(';)$/gm, (_line, head: string, name: string, tail: string) => {
       const i = new ImportModel().init({
         name: name,
@@ -801,6 +807,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
+          uuid: '01e0eb5a-3e59-4fdb-a953-514d56251fbd',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
           uuid: '69a1a59e-e0e2-45ea-85d6-eda7461d61d4',
           name: 'UcpComponent',
           declaredBy: 'UcpComponent',
@@ -894,10 +905,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           body: [
             'const source = this.toSource();',
             "if (source === '') return '';",
-            "const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;",
-            "const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)",
-            'fs.writeFileSync(path, source);',
-            'return path;',
+            'const file = new NodeJSFolder().init({',
+            '  name: dir,',
+            "}).file(this.extension === '' ? this.name : `${this.name}.${this.extension}`);",
+            'await file.write(source);',
+            'return file.path;',
           ],
           visibility: 'public',
           isAsync: true,
@@ -931,6 +943,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           uuid: 'f760e7d3-6cf7-46ab-b593-208a4fcbfac9',
           name: 'ClassModel',
           declaredBy: 'ClassModel',
+        }),
+        new ImportModel().init({
+          uuid: 'b82961f8-220b-4fd2-9635-c8c2bd82826f',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
         }),
         new ImportModel().init({
           uuid: '1b00d010-b747-4afc-bddf-9be9e66ad38c',
@@ -1178,24 +1195,27 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<string[]>',
           body: [
-            "const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)",
             'const catalog = new M1Catalog().init();',
             'await M1Layout.load(catalog);',
             'const layout = catalog.layout(root);',
-            "const pumlDir = layout.packageFolder('src', 'puml').path;",
-            'fs.mkdirSync(pumlDir, { recursive: true });',
-            'const puml = `${pumlDir}/${this.name}.puml`;',
-            'fs.writeFileSync(puml, this.toSource());',
+            'const pumlDir = new NodeJSFolder().init({',
+            "  name: layout.packageFolder('src', 'puml').path,",
+            '});',
+            'await pumlDir.create();',
+            'const puml = pumlDir.file(`${this.name}.puml`);',
+            'await puml.write(this.toSource());',
             'const server = new PlantUmlServer().init();',
             'if (!(await server.isReachable())) {',
             '  console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);',
-            '  return [puml];',
+            '  return [puml.path];',
             '}',
-            "const svgDir = layout.packageFolder('src', 'svg').path;",
-            'fs.mkdirSync(svgDir, { recursive: true });',
-            'const svg = `${svgDir}/${this.name}.svg`;',
-            'fs.writeFileSync(svg, await server.svg(this.toSource()));',
-            'return [puml, svg];',
+            'const svgDir = new NodeJSFolder().init({',
+            "  name: layout.packageFolder('src', 'svg').path,",
+            '});',
+            'await svgDir.create();',
+            'const svg = svgDir.file(`${this.name}.svg`);',
+            'await svg.write(await server.svg(this.toSource()));',
+            'return [puml.path, svg.path];',
           ],
           visibility: 'public',
           isAsync: true,
@@ -2049,6 +2069,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
+          uuid: 'd8f405cc-5613-48d2-a2d0-29b43dd84c96',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+        new ImportModel().init({
+          uuid: '7120e9bc-334b-461d-a5bf-50c868078965',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
           uuid: '197d8d78-0e53-407e-811a-cef0bbddc74b',
           name: 'File',
           declaredBy: 'File',
@@ -2229,35 +2259,45 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<string[]>',
           body: [
-            "const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)",
             'const catalog = new M1Catalog().init();',
             'await M1Layout.load(catalog);',
             'const layout = catalog.layout(root);',
             'const written = [];',
-            "const pumlDir = layout.packageFolder('src', 'puml').path;",
-            'fs.mkdirSync(pumlDir, { recursive: true });',
-            'const puml = `${pumlDir}/${this.name}.puml`;',
-            'fs.writeFileSync(puml, this.toSource());',
-            'written.push(puml);',
+            'const pumlDir = new NodeJSFolder().init({',
+            "  name: layout.packageFolder('src', 'puml').path,",
+            '});',
+            'await pumlDir.create();',
+            'const puml = pumlDir.file(`${this.name}.puml`);',
+            'await puml.write(this.toSource());',
+            'written.push(puml.path);',
             "// the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 \u2014 derived)",
             "const base = layout.packageFolder('test').path;",
             'for (const u of this.units) {',
             '  if (!(u instanceof UcpComponent)) continue;',
             '  if (this.declaresFile(u)) {',
-            '    fs.writeFileSync(`${base}/${u.path}`, this.markdownOf(u));',
-            '    written.push(`${base}/${u.path}`);',
-            '  } else if (this.declaresFolder(u)) fs.mkdirSync(`${base}/${u.path}`, { recursive: true });',
+            '    const file = new NodeJSFile().init({',
+            '      name: `${base}/${u.path}`,',
+            '    });',
+            '    await file.write(this.markdownOf(u));',
+            '    written.push(file.path);',
+            '  } else if (this.declaresFolder(u)) {',
+            '    await new NodeJSFolder().init({',
+            '      name: `${base}/${u.path}`,',
+            '    }).create();',
+            '  }',
             '}',
             'const server = new PlantUmlServer().init();',
             'if (!(await server.isReachable())) {',
             '  console.log(`M1Sample: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);',
             '  return written;',
             '}',
-            "const svgDir = layout.packageFolder('src', 'svg').path;",
-            'fs.mkdirSync(svgDir, { recursive: true });',
-            'const svg = `${svgDir}/${this.name}.svg`;',
-            'fs.writeFileSync(svg, await server.svg(this.toSource()));',
-            'written.push(svg);',
+            'const svgDir = new NodeJSFolder().init({',
+            "  name: layout.packageFolder('src', 'svg').path,",
+            '});',
+            'await svgDir.create();',
+            'const svg = svgDir.file(`${this.name}.svg`);',
+            'await svg.write(await server.svg(this.toSource()));',
+            'written.push(svg.path);',
             'return written;',
           ],
           visibility: 'public',
@@ -4084,6 +4124,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
+          uuid: '6b80411b-f3cc-4dc6-881b-4c19062fd83a',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+        new ImportModel().init({
+          uuid: 'c8b889d1-0585-4432-9896-bb6988207b88',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
           uuid: 'efbd5bc3-3dac-427c-a1c1-ea339010cef2',
           name: 'Init',
           declaredBy: 'Model',
@@ -4291,9 +4341,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<ClassModel>',
           body: [
-            "const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)",
             "const name = path.slice(path.lastIndexOf('/') + 1);",
-            "return this.parse(name, fs.readFileSync(path, 'utf8'));",
+            'const file = new NodeJSFile().init({',
+            '  name: path,',
+            '});',
+            'return this.parse(name, await file.read());',
           ],
           visibility: 'public',
           isAsync: true,
@@ -4329,13 +4381,15 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<string[]>',
           body: [
-            "const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)",
             "if (sourceDir === '') throw new Error('generate:oosh \u2014 no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');",
             'const layout = new M1Catalog().init().layout(root);',
             'const written = [];',
             'for (const name of names) {',
-            '  const path = `${sourceDir}/${name}`;',
-            '  if (!fs.existsSync(path)) {',
+            '  const source = new NodeJSFolder().init({',
+            '    name: sourceDir,',
+            '  }).file(name);',
+            '  const path = source.path;',
+            '  if (!(await source.exists())) {',
             '    const msg = `generate:oosh — SKIPPED ${name}: no source at ${path}`;',
             '    if (!allowMissing) throw new Error(msg);',
             '    console.warn(msg); // VISIBLE skip, never silent (spec/oosh-mda.md; a gate/pipeline that skips silently is blind)',
@@ -4344,7 +4398,9 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             '  const model = await this.parseFile(path);',
             '  const m2 = new M2OoshClass().init(); // M3 → M2 (top-down)',
             '  const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)',
-            '  fs.mkdirSync(dir, { recursive: true });',
+            '  await new NodeJSFolder().init({',
+            '    name: dir,',
+            '  }).create();',
             '  written.push(await m2.create(model).save(dir)); // M2 → M1 → disk',
             '}',
             'return written;',
@@ -4853,6 +4909,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
+          uuid: '9c8ac33b-7f88-466f-b068-1a22196dfacf',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
           uuid: '2432588d-d68f-4e0c-985b-1bc335a06e5a',
           name: 'Init',
           declaredBy: 'Model',
@@ -5096,12 +5157,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<string[]>',
           body: [
-            "const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)",
-            "const dir = layout.classFolder(m1.name, 'svg').path;",
-            'fs.mkdirSync(dir, { recursive: true });',
-            'const path = `${dir}/${m1.name}.svg`;',
-            'fs.writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));',
-            'return [path];',
+            'const folder = new NodeJSFolder().init({',
+            "  name: layout.classFolder(m1.name, 'svg').path,",
+            '});',
+            'await folder.create();',
+            'const file = folder.file(`${m1.name}.svg`);',
+            'await file.write(await new PlantUmlServer().init().svg(m1.toSource()));',
+            'return [file.path];',
           ],
           visibility: 'public',
           isOverride: true,
@@ -9170,6 +9232,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'NodeShell',
         }),
         new ImportModel().init({
+          uuid: '013165ee-7af7-42db-8b65-bb94d6a53dd7',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+        new ImportModel().init({
+          uuid: '0a99b0b1-1bd1-47d6-a862-9276ebf16dab',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
           uuid: 'a9abe2f2-444f-4f52-b8c8-f25834913e16',
           name: 'NpmDependency',
           declaredBy: 'NpmDependency',
@@ -9303,13 +9375,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             'const json = this.toPackageJson();',
             'const missing = this.missingSeed(json);',
             "if (missing.length > 0) throw new Error(`NpmPackage.write: REFUSED \u2014 the render is missing seed field(s) ${missing.join(', ')}; package.json left unchanged`);",
-            "const fs = await import('node:fs');",
-            'const directory = root ?? (await new NodeShell().init().root());',
-            'const path = `${directory}/package.json`;',
-            'const temp = `${path}.generated`;',
-            'fs.writeFileSync(temp, this.render());',
-            'fs.renameSync(temp, path);',
-            'return path;',
+            'const directory = new NodeJSFolder().init({',
+            '  name: root ?? (await new NodeShell().init().root()),',
+            '});',
+            "const manifest = directory.file('package.json');",
+            "if (!(manifest instanceof NodeJSFile)) throw new Error(`NpmPackage.write: '${manifest.path}' is not a NodeJS file unit`);",
+            'await manifest.writeAtomic(this.render()); // temp beside it + rename: a reader never sees a half-written manifest',
+            'return manifest.path;',
           ],
           visibility: 'public',
           isAsync: true,
@@ -9740,6 +9812,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'NodeShellModel',
         }),
         new ImportModel().init({
+          uuid: 'cdba1e70-4191-457e-9458-e07f6ce1f087',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+        new ImportModel().init({
           uuid: '9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e',
           name: 'UcpUnit',
           declaredBy: 'UcpUnit',
@@ -9798,12 +9875,14 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<{ url: URL; marker: string }>',
           body: [
-            "const { existsSync } = await import('node:fs');",
             'const searched = [];',
             "let url = new URL('../', import.meta.url);",
             'for (let up = 0; up < 40; up += 1) {',
             '  searched.push(url.pathname);',
-            '  if (existsSync(new URL(marker, url))) return { url, marker };',
+            '  const at = new NodeJSFile().init({',
+            '    name: decodeURIComponent(new URL(marker, url).pathname), // a ROOT unit: its name is its absolute place',
+            '  });',
+            '  if (await at.exists()) return { url, marker };',
             "  const parent = new URL('../', url);",
             '  if (parent.href === url.href) break;',
             '  url = parent;',
@@ -9836,8 +9915,10 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           ],
           returnType: 'Promise<boolean>',
           body: [
-            "const { existsSync } = await import('node:fs');",
-            'return existsSync(new URL(relativePath, (await this.packageRoot()).url));',
+            'const at = new NodeJSFile().init({',
+            '  name: decodeURIComponent(new URL(relativePath, (await this.packageRoot()).url).pathname),',
+            '});',
+            'return at.exists();',
           ],
           visibility: 'public',
           isAsync: true,
@@ -10048,6 +10129,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           declaredBy: 'Model',
         }),
         new ImportModel().init({
+          uuid: '3ca971e4-6908-4ca2-9b23-7f1d404d383b',
+          name: 'NodeJSFile',
+          declaredBy: 'NodeJSFile',
+        }),
+        new ImportModel().init({
           uuid: '371a9e3b-437a-461c-b25b-5d95b64c26a2',
           name: 'OoshUnitModel',
           declaredBy: 'OoshUnitModel',
@@ -10066,15 +10152,15 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: '43c67afb-9cfb-4d20-9d05-ae00b09ef660',
               name: 'model',
-              type: "Model",
-              defaultValue: "",
+              type: 'Model',
+              defaultValue: '',
             }),
           ],
-          returnType: "string",
+          returnType: 'string',
           body: [
-            "const json = model.toJSON();",
-            "return Object.entries(json)",
-            "  .map(([key, value]) => `${key}=${this.quote(JSON.stringify(value))}`)",
+            'const json = model.toJSON();',
+            'return Object.entries(json)',
+            '  .map(([key, value]) => `${key}=${this.quote(JSON.stringify(value))}`)',
             "  .join('\\n')",
             "  .concat('\\n');",
           ],
@@ -10087,30 +10173,30 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: '32954482-aebe-491e-a483-966dc1bc5504',
               name: 'text',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: '7a7a1b8a-c0bb-40ed-bd7c-294722ccd0fb',
               name: 'model',
-              type: "M",
-              defaultValue: "",
+              type: 'M',
+              defaultValue: '',
             }),
           ],
-          returnType: "M",
+          returnType: 'M',
           body: [
-            "const declared = new Set(Object.keys(model.toJSON())); // from the LIVE instance prototype (R3: generated-from-model, never parsed-from-source)",
-            "const json = Object.create(null);",
+            'const declared = new Set(Object.keys(model.toJSON())); // from the LIVE instance prototype (R3: generated-from-model, never parsed-from-source)',
+            'const json = Object.create(null);',
             "for (const raw of text.split('\\n')) {",
-            "  const line = raw.trim();",
-            "  if (line === '' || line.startsWith('#')) continue; // comments + blanks are allowed (§4a AC-R1)",
-            "  const assignment = line.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);",
-            "  if (assignment === null) throw new Error(`OoshUnit.parse: not a unit — executable (non-assignment) line refused: ${line}`);",
+            '  const line = raw.trim();',
+            "  if (line === '' || line.startsWith('#')) continue; // comments + blanks are allowed (\u00a74a AC-R1)",
+            '  const assignment = line.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);',
+            '  if (assignment === null) throw new Error(`OoshUnit.parse: not a unit — executable (non-assignment) line refused: ${line}`);',
             "  const key = assignment[1] ?? '';",
-            "  if (!declared.has(key)) throw new Error(`OoshUnit.parse: undeclared key '${key}' for ${model.constructor.name} — refuse rather than guess (§4a AC-R3)`);",
+            "  if (!declared.has(key)) throw new Error(`OoshUnit.parse: undeclared key '${key}' for ${model.constructor.name} \u2014 refuse rather than guess (\u00a74a AC-R3)`);",
             "  json[key] = JSON.parse(this.unquote(assignment[2] ?? '', line));",
-            "}",
-            "return model.init(json as Init<M>);",
+            '}',
+            'return model.init(json as Init<M>);',
           ],
           visibility: 'public',
           typeParameters: ['M extends Model'],
@@ -10122,22 +10208,24 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: '7d2faf72-d9e2-4ba6-86c6-6e1ea287b32e',
               name: 'path',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: '98990547-b819-4566-9fae-d80aacfd2cad',
               name: 'model',
-              type: "M",
-              defaultValue: "",
+              type: 'M',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<M>",
+          returnType: 'Promise<M>',
           body: [
-            "if (path === '') throw new Error('OoshUnit.parseFile: no unit path given — the path is a required parameter, there is no machine default (§4a AC-R5)');",
-            "const fs = await import('node:fs');",
-            "if (!fs.existsSync(path)) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);",
-            "return this.parse(fs.readFileSync(path, 'utf8'), model);",
+            "if (path === '') throw new Error('OoshUnit.parseFile: no unit path given \u2014 the path is a required parameter, there is no machine default (\u00a74a AC-R5)');",
+            'const file = new NodeJSFile().init({',
+            '  name: path,',
+            '});',
+            'if (!(await file.exists())) throw new Error(`OoshUnit.parseFile: no unit at ${path}`);',
+            'return this.parse(await file.read(), model);',
           ],
           visibility: 'public',
           isAsync: true,
@@ -10150,22 +10238,24 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: 'dfa2ac27-c233-49d8-9aca-cec7c02a3eab',
               name: 'model',
-              type: "Model",
-              defaultValue: "",
+              type: 'Model',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: 'c1d72f46-cb03-475c-afd9-d5d3a2fa9c80',
               name: 'path',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<string>",
+          returnType: 'Promise<string>',
           body: [
-            "if (path === '') throw new Error('OoshUnit.writeFile: no unit path given — the path is a required parameter (§4a AC-R5)');",
-            "const fs = await import('node:fs');",
-            "fs.writeFileSync(path, this.render(model));",
-            "return path;",
+            "if (path === '') throw new Error('OoshUnit.writeFile: no unit path given \u2014 the path is a required parameter (\u00a74a AC-R5)');",
+            'const file = new NodeJSFile().init({',
+            '  name: path,',
+            '});',
+            'await file.write(this.render(model));',
+            'return file.path;',
           ],
           visibility: 'public',
           isAsync: true,
@@ -10177,11 +10267,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: 'c35af0a2-89f4-4211-94d4-178a1bc6ae04',
               name: 's',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "string",
+          returnType: 'string',
           body: [
             "return `'${s.replaceAll(\"'\", \"'\\\\''\")}'`;",
           ],
@@ -10194,21 +10284,21 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: '7398484b-f9ff-48a9-9bca-ff68b118856a',
               name: 'rhs',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: 'bfacd79e-2444-4dbd-910d-795b21dfa5b3',
               name: 'line',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "string",
+          returnType: 'string',
           body: [
             "if (rhs.length >= 2 && rhs.startsWith(\"'\") && rhs.endsWith(\"'\")) return rhs.slice(1, -1).replaceAll(\"'\\\\''\", \"'\");",
             "if (rhs.length >= 2 && rhs.startsWith('\"') && rhs.endsWith('\"')) return rhs.slice(1, -1);",
-            "throw new Error(`OoshUnit.parse: value is not a quoted unit value: ${line}`);",
+            'throw new Error(`OoshUnit.parse: value is not a quoted unit value: ${line}`);',
           ],
           visibility: 'private',
         }),
@@ -10219,19 +10309,19 @@ export class M1Catalog extends UcpComponent<ClassModel> {
             new ParameterModel().init({
               uuid: '87b7396a-60ca-47a6-960a-2b65505e4ffa',
               name: 'argv',
-              type: "readonly string[]",
-              defaultValue: "globalThis.process?.argv ?? []",
+              type: 'readonly string[]',
+              defaultValue: 'globalThis.process?.argv ?? []',
             }),
             new ParameterModel().init({
               uuid: '55b61dc9-9c65-4243-91f0-9d053a6f0b9d',
               name: 'entry',
-              type: "string",
-              defaultValue: "import.meta.url",
+              type: 'string',
+              defaultValue: 'import.meta.url',
             }),
           ],
-          returnType: "boolean",
+          returnType: 'boolean',
           body: [
-            "return super.start(argv, entry);",
+            'return super.start(argv, entry);',
           ],
           visibility: 'public',
           isStatic: true,

@@ -1,5 +1,6 @@
 import { AttributeModel } from '../../AttributeModel.js';
 import { ClassModel } from '../../ClassModel.js';
+import { NodeJSFolder } from '../../NodeJSFolder.js';
 import type { Init } from '../../Model.js';
 import { M1Class } from '../M1/M1Class.js';
 import type { M1Layout } from '../M1/M1Layout.js';
@@ -80,12 +81,13 @@ export class M2PlantUmlClass extends M2ES2020Class {
 
   /** The SVG rendering of an M1 class, in its layout Folder for `svg` (spec/eamd-ucp.md AC5 — the tree is the address). */
   override async derived(m1: M1Class, layout: M1Layout): Promise<string[]> {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
-    const dir = layout.classFolder(m1.name, 'svg').path;
-    fs.mkdirSync(dir, { recursive: true });
-    const path = `${dir}/${m1.name}.svg`;
-    fs.writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
-    return [path];
+    const folder = new NodeJSFolder().init({
+      name: layout.classFolder(m1.name, 'svg').path,
+    });
+    await folder.create();
+    const file = folder.file(`${m1.name}.svg`);
+    await file.write(await new PlantUmlServer().init().svg(m1.toSource()));
+    return [file.path];
   }
 
   protected override defaults(): Init<ClassModel> {

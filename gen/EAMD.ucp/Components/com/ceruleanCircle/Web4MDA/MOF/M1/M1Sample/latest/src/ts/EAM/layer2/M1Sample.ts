@@ -1,4 +1,6 @@
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { NodeJSFile } from '../../../../../../../../NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { File } from '../../../../../../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
 import { Folder } from '../../../../../../../../latest/src/ts/EAM/layer3/Folder.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
@@ -67,35 +69,45 @@ export class M1Sample extends UcpComponent<ClassModel> {
   }
 
   async generate(root = 'gen'): Promise<string[]> {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.layout(root);
     const written = [];
-    const pumlDir = layout.packageFolder('src', 'puml').path;
-    fs.mkdirSync(pumlDir, { recursive: true });
-    const puml = `${pumlDir}/${this.name}.puml`;
-    fs.writeFileSync(puml, this.toSource());
-    written.push(puml);
+    const pumlDir = new NodeJSFolder().init({
+      name: layout.packageFolder('src', 'puml').path,
+    });
+    await pumlDir.create();
+    const puml = pumlDir.file(`${this.name}.puml`);
+    await puml.write(this.toSource());
+    written.push(puml.path);
     // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
     const base = layout.packageFolder('test').path;
     for (const u of this.units) {
       if (!(u instanceof UcpComponent)) continue;
       if (this.declaresFile(u)) {
-        fs.writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
-        written.push(`${base}/${u.path}`);
-      } else if (this.declaresFolder(u)) fs.mkdirSync(`${base}/${u.path}`, { recursive: true });
+        const file = new NodeJSFile().init({
+          name: `${base}/${u.path}`,
+        });
+        await file.write(this.markdownOf(u));
+        written.push(file.path);
+      } else if (this.declaresFolder(u)) {
+        await new NodeJSFolder().init({
+          name: `${base}/${u.path}`,
+        }).create();
+      }
     }
     const server = new PlantUmlServer().init();
     if (!(await server.isReachable())) {
       console.log(`M1Sample: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
       return written;
     }
-    const svgDir = layout.packageFolder('src', 'svg').path;
-    fs.mkdirSync(svgDir, { recursive: true });
-    const svg = `${svgDir}/${this.name}.svg`;
-    fs.writeFileSync(svg, await server.svg(this.toSource()));
-    written.push(svg);
+    const svgDir = new NodeJSFolder().init({
+      name: layout.packageFolder('src', 'svg').path,
+    });
+    await svgDir.create();
+    const svg = svgDir.file(`${this.name}.svg`);
+    await svg.write(await server.svg(this.toSource()));
+    written.push(svg.path);
     return written;
   }
 

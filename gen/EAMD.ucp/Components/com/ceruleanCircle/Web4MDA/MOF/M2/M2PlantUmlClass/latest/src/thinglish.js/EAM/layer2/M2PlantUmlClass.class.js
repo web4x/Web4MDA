@@ -1,5 +1,6 @@
 import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js';
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js';
 import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
@@ -63,12 +64,13 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   async derived(m1, layout) {
-    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
-    const dir = layout.classFolder(m1.name, 'svg').path;
-    fs.mkdirSync(dir, { recursive: true });
-    const path = `${dir}/${m1.name}.svg`;
-    fs.writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
-    return [path];
+    const folder = new NodeJSFolder().init({
+      name: layout.classFolder(m1.name, 'svg').path,
+    });
+    await folder.create();
+    const file = folder.file(`${m1.name}.svg`);
+    await file.write(await new PlantUmlServer().init().svg(m1.toSource()));
+    return [file.path];
   }
 
   defaults() {
