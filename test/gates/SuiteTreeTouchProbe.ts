@@ -1,5 +1,6 @@
 import { execFileSync, spawn } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { cpus, loadavg, tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { ScratchClone } from './ScratchClone.js';
 
@@ -25,7 +26,7 @@ export class SuiteTreeTouchProbe {
     return this;
   }
 
-  async run(): Promise<{ sha: string; tracked: number; runs: Array<{ exit: number; stderr: string[]; passed: number; failed: number; skipped: number; total: number; touched: string[]; failures: string[] }>; green: boolean }> {
+  async run(): Promise<{ sha: string; tracked: number; runs: Array<{ exit: number; load: string; stderr: string[]; passed: number; failed: number; skipped: number; total: number; touched: string[]; failures: string[] }>; green: boolean }> {
     const clone = new ScratchClone().init(this.origin);
     const root = clone.create('suite-tree-touch');
     try {
@@ -41,7 +42,10 @@ export class SuiteTreeTouchProbe {
             }
           }),
         );
-      const out = `${root}/.suite-tree-touch.json`;
+      // the report lives OUTSIDE the measured tree: inside it, its first appearance tripped the AC19c second net
+      // (git status '?? .suite-tree-touch.json') on run 1 of every batch — a self-inflicted RED (cf8df48)
+      const reportDir = mkdtempSync(`${tmpdir()}/web4mda-suite-report-`);
+      const out = `${reportDir}/suite.json`;
       const results = [];
       for (let n = 0; n < this.runs; n += 1) {
         const before = snapshot();
@@ -58,9 +62,12 @@ export class SuiteTreeTouchProbe {
         const porcelain = at < 0 ? [] : lines.slice(at + 1, at + 16).filter((l) => l !== ''); // WHICH file: the before/after git status
         const stderr = [...new Set([...lines.filter((l) => /Error|AC2b|AC19c|Unhandled|TREE INTEGRITY|timed out/.test(l)).map((l) => l.slice(0, 220)), ...porcelain])].slice(0, 24);
         const after = snapshot();
+        const keep = process.env['SUITE_PROBE_KEEP']; // optional: keep each run's full JSON (durations) outside the tree
+        if (keep !== undefined && keep !== '') cpSync(out, `${keep}/run${n + 1}.json`);
         const r = JSON.parse(readFileSync(out, 'utf8')) as { numPassedTests: number; numFailedTests: number; numPendingTests: number; numTotalTests: number; testResults: Array<{ name: string; assertionResults: Array<{ status: string; title: string; duration?: number | null; failureMessages?: string[] }> }> };
         results.push({
           stderr,
+          load: `${loadavg()[0]?.toFixed(1) ?? '?'}/${cpus().length} cpu`, // host contention at the end of the run: other agents share it
           exit, // the ONLY channel of a global setup/teardown verdict — test counts stay green (measured on b37b822)
           passed: r.numPassedTests,
           failed: r.numFailedTests,
@@ -74,6 +81,7 @@ export class SuiteTreeTouchProbe {
           ),
         });
       }
+      rmSync(reportDir, { recursive: true, force: true });
       return {
         sha: clone.sha,
         tracked: tracked.length,
@@ -95,7 +103,7 @@ export class SuiteTreeTouchProbe {
     r.runs.forEach((x, n) => {
       const byTop: Record<string, number> = {};
       for (const f of x.touched) byTop[f.split('/')[0] ?? ''] = (byTop[f.split('/')[0] ?? ''] ?? 0) + 1;
-      console.log(`  run ${n + 1}: EXIT=${x.exit} passed=${x.passed} failed=${x.failed} skipped=${x.skipped} total=${x.total} TOUCHED=${x.touched.length} ${JSON.stringify(byTop)}`);
+      console.log(`  run ${n + 1}: EXIT=${x.exit} load=${x.load} passed=${x.passed} failed=${x.failed} skipped=${x.skipped} total=${x.total} TOUCHED=${x.touched.length} ${JSON.stringify(byTop)}`);
       for (const f of x.failures.slice(0, 3)) console.log(`    RED ${f}`);
       if (x.exit !== 0) for (const l of x.stderr) console.log(`    OUT ${l}`);
     });
