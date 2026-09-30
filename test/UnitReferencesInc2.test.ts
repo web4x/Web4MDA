@@ -170,6 +170,16 @@ describe('T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTeste
   });
 });
 
+describe('T5.4 · 87a49ef re-gate · the model FIELD is a second entry path (oopTester finding)', () => {
+  it.skip('FINDING T5.4 one-entry-path (measured on 87a49ef, NOT in the green count): the kind guard and the frozen tracking run only INSIDE init(). A caller that passed its model to init() still holds it, and `m.references = [kind contains]` — type-legal, `references` is a public RelationshipModel[] field — is EXPOSED by Unit.references afterwards. Owner: oopExpert (e.g. adopt a COPY of the model, or make references init-only). Flip when fixed.', () => {
+    const wrong = new RelationshipModel().init({ name: 'references', kind: 'contains', source: 'S', target: 'T', multiplicity: '1', redefines: '' } as never);
+    const m = new NodeShellModel();
+    const unit = new NodeShell().init(m);
+    m.references = [wrong];
+    expect(unit.references.every((r) => r.kind === 'references')).toBe(true);
+  });
+});
+
 describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester)', () => {
   it('no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call', () => {
     const code = new Code().init();
@@ -223,8 +233,9 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
       );
       const head = [`import { NodeShell } from '${root}/src/NodeShell.js';`, `import { NodeShellModel } from '${root}/src/NodeShellModel.js';`, `import { RelationshipModel } from '${root}/src/RelationshipModel.js';`].join('\n');
       const programs: Record<string, string> = {
-        control: `${head}\nnew NodeShellModel().references.push(new RelationshipModel());\n`,
+        control: `${head}\nnew NodeShellModel().references.push(new RelationshipModel());\nconst r = new NodeShell().init().references[0];\nexport const t: string | undefined = r?.target;\n`,
         'push through the view': `${head}\nnew NodeShell().init().references.push(new RelationshipModel());\n`,
+        'edit an entry through the view (87a49ef: Readonly entries)': `${head}\nconst r = new NodeShell().init().references[0];\nif (r !== undefined) r.target = 'EDITED';\n`,
       };
       const result: Record<string, boolean> = {};
       for (const [label, code] of Object.entries(programs)) {
@@ -236,7 +247,7 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
           result[label] = false;
         }
       }
-      expect(result).toEqual({ control: true, 'push through the view': false });
+      expect(result).toEqual({ control: true, 'push through the view': false, 'edit an entry through the view (87a49ef: Readonly entries)': false });
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
