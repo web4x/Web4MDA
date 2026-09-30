@@ -1,6 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { Scratch } from './Scratch.js';
 import { describe, expect, it } from 'vitest';
@@ -49,9 +49,26 @@ class Pipeline {
 }
 
 
-// AC2b (a) — atomic gen/ writes — is gated by oopTester's re-executable probe test/gates/GenAtomicityProbe.ts (a poll
-// through a real npm start: 529459 reads, 0 mismatched, 535/535 atomic at f785c57; RED on the unfixed tree). A second,
-// in-suite poll duplicated it and loaded every parallel test (two extra npm starts + a busy read loop) — removed.
+/**
+ * AC2b (a), checked on EVERY run and DETERMINISTICALLY (oopPO ruling): the inode of each gen/ file in a scratch tree,
+ * snapshotted before the ONE real npm start of the root gate. `writeAtomic` renames a temp file into place, so a file it
+ * rewrote carries a NEW inode; an in-place `write()` keeps the old one. No poll, no timing — a poll can pass by luck.
+ */
+class InodeStamps {
+  private root = '';
+  private inodes: Map<string, bigint> = new Map();
+  constructor() {}
+  init(root: string, files: string[]): this {
+    this.root = root;
+    for (const f of files) this.inodes.set(f, statSync(`${root}/${f}`, { bigint: true }).ino);
+    return this;
+  }
+  /** The given files that were rewritten IN PLACE since the snapshot: same inode as before. */
+  inPlace(files: string[]): string[] {
+    return files.filter((f) => this.inodes.has(f) && statSync(`${this.root}/${f}`, { bigint: true }).ino === this.inodes.get(f));
+  }
+}
+
 describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)', async () => {
@@ -61,7 +78,9 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
     expect(clean, 'the working gen/ must BE the committed gen/ for the comparison below to mean "committed"').toBe('');
     const scratch = new Scratch().init();
     try {
+      const stamps = new InodeStamps().init(scratch.root, committed);
       const printed = new Pipeline().init(scratch.root).run();
+      expect(stamps.inPlace(printed), 'AC2b (a): gen/ files rewritten IN PLACE (same inode) — a writer bypasses writeAtomic').toEqual([]);
       const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
       const notProduced = expected.filter((f) => !printed.includes(f));
       expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
@@ -75,6 +94,22 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare 
       scratch.drop();
     }
   }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
+
+  it('AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)', () => {
+    const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+    const scratch = new Scratch().init();
+    try {
+      scratch.edit('src/MOF/M1/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
+      const stamps = new InodeStamps().init(scratch.root, committed);
+      const printed = new Pipeline().init(scratch.root).run();
+      const inPlace = stamps.inPlace(printed);
+      expect(inPlace.length, 'the non-atomic writer went unseen').toBeGreaterThan(100); // every class file M1Class.save wrote
+      expect(inPlace.every((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js|puml|mmd|oosh)\/EAM\//.test(f)), 'only M1Class.save outputs (every language, the OOSH target included) are flagged').toBe(true);
+      expect(inPlace).not.toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // another writer (M1Graph) stays atomic: the check discriminates
+    } finally {
+      scratch.drop();
+    }
+  }, 30000);
 
   it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
     const scratch = new Scratch().init();

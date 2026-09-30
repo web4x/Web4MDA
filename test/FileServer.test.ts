@@ -210,11 +210,19 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
     expect(JSON.parse(exec.body).error).toMatch(/not in the file-unit contract/);
   }, 30000);
 
-  it('AC3 hardening: a CORS preflight (OPTIONS) is REFUSED and never answered with an allow header', async () => {
+  it('AC3 hardening: a CORS preflight (OPTIONS) and every non-POST method are REFUSED BY THE METHOD GUARD (its reason, not a later guard\'s) and never answered with an allow header', async () => {
+    // the REASON is asserted: with the method guard gone, the Origin / Content-Type guards would still answer 403 and
+    // mask it (oopTester seed S11) — only "only POST" proves the method guard itself refused
     for (const origin of ['http://evil.example', `http://127.0.0.1:${server.port}`]) {
       const r = await raw.send('OPTIONS', '', { host: `127.0.0.1:${server.port}`, origin, 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' });
       expect(r.status, origin).toBe(403);
+      expect(JSON.parse(r.body).error, origin).toMatch(/only POST/);
       expect(Object.keys(r.headers).filter((h) => h.toLowerCase().startsWith('access-control-allow')), origin).toEqual([]);
+    }
+    for (const method of ['GET', 'PUT', 'DELETE']) {
+      const r = await raw.send(method, '', raw.good); // otherwise GOOD headers; no body — the method guard refuses before reading one
+      expect(r.status, method).toBe(403);
+      expect(JSON.parse(r.body).error, method).toMatch(/only POST/);
     }
   });
 
