@@ -1,31 +1,45 @@
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, normalize } from 'node:path';
+import { readdirSync } from 'node:fs';
+import { normalize } from 'node:path';
 
 /**
- * What a `<Component>/latest/test/` folder may hold (AC4b, closing oopTester's R1 FAIL-OPEN by CONSTRUCTION): tests
- * (`*.test.ts`) and the test MACHINERY those tests need — nothing else. Machinery is DERIVED from the tree, never a hand
- * list: the closure, from the ROOTS, over relative import specifiers and repo-path string literals (a trailing `*.ext`
- * glob segment included). ROOTS = every test, every file the vitest config names (setupFiles, globalSetup), and every
- * runnable probe — an entry module (`[void|await] <File>.start();` as its last statement, exactly one class, named after
- * the file). Any other file in a test folder is a VIOLATION, so the ~17 source scans that skip `/latest/test/` can only
- * ever skip tests and their machinery: a source class smuggled into a test folder is RED here.
- *
- * Residual (named, not hidden): a file becomes machinery if a test imports or names it, or if it is shaped as a probe entry.
+ * What a `<Component>/latest/test/` folder may hold (AC4b, oopTester's R1 FAIL-OPEN closed): tests (`*.test.ts`) and the
+ * test machinery DECLARED below — nothing else, exactly. Machinery is never INFERRED from usage (imports, path literals,
+ * globs, entry shape): every such heuristic is an exemption a source class can wear (oopTester's S1b–S4b re-gate at
+ * 746c6d5). A declaration is an explicit, reviewable act — adding a file to a test folder that is not a test means adding
+ * it HERE, in the diff. So the ~17 source scans that skip `/latest/test/` only ever skip tests and declared machinery.
  */
 export class TestFolder {
   private rootDirectory = 'Components';
-  private config = 'vitest.config.ts';
   private seeds: Map<string, string> = new Map();
 
   constructor() {}
 
-  init(rootDirectory = 'Components', config = 'vitest.config.ts'): this {
+  init(rootDirectory = 'Components'): this {
     this.rootDirectory = rootDirectory;
-    this.config = config;
     return this;
   }
 
-  /** A virtual file (repo-relative path → text), seen exactly like a real one — the failability arm, no tree write. */
+  /** The DECLARED test machinery, repo-relative — the ONLY non-test files any test folder may hold. */
+  get declared(): string[] {
+    const t = `${this.rootDirectory}/com/ceruleanCircle/Web4MDA/latest/test`;
+    return [
+      `${t}/CatalogOracle.ts`,
+      `${t}/Generated.ts`,
+      `${t}/LayoutSetup.ts`,
+      `${t}/Scratch.ts`,
+      `${t}/Source.ts`,
+      `${t}/TestFolder.ts`,
+      `${t}/TrackedTree.ts`,
+      `${t}/fixtures/budget/Slow.fixture.ts`,
+      `${t}/fixtures/budget/vitest.budget.config.ts`,
+      `${t}/fixtures/oosh/greeter`,
+      `${t}/gates/GenAtomicityProbe.ts`,
+      `${t}/gates/ScratchClone.ts`,
+      `${t}/gates/SuiteTreeTouchProbe.ts`,
+    ];
+  }
+
+  /** A virtual file in the tree (repo-relative path → text) — the failability arms never write the served tree. */
   seed(path: string, text: string): this {
     this.seeds.set(normalize(path), text);
     return this;
@@ -41,70 +55,25 @@ export class TestFolder {
     return this.files.filter((f) => f.endsWith('.test.ts'));
   }
 
-  /** The runnable probes: entry modules (see the class comment). */
-  get probes(): string[] {
-    return this.files.filter((f) => !f.endsWith('.test.ts') && this.isEntry(f));
-  }
-
-  /** The files the vitest config names that live in a test folder (setupFiles, globalSetup). */
-  get configured(): string[] {
-    return this.references(this.config).filter((f) => this.isInTestFolder(f));
-  }
-
-  /** The derived test machinery: everything reachable from the roots, inside test folders, that is not itself a test. */
+  /** The non-test files actually present — must EQUAL `declared`. */
   get machinery(): string[] {
-    const seen = new Set<string>();
-    const todo = [...this.tests, ...this.configured, ...this.probes];
-    while (todo.length > 0) {
-      const f = todo.pop() ?? '';
-      if (seen.has(f)) continue;
-      seen.add(f);
-      for (const r of this.references(f)) if (this.isInTestFolder(r) && !seen.has(r)) todo.push(r);
-    }
-    return [...seen].filter((f) => !f.endsWith('.test.ts')).sort();
+    return this.files.filter((f) => !f.endsWith('.test.ts'));
   }
 
-  /** Files in a test folder that are neither a test nor derived machinery — must be empty. */
-  get violations(): string[] {
-    const allowed = new Set([...this.tests, ...this.machinery]);
-    return this.files.filter((f) => !allowed.has(f));
+  /** Present in a test folder, neither a test nor declared — must be empty (a smuggled source file lands here). */
+  get undeclared(): string[] {
+    const declared = new Set(this.declared);
+    return this.machinery.filter((f) => !declared.has(f));
   }
 
-  /** The files one file references: relative import specifiers (`.js` → `.ts`) and `Components/…` path literals. */
-  references(file: string): string[] {
-    const text = this.read(file);
-    const out: string[] = [];
-    for (const m of text.matchAll(/(?:from|import\()\s*['"](\.{1,2}\/[^'"]+)['"]/g)) out.push(...this.resolve(join(dirname(file), m[1] ?? '')));
-    for (const m of text.matchAll(/['"`](Components\/[^'"`$\s]+)['"`]/g)) out.push(...this.resolve(m[1] ?? ''));
-    return [...new Set(out)];
-  }
-
-  private resolve(path: string): string[] {
-    const p = normalize(path);
-    const glob = /^(.*)\/\*(\.[\w.]+)$/.exec(p);
-    if (glob !== null) {
-      const dir = glob[1] ?? '';
-      const ext = glob[2] ?? '';
-      const names = existsSync(dir) ? readdirSync(dir).map((n) => join(dir, n)) : [];
-      return [...names, ...this.seeds.keys()].filter((f) => dirname(f) === dir && f.endsWith(ext)).map((f) => normalize(f));
-    }
-    for (const candidate of [p, p.replace(/\.js$/, '.ts')]) if (this.seeds.has(candidate) || (existsSync(candidate) && statSync(candidate).isFile())) return [candidate];
-    return [];
-  }
-
-  private isEntry(file: string): boolean {
-    const text = this.read(file);
-    const name = (file.split('/').pop() ?? '').replace(/\.ts$/, '');
-    const last = text.split('\n').filter((l) => l.trim() !== '').pop() ?? '';
-    return (text.match(/^export class /gm) ?? []).length === 1 && new RegExp(`^export class ${name}\\b`, 'm').test(text) && new RegExp(`^(void |await )?${name}\\.start\\(\\);$`).test(last);
+  /** Declared but absent — must be empty (a stale declaration can never cover a later file of the same name unseen). */
+  get missing(): string[] {
+    const present = new Set(this.machinery);
+    return this.declared.filter((f) => !present.has(f));
   }
 
   private isInTestFolder(file: string): boolean {
     return /(^|\/)latest\/test\//.test(file);
-  }
-
-  private read(file: string): string {
-    return this.seeds.get(normalize(file)) ?? (existsSync(file) ? readFileSync(file, 'utf8') : '');
   }
 
   private walk(dir: string): string[] {
