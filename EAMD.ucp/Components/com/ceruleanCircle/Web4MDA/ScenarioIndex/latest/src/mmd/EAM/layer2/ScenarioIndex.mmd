@@ -2,6 +2,7 @@ classDiagram
   %% ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
   class ScenarioIndex {
     +constructor()
+    +profile InternetProfile | undefined
     +pathOf(uuid) string
     +put(unit) Promise<this>
     +get(uuid) Promise<ScenarioUnit>

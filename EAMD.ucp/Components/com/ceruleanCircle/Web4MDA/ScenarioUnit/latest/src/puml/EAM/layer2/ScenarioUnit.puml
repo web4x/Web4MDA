@@ -2,11 +2,11 @@
 ' ScenarioUnit — M1 class b5129948-929b-4683-b9ea-82c16d6567b0
 class ScenarioUnit extends UcpComponent {
   +constructor()
-  +ior: string
-  +ownerIor: string
+  +ior: Ior | undefined
+  +ownerIor: Ior | undefined
   +uuid: string
-  +links: string[]
-  +copies: string[]
+  +links: Link[]
+  +copies: Ior[]
   +indexPath: string
   +typePath: string
   +toJSON(): { ior: string; model: object; ownerIor: string }
@@ -16,6 +16,7 @@ class ScenarioUnit extends UcpComponent {
   +unlink(path: string): Promise<this>
   +copyTo(target: string): Promise<this>
   +sync(): Promise<this>
-  +resolve(ior: string): Promise<ScenarioUnit>
+  +resolve(ior: Ior): Promise<ScenarioUnit>
+  +{static} from(json: { ior: string; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit
 }
 @enduml

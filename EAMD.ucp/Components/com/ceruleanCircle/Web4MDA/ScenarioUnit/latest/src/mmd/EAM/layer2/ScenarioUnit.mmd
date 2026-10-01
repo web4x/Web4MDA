@@ -2,11 +2,11 @@ classDiagram
   %% ScenarioUnit — M1 class b5129948-929b-4683-b9ea-82c16d6567b0
   class ScenarioUnit {
     +constructor()
-    +ior string
-    +ownerIor string
+    +ior Ior | undefined
+    +ownerIor Ior | undefined
     +uuid string
-    +links string[]
-    +copies string[]
+    +links Link[]
+    +copies Ior[]
     +indexPath string
     +typePath string
     +toJSON() { ior: string; model: object; ownerIor: string }
@@ -17,5 +17,6 @@ classDiagram
     +copyTo(target) Promise<this>
     +sync() Promise<this>
     +resolve(ior) Promise<ScenarioUnit>
+    +from(json)$ ScenarioUnit
   }
   UcpComponent <|-- ScenarioUnit

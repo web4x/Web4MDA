@@ -1,6 +1,6 @@
 # IOR — a typed UcpComponent with CORBA IOR extensions
 
-*Spec 14 — **owned by oopPO**. Status: **I1 built (not ruled DONE); I2–I3 specified — not built.** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
+*Spec 14 — **owned by oopPO**. Status: **I1–I2 built (not ruled DONE); I3 specified — not built.** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
 
 ## Tron's directive (verbatim, 2026-10-01)
 
@@ -29,7 +29,7 @@ Approved in plan mode **as-is** — so the plan's recommended defaults are the r
    | `SecureTransport` extends `TaggedComponent` | TAG_SSL_SEC_TRANS | TLS required (+ port) |
 
 2. **Component vs instance is what the `ObjectKey` keys** — the type itself, or an instance uuid — never a `scheme` string.
-3. **The string form exists only at the transport boundary** (the scenario-unit JSON): produced by `toString()`, consumed by `parse()`. Single profile, no tagged components ⇒ **byte-identical** to the SC4 strings of [scenario.md](scenario.md).
+3. **The string form exists only at the transport boundary** (the scenario-unit JSON): produced by `toString()`, consumed by `parse()`. Single profile, no tagged components ⇒ **byte-identical** to the SC4 strings of [scenario.md](scenario.md). A port is decimal 1–65535 with no leading zeros — `:01234` is malformed, so every canonical string round-trips exactly.
 4. **F1 — every instance IOR carries its type** (CORBA: every IOR has a type_id): `ior:instance://<host>:<port>/<ns>.<Name>.<version>/<uuid>`. `parse` also accepts the old untyped instance form once, and `toString` emits the new one.
 5. **F2 — multiple profiles = the same object reachable at several endpoints** (CORBA fail-over), string form borrows corbaloc's address list: `ior:component://h1:p1,h2:p2/<ns>.<Name>.<version>`.
 6. **F3 — first tagged component: `SecureTransport` only.** Tagged components render in the scenario unit's JSON next to the IOR string, never inside a hand-parsed suffix. An **unknown tag is preserved** as a generic `TaggedComponent`, never dropped (CORBA rule).
@@ -49,7 +49,7 @@ A version **tag never contains `.`** in the string form: the `.` separates names
 
 - **I0 — specs (oopPO):** this file, plan of record, index, [scenario.md](scenario.md) §3 Ior row amended in place, README status row.
 - **I1 — typed parts + parse:** `RepositoryId`, `ObjectKey`, `TaggedProfile`, `InternetProfile`, `TaggedComponent` (+ Models); `IorModel` flat fields → relationship ends; `toString()` renders from the parts; `parse()` implemented.
-- **I2 — no bare IOR string in code:** `ScenarioUnit` `ior` / `ownerIor` / `links` / `copies` become `Ior` / `Ior[]` in code; JSON unchanged; `typePath` derived from the `RepositoryId`; `ScenarioIndex` host/port expressed as an `InternetProfile`.
+- **I2 — no bare IOR string in code:** `ScenarioUnit` `ior` / `ownerIor` / `links` / `copies` become `Ior` / `Ior[]` in code; JSON unchanged; `typePath` derived from the `RepositoryId`; `ScenarioIndex` host/port expressed as an `InternetProfile`. links become Link[] — a Link is a remote Ior OR a local ln link whose relative path is DERIVED from its folder and name, never stored (eamd-ucp.md AC2); copies become Ior[].
 - **I3 — CORBA extensions:** multi-profile (rule 5), `SecureTransport` (rule 6), typed instance IOR (rule 4). ⚠ The I1 IOR2 scan's matcher stops at `,` — I3 extends it to the corbaloc address list, or multi-profile examples are silently truncated.
 
 ## Acceptance criteria (each failable: seed → RED by its named guard → revert → GREEN)

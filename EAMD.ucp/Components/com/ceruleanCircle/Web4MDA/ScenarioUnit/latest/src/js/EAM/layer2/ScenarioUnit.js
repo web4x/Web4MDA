@@ -1,3 +1,5 @@
+import { Link } from '../../../../../../Link/latest/src/js/EAM/layer2/Link.js';
+import { Ior } from '../../../../../../Ior/latest/src/js/EAM/layer2/Ior.js';
 import { ScenarioUnitModel } from '../layer3/ScenarioUnitModel.js';
 import { ScenarioIndex } from '../../../../../../ScenarioIndex/latest/src/js/EAM/layer2/ScenarioIndex.js';
 import { SpecIteration } from '../../../../../../latest/src/js/EAM/layer2/SpecIteration.js';
@@ -13,11 +15,11 @@ export class ScenarioUnit extends UcpComponent {
   }
 
   get ior() {
-    return this.model.ior ?? '';
+    return this.model.ior;
   }
 
   get ownerIor() {
-    return this.model.ownerIor ?? '';
+    return this.model.ownerIor;
   }
 
   get uuid() {
@@ -25,11 +27,11 @@ export class ScenarioUnit extends UcpComponent {
   }
 
   get links() {
-    return this.model.model?.links ?? [];
+    return this.model.links ?? [];
   }
 
   get copies() {
-    return this.model.model?.copies ?? [];
+    return this.model.copies ?? [];
   }
 
   get indexPath() {
@@ -38,11 +40,12 @@ export class ScenarioUnit extends UcpComponent {
 
   get typePath() {
     const speakable = this.model.model?.name || this.uuid;
-    return `EAMD.ucp/Scenario/type/${this.ior.split('/').slice(3).join('/')}/${speakable}.scenario.json`;
+    const key = this.ior?.typeId?.toString() ?? this.ior?.objectKey?.toString() ?? ''; // from the TYPED parts, never a split of the string
+    return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;
   }
 
   toJSON() {
-    return { ior: this.ior, model: this.model.model ?? { links: [], copies: [] }, ownerIor: this.ownerIor };
+    return { ior: this.ior?.toString() ?? '', model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };
   }
 
   async save() {
@@ -78,6 +81,19 @@ export class ScenarioUnit extends UcpComponent {
   async resolve(ior) {
     // implemented in the following spec iteration (spec/scenario.md)
     return new SpecIteration().init().fail('ScenarioUnit.resolve');
+  }
+
+  static from(json) {
+    // reading back: every IOR-valued member through Ior.parse / Link.parse — the JSON stays the string form (spec 14 rule 3)
+    const { links = [], copies = [], ...rest } = json.model;
+    return new ScenarioUnit().init({
+      name: '',
+      ior: json.ior === '' ? undefined : Ior.parse(json.ior),
+      ownerIor: json.ownerIor === '' ? undefined : Ior.parse(json.ownerIor),
+      links: links.map((l) => Link.parse(l)),
+      copies: copies.map((c) => Ior.parse(c)),
+      model: rest,
+    });
   }
 }
 

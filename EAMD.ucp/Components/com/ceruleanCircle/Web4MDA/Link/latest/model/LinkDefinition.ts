@@ -1,0 +1,170 @@
+import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `Link` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * A link: a remote Ior OR a local ln link whose relative path is derived from its folder's breadcrumb and its name; `toString()` emits today's exact string. Spec 14 I1.
+ */
+export class LinkDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: '5489dbd2-7ccc-4f96-9a4f-0d9b23101a96',
+      name: 'Link',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['LinkModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'ac9461cf-384b-4168-8e17-cac52e9d89f5',
+          name: 'DefaultFolder',
+          declaredBy: 'DefaultFolder',
+        }),
+        new ImportModel().init({
+          uuid: 'df517f37-b0b8-407f-9797-040319665c6c',
+          name: 'Ior',
+          declaredBy: 'Ior',
+        }),
+        new ImportModel().init({
+          uuid: '6d27a3bd-67e5-41d8-92cd-7340911d68a5',
+          name: 'LinkModel',
+          declaredBy: 'LinkModel',
+        }),
+        new ImportModel().init({
+          uuid: 'dc93e885-ae9d-49ff-9443-36029d715469',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'ec60fa21-0132-4f35-a3d4-c1c2d3311e99',
+          name: 'ior',
+          parameters: [
+          ],
+          returnType: "Ior | undefined",
+          body: [
+            "return this.model.ior;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '9e5c43c8-d702-46b0-a357-654e00849867',
+          name: 'folder',
+          parameters: [
+          ],
+          returnType: "DefaultFolder | undefined",
+          body: [
+            "return this.model.folder;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '0c5a2573-6ebe-4c6c-b5d6-8809599bc66a',
+          name: 'relativePath',
+          parameters: [
+          ],
+          returnType: "string",
+          body: [
+            "return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '694de1aa-f7d7-43b3-82d7-bca1c5d3efd3',
+          name: 'toString',
+          parameters: [
+          ],
+          returnType: "string",
+          body: [
+            "return this.ior?.toString() ?? this.relativePath;",
+          ],
+          isOverride: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'ac046d94-3064-4698-a49c-16b4abc6032b',
+          name: 'parse',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '543afc88-345e-4fd8-818f-e192e38e8a4a',
+              name: 'text',
+              type: "string",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "Link",
+          body: [
+            "if (text.startsWith('ior:')) {",
+            "  return new Link().init({",
+            "    name: '',",
+            "    folder: undefined,",
+            "    ior: Ior.parse(text),",
+            "  });",
+            "}",
+            "const segments = text.split('/');",
+            "const name = segments.pop() ?? '';",
+            "return new Link().init({",
+            "  name: name,",
+            "  folder: Link.folderOf(segments, undefined),",
+            "  ior: undefined,",
+            "});",
+          ],
+          isStatic: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'c3a5a8e7-74c8-40a7-84ae-509674a9dac4',
+          name: 'folderOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '55f25f24-ed3b-4de5-9814-ad14e9dc1d05',
+              name: 'segments',
+              type: "string[]",
+              defaultValue: "",
+            }),
+            new ParameterModel().init({
+              uuid: '2b4faf02-2bc1-4b3a-b50a-72534fe245ee',
+              name: 'parent',
+              type: "DefaultFolder | undefined",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "DefaultFolder | undefined",
+          body: [
+            "// in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written",
+            "const [first, ...rest] = segments;",
+            "if (first === undefined) return parent;",
+            "const folder = new DefaultFolder().init({",
+            "  name: first,",
+            "});",
+            "parent?.add(folder);",
+            "return Link.folderOf(rest, folder);",
+          ],
+          isStatic: true,
+          visibility: 'public',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'c24e3652-966f-436e-b8ff-5855b26544fd',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+}

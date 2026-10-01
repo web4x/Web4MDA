@@ -1,0 +1,12 @@
+@startuml
+' Link — M1 class 5489dbd2-7ccc-4f96-9a4f-0d9b23101a96
+class Link extends UcpComponent {
+  +constructor()
+  +ior: Ior | undefined
+  +folder: DefaultFolder | undefined
+  +relativePath: string
+  +toString(): string
+  +{static} parse(text: string): Link
+  +{static} folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined
+}
+@enduml

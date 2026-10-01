@@ -88,6 +88,18 @@ export class IorDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: '25107b60-9ba8-42b5-8ed9-2e00de0a6ca7',
+          name: 'objectKey',
+          parameters: [
+          ],
+          returnType: "ObjectKey | undefined",
+          body: [
+            "return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: '8d03a841-dd6c-486d-9e0f-1d378f7d9e52',
           name: 'toString',
           parameters: [
@@ -124,7 +136,8 @@ export class IorDefinition {
             "const host = colon < 0 ? address : address.slice(0, colon);",
             "const port = colon < 0 ? '' : address.slice(colon + 1);",
             "if (host === '') throw Ior.malformed('empty host', text);",
-            "if (!/^\\d+$/.test(port)) throw Ior.malformed('missing port', text);",
+            "if (port === '') throw Ior.malformed('missing port', text);",
+            "if (!/^[1-9][0-9]{0,4}$/.test(port) || Number(port) > 65535) throw Ior.malformed('port not decimal 1-65535 without leading zeros', text);",
             "if (path === '') throw Ior.malformed(scheme === 'instance' ? 'missing uuid' : 'missing version', text);",
             "const type = scheme === 'component' ? Ior.repositoryId(path, text) : undefined;",
             "const key = new ObjectKey().init({",

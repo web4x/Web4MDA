@@ -1,13 +1,10 @@
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.js';
 import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import type { ScenarioUnit } from '../../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { SpecIteration } from '../../../../../../latest/src/ts/EAM/layer2/SpecIteration.js';
 
-/**
- * ScenarioIndex — the folder `EAMD.ucp/Scenario/Index` (spec/scenario.md §4): `pathOf(uuid)` = five single-hex-char
- * directories + `<uuid>.scenario.json` (SC2). Storage, retrieval, linking and copying are stubs (S3).
- */
 export class ScenarioIndex extends DefaultFolder {
   constructor() {
     super();
@@ -15,6 +12,11 @@ export class ScenarioIndex extends DefaultFolder {
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ScenarioIndexModel] };
+  }
+
+  get profile(): InternetProfile | undefined {
+    const m = this.model;
+    return m instanceof ScenarioIndexModel ? m.profile : undefined;
   }
 
   pathOf(uuid: string): string {

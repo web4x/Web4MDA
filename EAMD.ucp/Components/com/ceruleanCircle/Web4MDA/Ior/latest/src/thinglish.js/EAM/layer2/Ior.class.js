@@ -24,6 +24,10 @@ export class Ior extends UcpComponent {
     return this.model.profiles ?? [];
   }
 
+  get objectKey() {
+    return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey;
+  }
+
   toString() {
     const profile = this.profiles.find((p) => p instanceof InternetProfile);
     const key = profile?.objectKey;
@@ -41,7 +45,8 @@ export class Ior extends UcpComponent {
     const host = colon < 0 ? address : address.slice(0, colon);
     const port = colon < 0 ? '' : address.slice(colon + 1);
     if (host === '') throw Ior.malformed('empty host', text);
-    if (!/^\d+$/.test(port)) throw Ior.malformed('missing port', text);
+    if (port === '') throw Ior.malformed('missing port', text);
+    if (!/^[1-9][0-9]{0,4}$/.test(port) || Number(port) > 65535) throw Ior.malformed('port not decimal 1-65535 without leading zeros', text);
     if (path === '') throw Ior.malformed(scheme === 'instance' ? 'missing uuid' : 'missing version', text);
     const type = scheme === 'component' ? Ior.repositoryId(path, text) : undefined;
     const key = new ObjectKey().init({

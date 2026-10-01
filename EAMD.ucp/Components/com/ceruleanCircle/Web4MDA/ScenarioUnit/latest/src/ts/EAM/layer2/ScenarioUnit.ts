@@ -1,12 +1,10 @@
+import { Link } from '../../../../../../Link/latest/src/ts/EAM/layer2/Link.js';
+import { Ior } from '../../../../../../Ior/latest/src/ts/EAM/layer2/Ior.js';
 import { ScenarioUnitModel } from '../layer3/ScenarioUnitModel.js';
 import { ScenarioIndex } from '../../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
 import { SpecIteration } from '../../../../../../latest/src/ts/EAM/layer2/SpecIteration.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 
-/**
- * ScenarioUnit — one `scenario.json` (spec/scenario.md §2): exactly `ior`, `model`, `ownerIor`; identity = `model.uuid`.
- * Implemented: the getters and the derived `indexPath` / `typePath` / `toJSON()`; storage and linking are stubs (S3).
- */
 export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
   constructor() {
     super();
@@ -16,24 +14,24 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
     return { UcpComponent: [ScenarioUnitModel] };
   }
 
-  get ior(): string {
-    return this.model.ior ?? '';
+  get ior(): Ior | undefined {
+    return this.model.ior;
   }
 
-  get ownerIor(): string {
-    return this.model.ownerIor ?? '';
+  get ownerIor(): Ior | undefined {
+    return this.model.ownerIor;
   }
 
   override get uuid(): string {
     return this.model.model?.uuid ?? '';
   }
 
-  get links(): string[] {
-    return this.model.model?.links ?? [];
+  get links(): Link[] {
+    return this.model.links ?? [];
   }
 
-  get copies(): string[] {
-    return this.model.model?.copies ?? [];
+  get copies(): Ior[] {
+    return this.model.copies ?? [];
   }
 
   get indexPath(): string {
@@ -42,11 +40,12 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
 
   get typePath(): string {
     const speakable = this.model.model?.name || this.uuid;
-    return `EAMD.ucp/Scenario/type/${this.ior.split('/').slice(3).join('/')}/${speakable}.scenario.json`;
+    const key = this.ior?.typeId?.toString() ?? this.ior?.objectKey?.toString() ?? ''; // from the TYPED parts, never a split of the string
+    return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;
   }
 
   toJSON(): { ior: string; model: object; ownerIor: string } {
-    return { ior: this.ior, model: this.model.model ?? { links: [], copies: [] }, ownerIor: this.ownerIor };
+    return { ior: this.ior?.toString() ?? '', model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };
   }
 
   async save(): Promise<this> {
@@ -79,9 +78,22 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
     return new SpecIteration().init().fail('ScenarioUnit.sync');
   }
 
-  async resolve(ior: string): Promise<ScenarioUnit> {
+  async resolve(ior: Ior): Promise<ScenarioUnit> {
     // implemented in the following spec iteration (spec/scenario.md)
     return new SpecIteration().init().fail('ScenarioUnit.resolve');
+  }
+
+  static from(json: { ior: string; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit {
+    // reading back: every IOR-valued member through Ior.parse / Link.parse — the JSON stays the string form (spec 14 rule 3)
+    const { links = [], copies = [], ...rest } = json.model;
+    return new ScenarioUnit().init({
+      name: '',
+      ior: json.ior === '' ? undefined : Ior.parse(json.ior),
+      ownerIor: json.ownerIor === '' ? undefined : Ior.parse(json.ownerIor),
+      links: links.map((l) => Link.parse(l)),
+      copies: copies.map((c) => Ior.parse(c)),
+      model: rest,
+    });
   }
 }
 

@@ -2,6 +2,7 @@
 ' ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
 class ScenarioIndex extends DefaultFolder {
   +constructor()
+  +profile: InternetProfile | undefined
   +pathOf(uuid: string): string
   +put(unit: ScenarioUnit): Promise<this>
   +get(uuid: string): Promise<ScenarioUnit>

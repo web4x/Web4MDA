@@ -112,6 +112,9 @@ describe('Ior — an IOR is a typed graph of CORBA-shaped units (spec/scenario.m
       ['ior:component://h:1/B', 'missing version'],
       ['ior:component://:1/a.B.latest', 'empty host'],
       ['ior:corba://h:1/a.B.latest', 'unknown scheme'],
+      ['ior:component://h:01234/a.B.latest', 'leading zeros'], // spec 14 I2 port rule: the canonical form is exact
+      ['ior:component://h:65536/a.B.latest', '1-65535'],
+      ['ior:instance://h:0/276e4981-4415-4e31-af3f-c19217322725', '1-65535'],
     ];
     for (const [text, defect] of cases) {
       let caught: Error | undefined = undefined;

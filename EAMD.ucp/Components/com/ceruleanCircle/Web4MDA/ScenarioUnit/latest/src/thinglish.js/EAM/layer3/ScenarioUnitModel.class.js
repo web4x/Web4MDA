@@ -1,9 +1,13 @@
+import { Link } from '../../../../../../Link/latest/src/thinglish.js/EAM/layer2/Link.class.js';
+import { Ior } from '../../../../../../Ior/latest/src/thinglish.js/EAM/layer2/Ior.class.js';
 import { ItemModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/ItemModel.class.js';
 
 export class ScenarioUnitModel extends ItemModel {
-  ior = '';
-  ownerIor = '';
-  model = { links: [], copies: [] };
+  model = {};
+  ior = undefined;
+  ownerIor = undefined;
+  links = [];
+  copies = [];
   constructor() {
     super();
   }

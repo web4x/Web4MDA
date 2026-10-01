@@ -1,8 +1,8 @@
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js';
 import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
 
 export class ScenarioIndexModel extends FileModel {
-  host = '';
-  port = 0;
+  profile = undefined;
   constructor() {
     super();
   }

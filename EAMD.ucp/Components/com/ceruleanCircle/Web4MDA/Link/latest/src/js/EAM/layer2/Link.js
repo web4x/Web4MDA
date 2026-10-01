@@ -1,0 +1,60 @@
+import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
+import { Ior } from '../../../../../../Ior/latest/src/js/EAM/layer2/Ior.js';
+import { LinkModel } from '../layer3/LinkModel.js';
+import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+
+export class Link extends UcpComponent {
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [LinkModel] };
+  }
+
+  get ior() {
+    return this.model.ior;
+  }
+
+  get folder() {
+    return this.model.folder;
+  }
+
+  get relativePath() {
+    return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
+  }
+
+  toString() {
+    return this.ior?.toString() ?? this.relativePath;
+  }
+
+  static parse(text) {
+    if (text.startsWith('ior:')) {
+      return new Link().init({
+        name: '',
+        folder: undefined,
+        ior: Ior.parse(text),
+      });
+    }
+    const segments = text.split('/');
+    const name = segments.pop() ?? '';
+    return new Link().init({
+      name: name,
+      folder: Link.folderOf(segments, undefined),
+      ior: undefined,
+    });
+  }
+
+  static folderOf(segments, parent) {
+    // in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written
+    const [first, ...rest] = segments;
+    if (first === undefined) return parent;
+    const folder = new DefaultFolder().init({
+      name: first,
+    });
+    parent?.add(folder);
+    return Link.folderOf(rest, folder);
+  }
+}
+
+Link.start();

@@ -4,6 +4,7 @@ class Ior extends UcpComponent {
   +constructor()
   +typeId: RepositoryId | undefined
   +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
   +toString(): string
   +{static} parse(text: string): Ior
   +{static} repositoryId(dotted: string, text: string): RepositoryId

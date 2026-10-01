@@ -22,6 +22,16 @@ export class ScenarioUnitDefinition {
       typeArguments: { UcpComponent: ['ScenarioUnitModel'] },
       imports: [
         new ImportModel().init({
+          uuid: '1560eee7-40ae-4f74-af4a-ae40d517996d',
+          name: 'Link',
+          declaredBy: 'Link',
+        }),
+        new ImportModel().init({
+          uuid: '10184b2d-bc2c-47f3-b418-97c76de25891',
+          name: 'Ior',
+          declaredBy: 'Ior',
+        }),
+        new ImportModel().init({
           uuid: 'e7fb63a8-52c1-46ea-8733-36be4098cfd1',
           name: 'ScenarioUnitModel',
           declaredBy: 'ScenarioUnitModel',
@@ -48,9 +58,9 @@ export class ScenarioUnitDefinition {
           name: 'ior',
           parameters: [
           ],
-          returnType: "string",
+          returnType: "Ior | undefined",
           body: [
-            "return this.model.ior ?? '';",
+            "return this.model.ior;",
           ],
           isGetter: true,
           visibility: 'public',
@@ -60,9 +70,9 @@ export class ScenarioUnitDefinition {
           name: 'ownerIor',
           parameters: [
           ],
-          returnType: "string",
+          returnType: "Ior | undefined",
           body: [
-            "return this.model.ownerIor ?? '';",
+            "return this.model.ownerIor;",
           ],
           isGetter: true,
           visibility: 'public',
@@ -85,9 +95,9 @@ export class ScenarioUnitDefinition {
           name: 'links',
           parameters: [
           ],
-          returnType: "string[]",
+          returnType: "Link[]",
           body: [
-            "return this.model.model?.links ?? [];",
+            "return this.model.links ?? [];",
           ],
           isGetter: true,
           visibility: 'public',
@@ -97,9 +107,9 @@ export class ScenarioUnitDefinition {
           name: 'copies',
           parameters: [
           ],
-          returnType: "string[]",
+          returnType: "Ior[]",
           body: [
-            "return this.model.model?.copies ?? [];",
+            "return this.model.copies ?? [];",
           ],
           isGetter: true,
           visibility: 'public',
@@ -124,7 +134,8 @@ export class ScenarioUnitDefinition {
           returnType: "string",
           body: [
             "const speakable = this.model.model?.name || this.uuid;",
-            "return `EAMD.ucp/Scenario/type/${this.ior.split('/').slice(3).join('/')}/${speakable}.scenario.json`;",
+            "const key = this.ior?.typeId?.toString() ?? this.ior?.objectKey?.toString() ?? ''; // from the TYPED parts, never a split of the string",
+            "return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;",
           ],
           isGetter: true,
           visibility: 'public',
@@ -136,7 +147,7 @@ export class ScenarioUnitDefinition {
           ],
           returnType: "{ ior: string; model: object; ownerIor: string }",
           body: [
-            "return { ior: this.ior, model: this.model.model ?? { links: [], copies: [] }, ownerIor: this.ownerIor };",
+            "return { ior: this.ior?.toString() ?? '', model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };",
           ],
           visibility: 'public',
         }),
@@ -243,7 +254,7 @@ export class ScenarioUnitDefinition {
             new ParameterModel().init({
               uuid: 'f005eef6-d805-478b-afb6-c5e31ae9ba8a',
               name: 'ior',
-              type: "string",
+              type: "Ior",
               defaultValue: "",
             }),
           ],
@@ -253,6 +264,33 @@ export class ScenarioUnitDefinition {
             "return new SpecIteration().init().fail('ScenarioUnit.resolve');",
           ],
           isAsync: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'ddde78dd-b6fb-40a9-8cb3-cb99593671d6',
+          name: 'from',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '238ffc90-6d82-4141-8a83-e4d755ead296',
+              name: 'json',
+              type: "{ ior: string; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "ScenarioUnit",
+          body: [
+            "// reading back: every IOR-valued member through Ior.parse / Link.parse — the JSON stays the string form (spec 14 rule 3)",
+            "const { links = [], copies = [], ...rest } = json.model;",
+            "return new ScenarioUnit().init({",
+            "  name: '',",
+            "  ior: json.ior === '' ? undefined : Ior.parse(json.ior),",
+            "  ownerIor: json.ownerIor === '' ? undefined : Ior.parse(json.ownerIor),",
+            "  links: links.map((l) => Link.parse(l)),",
+            "  copies: copies.map((c) => Ior.parse(c)),",
+            "  model: rest,",
+            "});",
+          ],
+          isStatic: true,
           visibility: 'public',
         }),
       ],

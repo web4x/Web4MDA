@@ -1,10 +1,13 @@
+import { Link } from '../../../../../../Link/latest/src/ts/EAM/layer2/Link.js';
+import { Ior } from '../../../../../../Ior/latest/src/ts/EAM/layer2/Ior.js';
 import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
 
-/** The model of a ScenarioUnit: `ior`, `ownerIor`, and the component's `model` with first-class `links` and `copies`. */
 export class ScenarioUnitModel extends ItemModel {
-  ior = '';
-  ownerIor = '';
-  model: { uuid?: string; name?: string; links: string[]; copies: string[]; [key: string]: unknown } = { links: [], copies: [] };
+  model: { uuid?: string; name?: string; [key: string]: unknown } = {};
+  ior: Ior | undefined = undefined;
+  ownerIor: Ior | undefined = undefined;
+  links: Link[] = [];
+  copies: Ior[] = [];
   constructor() {
     super();
   }

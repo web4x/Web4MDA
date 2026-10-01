@@ -22,6 +22,11 @@ export class ScenarioIndexDefinition {
       typeArguments: { UcpComponent: ['ScenarioIndexModel'] },
       imports: [
         new ImportModel().init({
+          uuid: '6b4440aa-1221-45a1-93a4-aa2aba60f578',
+          name: 'InternetProfile',
+          declaredBy: 'InternetProfile',
+        }),
+        new ImportModel().init({
           uuid: '26284c17-cbcf-4d34-ae98-17a94c873544',
           name: 'ScenarioIndexModel',
           declaredBy: 'ScenarioIndexModel',
@@ -50,6 +55,19 @@ export class ScenarioIndexDefinition {
         }),
       ],
       methods: [
+        new MethodModel().init({
+          uuid: '01f4f118-58ea-475b-baa7-e55dcc90aaa7',
+          name: 'profile',
+          parameters: [
+          ],
+          returnType: "InternetProfile | undefined",
+          body: [
+            "const m = this.model;",
+            "return m instanceof ScenarioIndexModel ? m.profile : undefined;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
         new MethodModel().init({
           uuid: 'd463a3de-6ede-4caf-92a7-aa20eddbc2e6',
           name: 'pathOf',

@@ -19,26 +19,17 @@ export class ScenarioIndexModelDefinition {
       namespace: '',
       imports: [
         new ImportModel().init({
+          uuid: 'a0447ef0-85bd-4969-bc77-9bb06cc6ad90',
+          name: 'InternetProfile',
+          declaredBy: 'InternetProfile',
+        }),
+        new ImportModel().init({
           uuid: 'bbaf6d6d-af54-44f6-b439-673f3b55c7af',
           name: 'FileModel',
           declaredBy: 'FileModel',
         }),
       ],
       attributes: [
-        new AttributeModel().init({
-          uuid: 'a82e36ca-eba3-4839-8945-821314436d9b',
-          name: 'host',
-          type: "",
-          visibility: 'public',
-          initializer: "''",
-        }),
-        new AttributeModel().init({
-          uuid: '25add750-49bd-49f6-b654-ced302dcc094',
-          name: 'port',
-          type: "",
-          visibility: 'public',
-          initializer: "0",
-        }),
       ],
       relationships: [
         new RelationshipModel().init({
@@ -47,6 +38,15 @@ export class ScenarioIndexModelDefinition {
           kind: 'generalization',
           source: '',
           target: 'FileModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '46b620dc-bdd5-44b1-b2b5-c541cb62bfd0',
+          name: 'profile',
+          kind: 'contains',
+          source: 'ScenarioIndexModel',
+          target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
         }),

@@ -1,9 +1,11 @@
 classDiagram
   %% ScenarioUnitModel — M1 class 7606ea0a-5c78-4845-9429-de73e531cd1c
   class ScenarioUnitModel {
-    +ior
-    +ownerIor
-    +{ uuid?: string; name?: string; links: string~~; copies: string~~; ~key: string~: unknown } model
+    +{ uuid?: string; name?: string; ~key: string~: unknown } model
     +constructor()
+    +Ior ior
+    +Ior ownerIor
+    +List~Link~ links
+    +List~Ior~ copies
   }
   ItemModel <|-- ScenarioUnitModel

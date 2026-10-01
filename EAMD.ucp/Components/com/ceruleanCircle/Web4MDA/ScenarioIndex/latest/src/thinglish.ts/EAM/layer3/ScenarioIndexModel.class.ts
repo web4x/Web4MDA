@@ -1,8 +1,8 @@
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
 
 export class ScenarioIndexModel extends FileModel {
-  host = '';
-  port = 0;
+  profile: InternetProfile | undefined = undefined;
   constructor() {
     super();
   }

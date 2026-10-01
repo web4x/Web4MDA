@@ -1,3 +1,4 @@
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.class.js';
 import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
@@ -11,6 +12,11 @@ export class ScenarioIndex extends DefaultFolder {
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ScenarioIndexModel] };
+  }
+
+  get profile(): InternetProfile | undefined {
+    const m = this.model;
+    return m instanceof ScenarioIndexModel ? m.profile : undefined;
   }
 
   pathOf(uuid: string): string {
