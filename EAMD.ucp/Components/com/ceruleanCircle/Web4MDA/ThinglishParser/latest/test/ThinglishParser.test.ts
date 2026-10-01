@@ -68,23 +68,37 @@ describe('ThinglishParser — STUBS of spec 13 S2 (parse, toPIM, compile)', () =
     }
   });
 
-  it('EVERY stub in the catalog (derived: a body carrying the spec-iteration comment LINE) fails through SpecIteration with ITS OWN Class.member — EXECUTED, every derived stub (oopTester SC5 close) — the error has ONE owner', async () => {
+  it('EVERY stub in the catalog (derived: a body carrying the spec-iteration comment LINE) fails through SpecIteration with ITS OWN Class.member — EXECUTED, every derived stub of every kind (static, abstract owner, getter, async), CHECKED/SKIPPED/TOTAL with SKIPPED 0 (oopTester SC5 close) — the error has ONE owner', async () => {
     await M1Catalog.load();
     const stubs = new M1Catalog()
       .init()
       .classes()
-      .flatMap((c) => c.methods.filter((m) => m.body.some((l) => l.trim() === `// ${NEXT}`)).map((m) => ({ owner: c.name, method: m }))); // a stub = a body carrying the comment LINE (SpecIteration.fail's own message is not a stub)
+      .flatMap((c) => c.methods.filter((m) => m.body.some((l) => l.trim() === `// ${NEXT}`)).map((m) => ({ owner: c.name, abstract: c.isAbstract, method: m }))); // a stub = a body carrying the comment LINE (SpecIteration.fail's own message is not a stub)
     expect(stubs.map((s) => `${s.owner}.${s.method.name}`)).toEqual(expect.arrayContaining(['ThinglishParser.parse', 'ThinglishParser.toPIM', 'ThinglishParser.compile']));
+    let checked = 0;
     for (const s of stubs) {
       const id = `${s.owner}.${s.method.name}`;
       expect(s.method.body.join('\n'), id).not.toMatch(/new Error\(|throw /); // no second, hand-rolled stub error
-      // EXECUTED, not text-matched (oopPO ruling 2026-10-01): load the owner by name, CALL the derived stub, AWAIT it —
-      // a body that returns early, returns silently, or fails under another name is RED here, for EVERY derived stub
-      const exported = (await import(pathToFileURL(`${process.cwd()}/${new Source().init().of(s.owner)}`).href)) as Record<string, new () => { init(): object }>;
-      expect(exported[s.owner], `${id}: owner class not exported`).toBeDefined();
-      const instance = new exported[s.owner]!().init() as Record<string, (...args: unknown[]) => unknown>;
-      const caught = await new Caught().init(() => instance[s.method.name]?.(...s.method.parameters.map(() => undefined)));
+      // EXECUTED, not text-matched (oopPO rulings 2026-10-01) — CALLED through the mechanism its KIND needs, NEVER excluded:
+      // a STATIC stub on the class itself; an instance stub on a real initialised instance, or for an ABSTRACT owner on a
+      // bare receiver of Owner.prototype (no constructor, no init); a getter via its `get`, a method via Reflect.apply;
+      // AWAITED, so an async stub's rejection counts. Early return, silent return, a foreign name: RED, for EVERY stub.
+      const Owner = ((await import(pathToFileURL(`${process.cwd()}/${new Source().init().of(s.owner)}`).href)) as Record<string, new () => { init(): object }>)[s.owner];
+      expect(Owner, `${id}: owner class not exported`).toBeDefined();
+      const holder: object = s.method.isStatic ? Owner! : Owner!.prototype;
+      const declared = Object.getOwnPropertyDescriptor(holder, s.method.name);
+      const fn: unknown = s.method.isGetter ? declared?.get : declared?.value;
+      expect(typeof fn, `${id}: not declared on ${s.method.isStatic ? 'the class' : 'the prototype'} as a ${s.method.isGetter ? 'getter' : 'method'}`).toBe('function');
+      const caught = await new Caught().init(() => {
+        const receiver: object = s.method.isStatic ? Owner! : s.abstract ? (Object.create(Owner!.prototype) as object) : new Owner!().init();
+        return Reflect.apply(fn as (...args: unknown[]) => unknown, receiver, s.method.isGetter ? [] : s.method.parameters.map(() => undefined));
+      });
       expect([caught.name, caught.message], id).toEqual(['SpecIteration', `${id}: ${NEXT}`]);
+      checked++;
     }
+    // CHECKED / SKIPPED / TOTAL (oopPO): every derived stub, of every kind, was executed — a skipped kind reopens the fail-open
+    const total = stubs.length;
+    expect(total, 'SC5: no derived stub at all — a check over nothing proves nothing').toBeGreaterThan(0);
+    expect({ checked, skipped: total - checked, total }, `SC5 stubs CHECKED ${checked} / SKIPPED ${total - checked} / TOTAL ${total}`).toEqual({ checked: total, skipped: 0, total });
   });
 });
