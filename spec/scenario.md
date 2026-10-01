@@ -53,7 +53,7 @@ Measured: `EAMD.ucp` only ever existed as `gen/EAMD.ucp/` (deleted with gen/ in 
 
 | Class | Kind | Implemented now | Stubs (following spec iteration) |
 |---|---|---|---|
-| `Ior` (+ `IorModel`: `scheme`, `host`, `port`, `namespace`, `name`, `version`, `uuid`) | UcpComponent | derived `toString()` | `static parse(text)` |
+| `Ior` (+ `IorModel`: ~~`scheme`, `host`, `port`, `namespace`, `name`, `version`, `uuid`~~ **→ typed parts per [ior.md](ior.md) spec 14: `RepositoryId` + `TaggedProfile` 1..n, flat strings retire in I1**) | UcpComponent | derived `toString()` | `static parse(text)` (**implemented in spec 14 I1**) |
 | `ScenarioUnitModel extends ItemModel` | model | `ior`, `ownerIor`, `model` (incl. `links: string[]`, `copies: string[]`) | — |
 | `ScenarioUnit extends UcpComponent<ScenarioUnitModel>` | UcpComponent | getters `ior`, `ownerIor`, `uuid`, `links`, `copies`, derived `indexPath`, `typePath` | `save`, `load`, `link`, `unlink`, `copyTo`, `sync`, `resolve` |
 | `ScenarioIndex extends DefaultFolder` (model: `host`, `port`) | UcpComponent over `EAMD.ucp/Scenario/Index` | derived `pathOf(uuid)` | `put`, `get`, `has`, `remove`, `list`, `link`, `unlink`, `copy`, `sync`, `unitFor(file)` |
