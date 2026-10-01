@@ -70,7 +70,7 @@ Compiles to an **M2 PIM** (the existing ClassModel/AttributeModel/RelationshipMo
 
 ## Acceptance criteria (each failable: seed → RED by name → revert GREEN; isolated clone; cold whole suite)
 
-- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `EAMD.ucp/Components/` at the repo root; `M1Layout` root == disk (no virtual level).
+- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no bare `Components/` at the repo root ~~(S1's mechanical path rewrite had turned this into "no `EAMD.ucp/Components/`", contradicting the first clause; restored by oopPO 2026-10-01 on oopTester's finding)~~; `M1Layout` root == disk (no virtual level).
 - **SC2 index path:** `pathOf(uuid)` = 5 single-hex-char dirs + `<uuid>.scenario.json` (seed: 4 chars → RED); identical rule to Web4RawBin.
 - **SC3 scenario shape:** a ScenarioUnit's JSON has exactly `ior`, `model`, `ownerIor`; `model.links`/`model.copies` are arrays (seed: links outside model → RED).
 - **SC4 IOR grammar:** `Ior.toString()` yields `ior:component://host:port/<ns>.<Name>.<version>` / `ior:instance://host:port/<uuid>` (seed: missing port → RED).

@@ -66,11 +66,13 @@ Measured: `EAMD.ucp` only ever existed as `gen/EAMD.ucp/` (deleted with gen/ in 
 
 ## 5. Increments
 
+**Status:** S0 ✅ specs `652dc1f` · **S1 ✅ QA-GREEN, awaiting Tron's DONE** — `0137520` (move: 684 files into `EAMD.ucp/Components`, `Scenario/Index` + `Scenario/type`, ~410 paths, 5 re-pins ratified by oopTester) + `ef61ccc` (oopTester's SC1 gate); oopTester on pushed `ef61ccc`, tree `508ac5b1`: cold default PATH 493+2/495, AC3 46/46 by name, `npm start` zero diff; **disclosed weakest literal:** SC1's `layout == disk` on-disk half cannot be driven RED by SC1's own name — every such fault fails closed EARLIER (module-not-found / M1Layout placement), so the suite goes RED, never a false green · S2 building · S3 next.
+
 S0 specs (oopPO) → S1 restore `EAMD.ucp/` (pure move, all root-relative paths rewritten atomically) → S2 Thinglish grammar + parser stubs → S3 `Ior` + `ScenarioUnit` + `ScenarioIndex` + contract stubs. oopPO ranks + sizes on fresh panels; oopExpert builds; oopTester gates; Tron rules DONE.
 
 ## 6. Acceptance criteria (each failable: seed → RED by its named reason → revert → GREEN; isolated clone; cold whole suite)
 
-- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `EAMD.ucp/Components/` at the repo root; `M1Layout`'s root == disk.
+- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no bare `Components/` at the repo root ~~(S1's mechanical path rewrite had turned this into "no `EAMD.ucp/Components/`", contradicting the first clause; restored by oopPO 2026-10-01 on oopTester's finding)~~; `M1Layout`'s root == disk.
 - **SC2 index path:** `pathOf(uuid)` = 5 single-hex-char directories + `<uuid>.scenario.json` (seed: 4 chars → RED).
 - **SC3 scenario shape:** a ScenarioUnit's JSON has exactly `ior`, `model`, `ownerIor`; `model.links` / `model.copies` are arrays (seed: `links` outside `model` → RED).
 - **SC4 IOR grammar:** `Ior.toString()` = `ior:component://<host>:<port>/<ns>.<Name>.<version>` / `ior:instance://<host>:<port>/<uuid>` (seed: missing port → RED).
