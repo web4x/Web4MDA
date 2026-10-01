@@ -1,6 +1,6 @@
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
 import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { File } from '../../../../../../../../DefaultFile/latest/src/js/EAM/layer3/File.js';
 import { Folder } from '../../../../../../../../latest/src/js/EAM/layer3/Folder.js';
 import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/js/EAM/layer2/PlantUmlServer.js';

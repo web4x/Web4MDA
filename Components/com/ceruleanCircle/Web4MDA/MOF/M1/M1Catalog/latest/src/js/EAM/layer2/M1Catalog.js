@@ -1,7 +1,7 @@
 import { Mof } from "../../../../../../../../latest/src/js/EAM/layer2/Mof.js";
 import { Model } from "../../../../../../../../latest/src/js/EAM/layer3/Model.js";
 import { NodeJSFile } from "../../../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js";
-import { NodeJSFolder } from "../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js";
+import { NodeJSFolder } from "../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js";
 import { DefaultFolder } from "../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js";
 import { AttributeModel } from "../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js";
 import { ClassModel } from "../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js";

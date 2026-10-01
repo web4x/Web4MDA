@@ -2,7 +2,7 @@ import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EA
 import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { FileServerModel } from '../layer3/FileServerModel.js';
 import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
-import { NodeJSFolder } from '../../../../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { NodeShell } from '../../../../../../latest/src/ts/EAM/layer2/NodeShell.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 

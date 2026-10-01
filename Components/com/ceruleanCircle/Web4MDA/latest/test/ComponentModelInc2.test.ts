@@ -58,7 +58,7 @@ describe('spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJ
   it('src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog\'s modelled node:fs body strings are data, not imports', () => {
     const files = WALK.files('Components').filter((f) => f.endsWith('.ts') && !f.includes('/latest/test/') && !GENERATOR.isGenerated(f)); // sources only: generated thinglish.ts is output
     expect(files.length).toBeGreaterThan(50);
-    expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual([new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']);
+    expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual([new Source().init().of('NodeJSFile'), new Source().init().of('NodeJSFolder')]);
     const definitions = new Source().init().definitions; // spec 12 rule 4: the catalog's bodies live in the per-class model sources
     expect(definitions.map((f) => readFileSync(f, 'utf8')).join('\n')).toContain("import('node:fs/promises')"); // the modelled bodies ARE there …
     expect(definitions.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8')))).toEqual([]); // … and are not an import

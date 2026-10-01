@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';

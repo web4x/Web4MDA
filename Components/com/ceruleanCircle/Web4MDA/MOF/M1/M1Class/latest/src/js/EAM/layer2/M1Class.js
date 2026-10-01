@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
 
 export class M1Class extends UcpComponent {

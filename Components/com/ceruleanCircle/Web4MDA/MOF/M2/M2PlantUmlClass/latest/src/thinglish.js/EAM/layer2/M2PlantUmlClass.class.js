@@ -1,6 +1,6 @@
 import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js';
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js';
 import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';

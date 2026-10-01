@@ -1,5 +1,5 @@
 import { NodeShell } from '../../../../../../latest/src/js/EAM/layer2/NodeShell.js';
-import { NodeJSFolder } from '../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { NpmDependency } from '../../../../../../NpmDependency/latest/src/js/EAM/layer2/NpmDependency.js';
 import { NpmPackageModel } from '../layer3/NpmPackageModel.js';
 import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';

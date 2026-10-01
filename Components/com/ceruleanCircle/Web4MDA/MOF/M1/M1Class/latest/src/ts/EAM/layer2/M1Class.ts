@@ -1,6 +1,6 @@
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import type { M2ES2020Class } from '../../../../../../../M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
 

@@ -1,6 +1,6 @@
 import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';

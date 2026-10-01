@@ -1,6 +1,6 @@
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ClassModel.class.js';
 import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/thinglish.ts/EAM/layer2/NodeJSFolder.class.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/NodeJSFolder.class.js';
 import { File } from '../../../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.js';
 import { Folder } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Folder.interface.js';
 import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';

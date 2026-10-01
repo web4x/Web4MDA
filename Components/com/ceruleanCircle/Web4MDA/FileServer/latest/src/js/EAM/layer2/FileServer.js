@@ -1,6 +1,6 @@
 import { FileServerModel } from '../layer3/FileServerModel.js';
 import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
-import { NodeJSFolder } from '../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { NodeShell } from '../../../../../../latest/src/js/EAM/layer2/NodeShell.js';
 import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
 

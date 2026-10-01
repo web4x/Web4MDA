@@ -1,5 +1,5 @@
 import { NodeShell } from '../../../../../../latest/src/thinglish.js/EAM/layer2/NodeShell.class.js';
-import { NodeJSFolder } from '../../../../../../NodeJSFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
+import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
 import { NpmDependency } from '../../../../../../NpmDependency/latest/src/thinglish.js/EAM/layer2/NpmDependency.class.js';
 import { NpmPackageModel } from '../layer3/NpmPackageModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';

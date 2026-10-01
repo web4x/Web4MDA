@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
-import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
 import { UcpComponent } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
 export class M1Class extends UcpComponent {

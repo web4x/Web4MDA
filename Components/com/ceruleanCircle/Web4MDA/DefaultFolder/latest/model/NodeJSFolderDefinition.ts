@@ -159,6 +159,15 @@ export class NodeJSFolderDefinition {
           multiplicity: '1',
           redefines: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'e28db057-fb6a-4a2b-8b5f-8dbd14243b8b',
+          name: '',
+          kind: 'containedBy',
+          source: 'NodeJSFolder',
+          target: 'DefaultFolder',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }

@@ -6,7 +6,7 @@ import { DefaultFile } from '../../../DefaultFile/latest/src/ts/EAM/layer2/Defau
 import { DefaultFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { NodeJSFile } from '../src/ts/EAM/layer2/NodeJSFile.js';
-import { NodeJSFolder } from '../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Source } from '../../../latest/test/Source.js';
 
 /** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
@@ -141,7 +141,7 @@ describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = th
 
   it('NO SYNC FALLBACK, NO STATIC fs IMPORT in NodeJSFile/NodeJSFolder — fs/promises by dynamic import only (+ seed -> RED)', () => {
     const rule = new SyncFallback().init();
-    for (const f of [new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']) {
+    for (const f of [new Source().init().of('NodeJSFile'), new Source().init().of('NodeJSFolder')]) {
       const text = readFileSync(f, 'utf8');
       expect(rule.in(text), f).toEqual([]);
       expect(text, f).toMatch(/await import\('node:fs\/promises'\)/);
@@ -258,7 +258,7 @@ describe('spec/component-model.md AC2 (inc 2) — every file I/O routes through 
     const files = rule.sources();
     expect(files.length).toBeGreaterThan(60); // derived; guards only a vacuous pass
     const importers = [...new Set(files.flatMap((f) => rule.in(f)).map((site) => site.replace(/:\d+$/, '')))].sort();
-    expect(importers).toEqual([new Source().init().of('NodeJSFile'), 'Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts']); // the two, by exact path — no pattern exemption
+    expect(importers).toEqual([new Source().init().of('NodeJSFile'), new Source().init().of('NodeJSFolder')]); // the two, by exact path — no pattern exemption
   });
 
   it('is failable: a raw dynamic import, a static import and a bare fs import are SEEN; a modelled body string and a comment are not (seed -> RED)', () => {

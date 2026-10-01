@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { DefaultFile } from '../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
-import { NodeJSFolder } from '../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Source } from './Source.js';
 
 /**

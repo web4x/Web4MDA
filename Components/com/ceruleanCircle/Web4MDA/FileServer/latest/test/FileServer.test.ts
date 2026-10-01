@@ -7,7 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BrowserFile } from '../../../BrowserFile/latest/src/ts/EAM/layer4/BrowserFile.js';
 import { BrowserFolder } from '../../../BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
 import { FileServer } from '../src/ts/EAM/layer2/FileServer.js';
-import { NodeJSFolder } from '../../../NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { NodeJSFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { NodeShell } from '../../../latest/src/ts/EAM/layer2/NodeShell.js';
 import { Process } from '../../../latest/src/ts/EAM/layer3/Process.js';
 import { RadicalOopGate } from '../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
