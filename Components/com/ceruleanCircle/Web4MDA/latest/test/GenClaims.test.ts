@@ -1,11 +1,14 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 
 /**
  * spec 12 inc 6 honesty gate (oopPO, from oopTester 9224c955): NO text outside spec/ may place output in the retired
- * generated tree. Every file under the root (spec/, node_modules, .git excepted; GENERATED copies included — a claim
- * smuggled into one is caught too) is scanned for the token; the found set must EQUAL the exact allowance below — the
+ * generated tree. The scanned set is DERIVED FROM GROUND TRUTH: every git-TRACKED file outside spec/ (GENERATED copies
+ * included — a claim smuggled into one is caught too), decided TEXT by CONTENT (no NUL byte), never by extension — the
+ * former hand-written list (ts|md|json|mjs|js) let a claim in .sh/.oosh/.env/.puml/.mmd/.yml pass unseen. Binary files
+ * are SKIPPED and reported (CHECKED/SKIPPED/TOTAL, asserted). Every text file is scanned for the token; the found set must EQUAL the exact allowance below — the
  * lines that are guards, not claims: the retired-tree assertions, the GenReaders trap + its seeds, the Pipeline
  * ls-files/status regression guard, two seed strings. An ADDED claim or a REMOVED guard is RED. This file spells the
  * token as {G} so it never matches itself: no positional self-exemption.
@@ -20,20 +23,60 @@ class GenClaims {
     this.root = root;
     return this;
   }
-  /** Every `<path> :: <trimmed line>` carrying the token, sorted. */
-  found(): string[] {
-    return this.walk('').sort();
+  /** Ground truth: every git-tracked path outside spec/ (the owner's record). */
+  tracked(): string[] {
+    return execFileSync('git', ['-C', this.root, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+      .split('\0')
+      .filter((p) => p !== '' && !p.startsWith('spec/'));
   }
-  private walk(rel: string): string[] {
-    return readdirSync(rel === '' ? this.root : `${this.root}/${rel}`, { withFileTypes: true }).flatMap((e) => {
-      const path = rel === '' ? e.name : `${rel}/${e.name}`;
-      if (e.isDirectory()) return ['node_modules', '.git', 'spec'].includes(path) ? [] : this.walk(path);
-      if (!/\.(ts|md|json|mjs|js)$/.test(e.name)) return [];
-      return readFileSync(`${this.root}/${path}`, 'utf8')
-        .split('\n')
-        .filter((l) => TOKEN.test(l))
-        .map((l) => `${path} :: ${l.trim()}`);
-    });
+  /** A file is TEXT by its CONTENT: no NUL byte. */
+  isBinary(path: string): boolean {
+    return readFileSync(`${this.root}/${path}`).includes(0);
+  }
+  /** CHECKED (text, scanned) / SKIPPED (binary) / TOTAL (tracked outside spec/) — and WHICH were skipped, for assertion. */
+  report(): { CHECKED: number; SKIPPED: number; TOTAL: number; skipped: string[] } {
+    const tracked = this.tracked();
+    const skipped = tracked.filter((p) => this.isBinary(p));
+    return { CHECKED: tracked.length - skipped.length, SKIPPED: skipped.length, TOTAL: tracked.length, skipped };
+  }
+  /** Every `<path> :: <trimmed line>` carrying the token, over every tracked TEXT file, sorted. */
+  found(): string[] {
+    return this.tracked()
+      .filter((p) => !this.isBinary(p))
+      .flatMap((p) =>
+        readFileSync(`${this.root}/${p}`, 'utf8')
+          .split('\n')
+          .filter((l) => TOKEN.test(l))
+          .map((l) => `${p} :: ${l.trim()}`),
+      )
+      .sort();
+  }
+}
+
+/** A scratch git repository: the failability arms run the SAME ground-truth mechanism (git ls-files), never a mock. */
+class ScratchRepo {
+  private root = '';
+  constructor() {}
+  init(): this {
+    this.root = mkdtempSync(`${tmpdir()}/web4mda-genclaims-`);
+    execFileSync('git', ['-C', this.root, 'init', '-q']);
+    return this;
+  }
+  get path(): string {
+    return this.root;
+  }
+  put(rel: string, content: string | Buffer): this {
+    mkdirSync(`${this.root}/${rel}`.replace(/\/[^/]*$/, ''), { recursive: true });
+    writeFileSync(`${this.root}/${rel}`, content);
+    execFileSync('git', ['-C', this.root, 'add', '--', rel]);
+    return this;
+  }
+  drop(rel: string): this {
+    execFileSync('git', ['-C', this.root, 'rm', '-q', '-f', '--', rel]);
+    return this;
+  }
+  remove(): void {
+    rmSync(this.root, { recursive: true, force: true });
   }
 }
 
@@ -77,18 +120,26 @@ describe('spec 12 inc 6 · no text outside spec/ places output in the retired ge
     expect(found).toEqual(ALLOWANCE);
   }, 20000);
 
+  it('the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); every SKIPPED file is binary by content; text beyond the old extension list IS checked', () => {
+    const claims = new GenClaims().init('.');
+    const r = claims.report();
+    expect(r.CHECKED + r.SKIPPED).toBe(r.TOTAL);
+    expect(r.TOTAL, 'non-vacuous').toBeGreaterThan(400);
+    expect(r.skipped.every((p) => claims.isBinary(p)), 'skipped = binary, nothing else').toBe(true);
+    const beyond = claims.tracked().filter((p) => !/\.(ts|md|json|mjs|js)$/.test(p) && !claims.isBinary(p));
+    expect(beyond.length, 'tracked TEXT files the old hand list never read are now in the scan').toBeGreaterThan(0);
+  }, 20000);
+
   it('is failable: a seeded CLAIM (in a source and in a generated copy) is FOUND, and a removed guard is SEEN (seed -> RED)', () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-genclaims-`);
+    const repo = new ScratchRepo().init();
+    const root = repo.path;
     try {
-      mkdirSync(`${root}/Components/x/latest/src/js`, { recursive: true });
-      mkdirSync(`${root}/spec`, { recursive: true });
-      mkdirSync(`${root}/node_modules/y`, { recursive: true });
-      writeFileSync(`${root}/Components/x/latest/src/X.ts`, `/** writes the diagrams under ${G}puml */\n`);
-      writeFileSync(`${root}/Components/x/latest/src/js/X.js`, `// generated: see ${G}js\n`);
-      writeFileSync(`${root}/README.md`, `Output is committed under \`${G}\`.\n`);
-      writeFileSync(`${root}/spec/history.md`, `the old ${G} tree\n`); // spec/ is the owner's record: not scanned
-      writeFileSync(`${root}/node_modules/y/z.js`, `${G}\n`); // dependencies: not scanned
-      writeFileSync(`${root}/Components/x/latest/src/Clean.ts`, 'const regenerate = 1; // "regen/" is not the token\n'.replace('regen/', 'xgen_/'));
+      repo.put('Components/x/latest/src/X.ts', `/** writes the diagrams under ${G}puml */\n`);
+      repo.put('Components/x/latest/src/js/X.js', `// generated: see ${G}js\n`);
+      repo.put('README.md', `Output is committed under \`${G}\`.\n`);
+      repo.put('spec/history.md', `the old ${G} tree\n`); // spec/ is the owner's record: not scanned
+      writeFileSync(`${root}/untracked.js`, `${G}\n`); // not tracked (dependencies, scratch): not ground truth, not scanned
+      repo.put('Components/x/latest/src/Clean.ts', 'const regenerate = 1; // "regen/" is not the token\n'.replace('regen/', 'xgen_/'));
       const found = new GenClaims().init(root).found();
       expect(found).toEqual([
         `Components/x/latest/src/X.ts :: /** writes the diagrams under ${G}puml */`,
@@ -98,7 +149,29 @@ describe('spec 12 inc 6 · no text outside spec/ places output in the retired ge
       expect([...ALLOWANCE, ...found].sort()).not.toEqual(ALLOWANCE); // an ADDED claim -> RED
       expect(ALLOWANCE.slice(1)).not.toEqual(ALLOWANCE); // a REMOVED guard -> RED (the equality is exact both ways)
     } finally {
-      rmSync(root, { recursive: true, force: true });
+      repo.remove();
+    }
+  });
+
+  it('is failable BEYOND the old extension list: a claim seeded in a .sh and a .env is FOUND (the old list could not see them); a binary carrying the token is SKIPPED as binary; revert -> GREEN', () => {
+    const repo = new ScratchRepo().init();
+    try {
+      repo.put('Components/x/latest/src/X.ts', 'export class X {}\n');
+      const baseline = new GenClaims().init(repo.path).found();
+      expect(baseline).toEqual([]); // GREEN control
+      repo.put('scripts/deploy.sh', `cp -r ${G}js /srv/www\n`); // the seeds
+      repo.put('.env', `OUTPUT_DIR=${G}\n`);
+      repo.put('assets/logo.png', Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00]), Buffer.from(`${G}\n`)]));
+      const claims = new GenClaims().init(repo.path);
+      const found = claims.found();
+      expect(found).toEqual([`.env :: OUTPUT_DIR=${G}`, `scripts/deploy.sh :: cp -r ${G}js /srv/www`]); // SEEN -> the exact-allowance equality REDs
+      expect(['scripts/deploy.sh', '.env'].filter((p) => /\.(ts|md|json|mjs|js)$/.test(p))).toEqual([]); // the old hand list was blind to both
+      const r = claims.report();
+      expect(r).toEqual({ CHECKED: 3, SKIPPED: 1, TOTAL: 4, skipped: ['assets/logo.png'] }); // the named reason: binary by content
+      repo.drop('scripts/deploy.sh').drop('.env'); // revert
+      expect(new GenClaims().init(repo.path).found()).toEqual([]); // GREEN again
+    } finally {
+      repo.remove();
     }
   });
 });
