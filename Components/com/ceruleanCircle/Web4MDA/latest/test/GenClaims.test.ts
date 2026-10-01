@@ -1,7 +1,7 @@
-import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
+import { Child } from './Child.js';
 
 /**
  * spec 12 inc 6 honesty gate (oopPO, from oopTester 9224c955): NO text outside spec/ may place output in the retired
@@ -25,7 +25,7 @@ class GenClaims {
   }
   /** Ground truth: every git-tracked path outside spec/ (the owner's record). */
   tracked(): string[] {
-    return execFileSync('git', ['-C', this.root, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+    return Child.execFileSync('git', ['-C', this.root, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
       .split('\0')
       .filter((p) => p !== '' && !p.startsWith('spec/'));
   }
@@ -59,7 +59,7 @@ class ScratchRepo {
   constructor() {}
   init(): this {
     this.root = mkdtempSync(`${tmpdir()}/web4mda-genclaims-`);
-    execFileSync('git', ['-C', this.root, 'init', '-q']);
+    Child.execFileSync('git', ['-C', this.root, 'init', '-q']);
     return this;
   }
   get path(): string {
@@ -68,11 +68,11 @@ class ScratchRepo {
   put(rel: string, content: string | Buffer): this {
     mkdirSync(`${this.root}/${rel}`.replace(/\/[^/]*$/, ''), { recursive: true });
     writeFileSync(`${this.root}/${rel}`, content);
-    execFileSync('git', ['-C', this.root, 'add', '--', rel]);
+    Child.execFileSync('git', ['-C', this.root, 'add', '--', rel]);
     return this;
   }
   drop(rel: string): this {
-    execFileSync('git', ['-C', this.root, 'rm', '-q', '-f', '--', rel]);
+    Child.execFileSync('git', ['-C', this.root, 'rm', '-q', '-f', '--', rel]);
     return this;
   }
   remove(): void {
