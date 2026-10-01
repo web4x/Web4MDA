@@ -6,6 +6,8 @@ class DefaultFile extends UcpComponent implements File {
   +write(_text: string): Promise<this>
   +exists(): Promise<boolean>
   +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
   #refuse(operation: string): never
 }
 @enduml

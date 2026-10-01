@@ -1,3 +1,5 @@
+import type { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.js';
+import { SpecIteration } from './SpecIteration.class.js';
 import { ClassModel } from '../layer3/ClassModel.class.js';
 import { Component } from '../layer3/Component.interface.js';
 import { Displayable } from '../layer3/Displayable.interface.js';
@@ -62,5 +64,15 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {
     return this.model instanceof ItemModel ? this.model[field] : '';
+  }
+
+  get scenario(): ScenarioUnit {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.scenario');
+  }
+
+  initFromScenario(unit: ScenarioUnit): this {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.initFromScenario');
   }
 }

@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 80 modelled classes, 100 edges
+title Web4MDA-graph: 86 modelled classes, 106 edges
 class AttributeModel
 class BrowserFile
 class BrowserFolder
@@ -17,6 +17,8 @@ class FileServerModel
 interface Folder
 class ImportModel
 abstract class Interface
+class Ior
+class IorModel
 abstract class ItemModel
 class M1Class
 class M1Graph
@@ -65,6 +67,10 @@ interface Process
 class RadicalOopGate
 class RadicalOopGateModel
 class RelationshipModel
+class ScenarioIndex
+class ScenarioIndexModel
+class ScenarioUnit
+class ScenarioUnitModel
 class SpecIteration
 class SpecIterationModel
 class ThinglishGrammar
@@ -99,6 +105,8 @@ UcpComponent <|-- FileServer : <FileServerModel>
 ItemModel <|-- FileServerModel
 File <|-- Folder
 ItemModel <|-- ImportModel
+UcpComponent <|-- Ior : <IorModel>
+ItemModel <|-- IorModel
 TypedModel <|-- ItemModel
 UcpComponent <|-- M1Class : <ClassModel>
 UcpComponent <|-- M1Graph : <ClassModel>
@@ -161,7 +169,11 @@ Interface <|-- Process
 UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
 ItemModel <|-- RadicalOopGateModel
 ItemModel <|-- RelationshipModel
-UcpComponent <|-- SpecIteration : <SpecIterationModel>
+DefaultFolder <|-- ScenarioIndex
+FileModel <|-- ScenarioIndexModel
+UcpComponent <|-- ScenarioUnit : <ScenarioUnitModel>
+ItemModel <|-- ScenarioUnitModel
+UcpUnit <|-- SpecIteration : <SpecIterationModel>
 ItemModel <|-- SpecIterationModel
 UcpComponent <|-- ThinglishGrammar : <ThinglishGrammarModel>
 ItemModel <|-- ThinglishGrammarModel

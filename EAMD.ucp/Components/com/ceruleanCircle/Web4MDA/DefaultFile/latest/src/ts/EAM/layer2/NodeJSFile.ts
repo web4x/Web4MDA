@@ -1,3 +1,4 @@
+import { SpecIteration } from '../../../../../../latest/src/ts/EAM/layer2/SpecIteration.js';
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
@@ -84,6 +85,18 @@ export class NodeJSFile extends DefaultFile {
     const fs = await import('node:fs/promises');
     await fs.rm(this.path);
     return this;
+  }
+
+  /** A relative `ln -s` to `target` (spec/scenario.md §4). */
+  override async link(target: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('NodeJSFile.link');
+  }
+
+  /** A copy to `target` kept in sync (spec/scenario.md §4). */
+  override async copyTo(target: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('NodeJSFile.copyTo');
   }
 }
 

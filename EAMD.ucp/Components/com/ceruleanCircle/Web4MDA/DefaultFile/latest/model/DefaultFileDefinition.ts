@@ -93,6 +93,42 @@ export class DefaultFileDefinition {
           isAsync: true,
         }),
         new MethodModel().init({
+          uuid: '4cb80ae1-c2af-4e63-9618-7286c7baf25e',
+          name: 'link',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '1241b694-1c1d-45f4-88e7-bc65530b6d6c',
+              name: '_target',
+              type: "string",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "Promise<this>",
+          body: [
+            "return this.refuse('link');",
+          ],
+          isAsync: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '188e5113-c972-43f1-a868-4be452b8a3e5',
+          name: 'copyTo',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '60c25d0d-e83e-4e6d-85f7-f6bfa57d4af4',
+              name: '_target',
+              type: "string",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "Promise<this>",
+          body: [
+            "return this.refuse('copyTo');",
+          ],
+          isAsync: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: '8adaf1e1-7c2c-4d26-96cb-afb817583eae',
           name: 'refuse',
           parameters: [

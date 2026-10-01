@@ -9,5 +9,7 @@ classDiagram
     +writeAtomic(text) Promise<this>
     +exists() Promise<boolean>
     +remove() Promise<this>
+    +link(target) Promise<this>
+    +copyTo(target) Promise<this>
   }
   DefaultFile <|-- NodeJSFile

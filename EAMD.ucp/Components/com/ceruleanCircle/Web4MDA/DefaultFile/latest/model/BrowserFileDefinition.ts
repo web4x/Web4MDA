@@ -103,6 +103,44 @@ export class BrowserFileDefinition {
           isOverride: true,
           isAsync: true,
         }),
+        new MethodModel().init({
+          uuid: 'e88961bd-7485-4ec5-b403-9e7e51621200',
+          name: 'link',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '4cbb7d24-3297-4392-a1dd-28e6184fcf4b',
+              name: '_target',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('link');",
+          ],
+          isOverride: true,
+          isAsync: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '67a5955c-f77f-4d9b-8b0c-edc547be6cf2',
+          name: 'copyTo',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'd4333440-7057-489d-89b6-e8dc9f406de6',
+              name: '_target',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "return this.refuse('copyTo');",
+          ],
+          isOverride: true,
+          isAsync: true,
+          visibility: 'public',
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

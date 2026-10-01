@@ -24,6 +24,17 @@ export class UcpComponentDefinition {
       typeArguments: { UcpUnit: ['M'] },
       imports: [
         new ImportModel().init({
+          uuid: 'f26d6ebf-7520-4733-adfa-4bc97112d7a4',
+          name: 'ScenarioUnit',
+          declaredBy: 'ScenarioUnit',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
+          uuid: '26f37edf-b7a0-42db-82fd-759acf11a447',
+          name: 'SpecIteration',
+          declaredBy: 'SpecIteration',
+        }),
+        new ImportModel().init({
           uuid: '05e82636-404a-416c-8c92-7c63f676da6b',
           name: 'ClassModel',
           declaredBy: 'ClassModel',
@@ -191,6 +202,37 @@ export class UcpComponentDefinition {
             "return this.model instanceof ItemModel ? this.model[field] : '';",
           ],
           visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '34123ac5-b814-444e-afed-b096680d049b',
+          name: 'scenario',
+          parameters: [
+          ],
+          returnType: "ScenarioUnit",
+          body: [
+            "// implemented in the following spec iteration (spec/scenario.md)",
+            "return new SpecIteration().init().fail('UcpComponent.scenario');",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'b1dc0466-4277-4f81-9c91-fd9a2f274052',
+          name: 'initFromScenario',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'cad03df3-8529-48b7-b739-de8874cbcb3b',
+              name: 'unit',
+              type: "ScenarioUnit",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "this",
+          body: [
+            "// implemented in the following spec iteration (spec/scenario.md)",
+            "return new SpecIteration().init().fail('UcpComponent.initFromScenario');",
+          ],
+          visibility: 'public',
         }),
       ],
       relationships: [

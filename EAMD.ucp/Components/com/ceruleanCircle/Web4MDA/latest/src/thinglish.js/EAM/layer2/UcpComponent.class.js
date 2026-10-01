@@ -1,3 +1,4 @@
+import { SpecIteration } from './SpecIteration.class.js';
 import { ClassModel } from '../layer3/ClassModel.class.js';
 import { Component } from '../layer3/Component.interface.js';
 import { Displayable } from '../layer3/Displayable.interface.js';
@@ -62,5 +63,15 @@ export class UcpComponent extends UcpUnit {
 
   display(field) {
     return this.model instanceof ItemModel ? this.model[field] : '';
+  }
+
+  get scenario() {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.scenario');
+  }
+
+  initFromScenario(unit) {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.initFromScenario');
   }
 }

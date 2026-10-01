@@ -6,5 +6,7 @@ class BrowserFile extends DefaultFile implements Process {
   +write(text: string): Promise<this>
   +exists(): Promise<boolean>
   +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
 }
 @enduml

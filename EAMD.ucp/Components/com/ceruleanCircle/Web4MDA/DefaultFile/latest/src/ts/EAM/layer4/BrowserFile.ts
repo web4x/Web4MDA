@@ -40,6 +40,16 @@ export class BrowserFile extends DefaultFile implements Process {
     await FileServer.ask(this, 'file.remove');
     return this;
   }
+
+  /** A relative `ln -s` (spec/scenario.md §4): REFUSED in the browser — the I/O lives in NodeJSFile. */
+  override async link(_target: string): Promise<this> {
+    return this.refuse('link');
+  }
+
+  /** A synchronized copy (spec/scenario.md §4): REFUSED in the browser — the I/O lives in NodeJSFile. */
+  override async copyTo(_target: string): Promise<this> {
+    return this.refuse('copyTo');
+  }
 }
 
 BrowserFile.start();

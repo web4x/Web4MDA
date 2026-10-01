@@ -1,0 +1,21 @@
+@startuml
+' ScenarioUnit — M1 class b5129948-929b-4683-b9ea-82c16d6567b0
+class ScenarioUnit extends UcpComponent {
+  +constructor()
+  +ior: string
+  +ownerIor: string
+  +uuid: string
+  +links: string[]
+  +copies: string[]
+  +indexPath: string
+  +typePath: string
+  +toJSON(): { ior: string; model: object; ownerIor: string }
+  +save(): Promise<this>
+  +load(): Promise<this>
+  +link(path: string): Promise<this>
+  +unlink(path: string): Promise<this>
+  +copyTo(target: string): Promise<this>
+  +sync(): Promise<this>
+  +resolve(ior: string): Promise<ScenarioUnit>
+}
+@enduml

@@ -9,5 +9,7 @@ class NodeJSFile extends DefaultFile {
   +writeAtomic(text: string): Promise<this>
   +exists(): Promise<boolean>
   +remove(): Promise<this>
+  +link(target: string): Promise<this>
+  +copyTo(target: string): Promise<this>
 }
 @enduml

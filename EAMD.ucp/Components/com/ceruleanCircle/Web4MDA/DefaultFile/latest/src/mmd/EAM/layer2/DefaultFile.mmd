@@ -6,6 +6,8 @@ classDiagram
     +write(_text) Promise<this>
     +exists() Promise<boolean>
     +remove() Promise<this>
+    +link(_target) Promise<this>
+    +copyTo(_target) Promise<this>
     #refuse(operation) never
   }
   UcpComponent <|-- DefaultFile

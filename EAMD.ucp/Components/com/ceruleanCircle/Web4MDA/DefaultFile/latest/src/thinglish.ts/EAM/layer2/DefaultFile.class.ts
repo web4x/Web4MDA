@@ -32,6 +32,14 @@ export class DefaultFile extends UcpComponent<FileModel> implements File {
     return this.refuse('remove');
   }
 
+  async link(_target: string): Promise<this> {
+    return this.refuse('link');
+  }
+
+  async copyTo(_target: string): Promise<this> {
+    return this.refuse('copyTo');
+  }
+
   protected refuse(operation: string): never {
     throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);
   }

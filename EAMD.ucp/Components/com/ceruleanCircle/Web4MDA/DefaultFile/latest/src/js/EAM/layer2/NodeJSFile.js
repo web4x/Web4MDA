@@ -1,3 +1,4 @@
+import { SpecIteration } from '../../../../../../latest/src/js/EAM/layer2/SpecIteration.js';
 import { DefaultFile } from './DefaultFile.js';
 import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
 
@@ -71,6 +72,16 @@ export class NodeJSFile extends DefaultFile {
     const fs = await import('node:fs/promises');
     await fs.rm(this.path);
     return this;
+  }
+
+  async link(target) {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('NodeJSFile.link');
+  }
+
+  async copyTo(target) {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('NodeJSFile.copyTo');
   }
 }
 

@@ -114,7 +114,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     // (+ the protected refusal/kind members it needs) — no model boilerplate (init/defaultModel/build/toJSON) ever
     const catalog = new M1Catalog().init();
     const contract: Record<string, string[]> = {
-      'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'refuse'],
+      'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'link', 'copyTo', 'refuse'], // spec 13 §4 adds link/copyTo to the contract (oopTester ruling 2026-10-01)
       'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts': ['exists', 'remove', 'create', 'list', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'],
     };
     for (const f of leaves) {

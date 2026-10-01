@@ -34,6 +34,14 @@ export class BrowserFile extends DefaultFile implements Process {
     await FileServer.ask(this, 'file.remove');
     return this;
   }
+
+  override async link(_target: string): Promise<this> {
+    return this.refuse('link');
+  }
+
+  override async copyTo(_target: string): Promise<this> {
+    return this.refuse('copyTo');
+  }
 }
 
 BrowserFile.start();

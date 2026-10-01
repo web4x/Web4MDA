@@ -1,0 +1,17 @@
+@startuml
+' ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
+class ScenarioIndex extends DefaultFolder {
+  +constructor()
+  +pathOf(uuid: string): string
+  +put(unit: ScenarioUnit): Promise<this>
+  +get(uuid: string): Promise<ScenarioUnit>
+  +has(uuid: string): Promise<boolean>
+  +remove(uuid: string): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +link(unit: ScenarioUnit, path: string): Promise<this>
+  +unlink(path: string): Promise<this>
+  +copy(unit: ScenarioUnit, target: string): Promise<this>
+  +sync(unit: ScenarioUnit): Promise<this>
+  +unitFor(file: DefaultFile): Promise<ScenarioUnit>
+}
+@enduml

@@ -34,6 +34,14 @@ export class BrowserFile extends DefaultFile {
     await FileServer.ask(this, 'file.remove');
     return this;
   }
+
+  async link(_target) {
+    return this.refuse('link');
+  }
+
+  async copyTo(_target) {
+    return this.refuse('copyTo');
+  }
 }
 
 BrowserFile.start();

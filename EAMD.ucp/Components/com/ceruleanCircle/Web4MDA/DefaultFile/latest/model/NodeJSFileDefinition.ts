@@ -22,6 +22,11 @@ export class NodeJSFileDefinition {
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
         new ImportModel().init({
+          uuid: 'efae66ed-d736-47e5-9ee4-664ef11e1d39',
+          name: 'SpecIteration',
+          declaredBy: 'SpecIteration',
+        }),
+        new ImportModel().init({
           uuid: '3918b3b2-061c-4f2e-9a0a-fc02ebbcb2e7',
           name: 'DefaultFile',
           declaredBy: 'DefaultFile',
@@ -180,6 +185,46 @@ export class NodeJSFileDefinition {
           visibility: 'public',
           isOverride: true,
           isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '8f51c669-6192-4b70-b7da-1ef0a5700c36',
+          name: 'link',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8f62b255-d6a4-41a9-aa3b-c55b34254847',
+              name: 'target',
+              type: "string",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "Promise<this>",
+          body: [
+            "// implemented in the following spec iteration (spec/scenario.md)",
+            "return new SpecIteration().init().fail('NodeJSFile.link');",
+          ],
+          isAsync: true,
+          isOverride: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '6c6b52aa-d067-4874-bddd-c89e83248477',
+          name: 'copyTo',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '721741fe-8e5f-4a10-8123-07378b3892f1',
+              name: 'target',
+              type: "string",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "Promise<this>",
+          body: [
+            "// implemented in the following spec iteration (spec/scenario.md)",
+            "return new SpecIteration().init().fail('NodeJSFile.copyTo');",
+          ],
+          isAsync: true,
+          isOverride: true,
+          visibility: 'public',
         }),
       ],
       relationships: [

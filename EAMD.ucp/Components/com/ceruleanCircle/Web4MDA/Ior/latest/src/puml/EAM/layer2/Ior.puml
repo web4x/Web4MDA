@@ -1,0 +1,8 @@
+@startuml
+' Ior — M1 class e16c2ca7-5be0-48f3-b72c-a9b2d5507db6
+class Ior extends UcpComponent {
+  +constructor()
+  +toString(): string
+  +{static} parse(text: string): Ior
+}
+@enduml

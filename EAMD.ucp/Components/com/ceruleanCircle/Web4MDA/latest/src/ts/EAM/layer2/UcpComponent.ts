@@ -1,3 +1,5 @@
+import type { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
+import { SpecIteration } from './SpecIteration.js';
 import { ClassModel } from '../layer3/ClassModel.js';
 import { Component } from '../layer3/Component.js';
 import { Displayable } from '../layer3/Displayable.js';
@@ -84,5 +86,17 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
 
   private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {
     return this.model instanceof ItemModel ? this.model[field] : '';
+  }
+
+  /** This component AS a ScenarioUnit (spec/scenario.md §4). */
+  get scenario(): ScenarioUnit {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.scenario');
+  }
+
+  /** Rebuild this component FROM a ScenarioUnit (spec/scenario.md §4). */
+  initFromScenario(unit: ScenarioUnit): this {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.initFromScenario');
   }
 }

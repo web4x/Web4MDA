@@ -6,6 +6,8 @@ classDiagram
     +write(text) Promise<this>
     +exists() Promise<boolean>
     +remove() Promise<this>
+    +link(_target) Promise<this>
+    +copyTo(_target) Promise<this>
   }
   DefaultFile <|-- BrowserFile
   Process <|.. BrowserFile

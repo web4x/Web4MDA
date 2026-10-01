@@ -1,7 +1,7 @@
 import { ThinglishParserModel } from '../layer3/ThinglishParserModel.js';
 import { ClassModel } from '../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { M2ES2020Class } from '../../../../../../MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
-import { SpecIteration } from '../../../../../../SpecIteration/latest/src/ts/EAM/layer2/SpecIteration.js';
+import { SpecIteration } from '../../../../../../latest/src/ts/EAM/layer2/SpecIteration.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 
 /**

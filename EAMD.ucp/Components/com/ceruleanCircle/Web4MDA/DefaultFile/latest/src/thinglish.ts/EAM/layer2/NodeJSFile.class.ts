@@ -1,3 +1,4 @@
+import { SpecIteration } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/SpecIteration.class.js';
 import { DefaultFile } from './DefaultFile.class.js';
 import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
@@ -72,6 +73,16 @@ export class NodeJSFile extends DefaultFile {
     const fs = await import('node:fs/promises');
     await fs.rm(this.path);
     return this;
+  }
+
+  override async link(target: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('NodeJSFile.link');
+  }
+
+  override async copyTo(target: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('NodeJSFile.copyTo');
   }
 }
 

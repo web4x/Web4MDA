@@ -1,0 +1,17 @@
+classDiagram
+  %% ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
+  class ScenarioIndex {
+    +constructor()
+    +pathOf(uuid) string
+    +put(unit) Promise<this>
+    +get(uuid) Promise<ScenarioUnit>
+    +has(uuid) Promise<boolean>
+    +remove(uuid) Promise<this>
+    +list() Promise<Array<DefaultFile | DefaultFolder>>
+    +link(unit, path) Promise<this>
+    +unlink(path) Promise<this>
+    +copy(unit, target) Promise<this>
+    +sync(unit) Promise<this>
+    +unitFor(file) Promise<ScenarioUnit>
+  }
+  DefaultFolder <|-- ScenarioIndex

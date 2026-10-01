@@ -32,6 +32,14 @@ export class DefaultFile extends UcpComponent {
     return this.refuse('remove');
   }
 
+  async link(_target) {
+    return this.refuse('link');
+  }
+
+  async copyTo(_target) {
+    return this.refuse('copyTo');
+  }
+
   refuse(operation) {
     throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);
   }

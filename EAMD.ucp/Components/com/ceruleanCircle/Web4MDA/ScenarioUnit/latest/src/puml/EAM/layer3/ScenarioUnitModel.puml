@@ -1,0 +1,9 @@
+@startuml
+' ScenarioUnitModel — M1 class 7606ea0a-5c78-4845-9429-de73e531cd1c
+class ScenarioUnitModel extends ItemModel {
+  +ior = ''
+  +ownerIor = ''
+  +model: { uuid?: string; name?: string; links: string[]; copies: string[]; [key: string]: unknown } = { links: [], copies: [] }
+  +constructor()
+}
+@enduml
