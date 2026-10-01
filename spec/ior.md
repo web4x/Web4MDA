@@ -44,6 +44,7 @@ A version **tag never contains `.`** in the string form: the `.` separates names
 - `ior:component://test.wo-da.de:443/com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.v0-1-0`
 - `ior:instance://prod.wo-da.de:1234/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10`
 - `ior:instance://localhost:8080/0f1e2d3c-4b5a-4968-8776-655443322110`
+- local `Link` (relative path DERIVED from its folder and name, never stored): "Scenario/type/com.ceruleanCircle.Web4MDA.ScenarioUnit.latest/first-unit.scenario.json" (quoted, not backticked: an example path, not a repo citation — ARM5 resolves backticked citations)
 
 ## Increments (oopPO ranks; oopExpert builds; oopTester gates; Tron rules DONE)
 
