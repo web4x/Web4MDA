@@ -1,4 +1,4 @@
-import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
+import { DefaultFile } from '../layer2/DefaultFile.js';
 import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
 import { FileServer } from '../../../../../../FileServer/latest/src/js/EAM/layer2/FileServer.js';
 import { Interface } from '../../../../../../latest/src/js/EAM/layer2/Interface.js';

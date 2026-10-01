@@ -123,6 +123,15 @@ export class BrowserFileDefinition {
           multiplicity: '1',
           redefines: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'bb39293a-94f3-4603-942c-a8b87d670749',
+          name: '',
+          kind: 'containedBy',
+          source: 'BrowserFile',
+          target: 'DefaultFile',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }

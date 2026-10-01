@@ -67,7 +67,10 @@ describe('File/Folder migration M1 · MA1-MA4 (oopTester, plan 2026-10-01)', () 
     }
     for (const owner of new Set(Object.values(OWNER))) {
       const units = classes.filter((k) => containedBy(k.name).some((r) => r.target === owner)).map((k) => k.name).sort();
-      expect(units, `unit set of ${owner}`).toEqual(MOVED.filter((m) => OWNER[m] === owner).sort());
+      // M1's units are ALL there; anything else must be a LATER increment's planned unit of THIS owner (plan 2026-10-01 Target table) — a stray unit stays RED
+      const later: Record<string, string[]> = { DefaultFile: ['BrowserFile'], DefaultFolder: ['BrowserFolder', 'FileServer', 'FileServerModel'] };
+      expect(units.filter((u) => !MOVED.includes(u) && !(later[owner] ?? []).includes(u)), `unit set of ${owner}: no unit outside the plan`).toEqual([]);
+      for (const m of MOVED.filter((x) => OWNER[x] === owner)) expect(units, `unit set of ${owner} holds ${m}`).toContain(m);
     }
   });
 

@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, 
 import { request } from 'node:http';
 import { tmpdir } from 'node:os';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BrowserFile } from '../../../BrowserFile/latest/src/ts/EAM/layer4/BrowserFile.js';
+import { BrowserFile } from '../../../DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.js';
 import { BrowserFolder } from '../../../BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
 import { FileServer } from '../src/ts/EAM/layer2/FileServer.js';
 import { NodeJSFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';

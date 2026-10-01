@@ -1,4 +1,4 @@
-import { BrowserFile } from '../../../../../../BrowserFile/latest/src/js/EAM/layer4/BrowserFile.js';
+import { BrowserFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js';
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
 import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';

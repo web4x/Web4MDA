@@ -1,4 +1,4 @@
-import { BrowserFile } from '../../../../../../BrowserFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js';
+import { BrowserFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js';
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';

@@ -1,4 +1,4 @@
-import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js';
+import { DefaultFile } from '../layer2/DefaultFile.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
 import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js';
 import { Interface } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Interface.class.js';
