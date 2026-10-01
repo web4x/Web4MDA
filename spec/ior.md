@@ -20,7 +20,7 @@ Approved in plan mode **as-is** — so the plan's recommended defaults are the r
 
    | Class | CORBA concept | Holds |
    |---|---|---|
-   | `Ior` | IOR | `typeId: RepositoryId` (1), `profiles: TaggedProfile` (collection **1..n**) |
+   | `Ior` | IOR | `typeId: RepositoryId` (~~1~~ **0..1 in I1–I2** — the current instance form carries no type; **1 from I3**, rule 4), `profiles: TaggedProfile` (collection **1..n**) |
    | `RepositoryId` | type_id | `namespace: Namespace` (an instance of the existing component), `name`, `version: Version` (an instance) → renders `ns.Name.version` |
    | `TaggedProfile` (abstract) | TaggedProfile `{tag, data}` | `tag`; `components: TaggedComponent` (0..n) |
    | `InternetProfile` extends `TaggedProfile` | TAG_INTERNET_IOP | `host`, `port`, `objectKey: ObjectKey` |
@@ -45,8 +45,9 @@ Approved in plan mode **as-is** — so the plan's recommended defaults are the r
 ## Acceptance criteria (each failable: seed → RED by its named guard → revert → GREEN)
 
 - **IOR1 typed:** `IorModel` has no string attribute for host / port / namespace / version — derived from the **catalog ClassModels**, never a source grep; seed a string `namespace` attribute → RED.
-- **IOR2 round-trip both ways:** `parse(i.toString())` deep-equals `i`, and `parse(s).toString() === s` for **every IOR string in the repo's scenario JSON and spec examples** — a derived scan reporting CHECKED / SKIPPED / TOTAL with SKIPPED == 0.
-- **IOR3 backward compatible:** every existing SC4 string round-trips byte-identical; `npm start` zero diff.
+- **IOR2 round-trip both ways:** `parse(i.toString())` deep-equals `i`, and `parse(s).toString() === s` for **every IOR string in the repo's scenario JSON and spec examples that is in the CANONICAL form of the current increment** — a derived scan reporting CHECKED / SKIPPED / TOTAL with SKIPPED == 0.
+- **IOR3 backward compatible:** ~~every existing SC4 string round-trips byte-identical~~ every SC4 **component** string round-trips byte-identical in every increment, and every SC4 **instance** string does so **until I3**; `npm start` zero diff.
+- **IOR3b one-way instance migration (I3, rule 4):** the legacy untyped instance form `ior:instance://h:p/<uuid>` is accepted by `parse` and re-emitted TYPED — `parse(old).toString()` equals the typed form — asserted as its own arm, so IOR2/IOR3 never have to tolerate a non-identical round-trip. *(Amended 2026-10-01 by oopPO before I1 dispatch: the original IOR2/IOR3 contradicted rule 4 for instance strings.)*
 - **IOR4 the typed parts are the real classes:** `RepositoryId.namespace` is EXACTLY a `Namespace` and `.version` EXACTLY a `Version` — exact class, because `Version extends Namespace` makes `instanceof` vacuous.
 - **IOR5 parse rejects malformed text** (missing port, missing version, empty host, unknown scheme) with a named error, and writes nothing to disk.
 - **IOR6 no bare IOR string in code (I2):** no catalogued ClassModel holds an IOR as a string attribute — IOR-valued members are relationship ends to `Ior`; seed `ownerIor = ''` back → RED.
