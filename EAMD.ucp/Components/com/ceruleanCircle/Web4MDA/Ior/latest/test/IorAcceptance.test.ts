@@ -9,9 +9,18 @@ import { ObjectKey } from '../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey
 import { InternetProfile } from '../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { Namespace } from '../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
 import { Version } from '../../../Version/latest/src/ts/EAM/layer2/Version.js';
+import { Link } from '../../../Link/latest/src/ts/EAM/layer2/Link.js';
+import { ScenarioUnit } from '../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 
-/** The canonical I1 form (spec 14 I1 = spec 13 SC4): component AND instance strings, untyped instance until I3. */
-const CANONICAL = /^ior:(component:\/\/([\w.-]+):(\d+)\/([\w.]+)\.([\w-]+)|instance:\/\/([\w.-]+):(\d+)\/([0-9a-f-]{36}))$/;
+/**
+ * The canonical form (spec 14 I1 = spec 13 SC4): component AND instance strings, untyped instance until I3. Port per the
+ * I2 rule: decimal 1-65535, NO leading zeros (`:01234` is malformed) — the digits here, the 65535 bound in `canonical`.
+ */
+const CANONICAL = /^ior:(component:\/\/([\w.-]+):([1-9]\d{0,4})\/([\w.]+)\.([\w-]+)|instance:\/\/([\w.-]+):([1-9]\d{0,4})\/([0-9a-f-]{36}))$/;
+const inPortRange = (text: string): boolean => {
+  const g = CANONICAL.exec(text) ?? [];
+  return Number(g[3] ?? g[7] ?? 0) <= 65535;
+};
 
 /**
  * Every IOR string of the repo's scenario JSON and spec examples — DERIVED, never a hand list: the tracked *.json and
@@ -20,6 +29,7 @@ const CANONICAL = /^ior:(component:\/\/([\w.-]+):(\d+)\/([\w.]+)\.([\w-]+)|insta
  */
 class RepoIorStrings {
   private found: Array<{ file: string; text: string }> = [];
+  private files: string[] = [];
   constructor() {}
   init(): this {
     const files = String(Child.execFileSync('git', ['ls-files', '*.json', '*.md'], { encoding: 'utf8' })).split('\n').filter((f) => f !== '');
@@ -27,15 +37,32 @@ class RepoIorStrings {
       const body = readFileSync(file, 'utf8').replace(/~~[\s\S]*?~~/g, '');
       for (const m of body.matchAll(/ior:(?:component|instance):\/\/[^\s`"'()<>|*,\]]+/g)) this.found.push({ file, text: m[0].replace(/[.,;:]+$/, '') });
     }
+    this.files = files;
     return this;
   }
   get canonical(): Array<{ file: string; text: string }> {
-    return this.found.filter((s) => CANONICAL.test(s.text));
+    return this.found.filter((s) => CANONICAL.test(s.text) && inPortRange(s.text));
+  }
+  /**
+   * Local scenario-unit link paths in the specs: every relative `….scenario.json` token, backticked OR JSON-quoted, kept only
+   * when CONCRETE (no `…`, no `<placeholder>`) — the local Link variant. Measured at dfdde9c: 0 concrete (the specs show
+   * only `Scenario/type/…/<speakable>.scenario.json`), so FIXTURE_LOCAL is added explicitly and the gap is reported.
+   */
+  get localLinks(): string[] {
+    const out = new Set<string>();
+    for (const file of this.files) {
+      const body = readFileSync(file, 'utf8').replace(/~~[\s\S]*?~~/g, '');
+      for (const m of body.matchAll(/[`"]([^`"\s]+\.scenario\.json)[`"]/g)) out.add(m[1] ?? '');
+    }
+    return [...out].filter((x) => x !== '' && !x.startsWith('/') && !x.includes('…') && !x.includes('<'));
   }
   get jsonFiles(): number {
     return new Set(this.found.filter((s) => s.file.endsWith('.json')).map((s) => s.file)).size;
   }
 }
+
+/** The one local link the specs do not yet provide concretely — explicit, labeled, the same path ScenarioUnit.test.ts uses. */
+const FIXTURE_LOCAL = 'Scenario/type/x/name.scenario.json';
 
 /** An Ior built from its TYPED parts out of the canonical regex groups — independent of Ior.parse(). */
 class TypedIor {
@@ -99,7 +126,7 @@ function structure(ior: Ior): unknown {
   return JSON.parse(JSON.stringify(Reflect.get(ior, 'model')), (k, v: unknown) => (k === 'uuid' ? undefined : v));
 }
 
-describe('Ior — spec 14 I1 acceptance (IOR1-IOR5) — oopTester gate', () => {
+describe('Ior — spec 14 I1+I2 acceptance (IOR1-IOR6, port rule, Link) — oopTester gate', () => {
   const strings = new RepoIorStrings().init();
 
   it('IOR1 typed: the catalog IorModel holds NO attribute for host / port / namespace / version — they are relationship ends to the typed parts', () => {
@@ -151,6 +178,9 @@ describe('Ior — spec 14 I1 acceptance (IOR1-IOR5) — oopTester gate', () => {
       ['ior:component://h:1/B', 'missing version'],
       ['ior:component://:1/a.B.latest', 'empty host'],
       ['ior:corba://h:1/a.B.latest', 'unknown scheme'],
+      ['ior:component://h:01234/a.B.latest', 'leading zeros'], // spec 14 I2 port rule
+      ['ior:component://h:65536/a.B.latest', '1-65535'],
+      ['ior:instance://h:0/276e4981-4415-4e31-af3f-c19217322725', '1-65535'],
     ];
     const errors: Array<Error | undefined> = [];
     const writes = new DiskWrites().init().during(() => {
@@ -169,5 +199,58 @@ describe('Ior — spec 14 I1 acceptance (IOR1-IOR5) — oopTester gate', () => {
       expect(errors[n]?.message, `IOR5: ${text} error does not name '${defect}'`).toContain(defect);
     });
     expect(writes, 'IOR5: parse of malformed text called a disk-writing node:fs API').toEqual([]);
+  });
+  it('IOR6 no bare IOR string in code (I2): NO catalogued ClassModel has an attribute named like an IOR, and ScenarioUnit ior / ownerIor / links / copies are relationship ends to Ior / Link', () => {
+    const catalog = new M1Catalog().init();
+    const named = catalog.classes().flatMap((c) => c.attributes.filter((a) => /ior/i.test(a.name)).map((a) => `${c.name}.${a.name}`));
+    expect(named, 'IOR6: a catalogued ClassModel holds an IOR-valued member as an attribute').toEqual([]);
+    const unit = catalog.classes().find((c) => c.name === 'ScenarioUnitModel');
+    expect(unit, 'IOR6: no ScenarioUnitModel in the catalog').toBeDefined();
+    const ends = Object.fromEntries((unit?.relationships ?? []).map((r) => [r.name, r.target]));
+    expect([ends['ior'], ends['ownerIor'], ends['links'], ends['copies']], 'IOR6: ScenarioUnit ior/ownerIor/links/copies are not ends to Ior/Link').toEqual(['Ior', 'Ior', 'Link', 'Ior']);
+  });
+
+  it('IOR6 at RUNTIME + JSON unchanged: a ScenarioUnit read from scenario JSON (built from the derived canonical + local strings) holds NO raw ior: string anywhere in its model, and toJSON() is byte-identical', () => {
+    const component = strings.canonical.find((s) => s.text.startsWith('ior:component://'))?.text ?? '';
+    const instance = strings.canonical.find((s) => s.text.startsWith('ior:instance://'))?.text ?? '';
+    const local = strings.localLinks[0] ?? FIXTURE_LOCAL;
+    expect([component !== '', instance !== '', local !== ''], 'IOR6: the derived scan holds no component / instance / local-link example').toEqual([true, true, true]);
+    const json = { ior: component, model: { uuid: '276e4981-4415-4e31-af3f-c19217322725', name: 'name', links: [local, instance], copies: [instance] }, ownerIor: instance };
+    const unit = ScenarioUnit.from(json);
+    const raw: string[] = [];
+    const walk = (v: unknown, path: string, seen: Set<unknown>): void => {
+      if (typeof v === 'string') {
+        if (v.startsWith('ior:')) raw.push(path);
+        return;
+      }
+      if (v === null || typeof v !== 'object' || seen.has(v)) return;
+      seen.add(v);
+      for (const [k, x] of Object.entries(v as object)) walk(x, `${path}.${k}`, seen);
+    };
+    walk(Reflect.get(unit, 'model'), 'model', new Set());
+    expect(raw, 'IOR6: a raw ior: STRING is held in the unit after from(json)').toEqual([]);
+    expect(JSON.stringify(unit.toJSON()), 'IOR6 / I2: from(json).toJSON() is not byte-identical to the scenario JSON').toBe(JSON.stringify(json));
+  });
+
+  it('Link (I2): BOTH variants round-trip byte-identical over the derived strings — remote = every canonical IOR, local = every spec .scenario.json path — and each is exactly one variant', () => {
+    const remote = [...new Set(strings.canonical.map((s) => s.text))];
+    const local = [...new Set([...strings.localLinks, FIXTURE_LOCAL])];
+    expect([remote.length > 0, local.length > 0], 'Link: no remote or no local example derived').toEqual([true, true]);
+    for (const text of remote) {
+      const link = Link.parse(text);
+      expect([link.toString(), link.ior instanceof Ior, link.folder], `Link remote ${text}`).toEqual([text, true, undefined]);
+    }
+    for (const text of local) {
+      const link = Link.parse(text);
+      expect([link.toString(), link.ior, link.relativePath], `Link local ${text}`).toEqual([text, undefined, text]);
+    }
+  });
+
+  it('Link (I2, eamd-ucp AC2): a local link\'s path is DERIVED from its folder and name, never stored — renaming the folder changes it, observed BEFORE and AFTER', () => {
+    const link = Link.parse('Scenario/type/x/name.scenario.json');
+    const before = link.relativePath;
+    expect(before).toBe('Scenario/type/x/name.scenario.json');
+    Reflect.set(Reflect.get(link.folder ?? {}, 'model') as object, 'name', 'y');
+    expect(link.relativePath, 'Link: relativePath did not follow its folder (a stored / memoized path)').toBe('Scenario/type/y/name.scenario.json');
   });
 });
