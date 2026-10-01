@@ -1,0 +1,6 @@
+@startuml
+' SpecIterationModel — M1 class 9a7247bc-b9b0-425b-b98e-424a03af3356
+class SpecIterationModel extends ItemModel {
+  +constructor()
+}
+@enduml

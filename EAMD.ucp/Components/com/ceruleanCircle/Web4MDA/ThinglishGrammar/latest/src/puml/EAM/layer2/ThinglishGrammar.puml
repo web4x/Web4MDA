@@ -1,0 +1,7 @@
+@startuml
+' ThinglishGrammar — M1 class f1818ced-0a11-4688-926d-34dd6456dd91
+class ThinglishGrammar extends UcpComponent {
+  +constructor()
+  +ebnf: string
+}
+@enduml

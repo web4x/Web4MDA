@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 74 modelled classes, 94 edges
+title Web4MDA-graph: 80 modelled classes, 100 edges
 class AttributeModel
 class BrowserFile
 class BrowserFolder
@@ -65,6 +65,12 @@ interface Process
 class RadicalOopGate
 class RadicalOopGateModel
 class RelationshipModel
+class SpecIteration
+class SpecIterationModel
+class ThinglishGrammar
+class ThinglishGrammarModel
+class ThinglishParser
+class ThinglishParserModel
 interface Tree<C>
 class TypeAliasModel
 abstract class TypedModel
@@ -155,6 +161,12 @@ Interface <|-- Process
 UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
 ItemModel <|-- RadicalOopGateModel
 ItemModel <|-- RelationshipModel
+UcpComponent <|-- SpecIteration : <SpecIterationModel>
+ItemModel <|-- SpecIterationModel
+UcpComponent <|-- ThinglishGrammar : <ThinglishGrammarModel>
+ItemModel <|-- ThinglishGrammarModel
+UcpComponent <|-- ThinglishParser : <ThinglishParserModel>
+ItemModel <|-- ThinglishParserModel
 Interface <|-- Tree
 ItemModel <|-- TypeAliasModel
 Model <|-- TypedModel
