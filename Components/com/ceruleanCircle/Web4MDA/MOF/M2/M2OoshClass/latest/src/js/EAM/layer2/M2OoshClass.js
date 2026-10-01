@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
-import { NodeJSFile } from '../../../../../../../../NodeJSFile/latest/src/js/EAM/layer2/NodeJSFile.js';
+import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { Defaults } from '../../../../../../../../latest/src/js/EAM/layer2/Defaults.js';
 import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';

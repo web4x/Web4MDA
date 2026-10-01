@@ -59,9 +59,27 @@ class LayoutOracle {
     if (this.implementsOf(n).includes(Process)) return 'layer4'; // oopPO ruling a935551: implements Process = layer 4
     return 'layer2';
   }
+  /**
+   * Where a class's HELD source physically lives: the component directory above `latest/src/ts` ('Web4MDA' for the
+   * Package). Evidence INDEPENDENT of the model's containedBy relationship, which M1Layout reads (plan 2026-10-01 MA3).
+   */
+  private homes: Map<string, string> = new Map();
+  private home(n: string): string {
+    const known = this.homes.get(n);
+    if (known !== undefined) return known;
+    const home = /\/([^/]+)\/latest\/src\/ts\//.exec(new Source().init().of(n))?.[1] ?? 'Web4MDA'; // one tree walk per class, remembered
+    this.homes.set(n, home);
+    return home;
+  }
+  /** A UNIT: a UcpComponent descendant held in ANOTHER component's src — it lives in that component, it is not one. */
+  private unitHome(n: string): string {
+    const home = this.home(n);
+    return home !== n && home !== 'Web4MDA' && this.is(n, UcpComponent as unknown as Ctor) ? home : '';
+  }
   owner(n: string): string {
     if (n === 'Web4MDA') return 'Web4MDA';
-    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.declared.get(k)?.isAbstract !== true && this.is(k, UcpComponent as unknown as Ctor));
+    if (this.unitHome(n) !== '') return this.unitHome(n);
+    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.declared.get(k)?.isAbstract !== true && this.is(k, UcpComponent as unknown as Ctor) && this.unitHome(k) === '');
     if (components.includes(n)) return n;
     const binders = components.filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];

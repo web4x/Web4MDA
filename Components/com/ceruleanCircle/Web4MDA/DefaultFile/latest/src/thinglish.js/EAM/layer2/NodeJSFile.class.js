@@ -1,5 +1,5 @@
-import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
-import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
+import { DefaultFile } from './DefaultFile.class.js';
+import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
 
 export class NodeJSFile extends DefaultFile {
   constructor() {

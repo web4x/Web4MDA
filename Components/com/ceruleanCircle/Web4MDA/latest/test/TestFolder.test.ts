@@ -8,7 +8,7 @@ const SRC = 'export function helperFreeFunction(x: number): number {\n  return x
 const PROBE = 'export function helperFreeFunction(x: number): number {\n  return x * 2;\n}\n\nexport class Helper {\n  constructor(public a: number) {}\n\n  static start(): void {}\n}\n\nHelper.start();\n';
 const IMPORTER = "import { describe, expect, it } from 'vitest';\nimport { Helper } from './Helper.js';\n\ndescribe('importer', () => {\n  it('uses Helper', () => {\n    expect(new Helper(1).a).toBe(1);\n  });\n});\n";
 const W = 'Components/com/ceruleanCircle/Web4MDA';
-const T = `${W}/NodeJSFile/latest/test`;
+const T = `${W}/DefaultFile/latest/test`;
 
 describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage)', () => {
   it('GREEN on the real tree: the machinery present EQUALS the declared set, byte-exact — nothing undeclared, missing or drifted; printed', () => {

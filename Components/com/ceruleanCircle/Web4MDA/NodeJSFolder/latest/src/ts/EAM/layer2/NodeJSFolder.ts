@@ -1,7 +1,7 @@
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
-import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
 
 /**
  * NodeJSFolder — the folder-unit contract (DefaultFolder) over Node's `fs/promises` (spec/component-model.md rule 2,

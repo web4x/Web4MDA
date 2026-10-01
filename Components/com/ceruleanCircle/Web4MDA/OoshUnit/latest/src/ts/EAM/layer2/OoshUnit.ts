@@ -1,6 +1,6 @@
 import type { Init } from '../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { Model } from '../../../../../../latest/src/ts/EAM/layer3/Model.js';
-import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
 import { OoshUnitModel } from '../layer3/OoshUnitModel.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 

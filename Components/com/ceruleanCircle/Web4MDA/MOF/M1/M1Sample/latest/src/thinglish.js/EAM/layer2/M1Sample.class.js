@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
-import { NodeJSFile } from '../../../../../../../../NodeJSFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
 import { NodeJSFolder } from '../../../../../../../../NodeJSFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
 import { File } from '../../../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer3/File.interface.js';
 import { Folder } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/Folder.interface.js';

@@ -135,7 +135,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   /** The containment ENDS of a class — the relationships that are members (parent, children); hierarchy relationships are not. */
   protected ends(c: ClassModel): RelationshipModel[] {
-    return c.relationships.filter((r) => r.kind === 'contains' || r.kind === 'containedBy');
+    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy') && r.name !== '');
   }
 
   /** The ends rendered as MEMBERS: an end the class implements through its OWN accessor (a leaf's `get children()`) is that accessor. */

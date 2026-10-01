@@ -1,5 +1,5 @@
 import { Model } from '../../../../../../latest/src/js/EAM/layer3/Model.js';
-import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/js/EAM/layer2/NodeJSFile.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
 import { OoshUnitModel } from '../layer3/OoshUnitModel.js';
 import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
 

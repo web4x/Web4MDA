@@ -1,5 +1,5 @@
 import { NodeShellModel } from '../layer3/NodeShellModel.js';
-import { NodeJSFile } from '../../../../../NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
 import { UcpUnit } from './UcpUnit.js';
 
 /**

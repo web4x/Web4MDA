@@ -1,5 +1,5 @@
 import { NodeShellModel } from '../layer3/NodeShellModel.class.js';
-import { NodeJSFile } from '../../../../../NodeJSFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFile } from '../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
 import { UcpUnit } from './UcpUnit.class.js';
 
 export class NodeShell extends UcpUnit<NodeShellModel> {

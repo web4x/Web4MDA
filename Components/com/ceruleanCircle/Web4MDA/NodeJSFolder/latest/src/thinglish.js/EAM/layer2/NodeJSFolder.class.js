@@ -1,7 +1,7 @@
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
-import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
 
 export class NodeJSFolder extends DefaultFolder {
   constructor() {

@@ -1,6 +1,6 @@
 import type { Init } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
 import { Model } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
-import { NodeJSFile } from '../../../../../../NodeJSFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
 import { OoshUnitModel } from '../layer3/OoshUnitModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 

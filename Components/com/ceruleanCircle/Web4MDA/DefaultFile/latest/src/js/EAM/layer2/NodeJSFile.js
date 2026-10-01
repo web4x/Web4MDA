@@ -1,21 +1,20 @@
-import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
-import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
-import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
+import { DefaultFile } from './DefaultFile.js';
+import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
 
 export class NodeJSFile extends DefaultFile {
   constructor() {
     super();
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+  static get typeArguments() {
     return { UcpComponent: [FileModel] };
   }
 
-  static isMissing(error: unknown): boolean {
+  static isMissing(error) {
     return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';
   }
 
-  static async whereIs(unit: DefaultFile | DefaultFolder): Promise<string> {
+  static async whereIs(unit) {
     const fs = await import('node:fs/promises');
     try {
       return await fs.realpath(unit.path);
@@ -31,18 +30,18 @@ export class NodeJSFile extends DefaultFile {
     throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);
   }
 
-  override async read(): Promise<string> {
+  async read() {
     const fs = await import('node:fs/promises');
     return fs.readFile(this.path, 'utf8');
   }
 
-  override async write(text: string): Promise<this> {
+  async write(text) {
     const fs = await import('node:fs/promises');
     await fs.writeFile(this.path, text);
     return this;
   }
 
-  async writeAtomic(text: string): Promise<this> {
+  async writeAtomic(text) {
     const fs = await import('node:fs/promises');
     const temp = `${this.path}.${crypto.randomUUID()}.tmp`;
     await fs.writeFile(temp, text);
@@ -57,7 +56,7 @@ export class NodeJSFile extends DefaultFile {
     return this;
   }
 
-  override async exists(): Promise<boolean> {
+  async exists() {
     const fs = await import('node:fs/promises');
     try {
       await fs.access(this.path);
@@ -68,7 +67,7 @@ export class NodeJSFile extends DefaultFile {
     }
   }
 
-  override async remove(): Promise<this> {
+  async remove() {
     const fs = await import('node:fs/promises');
     await fs.rm(this.path);
     return this;

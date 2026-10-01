@@ -74,6 +74,8 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   ownerOf(c: ClassModel): string {
     if (c.name === this.packageName) return this.packageName;
+    const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+    if (unit !== undefined) return unit.target;
     if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
@@ -159,7 +161,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   private isComponent(name: string): boolean {
-    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent');
+    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
   }
 
   private parentOf(name: string): UcpComponent {

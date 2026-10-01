@@ -1,6 +1,6 @@
 import { Mof } from "../../../../../../../../latest/src/thinglish.js/EAM/layer2/Mof.class.js";
 import { Model } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/Model.class.js";
-import { NodeJSFile } from "../../../../../../../../NodeJSFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js";
+import { NodeJSFile } from "../../../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js";
 import { NodeJSFolder } from "../../../../../../../../NodeJSFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js";
 import { DefaultFolder } from "../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js";
 import { AttributeModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js";
