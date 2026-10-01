@@ -2,7 +2,9 @@
 
 **Status: ✅ APPROVED by Tron in plan mode, 2026-10-01** (proposed by oopPO, revised on Tron's own table feedback — column "TRON Feedback" below). Increments land in order M1 → M2 → M3; each is marked here when QA-green, and Tron rules DONE. Plan-mode copy: `/root/.claude/plans/toasty-knitting-token.md` (Claude Code), this file is the spec of record.
 
-**Increment status:** M1 — not started · M2 — not started · M3 — not started.
+**Increment status:** M1 — GO, re-specified (premise fix below) · M2 — not started · M3 — not started.
+
+**★ PREMISE FIX (2026-10-01, oopExpert measured before building; oopPO verified `M1Layout.ownerOf` line 107; Tron ruled):** location is **DERIVED from the model**, not a path you can move — `M1Layout.ownerOf` makes every concrete `UcpComponent` descendant its OWN component, so `NodeJSFile extends DefaultFile` would be re-derived as a component and a hand move reverted by the next `npm start`. ⇒ the model must SAY it. **Tron (AskUserQuestion): a RELATIONSHIP UNIT, not a string field** — consistent with relationships-are-units (superclass/interfaces are already derived from `RelationshipModel`s): each moved class carries one `RelationshipModel` **`<Class> --containedBy--> <OwnerComponent>`** (the kind already exists); `ownerOf` honours it (a class with such a relationship is a UNIT of that owner, NOT a component). Serves M1, M2 and M3 alike (FileServer → `containedBy DefaultFolder`, its class unchanged). **Must not leak into M0 sample links** (the sample stays byte-identical). Class headers untouched — MA2 holds.
 **Amends:** [component-model.md](../component-model.md) (spec 12) rulings + items 2–3, [ucp.md](../ucp.md) T8. **Owner of this plan:** oopPO (spec). **Build:** oopExpert. **Gate:** oopTester. **DONE:** Tron.
 
 ## Tron's correction (verbatim, 2026-10-01)
@@ -48,7 +50,7 @@ Seven component directories under `Components/com/ceruleanCircle/Web4MDA/`, each
 
 ## Increments (oopPO ranks; each chunk sized by BLAST RADIUS — every test that scans what moves — and split before the GO)
 
-**All three increments are PURE RELOCATIONS** — move model, every generated language and tests into the owner's `latest/{model,src/<language>/EAM/layerN,test}`, rewrite import specifiers, delete the emptied component dir. **No class header changes.**
+~~**All three increments are PURE RELOCATIONS**~~ **Each increment = ONE `containedBy` relationship in the moved class's model (premise fix above) + the relocation it then DERIVES** — model, every generated language and tests land in the owner's `latest/{model,src/<language>/EAM/layerN,test}`, import specifiers rewritten, the emptied component dir deleted. **No class header changes.**
 
 1. **M1 — Node.js units.** `NodeJSFile` → into `DefaultFile`, `NodeJSFolder` → into `DefaultFolder`, layer 2; ~~`extends UcpUnit`; delegation (F1) wired for the Node runtime~~ class unchanged; their component dirs removed.
 2. **M2 — Browser units.** `BrowserFile` / `BrowserFolder` → into `DefaultFile` / `DefaultFolder`, layer 4; ~~`extends UcpUnit implements Process`~~ class unchanged (`extends DefaultFile|DefaultFolder implements Process`); their component dirs removed.
@@ -60,9 +62,10 @@ Blast radius measured on `f7838bf`: 27 files outside the five dirs reference the
 
 - **MA1 — no separate components.** A derived scan of `Components/` finds **no** component directory named `NodeJSFile`, `NodeJSFolder`, `BrowserFile`, `BrowserFolder` or `FileServer`. Seed: re-create one → RED.
 - ~~**MA2 — they are units: model generalizes `UcpUnit`, not `DefaultFile`**~~ **MA2 — TYPE PRESERVED (revised on Tron's feedback):** each of the five classes' model generalization and interfaces equal their pre-migration values (`DefaultFile` / `DefaultFolder` / `UcpComponent<FileServerModel>`, + `Process` for the browser pair), and each is a `UcpUnit` by inheritance — judged from the MODEL, never by grepping source (oracle law). Seed: a moved class whose generalization changed → RED.
-- **MA3 — owned by the right component.** The catalog/runtime unit set of `DefaultFile` contains exactly `NodeJSFile`, `BrowserFile` (+ its own classes); of `DefaultFolder` exactly `NodeJSFolder`, `BrowserFolder`, `FileServer`, `FileServerModel` (+ its own). Derived, not a hand list. Seed: a unit in the wrong owner → RED.
+- **MA3 — owned by the right component, FROM THE RELATIONSHIP:** each moved class's model carries exactly one `containedBy` relationship to its owner and `ownerOf` derives the owner from it (seed: drop it → the class is re-derived as its own component → RED by name). The catalog/runtime unit set of `DefaultFile` contains exactly `NodeJSFile`, `BrowserFile` (+ its own classes); of `DefaultFolder` exactly `NodeJSFolder`, `BrowserFolder`, `FileServer`, `FileServerModel` (+ its own). Derived, not a hand list. Seed: a unit in the wrong owner → RED.
 - **MA4 — layers hold.** Layer-2 units at `EAM/layer2`, layer-4 units at `EAM/layer4` and implementing `Process` (eamd-ucp.md rule). Seed: a browser unit at layer 2 → RED.
 - **MA5 — behaviour preserved.** The spec 12 AC3 round trip (Browser round trip == NodeJS round trip) and **every AC3 hardening arm** pass unchanged against the moved `FileServer`. AC2 (`node:fs` only in `NodeJSFile` / `NodeJSFolder`) holds at their new paths, derived.
+- **MA7 — no sample leak:** the M0 sample output is byte-identical before/after (seed: let `containedBy` reach the sample → RED).
 - **MA6 — nothing lost.** The catalog's derived class count is unchanged (owners move, classes do not); each moved class's generated output is identical except its path and import specifiers.
 
 ## Out of scope (index → Future tasks)
