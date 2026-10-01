@@ -13,7 +13,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
  * gates; MA6/MA7 are before/after comparisons measured in the gate run.
  */
 const PLAN = 'spec/plans/2026-10-01-file-units-integration.md';
-const MOVED_BY = { M1: ['NodeJSFile', 'NodeJSFolder'], M2: ['BrowserFile', 'BrowserFolder'] } as const; // the increments' claims
+const MOVED_BY = { M1: ['NodeJSFile', 'NodeJSFolder'], M2: ['BrowserFile', 'BrowserFolder'], M3: ['FileServer', 'FileServerModel'] } as const; // the increments' claims
 const MOVED: string[] = Object.values(MOVED_BY).flat();
 
 /** One row of the plan's Target table: where a unit lives, at which layer, as which type. */
@@ -23,6 +23,8 @@ class TargetRow {
   layer = '';
   superclass = '';
   interfaces: string[] = [];
+  /** A `(+ X)` unit of a row: the plan states no type for it — it is the row's main unit's BOUND model (`UcpComponent<X>`). */
+  boundBy = '';
   constructor() {}
 }
 
@@ -46,8 +48,10 @@ class PlanTarget {
         row.unit = name;
         row.owner = owner;
         row.layer = i === 0 ? (layers[0] ?? '') : (/model (\d)/.exec(layerCell)?.[1] ?? layers[0] ?? '');
-        row.superclass = /extends (\w+)/.exec(typeCell)?.[1] ?? (/`(\w+)/.exec(typeCell)?.[1] ?? '');
-        row.interfaces = [...(/implements ([\w, ]+)/.exec(typeCell)?.[1] ?? '').matchAll(/\w+/g)].map((m) => m[0]);
+        if (i === 0) {
+          row.superclass = /extends (\w+)/.exec(typeCell)?.[1] ?? (/`(\w+)/.exec(typeCell)?.[1] ?? '');
+          row.interfaces = [...(/implements ([\w, ]+)/.exec(typeCell)?.[1] ?? '').matchAll(/\w+/g)].map((m) => m[0]);
+        } else row.boundBy = names[0] ?? ''; // the type column describes the main unit only — never copy it onto the + unit
         this.rows.push(row);
       });
     }
@@ -101,6 +105,14 @@ describe.each(Object.entries(MOVED_BY))('File/Folder migration %s · MA1-MA4 (oo
       const c = model(m);
       const want = plan.row(m);
       expect(c, m).toBeDefined();
+      if (want?.boundBy) {
+        // the plan states the + unit only as its main unit's bound model: it is still a Model, and still the binder's type argument
+        const modelChain: string[] = [];
+        for (let k = c; k !== undefined && k.superclass !== ''; k = model(bare(k.superclass))) modelChain.push(bare(k.superclass));
+        expect(modelChain, `${m} (bound model) generalization chain`).toContain('Model');
+        expect(model(want.boundBy)?.superclass, `${want.boundBy} binds ${m}`).toMatch(new RegExp(`<${m}>$`));
+        continue;
+      }
       expect(bare(c?.superclass ?? ''), `${m} superclass`).toBe(want?.superclass);
       expect([...(c?.interfaces ?? [])].map(bare).sort(), `${m} interfaces`).toEqual([...(want?.interfaces ?? [])].sort());
       const chain: string[] = [];
