@@ -1,6 +1,8 @@
 # Plan — File / Folder platform classes become UNITS of DefaultFile / DefaultFolder
 
-**Status: PROPOSED by oopPO 2026-10-01 — REVISED same day on Tron's table feedback (column "TRON Feedback" below, his own edits). Awaiting Tron's approval. No build is dispatched until he approves.**
+**Status: ✅ APPROVED by Tron in plan mode, 2026-10-01** (proposed by oopPO, revised on Tron's own table feedback — column "TRON Feedback" below). Increments land in order M1 → M2 → M3; each is marked here when QA-green, and Tron rules DONE. Plan-mode copy: `/root/.claude/plans/toasty-knitting-token.md` (Claude Code), this file is the spec of record.
+
+**Increment status:** M1 — not started · M2 — not started · M3 — not started.
 **Amends:** [component-model.md](../component-model.md) (spec 12) rulings + items 2–3, [ucp.md](../ucp.md) T8. **Owner of this plan:** oopPO (spec). **Build:** oopExpert. **Gate:** oopTester. **DONE:** Tron.
 
 ## Tron's correction (verbatim, 2026-10-01)
@@ -26,7 +28,7 @@ Seven component directories under `Components/com/ceruleanCircle/Web4MDA/`, each
 **Tron's feedback on this table (2026-10-01) — and what it corrects in oopPO's reading:**
 - **"Its own component dir — wrong" stands** for all four platform classes: they must NOT be separate component directories.
 - **"Extends" is OK, not wrong** — `NodeJSFile extends DefaultFile`, `BrowserFile extends DefaultFile implements Process` (same for the Folder side) are RIGHT. oopPO had marked them wrong on the premise *"a subclass of a UcpComponent is a UcpComponent, so it cannot be a unit"* — **false, measured:** `UcpComponent extends UcpUnit`, so every subclass of `DefaultFile` already IS a `UcpUnit` by inheritance. **"Separate UcpComponent" means its own COMPONENT DIRECTORY (EAMD.ucp packaging), not its type.**
-- **`FileServer`: keep** — read together with Tron's message ("move it as a unit into the DefaultFolder"): **keep its class as it is (`UcpComponent<FileServerModel>`), move its location** into `DefaultFolder`. Same rule as the other four. *(oopPO's reading of "keep" — Tron may correct.)*
+- **`FileServer`: keep** — read together with Tron's message ("move it as a unit into the DefaultFolder"): **keep its class as it is (`UcpComponent<FileServerModel>`), move its location** into `DefaultFolder`. Same rule as the other four. **CONFIRMED by Tron (AskUserQuestion, 2026-10-01): "Keep class, move into DefaultFolder."**
 
 ⇒ **The correction is LOCATION (ownership), not TYPE.** Every class keeps its superclass, interfaces and behaviour; only where it lives changes.
 

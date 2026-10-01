@@ -47,7 +47,7 @@ The approved Claude Code plans that drove spec changes, kept **in git** under [`
 | 2026-09-29 | [The self-describing MOF](plans/2026-09-29-spec11-mof-self.md) | mof-self.md (new), mof.md |
 | 2026-09-30 | [Tree = TreeNode, File ≠ Unit, UcpUnit extends File](plans/2026-09-30-tree-treenode-unit.md) | ucp.md, thinglish.md, eamd-ucp.md |
 | 2026-09-30 | [Component-owned models and file units](plans/2026-09-30-component-model-files.md) | component-model.md (new), ucp.md |
-| 2026-10-01 | [File/Folder platform classes become UNITS of DefaultFile/DefaultFolder](plans/2026-10-01-file-units-integration.md) — **PROPOSED by oopPO, REVISED on Tron's table feedback (location, not type), awaiting Tron's approval** | component-model.md, ucp.md, index.md |
+| 2026-10-01 | [File/Folder platform classes become UNITS of DefaultFile/DefaultFolder](plans/2026-10-01-file-units-integration.md) — **✅ APPROVED by Tron (plan mode, 2026-10-01): location, not type; M1 → M2 → M3** | component-model.md, ucp.md, index.md |
 
 ## Future tasks
 
