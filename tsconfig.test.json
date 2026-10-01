@@ -4,5 +4,5 @@
     "rootDir": ".",
     "noEmit": true
   },
-  "include": ["Components/**/*.ts"]
+  "include": ["EAMD.ucp/Components/**/*.ts"]
 }

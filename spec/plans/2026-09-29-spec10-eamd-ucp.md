@@ -26,7 +26,7 @@ Tron's rulings (2026-09-29, via plan-mode questions):
 
 ```
 gen/EAMD.ucp/
-  Components/                         Folder
+  EAMD.ucp/Components/                         Folder
     com/                              Namespace
       ceruleanCircle/                 Namespace        (Namespace.declare('com.ceruleanCircle'))
         Web4MDA/                      Package (a UcpComponent folder containing UcpComponents)

@@ -5,7 +5,7 @@
     "moduleResolution": "NodeNext",
     "lib": ["ES2024"],
     "types": ["node"],
-    "rootDir": "Components",
+    "rootDir": "EAMD.ucp/Components",
     "outDir": "dist",
     "declaration": true,
     "declarationMap": true,
@@ -20,6 +20,6 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true
   },
-  "include": ["Components/**/*.ts"],
-  "exclude": ["node_modules", "dist", "Components/**/test/**", "Components/**/src/thinglish.ts/**"]
+  "include": ["EAMD.ucp/Components/**/*.ts"],
+  "exclude": ["node_modules", "dist", "EAMD.ucp/Components/**/test/**", "EAMD.ucp/Components/**/src/thinglish.ts/**"]
 }

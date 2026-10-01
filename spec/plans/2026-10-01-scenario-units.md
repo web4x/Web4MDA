@@ -8,7 +8,7 @@
 Tron (2026-10-01) starts the held **Unit/scenario store** (ucp.md T5.2/3/5, index Future task F3). Every file gets a **scenario unit**; a unit is unique, lives in **ONE place — `Scenario/Index`** — and tracks its `ln` links and its copies. Relationships become **IORs** in a scenario. **Thinglish** becomes the minimal PIM language (EBNF grammar of M3-derived keywords). Scope now = **specs updated with all details + ScenarioUnit/index ATTRIBUTE design + method STUBS** (bodies "in the following spec iteration"); ONCE's "is it already loaded?" stays later.
 
 Measured facts the plan rests on (Web4MDA origin `4f68c4b`):
-- **`EAMD.ucp` only ever existed as `gen/EAMD.ucp/`** (deleted with gen/ in `8bbf43c`); **`Scenario` was never on disk** (eamd-ucp.md D5: empty folders live in the model). `M1Layout` still MODELS `<root>/EAMD.ucp/Components/…` (M1Layout.ts lines 12, 61–65); disk has `Components/` at the repo root. **Tron ruled: a real `EAMD.ucp/` folder.**
+- **`EAMD.ucp` only ever existed as `gen/EAMD.ucp/`** (deleted with gen/ in `8bbf43c`); **`Scenario` was never on disk** (eamd-ucp.md D5: empty folders live in the model). `M1Layout` still MODELS `<root>/EAMD.ucp/Components/…` (M1Layout.ts lines 12, 61–65); disk has `EAMD.ucp/Components/` at the repo root. **Tron ruled: a real `EAMD.ucp/` folder.**
 - Web4RawBin reference (`/var/dev/Workspaces/web4x/Web4RawBin`): unit = `{ ior, model, ownerIor }`, `ior` = the TYPE IOR, identity = `model.uuid`; index shards by the first 5 hex chars, one dir each — `index/c1/c2/c3/c4/c5/<uuid>.scenario.json` (`ScenarioIndex.prefixPath`, `src/ts/scenario/index-store.ts`); readable-name trees are **relative symlinks into the index** derived from `model.unitLinks[]`; collections of relations are IOR arrays (`tests: ["ior:instance:…"]`); IOR grammar there is only `ior:class:X | ior:instance:<uuid>[@origin] | ior:file:path`.
 - Web4MDA has **no symlink/link/copy operation** anywhere (DefaultFile contract = `read/write/exists/remove`, NodeJSFile adds `writeAtomic`; `node:fs` only in NodeJSFile/NodeJSFolder); `Model.toJSON()` + typed `init(json)` exist (model-json.md); `Namespace`/`Version` (`latest`, named tags) exist; no IOR, no ScenarioUnit class (only prose in radical-oop.md); `thinglish.md` has conventions 1–8 but **no grammar**.
 
@@ -16,7 +16,7 @@ Measured facts the plan rests on (Web4MDA origin `4f68c4b`):
 
 ```
 <repo>/EAMD.ucp/
-  Components/com/ceruleanCircle/Web4MDA/…        (moved from <repo>/Components, unchanged inside)
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/…        (moved from <repo>/Components, unchanged inside)
   Scenario/
     Index/<c1>/<c2>/<c3>/<c4>/<c5>/<uuid>.scenario.json      the ONE place of every unit
     type/<namespace folders, mirroring Components>/<speakable-name>.scenario.json  →  relative ln into Index
@@ -70,7 +70,7 @@ Compiles to an **M2 PIM** (the existing ClassModel/AttributeModel/RelationshipMo
 
 ## Acceptance criteria (each failable: seed → RED by name → revert GREEN; isolated clone; cold whole suite)
 
-- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `Components/` at the repo root; `M1Layout` root == disk (no virtual level).
+- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `EAMD.ucp/Components/` at the repo root; `M1Layout` root == disk (no virtual level).
 - **SC2 index path:** `pathOf(uuid)` = 5 single-hex-char dirs + `<uuid>.scenario.json` (seed: 4 chars → RED); identical rule to Web4RawBin.
 - **SC3 scenario shape:** a ScenarioUnit's JSON has exactly `ior`, `model`, `ownerIor`; `model.links`/`model.copies` are arrays (seed: links outside model → RED).
 - **SC4 IOR grammar:** `Ior.toString()` yields `ior:component://host:port/<ns>.<Name>.<version>` / `ior:instance://host:port/<uuid>` (seed: missing port → RED).

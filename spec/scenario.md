@@ -14,14 +14,14 @@ Measured: `EAMD.ucp` only ever existed as `gen/EAMD.ucp/` (deleted with gen/ in 
 
 ```
 <repo>/EAMD.ucp/
-  Components/com/ceruleanCircle/Web4MDA/…                        unchanged inside (moved from <repo>/Components)
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/…                        unchanged inside (moved from <repo>/Components)
   Scenario/
     Index/<c1>/<c2>/<c3>/<c4>/<c5>/<uuid>.scenario.json          the ONE place of every unit
     type/<namespace folders, mirroring Components>/<speakable>.scenario.json   → relative ln into Index
 ```
 
 - **Index sharding** = Web4RawBin's rule: the first 5 hex characters of the uuid (dashes removed), one directory per character.
-- **`Scenario/type/`** reflects the component namespaces (same nested folders as `Components/`); under a component's namespace folder (e.g. `…/MOF/M3/M3Attribute/`) each unit of that type has a **relative `ln` link with a speakable name** into its ONE index file.
+- **`Scenario/type/`** reflects the component namespaces (same nested folders as `EAMD.ucp/Components/`); under a component's namespace folder (e.g. `…/MOF/M3/M3Attribute/`) each unit of that type has a **relative `ln` link with a speakable name** into its ONE index file.
 
 ## 2. scenario.json — the unit on disk
 
@@ -70,7 +70,7 @@ S0 specs (oopPO) → S1 restore `EAMD.ucp/` (pure move, all root-relative paths 
 
 ## 6. Acceptance criteria (each failable: seed → RED by its named reason → revert → GREEN; isolated clone; cold whole suite)
 
-- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `Components/` at the repo root; `M1Layout`'s root == disk.
+- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `EAMD.ucp/Components/` at the repo root; `M1Layout`'s root == disk.
 - **SC2 index path:** `pathOf(uuid)` = 5 single-hex-char directories + `<uuid>.scenario.json` (seed: 4 chars → RED).
 - **SC3 scenario shape:** a ScenarioUnit's JSON has exactly `ior`, `model`, `ownerIor`; `model.links` / `model.copies` are arrays (seed: `links` outside `model` → RED).
 - **SC4 IOR grammar:** `Ior.toString()` = `ior:component://<host>:<port>/<ns>.<Name>.<version>` / `ior:instance://<host>:<port>/<uuid>` (seed: missing port → RED).

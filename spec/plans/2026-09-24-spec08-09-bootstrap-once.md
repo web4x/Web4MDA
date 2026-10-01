@@ -85,7 +85,7 @@ Lineage to honour (not fork): real ONCE is `/var/dev/EAMD.ucp/.../Thinglish/Once
 
 **The target (Tron, 2026-09-24):** *"the target is to have under gen an EAMD.ucp folder later stuctured the same way as in /var/dev/. everything mus always be relative to that folder, that can be basically anywhere on a system but always relative to the Web4MDA roor .git obviously."*
 
-So `gen/` is heading toward a **`gen/EAMD.ucp/`** tree laid out exactly like `/var/dev/EAMD.ucp` (`Components/<tla>/EAM/<layer>/<Name>/<Version>/…`), and that tree may sit anywhere on any machine.
+So `gen/` is heading toward a **`gen/EAMD.ucp/`** tree laid out exactly like `/var/dev/EAMD.ucp` (`EAMD.ucp/Components/<tla>/EAM/<layer>/<Name>/<Version>/…`), and that tree may sit anywhere on any machine.
 
 **Binding on THIS arc, because it is cheap now and expensive to undo later:**
 - **Every path is relative** — resolved from the **Web4MDA root, located via `.git`**. No absolute paths anywhere in `src/`, and no assumption that the repo lives at `/var/dev/Workspaces/web4x/Web4MDA`. ONCE resolves what it loads root-relative.

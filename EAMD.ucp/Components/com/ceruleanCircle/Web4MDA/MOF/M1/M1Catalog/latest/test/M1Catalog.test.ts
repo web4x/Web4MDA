@@ -1,0 +1,469 @@
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname } from 'node:path';
+import { transformSync } from 'esbuild';
+import { pathToFileURL } from 'node:url';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
+import { Source } from '../../../../../latest/test/Source.js';
+import { Child } from '../../../../../latest/test/Child.js';
+
+/** Source with comment lines and blank lines removed — what generated TS is gated against. */
+class NormalizedSource {
+  private text = '';
+  constructor() {}
+  init(text: string): this {
+    this.text = text
+      .split('\n')
+      .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      // eamd-ucp AC7: MODULO import specifiers — both sides normalised to the imported NAME (src/ is flat, the layout
+      // is not). A broken path cannot hide here: M1Layout.test proves every layout import resolves and executes.
+      .map((l) => l.replace(/^(import (?:type )?\{[^}]*\} from )'[^']*\/([A-Za-z0-9]+)(?:\.class|\.interface)?\.js';$/, "$1'$2';"))
+      .join('\n');
+    return this;
+  }
+  toString(): string {
+    return this.text;
+  }
+}
+
+/**
+ * The M1 class files under a source root, found RECURSIVELY (spec/eamd-ucp.md AC1). The ONLY exemption is ONE FILE,
+ * `MOF/M1/M1Catalog.ts` (Tron ruling d2cf919: it cannot catalogue itself; it is PLACED, not generated) — by exact path.
+ * The meta-level folders are catalogued since spec-11 inc-3 (M3 chunk abeefea, M1+M2 after it). Anything else, at any depth
+ * (a loose `MOF/Loose.ts` included), is an M1 class and must be catalogued. The former flat `readdirSync('src')`
+ * could not see below `src/`, which is how `MOF/OoshUnit.ts` escaped the catalog.
+ */
+class M1SourceFiles {
+  private root = 'EAMD.ucp/Components';
+  constructor() {}
+  init(root: string = 'EAMD.ucp/Components'): this {
+    this.root = root;
+    return this;
+  }
+  get exempt(): string[] {
+    M1SourceFiles.placed ??= M1SourceFiles.placedPath; // derived ONCE per process (a layout per walked file blew the 2.5s budget)
+    return [M1SourceFiles.placed]; // the ONE placed MOF unit (Tron d2cf919) — DERIVED, never a hand path
+  }
+  private static placed: string | undefined = undefined;
+  private static readonly generator = new M1Catalog().init(); // asked what it GENERATES — derived, never a directory list
+  /** The placed unit's file under the source root, DERIVED from the layout (the repo MIRRORS it, spec/component-model.md rule 6). */
+  static get placedPath(): string {
+    const catalog = new M1Catalog().init();
+    const name = catalog.placedModel().name;
+    return `${catalog.homeLayout().classFolder(name, 'ts').path.replace(/^EAMD\.ucp\/Components\//, '')}/${name}.ts`;
+  }
+  names(): string[] {
+    return this.walk('').sort();
+  }
+  private walk(relative: string): string[] {
+    const dir = relative === '' ? this.root : `${this.root}/${relative}`;
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const path = relative === '' ? e.name : `${relative}/${e.name}`;
+      if (e.isDirectory()) return this.walk(path);
+      if (`/${path}`.includes('/latest/test/')) return []; // AC4b: a component's tests are not classes
+      if (`/${path}`.includes('/latest/model/')) return []; // spec 12 rule 4: a component's model sources DEFINE classes, they are not classes
+      if (M1SourceFiles.generator.isGenerated(`/${path}`)) return []; // spec 12 rule 6 (a): GENERATED home-language output (thinglish.ts…) is not a source
+      if (this.exempt.includes(path)) return [];
+      return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
+    });
+  }
+}
+
+/**
+ * The abstract/concrete split judged by LAW (INC-1b): every catalogued class is filed exactly once, abstract iff its
+ * own model says `isAbstract`, and interfaces are a subset of the abstract ones. The truth is each model's flag —
+ * never a pinned list, and never the split compared with itself.
+ */
+class CatalogSplit {
+  private catalog: M1Catalog = new M1Catalog().init();
+  constructor() {}
+  init(catalog: M1Catalog): this {
+    this.catalog = catalog;
+    return this;
+  }
+  violations(): string[] {
+    const abstract = this.catalog.abstractClasses();
+    const concrete = this.catalog.concreteClasses();
+    const filed = [...abstract, ...concrete].map((c) => c.name);
+    const all = new CatalogOracle().init(new M1Catalog().init()).names;
+    return [
+      ...all.filter((n) => !filed.includes(n)).map((n) => `unfiled ${n}`),
+      ...all.filter((n) => filed.filter((f) => f === n).length > 1).map((n) => `twice ${n}`),
+      ...abstract.filter((c) => !c.isAbstract).map((c) => `abstract-listed but not abstract ${c.name}`),
+      ...concrete.filter((c) => c.isAbstract).map((c) => `concrete-listed but abstract ${c.name}`),
+      ...this.catalog.interfaceClasses().filter((c) => !abstract.some((a) => a.name === c.name)).map((c) => `interface not abstract-listed ${c.name}`),
+    ];
+  }
+}
+
+describe('M1Catalog', () => {
+  const root = mkdtempSync(`${tmpdir()}/web4mda-gen-`);
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  let generated: string[] = []; // produced ONCE before any arm: every test that reads the tree is self-sufficient (runs alone under -t)
+  beforeAll(async () => {
+    generated = await new M1Catalog().init().generate(root); // home = the tmp root: a test NEVER writes the real EAMD.ucp/Components/ tree
+  }, 120000);
+
+  it('has the radical-OOP shape (spec §3)', () => {
+    expect(new RadicalOopGate().init().check(M1Catalog)).toEqual([]);
+  });
+
+  it('every generation step ends with its process constructor — a silent no-op pipeline is RED (mof.md §6, as amended: the chain is Web4MDA.steps, not package.json)', () => {
+    const steps = new Web4MDA().init().steps;
+    expect(steps.length).toBeGreaterThanOrEqual(4);
+    for (const file of steps) {
+      const source = readFileSync(file, 'utf8');
+      const klass = /export class (\w+)/.exec(source)?.[1] ?? '';
+      expect(klass, file).not.toBe('');
+      expect(source.trimEnd().endsWith(`${klass}.start();`), `${file} must end with ${klass}.start();`).toBe(true);
+    }
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> };
+    expect(Object.keys(pkg.scripts), 'exactly the TWO verbs start and test (bootstrap.md AC2, amended 2026-09-28)').toEqual(['start', 'test']);
+  });
+
+  it('lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919)', () => {
+    const onDisk = new M1SourceFiles().init().names();
+    const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
+    expect(catalogued).toEqual(onDisk);
+  });
+
+  it('every catalogued class has a distinct, once-minted uuid (D1)', () => {
+    const uuids = new M1Catalog().init().classes().map((c) => c.uuid);
+    expect(uuids.every((u) => /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(u))).toBe(true);
+    expect(new Set(uuids).size).toBe(uuids.length);
+    expect(new M1Catalog().init().classes().map((c) => c.uuid)).toEqual(uuids);
+  });
+
+  it('splits abstract and concrete classes — the PARTITION LAW against the flags of every model, never a pinned list (INC-1b)', () => {
+    const catalog = new M1Catalog().init();
+    expect(new CatalogSplit().init(catalog).violations()).toEqual([]);
+    const interfaceNames = catalog.interfaceClasses().map((c) => c.name);
+    expect(catalog.interfaceClasses().every((c) => c.isAbstract && (c.superclass === 'Interface' || interfaceNames.includes(c.superclass.replace(/<.*>$/, ''))))).toBe(true);
+  });
+
+  it('INC-1b: the partition law is FAILABLE — a split that drops a concrete class, or files a concrete class as abstract, is RED', () => {
+    class Dropping extends M1Catalog {
+      override concreteClasses(): ReturnType<M1Catalog['concreteClasses']> {
+        return super.concreteClasses().slice(1);
+      }
+    }
+    const first = new M1Catalog().init().concreteClasses()[0]?.name ?? '';
+    expect(new CatalogSplit().init(new Dropping().init()).violations()).toEqual([`unfiled ${first}`]);
+    class Misfiling extends M1Catalog {
+      override abstractClasses(): ReturnType<M1Catalog['abstractClasses']> {
+        return [...super.abstractClasses(), ...super.concreteClasses().slice(0, 1)];
+      }
+    }
+    expect(new CatalogSplit().init(new Misfiling().init()).violations()).toEqual([`twice ${first}`, `abstract-listed but not abstract ${first}`]);
+  });
+
+  const names = new M1Catalog().init().classes().map((c) => c.name); // derived from ground truth, never a hand list (AC4 coverage law)
+
+  const interfaces = new M1Catalog().init().interfaceClasses().map((c) => c.name); // derived from the model, never a hand list (Process joined in spec 12 inc 3)
+
+  // eamd-ucp AC5: the generated tree is the ONLY address — every read asks the layout for the class's Folder.
+  const catalog = new M1Catalog().init();
+  const home = catalog.homeLayout(root); // spec 12 rule 6 (a): EVERY generated language lives in its component (<root>/Components/…)
+  const where = (name: string, directory: string): string => home.classFolder(name, directory).path;
+
+  it('generate() writes every class in every language the components do NOT hold: js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd — never ts (spec 12 AC6)', async () => {
+    const written = generated.map((p) => p.slice(root.length + 1));
+    const svgReachable = await new PlantUmlServerTs().init().isReachable();
+    const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
+    const placed = 'M1Catalog'; // the ONE placed MOF unit (Tron d2cf919, design (a) 4e9ae61): after the catalogued classes, in every CODE language
+    expect(written.filter((p) => p.includes('/src/ts/')), 'no TypeScript is generated: the components hold it (spec 12 AC6, rule 6)').toEqual([]);
+    const expected = [
+      ...names.map((n) => at(n, 'js', `${n}.js`)),
+      at(placed, 'js', `${placed}.js`),
+      ...names.map((n) => at(n, 'thinglish.ts', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`)),
+      at(placed, 'thinglish.ts', `${placed}.class.ts`),
+      ...names.map((n) => at(n, 'thinglish.js', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`)),
+      at(placed, 'thinglish.js', `${placed}.class.js`),
+      ...names.flatMap((n) => (svgReachable ? [at(n, 'puml', `${n}.puml`), at(n, 'svg', `${n}.svg`)] : [at(n, 'puml', `${n}.puml`)])),
+      ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
+    ];
+    expect(written).toEqual(expected);
+  });
+
+  it('generated puml + mmd carry each class by name and uuid', () => {
+    const catalog = new M1Catalog().init();
+    for (const c of catalog.classes()) {
+      expect(readFileSync(`${where(c.name, 'puml')}/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
+      expect(readFileSync(`${where(c.name, 'puml')}/${c.name}.puml`, 'utf8')).toContain(c.uuid);
+      expect(readFileSync(`${where(c.name, 'mmd')}/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`);
+      expect(readFileSync(`${where(c.name, 'mmd')}/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
+    }
+  });
+
+  it('generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)', async (ctx) => {
+    if (!(await new PlantUmlServerTs().init().isReachable())) ctx.skip();
+    for (const name of names) {
+      const svg = readFileSync(`${where(name, 'svg')}/${name}.svg`, 'utf8');
+      expect(svg, name).toMatch(/^<svg /);
+      expect(svg, name).toContain(name);
+      expect(svg, name).not.toContain('Welcome to PlantUML');
+    }
+  });
+
+  it('the TypeScript rendering is the components\' own src (modulo comments/blank lines) — rendered in memory, never read back from generated output (spec 12 AC6)', () => {
+    const catalog = new M1Catalog().init();
+    const ts = catalog.heldLanguage;
+    ts.within(catalog.homeLayout()); // address math only: the repo MIRRORS the layout, so the rendered specifiers are src's
+    for (const name of names) {
+      const src = new NormalizedSource().init(readFileSync(new Source().init().of(name), 'utf8')).toString();
+      const rendered = new NormalizedSource().init(ts.create(catalog.classNamed(name)).toSource()).toString();
+      expect(rendered, name).toBe(src);
+    }
+  });
+
+  it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
+    for (const name of names) {
+      const js = readFileSync(`${where(name, 'js')}/${name}.js`, 'utf8');
+      // "no types, no TS keywords" is judged by a JAVASCRIPT PARSER, not by spelling: every annotation, generic argument,
+      // cast, type predicate and TS modifier is a syntax error in JS, while the same words as DATA (the TS renderer's
+      // templates hold 'abstract', 'override', ': string') are legal — the spelling regex REDed on data and was blind to
+      // `: RelationshipModel[]`, `new Set<string>()`, `as X` (spec-11 inc-3 M1/M2 chunk measured all of them).
+      expect(() => transformSync(js, { loader: 'js', format: 'esm' }), name).not.toThrow();
+      expect(js, name).not.toMatch(/from 'node:/);
+      expect(js, name).not.toMatch(/(?<![.\w])process\./);
+      expect(js, name).toMatch(/^(import .* from '(?:\.\/|(?:\.\.\/)+)[\w./]+\.js';\n)*\n?export class \w+/);
+    }
+  });
+
+  it('the browser JS gate is failable: a JS parser REDs every TS residue the M1/M2 bodies carried, and stays GREEN on the same words as data (seed -> RED)', () => {
+    const parses = (js: string): boolean => {
+      try {
+        transformSync(js, { loader: 'js', format: 'esm' });
+        return true;
+      } catch {
+        return false;
+      }
+    };
+    const residue = [
+      'const lines: string[] = [];',
+      'const edges: RelationshipModel[] = [];',
+      'const seen = new Set<string>();',
+      'const visit = (name: string): void => {};',
+      'const ctor = (m as Record<string, X>)[k];',
+      'const us = xs.filter((v): v is U => v instanceof U);',
+      'class A { private x = 1; }',
+      'abstract class B {}',
+      'class C extends D { override y = 1; }',
+    ];
+    for (const seed of residue) expect(parses(`export class S {\n  m() {\n    ${seed}\n  }\n}\n`), seed).toBe(false);
+    expect(parses("export class S {\n  m(a) {\n    return `export abstract class ${a}: string { private override x }`;\n  }\n}\n")).toBe(true); // words as DATA
+  });
+
+  it('design (a): the PLACED M1Catalog is the src file re-pointed — its thinglish.ts equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; no TS copy (the component holds it); a drift is SEEN', () => {
+    const specifierless = (t: string): string => t.replace(/^(import (?:type )?\{ \w+ \} from ')[^']*(';)$/gm, '$1$2');
+    const src = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
+    expect(existsSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`), 'no placed TypeScript mirror (spec 12 AC6)').toBe(false);
+    const ts = readFileSync(`${where('M1Catalog', 'thinglish.ts')}/M1Catalog.class.ts`, 'utf8');
+    expect(specifierless(ts)).toBe(specifierless(src));
+    expect(ts).not.toBe(src); // re-pointed: the thinglish specifiers name .class.js files
+    const js = readFileSync(`${where('M1Catalog', 'js')}/M1Catalog.js`, 'utf8');
+    expect(() => transformSync(js, { loader: 'js', format: 'esm' })).not.toThrow();
+    expect(js).toMatch(/^(export )?class M1Catalog extends UcpComponent \{$/m);
+    expect(js).toMatch(/^export class M1Catalog |^export \{[^}]*\bM1Catalog\b[^}]*\};?$/m); // exported, in either ESM spelling
+    const drift = ts.replace('placedModel(): ClassModel {', 'placedModel(): ClassModel { // drift'); // the seed
+    expect(drift).not.toBe(ts);
+    expect(specifierless(drift)).not.toBe(specifierless(src));
+  });
+
+  it('generated JS is semantically identical: it executes as ES modules with the same behaviour', async () => {
+    const jsClass = async (name: string): Promise<new () => unknown> => {
+      const module = (await import(pathToFileURL(`${where(name, 'js')}/${name}.js`).href)) as Record<string, new () => unknown>;
+      const ctor = module[name];
+      if (ctor === undefined) throw new Error(`${name} not exported`);
+      return ctor;
+    };
+    const Model = await jsClass('Model');
+    const TypedModel = await jsClass('TypedModel');
+    const ItemModel = await jsClass('ItemModel');
+    const Web4MDAModel = await jsClass('Web4MDAModel');
+    const Web4MDA = await jsClass('Web4MDA');
+    const w = new Web4MDA() as { isInitialized: boolean; describe(): string; init(): unknown };
+    expect(w.isInitialized).toBe(false);
+    expect(w.describe()).toBe('Web4MDA (uninitialized)');
+    expect(w.init()).toBe(w);
+    expect(w.isInitialized).toBe(true);
+    expect(w.describe()).toBe('Web4MDA v0.1.0');
+    const model = new Web4MDAModel() as { uuid: string; name: string; displayName: string; icon: string; badge: string; description: string };
+    expect(new Web4MDAModel()).toBeInstanceOf(ItemModel);
+    expect(new Web4MDAModel()).toBeInstanceOf(TypedModel);
+    const concreteModels = new M1Catalog().init().concreteClasses().filter((c) => c.name.endsWith('Model') && c.name !== 'Web4MDAModel').map((c) => c.name); // derived from the catalog (gating canon)
+    expect(concreteModels.length).toBeGreaterThanOrEqual(8);
+    for (const name of concreteModels) {
+      const instance = new (await jsClass(name))() as { displayName: string; icon: string; badge: string; description: string };
+      expect(instance, name).toBeInstanceOf(ItemModel);
+      expect([instance.displayName, instance.icon, instance.badge, instance.description], name).toEqual(['', 'symbol-misc', 'M1', 'a Web4MDA unit']); // central defaults (Defaults) — generated JS carries them too
+    }
+    expect([model.displayName, model.icon, model.badge, model.description]).toEqual(['Web4 MDA', 'symbol-structure', 'M1', 'Web4 Model-Driven Architecture']);
+    expect(new Web4MDAModel()).toBeInstanceOf(Model);
+    expect(model.name).toBe('');
+    expect(model.uuid).toMatch(/^[0-9a-f-]{36}$/);
+    expect(Web4MDA.length).toBe(0);
+    const UcpComponent = await jsClass('UcpComponent');
+    expect(w).toBeInstanceOf(UcpComponent);
+    const displayable = w as unknown as { name: string; displayName: string; icon: string };
+    expect([displayable.name, displayable.displayName, displayable.icon]).toEqual(['Web4MDA', 'Web4 MDA', 'symbol-structure']);
+    const bare = new (await jsClass('PlantUmlServer'))() as { init(): { name: string; displayName: string } };
+    expect([bare.init().name, bare.init().displayName]).toEqual(['PlantUmlServer', 'PlantUmlServer']);
+    const RadicalOopGate = await jsClass('RadicalOopGate');
+    const gate = new RadicalOopGate() as { init(): { check(ctor: unknown): string[] } };
+    expect(gate.init().check(Web4MDA)).toEqual([]);
+    class Broken {
+      isInitialized = true;
+      constructor(_a: number) {}
+      init(): this {
+        return this;
+      }
+    }
+    expect(gate.init().check(Broken)).toEqual([
+      'Broken: constructor takes 1 parameter(s), must take 0',
+      'Broken: model before init() is undefined, must be {}',
+      'Broken: isInitialized is true before init()',
+    ]);
+    const PlantUmlServer = await jsClass('PlantUmlServer');
+    const server = new PlantUmlServer() as { init(): { encode(s: string): Promise<string>; url: string } };
+    // (PlantUmlServer class already fetched above as `bare`)
+    expect(await server.init().encode('@startuml\nclass A\n@enduml')).toMatch(/^[0-9A-Za-z_-]{10,}$/);
+    expect(await server.init().encode('@startuml\nclass A\n@enduml')).toBe(await new PlantUmlServerTs().init().encode('@startuml\nclass A\n@enduml'));
+  });
+
+  it('a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module', () => {
+    const catalog = new M1Catalog().init();
+    const c = catalog.classNamed('Web4MDA');
+    const seeded = new ImportModel();
+    seeded.name = 'pathToFileURL';
+    seeded.declaredBy = 'node:url'; // the seed: try to smuggle a platform module in as a "class"
+    c.imports.unshift(seeded);
+    const js = catalog.languages()[1]?.create(c).toSource() ?? '';
+    expect(js).not.toMatch(/from 'node:/);
+    expect(js).toContain("import { pathToFileURL } from './node:url.js';");
+    expect(() => catalog.languages()[1]?.within(home).create(c).toSource()).toThrow(/'node:url' is not a catalogued class/);
+  });
+});
+
+describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan', () => {
+  it('eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs', () => {
+    const root = mkdtempSync(`${tmpdir()}/web4mda-src-`);
+    try {
+      for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
+      writeFileSync(`${root}/Real.ts`, '');
+      mkdirSync(dirname(`${root}/${M1SourceFiles.placedPath}`), { recursive: true });
+      writeFileSync(`${root}/${M1SourceFiles.placedPath}`, ''); // the exempt path, DERIVED
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Real']); // GREEN shape: the ONE exemption is honoured
+      mkdirSync(`${root}/Comp/latest/model`, { recursive: true });
+      mkdirSync(`${root}/Comp/latest/src/ts/EAM/layer2`, { recursive: true });
+      writeFileSync(`${root}/Comp/latest/model/CompDefinition.ts`, ''); // a model source: not a class
+      writeFileSync(`${root}/Comp/latest/src/ts/EAM/layer2/Comp.ts`, ''); // its class: SEEN
+      writeFileSync(`${root}/Comp/latest/modelx.ts`, ''); // a look-alike beside it: SEEN (the rule is the model/ FOLDER, never a prefix)
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Comp', 'Real', 'modelx']);
+      rmSync(`${root}/Comp`, { recursive: true });
+      for (const level of ['M1', 'M2', 'M3']) {
+        writeFileSync(`${root}/MOF/${level}/${level}Machinery.ts`, ''); // the seed: a 2nd uncatalogued MOF file, at every level
+        expect(new M1SourceFiles().init(root).names()).toEqual([`${level}Machinery`, 'Real']); // SEEN -> the exact-match gate would RED
+        rmSync(`${root}/MOF/${level}/${level}Machinery.ts`);
+      }
+      mkdirSync(`${root}/MOF/M2/M1`, { recursive: true });
+      writeFileSync(`${root}/MOF/M2/M1Catalog.ts`, ''); // same NAME, other folder: the exemption is the exact PATH, never the name
+      writeFileSync(`${root}/MOF/M2/M1/M1Catalog.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['M1Catalog', 'M1Catalog', 'Real']);
+      rmSync(`${root}/MOF/M2/M1Catalog.ts`);
+      rmSync(`${root}/MOF/M2/M1`, { recursive: true });
+      writeFileSync(`${root}/MOF/Loose.ts`, ''); // the seed
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Loose', 'Real']); // SEEN -> the exact-match gate would RED
+      expect(readdirSync(root).filter((f) => f.endsWith('.ts'))).toEqual(['Real.ts']); // the OLD flat scan is blind to it
+      // recursive EVERYWHERE, not just MOF: an off-list depth is seen
+      mkdirSync(`${root}/some/deep`, { recursive: true });
+      writeFileSync(`${root}/some/deep/Deep.ts`, '');
+      // the exemption is POSITIONAL BY DIRECTORY (equality, never a prefix): look-alikes of MOF/M1 are seen
+      writeFileSync(`${root}/MOF/M1Loose.ts`, '');
+      mkdirSync(`${root}/MOF/M1x`, { recursive: true });
+      writeFileSync(`${root}/MOF/M1x/Lookalike.ts`, '');
+      expect(new M1SourceFiles().init(root).names()).toEqual(['Deep', 'Lookalike', 'Loose', 'M1Loose', 'Real']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry', () => {
+    const onDisk = new M1SourceFiles().init().names();
+    const catalogued = new M1Catalog().init().classes().map((c) => c.name).sort();
+    expect(catalogued).toEqual(onDisk); // the gate, green on the real tree
+    expect(catalogued).not.toEqual([...onDisk, 'M2Ghost'].sort()); // an uncatalogued src class WOULD break it
+    expect(catalogued.slice(0, -1)).not.toEqual(onDisk); // a DROPPED catalog entry WOULD break it
+  });
+});
+
+/**
+ * What M1Catalog may HOLD once the models are the components' own (spec 12 rules 4+5, inc 5b B2): no model data and no
+ * literal list. Judged over its SOURCE TEXT against the LOADED catalog (derived): exactly ONE `new ClassModel().init({`
+ * (its own placedModel — the placed unit cannot come from a model source it is the loader of), and no catalogued class
+ * name as a string literal (a hand list of names, a per-class entry method, a `defined('X')` slot — every spelling holds one).
+ */
+class CatalogHoldings {
+  private names: string[] = [];
+  constructor() {}
+  init(names: string[]): this {
+    this.names = names;
+    return this;
+  }
+  entryLiterals(text: string): number {
+    return [...text.matchAll(/new ClassModel\(\)\.init\(\{/g)].length;
+  }
+  /** Literal names in CODE: comments stripped, and the ONE sanctioned held model — placedModel()'s body, cut by its method boundary — excepted positionally. */
+  namedLiterals(text: string): string[] {
+    const start = text.indexOf('  placedModel(): ClassModel {\n');
+    const end = start < 0 ? -1 : text.indexOf('\n  }\n', start);
+    const code = (start < 0 || end < 0 ? text : text.slice(0, start) + text.slice(end + 4))
+      .split('\n')
+      .filter((l) => !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
+      .join('\n');
+    return this.names.filter((n) => new RegExp(`['"\`]${n}['"\`]`).test(code));
+  }
+}
+
+describe('M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; oopPO: the A claim "classNamed replaces the 74 entry methods" was false at A — 72 remained until B1)', () => {
+  const names = new M1Catalog().init().classes().map((c) => c.name);
+  const text = readFileSync(new Source().init().of('M1Catalog'), 'utf8');
+
+  it('GREEN on the real source: ONE init literal (placedModel) and NO catalogued name as a literal — every per-class entry method is gone', () => {
+    expect(names.length).toBeGreaterThan(60);
+    const holdings = new CatalogHoldings().init(names);
+    expect(holdings.entryLiterals(text)).toBe(1);
+    expect(holdings.namedLiterals(text)).toEqual([]);
+    expect(text).not.toMatch(/^  \w+Class\(\): ClassModel \{$/m);
+  });
+
+  it('is failable: a seeded per-class entry method, a seeded literal name list and a seeded defined() slot are each SEEN (seed -> RED)', () => {
+    const holdings = new CatalogHoldings().init(names);
+    const entry = text.replace('  classes(): ClassModel[] {', "  fileServerClass(): ClassModel {\n    return new ClassModel().init({\n      name: 'FileServer',\n    });\n  }\n\n  classes(): ClassModel[] {");
+    expect(holdings.entryLiterals(entry)).toBe(2);
+    expect(holdings.namedLiterals(entry)).toEqual(['FileServer']);
+    const list = text.replace('  classes(): ClassModel[] {', "  order = ['Model', 'FileServer'];\n\n  classes(): ClassModel[] {");
+    expect(holdings.namedLiterals(list).sort()).toEqual(['FileServer', 'Model']);
+    const slot = text.replace('  classes(): ClassModel[] {', '  classes(): ClassModel[] {\n    this.defined(`UcpUnit`);');
+    expect(holdings.namedLiterals(slot)).toEqual(['UcpUnit']);
+    const outside = text.replace('  placedModel(): ClassModel {', "  extra = 'Folder';\n\n  placedModel(): ClassModel {"); // right beside the excepted body: still SEEN
+    expect(holdings.namedLiterals(outside)).toEqual(['Folder']);
+  });
+
+  it('rule 5: a process that NEVER loads gets classes() -> THROW (exit 1, the message); a loaded control exits 0 (through Child, the sanctioned spawner)', () => {
+    const url = pathToFileURL(new Source().init().of('M1Catalog')).href;
+    const run = (code: string) => Child.spawnSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', `import { M1Catalog } from '${url}';\n${code}`], { encoding: 'utf8' });
+    const unloaded = run('new M1Catalog().init().classes();');
+    expect(unloaded.status).toBe(1);
+    expect(unloaded.stderr).toContain('M1Catalog: not loaded — await M1Catalog.load() once per process before classes() (spec 12 rule 5)');
+    const loaded = run('await M1Catalog.load();\nprocess.stdout.write(String(new M1Catalog().init().classes().length));');
+    expect(loaded.status).toBe(0);
+    expect(Number(loaded.stdout)).toBe(names.length);
+  }, 15000); // budget: two tsx child processes, 1.4 s measured alone; ~2.5x a full-load estimate
+});

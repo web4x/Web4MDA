@@ -74,7 +74,7 @@ Tron, 2026-09-30 (verbatim, banked in oopPO's anchor 0b56718a):
 5. **`M1Catalog` aggregates.** `classes()` walks the component tree and collects each component's models.
    - The placed-`M1Catalog` exemption (eamd-ucp rule 9) is revisited: once models live in components, M1Catalog carries **no model data of its own**. Its own model can move into `M1Catalog/latest/model/` like any other component's.
 6. **The repo layout = the EAMD layout.**
-   - `package.json`, `scripts/`, `spec/` and `node_modules` stay at the repo root. The component tree lives at `Components/com/ceruleanCircle/Web4MDA/`.
+   - `package.json`, `scripts/`, `spec/` and `node_modules` stay at the repo root. The component tree lives at `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/`.
    - `gen/EAMD.ucp` becomes redundant for everything the component folders now hold. Its removal is the last step, once nothing reads it.
 
 ## Increments (oopExpert builds, oopTester gates failable both ways on isolated clones, oopPO verifies every sha, Tron rules DONE)
@@ -85,7 +85,7 @@ Tron, 2026-09-30 (verbatim, banked in oopPO's anchor 0b56718a):
 | 1 | **`DefaultFile`/`DefaultFolder` contract + `NodeJSFile`/`NodeJSFolder` over `fs/promises`**. Folder `create`/`list`/`file`/`folder`; `writeAtomic`. | Round trip on a temp root. Every operation is failable (seed a sync fallback, a stored path string, a swallowed error → RED). Generated JS executes. Browser purity holds. |
 | 2 | **Route all 9 raw fs sites through `NodeJSFile`/`NodeJSFolder`** (`M1Class.save`, `M1Graph`, `M1Sample`, `M1Catalog`, `M2OoshClass`, `M2PlantUmlClass`, `NpmPackage` via `writeAtomic`, `OoshUnit`, `NodeShell.exists`). `NodeShell.run` (spawn) stays, outside the file contract. | **Derived scan: no `node:fs` import outside the two NodeJS classes** (a seeded raw import → RED). `gen/` byte-identical before and after (pure refactor). Pipeline green. |
 | 3 | **`BrowserFile`/`BrowserFolder` + `FileServer`** (layer 4 + server executor), with the rule-3 security. | Real HTTP in a child process. Traversal, absolute path and symlink escape are **refused** (each seeded). Binding is 127.0.0.1 only. A browser-side round trip through the server equals the NodeJS round trip. |
-| 4 | **Repo mirrors the EAMD layout.** Move sources and tests into `Components/…/<Component>/latest/{src,test}`; update `tsconfig`/`vitest`/bootstrap paths; `npm start`/`npm test` stay cold-green. | Every former `src/X.ts` sits at its layout path. `npm start`/`npm test` stay cold-green (AC1/AC19). Pipeline green. |
+| 4 | **Repo mirrors the EAMD layout.** Move sources and tests into `EAMD.ucp/Components/…/<Component>/latest/{src,test}`; update `tsconfig`/`vitest`/bootstrap paths; `npm start`/`npm test` stay cold-green. | Every former `src/X.ts` sits at its layout path. `npm start`/`npm test` stay cold-green (AC1/AC19). Pipeline green. |
 | 5 | **Component-owned models.** Split `M1Catalog`'s 67 methods into each component's `model/`; `classes()` becomes a derived walk; each model generates its component's `src/` **through `NodeJSFile`**; `src/` is committed as generated. | The generated `src/` equals the committed `src/` for every component (derived). A seeded hand-edit in `src/` → RED. `classes()` has no literal list (seed one → RED). Catalog equals the components on disk. |
 | 6 | **Retire the redundant `gen/EAMD.ucp` parts** + the rule-9 exemption review. | Nothing reads `gen/` for what components hold. `gen/` equals pipeline output. |
 

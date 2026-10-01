@@ -19,7 +19,7 @@
 
 ## Measured starting point (Web4MDA origin `f7838bf`, oopPO, 2026-10-01)
 
-Seven component directories under `Components/com/ceruleanCircle/Web4MDA/`, each `latest/{model,src/<language>/EAM/layerN,test}`:
+Seven component directories under `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/`, each `latest/{model,src/<language>/EAM/layerN,test}`:
 
 | Today | Its own component dir | Layer | Extends | TRON Feedback |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@ Blast radius measured on `f7838bf`: 27 files outside the five dirs reference the
 
 ## Acceptance criteria (each failable: seed → RED by its named reason → revert → GREEN; isolated clone; whole suite cold)
 
-- **MA1 — no separate components.** A derived scan of `Components/` finds **no** component directory named `NodeJSFile`, `NodeJSFolder`, `BrowserFile`, `BrowserFolder` or `FileServer`. Seed: re-create one → RED.
+- **MA1 — no separate components.** A derived scan of `EAMD.ucp/Components/` finds **no** component directory named `NodeJSFile`, `NodeJSFolder`, `BrowserFile`, `BrowserFolder` or `FileServer`. Seed: re-create one → RED.
 - ~~**MA2 — they are units: model generalizes `UcpUnit`, not `DefaultFile`**~~ **MA2 — TYPE PRESERVED (revised on Tron's feedback):** each of the five classes' model generalization and interfaces equal their pre-migration values (`DefaultFile` / `DefaultFolder` / `UcpComponent<FileServerModel>`, + `Process` for the browser pair), and each is a `UcpUnit` by inheritance — judged from the MODEL, never by grepping source (oracle law). Seed: a moved class whose generalization changed → RED.
 - **MA3 — owned by the right component, FROM THE RELATIONSHIP:** each moved class's model carries exactly one `containedBy` relationship to its owner and `ownerOf` derives the owner from it (seed: drop it → the class is re-derived as its own component → RED by name). The catalog/runtime unit set of `DefaultFile` contains exactly `NodeJSFile`, `BrowserFile` (+ its own classes); of `DefaultFolder` exactly `NodeJSFolder`, `BrowserFolder`, `FileServer`, `FileServerModel` (+ its own). Derived, not a hand list. Seed: a unit in the wrong owner → RED.
 - **MA4 — layers hold.** Layer-2 units at `EAM/layer2`, layer-4 units at `EAM/layer4` and implementing `Process` (eamd-ucp.md rule). Seed: a browser unit at layer 2 → RED.
