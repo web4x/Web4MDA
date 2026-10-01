@@ -1,8 +1,8 @@
-import { FileServerModel } from '../layer3/FileServerModel.class.js';
-import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
-import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
-import { NodeShell } from '../../../../../../latest/src/thinglish.js/EAM/layer2/NodeShell.class.js';
-import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
+import { FileServerModel } from '../layer3/FileServerModel.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from './NodeJSFolder.js';
+import { NodeShell } from '../../../../../../latest/src/js/EAM/layer2/NodeShell.js';
+import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
 
 export class FileServer extends UcpComponent {
   listener = undefined;

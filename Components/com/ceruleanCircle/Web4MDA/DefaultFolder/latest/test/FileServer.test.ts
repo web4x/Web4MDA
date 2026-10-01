@@ -51,7 +51,7 @@ class ServerProcess {
     const script = `${scratch}/serve.mts`;
     writeFileSync(
       script,
-      `import { FileServer } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts';\n` +
+      `import { FileServer } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/FileServer.ts';\n` +
         'const server = await new FileServer().init().listen();\n' +
         'console.log(JSON.stringify({ port: server.port, address: server.address }));\n' +
         "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",

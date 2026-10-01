@@ -1,6 +1,6 @@
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
-import { FileServer } from '../../../../../../FileServer/latest/src/ts/EAM/layer2/FileServer.js';
+import { FileServer } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/FileServer.js';
 import { Interface } from '../../../../../../latest/src/ts/EAM/layer2/Interface.js';
 import { Process } from '../../../../../../latest/src/ts/EAM/layer3/Process.js';
 

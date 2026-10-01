@@ -71,10 +71,10 @@ class LayoutOracle {
     this.homes.set(n, home);
     return home;
   }
-  /** A UNIT: a UcpComponent descendant held in ANOTHER component's src — it lives in that component, it is not one. */
+  /** A UNIT: any class whose HELD source lives in ANOTHER component's src — it lives in that component, it is not one (plan 2026-10-01 M3: FileServerModel). */
   private unitHome(n: string): string {
     const home = this.home(n);
-    return home !== n && home !== 'Web4MDA' && this.is(n, UcpComponent as unknown as Ctor) ? home : '';
+    return home !== n && home !== 'Web4MDA' ? home : '';
   }
   owner(n: string): string {
     if (n === 'Web4MDA') return 'Web4MDA';

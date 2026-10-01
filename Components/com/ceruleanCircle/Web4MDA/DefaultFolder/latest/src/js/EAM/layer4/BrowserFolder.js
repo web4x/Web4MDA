@@ -2,7 +2,7 @@ import { BrowserFile } from '../../../../../../DefaultFile/latest/src/js/EAM/lay
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../layer2/DefaultFolder.js';
 import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
-import { FileServer } from '../../../../../../FileServer/latest/src/js/EAM/layer2/FileServer.js';
+import { FileServer } from '../layer2/FileServer.js';
 import { Interface } from '../../../../../../latest/src/js/EAM/layer2/Interface.js';
 import { Process } from '../../../../../../latest/src/js/EAM/layer3/Process.js';
 

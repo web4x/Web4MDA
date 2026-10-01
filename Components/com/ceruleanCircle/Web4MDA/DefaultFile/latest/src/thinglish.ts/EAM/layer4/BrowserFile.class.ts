@@ -1,6 +1,6 @@
 import { DefaultFile } from '../layer2/DefaultFile.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
-import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.ts/EAM/layer2/FileServer.class.js';
+import { FileServer } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/FileServer.class.js';
 import { Interface } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/Interface.class.js';
 import { Process } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Process.interface.js';
 

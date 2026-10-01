@@ -1,43 +1,41 @@
-import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
-import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
 import { FileServerModel } from '../layer3/FileServerModel.class.js';
-import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
-import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/NodeJSFolder.class.js';
-import { NodeShell } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/NodeShell.class.js';
-import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFolder } from './NodeJSFolder.class.js';
+import { NodeShell } from '../../../../../../latest/src/thinglish.js/EAM/layer2/NodeShell.class.js';
+import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
-export class FileServer extends UcpComponent<FileServerModel> {
-  private listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined;
-  private boundPort = 0;
+export class FileServer extends UcpComponent {
+  listener = undefined;
+  boundPort = 0;
   constructor() {
     super();
   }
 
-  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+  static get typeArguments() {
     return { UcpComponent: [FileServerModel] };
   }
 
-  get host(): string {
+  get host() {
     return '127.0.0.1';
   }
 
-  get port(): number {
+  get port() {
     return this.boundPort;
   }
 
-  get origin(): string {
+  get origin() {
     return `http://${this.host}:${this.port}`;
   }
 
-  get maxBody(): number {
+  get maxBody() {
     return 16 * 1024 * 1024;
   }
 
-  get operations(): string[] {
+  get operations() {
     return ['file.read', 'file.write', 'file.exists', 'file.remove', 'folder.exists', 'folder.remove', 'folder.create', 'folder.list'];
   }
 
-  async listen(): Promise<this> {
+  async listen() {
     const http = await import('node:http');
     const server = http.createServer((request, response) => {
       void this.answer(request, response);
@@ -52,11 +50,11 @@ export class FileServer extends UcpComponent<FileServerModel> {
     return this;
   }
 
-  get address(): unknown {
+  get address() {
     return this.listener === undefined ? undefined : this.listener.address();
   }
 
-  async close(): Promise<this> {
+  async close() {
     const server = this.listener;
     this.listener = undefined;
     if (server === undefined) return this;
@@ -65,7 +63,7 @@ export class FileServer extends UcpComponent<FileServerModel> {
     return this;
   }
 
-  async answer(request: AsyncIterable<Uint8Array> & { method?: string | undefined; headers: Record<string, string | string[] | undefined> }, response: { writeHead(status: number, headers: Record<string, string>): unknown; end(body: string): unknown }): Promise<void> {
+  async answer(request, response) {
     let status = 200;
     let body = {};
     try {
@@ -94,7 +92,7 @@ export class FileServer extends UcpComponent<FileServerModel> {
     response.end(JSON.stringify(body));
   }
 
-  admit(method: string | undefined, headers: Record<string, string | string[] | undefined>): void {
+  admit(method, headers) {
     if (method !== 'POST') throw this.refusal(`method '${String(method)}' — only POST`);
     if (headers['host'] !== `${this.host}:${this.port}`) throw this.refusal(`Host '${String(headers['host'])}' is not ${this.host}:${this.port}`);
     const origin = headers['origin'];
@@ -103,7 +101,7 @@ export class FileServer extends UcpComponent<FileServerModel> {
     if (type !== 'application/json') throw this.refusal(`Content-Type '${String(headers['content-type'])}' is not application/json`);
   }
 
-  async execute(request: Record<string, unknown>): Promise<unknown> {
+  async execute(request) {
     const operation = String(request['operation'] ?? '');
     const path = String(request['path'] ?? '');
     if (!this.operations.includes(operation)) throw this.refusal(`operation '${operation}' is not in the file-unit contract`);
@@ -124,14 +122,14 @@ export class FileServer extends UcpComponent<FileServerModel> {
     }));
   }
 
-  names(path: string): string[] {
+  names(path) {
     if (path.startsWith('/') || path.includes('\\') || path.includes('\0') || /^[A-Za-z]:/.test(path)) throw this.refusal(`'${path}' is not a relative path under the root`);
     const names = path.split('/').filter((n) => n !== '' && n !== '.');
     if (names.includes('..')) throw this.refusal(`'${path}' escapes the root ('..')`);
     return names;
   }
 
-  async folderAt(path: string): Promise<DefaultFolder> {
+  async folderAt(path) {
     const names = this.names(path);
     const root = await this.root();
     const realRoot = await NodeJSFile.whereIs(root);
@@ -143,7 +141,7 @@ export class FileServer extends UcpComponent<FileServerModel> {
     return folder;
   }
 
-  async fileAt(path: string): Promise<DefaultFile> {
+  async fileAt(path) {
     const names = this.names(path);
     const last = names.pop();
     if (last === undefined) throw this.refusal(`'${path}' names no file`);
@@ -153,7 +151,7 @@ export class FileServer extends UcpComponent<FileServerModel> {
     return file;
   }
 
-  private async confine(unit: DefaultFile | DefaultFolder, realRoot: string): Promise<void> {
+  async confine(unit, realRoot) {
     let real = '';
     try {
       real = await NodeJSFile.whereIs(unit);
@@ -163,23 +161,23 @@ export class FileServer extends UcpComponent<FileServerModel> {
     if (real !== '' && real !== realRoot && !real.startsWith(`${realRoot}/`)) throw this.refusal(`'${unit.path}' leaves the root through a link`);
   }
 
-  private async root(): Promise<DefaultFolder> {
+  async root() {
     return new NodeJSFolder().init({
       name: await new NodeShell().init().root(),
     });
   }
 
-  private refusal(message: string): Error {
+  refusal(message) {
     const error = new Error(`FileServer refused: ${message}`);
     error.name = 'FileServerRefusal';
     return error;
   }
 
-  private isRefusal(error: unknown): boolean {
+  isRefusal(error) {
     return error instanceof Error && error.name === 'FileServerRefusal';
   }
 
-  static async ask(unit: DefaultFile | DefaultFolder, operation: string, content = ''): Promise<any> {
+  static async ask(unit, operation, content = '') {
     const origin = new URL(unit.path).origin;
     const response = await fetch(`${origin}/`, {
       method: 'POST',
@@ -197,7 +195,7 @@ export class FileServer extends UcpComponent<FileServerModel> {
     return Reflect.get(Object(answer), 'result');
   }
 
-  static async entries(folder: DefaultFolder): Promise<Array<{ name: string; kind: string }>> {
+  static async entries(folder) {
     return FileServer.ask(folder, 'folder.list');
   }
 }

@@ -43,6 +43,15 @@ export class FileServerModelDefinition {
           multiplicity: '1',
           redefines: '',
         }),
+        new RelationshipModel().init({
+          uuid: '14ca2c32-29ec-4dcc-82e5-4905ee324036',
+          name: '',
+          kind: 'containedBy',
+          source: 'FileServerModel',
+          target: 'DefaultFolder',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }

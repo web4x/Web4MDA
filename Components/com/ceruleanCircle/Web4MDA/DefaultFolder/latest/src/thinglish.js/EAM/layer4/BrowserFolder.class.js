@@ -2,7 +2,7 @@ import { BrowserFile } from '../../../../../../DefaultFile/latest/src/thinglish.
 import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js';
 import { DefaultFolder } from '../layer2/DefaultFolder.class.js';
 import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
-import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js';
+import { FileServer } from '../layer2/FileServer.class.js';
 import { Interface } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Interface.class.js';
 import { Process } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Process.interface.js';
 
