@@ -15,6 +15,8 @@ method       = name , "(" , [ params ] , ")" , [ ":" , type ] , block ;
 params       = param , { "," , param } ;
 param        = name , ":" , type , [ "=" , expr ] ;
 version      = "latest" | "prod" | tag ;`;
+  elements = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
+  held = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' };
   constructor() {
     super();
   }

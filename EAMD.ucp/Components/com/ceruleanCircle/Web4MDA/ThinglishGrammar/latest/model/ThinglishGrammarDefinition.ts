@@ -22,6 +22,31 @@ export class ThinglishGrammarDefinition {
       typeArguments: { UcpComponent: ['ThinglishGrammarModel'] },
       imports: [
         new ImportModel().init({
+          uuid: 'ec486a04-438a-4e7e-8fec-e2c82e78d479',
+          name: 'M3Attribute',
+          declaredBy: 'M3Attribute',
+        }),
+        new ImportModel().init({
+          uuid: 'f85344a4-9499-4bb2-876b-313cad6cddb0',
+          name: 'M3Class',
+          declaredBy: 'M3Class',
+        }),
+        new ImportModel().init({
+          uuid: 'bbacc4b4-5105-46cb-9724-f7b0994574b6',
+          name: 'M3Method',
+          declaredBy: 'M3Method',
+        }),
+        new ImportModel().init({
+          uuid: 'ef1f1088-bd29-485f-bccd-a2d5ef439cbf',
+          name: 'M3Relationship',
+          declaredBy: 'M3Relationship',
+        }),
+        new ImportModel().init({
+          uuid: '4773a949-ae6e-4ca6-a79a-141b9c2906c8',
+          name: 'Version',
+          declaredBy: 'Version',
+        }),
+        new ImportModel().init({
           uuid: 'c2e9a4bd-c69d-4cab-af58-9e46ac2f4985',
           name: 'ThinglishGrammarModel',
           declaredBy: 'ThinglishGrammarModel',
@@ -43,6 +68,91 @@ export class ThinglishGrammarDefinition {
             "return this.model.ebnf ?? '';",
           ],
           isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '714dfe98-9b8d-4f46-a7ab-bb1330f6d6cd',
+          name: 'keywords',
+          parameters: [
+          ],
+          returnType: "string[]",
+          body: [
+            "const values = this.versionValues;",
+            "return [...new Set([...this.ebnf.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '56feea67-4405-4210-a4a2-300fff04bb3c',
+          name: 'versionValues',
+          parameters: [
+          ],
+          returnType: "string[]",
+          body: [
+            "const production = /^version\\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';",
+            "return [...production.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? '');",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '095a6470-43d5-4a1a-a5cb-9a6af353f7db',
+          name: 'elements',
+          parameters: [
+          ],
+          returnType: "Record<string, string>",
+          body: [
+            "return this.model.elements ?? {};",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'b0e8581a-f9fd-4933-9e84-e33beec6b382',
+          name: 'held',
+          parameters: [
+          ],
+          returnType: "Record<string, string>",
+          body: [
+            "return this.model.held ?? {};",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '2cd8b824-f569-4655-b328-ea188b55a75e',
+          name: 'elementOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8f9e61b9-32f6-493b-b24d-f5bfa651fe70',
+              name: 'keyword',
+              type: "string",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "object | undefined",
+          body: [
+            "const m3 = { M3Attribute, M3Class, M3Method, M3Relationship };",
+            "return Reflect.get(m3, this.elements[keyword] ?? '');",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '3e311094-7333-49ef-a271-1c9e7d9e4da8',
+          name: 'versionOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'bde30129-d846-498a-bda4-986cf6553b32',
+              name: 'value',
+              type: "string",
+              defaultValue: '',
+            }),
+          ],
+          returnType: "Version",
+          body: [
+            "return Version.named(value, this);",
+          ],
           visibility: 'public',
         }),
       ],

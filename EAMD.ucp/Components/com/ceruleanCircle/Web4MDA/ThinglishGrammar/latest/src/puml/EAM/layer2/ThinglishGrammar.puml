@@ -3,5 +3,11 @@
 class ThinglishGrammar extends UcpComponent {
   +constructor()
   +ebnf: string
+  +keywords: string[]
+  +versionValues: string[]
+  +elements: Record<string, string>
+  +held: Record<string, string>
+  +elementOf(keyword: string): object | undefined
+  +versionOf(value: string): Version
 }
 @enduml

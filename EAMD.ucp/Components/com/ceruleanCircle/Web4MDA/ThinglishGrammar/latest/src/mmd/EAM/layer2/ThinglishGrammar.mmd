@@ -3,5 +3,11 @@ classDiagram
   class ThinglishGrammar {
     +constructor()
     +ebnf string
+    +keywords string[]
+    +versionValues string[]
+    +elements Record<string, string>
+    +held Record<string, string>
+    +elementOf(keyword) object | undefined
+    +versionOf(value) Version
   }
   UcpComponent <|-- ThinglishGrammar

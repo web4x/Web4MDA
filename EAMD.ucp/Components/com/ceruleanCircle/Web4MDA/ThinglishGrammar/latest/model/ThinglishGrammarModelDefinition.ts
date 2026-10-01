@@ -32,6 +32,20 @@ export class ThinglishGrammarModelDefinition {
           visibility: 'public',
           initializer: "`unit         = namespace , { dependency } , ( class | interface ) ;\nnamespace    = \"namespace\" , qualifiedName ;\ndependency   = \"dependency\" , qualifiedName , \".\" , version ;\nclass        = \"class\" , Name , [ typeParams ] , [ \"extends\" , type ] , [ \"implements\" , type , { \",\" , type } ] , \"{\" , { member } , \"}\" ;\ninterface    = \"interface\" , Name , [ typeParams ] , [ \"extends\" , type , { \",\" , type } ] , \"{\" , { member } , \"}\" ;\nmember       = attribute | property | relationship | collection | method ;\nattribute    = \"attribute\" , name , \":\" , type , [ \"=\" , expr ] ;\nproperty     = \"property\" , name , \":\" , type , [ \"get\" , block ] , [ \"set\" , \"(\" , name , \")\" , block ] ;\nrelationship = \"relationship\" , name , \":\" , type ;\ncollection   = \"collection\" , name , \":\" , type ;\nmethod       = name , \"(\" , [ params ] , \")\" , [ \":\" , type ] , block ;\nparams       = param , { \",\" , param } ;\nparam        = name , \":\" , type , [ \"=\" , expr ] ;\nversion      = \"latest\" | \"prod\" | tag ;`",
         }),
+        new AttributeModel().init({
+          uuid: 'c690f250-f48d-4a40-b06c-1486c4f9d579',
+          name: 'elements',
+          type: "Record<string, string>",
+          visibility: 'public',
+          initializer: "{ dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }",
+        }),
+        new AttributeModel().init({
+          uuid: 'b58f873d-f737-4546-b996-c46878df43a9',
+          name: 'held',
+          type: "Record<string, string>",
+          visibility: 'public',
+          initializer: "{ namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' }",
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

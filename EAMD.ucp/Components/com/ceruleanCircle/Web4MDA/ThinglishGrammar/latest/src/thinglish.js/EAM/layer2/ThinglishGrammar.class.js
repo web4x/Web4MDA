@@ -1,3 +1,8 @@
+import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/thinglish.js/EAM/layer2/M3Attribute.class.js';
+import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js';
+import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js';
+import { M3Relationship } from '../../../../../../MOF/M3/M3Relationship/latest/src/thinglish.js/EAM/layer2/M3Relationship.class.js';
+import { Version } from '../../../../../../Version/latest/src/thinglish.js/EAM/layer2/Version.class.js';
 import { ThinglishGrammarModel } from '../layer3/ThinglishGrammarModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
@@ -12,6 +17,33 @@ export class ThinglishGrammar extends UcpComponent {
 
   get ebnf() {
     return this.model.ebnf ?? '';
+  }
+
+  get keywords() {
+    const values = this.versionValues;
+    return [...new Set([...this.ebnf.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));
+  }
+
+  get versionValues() {
+    const production = /^version\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';
+    return [...production.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? '');
+  }
+
+  get elements() {
+    return this.model.elements ?? {};
+  }
+
+  get held() {
+    return this.model.held ?? {};
+  }
+
+  elementOf(keyword) {
+    const m3 = { M3Attribute, M3Class, M3Method, M3Relationship };
+    return Reflect.get(m3, this.elements[keyword] ?? '');
+  }
+
+  versionOf(value) {
+    return Version.named(value, this);
   }
 }
 
