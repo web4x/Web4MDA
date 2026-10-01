@@ -18,7 +18,7 @@ Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every
 | 9 | [ONCE — the loader, and the OS Web4MDA starts](once.md) | **Owned by oopPO.** Tron: *"a loader named ONCE, which is itself a UcpComponent and will be the OS that Web4MDA starts to load the components that are genereated under gen through a bytestream and register them with the js runtime"*. A NEW ONCE inside Web4MDA (ruled), ESM- and **bytestream**-native: reads a generated component **as bytes** (a path-import is not an implementation of the rule), registers every class it obtains with the JS runtime, and calls each `static start()` **exactly once**. A byte-loaded class is indistinguishable from an imported one — it answers `type()` with its own `ClassModel`. Borrows ONCE 4.3.0's vocabulary and lifecycle (`Namespace.declare`, `declarationListPerScript` → `startClass()`, `canLoad()` bidding) and **shares none of its code**; **4.3.0 is left untouched**. ACCEPTED RISK on the record: two ONCEs, a DRY tension Tron accepted for now. AC10–AC13. |
 | 10 | [EAMD.ucp — the repository layout](eamd-ucp.md) | `gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/…`: Namespace (a Folder; idempotent `Namespace.declare`), Version (`latest` = git HEAD), every UcpComponent class its own component folder, `src|test/<lang>/EAM/layerN/` (1 ONCE · 2 classes · 3 interfaces+models · 4 Processes · 5 views); paths are derived getters, never stored; no loose file under `src/MOF/`. |
 | 11 | [The self-describing MOF](mof-self.md) | Releases mof.md §B for the MOF classes: one-time reader import → the catalog is the source, `src/MOF` reproduced; no factories (`new X().init(modelJSON)` only — `static create()` and `instantiate()` removed); `instanceOf` as a model relationship; MOF browser-clean by dynamic import; `ClassModel.namespace` places MOF components at `Web4MDA/latest/MOF/<Mx>/<Component>/latest/`; generated whole-MOF and M2AbstractClass diagrams. |
-| 12 | [Component-owned models and file units](component-model.md) | `DefaultFile` contract → `NodeJSFile`/`NodeJSFolder` (the only `node:fs` users) → `BrowserFile`/`FileServer` (127.0.0.1, root-jailed); each component owns `model/` that generates its `src/`; `M1Catalog` aggregates; repo mirrors the EAMD layout. |
+| 12 | [Component-owned models and file units](component-model.md) | `DefaultFile` contract → `NodeJSFile`/`NodeJSFolder` (the only `node:fs` users) → `BrowserFile`/`FileServer` (127.0.0.1, root-jailed) — **CORRECTION PLANNED 2026-10-01 (Tron): these are `UcpUnit`s INSIDE `DefaultFile`/`DefaultFolder` (layer 2 / layer 4), not separate components; `FileServer` an interim unit of `DefaultFolder` → [migration plan](plans/2026-10-01-file-units-integration.md)**; each component owns `model/` that generates its `src/`; `M1Catalog` aggregates; repo mirrors the EAMD layout. |
 
 ## Reading order
 
@@ -47,4 +47,17 @@ The approved Claude Code plans that drove spec changes, kept **in git** under [`
 | 2026-09-29 | [The self-describing MOF](plans/2026-09-29-spec11-mof-self.md) | mof-self.md (new), mof.md |
 | 2026-09-30 | [Tree = TreeNode, File ≠ Unit, UcpUnit extends File](plans/2026-09-30-tree-treenode-unit.md) | ucp.md, thinglish.md, eamd-ucp.md |
 | 2026-09-30 | [Component-owned models and file units](plans/2026-09-30-component-model-files.md) | component-model.md (new), ucp.md |
+| 2026-10-01 | [File/Folder platform classes become UNITS of DefaultFile/DefaultFolder](plans/2026-10-01-file-units-integration.md) — **PROPOSED by oopPO, awaiting Tron's approval** | component-model.md, ucp.md, index.md |
 
+## Future tasks
+
+Named by Tron, **not scheduled** — Tron ranks and releases each one; nothing here is built until he does. A task moves out of this list when its plan is approved (it then appears under **Plans**).
+
+| # | Task | Source | State |
+|---|---|---|---|
+| F1 | **Dedicated, full-blown HTTPS server with Router UcpComponents** — replaces the interim `FileServer` unit of `DefaultFolder` | Tron, 2026-10-01 | not specified yet |
+| F2 | **ONCE** — the byte-stream loader that registers and starts generated components ([once.md](once.md), increment 4) | Tron | specified, HELD for Tron's release |
+| F3 | **Unit / scenario store** — models become scenario units in ONE store ([ucp.md](ucp.md) T5.2/3/5) | Tron | HELD |
+| F4 | **copy-on-init** ([component-model.md](component-model.md)) | Tron | HELD |
+
+**Open questions awaiting Tron (decide before the related build):** keep the M3 family together as one rule? · are helper classes production classes (oopPO recommends keeping the pins)? · the 09-23 stash in the shared repo (oopPO recommends: drop the stash, keep its patch). ~~Is FileServer a layer-4 Process?~~ — superseded 2026-10-01: FileServer is an interim unit of DefaultFolder (layer unchanged) until F1.
