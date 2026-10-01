@@ -220,6 +220,7 @@ export class Room {
 ## 7. The scenario unit is the model — and the only transport
 
 - The scenario-unit JSON **is** the model; it is the only thing that crosses a process boundary (REST, files, queues). REST = *REpresentational State Transfer*: the unit is the representation. **There is no invented wire format, no DTO layer, no mapper.**
+- *(2026-10-01: the concrete ScenarioUnit, its JSON shape and the ONE store are specified in [scenario.md](scenario.md), spec 13.)*
 - A class that is part of the model can turn itself into a unit and be rebuilt from one: `toUnit(): ScenarioUnit` / `static from(unit: ScenarioUnit): X` (= `new X().init(...)`, §3). Those two live **on the class**, not in a serializer.
 - **Ingress exemption**: a native binary (multipart upload) may enter as bytes **only at the edge**, and is converted into a scenario unit immediately by its `MimeType` class. The binary never propagates inward.
 

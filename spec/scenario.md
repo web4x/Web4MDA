@@ -1,0 +1,80 @@
+# Scenario units — the ONE store (Scenario/Index), IORs, ScenarioUnit
+
+*Spec 13 — Tron, 2026-10-01. Plan of record: [plans/2026-10-01-scenario-units.md](plans/2026-10-01-scenario-units.md) (approved in plan mode). Releases the held Unit/scenario store of [ucp.md](ucp.md) T5.2/3/5. **This iteration = attribute design + derived paths + method STUBS; method bodies are the FOLLOWING spec iteration.***
+
+## Tron's directive (verbatim, 2026-10-01)
+
+> "by the model migration we lost the EAMD.ucp main folder and the Scneario folder next to Componetns for the start of the unit/scenario work. … for each file there will be a scenario unit created. a unit is already defined. its uniqe and lives in ONE place and keeps track of its ln links and copies. the ONE place is the Scenario/Index. That folder and Scenario should be implimeted in the same structure as the /var/dev/Workspaces/web4x/Web4RawBin/scenario/index/0/0/0/0/0/00000000-0000-4000-8000-000000000001.scenario.json directory and scenario.json, with little but important changes. Obviously we need a SceanrioUnit UcpComponent. all UcpComponents can export a scenario.json, by adding a ior and an ownerIor to the model attribute in a json. the model is the json of the UcpComponents model. in a scenario relationships become the scenario.iors like the tests in …/005dbd3e-….scenario.json the tests are a collection which is a relationship with a multiplicity higher than 1. … So in Scenarios relarionships and collections become IORs. Iors reference the UcpComponent like dependencies. e.g. ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest … instances are then "ownerIor": "ior:instance://prod.wo-da.de:1234/276e4981-4415-4e31-af3f-c19217322725" dependencies then compile to imports. … ScenarioUnit have a collection of links where ln links or even remote IOR links of the SAME ScenarioUnit are pointing to the ONE location in the index they also have a collection of copies wehich have to be syncroniyed local or remotly these collections are part of the ScenarioUnitModel with ior,model { ...other, links: [], copies []},ownerIor. UcpComponents will have getters for their scenarios and can be initialiyed by a scenario. Once later will have to find out if the scenarios referenced component is already loaded or has to be loaded. focus currently on the attribute design and prepare the method stubs for all of these and metion in comments that they will be implemented in the following spec iteration. use the DefaultFile infrastructure to manage the ScenarioUnit index storage and retrieveel and linking and copying. EAMD.ucp/Scenario/type/. there will be a reflection of the component namespaces and under eg. com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute there will be a ln link to the ScenarioUnit.jason in the index with a speakable name."
+
+Rulings (AskUserQuestion, 2026-10-01): **a real `EAMD.ucp/` folder** (Components moves into it); **Thinglish grammar + parser stub now** (see [thinglish.md](thinglish.md) §PIM grammar).
+
+## 1. Layout — EAMD.ucp restored
+
+Measured: `EAMD.ucp` only ever existed as `gen/EAMD.ucp/` (deleted with gen/ in `8bbf43c`); `Scenario` was never on disk. `M1Layout` still models `<root>/EAMD.ucp/Components`. Target:
+
+```
+<repo>/EAMD.ucp/
+  Components/com/ceruleanCircle/Web4MDA/…                        unchanged inside (moved from <repo>/Components)
+  Scenario/
+    Index/<c1>/<c2>/<c3>/<c4>/<c5>/<uuid>.scenario.json          the ONE place of every unit
+    type/<namespace folders, mirroring Components>/<speakable>.scenario.json   → relative ln into Index
+```
+
+- **Index sharding** = Web4RawBin's rule: the first 5 hex characters of the uuid (dashes removed), one directory per character.
+- **`Scenario/type/`** reflects the component namespaces (same nested folders as `Components/`); under a component's namespace folder (e.g. `…/MOF/M3/M3Attribute/`) each unit of that type has a **relative `ln` link with a speakable name** into its ONE index file.
+
+## 2. scenario.json — the unit on disk
+
+```json
+{ "ior": "ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest",
+  "model": { "uuid": "…", "name": "…", "…": "the component's model.toJSON()",
+             "links":  ["Scenario/type/…/<speakable>.scenario.json", "ior:instance://host:port/<uuid>"],
+             "copies": ["ior:instance://other.host:1234/<uuid>"] },
+  "ownerIor": "ior:instance://prod.wo-da.de:1234/276e4981-4415-4e31-af3f-c19217322725" }
+```
+
+- Exactly three keys, as in Web4RawBin: **`ior`** = the component (TYPE) IOR, **`model`** = the UcpComponent's `model.toJSON()` ([model-json.md](model-json.md)), **`ownerIor`** = the owner's instance IOR. Identity = `model.uuid`.
+- **The important changes vs Web4RawBin:** (1) IORs carry **host:port + dotted namespace + version** (`ior:component://…/<ns>.<Name>.<version>`, `ior:instance://<host>:<port>/<uuid>`) instead of `ior:class:X` / `ior:instance:<uuid>[@origin]`; (2) **`links`** and **`copies`** are first-class collections inside `model` (Web4RawBin tracks only `unitLinks`, and copies only for federation).
+- **`links`** — every `ln` link (relative path) or remote IOR of the SAME unit, all pointing at its ONE index location. **`copies`** — every local or remote copy that must be kept synchronized.
+
+## 3. IORs — relationships become IORs
+
+| Model element | In a scenario |
+|---|---|
+| a relationship (multiplicity `0..1` / `1`) | ONE IOR string |
+| a **collection** (a relationship with multiplicity `0..n` / `1..n`) | an IOR **array** (like Web4RawBin's `tests`) |
+| ownership (`containedBy`, the owner) | `ownerIor` |
+| the unit's type | `ior` (`ior:component://…`) |
+| a dependency (`dependency …M3Element.prod`) | a versioned component IOR → **compiles to an import** |
+
+`version` = `latest` (git HEAD), `prod`, or a tag ([eamd-ucp.md](eamd-ucp.md) Versions). An IOR is a **class** (`Ior`), never a bare string in code; the JSON carries its string form.
+
+## 4. Classes (catalogued M1 classes, generated in every language)
+
+| Class | Kind | Implemented now | Stubs (following spec iteration) |
+|---|---|---|---|
+| `Ior` (+ `IorModel`: `scheme`, `host`, `port`, `namespace`, `name`, `version`, `uuid`) | UcpComponent | derived `toString()` | `static parse(text)` |
+| `ScenarioUnitModel extends ItemModel` | model | `ior`, `ownerIor`, `model` (incl. `links: string[]`, `copies: string[]`) | — |
+| `ScenarioUnit extends UcpComponent<ScenarioUnitModel>` | UcpComponent | getters `ior`, `ownerIor`, `uuid`, `links`, `copies`, derived `indexPath`, `typePath` | `save`, `load`, `link`, `unlink`, `copyTo`, `sync`, `resolve` |
+| `ScenarioIndex extends DefaultFolder` (model: `host`, `port`) | UcpComponent over `EAMD.ucp/Scenario/Index` | derived `pathOf(uuid)` | `put`, `get`, `has`, `remove`, `list`, `link`, `unlink`, `copy`, `sync`, `unitFor(file)` |
+| `DefaultFile` contract | existing | — | `link(target)` (relative `ln -s`), `copyTo(target)`: DefaultFile + BrowserFile refuse; **NodeJSFile stubs** (stays the only `node:fs` user) |
+| `UcpComponent` | existing | — | `get scenario(): ScenarioUnit`, `initFromScenario(unit): this` |
+
+- **Every stub throws ONE named error** (e.g. `"ScenarioIndex.put: implemented in the following spec iteration (spec/scenario.md)"`) and carries that comment — no silent half-implementation.
+- **All storage, retrieval, linking and copying go through the DefaultFile/DefaultFolder units** (NodeJSFile/NodeJSFolder on Node).
+- **Later (named, not now):** ONCE decides whether a scenario's referenced component is already loaded or must be loaded; one unit per file is created by `ScenarioIndex.unitFor(file)`.
+
+## 5. Increments
+
+S0 specs (oopPO) → S1 restore `EAMD.ucp/` (pure move, all root-relative paths rewritten atomically) → S2 Thinglish grammar + parser stubs → S3 `Ior` + `ScenarioUnit` + `ScenarioIndex` + contract stubs. oopPO ranks + sizes on fresh panels; oopExpert builds; oopTester gates; Tron rules DONE.
+
+## 6. Acceptance criteria (each failable: seed → RED by its named reason → revert → GREEN; isolated clone; cold whole suite)
+
+- **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no `Components/` at the repo root; `M1Layout`'s root == disk.
+- **SC2 index path:** `pathOf(uuid)` = 5 single-hex-char directories + `<uuid>.scenario.json` (seed: 4 chars → RED).
+- **SC3 scenario shape:** a ScenarioUnit's JSON has exactly `ior`, `model`, `ownerIor`; `model.links` / `model.copies` are arrays (seed: `links` outside `model` → RED).
+- **SC4 IOR grammar:** `Ior.toString()` = `ior:component://<host>:<port>/<ns>.<Name>.<version>` / `ior:instance://<host>:<port>/<uuid>` (seed: missing port → RED).
+- **SC5 stubs are honest:** every declared stub throws the named spec-iteration error; the stub list is DERIVED from the models (seed: a stub that returns silently → RED).
+- **SC6 no fs leak:** `node:fs` still only in NodeJSFile / NodeJSFolder (AC2, derived).
+- **SC7 catalogued + generated:** every new class is a catalogued M1 class generated in all languages; reproduce holds; class count = 74 + the new classes.
+- **SC8 Thinglish grammar of record:** the EBNF held by `ThinglishGrammar` equals the block in [thinglish.md](thinglish.md); every keyword maps to an M3 element (seed a divergence → RED).

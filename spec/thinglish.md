@@ -74,3 +74,64 @@ Thinglish.ts is `M2TypescriptClass` (types, visibility, `abstract`, `override`, 
 ## 5. Lineage
 
 Thinglish is the Web4x / ONCE ("Thing" + English) convention layer: things are classes, and what a language will not say — or will not keep — a convention says. The MDA makes the convention *generated*, never hand-written twice.
+
+## Thinglish as the minimal PIM language — the grammar (Tron, 2026-10-01; spec 13)
+
+> "Thinglish would be the minimal PIM OOP language with a minimal set of keywords to describe the PIM model to the generate e.g. Thinglish.ts … so thinglish would specify these keywords in a ebnf grammar from M3 elements in M2 and the compile the concepts of attributes, properties and relarionships where collections extend relationships as arrays and methods. These would compile to a M2 PIM and into e.g. Thinglish.ts"
+
+Until now Thinglish was conventions only (1–8 above). From spec 13 it is also a **minimal source language for the PIM**: a handful of keywords, each one an **M3 element**, compiled to the M2 PIM (the existing `ClassModel` / `AttributeModel` / `RelationshipModel` / `MethodModel`) and from there to every target language (e.g. Thinglish.ts). **This iteration:** the grammar of record (below, held by the `ThinglishGrammar` class — SC8 keeps them equal) + `ThinglishParser` method **stubs** (`parse(text): ClassModel`, `toPIM(…)`, `compile(language)`); the parser bodies are the following spec iteration.
+
+**Example (Tron's):**
+```
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.prod      // prod = a version
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
+
+class DemoComponent
+  extends UcpComponent<DemoModel>
+  implements Displayable {
+
+  attribute ...          // like the TypeScript DemoModel attributes
+  property ...           // getter/setter belonging to an interface
+      get { .... }
+      set(value) { .... }
+  relationship ...       // a reference to another component        → ONE IOR in a scenario
+  collection ...         // a reference to other components, array  → an IOR ARRAY in a scenario
+
+  someMethod()           // methods with parameters
+  {
+      body....
+  }
+}
+```
+
+**Grammar of record (EBNF):**
+```ebnf
+unit         = namespace , { dependency } , ( class | interface ) ;
+namespace    = "namespace" , qualifiedName ;
+dependency   = "dependency" , qualifiedName , "." , version ;
+class        = "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , "{" , { member } , "}" ;
+interface    = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , { member } , "}" ;
+member       = attribute | property | relationship | collection | method ;
+attribute    = "attribute" , name , ":" , type , [ "=" , expr ] ;
+property     = "property" , name , ":" , type , [ "get" , block ] , [ "set" , "(" , name , ")" , block ] ;
+relationship = "relationship" , name , ":" , type ;
+collection   = "collection" , name , ":" , type ;
+method       = name , "(" , [ params ] , ")" , [ ":" , type ] , block ;
+params       = param , { "," , param } ;
+param        = name , ":" , type , [ "=" , expr ] ;
+version      = "latest" | "prod" | tag ;
+```
+
+| Keyword | M3 element | M2 PIM | In a scenario ([scenario.md](scenario.md)) |
+|---|---|---|---|
+| `namespace` | (Namespace) | `ClassModel.namespace` | part of the component IOR |
+| `dependency` | (versioned component) | `ImportModel` | a component IOR → **compiles to an import** |
+| `class` / `interface` | M3Class | `ClassModel` (`isInterface`) | the `ior` (type) |
+| `extends` / `implements` | M3Relationship | `generalization` / `realization` | — |
+| `attribute` | M3Attribute | `AttributeModel` | a key of `model` |
+| `property` (`get` / `set`) | M3Method | getter/setter `MethodModel`s | — |
+| `relationship` | M3Relationship (`0..1` / `1`) | `RelationshipModel` | ONE IOR |
+| `collection` | M3Relationship (`0..n` / `1..n`) — *extends* relationship | `RelationshipModel` | an IOR ARRAY |
+| method | M3Method | `MethodModel` | — |

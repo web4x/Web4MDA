@@ -42,7 +42,7 @@ gen/EAMD.ucp/
             latest/                 Version        ← versioned independently of the Package
               src/<lang>/EAM/layerN/<Name>.<kind>.<ext>
               test/<lang>/EAM/layerN/
-  Scenarios/                        Folder         ← the scenario store; contents HELD (see Out of scope)
+  Scenarios/                        Folder         ← ~~the scenario store; contents HELD (see Out of scope)~~ **2026-10-01 (Tron, spec 13): `Scenario/` (singular) with `Index/` (the ONE store, `<c1>/…/<c5>/<uuid>.scenario.json`) and `type/` (namespace reflection, speakable `ln` links into Index) — and `EAMD.ucp/` becomes a REAL folder at the repo root, holding `Components/` — [scenario.md](scenario.md)**
 ```
 
 `<lang>` keeps today's generated language directory names unchanged: `ts`, `js`, `thinglish.ts`, `thinglish.js`, `puml`, `svg`, `mmd`, `oosh`. File names keep each language's existing rule ([thinglish.md](thinglish.md) convention 4: `X.class.*` / `X.interface.*`).
@@ -95,13 +95,13 @@ gen/EAMD.ucp/
 - **D2** — the package's own class (`Web4MDA`) is a unit of the package's own `src`, never `Web4MDA/latest/Web4MDA/latest`.
 - **D3** — package-level diagrams → `latest/src/puml|svg` (no layer, they are not a class); the M0 sample → `latest/test/sample`; OOSH scripts → `latest/src/oosh/EAM/layer2`.
 - **D4** — initializer code may carry path-like literals only as host URLs (inside the URL allowance).
-- **D5** — empty folders (`test/<lang>/EAM/…`, `Scenarios/`) exist in the MODEL, not on disk: git cannot carry an empty directory, so a folder materialises when it first holds a unit.
+- **D5** — empty folders (`test/<lang>/EAM/…`, `Scenarios/`) exist in the MODEL, not on disk: git cannot carry an empty directory, so a folder materialises when it first holds a unit. **AMENDED 2026-10-01 (spec 13):** `EAMD.ucp/Scenario/Index` and `Scenario/type` are created on disk now (tracked by a minimal marker each until they hold units) — the store is no longer held.
 
 ## Out of scope (named so nobody starts it by accident)
 
 - Generating versions other than `latest` (reading a branch, hash or tag from git — nothing reads git today).
 - The external EAMD.ucp lookup in the OS shared directories.
-- The contents of `Scenarios/` — that is the ONE scenario store, still **held** for Tron.
+- ~~The contents of `Scenarios/` — that is the ONE scenario store, still **held** for Tron.~~ **Released 2026-10-01 → [scenario.md](scenario.md) (spec 13).**
 - Generated contents of `test/` — tests are not units yet, so `test/<lang>/…` exists per the layout and stays empty.
 - ~~The MOF machinery (`M1/`, `M2/`, `M3/`) as components — it is not catalogued.~~ **Now IN scope: [mof-self.md](mof-self.md), spec 11.**
 - layer1 and layer4 membership (no such classes yet).

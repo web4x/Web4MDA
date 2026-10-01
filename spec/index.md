@@ -19,6 +19,7 @@ Web4MDA is **Web4 Model-Driven Architecture**: the model is a class graph, every
 | 10 | [EAMD.ucp — the repository layout](eamd-ucp.md) | `gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/…`: Namespace (a Folder; idempotent `Namespace.declare`), Version (`latest` = git HEAD), every UcpComponent class its own component folder, `src|test/<lang>/EAM/layerN/` (1 ONCE · 2 classes · 3 interfaces+models · 4 Processes · 5 views); paths are derived getters, never stored; no loose file under `src/MOF/`. |
 | 11 | [The self-describing MOF](mof-self.md) | Releases mof.md §B for the MOF classes: one-time reader import → the catalog is the source, `src/MOF` reproduced; no factories (`new X().init(modelJSON)` only — `static create()` and `instantiate()` removed); `instanceOf` as a model relationship; MOF browser-clean by dynamic import; `ClassModel.namespace` places MOF components at `Web4MDA/latest/MOF/<Mx>/<Component>/latest/`; generated whole-MOF and M2AbstractClass diagrams. |
 | 12 | [Component-owned models and file units](component-model.md) | `DefaultFile` contract → `NodeJSFile`/`NodeJSFolder` (the only `node:fs` users) → `BrowserFile`/`FileServer` (127.0.0.1, root-jailed) — **CORRECTION PLANNED 2026-10-01 (Tron): these KEEP their classes (`extends DefaultFile`/`DefaultFolder` — UcpUnits by inheritance) but move INSIDE `DefaultFile`/`DefaultFolder` (layer 2 / layer 4) instead of separate component directories; `FileServer` keeps its class, relocated into `DefaultFolder` as an interim → [migration plan](plans/2026-10-01-file-units-integration.md)**; each component owns `model/` that generates its `src/`; `M1Catalog` aggregates; repo mirrors the EAMD layout. |
+| 13 | [Scenario units — the ONE store, IORs, ScenarioUnit](scenario.md) | `EAMD.ucp/` restored as a real folder (Components + Scenario); `Scenario/Index/<c1..c5>/<uuid>.scenario.json` = the ONE place of every unit; `Scenario/type/` = namespace reflection of speakable `ln` links; scenario.json = `{ior, model(+links, copies), ownerIor}`; relationships → IORs (`ior:component://host:port/ns.Name.version`, `ior:instance://host:port/uuid`; collection → IOR array); `ScenarioUnit`, `ScenarioIndex` (DefaultFolder), `Ior`; this iteration = attributes + derived paths + STUBS. Thinglish PIM grammar in [thinglish.md](thinglish.md). |
 
 ## Reading order
 
@@ -48,6 +49,7 @@ The approved Claude Code plans that drove spec changes, kept **in git** under [`
 | 2026-09-30 | [Tree = TreeNode, File ≠ Unit, UcpUnit extends File](plans/2026-09-30-tree-treenode-unit.md) | ucp.md, thinglish.md, eamd-ucp.md |
 | 2026-09-30 | [Component-owned models and file units](plans/2026-09-30-component-model-files.md) | component-model.md (new), ucp.md |
 | 2026-10-01 | [File/Folder platform classes become UNITS of DefaultFile/DefaultFolder](plans/2026-10-01-file-units-integration.md) — **✅ APPROVED by Tron (plan mode, 2026-10-01): location, not type; M1 → M2 → M3 — ✅ ALL THREE QA-GREEN (M1 666a2fb, M2 03f4010, M3 2eea1c7), awaiting Tron's DONE** | component-model.md, ucp.md, index.md |
+| 2026-10-01 | [Unit / Scenario work — EAMD.ucp, ScenarioUnit + Index, IORs, Thinglish grammar](plans/2026-10-01-scenario-units.md) — **✅ APPROVED by Tron (plan mode); S0 specs → S1 EAMD.ucp → S2 Thinglish → S3 ScenarioUnit/Index stubs** | scenario.md (new), ucp.md, eamd-ucp.md, model-json.md, thinglish.md, radical-oop.md, index.md |
 
 ## Future tasks
 
@@ -57,7 +59,10 @@ Named by Tron, **not scheduled** — Tron ranks and releases each one; nothing h
 |---|---|---|---|
 | F1 | **Dedicated, full-blown HTTPS server with Router UcpComponents** — replaces the interim `FileServer` unit of `DefaultFolder` | Tron, 2026-10-01 | not specified yet |
 | F2 | **ONCE** — the byte-stream loader that registers and starts generated components ([once.md](once.md), increment 4) | Tron | specified, HELD for Tron's release |
-| F3 | **Unit / scenario store** — models become scenario units in ONE store ([ucp.md](ucp.md) T5.2/3/5) | Tron | HELD |
+| F3 | **Unit / scenario store** — models become scenario units in ONE store ([ucp.md](ucp.md) T5.2/3/5) | Tron | **IN PROGRESS 2026-10-01 → [scenario.md](scenario.md) (spec 13): attributes + stubs now** |
 | F4 | **copy-on-init** ([component-model.md](component-model.md)) | Tron | HELD |
+| F5 | **Scenario store bodies** — `ScenarioUnit` / `ScenarioIndex` / `NodeJSFile.link`/`copyTo` / `UcpComponent.scenario` stubs become working methods; one unit per file (`unitFor`) | Tron, 2026-10-01 | the following spec iteration of spec 13 |
+| F6 | **Thinglish compiler bodies** — `ThinglishParser.parse` / `toPIM` / `compile` | Tron, 2026-10-01 | grammar of record now; bodies next iteration |
+| F7 | **ONCE loaded-vs-load** — decide whether a scenario's referenced component is already loaded or must be loaded | Tron, 2026-10-01 | named, not scheduled |
 
 **Open questions awaiting Tron (decide before the related build):** keep the M3 family together as one rule? · are helper classes production classes (oopPO recommends keeping the pins)? · the 09-23 stash in the shared repo (oopPO recommends: drop the stash, keep its patch). ~~Is FileServer a layer-4 Process?~~ — superseded 2026-10-01: FileServer keeps its class and moves into DefaultFolder (layer unchanged) as an interim until F1.
