@@ -35,17 +35,27 @@ Approved in plan mode **as-is** — so the plan's recommended defaults are the r
 6. **F3 — first tagged component: `SecureTransport` only.** Tagged components render in the scenario unit's JSON next to the IOR string, never inside a hand-parsed suffix. An **unknown tag is preserved** as a generic `TaggedComponent`, never dropped (CORBA rule).
 7. **`parse()` is side-effect-free:** it builds `Namespace` / `Version` instances by name and never calls `Namespace.declare` (no folder writes).
 
+## Canonical examples (the IOR2 derived scan reads these — each must round-trip byte-identical)
+
+A version **tag never contains `.`** in the string form: the `.` separates namespace, name and version, so `…Name.0.1.0` would be ambiguous. `latest` and `prod` are Version instances (thinglish.md); a tag uses `[A-Za-z0-9_-]`.
+
+- `ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.Ior.latest`
+- `ior:component://localhost:8080/com.ceruleanCircle.Web4MDA.ScenarioUnit.prod`
+- `ior:component://test.wo-da.de:443/com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.v0-1-0`
+- `ior:instance://prod.wo-da.de:1234/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10`
+- `ior:instance://localhost:8080/0f1e2d3c-4b5a-4968-8776-655443322110`
+
 ## Increments (oopPO ranks; oopExpert builds; oopTester gates; Tron rules DONE)
 
 - **I0 — specs (oopPO):** this file, plan of record, index, [scenario.md](scenario.md) §3 Ior row amended in place, README status row.
 - **I1 — typed parts + parse:** `RepositoryId`, `ObjectKey`, `TaggedProfile`, `InternetProfile`, `TaggedComponent` (+ Models); `IorModel` flat fields → relationship ends; `toString()` renders from the parts; `parse()` implemented.
 - **I2 — no bare IOR string in code:** `ScenarioUnit` `ior` / `ownerIor` / `links` / `copies` become `Ior` / `Ior[]` in code; JSON unchanged; `typePath` derived from the `RepositoryId`; `ScenarioIndex` host/port expressed as an `InternetProfile`.
-- **I3 — CORBA extensions:** multi-profile (rule 5), `SecureTransport` (rule 6), typed instance IOR (rule 4).
+- **I3 — CORBA extensions:** multi-profile (rule 5), `SecureTransport` (rule 6), typed instance IOR (rule 4). ⚠ The I1 IOR2 scan's matcher stops at `,` — I3 extends it to the corbaloc address list, or multi-profile examples are silently truncated.
 
 ## Acceptance criteria (each failable: seed → RED by its named guard → revert → GREEN)
 
 - **IOR1 typed:** `IorModel` has no string attribute for host / port / namespace / version — derived from the **catalog ClassModels**, never a source grep; seed a string `namespace` attribute → RED.
-- **IOR2 round-trip both ways:** `parse(i.toString())` deep-equals `i`, and `parse(s).toString() === s` for **every IOR string in the repo's scenario JSON and spec examples that is in the CANONICAL form of the current increment** — a derived scan reporting CHECKED / SKIPPED / TOTAL with SKIPPED == 0.
+- **IOR2 round-trip both ways:** `parse(i.toString())` ~~deep-equals `i`~~ is **STRUCTURALLY equal** to `i` (same parts, same values — each unit's own identity uuid excluded, since every unit mints one at birth; amended on oopTester's I1 finding), and `parse(s).toString() === s` for **every IOR string in the repo's scenario JSON and spec examples that is in the CANONICAL form of the current increment** — a derived scan reporting CHECKED / SKIPPED / TOTAL with SKIPPED == 0.
 - **IOR3 backward compatible:** ~~every existing SC4 string round-trips byte-identical~~ every SC4 **component** string round-trips byte-identical in every increment, and every SC4 **instance** string does so **until I3**; `npm start` zero diff.
 - **IOR3b one-way instance migration (I3, rule 4):** the legacy untyped instance form `ior:instance://h:p/<uuid>` is accepted by `parse` and re-emitted TYPED — `parse(old).toString()` equals the typed form — asserted as its own arm, so IOR2/IOR3 never have to tolerate a non-identical round-trip. *(Amended 2026-10-01 by oopPO before I1 dispatch: the original IOR2/IOR3 contradicted rule 4 for instance strings.)*
 - **IOR4 the typed parts are the real classes:** `RepositoryId.namespace` is EXACTLY a `Namespace` and `.version` EXACTLY a `Version` — exact class, because `Version extends Namespace` makes `instanceof` vacuous.
