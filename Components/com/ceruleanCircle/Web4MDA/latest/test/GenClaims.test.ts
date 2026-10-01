@@ -126,7 +126,7 @@ describe('spec 12 inc 6 · no text outside spec/ places output in the retired ge
     expect(found).toEqual(ALLOWANCE);
   }, 20000);
 
-  it('the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); every SKIPPED file is binary by content; text beyond the old extension list IS checked', () => {
+  it('the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); the SKIPPED set == the declared literal EXPECTED_SKIPPED; text beyond the old extension list IS checked', () => {
     const claims = new GenClaims().init('.');
     const r = claims.report();
     expect(r.CHECKED + r.SKIPPED).toBe(r.TOTAL);
