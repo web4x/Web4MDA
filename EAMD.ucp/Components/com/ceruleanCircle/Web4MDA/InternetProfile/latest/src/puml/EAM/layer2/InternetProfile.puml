@@ -1,0 +1,8 @@
+@startuml
+' InternetProfile — M1 class 8dcd8388-4ab4-41da-8c9f-2cc472e81cdb
+class InternetProfile extends TaggedProfile {
+  +constructor()
+  +address: string
+  +objectKey: ObjectKey | undefined
+}
+@enduml

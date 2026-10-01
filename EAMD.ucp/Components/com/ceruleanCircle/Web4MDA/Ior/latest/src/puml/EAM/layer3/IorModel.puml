@@ -1,11 +1,8 @@
 @startuml
 ' IorModel — M1 class db4478f4-4dcd-41f2-8ac7-a0bb29656e47
 class IorModel extends ItemModel {
-  +scheme = ''
-  +host = ''
-  +port = 0
-  +namespace = ''
-  +version = ''
   +constructor()
+  +typeId: RepositoryId [0..1]
+  +profiles: TaggedProfile [1..n]
 }
 @enduml

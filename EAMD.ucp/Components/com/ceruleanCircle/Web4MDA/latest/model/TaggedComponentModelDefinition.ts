@@ -1,0 +1,49 @@
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `TaggedComponentModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * CORBA TaggedComponent `{tag, data}`: the extension slot of a profile. Spec 14 I1.
+ */
+export class TaggedComponentModelDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'c10a5a16-e0ea-4f26-a897-adf07f237f37',
+      name: 'TaggedComponentModel',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      imports: [
+        new ImportModel().init({
+          uuid: '03181c7d-cf7d-4f11-a4f5-a3760071a937',
+          name: 'ItemModel',
+          declaredBy: 'ItemModel',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'c773642e-0d1a-4c2a-bf61-c4c1763a7b72',
+          name: 'tag',
+          type: "",
+          visibility: 'public',
+          initializer: "0",
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '9623bd5c-eda5-495c-b6ae-cc33f5d2b43a',
+          name: 'extends ItemModel',
+          kind: 'generalization',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+}

@@ -1,11 +1,12 @@
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { IorModel } from '../layer3/IorModel.js';
-import { SpecIteration } from '../../../../../../latest/src/ts/EAM/layer2/SpecIteration.js';
+import { Namespace } from '../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+import { RepositoryId } from '../../../../../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
+import { TaggedProfile } from '../../../../../../latest/src/ts/EAM/layer2/TaggedProfile.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
 
-/**
- * Ior — an Interoperable Object Reference as a CLASS, never a bare string (spec/scenario.md §3): `toString()` derives
- * `ior:component://<host>:<port>/<ns>.<Name>.<version>` or `ior:instance://<host>:<port>/<uuid>`; `parse` is a stub (S3).
- */
 export class Ior extends UcpComponent<IorModel> {
   constructor() {
     super();
@@ -15,15 +16,74 @@ export class Ior extends UcpComponent<IorModel> {
     return { UcpComponent: [IorModel] };
   }
 
+  get typeId(): RepositoryId | undefined {
+    return this.model.typeId;
+  }
+
+  get profiles(): TaggedProfile[] {
+    return this.model.profiles ?? [];
+  }
+
   override toString(): string {
-    const m = this.model;
-    if (m.scheme === 'instance') return `ior:instance://${m.host ?? ''}:${m.port ?? 0}/${m.uuid ?? ''}`;
-    return `ior:component://${m.host ?? ''}:${m.port ?? 0}/${[m.namespace ?? '', m.name ?? '', m.version ?? ''].filter((part) => part !== '').join('.')}`;
+    const profile = this.profiles.find((p) => p instanceof InternetProfile);
+    const key = profile?.objectKey;
+    return `ior:${key?.isInstance === true ? 'instance' : 'component'}://${profile?.address ?? ':0'}/${key?.toString() ?? ''}`;
   }
 
   static parse(text: string): Ior {
-    // implemented in the following spec iteration (spec/scenario.md)
-    return new SpecIteration().init().fail('Ior.parse');
+    const match = /^ior:([^:/]*):\/\/([^/]*)\/(.*)$/.exec(text);
+    if (match === null) throw Ior.malformed('not an IOR', text);
+    const scheme = match[1] ?? '';
+    const address = match[2] ?? '';
+    const path = match[3] ?? '';
+    if (scheme !== 'component' && scheme !== 'instance') throw Ior.malformed('unknown scheme', text);
+    const colon = address.lastIndexOf(':');
+    const host = colon < 0 ? address : address.slice(0, colon);
+    const port = colon < 0 ? '' : address.slice(colon + 1);
+    if (host === '') throw Ior.malformed('empty host', text);
+    if (!/^\d+$/.test(port)) throw Ior.malformed('missing port', text);
+    if (path === '') throw Ior.malformed(scheme === 'instance' ? 'missing uuid' : 'missing version', text);
+    const type = scheme === 'component' ? Ior.repositoryId(path, text) : undefined;
+    const key = new ObjectKey().init({
+      name: '',
+      repositoryId: type,
+      instanceUuid: scheme === 'instance' ? path : '',
+    });
+    const profile = new InternetProfile().init({
+      name: '',
+      tag: 0,
+      host: host,
+      port: Number(port),
+      objectKey: key,
+    });
+    return new Ior().init({
+      name: '',
+      typeId: type,
+      profiles: [profile],
+    });
+  }
+
+  static repositoryId(dotted: string, text: string): RepositoryId {
+    const segments = dotted.split('.');
+    if (segments.length < 2 || segments.some((s) => s === '')) throw Ior.malformed('missing version', text);
+    const version = segments.pop() ?? '';
+    const name = segments.pop() ?? '';
+    const namespace = segments.join('.');
+    return new RepositoryId().init({
+      name: name,
+      namespace: namespace === '' ? undefined : new Namespace().init({
+        name: namespace,
+      }),
+      version: new Version().init({
+        name: version,
+      }),
+    });
+  }
+
+  static malformed(defect: string, text: string): Error {
+    const error = new Error(`Ior.parse: ${defect} — '${text}'`);
+    error.name = 'IorParseError';
+    return error;
   }
 }
 

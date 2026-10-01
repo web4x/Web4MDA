@@ -1,0 +1,7 @@
+@startuml
+' TaggedComponent — M1 class 20fb4a7d-2600-4798-a1c0-81c0c152db02
+abstract class TaggedComponent<M extends TaggedComponentModel = TaggedComponentModel> extends UcpComponent {
+  +constructor()
+  +tag: number
+}
+@enduml

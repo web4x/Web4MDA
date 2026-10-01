@@ -1,0 +1,11 @@
+import { ItemModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/ItemModel.class.js';
+import { Namespace } from '../../../../../../Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js';
+import { Version } from '../../../../../../Version/latest/src/thinglish.js/EAM/layer2/Version.class.js';
+
+export class RepositoryIdModel extends ItemModel {
+  namespace = undefined;
+  version = undefined;
+  constructor() {
+    super();
+  }
+}

@@ -1,0 +1,8 @@
+@startuml
+' RepositoryIdModel — M1 class f5269286-0935-406f-bafc-4b5445e6a8e7
+class RepositoryIdModel extends ItemModel {
+  +constructor()
+  +namespace: Namespace [1]
+  +version: Version [1]
+}
+@enduml

@@ -1,0 +1,11 @@
+import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
+import { Namespace } from '../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { Version } from '../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
+
+export class RepositoryIdModel extends ItemModel {
+  namespace: Namespace | undefined = undefined;
+  version: Version | undefined = undefined;
+  constructor() {
+    super();
+  }
+}

@@ -5,7 +5,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `IorModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.
+ * CORBA IOR = type_id (0..1 in I1–I2) + sequence<TaggedProfile> (1..n) — relationship ends, never flat strings. Spec 14 I1.
  */
 export class IorModelDefinition {
   constructor() {}
@@ -23,43 +23,18 @@ export class IorModelDefinition {
           name: 'ItemModel',
           declaredBy: 'ItemModel',
         }),
+        new ImportModel().init({
+          uuid: '4d4c26d8-f9ac-4ee5-a3b0-20aed438e6b3',
+          name: 'RepositoryId',
+          declaredBy: 'RepositoryId',
+        }),
+        new ImportModel().init({
+          uuid: 'b61b4d4d-3ce8-413c-91a7-91de44a56b47',
+          name: 'TaggedProfile',
+          declaredBy: 'TaggedProfile',
+        }),
       ],
       attributes: [
-        new AttributeModel().init({
-          uuid: 'e347b519-5821-4e82-b17d-feff43e2cfe0',
-          name: 'scheme',
-          type: "",
-          visibility: 'public',
-          initializer: "''",
-        }),
-        new AttributeModel().init({
-          uuid: '58ee3eae-66ee-492f-9cbe-9020321d15d0',
-          name: 'host',
-          type: "",
-          visibility: 'public',
-          initializer: "''",
-        }),
-        new AttributeModel().init({
-          uuid: 'e71317fa-3d3e-4b9d-bde0-3d4b07964ee0',
-          name: 'port',
-          type: "",
-          visibility: 'public',
-          initializer: "0",
-        }),
-        new AttributeModel().init({
-          uuid: '684ed5cb-dd5a-4138-9c45-16e0680dd39b',
-          name: 'namespace',
-          type: "",
-          visibility: 'public',
-          initializer: "''",
-        }),
-        new AttributeModel().init({
-          uuid: 'f0bd5e08-5f6f-43f1-a06e-f001317a00fd',
-          name: 'version',
-          type: "",
-          visibility: 'public',
-          initializer: "''",
-        }),
       ],
       relationships: [
         new RelationshipModel().init({
@@ -69,6 +44,24 @@ export class IorModelDefinition {
           source: '',
           target: 'ItemModel',
           multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '23a66446-d794-4997-8740-b1a3e09c78d1',
+          name: 'typeId',
+          kind: 'contains',
+          source: 'IorModel',
+          target: 'RepositoryId',
+          multiplicity: '0..1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '0fd14c27-a55f-4ed0-9c3c-9055ba90ad75',
+          name: 'profiles',
+          kind: 'contains',
+          source: 'IorModel',
+          target: 'TaggedProfile',
+          multiplicity: '1..n',
           redefines: '',
         }),
       ],

@@ -1,0 +1,7 @@
+@startuml
+' TaggedProfile — M1 class c9aa01da-cd09-4e5c-855b-f996caa3f361
+abstract class TaggedProfile<M extends TaggedProfileModel = TaggedProfileModel> extends UcpComponent {
+  +constructor()
+  +tag: number
+}
+@enduml

@@ -1,0 +1,62 @@
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
+import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `TaggedProfile` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * Abstract CORBA TaggedProfile: one way to reach the object; concrete profiles bind their own model. Spec 14 I1.
+ */
+export class TaggedProfileDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'c9aa01da-cd09-4e5c-855b-f996caa3f361',
+      name: 'TaggedProfile',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isAbstract: true,
+      typeParameters: ['M extends TaggedProfileModel = TaggedProfileModel'],
+      typeArguments: { UcpComponent: ['M'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '4f9ea01c-ef3f-42e4-ac6a-809c9026f493',
+          name: 'TaggedProfileModel',
+          declaredBy: 'TaggedProfileModel',
+        }),
+        new ImportModel().init({
+          uuid: 'd156b08b-f15d-4ac3-96ed-153b0fe1bf04',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '0b3d1cea-8e9c-451c-abd5-1477f144a13b',
+          name: 'tag',
+          parameters: [
+          ],
+          returnType: "number",
+          body: [
+            "return this.model.tag ?? 0;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '41044b45-0dea-4aa0-a530-5e8a806e175b',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+}

@@ -1,6 +1,6 @@
 # IOR — a typed UcpComponent with CORBA IOR extensions
 
-*Spec 14 — **owned by oopPO**. Status: **specified — not built.** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
+*Spec 14 — **owned by oopPO**. Status: **I1 built (not ruled DONE); I2–I3 specified — not built.** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
 
 ## Tron's directive (verbatim, 2026-10-01)
 

@@ -1,0 +1,8 @@
+@startuml
+' TaggedProfileModel — M1 class 685a62c4-14ce-49a6-ab0e-fecfdd4ac950
+class TaggedProfileModel extends ItemModel {
+  +tag = 0
+  +constructor()
+  +components: TaggedComponent [0..n]
+}
+@enduml

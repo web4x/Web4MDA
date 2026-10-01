@@ -1,0 +1,23 @@
+import { InternetProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/InternetProfileModel.js';
+import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+import { TaggedProfile } from '../../../../../../latest/src/ts/EAM/layer2/TaggedProfile.js';
+
+export class InternetProfile extends TaggedProfile<InternetProfileModel> {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { TaggedProfile: [InternetProfileModel] };
+  }
+
+  get address(): string {
+    return `${this.model.host ?? ''}:${this.model.port ?? 0}`;
+  }
+
+  get objectKey(): ObjectKey | undefined {
+    return this.model.objectKey;
+  }
+}
+
+InternetProfile.start();

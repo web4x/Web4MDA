@@ -2,7 +2,11 @@ classDiagram
   %% Ior — M1 class e16c2ca7-5be0-48f3-b72c-a9b2d5507db6
   class Ior {
     +constructor()
+    +typeId RepositoryId | undefined
+    +profiles TaggedProfile[]
     +toString() string
     +parse(text)$ Ior
+    +repositoryId(dotted, text)$ RepositoryId
+    +malformed(defect, text)$ Error
   }
   UcpComponent <|-- Ior

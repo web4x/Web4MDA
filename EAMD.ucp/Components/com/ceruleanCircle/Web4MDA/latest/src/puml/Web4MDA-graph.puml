@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 86 modelled classes, 106 edges
+title Web4MDA-graph: 96 modelled classes, 116 edges
 class AttributeModel
 class BrowserFile
 class BrowserFolder
@@ -17,6 +17,8 @@ class FileServerModel
 interface Folder
 class ImportModel
 abstract class Interface
+class InternetProfile
+class InternetProfileModel
 class Ior
 class IorModel
 abstract class ItemModel
@@ -56,6 +58,8 @@ class NpmDependency
 class NpmDependencyModel
 class NpmPackage
 class NpmPackageModel
+class ObjectKey
+class ObjectKeyModel
 class OoshUnit
 class OoshUnitModel
 class Package
@@ -67,12 +71,18 @@ interface Process
 class RadicalOopGate
 class RadicalOopGateModel
 class RelationshipModel
+class RepositoryId
+class RepositoryIdModel
 class ScenarioIndex
 class ScenarioIndexModel
 class ScenarioUnit
 class ScenarioUnitModel
 class SpecIteration
 class SpecIterationModel
+abstract class TaggedComponent<M>
+class TaggedComponentModel
+abstract class TaggedProfile<M>
+class TaggedProfileModel
 class ThinglishGrammar
 class ThinglishGrammarModel
 class ThinglishParser
@@ -105,6 +115,8 @@ UcpComponent <|-- FileServer : <FileServerModel>
 ItemModel <|-- FileServerModel
 File <|-- Folder
 ItemModel <|-- ImportModel
+TaggedProfile <|-- InternetProfile : <InternetProfileModel>
+TaggedProfileModel <|-- InternetProfileModel
 UcpComponent <|-- Ior : <IorModel>
 ItemModel <|-- IorModel
 TypedModel <|-- ItemModel
@@ -158,6 +170,8 @@ UcpComponent <|-- NpmDependency : <NpmDependencyModel>
 ItemModel <|-- NpmDependencyModel
 UcpComponent <|-- NpmPackage : <NpmPackageModel>
 ItemModel <|-- NpmPackageModel
+UcpComponent <|-- ObjectKey : <ObjectKeyModel>
+ItemModel <|-- ObjectKeyModel
 UcpComponent <|-- OoshUnit : <OoshUnitModel>
 ItemModel <|-- OoshUnitModel
 UcpComponent <|-- Package : <PackageModel>
@@ -169,12 +183,18 @@ Interface <|-- Process
 UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
 ItemModel <|-- RadicalOopGateModel
 ItemModel <|-- RelationshipModel
+UcpComponent <|-- RepositoryId : <RepositoryIdModel>
+ItemModel <|-- RepositoryIdModel
 DefaultFolder <|-- ScenarioIndex
 FileModel <|-- ScenarioIndexModel
 UcpComponent <|-- ScenarioUnit : <ScenarioUnitModel>
 ItemModel <|-- ScenarioUnitModel
 UcpUnit <|-- SpecIteration : <SpecIterationModel>
 ItemModel <|-- SpecIterationModel
+UcpComponent <|-- TaggedComponent : <M>
+ItemModel <|-- TaggedComponentModel
+UcpComponent <|-- TaggedProfile : <M>
+ItemModel <|-- TaggedProfileModel
 UcpComponent <|-- ThinglishGrammar : <ThinglishGrammarModel>
 ItemModel <|-- ThinglishGrammarModel
 UcpComponent <|-- ThinglishParser : <ThinglishParserModel>

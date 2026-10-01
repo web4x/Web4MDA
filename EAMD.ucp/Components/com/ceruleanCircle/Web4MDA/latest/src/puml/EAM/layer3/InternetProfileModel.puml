@@ -1,0 +1,9 @@
+@startuml
+' InternetProfileModel — M1 class 77675c9e-13ae-40dc-804e-9948f8f52bc0
+class InternetProfileModel extends TaggedProfileModel {
+  +host = ''
+  +port = 0
+  +constructor()
+  +objectKey: ObjectKey [1]
+}
+@enduml
