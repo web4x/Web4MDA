@@ -1,10 +1,10 @@
-import { BrowserFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js';
-import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
-import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
-import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
-import { FileServer } from '../../../../../../FileServer/latest/src/js/EAM/layer2/FileServer.js';
-import { Interface } from '../../../../../../latest/src/js/EAM/layer2/Interface.js';
-import { Process } from '../../../../../../latest/src/js/EAM/layer3/Process.js';
+import { BrowserFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js';
+import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js';
+import { DefaultFolder } from '../layer2/DefaultFolder.class.js';
+import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
+import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js';
+import { Interface } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Interface.class.js';
+import { Process } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Process.interface.js';
 
 export class BrowserFolder extends DefaultFolder {
   constructor() {

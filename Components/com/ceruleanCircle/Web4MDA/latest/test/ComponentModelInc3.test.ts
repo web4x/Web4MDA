@@ -6,7 +6,7 @@ import { networkInterfaces, tmpdir } from 'node:os';
 import { dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BrowserFolder } from '../../BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
+import { BrowserFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
 import { Source } from './Source.js';
 
 /**

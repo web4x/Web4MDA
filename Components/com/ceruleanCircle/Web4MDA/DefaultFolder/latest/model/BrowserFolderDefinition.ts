@@ -147,6 +147,15 @@ export class BrowserFolderDefinition {
           multiplicity: '1',
           redefines: '',
         }),
+        new RelationshipModel().init({
+          uuid: '14bf8c4d-5e0f-4fb9-aade-3e9fbb96363c',
+          name: '',
+          kind: 'containedBy',
+          source: 'BrowserFolder',
+          target: 'DefaultFolder',
+          multiplicity: '1',
+          redefines: '',
+        }),
       ],
     });
   }
