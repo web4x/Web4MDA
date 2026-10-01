@@ -1,0 +1,143 @@
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+
+/**
+ * File/Folder units migration gate (plan spec/plans/2026-10-01-file-units-integration.md, MA1-MA4) — oopTester.
+ * Replaces FileUnitsMigrationM1 (346bccf, MA3 loosened in 200b4ae). The ONLY ground truth for owner, layer and type is
+ * the plan's `## Target` table, PARSED here — no hand list of owners, units or types. The one explicit input is each
+ * increment's CLAIM (which units it moved): M1 the Node pair, M2 the Browser pair. A unit with a role-less containedBy
+ * that the Target table does not place in that owner is a STRAY — RED, whatever increment we are in.
+ * Every observation is derived from the real catalog model / real tree, never a source grep. MA5 = the spec-12 AC2/AC3
+ * gates; MA6/MA7 are before/after comparisons measured in the gate run.
+ */
+const PLAN = 'spec/plans/2026-10-01-file-units-integration.md';
+const MOVED_BY = { M1: ['NodeJSFile', 'NodeJSFolder'], M2: ['BrowserFile', 'BrowserFolder'] } as const; // the increments' claims
+const MOVED: string[] = Object.values(MOVED_BY).flat();
+
+/** One row of the plan's Target table: where a unit lives, at which layer, as which type. */
+class TargetRow {
+  unit = '';
+  owner = '';
+  layer = '';
+  superclass = '';
+  interfaces: string[] = [];
+  constructor() {}
+}
+
+/** The plan's `## Target` table, parsed from the spec on disk (the gate's oracle). */
+class PlanTarget {
+  private rows: TargetRow[] = [];
+  constructor() {}
+  init(path: string = PLAN): this {
+    const lines = readFileSync(path, 'utf8').split('\n');
+    const start = lines.findIndex((l) => /^## Target\b/.test(l));
+    for (const line of lines.slice(start + 1)) {
+      if (/^## /.test(line)) break;
+      const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+      if (cells.length < 4 || /^-+$/.test(cells[0] ?? '') || cells[0] === 'Unit') continue;
+      const [unitCell = '', ownerCell = '', layerCell = '', typeCell = ''] = cells;
+      const owner = /\*\*(\w+)\*\*/.exec(ownerCell)?.[1] ?? '';
+      const names = [...unitCell.matchAll(/`(\w+)`/g)].map((m) => m[1] ?? '');
+      const layers = [...layerCell.matchAll(/(\d)/g)].map((m) => m[1] ?? '');
+      names.forEach((name, i) => {
+        const row = new TargetRow();
+        row.unit = name;
+        row.owner = owner;
+        row.layer = i === 0 ? (layers[0] ?? '') : (/model (\d)/.exec(layerCell)?.[1] ?? layers[0] ?? '');
+        row.superclass = /extends (\w+)/.exec(typeCell)?.[1] ?? (/`(\w+)/.exec(typeCell)?.[1] ?? '');
+        row.interfaces = [...(/implements ([\w, ]+)/.exec(typeCell)?.[1] ?? '').matchAll(/\w+/g)].map((m) => m[0]);
+        this.rows.push(row);
+      });
+    }
+    return this;
+  }
+  get units(): TargetRow[] {
+    return this.rows;
+  }
+  row(unit: string): TargetRow | undefined {
+    return this.rows.find((r) => r.unit === unit);
+  }
+}
+
+const plan = new PlanTarget().init();
+const catalog = new M1Catalog().init();
+const classes = catalog.classes();
+const layout = catalog.homeLayout('');
+const model = (name: string) => classes.find((c) => c.name === name);
+const bare = (type: string): string => type.replace(/<.*>$/, '');
+const containedBy = (name: string) => (model(name)?.relationships ?? []).filter((r) => r.kind === 'containedBy' && r.name === '');
+
+/** The component directories under a root, by name -> path: a directory that holds a `latest` version (derived walk). */
+const components = (dir: string, out = new Map<string, string>()): Map<string, string> => {
+  for (const entry of readdirSync(dir)) {
+    const path = join(dir, entry);
+    if (entry === 'node_modules' || entry.startsWith('.') || !statSync(path).isDirectory()) continue;
+    if (existsSync(join(path, 'latest'))) out.set(entry, path);
+    if (entry !== 'latest') components(path, out);
+  }
+  return out;
+};
+
+describe('File/Folder migration · oracle: the plan Target table (oopTester)', () => {
+  it('the parsed Target table is populated and places every moved unit (never a hollow green on an empty parse)', () => {
+    expect(plan.units.length).toBeGreaterThanOrEqual(MOVED.length);
+    for (const m of MOVED) expect(plan.row(m)?.owner, `${m} owner in the Target table`).toMatch(/^Default(File|Folder)$/);
+    for (const m of MOVED) expect(plan.row(m)?.layer, `${m} layer in the Target table`).toMatch(/^\d$/);
+  });
+});
+
+describe.each(Object.entries(MOVED_BY))('File/Folder migration %s · MA1-MA4 (oopTester)', (_increment, moved) => {
+  it('MA1 — no separate components: no component dir named after a moved unit; its Target owner exists', () => {
+    const dirs = components('Components');
+    expect(dirs.size).toBeGreaterThan(10);
+    for (const m of moved) expect([...dirs.keys()], `component dir ${m}`).not.toContain(m);
+    for (const m of moved) expect([...dirs.keys()], `owner ${plan.row(m)?.owner}`).toContain(plan.row(m)?.owner);
+  });
+
+  it('MA2 — type preserved: superclass and interfaces as the Target table states, and a UcpUnit by inheritance (from the MODEL)', () => {
+    for (const m of moved) {
+      const c = model(m);
+      const want = plan.row(m);
+      expect(c, m).toBeDefined();
+      expect(bare(c?.superclass ?? ''), `${m} superclass`).toBe(want?.superclass);
+      expect([...(c?.interfaces ?? [])].map(bare).sort(), `${m} interfaces`).toEqual([...(want?.interfaces ?? [])].sort());
+      const chain: string[] = [];
+      for (let k = c; k !== undefined && k.superclass !== ''; k = model(bare(k.superclass))) chain.push(bare(k.superclass));
+      expect(chain, `${m} generalization chain`).toContain('UcpUnit');
+    }
+  });
+
+  it('MA3 — owned FROM THE RELATIONSHIP: exactly one role-less containedBy to its Target owner, and ownerOf derives it', () => {
+    for (const m of moved) {
+      expect(containedBy(m).map((r) => r.target), `${m} containedBy`).toEqual([plan.row(m)?.owner]);
+      const c = model(m);
+      expect(c === undefined ? '' : layout.ownerOf(c), `${m} ownerOf`).toBe(plan.row(m)?.owner);
+    }
+  });
+
+  it('MA4 — layers hold: the model layer is the Target layer, the held source sits at <owner>/latest/src/ts/EAM/layer<N>, and a layer-4 unit implements Process', () => {
+    const dirs = components('Components');
+    for (const m of moved) {
+      const want = plan.row(m);
+      const c = model(m);
+      expect(c === undefined ? '' : layout.layerOf(c), `${m} layer`).toBe(`layer${want?.layer}`);
+      const ownerDir = dirs.get(want?.owner ?? '') ?? '';
+      expect(existsSync(join(ownerDir, 'latest', 'src', 'ts', 'EAM', `layer${want?.layer}`, `${m}.ts`)), `${m} held at ${want?.owner}/…/layer${want?.layer}`).toBe(true);
+      if (want?.layer === '4') expect(c?.interfaces.map(bare), `${m} (layer 4) implements Process`).toContain('Process');
+    }
+  });
+});
+
+describe('File/Folder migration · MA3 no STRAY unit (oopTester)', () => {
+  it('every class with a role-less containedBy is a Target unit of exactly that owner — derived from the model, judged by the plan', () => {
+    const contained = classes.filter((c) => containedBy(c.name).length > 0);
+    expect(contained.map((c) => c.name).sort(), 'the moved units are all contained').toEqual(expect.arrayContaining(MOVED));
+    for (const c of contained) {
+      const ends = containedBy(c.name).map((r) => r.target);
+      expect(ends.length, `${c.name}: exactly one role-less containedBy`).toBe(1);
+      expect(ends[0], `${c.name}: owner must be its Target-table owner (stray / wrong owner = RED)`).toBe(plan.row(c.name)?.owner);
+    }
+  });
+});
