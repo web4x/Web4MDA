@@ -14,6 +14,12 @@ import { Child } from './Child.js';
  * token as {G} so it never matches itself: no positional self-exemption.
  */
 const G = ['g', 'en', '/'].join('');
+/**
+ * The EXACT set of tracked files (outside spec/) skipped as binary, as a LITERAL (oopPO/oopTester): a skip must be a
+ * declared fact, never a re-derivation by the same predicate that produced it (that check was circular). A text file
+ * that gains one NUL byte would silently leave the scan — here it becomes an UNEXPECTED skip and REDs.
+ */
+const EXPECTED_SKIPPED: string[] = [];
 const TOKEN = new RegExp(`(^|[^A-Za-z0-9_])${G}`);
 
 class GenClaims {
@@ -125,7 +131,7 @@ describe('spec 12 inc 6 · no text outside spec/ places output in the retired ge
     const r = claims.report();
     expect(r.CHECKED + r.SKIPPED).toBe(r.TOTAL);
     expect(r.TOTAL, 'non-vacuous').toBeGreaterThan(400);
-    expect(r.skipped.every((p) => claims.isBinary(p)), 'skipped = binary, nothing else').toBe(true);
+    expect(r.skipped, 'the skipped set is the declared literal — an unexpected skip leaves a file unscanned').toEqual(EXPECTED_SKIPPED);
     const beyond = claims.tracked().filter((p) => !/\.(ts|md|json|mjs|js)$/.test(p) && !claims.isBinary(p));
     expect(beyond.length, 'tracked TEXT files the old hand list never read are now in the scan').toBeGreaterThan(0);
   }, 20000);
@@ -170,6 +176,23 @@ describe('spec 12 inc 6 · no text outside spec/ places output in the retired ge
       expect(r).toEqual({ CHECKED: 3, SKIPPED: 1, TOTAL: 4, skipped: ['assets/logo.png'] }); // the named reason: binary by content
       repo.drop('scripts/deploy.sh').drop('.env'); // revert
       expect(new GenClaims().init(repo.path).found()).toEqual([]); // GREEN again
+    } finally {
+      repo.remove();
+    }
+  });
+
+  it('is failable through the SKIP arm: a TEXT file with ONE NUL byte carrying a claim is an UNEXPECTED skip (the claim scan cannot see it) -> RED via the skipped-set literal; revert -> GREEN', () => {
+    const repo = new ScratchRepo().init();
+    try {
+      repo.put('Components/x/latest/src/X.ts', 'export class X {}\n');
+      expect(new GenClaims().init(repo.path).report().skipped).toEqual(EXPECTED_SKIPPED); // GREEN control
+      repo.put('NOTES.md', Buffer.concat([Buffer.from(`Output lives under ${G}js\n`), Buffer.from([0x00])])); // the seed
+      const claims = new GenClaims().init(repo.path);
+      expect(claims.found(), 'the claim hides: the scan skips the file').toEqual([]);
+      expect(claims.report().skipped).toEqual(['NOTES.md']);
+      expect(claims.report().skipped).not.toEqual(EXPECTED_SKIPPED); // the named reason: an UNEXPECTED skip -> RED
+      repo.drop('NOTES.md'); // revert
+      expect(new GenClaims().init(repo.path).report().skipped).toEqual(EXPECTED_SKIPPED); // GREEN again
     } finally {
       repo.remove();
     }
