@@ -44,7 +44,14 @@ export class ThinglishGrammarModelDefinition {
           name: 'held',
           type: "Record<string, string>",
           visibility: 'public',
-          initializer: "{ namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' }",
+          initializer: "{}",
+        }),
+        new AttributeModel().init({
+          uuid: 'd2263775-8e0e-4359-869e-5eb10ad4c75b',
+          name: 'instances',
+          type: 'Record<string, string>',
+          visibility: 'public',
+          initializer: "{ namespace: 'Namespace' }",
         }),
       ],
       relationships: [

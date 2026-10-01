@@ -1,3 +1,4 @@
+import { Namespace } from '../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
 import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
 import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
 import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.js';
@@ -9,8 +10,9 @@ import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComp
 /**
  * ThinglishGrammar — the grammar of record of Thinglish as the minimal PIM language (spec/thinglish.md, spec 13).
  * The EBNF is a MODEL attribute (SC8 clause 1). Clause 2 (Tron 2026-10-01): the keyword set and the version values are
- * DERIVED from the EBNF; each keyword resolves through the model's `elements` to an existing M3 class; `latest`/`prod`
- * are instances of the Version component; `namespace` is a visible HELD row until Tron rules.
+ * DERIVED from the EBNF; each keyword resolves through the model's `elements` to an existing M3 class, or through
+ * `instances` to an existing M1 component whose INSTANCES it names (`namespace` → Namespace); `latest`/`prod` are
+ * Version instances. Nothing is held.
  */
 export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
   constructor() {
@@ -50,6 +52,14 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
 
   versionOf(value: string): Version {
     return Version.named(value, this);
+  }
+
+  get instances(): Record<string, string> {
+    return this.model.instances ?? {};
+  }
+
+  namespaceOf(value: string): Namespace {
+    return Namespace.declare(value, this);
   }
 }
 

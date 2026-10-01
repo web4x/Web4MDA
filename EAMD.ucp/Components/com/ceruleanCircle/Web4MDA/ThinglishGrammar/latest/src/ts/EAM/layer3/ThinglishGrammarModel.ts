@@ -1,6 +1,6 @@
 import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
 
-/** The model of a ThinglishGrammar: `ebnf` (the grammar of record), `elements` (keyword → M3 element, Tron's ruling) and `held` (open rows). */
+/** The model of a ThinglishGrammar: `ebnf` (grammar of record), `elements` (keyword → M3 element), `instances` (keyword → M1 component), `held` (open rows — empty). */
 export class ThinglishGrammarModel extends ItemModel {
   ebnf = `unit         = namespace , { dependency } , ( class | interface ) ;
 namespace    = "namespace" , qualifiedName ;
@@ -17,7 +17,8 @@ params       = param , { "," , param } ;
 param        = name , ":" , type , [ "=" , expr ] ;
 version      = "latest" | "prod" | tag ;`;
   elements: Record<string, string> = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
-  held: Record<string, string> = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' };
+  held: Record<string, string> = {};
+  instances: Record<string, string> = { namespace: 'Namespace' };
   constructor() {
     super();
   }

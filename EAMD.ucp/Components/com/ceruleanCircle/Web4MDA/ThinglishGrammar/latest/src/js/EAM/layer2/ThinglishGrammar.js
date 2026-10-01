@@ -1,3 +1,4 @@
+import { Namespace } from '../../../../../../Namespace/latest/src/js/EAM/layer2/Namespace.js';
 import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/js/EAM/layer2/M3Attribute.js';
 import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
 import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js';
@@ -44,6 +45,14 @@ export class ThinglishGrammar extends UcpComponent {
 
   versionOf(value) {
     return Version.named(value, this);
+  }
+
+  get instances() {
+    return this.model.instances ?? {};
+  }
+
+  namespaceOf(value) {
+    return Namespace.declare(value, this);
   }
 }
 

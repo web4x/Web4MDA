@@ -9,5 +9,7 @@ class ThinglishGrammar extends UcpComponent {
   +held: Record<string, string>
   +elementOf(keyword: string): object | undefined
   +versionOf(value: string): Version
+  +instances: Record<string, string>
+  +namespaceOf(value: string): Namespace
 }
 @enduml

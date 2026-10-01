@@ -22,6 +22,11 @@ export class ThinglishGrammarDefinition {
       typeArguments: { UcpComponent: ['ThinglishGrammarModel'] },
       imports: [
         new ImportModel().init({
+          uuid: '5bb6a09b-dbbe-4390-8d82-3d7aeceb1430',
+          name: 'Namespace',
+          declaredBy: 'Namespace',
+        }),
+        new ImportModel().init({
           uuid: 'ec486a04-438a-4e7e-8fec-e2c82e78d479',
           name: 'M3Attribute',
           declaredBy: 'M3Attribute',
@@ -152,6 +157,35 @@ export class ThinglishGrammarDefinition {
           returnType: "Version",
           body: [
             "return Version.named(value, this);",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '3bf92e62-8a70-491c-b59a-6a7d9ca891b1',
+          name: 'instances',
+          parameters: [
+          ],
+          returnType: 'Record<string, string>',
+          body: [
+            'return this.model.instances ?? {};',
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'c047a2c6-522d-470c-81f1-569d09c5479b',
+          name: 'namespaceOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '3c5b6bd7-8f61-4f34-ba28-1fe151c14990',
+              name: 'value',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Namespace',
+          body: [
+            'return Namespace.declare(value, this);',
           ],
           visibility: 'public',
         }),

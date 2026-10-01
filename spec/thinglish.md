@@ -124,11 +124,11 @@ param        = name , ":" , type , [ "=" , expr ] ;
 version      = "latest" | "prod" | tag ;
 ```
 
-> **Tron, 2026-10-01 (verbatim, SC8 clause-2 fork):** "M3Relationship, latest/prod are instances of Version ucpcomponents"
+> **Tron, 2026-10-01 (verbatim, SC8 clause-2 fork):** "M3Relationship, latest/prod are instances of Version ucpcomponents" — then, asked whether that answered `dependency` or `namespace`: **"1 yes as recommended"** = it answered `dependency`; `namespace` → instances of the existing `Namespace` UcpComponent.
 
 | Keyword | M3 element | M2 PIM | In a scenario ([scenario.md](scenario.md)) |
 |---|---|---|---|
-| `namespace` | ~~(Namespace)~~ **OPEN — asked Tron 2026-10-01:** `M3Relationship` (a class `containedBy` its package, like the ownership ruling) **or** a new `M3Package`. Not built until he rules. | `ClassModel.namespace` | part of the component IOR |
+| `namespace` | ~~(Namespace)~~ ~~**OPEN — asked Tron 2026-10-01:** `M3Relationship` or a new `M3Package`~~ **none directly — a namespace is an INSTANCE of the existing `Namespace` UcpComponent** (Tron 2026-10-01: "1 yes as recommended" — by symmetry with `Version`; his earlier "M3Relationship" answered `dependency` only; NO `M3Package` is minted — check-before-create) | `ClassModel.namespace` | part of the component IOR |
 | `dependency` | ~~(versioned component)~~ **`M3Relationship`** (Tron 2026-10-01) | `ImportModel` | a component IOR → **compiles to an import** |
 | `latest` / `prod` | **none directly — they are INSTANCES of the `Version` UcpComponent** (Tron 2026-10-01): values of the `version` production, whose class `Version` is an M1 UcpComponent (metaclass `M3Class`) | the version of a component IOR | the version segment of a component IOR |
 | `class` / `interface` | M3Class | `ClassModel` (`isInterface`) | the `ior` (type) |
