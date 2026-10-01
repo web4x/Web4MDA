@@ -2,7 +2,9 @@
 
 **Status: ✅ APPROVED by Tron in plan mode, 2026-10-01** (proposed by oopPO, revised on Tron's own table feedback — column "TRON Feedback" below). Increments land in order M1 → M2 → M3; each is marked here when QA-green, and Tron rules DONE. Plan-mode copy: `/root/.claude/plans/toasty-knitting-token.md` (Claude Code), this file is the spec of record.
 
-**Increment status:** **M1 — ✅ QA-GREEN, awaiting Tron's DONE** (M1a `2e527a3` NodeJSFile containedBy DefaultFile · M1b `666a2fb` NodeJSFolder containedBy DefaultFolder; oopTester MA1–MA7 all failable on an isolated clone, cold whole suite; classCount 74 → 74; class headers unchanged) · M2 — not started · M3 — not started.
+**Increment status:** **M1 — ✅ QA-GREEN, awaiting Tron's DONE** (M1a `2e527a3` NodeJSFile containedBy DefaultFile · M1b `666a2fb` NodeJSFolder containedBy DefaultFolder; oopTester MA1–MA7 all failable on an isolated clone, cold whole suite; classCount 74 → 74; class headers unchanged) · **M2 — ✅ QA-GREEN, awaiting Tron's DONE** (M2a `200b4ae` BrowserFile containedBy DefaultFile · M2b `03f4010` BrowserFolder containedBy DefaultFolder; layer 4 derived from `Process`; classes unchanged; oopTester MA1–MA7 failable, cold 486+2/488, AC3 46/46 read by name) · M3 — not started.
+
+**Gate of record (oopTester, `902f5b5`):** `latest/test/FileUnitsMigration.test.ts` (replaces the M1-only gate) **PARSES owner, layer and type of every unit from the `## Target` table below** — no hand list — and adds the **no-stray** rule (every role-less `containedBy` must be a Target unit of exactly that owner). ⇒ **this table is LOAD-BEARING:** editing it changes a gate's input; any push touching this plan runs that gate first.
 
 **Rule recorded at M1 (oopExpert's mechanism, within Tron's relationship-unit ruling):** the ownership relationship is **ROLE-LESS** (`name: ''`) = *classifier ownership*, NOT a member end. Generators render only **named** `contains`/`containedBy` ends as members, so ownership adds no member to the unit's generated code and is **non-navigable** (it cannot reach the M0 sample walker). `M1Layout.ownerOf` honours it; `isComponent` excludes units.
 
