@@ -1,0 +1,70 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ScenarioUnit.latest
+dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.Component.latest
+dependency com.ceruleanCircle.Web4MDA.Displayable.latest
+dependency com.ceruleanCircle.Web4MDA.Folder.latest
+dependency com.ceruleanCircle.Web4MDA.Interface.latest
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.Mof.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
+
+abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implements Displayable, Component, Folder {
+  protected attribute heldUnits: UcpUnit[] = []
+  collection children?: UcpUnit contains redefines children
+
+  property type: ClassModel | undefined get {
+    return Mof.of(this.constructor).classModel;
+  }
+
+  property displayName: string get {
+    const displayName = this.display('displayName');
+    return displayName === '' ? this.name : displayName;
+  }
+
+  property icon: string get {
+    return this.display('icon');
+  }
+
+  property badge: string get {
+    return this.display('badge');
+  }
+
+  property description: string get {
+    return this.display('description');
+  }
+
+  protected defaultModel(): M {
+    const modelClass = Mof.of(this.constructor).modelClass;
+    if (modelClass === undefined) throw new Error(`${this.constructor.name}: no model class declared (typeArguments { UcpComponent: [XModel] })`);
+    return new modelClass() as M;
+  }
+
+  override property children: readonly UcpUnit[] get {
+    return Object.freeze([...this.heldUnits]);
+  }
+
+  add(child: UcpUnit): this {
+    if (!(child instanceof UcpUnit)) throw new Error(`${this.name}: a UcpComponent holds UcpUnits only — ${String(child)} is not one`);
+    child.parent = this;
+    this.heldUnits.push(child);
+    return this;
+  }
+
+  private display(field: 'displayName' | 'icon' | 'badge' | 'description'): string {
+    return this.model instanceof ItemModel ? this.model[field] : '';
+  }
+
+  property scenario: ScenarioUnit get {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.scenario');
+  }
+
+  initFromScenario(unit: ScenarioUnit): this {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('UcpComponent.initFromScenario');
+  }
+}

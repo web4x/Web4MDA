@@ -1,0 +1,33 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ThinglishClass.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
+
+entry class M2ThinglishTypescriptClass extends M2TypescriptClass instanceOf M3Class {
+  private attribute js: M2ThinglishClass = new M2ThinglishClass().init()
+
+  override property directory: string get {
+    return 'thinglish.ts';
+  }
+
+  override extensionOf(c: ClassModel): string {
+    return this.js.extensionOf(c).replace(/\.js$/, '.ts');
+  }
+
+  override importFileOf(i: ImportModel): string {
+    return this.js.importFileOf(i);
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
+      name: 'M2ThinglishTypescriptClass',
+      language: 'Thinglish',
+      namespace: '',
+    };
+  }
+}

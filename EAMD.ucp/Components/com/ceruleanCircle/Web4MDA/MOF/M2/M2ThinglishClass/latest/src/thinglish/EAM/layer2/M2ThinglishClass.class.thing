@@ -1,0 +1,46 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
+dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
+
+entry class M2ThinglishClass extends M2ES2020Class instanceOf M3Class {
+
+  override property directory: string get {
+    return 'thinglish.js';
+  }
+
+  override extensionOf(c: ClassModel): string {
+    return c.isInterface ? 'interface.js' : 'class.js';
+  }
+
+  override importFileOf(i: ImportModel): string {
+    return `${i.declaredBy}.${i.isInterface ? 'interface' : 'class'}.js`;
+  }
+
+  protected override renders(_m: MethodModel): boolean {
+    return true;
+  }
+
+  protected override relationshipMemberLines(end: M2AbstractRelationship, c: ClassModel): string[] {
+    return ['', `  get ${end.name}() {`, `    throw new Error('${c.name}.${end.name}: interface member');`, '  }'];
+  }
+
+  protected override methodLines(m: MethodModel, c: ClassModel): string[] {
+    if (!m.isAbstract) return super.methodLines(m, c);
+    return [`  ${this.signature(m)} {`, `    throw new Error('${c.name}.${m.name}: interface member');`, '  }'];
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
+      name: 'M2ThinglishClass',
+      language: 'Thinglish',
+      namespace: '',
+    };
+  }
+}

@@ -1,0 +1,10 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.latest
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+
+class LinkModel extends ItemModel {
+  relationship folder?: DefaultFolder contains
+  relationship ior?: Ior contains
+}

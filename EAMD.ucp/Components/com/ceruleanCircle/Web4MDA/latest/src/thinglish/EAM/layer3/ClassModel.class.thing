@@ -1,0 +1,44 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
+dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
+dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
+dependency com.ceruleanCircle.Web4MDA.TypeAliasModel.latest
+
+class ClassModel extends ItemModel {
+  attribute level: 'M1' | 'M2' | 'M3' | '' = ''
+  attribute language = ''
+  attribute namespace = ''
+  attribute isAbstract = false
+  attribute isInterface = false
+  attribute isEntry = false
+  attribute typeParameters: string[] = []
+  attribute typeArguments: Record<string, string[]> = {}
+  attribute imports: ImportModel[] = []
+  attribute attributes: AttributeModel[] = []
+  attribute methods: MethodModel[] = []
+  attribute relationships: RelationshipModel[] = []
+  attribute typeAliases: TypeAliasModel[] = []
+
+  property superclass: string get {
+    const g = this.relationships.find((r) => r.kind === 'generalization');
+    if (g === undefined) return '';
+    return this.bound(g.target);
+  }
+
+  property interfaces: string[] get {
+    return this.relationships.filter((r) => r.kind === 'realization').map((r) => this.bound(r.target));
+  }
+
+  property sourceUnit: string get {
+    return `${this.namespace === '' ? '' : `${this.namespace.replace(/\./g, '/')}/`}${this.name}`;
+  }
+
+  private bound(target: string): string {
+    const args = this.typeArguments[target];
+    if (args === undefined) return target;
+    return `${target}<${args.join(', ')}>`;
+  }
+}

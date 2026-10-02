@@ -1,0 +1,32 @@
+classDiagram
+  %% M2ThingClass — M1 class e55349ac-08f0-4364-a6b0-da58d074d76d
+  class M2ThingClass {
+    -M1Layout | undefined home
+    -Map~string, ClassModel~ declared
+    -Map~string, string~~~ trails
+    +constructor()
+    +extension string
+    +extensionOf(c) string
+    +directory string
+    +within(layout) this
+    +createExisting(catalog) M1Class[]
+    +sourceOf(c) string
+    +held(c) string[]
+    #defaults() Init<ClassModel>
+    #namespaceOf(c) string
+    #dependencyOf(c, i) string
+    #headerOf(c) string
+    #attributeLine(a) string
+    #ends(c) RelationshipModel[]
+    #classLevel(c, kind) RelationshipModel[]
+    #endLine(r) string
+    #methodLines(m, c) string[]
+    #parameterText(p) string
+    #typeText(type) string
+    -declaring(name) ClassModel
+    -packageName(c) string
+    -versionOf(c) string
+    -trail(c) string[]
+    -layoutOf() M1Layout
+  }
+  M2ES2020Class <|-- M2ThingClass

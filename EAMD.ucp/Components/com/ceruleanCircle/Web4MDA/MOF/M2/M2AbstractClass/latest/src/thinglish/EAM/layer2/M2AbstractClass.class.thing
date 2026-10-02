@@ -1,0 +1,31 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Class.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
+
+entry class M2AbstractClass extends M2TypescriptClass instanceOf M3Class {
+
+  override create(classModel: ClassModel): M1Class {
+    const m1 = new ClassModel().init({
+      ...classModel.toJSON(),
+      isAbstract: true,
+    });
+    return super.create(m1);
+  }
+
+  override createExisting(catalog: M1Catalog): M1Class[] {
+    return catalog.abstractClasses().map((c) => this.create(c));
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
+      name: 'M2AbstractClass',
+      isAbstract: true,
+    };
+  }
+}

@@ -1,0 +1,57 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Namespace.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Method.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
+dependency com.ceruleanCircle.Web4MDA.Version.latest
+dependency com.ceruleanCircle.Web4MDA.ThinglishGrammarModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+entry class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
+
+  property ebnf: string get {
+    return this.model.ebnf ?? '';
+  }
+
+  property keywords: string[] get {
+    const values = this.versionValues;
+    return [...new Set([...this.ebnf.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));
+  }
+
+  property versionValues: string[] get {
+    const production = /^version\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';
+    return [...production.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? '');
+  }
+
+  property elements: Record<string, string> get {
+    return this.model.elements ?? {};
+  }
+
+  property held: Record<string, string> get {
+    return this.model.held ?? {};
+  }
+
+  elementOf(keyword: string): object | undefined {
+    const m3 = { M3Attribute, M3Class, M3Method, M3Relationship };
+    return Reflect.get(m3, this.elements[keyword] ?? '');
+  }
+
+  versionOf(value: string): Version {
+    return Version.named(value, this);
+  }
+
+  property instances: Record<string, string> get {
+    return this.model.instances ?? {};
+  }
+
+  property modifiers: Record<string, string[]> get {
+    // SC8 (Step A, G1/G4): a modifier or relationship-kind keyword maps to ATTRIBUTES of M3 elements — never an element itself
+    return this.model.modifiers ?? {};
+  }
+
+  namespaceOf(value: string): Namespace {
+    return Namespace.declare(value, this);
+  }
+}

@@ -1,0 +1,158 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M1
+
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
+dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
+dependency com.ceruleanCircle.Web4MDA.File.latest
+dependency com.ceruleanCircle.Web4MDA.Folder.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.PlantUmlServer.latest
+dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
+dependency com.ceruleanCircle.Web4MDA.Web4MDA.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
+
+entry class M1Sample extends UcpComponent<ClassModel> {
+  private attribute root: UcpComponent | undefined = undefined
+
+  fromModel(): this {
+    this.root = new Web4MDA().init().sample();
+    return this;
+  }
+
+  property units: UcpUnit[] get {
+    return this.root === undefined ? [] : this.collect(this.root, []);
+  }
+
+  private collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[] {
+    out.push(u);
+    for (const end of this.containments(u)) for (const child of this.held(u, end.name)) this.collect(child, out);
+    return out;
+  }
+
+  property links: RelationshipModel[] get {
+    const out = [];
+    for (const u of this.units) {
+      for (const end of this.containments(u)) {
+        for (const child of this.held(u, end.name)) {
+          out.push(
+            new RelationshipModel().init({
+              name: end.name,
+              kind: 'contains',
+              source: u.uuid,
+              target: child.uuid,
+              multiplicity: end.multiplicity,
+              redefines: '',
+            }),
+          );
+        }
+      }
+    }
+    return out;
+  }
+
+  toSource(): string {
+    return new M2PlantUmlClass().init().objectSource(this.name, this.units, this.links);
+  }
+
+  markdownOf(file: UcpComponent): string {
+    const name = file.path.split('/').pop() ?? file.path;
+    return `# ${name}\n\nA sample file created by Web4MDA at M0.\n\n- uuid: ${file.uuid}\n- path: ${file.path}\n- class: ${file.constructor.name}\n`;
+  }
+
+  async generate(home = ''): Promise<string[]> {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    await M1Layout.load(catalog);
+    const layout = catalog.homeLayout(home);
+    const written = [];
+    const pumlDir = new NodeJSFolder().init({
+      name: layout.packageFolder('src', 'puml').path,
+    });
+    await pumlDir.create();
+    const puml = pumlDir.file(`${this.name}.puml`);
+    await puml.writeAtomic(this.toSource());
+    written.push(puml.path);
+    // the M0 sample is INSTANCES, not class units: it lives at the Package's own `latest/src/sample` beside every generated target (spec 12 AC6)
+    const base = layout.packageFolder('src').path;
+    for (const u of this.units) {
+      if (!(u instanceof UcpComponent)) continue;
+      if (this.declaresFile(u)) {
+        const file = new NodeJSFile().init({
+          name: `${base}/${u.path}`,
+        });
+        await file.writeAtomic(this.markdownOf(u));
+        written.push(file.path);
+      } else if (this.declaresFolder(u)) {
+        await new NodeJSFolder().init({
+          name: `${base}/${u.path}`,
+        }).create();
+      }
+    }
+    const server = new PlantUmlServer().init();
+    if (!(await server.isReachable())) {
+      console.log(`M1Sample: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+      return written;
+    }
+    const svgDir = new NodeJSFolder().init({
+      name: layout.packageFolder('src', 'svg').path,
+    });
+    await svgDir.create();
+    const svg = svgDir.file(`${this.name}.svg`);
+    await svg.writeAtomic(await server.svg(this.toSource()));
+    written.push(svg.path);
+    return written;
+  }
+
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
+    void new M1Sample()
+      .init()
+      .fromModel()
+      .generate()
+      .then((paths) => paths.forEach((p) => console.log(p)));
+    return true;
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      name: 'Web4MDA-sample',
+      level: '',
+      language: '',
+      namespace: '',
+    };
+  }
+
+  private implemented(u: UcpUnit): unknown[] {
+    const declared = Reflect.get(u.constructor, 'implements');
+    return Array.isArray(declared) ? declared : [];
+  }
+
+  private declaresFile(u: UcpUnit): boolean {
+    return this.implemented(u).includes(File);
+  }
+
+  private declaresFolder(u: UcpUnit): boolean {
+    return this.implemented(u).includes(Folder);
+  }
+
+  private containments(u: UcpUnit): RelationshipModel[] {
+    const models = new M1Catalog().init().classes();
+    return this.ends(models, u.constructor.name, []);
+  }
+
+  private ends(models: ClassModel[], name: string, found: RelationshipModel[]): RelationshipModel[] {
+    const c = models.find((m) => m.name === name);
+    if (name === '' || c === undefined) return found;
+    found.push(...c.relationships.filter((r) => r.kind === 'contains' && !found.some((e) => e.name === r.name)));
+    return this.ends(models, c.superclass.replace(/<.*>$/, ''), found);
+  }
+
+  private held(u: UcpUnit, end: string): UcpUnit[] {
+    const value = Reflect.get(u, end);
+    return Array.isArray(value) ? value.filter((v) => v instanceof UcpUnit) : [];
+  }
+}

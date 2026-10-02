@@ -1,0 +1,14 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest
+
+entry class M2PlantUmlAttribute extends M2AbstractAttribute instanceOf M3Attribute {
+
+  override toSource(): string {
+    const a = this.attribute;
+    const type = a.type === '' ? '' : `: ${a.type}`;
+    return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.isStatic ? '{static} ' : ''}${a.name}${type} = ${a.initializer}`;
+  }
+}

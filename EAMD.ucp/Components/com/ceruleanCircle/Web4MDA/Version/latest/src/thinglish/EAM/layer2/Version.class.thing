@@ -1,0 +1,19 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Namespace.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+entry class Version extends Namespace {
+
+  static latest(component: UcpComponent): Version {
+    return Version.named('latest', component);
+  }
+
+  static named(tag: string, component: UcpComponent): Version {
+    return Version.child(component, tag, Version) as Version;
+  }
+
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    return super.start(argv, entry);
+  }
+}

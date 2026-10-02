@@ -1,0 +1,53 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.latest
+dependency com.ceruleanCircle.Web4MDA.LinkModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+entry class Link extends UcpComponent<LinkModel> {
+
+  property ior: Ior | undefined get {
+    return this.model.ior;
+  }
+
+  property folder: DefaultFolder | undefined get {
+    return this.model.folder;
+  }
+
+  property relativePath: string get {
+    return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
+  }
+
+  override toString(): string {
+    return this.ior?.toString() ?? this.relativePath;
+  }
+
+  static parse(text: string): Link {
+    if (text.startsWith('ior:')) {
+      return new Link().init({
+        name: '',
+        folder: undefined,
+        ior: Ior.parse(text),
+      });
+    }
+    const segments = text.split('/');
+    const name = segments.pop() ?? '';
+    return new Link().init({
+      name: name,
+      folder: Link.folderOf(segments, undefined),
+      ior: undefined,
+    });
+  }
+
+  static folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined {
+    // in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written
+    const [first, ...rest] = segments;
+    if (first === undefined) return parent;
+    const folder = new DefaultFolder().init({
+      name: first,
+    });
+    parent?.add(folder);
+    return Link.folderOf(rest, folder);
+  }
+}

@@ -1,0 +1,32 @@
+@startuml
+' M2ThingClass — M1 class e55349ac-08f0-4364-a6b0-da58d074d76d
+class M2ThingClass extends M2ES2020Class {
+  -home: M1Layout | undefined = undefined
+  -declared: Map<string, ClassModel> = new Map()
+  -trails: Map<string, string[]> = new Map()
+  +constructor()
+  +extension: string
+  +extensionOf(c: ClassModel): string
+  +directory: string
+  +within(layout: M1Layout): this
+  +createExisting(catalog: M1Catalog): M1Class[]
+  +sourceOf(c: ClassModel): string
+  +held(c: ClassModel): string[]
+  #defaults(): Init<ClassModel>
+  #namespaceOf(c: ClassModel): string
+  #dependencyOf(c: ClassModel, i: ImportModel): string
+  #headerOf(c: ClassModel): string
+  #attributeLine(a: AttributeModel): string
+  #ends(c: ClassModel): RelationshipModel[]
+  #classLevel(c: ClassModel, kind: string): RelationshipModel[]
+  #endLine(r: RelationshipModel): string
+  #methodLines(m: MethodModel, c: ClassModel): string[]
+  #parameterText(p: ParameterModel): string
+  #typeText(type: string): string
+  -declaring(name: string): ClassModel
+  -packageName(c: ClassModel): string
+  -versionOf(c: ClassModel): string
+  -trail(c: ClassModel): string[]
+  -layoutOf(): M1Layout
+}
+@enduml

@@ -1,0 +1,8 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Tree.latest
+
+interface File extends Tree {
+
+  abstract property path: string get;
+}

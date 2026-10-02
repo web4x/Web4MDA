@@ -1,0 +1,70 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
+dependency com.ceruleanCircle.Web4MDA.ScenarioIndexModel.latest
+dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
+dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
+dependency com.ceruleanCircle.Web4MDA.ScenarioUnit.latest
+dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
+
+entry class ScenarioIndex extends DefaultFolder {
+
+  property profile: InternetProfile | undefined get {
+    const m = this.model;
+    return m instanceof ScenarioIndexModel ? m.profile : undefined;
+  }
+
+  pathOf(uuid: string): string {
+    return `${[...uuid.slice(0, 5)].join('/')}/${uuid}.scenario.json`;
+  }
+
+  async put(unit: ScenarioUnit): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.put');
+  }
+
+  async get(uuid: string): Promise<ScenarioUnit> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.get');
+  }
+
+  async has(uuid: string): Promise<boolean> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.has');
+  }
+
+  override async remove(uuid: string = ''): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.remove');
+  }
+
+  override async list(): Promise<Array<DefaultFile | DefaultFolder>> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.list');
+  }
+
+  async link(unit: ScenarioUnit, path: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.link');
+  }
+
+  async unlink(path: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.unlink');
+  }
+
+  async copy(unit: ScenarioUnit, target: string): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.copy');
+  }
+
+  async sync(unit: ScenarioUnit): Promise<this> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.sync');
+  }
+
+  async unitFor(file: DefaultFile): Promise<ScenarioUnit> {
+    // implemented in the following spec iteration (spec/scenario.md)
+    return new SpecIteration().init().fail('ScenarioIndex.unitFor');
+  }
+}

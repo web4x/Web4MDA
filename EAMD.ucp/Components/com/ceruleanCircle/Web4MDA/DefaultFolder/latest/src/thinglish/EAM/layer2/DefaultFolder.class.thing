@@ -1,0 +1,60 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
+dependency com.ceruleanCircle.Web4MDA.FileModel.latest
+dependency com.ceruleanCircle.Web4MDA.Folder.latest
+dependency com.ceruleanCircle.Web4MDA.Interface.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+entry class DefaultFolder extends UcpComponent<FileModel> implements Folder {
+
+  async exists(): Promise<boolean> {
+    return this.refuse('exists');
+  }
+
+  async remove(): Promise<this> {
+    return this.refuse('remove');
+  }
+
+  async create(): Promise<this> {
+    return this.refuse('create');
+  }
+
+  async list(): Promise<Array<DefaultFile | DefaultFolder>> {
+    return this.refuse('list');
+  }
+
+  file(name: string): DefaultFile {
+    const held = this.children.find((c) => c.name === name);
+    if (held instanceof DefaultFile) return held;
+    if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a file`);
+    const created = new this.fileKind().init({
+      name: name,
+    });
+    this.add(created);
+    return created;
+  }
+
+  folder(name: string): DefaultFolder {
+    const held = this.children.find((c) => c.name === name);
+    if (held instanceof DefaultFolder) return held;
+    if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a folder`);
+    const created = new this.folderKind().init({
+      name: name,
+    });
+    this.add(created);
+    return created;
+  }
+
+  protected property fileKind: new () => DefaultFile get {
+    return DefaultFile;
+  }
+
+  protected property folderKind: new () => DefaultFolder get {
+    return DefaultFolder;
+  }
+
+  protected refuse(operation: string): never {
+    throw new Error(`${this.constructor.name}.${operation}(): the folder-unit contract has no I/O here — use NodeJSFolder (Node) or BrowserFolder (browser) for '${this.path}'`);
+  }
+}

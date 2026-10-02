@@ -1,0 +1,58 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
+dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
+dependency com.ceruleanCircle.Web4MDA.FileModel.latest
+dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
+
+entry class NodeJSFolder extends DefaultFolder containedBy DefaultFolder {
+
+  override async exists(): Promise<boolean> {
+    const fs = await import('node:fs/promises');
+    try {
+      await fs.access(this.path);
+      return true;
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return false;
+      throw error;
+    }
+  }
+
+  override async remove(): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.rm(this.path, {
+      recursive: true,
+    });
+    return this;
+  }
+
+  override async create(): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.mkdir(this.path, {
+      recursive: true,
+    });
+    return this;
+  }
+
+  override async list(): Promise<Array<DefaultFile | DefaultFolder>> {
+    const fs = await import('node:fs/promises');
+    const entries = await fs.readdir(this.path, {
+      withFileTypes: true,
+    });
+    return entries.sort((a, b) => a.name.localeCompare(b.name)).map((e) => (e.isDirectory() ? this.folder(e.name) : this.file(e.name)));
+  }
+
+  override file(name: string): NodeJSFile {
+    const file = super.file(name);
+    if (file instanceof NodeJSFile) return file;
+    throw new Error(`NodeJSFolder.file('${name}'): expected a NodeJSFile, the folder holds a ${file.constructor.name}`);
+  }
+
+  protected override property fileKind: new () => DefaultFile get {
+    return NodeJSFile;
+  }
+
+  protected override property folderKind: new () => DefaultFolder get {
+    return NodeJSFolder;
+  }
+}

@@ -1,0 +1,39 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M1
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
+
+entry class M1Class extends UcpComponent<ClassModel> {
+  private attribute metaclass: M2ES2020Class | undefined = undefined
+
+  override init(model?: Init<ClassModel> | ClassModel, metaclass?: M2ES2020Class): this {
+    super.init(model);
+    this.metaclass = metaclass;
+    return this;
+  }
+
+  property classModel: ClassModel get {
+    return this.model instanceof ClassModel ? this.model : new ClassModel();
+  }
+
+  property extension: string get {
+    return this.metaclass === undefined ? '' : this.metaclass.extensionOf(this.classModel);
+  }
+
+  toSource(): string {
+    return this.metaclass === undefined ? '' : this.metaclass.sourceOf(this.classModel);
+  }
+
+  async save(dir: string): Promise<string> {
+    const source = this.toSource();
+    if (source === '') return '';
+    const file = new NodeJSFolder().init({
+      name: dir,
+    }).file(this.extension === '' ? this.name : `${this.name}.${this.extension}`);
+    await file.writeAtomic(source);
+    return file.path;
+  }
+}

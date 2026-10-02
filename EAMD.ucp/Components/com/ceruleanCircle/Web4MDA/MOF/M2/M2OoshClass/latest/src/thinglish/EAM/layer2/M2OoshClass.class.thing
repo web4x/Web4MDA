@@ -1,0 +1,291 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
+dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.Defaults.latest
+dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
+dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
+dependency com.ceruleanCircle.Web4MDA.ParameterModel.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
+
+entry class M2OoshClass extends M2ES2020Class instanceOf M3Class {
+
+  override property extension: string get {
+    return '';
+  }
+
+  override property directory: string get {
+    return 'oosh';
+  }
+
+  override sourceOf(c: ClassModel): string {
+    const lines = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
+    if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word
+    const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.declaredBy)];
+    if (sources.length > 0) {
+      lines.push('');
+      for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
+    }
+    for (const m of c.methods) {
+      lines.push('');
+      lines.push(...this.methodSource(c, m));
+    }
+    return lines.join('\n') + '\n';
+  }
+
+  private methodSource(c: ClassModel, m: MethodModel): string[] {
+    const fq = m.visibility === 'private' ? `private.${c.name}.${m.name}` : `${c.name}.${m.name}`;
+    const params = m.parameters.map((p) => this.paramToken(p)).join(' ');
+    const hasDoc = m.parameters.length > 0 || m.description !== '';
+    const signature = hasDoc ? `${fq}() # ${params} # ${m.description}` : `${fq}()`;
+    return [signature, '{', ...m.body, '}'];
+  }
+
+  private paramToken(p: ParameterModel): string {
+    const inner = p.defaultValue === '' ? p.name : `${p.name}:${p.defaultValue}`;
+    return p.isOptional ? `<?${inner}>` : `<${inner}>`;
+  }
+
+  parse(name: string, source: string): ClassModel {
+    const c = new ClassModel().init({
+      uuid: this.stableUuid(name), // deterministic so the generated oosh does not churn (only the class uuid reaches the output)
+      name,
+      level: 'M1',
+      language: 'OOSH',
+      namespace: '',
+    });
+    const lines = source.split('\n');
+    let seenFunction = false;
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i] ?? '';
+      const sourced = line.match(/^(?:source|\.)\s+(\S+)/);
+      if (sourced !== null && !seenFunction) {
+        c.imports.push(this.importOf(c.uuid, sourced[1] ?? ''));
+        i += 1;
+        continue;
+      }
+      const header = line.match(/^([A-Za-z0-9_.]+)\(\)(.*)$/);
+      if (header !== null) {
+        seenFunction = true;
+        const parsed = this.parseFunction(name, c.uuid, lines, i, header[1] ?? '', header[2] ?? '');
+        c.methods.push(parsed.method);
+        i = parsed.next;
+        continue;
+      }
+      i += 1;
+    }
+    return c;
+  }
+
+  async parseFile(path: string): Promise<ClassModel> {
+    const name = path.slice(path.lastIndexOf('/') + 1);
+    const file = new NodeJSFile().init({
+      name: path,
+    });
+    return this.parse(name, await file.read());
+  }
+
+  async generate(sourceDir: string, names: string[] = ['odocker', 'oo'], home = '', allowMissing = false): Promise<string[]> {
+    if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
+    const layout = new M1Catalog().init().homeLayout(home);
+    const written = [];
+    for (const name of names) {
+      const source = new NodeJSFolder().init({
+        name: sourceDir,
+      }).file(name);
+      const path = source.path;
+      if (!(await source.exists())) {
+        const msg = `generate:oosh — SKIPPED ${name}: no source at ${path}`;
+        if (!allowMissing) throw new Error(msg);
+        console.warn(msg); // VISIBLE skip, never silent (spec/oosh-mda.md; a gate/pipeline that skips silently is blind)
+        continue;
+      }
+      const model = await this.parseFile(path);
+      const m2 = new M2OoshClass().init(); // M3 → M2 (top-down)
+      const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
+      await new NodeJSFolder().init({
+        name: dir,
+      }).create();
+      written.push(await m2.create(model).save(dir)); // M2 → M1 → disk
+    }
+    return written;
+  }
+
+  private importOf(classUuid: string, target: string): ImportModel {
+    return new ImportModel().init({
+      uuid: this.memberUuid(classUuid, target), // deterministic (option C): imports round-trip WITH identity, no crypto.randomUUID
+      name: target,
+      declaredBy: target,
+    });
+  }
+
+  private parseFunction(script: string, classUuid: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number } {
+    const isPrivate = fullName.startsWith('private.');
+    const unprefixed = isPrivate ? fullName.slice('private.'.length) : fullName;
+    const prefix = `${script}.`;
+    const name = unprefixed.startsWith(prefix) ? unprefixed.slice(prefix.length) : unprefixed;
+    const uuid = this.memberUuid(classUuid, name); // deterministic (option C): identity-stable round-trip, no crypto.randomUUID
+
+    const braceOnHeader = rest.includes('{');
+    const doc = (braceOnHeader ? rest.slice(0, rest.indexOf('{')) : rest).trim();
+    const parsedDoc = this.parseDoc(doc);
+    for (const p of parsedDoc.parameters) p.uuid = this.memberUuid(uuid, p.name); // deterministic param uuids
+
+    const braceStart = braceOnHeader ? start : this.findBrace(lines, start + 1);
+    const captured = this.captureBody(lines, braceStart, braceOnHeader ? rest : (lines[braceStart] ?? ''));
+    const m = new MethodModel().init({
+      uuid,
+      name,
+      description: parsedDoc.description,
+      parameters: parsedDoc.parameters,
+      returnType: '',
+      body: captured.body,
+      visibility: isPrivate ? 'private' : 'public',
+    });
+    return { method: m, next: captured.next };
+  }
+
+  private parseDoc(doc: string): { parameters: ParameterModel[]; description: string } {
+    if (!doc.startsWith('#')) return { parameters: [], description: '' };
+    const parameters = [];
+    const parts = doc.replace(/^#\s?/, '').split('#');
+    const paramSection = parts[0] ?? '';
+    const description = parts.length > 1 ? parts.slice(1).join('#').trim() : '';
+    for (const token of paramSection.match(/<[^>]*>/g) ?? []) {
+      const raw = token.slice(1, -1);
+      const isOptional = raw.startsWith('?');
+      const inner = isOptional ? raw.slice(1) : raw;
+      const colon = inner.indexOf(':');
+      parameters.push(
+        new ParameterModel().init({
+          name: colon >= 0 ? inner.slice(0, colon) : inner,
+          type: '',
+          defaultValue: colon >= 0 ? inner.slice(colon + 1) : '',
+          isOptional,
+        }),
+      );
+    }
+    return { parameters, description };
+  }
+
+  private findBrace(lines: string[], from: number): number {
+    for (let k = from; k < lines.length; k += 1) {
+      const l = (lines[k] ?? '').trim();
+      if (l === '' || l.startsWith('#')) continue;
+      return k;
+    }
+    return from;
+  }
+
+  private captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number } {
+    const body = [];
+    let depth = 0;
+    for (let k = braceLine; k < lines.length; k += 1) {
+      const text = k === braceLine ? braceLineText : (lines[k] ?? '');
+      const opens = (text.match(/{/g) ?? []).length;
+      const closes = (text.match(/}/g) ?? []).length;
+      if (k === braceLine) {
+        depth = opens - closes;
+        if (depth <= 0) {
+          const open = text.indexOf('{');
+          const close = text.lastIndexOf('}');
+          const inner = close > open ? text.slice(open + 1, close).trim() : '';
+          if (inner !== '') body.push(inner);
+          return { body, next: k + 1 };
+        }
+        continue;
+      }
+      depth += opens - closes;
+      if (depth <= 0) return { body, next: k + 1 };
+      body.push(lines[k] ?? '');
+    }
+    return { body, next: lines.length };
+  }
+
+  private sha1(text: string): string {
+    const bytes = [...new TextEncoder().encode(text)];
+    const bitLength = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i -= 1) bytes.push(Math.floor(bitLength / 2 ** (8 * i)) & 0xff);
+    const h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
+    const w = new Array(80).fill(0);
+    for (let c = 0; c < bytes.length; c += 64) {
+      for (let t = 0; t < 16; t += 1) w[t] = (((bytes[c + 4 * t] ?? 0) << 24) | ((bytes[c + 4 * t + 1] ?? 0) << 16) | ((bytes[c + 4 * t + 2] ?? 0) << 8) | (bytes[c + 4 * t + 3] ?? 0)) >>> 0;
+      for (let t = 16; t < 80; t += 1) w[t] = this.rotl((w[t - 3] ?? 0) ^ (w[t - 8] ?? 0) ^ (w[t - 14] ?? 0) ^ (w[t - 16] ?? 0), 1);
+      let a = h[0] ?? 0;
+      let b = h[1] ?? 0;
+      let cc = h[2] ?? 0;
+      let d = h[3] ?? 0;
+      let e = h[4] ?? 0;
+      for (let t = 0; t < 80; t += 1) {
+        const f = t < 20 ? (b & cc) | (~b & d) : t < 40 ? b ^ cc ^ d : t < 60 ? (b & cc) | (b & d) | (cc & d) : b ^ cc ^ d;
+        const k = t < 20 ? 0x5a827999 : t < 40 ? 0x6ed9eba1 : t < 60 ? 0x8f1bbcdc : 0xca62c1d6;
+        const temp = (this.rotl(a, 5) + (f >>> 0) + e + k + (w[t] ?? 0)) >>> 0;
+        e = d;
+        d = cc;
+        cc = this.rotl(b, 30);
+        b = a;
+        a = temp;
+      }
+      h[0] = ((h[0] ?? 0) + a) >>> 0;
+      h[1] = ((h[1] ?? 0) + b) >>> 0;
+      h[2] = ((h[2] ?? 0) + cc) >>> 0;
+      h[3] = ((h[3] ?? 0) + d) >>> 0;
+      h[4] = ((h[4] ?? 0) + e) >>> 0;
+    }
+    return h.map((x) => x.toString(16).padStart(8, '0')).join('');
+  }
+
+  private rotl(x: number, n: number): number {
+    return ((x << n) | (x >>> (32 - n))) >>> 0;
+  }
+
+  private hashUuid(seed: string): string {
+    const h = this.sha1(seed); // pure (no node:crypto): identical digest, so the uuids are byte-identical
+    const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);
+    return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+  }
+
+  private stableUuid(name: string): string {
+    return this.hashUuid(`oosh:${name}`);
+  }
+
+  memberUuid(ownerUuid: string, memberName: string): string {
+    return this.hashUuid(`${ownerUuid}:${memberName}`);
+  }
+
+  protected override defaults(): Init<ClassModel> {
+    return {
+      ...super.defaults(),
+      name: 'M2OoshClass',
+      language: 'OOSH',
+      namespace: '',
+    };
+  }
+
+  static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+    if (!super.start(argv, entry)) return false;
+    // OOSH is an EXTERNAL product: Web4MDA cannot compute its install path from its own root, so the location is
+    // carved out of root-relativity (AC15) — but NOT out of refuse-rather-than-guess. `OOSH_DIR` must be NAMED;
+    // a machine-specific default (`/root/oosh` is WODA.prod, `/Users/donges/oosh` is the Mac) would be a positional
+    // guess in an env-var costume and silently wrong off this box. Absent → the step SKIPS VISIBLY, never silently.
+    const sourceDir = globalThis.process?.env['OOSH_DIR'] ?? '';
+    if (sourceDir === '') {
+      console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so the OOSH target is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');
+      return true;
+    }
+    void M1Catalog.load()
+      .then(() => M1Layout.load(new M1Catalog().init()))
+      .then(() => {
+      void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], '', true).then((paths) => paths.forEach((p) => console.log(p)));
+    });
+    return true;
+  }
+}

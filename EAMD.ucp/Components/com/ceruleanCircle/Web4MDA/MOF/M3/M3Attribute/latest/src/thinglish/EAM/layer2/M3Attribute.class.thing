@@ -1,0 +1,17 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M3
+
+dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
+
+entry class M3Attribute extends M3Element<AttributeModel> {
+
+  protected override defaults(): Init<AttributeModel> {
+    return {
+      name: 'M3Attribute',
+      type: '',
+      visibility: 'public',
+      initializer: '',
+    };
+  }
+}

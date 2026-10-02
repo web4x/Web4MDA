@@ -1,0 +1,10 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
+
+abstract class TypedModel extends Model {
+  attribute uuid: string = crypto.randomUUID()
+  attribute references: RelationshipModel[] = []
+  attribute name = ''
+}

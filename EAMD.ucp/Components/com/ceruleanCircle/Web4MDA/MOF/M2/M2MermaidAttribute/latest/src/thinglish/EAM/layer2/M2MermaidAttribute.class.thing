@@ -1,0 +1,14 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest
+
+entry class M2MermaidAttribute extends M2AbstractAttribute instanceOf M3Attribute {
+
+  override toSource(): string {
+    const a = this.attribute;
+    const type = a.type === '' ? '' : `${a.type.replace(/[<>[\]]/g, '~')} `;
+    return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${type}${a.name}${a.isStatic ? '$' : ''}`;
+  }
+}

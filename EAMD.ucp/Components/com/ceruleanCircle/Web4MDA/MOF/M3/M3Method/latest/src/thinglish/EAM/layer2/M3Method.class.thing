@@ -1,0 +1,16 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M3
+
+dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
+
+entry class M3Method extends M3Element<MethodModel> {
+
+  protected override defaults(): Init<MethodModel> {
+    return {
+      name: 'M3Method',
+      returnType: '',
+      visibility: 'public',
+    };
+  }
+}

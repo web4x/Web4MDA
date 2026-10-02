@@ -1,0 +1,15 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.NpmDependencyModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+entry class NpmDependency extends UcpComponent<NpmDependencyModel> {
+
+  property range: string get {
+    return this.model.range ?? '';
+  }
+
+  property isDev: boolean get {
+    return this.model.isDev === true;
+  }
+}

@@ -11,6 +11,7 @@ import { M2ThinglishClass } from "../../../../../../../M2/M2ThinglishClass/lates
 import { M2ThinglishTypescriptClass } from "../../../../../../../M2/M2ThinglishTypescriptClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishTypescriptClass.class.js";
 import { ImportModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js";
 import { M2MermaidClass } from "../../../../../../../M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js";
+import { M2ThingClass } from "../../../../../../../M2/M2ThingClass/latest/src/thinglish.js/EAM/layer2/M2ThingClass.class.js";
 import { M2PlantUmlClass } from "../../../../../../../M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js";
 import { M2TypescriptClass } from "../../../../../../../M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js";
 import { MethodModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js";
@@ -51,7 +52,8 @@ class M1Catalog extends UcpComponent {
       new M2ThinglishTypescriptClass().init(),
       new M2ThinglishClass().init(),
       new M2PlantUmlClass().init(),
-      new M2MermaidClass().init()
+      new M2MermaidClass().init(),
+      new M2ThingClass().init()
     ];
   }
   /**
@@ -85,7 +87,7 @@ class M1Catalog extends UcpComponent {
    * rest — the diagrams (puml, their derived svg, mmd), the OOSH target and the M0 sample — and C4 retired the separate generated tree.
    */
   get homeDirectories() {
-    return ["js", "thinglish.ts", "thinglish.js", "puml", "svg", "mmd", "oosh", "sample"];
+    return ["js", "thinglish.ts", "thinglish.js", "puml", "svg", "mmd", "thinglish", "oosh", "sample"];
   }
   /**
    * Whether a repository path is GENERATED output of a home language (`…/latest/src/<home directory>/…`) — never

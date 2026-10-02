@@ -1,0 +1,18 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
+
+entry class M2AbstractAttribute extends UcpComponent<AttributeModel> instanceOf M3Attribute {
+
+  property attribute: AttributeModel get {
+    return this.model instanceof AttributeModel ? this.model : new AttributeModel();
+  }
+
+  toSource(): string {
+    const a = this.attribute;
+    return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
+  }
+}

@@ -1,0 +1,15 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Unit.latest
+
+abstract class Model extends Unit {
+
+  toJSON(): Json<this> {
+    return Object.fromEntries(Object.entries(this)) as Json<this>;
+  }
+
+  init(json: Init<this>): this {
+    Object.assign(this, json);
+    return this;
+  }
+}

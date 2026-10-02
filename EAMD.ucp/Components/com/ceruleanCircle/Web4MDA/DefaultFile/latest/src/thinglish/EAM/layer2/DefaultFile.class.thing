@@ -1,0 +1,37 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.File.latest
+dependency com.ceruleanCircle.Web4MDA.FileModel.latest
+dependency com.ceruleanCircle.Web4MDA.Interface.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+entry class DefaultFile extends UcpComponent<FileModel> implements File {
+
+  async read(): Promise<string> {
+    return this.refuse('read');
+  }
+
+  async write(_text: string): Promise<this> {
+    return this.refuse('write');
+  }
+
+  async exists(): Promise<boolean> {
+    return this.refuse('exists');
+  }
+
+  async remove(): Promise<this> {
+    return this.refuse('remove');
+  }
+
+  async link(_target: string): Promise<this> {
+    return this.refuse('link');
+  }
+
+  async copyTo(_target: string): Promise<this> {
+    return this.refuse('copyTo');
+  }
+
+  protected refuse(operation: string): never {
+    throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);
+  }
+}

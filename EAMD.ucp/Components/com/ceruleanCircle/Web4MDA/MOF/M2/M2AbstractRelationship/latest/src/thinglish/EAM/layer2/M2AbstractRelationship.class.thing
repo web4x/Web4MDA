@@ -1,0 +1,57 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
+
+entry class M2AbstractRelationship extends UcpComponent<RelationshipModel> instanceOf M3Relationship {
+
+  property relationship: RelationshipModel get {
+    return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();
+  }
+
+  property kind: RelationshipModel['kind'] get {
+    return this.relationship.kind;
+  }
+
+  property source: string get {
+    return this.relationship.source;
+  }
+
+  property target: string get {
+    return this.relationship.target;
+  }
+
+  property redefines: string get {
+    return this.relationship.redefines;
+  }
+
+  property multiplicity: RelationshipModel['multiplicity'] get {
+    return this.relationship.multiplicity === '' ? '0..1' : this.relationship.multiplicity;
+  }
+
+  property isMany: boolean get {
+    return this.multiplicity.endsWith('n');
+  }
+
+  property isOptional: boolean get {
+    return this.multiplicity.startsWith('0');
+  }
+
+  toSource(): string {
+    return `${this.name}: ${this.target} ${this.multiplicity}`;
+  }
+
+  protected override defaults(): Init<RelationshipModel> {
+    return {
+      name: '',
+      kind: '',
+      source: '',
+      target: '',
+      multiplicity: '0..1',
+      redefines: '',
+    };
+  }
+}

@@ -1,0 +1,10 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.RepositoryId.latest
+dependency com.ceruleanCircle.Web4MDA.TaggedProfile.latest
+
+class IorModel extends ItemModel {
+  relationship typeId?: RepositoryId contains
+  collection profiles: TaggedProfile contains
+}

@@ -1,0 +1,9 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.TaggedComponentModel.latest
+
+class SecureTransportModel extends TaggedComponentModel {
+  override attribute tag = 20
+  attribute port = 0
+  attribute tlsRequired = true
+}

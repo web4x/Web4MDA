@@ -1,0 +1,12 @@
+namespace com.ceruleanCircle.Web4MDA
+
+abstract class Interface {
+
+  static property implements: Array<typeof Interface> get {
+    return [];
+  }
+
+  static property typeArguments: Record<string, Array<abstract new () => object>> get {
+    return {};
+  }
+}

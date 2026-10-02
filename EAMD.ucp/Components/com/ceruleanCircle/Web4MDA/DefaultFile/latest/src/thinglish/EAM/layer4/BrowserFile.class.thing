@@ -1,0 +1,36 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
+dependency com.ceruleanCircle.Web4MDA.FileModel.latest
+dependency com.ceruleanCircle.Web4MDA.FileServer.latest
+dependency com.ceruleanCircle.Web4MDA.Interface.latest
+dependency com.ceruleanCircle.Web4MDA.Process.latest
+
+entry class BrowserFile extends DefaultFile implements Process containedBy DefaultFile {
+
+  override async read(): Promise<string> {
+    return String(await FileServer.ask(this, 'file.read'));
+  }
+
+  override async write(text: string): Promise<this> {
+    await FileServer.ask(this, 'file.write', text);
+    return this;
+  }
+
+  override async exists(): Promise<boolean> {
+    return (await FileServer.ask(this, 'file.exists')) === true;
+  }
+
+  override async remove(): Promise<this> {
+    await FileServer.ask(this, 'file.remove');
+    return this;
+  }
+
+  override async link(_target: string): Promise<this> {
+    return this.refuse('link');
+  }
+
+  override async copyTo(_target: string): Promise<this> {
+    return this.refuse('copyTo');
+  }
+}

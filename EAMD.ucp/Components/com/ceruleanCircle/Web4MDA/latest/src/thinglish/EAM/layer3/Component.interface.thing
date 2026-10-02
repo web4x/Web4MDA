@@ -1,0 +1,11 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.Tree.latest
+
+interface Component extends Tree {
+
+  abstract init(json?: Model | object): this;
+
+  abstract property isInitialized: boolean get;
+}

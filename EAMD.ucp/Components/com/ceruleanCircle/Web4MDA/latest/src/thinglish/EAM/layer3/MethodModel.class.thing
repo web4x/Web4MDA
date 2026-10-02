@@ -1,0 +1,17 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.ParameterModel.latest
+
+class MethodModel extends ItemModel {
+  attribute parameters: ParameterModel[] = []
+  attribute returnType = ''
+  attribute body: string[] = []
+  attribute visibility: 'public' | 'protected' | 'private' = 'public'
+  attribute isStatic = false
+  attribute isOverride = false
+  attribute isAbstract = false
+  attribute isAsync = false
+  attribute isGetter = false
+  attribute typeParameters: string[] = []
+}
