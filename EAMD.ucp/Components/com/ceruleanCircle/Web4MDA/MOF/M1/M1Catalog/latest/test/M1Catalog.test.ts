@@ -172,22 +172,34 @@ describe('M1Catalog', () => {
   const home = catalog.homeLayout(root); // spec 12 rule 6 (a): EVERY generated language lives in its component (<root>/Components/…)
   const where = (name: string, directory: string): string => home.classFolder(name, directory).path;
 
-  it('generate() writes every class in every language the components do NOT hold: js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd — never ts (spec 12 AC6)', async () => {
+  it('generate() writes every class in every language the components do NOT hold — the set and order DERIVED from languages(), never the held one (spec 12 AC6); per-file naming an independent oracle', async () => {
     const written = generated.map((p) => p.slice(root.length + 1));
     const svgReachable = await new PlantUmlServerTs().init().isReachable();
     const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
     const placed = 'M1Catalog'; // the ONE placed MOF unit (Tron d2cf919, design (a) 4e9ae61): after the catalogued classes, in every CODE language
     expect(written.filter((p) => p.includes('/src/ts/')), 'no TypeScript is generated: the components hold it (spec 12 AC6, rule 6)').toEqual([]);
-    const expected = [
-      ...names.map((n) => at(n, 'js', `${n}.js`)),
-      at(placed, 'js', `${placed}.js`),
-      ...names.map((n) => at(n, 'thinglish.ts', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`)),
-      at(placed, 'thinglish.ts', `${placed}.class.ts`),
-      ...names.map((n) => at(n, 'thinglish.js', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`)),
-      at(placed, 'thinglish.js', `${placed}.class.js`),
-      ...names.flatMap((n) => (svgReachable ? [at(n, 'puml', `${n}.puml`), at(n, 'svg', `${n}.svg`)] : [at(n, 'puml', `${n}.puml`)])),
-      ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
-    ];
+    // oopTester Step B: the TARGET SET and ORDER are DERIVED — every language of the generator, in ITS order, minus the
+    // HELD one — so a new target is covered the moment it is registered. The per-file NAMING stays an INDEPENDENT oracle
+    // written by the gate owner (never derived from the code under test); a generated language with NO naming entry is RED.
+    const kind = (n: string): string => (interfaces.includes(n) ? 'interface' : 'class');
+    const naming: Record<string, (n: string) => string> = {
+      js: (n) => `${n}.js`,
+      'thinglish.ts': (n) => `${n}.${kind(n)}.ts`,
+      'thinglish.js': (n) => `${n}.${kind(n)}.js`,
+      puml: (n) => `${n}.puml`,
+      mmd: (n) => `${n}.mmd`,
+      thinglish: (n) => `${n}.${kind(n)}.thing`,
+    };
+    const fileOf = (d: string, n: string): string => (naming[d] ?? (() => `<no naming oracle for ${d}>`))(n);
+    const held = catalog.heldLanguage.directory;
+    const order = catalog.languages().map((l) => l.directory).filter((d) => d !== held);
+    expect(order.filter((d) => naming[d] === undefined), 'a generated language with NO naming oracle — the gate owner must add it').toEqual([]);
+    expect(Object.keys(naming).filter((d) => !order.includes(d)), 'a naming entry for a language the generator does not write').toEqual([]);
+    const codeLanguages = ['js', 'thinglish.ts', 'thinglish.js']; // the placed unit is placed in the CODE languages only (measured d4ba49b: no .thing for M1Catalog)
+    const expected = order.flatMap((d) => [
+      ...names.flatMap((n) => (d === 'puml' && svgReachable ? [at(n, 'puml', fileOf('puml', n)), at(n, 'svg', `${n}.svg`)] : [at(n, d, fileOf(d, n))])),
+      ...(codeLanguages.includes(d) ? [at(placed, d, fileOf(d, placed))] : []),
+    ]);
     expect(written).toEqual(expected);
   });
 

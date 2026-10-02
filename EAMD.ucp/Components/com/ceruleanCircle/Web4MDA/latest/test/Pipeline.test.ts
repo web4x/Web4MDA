@@ -123,7 +123,10 @@ describe('ROOT GATE — the committed generated files (every language, in its co
       const printed = new Pipeline().init(scratch.root).run();
       const inPlace = stamps.inPlace(printed);
       expect(inPlace.length, 'the non-atomic writer went unseen').toBeGreaterThan(100); // every class file M1Class.save wrote
-      expect(inPlace.every((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js|puml|mmd|oosh)\/EAM\//.test(f)), 'only M1Class.save outputs (every language, the OOSH target included) are flagged').toBe(true);
+      // oopTester Step B: the M1Class.save writers are DERIVED — every language of the generator + the OOSH target (its own
+      // generator, M2OoshClass, not in languages()) — so a new language is covered the moment it is registered.
+      const savers = [...GENERATOR.languages().map((l) => l.directory), 'oosh'].map((d) => d.replace(/\./g, '\\.'));
+      expect(inPlace.every((f) => new RegExp(`/src/(${savers.join('|')})/EAM/`).test(f)), 'only M1Class.save outputs (every language, the OOSH target included) are flagged').toBe(true);
       expect(inPlace).not.toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // another writer (M1Graph) stays atomic: the check discriminates
     } finally {
       scratch.drop();
