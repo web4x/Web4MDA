@@ -11,10 +11,10 @@ Tron reviewed the generated `.thing` files (Web4MDA `44080bb`) on 2026-10-02: *"
 1. **No `entry` keyword at all** — neither `entry class` nor `entry interface`. Interfaces are plain `interface X`. (`isEntry` becomes a translation fact.)
 2. **Interfaces drop the `extends Interface` marker** in `.thing` (marker stays in TS/JS). An interface's `isAbstract` is not a Thinglish fact → **ruling F6 superseded**.
 3. **Inherited** attributes, properties, relationships and collections are **not listed** — silently inherited.
-4. **A model bound by exactly ONE owner** (21 models): no own `.thing`; its members are listed on top of the owner; the owner header drops `<XModel>`.
+4. **A model bound by exactly ONE owner** (~~21 models~~ **20** — see *Refinements*): no own `.thing`; its members are listed on top of the owner; the owner header drops `<XModel>`.
 5. **A SHARED model** (`ClassModel` ×5 owners, `FileModel` ×3, `RelationshipModel` ×2, `AttributeModel` ×2 — measured: the owners are siblings, no base owner exists) **becomes an interface** carrying its members; each owner `implements` it and inherits them silently.
 6. **`ItemModel` → `interface ItemView extends View, Displayable`** carrying its attributes and properties.
-7. **`Model`, `TypedModel` and the 5 standalone data units** (`ImportModel`, `ParameterModel`, `TypeAliasModel`, `TaggedProfileModel`, `ScenarioIndexModel`) **become interfaces**.
+7. **`Model`, `TypedModel` and the ~~5~~ **4** standalone data units** (`ImportModel`, `ParameterModel`, `TypeAliasModel`, `TaggedProfileModel`, ~~`ScenarioIndexModel`~~) **become interfaces**.
 
 Member order inside every class/interface, one per line: **attributes → properties → relationships → collections → methods**.
 
@@ -38,3 +38,16 @@ Member order inside every class/interface, one per line: **attributes → proper
 - `npm start` zero diff outside `*.thing`.
 - Spot-read by oopPO: `Web4MDA.class.thing` (inlined model, no `entry`), `ClassModel` as interface + one owner `implements` it, `ItemView` (`extends View, Displayable`), `Tree` (no `extends Interface`).
 - Tron reviews the regenerated `.thing` and rules DONE.
+
+## Refinements ruled during execution (oopPO, 2026-10-02 — each from a peer's MEASURED stop-report; flagged to Tron for veto)
+
+The executed rules live in [spec/thinglish.md](../thinglish.md) (spec v6). Where this plan's sets differ, the spec governs:
+
+- **Inline rule is DERIVED:** a model inlines only when its single owner — a **non-model** class — is its **only referrer** and nothing extends it; otherwise it renders as an interface the owners implement (oopExpert S1–S3; owner = non-model class from oopTester). Measured: **20 inline, 13 model-interfaces, 82 `.thing` = 21 interface + 61 class** (was 102).
+- **`ScenarioIndexModel` inlines** (one non-model owner `ScenarioIndex`) — my baseline scan matched only the `extends X<XModel>` binding form and miscounted it as unbound.
+- **`MethodModel` and `TaggedComponentModel` become interfaces** — one owner each, but referenced as a type / extended and type-bound by others; inlining would have left dangling types.
+- **An inlined model's base is IMPLEMENTED by its owner** (`Web4MDA implements ItemView`, `SecureTransport implements TaggedComponentModel`) — lossless; members inherited silently (ruling 3).
+- **`ItemView.interface.thing`** — a file is named by its type.
+- **TH7 scope** = everything outside `spec/thinglish.md`, the named builders (`M2ThingClass`, `ThinglishGrammar`) and the gate files stays byte-identical (the first wording "only `*.thing` changes" was a false claim).
+
+**Landed:** Web4MDA `55f7b35` (I1 spec v6 + I2) + `f75cefc` (I3 gates), one push; oopPO-verified on a clone: 600 passed + 2 skipped / 602. **Open for Tron:** DONE; vetoes on the refinements above; whether an interface may carry a method WITH a body (`ItemView` carries `ItemModel`'s `init` default — ruling 6 named attributes and properties).
