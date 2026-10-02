@@ -52,6 +52,7 @@ The approved Claude Code plans that drove spec changes, kept **in git** under [`
 | 2026-10-01 | [File/Folder platform classes become UNITS of DefaultFile/DefaultFolder](plans/2026-10-01-file-units-integration.md) — **✅ APPROVED by Tron (plan mode, 2026-10-01): location, not type; M1 → M2 → M3 — ✅ ALL THREE QA-GREEN (M1 666a2fb, M2 03f4010, M3 2eea1c7), awaiting Tron's DONE** | component-model.md, ucp.md, index.md |
 | 2026-10-01 | [Unit / Scenario work — EAMD.ucp, ScenarioUnit + Index, IORs, Thinglish grammar](plans/2026-10-01-scenario-units.md) — **✅ APPROVED by Tron (plan mode); S0 specs → S1 EAMD.ucp → S2 Thinglish → S3 ScenarioUnit/Index stubs** | scenario.md (new), ucp.md, eamd-ucp.md, model-json.md, thinglish.md, radical-oop.md, index.md |
 | 2026-10-01 | [Typed IOR — a UcpComponent with CORBA IOR extensions](plans/2026-10-01-typed-ior.md) — **✅ APPROVED by Tron in plan mode, as-is** (F1 yes, F2 corbaloc list, F3 SecureTransport) | ior.md (new), scenario.md, README |
+| 2026-10-02 | [`src/thinglish/` pure Thinglish serialization + spec-currency sweep](plans/2026-10-02-thinglish-target-and-spec-sweep.md) — **✅ APPROVED by Tron in plan mode, as-is** (G1–G5 as recommended) | thinglish.md (Step A), README, specs swept (Part 2) |
 
 ## Future tasks
 
