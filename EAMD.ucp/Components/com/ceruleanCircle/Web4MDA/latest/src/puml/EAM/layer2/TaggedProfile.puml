@@ -3,5 +3,6 @@
 abstract class TaggedProfile<M extends TaggedProfileModel = TaggedProfileModel> extends UcpComponent {
   +constructor()
   +tag: number
+  +components: TaggedComponent[]
 }
 @enduml

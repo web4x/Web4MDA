@@ -9,7 +9,7 @@ classDiagram
     +copies Ior[]
     +indexPath string
     +typePath string
-    +toJSON() { ior: string; model: object; ownerIor: string }
+    +toJSON() { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
     +save() Promise<this>
     +load() Promise<this>
     +link(path) Promise<this>

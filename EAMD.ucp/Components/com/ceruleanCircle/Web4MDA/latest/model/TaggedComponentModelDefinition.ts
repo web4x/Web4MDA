@@ -32,6 +32,13 @@ export class TaggedComponentModelDefinition {
           visibility: 'public',
           initializer: "0",
         }),
+        new AttributeModel().init({
+          uuid: '7abef0d2-953b-43d3-873d-f2e1ea8331f0',
+          name: 'data',
+          type: "",
+          visibility: 'public',
+          initializer: "''",
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

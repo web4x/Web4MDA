@@ -13,4 +13,9 @@ export class TaggedComponent extends UcpComponent {
   get tag() {
     return this.model.tag ?? 0;
   }
+
+  get json() {
+    const data = this.model.data ?? '';
+    return data === '' ? { tag: this.tag } : JSON.parse(data);
+  }
 }

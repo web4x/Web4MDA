@@ -9,7 +9,7 @@ class ScenarioUnit extends UcpComponent {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
-  +toJSON(): { ior: string; model: object; ownerIor: string }
+  +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
   +save(): Promise<this>
   +load(): Promise<this>
   +link(path: string): Promise<this>
@@ -17,6 +17,6 @@ class ScenarioUnit extends UcpComponent {
   +copyTo(target: string): Promise<this>
   +sync(): Promise<this>
   +resolve(ior: Ior): Promise<ScenarioUnit>
-  +{static} from(json: { ior: string; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit
+  +{static} from(json: { ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit
 }
 @enduml

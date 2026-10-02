@@ -22,6 +22,11 @@ export class TaggedProfileDefinition {
       typeArguments: { UcpComponent: ['M'] },
       imports: [
         new ImportModel().init({
+          uuid: '1416a375-6a23-48ad-a0ee-128024ea8ebc',
+          name: 'TaggedComponent',
+          declaredBy: 'TaggedComponent',
+        }),
+        new ImportModel().init({
           uuid: '4f9ea01c-ef3f-42e4-ac6a-809c9026f493',
           name: 'TaggedProfileModel',
           declaredBy: 'TaggedProfileModel',
@@ -41,6 +46,18 @@ export class TaggedProfileDefinition {
           returnType: "number",
           body: [
             "return this.model.tag ?? 0;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'e327a989-c476-4120-9278-365dfed4123d',
+          name: 'components',
+          parameters: [
+          ],
+          returnType: "TaggedComponent[]",
+          body: [
+            "return this.model.components ?? [];",
           ],
           isGetter: true,
           visibility: 'public',

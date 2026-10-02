@@ -1,6 +1,6 @@
 # IOR — a typed UcpComponent with CORBA IOR extensions
 
-*Spec 14 — **owned by oopPO**. Status: **I1–I2 built (not ruled DONE); I3 specified — not built.** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
+*Spec 14 — **owned by oopPO**. Status: **I1–I3 built (not ruled DONE).** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
 
 ## Tron's directive (verbatim, 2026-10-01)
 
@@ -44,6 +44,8 @@ A version **tag never contains `.`** in the string form: the `.` separates names
 - `ior:component://test.wo-da.de:443/com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.v0-1-0`
 - `ior:instance://prod.wo-da.de:1234/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10`
 - `ior:instance://localhost:8080/0f1e2d3c-4b5a-4968-8776-655443322110`
+- typed instance (I3, rule 4): "ior:instance://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.ScenarioUnit.latest/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10"
+- two profiles (I3, rule 5): "ior:component://prod.wo-da.de:1234,test.wo-da.de:443/com.ceruleanCircle.Web4MDA.Ior.latest"
 - local `Link` (relative path DERIVED from its folder and name, never stored): "Scenario/type/com.ceruleanCircle.Web4MDA.ScenarioUnit.latest/first-unit.scenario.json" (quoted, not backticked: an example path, not a repo citation — ARM5 resolves backticked citations)
 
 ## Increments (oopPO ranks; oopExpert builds; oopTester gates; Tron rules DONE)

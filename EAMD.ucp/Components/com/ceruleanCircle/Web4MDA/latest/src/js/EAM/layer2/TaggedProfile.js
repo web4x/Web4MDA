@@ -1,3 +1,4 @@
+import { TaggedComponent } from './TaggedComponent.js';
 import { TaggedProfileModel } from '../layer3/TaggedProfileModel.js';
 import { UcpComponent } from './UcpComponent.js';
 
@@ -12,5 +13,9 @@ export class TaggedProfile extends UcpComponent {
 
   get tag() {
     return this.model.tag ?? 0;
+  }
+
+  get components() {
+    return this.model.components ?? [];
   }
 }

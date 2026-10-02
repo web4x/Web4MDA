@@ -3,5 +3,6 @@
 abstract class TaggedComponent<M extends TaggedComponentModel = TaggedComponentModel> extends UcpComponent {
   +constructor()
   +tag: number
+  +json: Record<string, unknown>
 }
 @enduml

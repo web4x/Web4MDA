@@ -5,7 +5,7 @@ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `TaggedComponent` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * Abstract CORBA TaggedComponent: the extension slot (SecureTransport in I3; an unknown tag is preserved, never dropped). Spec 14 I1.
+ * Abstract CORBA TaggedComponent `{tag, data}`: the extension slot. Its JSON is the raw `data` when held (an unknown tag, preserved), else `{tag}`; SecureTransport (I3) is the first known one. Spec 14 I1.
  */
 export class TaggedComponentDefinition {
   constructor() {}
@@ -41,6 +41,19 @@ export class TaggedComponentDefinition {
           returnType: "number",
           body: [
             "return this.model.tag ?? 0;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'be609cad-e253-4256-af30-27d484855848',
+          name: 'json',
+          parameters: [
+          ],
+          returnType: "Record<string, unknown>",
+          body: [
+            "const data = this.model.data ?? '';",
+            "return data === '' ? { tag: this.tag } : JSON.parse(data);",
           ],
           isGetter: true,
           visibility: 'public',

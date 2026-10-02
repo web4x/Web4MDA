@@ -1,0 +1,9 @@
+@startuml
+' SecureTransport — M1 class b43d3654-8252-4010-827c-d99f15df567e
+class SecureTransport extends TaggedComponent {
+  +constructor()
+  +port: number
+  +isTlsRequired: boolean
+  +json: Record<string, unknown>
+}
+@enduml

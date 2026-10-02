@@ -44,8 +44,9 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
     return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;
   }
 
-  toJSON(): { ior: string; model: object; ownerIor: string } {
-    return { ior: this.ior?.toString() ?? '', model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };
+  toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string } {
+    const components = this.ior?.componentsJSON ?? []; // spec 14 rule 6: NEXT TO the IOR string, and only when there are any (byte-identical otherwise)
+    return { ior: this.ior?.toString() ?? '', ...(components.length === 0 ? {} : { iorComponents: components }), model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };
   }
 
   async save(): Promise<this> {
@@ -83,12 +84,12 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
     return new SpecIteration().init().fail('ScenarioUnit.resolve');
   }
 
-  static from(json: { ior: string; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit {
+  static from(json: { ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit {
     // reading back: every IOR-valued member through Ior.parse / Link.parse — the JSON stays the string form (spec 14 rule 3)
     const { links = [], copies = [], ...rest } = json.model;
     return new ScenarioUnit().init({
       name: '',
-      ior: json.ior === '' ? undefined : Ior.parse(json.ior),
+      ior: json.ior === '' ? undefined : Ior.parse(json.ior).withComponents(json.iorComponents ?? []),
       ownerIor: json.ownerIor === '' ? undefined : Ior.parse(json.ownerIor),
       links: links.map((l) => Link.parse(l)),
       copies: copies.map((c) => Ior.parse(c)),

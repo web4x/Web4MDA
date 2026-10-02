@@ -5,8 +5,13 @@ classDiagram
     +typeId RepositoryId | undefined
     +profiles TaggedProfile[]
     +objectKey ObjectKey | undefined
+    +isTyped boolean
     +toString() string
+    +componentsJSON Array<Record<string, unknown>>
+    +withComponents(json) this
     +parse(text)$ Ior
+    +profile(address, key, text)$ InternetProfile
+    +component(json)$ TaggedComponent
     +repositoryId(dotted, text)$ RepositoryId
     +malformed(defect, text)$ Error
   }

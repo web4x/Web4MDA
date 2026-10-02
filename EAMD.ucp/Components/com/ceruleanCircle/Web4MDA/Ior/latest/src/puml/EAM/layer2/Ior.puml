@@ -5,8 +5,13 @@ class Ior extends UcpComponent {
   +typeId: RepositoryId | undefined
   +profiles: TaggedProfile[]
   +objectKey: ObjectKey | undefined
+  +isTyped: boolean
   +toString(): string
+  +componentsJSON: Array<Record<string, unknown>>
+  +withComponents(json: Array<Record<string, unknown>>): this
   +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} component(json: Record<string, unknown>): TaggedComponent
   +{static} repositoryId(dotted: string, text: string): RepositoryId
   +{static} malformed(defect: string, text: string): Error
 }

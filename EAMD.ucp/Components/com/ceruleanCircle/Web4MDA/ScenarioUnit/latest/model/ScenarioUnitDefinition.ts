@@ -145,9 +145,10 @@ export class ScenarioUnitDefinition {
           name: 'toJSON',
           parameters: [
           ],
-          returnType: "{ ior: string; model: object; ownerIor: string }",
+          returnType: "{ ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }",
           body: [
-            "return { ior: this.ior?.toString() ?? '', model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };",
+            "const components = this.ior?.componentsJSON ?? []; // spec 14 rule 6: NEXT TO the IOR string, and only when there are any (byte-identical otherwise)",
+            "return { ior: this.ior?.toString() ?? '', ...(components.length === 0 ? {} : { iorComponents: components }), model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };",
           ],
           visibility: 'public',
         }),
@@ -273,7 +274,7 @@ export class ScenarioUnitDefinition {
             new ParameterModel().init({
               uuid: '238ffc90-6d82-4141-8a83-e4d755ead296',
               name: 'json',
-              type: "{ ior: string; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }",
+              type: "{ ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }",
               defaultValue: "",
             }),
           ],
@@ -283,7 +284,7 @@ export class ScenarioUnitDefinition {
             "const { links = [], copies = [], ...rest } = json.model;",
             "return new ScenarioUnit().init({",
             "  name: '',",
-            "  ior: json.ior === '' ? undefined : Ior.parse(json.ior),",
+            "  ior: json.ior === '' ? undefined : Ior.parse(json.ior).withComponents(json.iorComponents ?? []),",
             "  ownerIor: json.ownerIor === '' ? undefined : Ior.parse(json.ownerIor),",
             "  links: links.map((l) => Link.parse(l)),",
             "  copies: copies.map((c) => Ior.parse(c)),",

@@ -2,6 +2,7 @@
 ' TaggedComponentModel — M1 class c10a5a16-e0ea-4f26-a897-adf07f237f37
 class TaggedComponentModel extends ItemModel {
   +tag = 0
+  +data = ''
   +constructor()
 }
 @enduml

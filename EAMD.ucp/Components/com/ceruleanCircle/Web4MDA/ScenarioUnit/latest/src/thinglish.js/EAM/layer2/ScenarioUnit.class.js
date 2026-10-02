@@ -45,7 +45,8 @@ export class ScenarioUnit extends UcpComponent {
   }
 
   toJSON() {
-    return { ior: this.ior?.toString() ?? '', model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };
+    const components = this.ior?.componentsJSON ?? []; // spec 14 rule 6: NEXT TO the IOR string, and only when there are any (byte-identical otherwise)
+    return { ior: this.ior?.toString() ?? '', ...(components.length === 0 ? {} : { iorComponents: components }), model: { ...this.model.model, links: this.links.map((l) => l.toString()), copies: this.copies.map((c) => c.toString()) }, ownerIor: this.ownerIor?.toString() ?? '' };
   }
 
   async save() {
@@ -88,7 +89,7 @@ export class ScenarioUnit extends UcpComponent {
     const { links = [], copies = [], ...rest } = json.model;
     return new ScenarioUnit().init({
       name: '',
-      ior: json.ior === '' ? undefined : Ior.parse(json.ior),
+      ior: json.ior === '' ? undefined : Ior.parse(json.ior).withComponents(json.iorComponents ?? []),
       ownerIor: json.ownerIor === '' ? undefined : Ior.parse(json.ownerIor),
       links: links.map((l) => Link.parse(l)),
       copies: copies.map((c) => Ior.parse(c)),

@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 98 modelled classes, 118 edges
+title Web4MDA-graph: 101 modelled classes, 121 edges
 class AttributeModel
 class BrowserFile
 class BrowserFolder
@@ -79,6 +79,8 @@ class ScenarioIndex
 class ScenarioIndexModel
 class ScenarioUnit
 class ScenarioUnitModel
+class SecureTransport
+class SecureTransportModel
 class SpecIteration
 class SpecIterationModel
 abstract class TaggedComponent<M>
@@ -95,6 +97,7 @@ abstract class TypedModel
 abstract class UcpComponent<M>
 abstract class UcpUnit<M>
 interface Unit
+class UnknownTaggedComponent
 class Version
 interface View
 class Web4MDA
@@ -193,6 +196,8 @@ DefaultFolder <|-- ScenarioIndex
 FileModel <|-- ScenarioIndexModel
 UcpComponent <|-- ScenarioUnit : <ScenarioUnitModel>
 ItemModel <|-- ScenarioUnitModel
+TaggedComponent <|-- SecureTransport : <SecureTransportModel>
+TaggedComponentModel <|-- SecureTransportModel
 UcpUnit <|-- SpecIteration : <SpecIterationModel>
 ItemModel <|-- SpecIterationModel
 UcpComponent <|-- TaggedComponent : <M>
@@ -213,6 +218,7 @@ Folder <|.. UcpComponent
 File <|-- UcpUnit
 Unit <|.. UcpUnit
 Interface <|-- Unit
+TaggedComponent <|-- UnknownTaggedComponent : <TaggedComponentModel>
 Namespace <|-- Version
 Interface <|-- View
 UcpComponent <|-- Web4MDA : <Web4MDAModel>
