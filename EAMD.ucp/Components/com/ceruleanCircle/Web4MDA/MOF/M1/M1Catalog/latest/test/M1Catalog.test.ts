@@ -13,6 +13,16 @@ import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
 import { Source } from '../../../../../latest/test/Source.js';
 import { Child } from '../../../../../latest/test/Child.js';
+import { PureLayout } from '../../../../../latest/test/PureLayout.js';
+
+// pure Thinglish (.thing) layout: ONE owner of the derivation (oopTester's PureLayout, from the MODEL, never the renderer) —
+// an inlined 1:1 model has NO file (spec v6 rule 4), a model renders as an interface (rules 5-7), ItemModel shows as ItemView (ruling 6)
+const pure = new PureLayout().init(new M1Catalog().init().classes());
+const thing = (n: string, isInterface: boolean): string[] => {
+  const c = pure.named(n);
+  if (c !== undefined && pure.isInlined(c)) return [];
+  return [`${pure.typeName(n)}.${isInterface || (c !== undefined && pure.isInterfaceType(c)) ? 'interface' : 'class'}.thing`];
+};
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
 class NormalizedSource {
@@ -189,7 +199,7 @@ describe('M1Catalog', () => {
       'thinglish.js': (n) => `${n}.${kind(n)}.js`,
       puml: (n) => `${n}.puml`,
       mmd: (n) => `${n}.mmd`,
-      thinglish: (n) => `${n}.${kind(n)}.thing`,
+      thinglish: (n) => thing(n, interfaces.includes(n))[0] ?? `<inlined ${n}: no file>`,
     };
     const fileOf = (d: string, n: string): string => (naming[d] ?? (() => `<no naming oracle for ${d}>`))(n);
     const held = catalog.heldLanguage.directory;
@@ -198,7 +208,7 @@ describe('M1Catalog', () => {
     expect(Object.keys(naming).filter((d) => !order.includes(d)), 'a naming entry for a language the generator does not write').toEqual([]);
     const codeLanguages = ['js', 'thinglish.ts', 'thinglish.js']; // the placed unit is placed in the CODE languages only (measured d4ba49b: no .thing for M1Catalog)
     const expected = order.flatMap((d) => [
-      ...names.flatMap((n) => (d === 'puml' && svgReachable ? [at(n, 'puml', fileOf('puml', n)), at(n, 'svg', `${n}.svg`)] : [at(n, d, fileOf(d, n))])),
+      ...names.filter((n) => d !== 'thinglish' || thing(n, interfaces.includes(n)).length > 0).flatMap((n) => (d === 'puml' && svgReachable ? [at(n, 'puml', fileOf('puml', n)), at(n, 'svg', `${n}.svg`)] : [at(n, d, fileOf(d, n))])),
       ...(codeLanguages.includes(d) ? [at(placed, d, fileOf(d, placed))] : []),
     ]);
     expect(written).toEqual(expected);

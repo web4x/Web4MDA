@@ -13,6 +13,16 @@ import { View } from '../../../../../latest/src/ts/EAM/layer3/View.js';
 import { Process } from '../../../../../latest/src/ts/EAM/layer3/Process.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { Source } from '../../../../../latest/test/Source.js';
+import { PureLayout } from '../../../../../latest/test/PureLayout.js';
+
+// pure Thinglish (.thing) layout: ONE owner of the derivation (oopTester's PureLayout, from the MODEL, never the renderer) —
+// an inlined 1:1 model has NO file (spec v6 rule 4), a model renders as an interface (rules 5-7), ItemModel shows as ItemView (ruling 6)
+const pure = new PureLayout().init(new M1Catalog().init().classes());
+const thing = (n: string, isInterface: boolean): string[] => {
+  const c = pure.named(n);
+  if (c !== undefined && pure.isInlined(c)) return [];
+  return [`${pure.typeName(n)}.${isInterface || (c !== undefined && pure.isInterfaceType(c)) ? 'interface' : 'class'}.thing`];
+};
 
 type Ctor = (abstract new () => object) & { implements?: Array<typeof Interface>; typeArguments?: Record<string, Array<abstract new () => object>> };
 
@@ -94,7 +104,7 @@ class LayoutOracle {
     const ns = (this.declared.get(owner)?.namespace ?? '').split('.').filter((x) => x !== '').map((x) => `${x}/`).join('');
     const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
-    return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`), at('thinglish', `${n}.${kind}.thing`)];
+    return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`), ...thing(n, isInterface).map((f) => at('thinglish', f))];
   }
 }
 
@@ -163,7 +173,10 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     // language added to one side only is RED (two sources, never a hand ×N).
     const perClass = catalog.homeDirectories.filter((d) => !['oosh', 'sample'].includes(d)).length;
     expect(oracle.files('M1Catalog', false).filter(notHeld), 'the independent oracle names one file per generated class-unit home').toHaveLength(perClass);
-    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * perClass + placed.length);
+    // spec v6 rule 4: an INLINED 1:1 model has no `.thing` of its own — exactly one file fewer each (PureLayout, from the MODEL)
+    const inlined = pure.classes.filter((c) => pure.isInlined(c)).length;
+    expect(inlined, 'the inlined models are DERIVED and non-zero (20 at I2)').toBeGreaterThan(0);
+    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit, minus one .thing per inlined model').toBe(classes.length * perClass + placed.length - inlined);
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/src\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
