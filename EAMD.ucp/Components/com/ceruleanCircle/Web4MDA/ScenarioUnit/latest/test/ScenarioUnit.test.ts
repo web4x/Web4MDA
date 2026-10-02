@@ -77,3 +77,43 @@ describe('ScenarioUnit — one scenario.json (spec/scenario.md §2, spec 13 S3)'
     expect(() => component.initFromScenario(new ExampleUnit().init().unit)).toThrow(`UcpComponent.initFromScenario: ${next}`);
   });
 });
+
+describe('ScenarioUnit.toJSON — never-drop for tagged components on a NON-own IOR (spec 14 rule 6, oopPO ruling on I3)', () => {
+  const OWN = 'ior:instance://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.ScenarioUnit.latest/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10';
+  const OTHER = 'ior:component://test.wo-da.de:443/com.ceruleanCircle.Web4MDA.Ior.latest';
+  const secured = (text: string): Ior => Ior.parse(text).withComponents([{ profile: 0, tag: 20, port: 443, tlsRequired: true }]);
+  const refusal = (unit: ScenarioUnit): string => {
+    try {
+      JSON.stringify(unit);
+      return 'serialized';
+    } catch (e) {
+      return `${(e as Error).name}: ${(e as Error).message}`;
+    }
+  };
+
+  it('the unit\'s OWN ior with a SecureTransport serializes (iorComponents next to the ior string)', () => {
+    const unit = new ScenarioUnit().init({ name: '', ior: secured(OWN), ownerIor: undefined, links: [], copies: [], model: {} });
+    expect(refusal(unit)).toBe('serialized');
+    expect(JSON.parse(JSON.stringify(unit)).iorComponents).toEqual([{ profile: 0, tag: 20, port: 443, tlsRequired: true }]);
+  });
+
+  it('a SecureTransport on ownerIor, on a copy, or on a remote link is REFUSED with a named error — never silently dropped', () => {
+    const base = { name: '', ior: Ior.parse(OWN), ownerIor: undefined, links: [], copies: [], model: {} };
+    const cases: Array<[string, ScenarioUnit]> = [
+      ['ownerIor', new ScenarioUnit().init({ ...base, ownerIor: secured(OTHER) })],
+      ['copy', new ScenarioUnit().init({ ...base, copies: [secured(OTHER)] })],
+      ['remote link', new ScenarioUnit().init({ ...base, links: [new Link().init({ name: '', folder: undefined, ior: secured(OTHER) })] })],
+    ];
+    for (const [where, unit] of cases) {
+      const message = refusal(unit);
+      expect(message, where).toMatch(/^UnrepresentableIorError: ScenarioUnit\.toJSON: .*unrepresentable/);
+      expect(message, where).toContain(OTHER);
+    }
+  });
+
+  it('the same IORs WITHOUT tagged components serialize as before (the refusal is the hazard only)', () => {
+    const unit = new ScenarioUnit().init({ name: '', ior: Ior.parse(OWN), ownerIor: Ior.parse(OTHER), links: [Link.parse(OTHER)], copies: [Ior.parse(OTHER)], model: {} });
+    expect(refusal(unit)).toBe('serialized');
+    expect(Object.keys(JSON.parse(JSON.stringify(unit)))).toEqual(['ior', 'model', 'ownerIor']);
+  });
+});
