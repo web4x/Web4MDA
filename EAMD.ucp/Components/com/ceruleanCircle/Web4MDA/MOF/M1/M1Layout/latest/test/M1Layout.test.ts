@@ -1,3 +1,4 @@
+// vitest-solo: AC6 layout conformance walks + loads EVERY catalogued class — contention-sensitive (oopTester timeout-class-c41c2a8)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';

@@ -1,3 +1,4 @@
+// vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from '../../../latest/test/Child.js';
 import type { ChildProcess } from '../../../latest/test/Child.js';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
