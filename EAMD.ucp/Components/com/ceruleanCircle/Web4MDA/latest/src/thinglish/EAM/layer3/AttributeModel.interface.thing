@@ -1,8 +1,8 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class AttributeModel extends ItemModel {
+interface AttributeModel extends ItemView {
   attribute type = ''
   attribute visibility: 'public' | 'protected' | 'private' = 'public'
   attribute initializer = ''

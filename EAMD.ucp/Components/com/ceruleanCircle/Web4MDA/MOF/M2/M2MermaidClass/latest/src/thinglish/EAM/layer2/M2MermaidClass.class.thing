@@ -9,7 +9,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2MermaidAttribute.latest
 
-entry class M2MermaidClass extends M2ES2020Class instanceOf M3Class {
+class M2MermaidClass extends M2ES2020Class instanceOf M3Class {
 
   override property extension: string get {
     return 'mmd';

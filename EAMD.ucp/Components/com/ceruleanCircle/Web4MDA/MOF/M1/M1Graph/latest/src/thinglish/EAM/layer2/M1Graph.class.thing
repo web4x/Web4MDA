@@ -10,9 +10,28 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 
-entry class M1Graph extends UcpComponent<ClassModel> {
+class M1Graph extends UcpComponent implements ClassModel {
   private attribute nodes: ClassModel[] = []
   private attribute placed: string[] = []
+
+  property classes: ClassModel[] get {
+    return this.nodes;
+  }
+
+  property edges: RelationshipModel[] get {
+    const edges = [];
+    for (const n of this.nodes) {
+      for (const r of n.relationships) {
+        if (r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'instanceOf') continue;
+        if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
+      }
+    }
+    return edges;
+  }
+
+  property roots: ClassModel[] get {
+    return this.nodes.filter((n) => n.superclass === '');
+  }
 
   fromModel(catalog: M1Catalog = new M1Catalog().init()): this {
     this.nodes = [...catalog.classes()].sort((a, b) => a.name.localeCompare(b.name));
@@ -53,27 +72,8 @@ entry class M1Graph extends UcpComponent<ClassModel> {
     return this;
   }
 
-  property classes: ClassModel[] get {
-    return this.nodes;
-  }
-
-  property edges: RelationshipModel[] get {
-    const edges = [];
-    for (const n of this.nodes) {
-      for (const r of n.relationships) {
-        if (r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'instanceOf') continue;
-        if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
-      }
-    }
-    return edges;
-  }
-
   private isPresent(name: string): boolean {
     return this.nodes.some((n) => n.name === this.bare(name));
-  }
-
-  property roots: ClassModel[] get {
-    return this.nodes.filter((n) => n.superclass === '');
   }
 
   toSource(): string {

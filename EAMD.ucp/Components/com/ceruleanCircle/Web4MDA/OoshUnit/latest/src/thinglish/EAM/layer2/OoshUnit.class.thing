@@ -1,12 +1,11 @@
 namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.Model.latest
-dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
-dependency com.ceruleanCircle.Web4MDA.OoshUnitModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-entry class OoshUnit extends UcpComponent<OoshUnitModel> {
+class OoshUnit extends UcpComponent implements ItemView {
 
   render(model: Model): string {
     const json = model.toJSON();

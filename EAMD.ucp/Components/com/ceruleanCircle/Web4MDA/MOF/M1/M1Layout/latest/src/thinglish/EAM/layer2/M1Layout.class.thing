@@ -9,7 +9,7 @@ dependency com.ceruleanCircle.Web4MDA.Version.latest
 dependency com.ceruleanCircle.Web4MDA.Web4MDA.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 
-entry class M1Layout extends UcpComponent<FileModel> {
+class M1Layout extends UcpComponent implements FileModel {
   static private attribute components: Map<string, new () => UcpComponent> = new Map()
   private attribute root: DefaultFolder | undefined = undefined
   private attribute pkg: UcpComponent | undefined = undefined
@@ -21,6 +21,16 @@ entry class M1Layout extends UcpComponent<FileModel> {
 
   property packageName: string get {
     return 'Web4MDA';
+  }
+
+  private property version: Version get {
+    if (this.latest === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    return this.latest;
+  }
+
+  private property owningPackage: UcpComponent get {
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    return this.pkg;
   }
 
   layOutHome(catalog: M1Catalog, base = ''): this {
@@ -119,11 +129,6 @@ entry class M1Layout extends UcpComponent<FileModel> {
     return `${up === 0 ? './' : '../'.repeat(up)}${down}${file}`;
   }
 
-  private property version: Version get {
-    if (this.latest === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
-    return this.latest;
-  }
-
   private versionOf(owner: string): UcpComponent {
     if (owner === this.packageName) return this.version;
     const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);
@@ -162,11 +167,6 @@ entry class M1Layout extends UcpComponent<FileModel> {
   private parentOf(name: string): UcpComponent {
     const namespace = this.models.get(name)?.namespace ?? '';
     return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
-  }
-
-  private property owningPackage: UcpComponent get {
-    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
-    return this.pkg;
   }
 
   private boundModel(name: string): string {

@@ -1,6 +1,4 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.Interface.latest
-
-interface View extends Interface {
+interface View {
 }

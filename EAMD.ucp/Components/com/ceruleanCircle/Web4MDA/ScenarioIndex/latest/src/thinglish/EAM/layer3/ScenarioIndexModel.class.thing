@@ -1,8 +1,0 @@
-namespace com.ceruleanCircle.Web4MDA
-
-dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
-dependency com.ceruleanCircle.Web4MDA.FileModel.latest
-
-class ScenarioIndexModel extends FileModel {
-  relationship profile: InternetProfile contains
-}

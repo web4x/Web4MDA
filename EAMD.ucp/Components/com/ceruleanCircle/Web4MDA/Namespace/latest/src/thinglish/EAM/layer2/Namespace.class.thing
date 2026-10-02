@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
-entry class Namespace extends DefaultFolder {
+class Namespace extends DefaultFolder {
 
   property namespace: string get {
     return this.breadcrumb.filter((f) => f.constructor !== DefaultFolder).map((f) => f.name).join('.');

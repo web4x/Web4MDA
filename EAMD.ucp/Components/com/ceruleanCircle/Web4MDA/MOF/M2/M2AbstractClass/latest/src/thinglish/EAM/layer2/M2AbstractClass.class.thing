@@ -7,7 +7,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 
-entry class M2AbstractClass extends M2TypescriptClass instanceOf M3Class {
+class M2AbstractClass extends M2TypescriptClass instanceOf M3Class {
 
   override create(classModel: ClassModel): M1Class {
     const m1 = new ClassModel().init({

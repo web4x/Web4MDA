@@ -1,8 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.Interface.latest
-
-interface Tree<C extends Tree<any> = Tree<any>> extends Interface {
+interface Tree<C extends Tree<any> = Tree<any>> {
   relationship parent?: Tree containedBy
   collection children?: C contains
 }

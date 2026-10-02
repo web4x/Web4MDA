@@ -3,23 +3,32 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.NodeShell.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.NpmDependency.latest
-dependency com.ceruleanCircle.Web4MDA.NpmPackageModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-entry class NpmPackage extends UcpComponent<NpmPackageModel> {
+class NpmPackage extends UcpComponent implements ItemView {
+  attribute version = ''
+  attribute isPrivate = true
+  attribute license = ''
+  attribute moduleType = 'module'
+  attribute main = ''
+  attribute types = ''
+  attribute engineNode = ''
+  attribute startCommand = ''
+  attribute testCommand = ''
   private attribute dependencyUnits: NpmDependency[] = []
 
   property dependencies: NpmDependency[] get {
     return this.dependencyUnits;
   }
 
+  property seed: string[] get {
+    return ['name', 'type', 'engines.node', 'scripts.start'];
+  }
+
   depend(dependency: NpmDependency): this {
     this.dependencyUnits.push(dependency);
     return this;
-  }
-
-  property seed: string[] get {
-    return ['name', 'type', 'engines.node', 'scripts.start'];
   }
 
   missingSeed(json: Record<string, unknown>): string[] {

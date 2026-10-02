@@ -8,7 +8,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 
-entry class M2ThinglishClass extends M2ES2020Class instanceOf M3Class {
+class M2ThinglishClass extends M2ES2020Class instanceOf M3Class {
 
   override property directory: string get {
     return 'thinglish.js';

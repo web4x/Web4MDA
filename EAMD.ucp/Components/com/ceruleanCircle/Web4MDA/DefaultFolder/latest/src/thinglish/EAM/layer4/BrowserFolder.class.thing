@@ -8,7 +8,15 @@ dependency com.ceruleanCircle.Web4MDA.FileServer.latest
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.Process.latest
 
-entry class BrowserFolder extends DefaultFolder implements Process containedBy DefaultFolder {
+class BrowserFolder extends DefaultFolder implements Process, FileModel containedBy DefaultFolder {
+
+  protected override property fileKind: new () => DefaultFile get {
+    return BrowserFile;
+  }
+
+  protected override property folderKind: new () => DefaultFolder get {
+    return BrowserFolder;
+  }
 
   override async exists(): Promise<boolean> {
     return (await FileServer.ask(this, 'folder.exists')) === true;
@@ -27,13 +35,5 @@ entry class BrowserFolder extends DefaultFolder implements Process containedBy D
   override async list(): Promise<Array<DefaultFile | DefaultFolder>> {
     const entries = await FileServer.entries(this);
     return entries.map((e) => (e.kind === 'folder' ? this.folder(e.name) : this.file(e.name)));
-  }
-
-  protected override property fileKind: new () => DefaultFile get {
-    return BrowserFile;
-  }
-
-  protected override property folderKind: new () => DefaultFolder get {
-    return BrowserFolder;
   }
 }

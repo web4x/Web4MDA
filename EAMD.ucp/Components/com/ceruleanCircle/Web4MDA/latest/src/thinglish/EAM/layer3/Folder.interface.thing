@@ -4,6 +4,5 @@ dependency com.ceruleanCircle.Web4MDA.File.latest
 
 interface Folder extends File {
   collection children?: File contains redefines children
-
-  abstract add(child: File): this;
+  add(child: File): this;
 }

@@ -1,8 +1,0 @@
-namespace com.ceruleanCircle.Web4MDA
-
-dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
-
-class NpmDependencyModel extends ItemModel {
-  attribute range = ''
-  attribute isDev = false
-}

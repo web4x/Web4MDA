@@ -1,0 +1,6 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
+
+interface FileModel extends ItemView {
+}

@@ -1,10 +1,12 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.InternetProfileModel.latest
 dependency com.ceruleanCircle.Web4MDA.ObjectKey.latest
 dependency com.ceruleanCircle.Web4MDA.TaggedProfile.latest
+dependency com.ceruleanCircle.Web4MDA.TaggedProfileModel.latest
 
-entry class InternetProfile extends TaggedProfile<InternetProfileModel> {
+class InternetProfile extends TaggedProfile implements TaggedProfileModel {
+  attribute host = ''
+  attribute port = 0
 
   property address: string get {
     return `${this.model.host ?? ''}:${this.model.port ?? 0}`;
@@ -13,4 +15,6 @@ entry class InternetProfile extends TaggedProfile<InternetProfileModel> {
   property objectKey: ObjectKey | undefined get {
     return this.model.objectKey;
   }
+
+  relationship objectKey: ObjectKey contains
 }

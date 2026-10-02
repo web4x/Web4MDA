@@ -2,7 +2,6 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.File.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
-dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.Mof.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
@@ -14,7 +13,6 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected attribute model: Partial<M> = {}
   private attribute initialized = false
   static private readonly attribute leafChildren: Tree[] = []
-  relationship parent?: Tree containedBy
 
   static override property typeParameters: string[] get {
     return ['M'];
@@ -22,36 +20,6 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
 
   static property mof: Mof get {
     return Mof.of(this);
-  }
-
-  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = ''): boolean {
-    Mof.of(this);
-    Mof.register(this);
-    const main = argv[1];
-    return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;
-  }
-
-  init(json?: Init<M> | M): this {
-    if (json instanceof Model) this.model = json;
-    else this.model = this.build(json);
-    // TRACKING TIME (oopTester on 87a49ef): the model's references become a NON-WRITABLE own property, so an outside
-    // holder of the model cannot reassign them (`m.references = …` throws); still enumerable (the JSON carries them) and
-    // configurable only so init() — the ONE path — can re-track the same model. A deliberate defineProperty/Reflect
-    // rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron's question.
-    Object.defineProperty(this.model, 'references', {
-      value: this.tracked(this.model.references ?? []),
-      writable: false,
-      enumerable: true,
-      configurable: true,
-    });
-    this.initialized = true;
-    return this;
-  }
-
-  private tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[] {
-    const refused = entries.filter((r) => r.kind !== 'references');
-    if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only — refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);
-    return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data
   }
 
   property isInitialized: boolean get {
@@ -87,6 +55,38 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
 
   property unit: Partial<M> get {
     return this.model;
+  }
+
+  relationship parent?: Tree containedBy
+
+  static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = ''): boolean {
+    Mof.of(this);
+    Mof.register(this);
+    const main = argv[1];
+    return main !== undefined && entry !== '' && new URL(main, 'file:///').href === entry;
+  }
+
+  init(json?: Init<M> | M): this {
+    if (json instanceof Model) this.model = json;
+    else this.model = this.build(json);
+    // TRACKING TIME (oopTester on 87a49ef): the model's references become a NON-WRITABLE own property, so an outside
+    // holder of the model cannot reassign them (`m.references = …` throws); still enumerable (the JSON carries them) and
+    // configurable only so init() — the ONE path — can re-track the same model. A deliberate defineProperty/Reflect
+    // rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron's question.
+    Object.defineProperty(this.model, 'references', {
+      value: this.tracked(this.model.references ?? []),
+      writable: false,
+      enumerable: true,
+      configurable: true,
+    });
+    this.initialized = true;
+    return this;
+  }
+
+  private tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[] {
+    const refused = entries.filter((r) => r.kind !== 'references');
+    if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only — refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);
+    return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data
   }
 
   protected defaults(): Init<M> {

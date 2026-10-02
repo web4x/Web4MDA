@@ -14,7 +14,7 @@ export class M2ThingClassDefinition {
 
   get model(): ClassModel {
     return new ClassModel().init({
-      uuid: 'e55349ac-08f0-4364-a6b0-da58d074d76d',
+      uuid: '2ac8ee08-390d-47bd-870e-119933f4afb5',
       name: 'M2ThingClass',
       level: 'M2',
       language: '',
@@ -22,95 +22,121 @@ export class M2ThingClassDefinition {
       isEntry: true,
       imports: [
         new ImportModel().init({
-          uuid: 'a4fa2617-40ff-4a3e-a44c-549d10e0ed19',
+          uuid: 'f03d2c57-ea28-49cf-8a8f-884c6e393ac2',
           name: 'AttributeModel',
           declaredBy: 'AttributeModel',
         }),
         new ImportModel().init({
-          uuid: '1c56fb78-0740-46b8-b277-c3c7ddb2dc2d',
+          uuid: '91bab69e-cdba-4048-9f9e-e6275a35c5c9',
           name: 'ClassModel',
           declaredBy: 'ClassModel',
         }),
         new ImportModel().init({
-          uuid: 'ea8ad881-204b-4f6f-adb7-5c864560b556',
+          uuid: '282847a6-8aa5-4a3b-a9db-2a8854fd9d11',
           name: 'ImportModel',
           declaredBy: 'ImportModel',
         }),
         new ImportModel().init({
-          uuid: '19334504-4052-43bd-9a7d-989fdf4134d2',
+          uuid: 'c975153e-c412-4e40-8f55-1601722065d0',
           name: 'Init',
           declaredBy: 'Model',
           isTypeOnly: true,
         }),
         new ImportModel().init({
-          uuid: '18eedabd-8ef3-4f46-97c9-b53fcebde6e9',
+          uuid: '3b3d8650-7d4d-4727-bfcb-2a60ca644bc0',
           name: 'M1Catalog',
           declaredBy: 'M1Catalog',
           isTypeOnly: true,
         }),
         new ImportModel().init({
-          uuid: '717fba6f-0fdf-4c87-ab4e-9127976af5d7',
+          uuid: 'fa930118-39dc-4edf-9775-87699db788a7',
           name: 'M1Class',
           declaredBy: 'M1Class',
         }),
         new ImportModel().init({
-          uuid: 'e52bf78a-f6f3-4074-a598-3babc50ce431',
+          uuid: 'b2cf5b81-1956-4e6a-bd76-70194e3b90bc',
           name: 'M1Layout',
           declaredBy: 'M1Layout',
           isTypeOnly: true,
         }),
         new ImportModel().init({
-          uuid: '7e0bbb3e-84ce-4a82-9a1d-9ad792e6f973',
+          uuid: 'eec43bed-4826-404b-931d-c5dceb8b1a71',
           name: 'MethodModel',
           declaredBy: 'MethodModel',
         }),
         new ImportModel().init({
-          uuid: '1b33169a-f3b1-4564-ae30-3053c42ca3a8',
+          uuid: '06c3df68-84f1-4d09-8094-02c22e527152',
           name: 'ParameterModel',
           declaredBy: 'ParameterModel',
         }),
         new ImportModel().init({
-          uuid: 'c5d8cf3f-9320-4d72-9a3a-5f1e7b968889',
+          uuid: 'a3619a75-8fcd-4317-b803-8c1e853e89f4',
           name: 'RelationshipModel',
           declaredBy: 'RelationshipModel',
         }),
         new ImportModel().init({
-          uuid: '63dde17f-e3b6-4b3b-ac98-0522ed7c3f09',
+          uuid: '9035b736-22ba-4d0e-9bd0-2bc3e06867e0',
+          name: 'NodeJSFolder',
+          declaredBy: 'NodeJSFolder',
+        }),
+        new ImportModel().init({
+          uuid: '8600934e-b513-40f8-bac5-ef2b8a8a472c',
           name: 'M3Class',
           declaredBy: 'M3Class',
         }),
         new ImportModel().init({
-          uuid: '418abdc4-ebac-4642-8dff-c9217e678e38',
+          uuid: 'cb804432-6653-418c-a160-17ee162b68dd',
           name: 'M2ES2020Class',
           declaredBy: 'M2ES2020Class',
         }),
       ],
       attributes: [
         new AttributeModel().init({
-          uuid: 'ee443f22-4c07-4368-999c-ae4b85baf182',
+          uuid: 'e05480eb-0dc8-4174-81f3-cbc31df12944',
           name: 'home',
           type: 'M1Layout | undefined',
           visibility: 'private',
           initializer: 'undefined',
         }),
         new AttributeModel().init({
-          uuid: 'f024b2ea-54f3-40bc-b750-30d63a5d3c64',
+          uuid: 'e61543f1-1765-46da-944c-9628ef1b02eb',
           name: 'declared',
           type: 'Map<string, ClassModel>',
           visibility: 'private',
           initializer: 'new Map()',
         }),
         new AttributeModel().init({
-          uuid: '7e994194-f2f8-4800-a318-ab1614afa143',
+          uuid: '82f00254-cc49-4379-b419-51261be9f1af',
           name: 'trails',
           type: 'Map<string, string[]>',
+          visibility: 'private',
+          initializer: 'new Map()',
+        }),
+        new AttributeModel().init({
+          uuid: '721b20b7-e233-45c0-91fd-dfe01a6a401c',
+          name: 'models',
+          type: 'Set<string>',
+          visibility: 'private',
+          initializer: 'new Set()',
+        }),
+        new AttributeModel().init({
+          uuid: '1e73a583-108b-485b-9b24-5bfe99a5a622',
+          name: 'inlined',
+          type: 'Map<string, ClassModel>',
+          visibility: 'private',
+          initializer: 'new Map()',
+        }),
+        new AttributeModel().init({
+          uuid: 'ae7780a1-1bd9-4f68-b278-97d077cf72f3',
+          name: 'hosts',
+          type: 'Map<string, string>',
           visibility: 'private',
           initializer: 'new Map()',
         }),
       ],
       methods: [
         new MethodModel().init({
-          uuid: '0a84af63-82ca-4de4-b089-0eabc9552056',
+          uuid: 'e4883978-537d-4bef-a20a-479422aaef34',
           name: 'extension',
           returnType: 'string',
           body: [
@@ -121,11 +147,11 @@ export class M2ThingClassDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
-          uuid: '6326d722-9697-40d6-bfbb-949c05e802bb',
+          uuid: '3f5bfe1c-0711-4dcb-a83b-53e92d5937f8',
           name: 'extensionOf',
           parameters: [
             new ParameterModel().init({
-              uuid: 'a7fa89cf-3904-4120-ad69-3271bf4c605a',
+              uuid: 'db580e01-f5e7-4d5c-a4dd-7e3940e803f1',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -133,13 +159,13 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "return c.isInterface ? 'interface.thing' : 'class.thing';",
+            "return this.isInterfaceLike(c) ? 'interface.thing' : 'class.thing';",
           ],
           visibility: 'public',
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: '74deeba6-0462-428b-aaf2-96dbf7b1c636',
+          uuid: 'aac760b0-e136-4ce4-a406-36ce1069d0c8',
           name: 'directory',
           returnType: 'string',
           body: [
@@ -150,11 +176,11 @@ export class M2ThingClassDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
-          uuid: '051ab46a-ec39-43b9-8030-85f76ac42d3e',
+          uuid: '73735962-da36-4636-b069-5f71e169feb8',
           name: 'within',
           parameters: [
             new ParameterModel().init({
-              uuid: '927f3c22-b023-4262-9f2c-c7e44baa144b',
+              uuid: '3676adbf-b2af-47c0-b06a-75a4c5c81166',
               name: 'layout',
               type: 'M1Layout',
               defaultValue: '',
@@ -170,11 +196,11 @@ export class M2ThingClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: 'a93ff964-d0ae-4239-bce3-cdca5c610e57',
+          uuid: '04ff6903-a504-4d3d-ab12-60fe01cf5536',
           name: 'createExisting',
           parameters: [
             new ParameterModel().init({
-              uuid: '17e2cc6a-c705-4729-ae2d-1bee79bf2fe1',
+              uuid: 'c0c0a2c9-714f-4d36-b927-113b309c84ee',
               name: 'catalog',
               type: 'M1Catalog',
               defaultValue: '',
@@ -186,17 +212,48 @@ export class M2ThingClassDefinition {
             'const classes = catalog.classes();',
             'this.declared = new Map();',
             'for (const k of [...classes, catalog.placedModel()]) this.declared.set(k.name, k);',
+            'this.plan(classes);',
             'return classes.map((c) => this.create(c));',
           ],
           visibility: 'public',
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: '71c5671e-50b4-449a-bf80-e0c4b9d93a21',
+          uuid: 'b7381489-4de4-410c-8b90-f49ded9a2eba',
+          name: 'plan',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '61216538-1d9e-4331-ae1e-aac83c1a8fb3',
+              name: 'classes',
+              type: 'ClassModel[]',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'void',
+          body: [
+            "this.models = new Set(classes.filter((c) => c.name === 'Model' || this.descends(c, 'Model')).map((c) => c.name));",
+            'this.inlined = new Map();',
+            'this.hosts = new Map();',
+            'for (const name of this.models) {',
+            '  const owners = classes.filter((c) => !this.models.has(c.name) && this.boundModels(c).includes(name));',
+            '  const owner = owners[0];',
+            '  const model = this.declared.get(name);',
+            '  if (owners.length !== 1 || owner === undefined || model === undefined) continue;',
+            '  const referred = classes.some((c) => c.name !== owner.name && c.name !== name && c.imports.some((i) => i.declaredBy === name));',
+            '  const extended = classes.some((c) => this.bare(c.superclass) === name);',
+            '  if (referred || extended) continue;',
+            '  this.inlined.set(owner.name, model);',
+            '  this.hosts.set(name, owner.name);',
+            '}',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'a51ab43f-2b41-4b43-ad2e-dcf860c7272b',
           name: 'sourceOf',
           parameters: [
             new ParameterModel().init({
-              uuid: '87a6818d-260d-45ac-980b-172b6c92a9e7',
+              uuid: '9d5e29ed-e975-4c3e-a159-0afa2f1e2a0e',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -204,29 +261,128 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'string',
           body: [
-            'const lines = [`namespace ${this.namespaceOf(c)}`];',
-            "if (c.imports.length > 0) lines.push('');",
-            'for (const i of c.imports) lines.push(`dependency ${this.dependencyOf(c, i)}`);',
-            "lines.push('');",
-            'lines.push(this.headerOf(c));',
-            'for (const a of c.attributes) lines.push(this.attributeLine(a));',
-            'for (const r of this.ends(c)) lines.push(this.endLine(r));',
-            'for (const m of c.methods) {',
-            "  lines.push('');",
-            '  lines.push(...this.methodLines(m, c));',
-            '}',
-            "lines.push('}');",
-            "return lines.join('\\n') + '\\n';",
+            "if (this.hosts.has(c.name) || this.renamed(c.name) !== c.name) return '';",
+            'return this.unitOf(c);',
           ],
           visibility: 'public',
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: '66aba3ed-8629-4303-b3a5-4e093f4da103',
+          uuid: '84772a49-0124-4d82-adf8-2d792b6da043',
+          name: 'derived',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '2b70a7ee-5153-438b-a5d3-286ab9b00347',
+              name: 'm1',
+              type: 'M1Class',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'c4bb65d8-c54d-4ca3-b82a-0dbfed913103',
+              name: 'layout',
+              type: 'M1Layout',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<string[]>',
+          body: [
+            'const c = m1.classModel;',
+            'if (this.hosts.has(c.name) || this.renamed(c.name) === c.name) return [];',
+            'const folder = new NodeJSFolder().init({',
+            '  name: layout.classFolder(c.name, this.directory).path,',
+            '});',
+            'await folder.create();',
+            'const file = folder.file(`${this.renamed(c.name)}.${this.extensionOf(c)}`);',
+            'await file.writeAtomic(this.unitOf(c));',
+            'return [file.path];',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a9d5f75c-fec3-4bf3-8269-1f6ba91fa636',
+          name: 'unitOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8f77e0c2-dff8-492f-a38a-aee13e2e5aae',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const hosted = this.inlined.get(c.name);',
+            'const imports = this.dependenciesOf(c, hosted);',
+            'const lines = [`namespace ${this.namespaceOf(c)}`];',
+            "if (imports.length > 0) lines.push('');",
+            'for (const i of imports) lines.push(`dependency ${this.dependencyOf(c, i)}`);',
+            "lines.push('', this.headerOf(c));",
+            'const from = hosted === undefined ? [c] : [hosted, c];',
+            'const methods = from.flatMap((k) => k.methods);',
+            'const ends = from.flatMap((k) => this.ends(k));',
+            'const groups = [',
+            '  from.flatMap((k) => k.attributes).map((a) => [this.attributeLine(a)]),',
+            '  methods.filter((m) => m.isGetter).map((m) => this.methodLines(m, c)),',
+            '  ends.filter((r) => !this.end(r).isMany).map((r) => [this.endLine(r)]),',
+            '  ends.filter((r) => this.end(r).isMany).map((r) => [this.endLine(r)]),',
+            '  methods.filter((m) => !m.isGetter).map((m) => this.methodLines(m, c)),',
+            '];',
+            'let previous = 0; // a multi-line member (a block) is set apart by a blank line',
+            'for (const group of groups) {',
+            '  for (const member of group) {',
+            "    if (previous > 1 || member.length > 1) lines.push('');",
+            '    lines.push(...member);',
+            '    previous = member.length;',
+            '  }',
+            '}',
+            "lines.push('}');",
+            "return lines.join('\\n') + '\\n';",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '68d60d17-fe8f-4933-b934-15a4bf94bb6e',
+          name: 'dependenciesOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'aab01721-6119-428c-b94c-6a394fcf0209',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '37668ba6-50a3-4a52-8c53-761082b85729',
+              name: 'hosted',
+              type: 'ClassModel | undefined',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'ImportModel[]',
+          body: [
+            'const supers = this.supersOf(c);',
+            'const own = [...c.imports, ...(hosted === undefined ? [] : hosted.imports)].filter((i) => !this.hosts.has(i.declaredBy) && i.declaredBy !== c.name);',
+            "const shown = this.isInterfaceLike(c) ? own.filter((i) => i.declaredBy !== 'Interface' && !(this.rebased(c) && i.declaredBy === this.bare(c.superclass))) : own;",
+            'const added = this.rebased(c)',
+            '  ? supers.map((t) =>',
+            '      new ImportModel().init({',
+            '        name: t,',
+            '        declaredBy: t,',
+            '      }),',
+            '    )',
+            '  : [];',
+            'const all = [...shown, ...added];',
+            'return all.filter((i, k) => all.findIndex((j) => j.declaredBy === i.declaredBy) === k); // ONE dependency per declaring unit (D1: `{ Model }` + `type { Init }` are one unit)',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '12f4e67c-71ef-4575-bb06-48d96dd3efec',
           name: 'held',
           parameters: [
             new ParameterModel().init({
-              uuid: 'c24262b3-b5b9-4bd6-b401-18ca9cecaab9',
+              uuid: 'bd8a557a-ef1a-481e-a03a-8c03cb6393bf',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -234,13 +390,34 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "const carried = ['TypedModel.uuid', 'ItemModel.displayName', 'ItemModel.icon', 'ItemModel.badge', 'ItemModel.description'];",
-            'return [...carried, ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)];',
+            "const carried = ['TypedModel.uuid']; // the presentation fields are RENDERED on ItemView now (ruling 6, spec v6 held table, oopTester D3)",
+            'const hosted = this.inlined.get(c.name);',
+            'const from = hosted === undefined ? [c] : [hosted, c];',
+            'return [...carried, ...from.flatMap((k) => k.typeAliases.map((t) => `TypeAliasModel ${t.name}`)), ...from.flatMap((k) => k.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`))];',
           ],
           visibility: 'public',
         }),
         new MethodModel().init({
-          uuid: '3b95b602-3fb6-4be3-b0a0-5bd79a1fa37e',
+          uuid: '3fba1f09-e18a-4587-a4bc-f2434ff2c588',
+          name: 'translated',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'feec501b-6997-4bdc-b000-e3857ecdef9d',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const bindings = Object.entries(c.typeArguments).flatMap(([k, v]) => v.filter((t) => this.models.has(t)).map((t) => `binding ${k}<${t}>`));',
+            "const marker = this.isInterfaceLike(c) && [c.superclass, ...c.interfaces].some((t) => this.bare(t) === 'Interface') ? ['marker Interface'] : [];",
+            "return [...(c.isEntry ? ['isEntry'] : []), ...(this.isInterfaceLike(c) && c.isAbstract ? ['isAbstract'] : []), ...bindings, ...marker, ...(this.hosts.has(c.name) ? [`inlined into ${this.hosts.get(c.name) ?? ''}`] : [])];",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '7cf6549f-27dc-4a30-ae66-9a59652d0b64',
           name: 'defaults',
           returnType: 'Init<ClassModel>',
           body: [
@@ -255,11 +432,11 @@ export class M2ThingClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: '1d1afd0c-c6bd-4a3a-9ac2-f7f94e0c4f3e',
+          uuid: '3bf00e45-6059-43f0-9143-c5ea401e1995',
           name: 'namespaceOf',
           parameters: [
             new ParameterModel().init({
-              uuid: '23e1f491-e7a3-4262-a472-5fc2ea9528a0',
+              uuid: '0baf54f6-3af2-4550-b0cc-a61d56469ff4',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -272,17 +449,17 @@ export class M2ThingClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
-          uuid: 'ab440feb-2b40-4a6f-99c7-bc63d9d0b8f5',
+          uuid: '6656ada9-bc92-4f86-9a00-c92cd92622a6',
           name: 'dependencyOf',
           parameters: [
             new ParameterModel().init({
-              uuid: '5b05440c-da63-417d-9ed9-f66cb79036da',
+              uuid: '0ce0400d-9ef8-460f-8c37-42b528dcae07',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
             }),
             new ParameterModel().init({
-              uuid: 'b93883f9-9b1d-412c-92e7-279d0cb3add1',
+              uuid: 'bd79b4b8-c130-42a3-96c6-78fad881bfac',
               name: 'i',
               type: 'ImportModel',
               defaultValue: '',
@@ -291,16 +468,16 @@ export class M2ThingClassDefinition {
           returnType: 'string',
           body: [
             'const declaring = this.declaring(i.declaredBy);',
-            'return `${this.namespaceOf(declaring)}.${i.declaredBy}.${this.versionOf(declaring)}`;',
+            'return `${this.namespaceOf(declaring)}.${this.renamed(i.declaredBy)}.${this.versionOf(declaring)}`;',
           ],
           visibility: 'protected',
         }),
         new MethodModel().init({
-          uuid: 'c7282114-6224-47bd-a4fe-ff0f96665f7f',
+          uuid: 'f4341bc6-52de-4242-a6e6-d615d781c966',
           name: 'headerOf',
           parameters: [
             new ParameterModel().init({
-              uuid: '28eff8d9-ff19-48d9-9d98-3bc693d054d0',
+              uuid: '2fb55595-02d8-4f77-971a-096c53da225a',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -309,27 +486,229 @@ export class M2ThingClassDefinition {
           returnType: 'string',
           body: [
             "const params = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;",
-            'if (c.isInterface) {',
+            'if (this.isInterfaceLike(c)) {',
             "  this.classLevel(c, 'instanceOf'); // the interface rule has no class-level clause: any such fact is a named error, never dropped",
-            "  const supers = [...(c.superclass === '' ? [] : [c.superclass]), ...c.interfaces];",
-            "  return `interface ${c.name}${params}${supers.length === 0 ? '' : ` extends ${supers.join(', ')}`} {`;",
+            "  return `interface ${this.renamed(c.name)}${params}${this.listed(' extends ', this.supersOf(c))} {`;",
             '}',
-            "const modifiers = `${c.isAbstract ? 'abstract ' : ''}${c.isEntry ? 'entry ' : ''}`;",
-            "const extended = c.superclass === '' ? '' : ` extends ${c.superclass}`;",
-            "const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.join(', ')}`;",
-            "const container = this.classLevel(c, 'containedBy').map((r) => ` containedBy ${r.target}`).join('');",
-            "const metaclasses = this.classLevel(c, 'instanceOf').map((r) => r.target);",
+            "const modifiers = c.isAbstract ? 'abstract ' : ''; // no `entry` (ruling 1): isEntry is a translation fact",
+            "const extended = c.superclass === '' ? '' : ` extends ${this.unbound(c.superclass)}`;",
+            "const implemented = this.listed(' implements ', [...c.interfaces.map((i) => this.unbound(i)), ...this.implementedModels(c)]);",
+            "const container = this.levelTargets(c, 'containedBy').map((t) => ` containedBy ${t}`).join('');",
+            "const metaclasses = this.levelTargets(c, 'instanceOf');",
             "const instanceOf = metaclasses.length === 0 ? '' : ` instanceOf ${metaclasses.join(', ')}`;",
             'return `${modifiers}class ${c.name}${params}${extended}${implemented}${container}${instanceOf} {`;',
           ],
           visibility: 'protected',
         }),
         new MethodModel().init({
-          uuid: '624caa34-15e6-4cc5-ae56-fd8f627e8341',
+          uuid: 'f08eab49-0791-4f5c-b622-c31ba06fa219',
+          name: 'levelTargets',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '1c5dd48c-07ab-4579-941c-476b353b6d24',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '41847d78-e244-402e-b016-6b4a2bc4372d',
+              name: 'kind',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const hosted = this.inlined.get(c.name);',
+            'const targets = [...this.classLevel(c, kind), ...(hosted === undefined ? [] : this.classLevel(hosted, kind))].map((r) => r.target);',
+            'return targets.filter((t, k) => targets.indexOf(t) === k);',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'd2360c3b-5125-4a26-ad3d-4d202dbb3db8',
+          name: 'isInterfaceLike',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '3c0f8747-11d7-4dc0-9806-dfebe897516a',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'return c.isInterface || (this.models.has(c.name) && !this.hosts.has(c.name));',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'fae1b4c4-a9f6-4727-a46d-e8cbed5be5f9',
+          name: 'renamed',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9cfc137e-246e-407d-ac8a-3716cd61b0d6',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "return name === 'ItemModel' ? 'ItemView' : name;",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '6de80280-edc5-4894-a26b-495b662bf73d',
+          name: 'rebased',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '550da427-9ee5-4e83-810e-cd704c6b4465',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'return this.renamed(c.name) !== c.name;',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'edc95702-03c4-476d-b1e7-1205d2145774',
+          name: 'supersOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'a59c17d5-afb9-4d19-bb36-e72f8dbff90e',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'if (!this.isInterfaceLike(c)) return [];',
+            "if (this.rebased(c)) return ['View', 'Displayable'];",
+            "return [...(c.superclass === '' ? [] : [c.superclass]), ...c.interfaces].filter((t) => this.bare(t) !== 'Interface').map((t) => this.renamed(t));",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '4f01c3bd-621e-4f58-a107-e2f292e29461',
+          name: 'implementedModels',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '3819b5ff-c518-415d-a924-0fe1500b63ab',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const bound = this.boundModels(c).filter((n) => !this.hosts.has(n)).map((n) => this.renamed(n));',
+            'const hosted = this.inlined.get(c.name);',
+            "const base = hosted === undefined ? '' : this.bare(hosted.superclass);",
+            "return base === '' || bound.includes(this.renamed(base)) ? bound : [...bound, this.renamed(base)];",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'e14bc458-7c14-4931-92a8-142531207871',
+          name: 'unbound',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'c103db5a-9afb-4bb9-a476-2e252f4c62dd',
+              name: 'type',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const m = /^(\\w+)<(.+)>$/.exec(type);',
+            'if (m === null) return type;',
+            "const args = (m[2] ?? '').split(',').map((a) => a.trim());",
+            'return args.every((a) => this.models.has(a)) ? (m[1] ?? type) : type;',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '49d4d048-616e-4960-95d8-5dcce8547622',
+          name: 'boundModels',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '1bfc5c36-3f09-4311-a00d-ee9d5c868e58',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'return Object.values(c.typeArguments).flatMap((v) => v.filter((t) => this.models.has(t)));',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '75c8cc0a-8276-43f7-b172-2a3a2db3e27a',
+          name: 'listed',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'fbebb691-8972-45d3-a3b1-de31b0c682cc',
+              name: 'keyword',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '48453f68-ac74-481a-bc90-2503dbcd9857',
+              name: 'types',
+              type: 'string[]',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "return types.length === 0 ? '' : `${keyword}${types.join(', ')}`;",
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '312de1ec-6e8a-41d7-bd6f-87fe1637688a',
+          name: 'descends',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'd7f91fb8-98d6-4461-b7c5-b8944b7a5a05',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'ad854105-5312-468e-a2e5-e1ff61c3e42b',
+              name: 'ancestor',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'let k = this.declared.get(this.bare(c.superclass));',
+            'for (let depth = 0; k !== undefined && depth < 64; depth += 1) {',
+            '  if (k.name === ancestor) return true;',
+            '  k = this.declared.get(this.bare(k.superclass));',
+            '}',
+            'return false;',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: 'b8611c56-60ab-4119-a506-574c6359976d',
           name: 'attributeLine',
           parameters: [
             new ParameterModel().init({
-              uuid: 'c29efb43-58d6-4652-95c0-77f04ae15d5f',
+              uuid: 'e1a566ed-5008-4656-8dce-597e076df4a3',
               name: 'a',
               type: 'AttributeModel',
               defaultValue: '',
@@ -344,11 +723,11 @@ export class M2ThingClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: 'a37b62a5-a572-4e59-a821-f584ef2bff50',
+          uuid: '641e1c73-4cd7-4649-8002-a850651bea7f',
           name: 'ends',
           parameters: [
             new ParameterModel().init({
-              uuid: '8f2cf264-3bf5-4907-b203-d5c90a79b49e',
+              uuid: '2821f0c6-53ef-43f4-8751-768550aa7b2a',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -362,17 +741,17 @@ export class M2ThingClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: 'a773a980-fe4c-43b6-99b3-7e656cf3ba31',
+          uuid: '2e1e2571-a019-4164-9fc0-3507561a7fea',
           name: 'classLevel',
           parameters: [
             new ParameterModel().init({
-              uuid: '7fb2a518-ace7-46d6-9349-7157456f16ef',
+              uuid: 'b9c60968-b070-45e8-a90f-e1dae32d2312',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
             }),
             new ParameterModel().init({
-              uuid: 'e827616b-d61c-42b2-8901-09d2140752e0',
+              uuid: 'ae93b94e-2e98-4b9a-870b-4c5b5cb04175',
               name: 'kind',
               type: 'string',
               defaultValue: '',
@@ -389,11 +768,11 @@ export class M2ThingClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
-          uuid: 'ea2216cc-a236-4883-a8ac-925ba7688002',
+          uuid: '90f68ed5-2b48-492c-a244-629cbac2940f',
           name: 'endLine',
           parameters: [
             new ParameterModel().init({
-              uuid: '6b1cdbfc-8659-43e3-9797-909eee8e6404',
+              uuid: 'a4ed3cc3-2f5f-4c36-966f-181afc835283',
               name: 'r',
               type: 'RelationshipModel',
               defaultValue: '',
@@ -407,17 +786,17 @@ export class M2ThingClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
-          uuid: '1cd6a9a4-e0d4-4646-bc97-5bf561b6f5f3',
+          uuid: 'abaab34c-5068-4b19-bc33-77e4bf617f9a',
           name: 'methodLines',
           parameters: [
             new ParameterModel().init({
-              uuid: 'a0139a4c-f23b-45ed-8fc0-375e02027259',
+              uuid: '29494601-9b00-48a0-9ce2-0a4524e5c1e3',
               name: 'm',
               type: 'MethodModel',
               defaultValue: '',
             }),
             new ParameterModel().init({
-              uuid: 'caa6f063-ca80-4a03-b485-7f0a7c52e22a',
+              uuid: '3628ada8-7837-4750-a941-8664edb9a67c',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -425,22 +804,22 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "const modifiers = `${m.isAbstract || c.isInterface ? 'abstract ' : ''}${m.isStatic ? 'static ' : ''}${m.visibility === 'public' ? '' : `${m.visibility} `}${m.isOverride ? 'override ' : ''}${m.isAsync ? 'async ' : ''}`;",
+            "const modifiers = `${m.isAbstract && !this.isInterfaceLike(c) ? 'abstract ' : ''}${m.isStatic ? 'static ' : ''}${m.visibility === 'public' ? '' : `${m.visibility} `}${m.isOverride ? 'override ' : ''}${m.isAsync ? 'async ' : ''}`;",
             'const signature = m.isGetter',
             '  ? `${modifiers}property ${m.name}${this.typeText(m.returnType)} get`',
             "  : `${modifiers}${m.name}${m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`}(${m.parameters.map((p) => this.parameterText(p)).join(', ')})${this.typeText(m.returnType)}`;",
-            'if (m.isAbstract || c.isInterface) return [`  ${signature};`];',
+            'if (m.isAbstract || (this.isInterfaceLike(c) && m.body.length === 0)) return [`  ${signature};`];',
             "return [`  ${signature} {`, ...m.body.map((l) => (l === '' ? '' : `    ${l}`)), '  }'];",
           ],
           visibility: 'protected',
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: '3b4e8624-2536-4450-8f19-e191b8603506',
+          uuid: '22a6581d-800a-4818-84a5-763b23ec4f6b',
           name: 'parameterText',
           parameters: [
             new ParameterModel().init({
-              uuid: '17a6e3c2-10a1-4ad9-b34b-d6a76f94628a',
+              uuid: '8831f56a-2620-4810-957a-8e97cb949cb0',
               name: 'p',
               type: 'ParameterModel',
               defaultValue: '',
@@ -454,11 +833,11 @@ export class M2ThingClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
-          uuid: '41414f97-32bf-42b1-ba3c-f79f25c8a90b',
+          uuid: 'b198157e-d85b-461f-bb97-1938dabd6e5b',
           name: 'typeText',
           parameters: [
             new ParameterModel().init({
-              uuid: '61367ce0-2a25-4423-963a-be774ac5410e',
+              uuid: '7200580a-e58c-4b63-b0c9-2c7328fc1507',
               name: 'type',
               type: 'string',
               defaultValue: '',
@@ -471,11 +850,11 @@ export class M2ThingClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
-          uuid: '93c95546-495e-4705-a3b6-edb3cc1e3b52',
+          uuid: 'a8ad65d9-6a9e-4441-9115-4f46d1eaf13f',
           name: 'declaring',
           parameters: [
             new ParameterModel().init({
-              uuid: '39e5fce4-e4f9-46f0-a88b-d4bd5dfdb055',
+              uuid: 'ce9d2327-fa6f-4a2b-90e7-f62014587df4',
               name: 'name',
               type: 'string',
               defaultValue: '',
@@ -490,11 +869,11 @@ export class M2ThingClassDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
-          uuid: 'efa4df4f-acdb-4d08-b5b9-58482c0cc867',
+          uuid: 'cae2458d-28c4-4207-b4d5-1224660fa1ef',
           name: 'packageName',
           parameters: [
             new ParameterModel().init({
-              uuid: 'c9ac8658-c98d-4e42-9f4a-e500ee1f03ff',
+              uuid: 'fcce672a-5f56-450b-8d82-5b59c46672f0',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -509,11 +888,11 @@ export class M2ThingClassDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
-          uuid: '6408e726-b54f-470b-b501-ea0b4df4c61f',
+          uuid: '46963672-9ec2-45e8-bcea-6df6aa54ea5b',
           name: 'versionOf',
           parameters: [
             new ParameterModel().init({
-              uuid: '739cd760-de06-4209-976d-6de64bd0498b',
+              uuid: '85227585-dde5-4a59-a7c4-143128438c13',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -527,11 +906,11 @@ export class M2ThingClassDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
-          uuid: 'd66693d0-def0-41a7-9a98-a9040c8fd50a',
+          uuid: '52e1e382-5430-4870-9813-92c043ecf6f7',
           name: 'trail',
           parameters: [
             new ParameterModel().init({
-              uuid: 'cfbe8cf7-7bdc-484f-a2a0-a8111948f99e',
+              uuid: '3fb0a0fb-a49c-4be6-9635-1f41cbbdd7dc',
               name: 'c',
               type: 'ClassModel',
               defaultValue: '',
@@ -548,7 +927,7 @@ export class M2ThingClassDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
-          uuid: '27779628-fb1f-4942-87b6-2b02f84dc3d2',
+          uuid: 'ca080df5-ac38-4aa1-a1df-82465edf1816',
           name: 'layoutOf',
           returnType: 'M1Layout',
           body: [
@@ -560,7 +939,7 @@ export class M2ThingClassDefinition {
       ],
       relationships: [
         new RelationshipModel().init({
-          uuid: '2bfa8cba-27e2-4e14-ab5a-b92f1e8e4416',
+          uuid: '937486b9-cd8d-4e15-9bed-45d611382c40',
           name: 'extends M2ES2020Class',
           kind: 'generalization',
           source: '',

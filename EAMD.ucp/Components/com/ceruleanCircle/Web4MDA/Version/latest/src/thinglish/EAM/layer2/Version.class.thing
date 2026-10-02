@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.Namespace.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
-entry class Version extends Namespace {
+class Version extends Namespace {
 
   static latest(component: UcpComponent): Version {
     return Version.named('latest', component);

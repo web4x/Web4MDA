@@ -1,16 +1,9 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.Interface.latest
-
-interface Displayable extends Interface {
-
-  abstract property name: string get;
-
-  abstract property displayName: string get;
-
-  abstract property icon: string get;
-
-  abstract property badge: string get;
-
-  abstract property description: string get;
+interface Displayable {
+  property name: string get;
+  property displayName: string get;
+  property icon: string get;
+  property badge: string get;
+  property description: string get;
 }

@@ -1,7 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
-dependency com.ceruleanCircle.Web4MDA.IorModel.latest
 dependency com.ceruleanCircle.Web4MDA.Namespace.latest
 dependency com.ceruleanCircle.Web4MDA.ObjectKey.latest
 dependency com.ceruleanCircle.Web4MDA.RepositoryId.latest
@@ -11,8 +10,9 @@ dependency com.ceruleanCircle.Web4MDA.TaggedProfile.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.UnknownTaggedComponent.latest
 dependency com.ceruleanCircle.Web4MDA.Version.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-entry class Ior extends UcpComponent<IorModel> {
+class Ior extends UcpComponent implements ItemView {
 
   property typeId: RepositoryId | undefined get {
     return this.model.typeId;
@@ -31,17 +31,20 @@ entry class Ior extends UcpComponent<IorModel> {
     return this.typeId !== undefined;
   }
 
+  property componentsJSON: Array<Record<string, unknown>> get {
+    // rule 6: the tagged components, serialized NEXT TO the IOR string (never inside it), each naming its profile
+    return this.profiles.flatMap((p, profile) => p.components.map((c) => ({ profile: profile, ...c.json })));
+  }
+
+  relationship typeId?: RepositoryId contains
+  collection profiles: TaggedProfile contains
+
   override toString(): string {
     const internet = this.profiles.filter((p) => p instanceof InternetProfile);
     const key = internet[0]?.objectKey;
     const addresses = internet.map((p) => p.address).join(','); // rule 5: corbaloc's address list, one per profile
     const type = key?.isInstance === true && this.typeId !== undefined ? `${this.typeId.toString()}/` : ''; // rule 4: a typed instance names its type
     return `ior:${key?.isInstance === true ? 'instance' : 'component'}://${addresses === '' ? ':0' : addresses}/${type}${key?.toString() ?? ''}`;
-  }
-
-  property componentsJSON: Array<Record<string, unknown>> get {
-    // rule 6: the tagged components, serialized NEXT TO the IOR string (never inside it), each naming its profile
-    return this.profiles.flatMap((p, profile) => p.components.map((c) => ({ profile: profile, ...c.json })));
   }
 
   withComponents(json: Array<Record<string, unknown>>): this {

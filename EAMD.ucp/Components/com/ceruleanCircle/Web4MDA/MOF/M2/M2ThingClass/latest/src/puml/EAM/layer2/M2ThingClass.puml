@@ -1,21 +1,39 @@
 @startuml
-' M2ThingClass — M1 class e55349ac-08f0-4364-a6b0-da58d074d76d
+' M2ThingClass — M1 class 2ac8ee08-390d-47bd-870e-119933f4afb5
 class M2ThingClass extends M2ES2020Class {
   -home: M1Layout | undefined = undefined
   -declared: Map<string, ClassModel> = new Map()
   -trails: Map<string, string[]> = new Map()
+  -models: Set<string> = new Set()
+  -inlined: Map<string, ClassModel> = new Map()
+  -hosts: Map<string, string> = new Map()
   +constructor()
   +extension: string
   +extensionOf(c: ClassModel): string
   +directory: string
   +within(layout: M1Layout): this
   +createExisting(catalog: M1Catalog): M1Class[]
+  #plan(classes: ClassModel[]): void
   +sourceOf(c: ClassModel): string
+  +derived(m1: M1Class, layout: M1Layout): Promise<string[]>
+  #unitOf(c: ClassModel): string
+  #dependenciesOf(c: ClassModel, hosted: ClassModel | undefined): ImportModel[]
   +held(c: ClassModel): string[]
+  +translated(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
   #namespaceOf(c: ClassModel): string
   #dependencyOf(c: ClassModel, i: ImportModel): string
   #headerOf(c: ClassModel): string
+  #levelTargets(c: ClassModel, kind: string): string[]
+  #isInterfaceLike(c: ClassModel): boolean
+  #renamed(name: string): string
+  #rebased(c: ClassModel): boolean
+  #supersOf(c: ClassModel): string[]
+  #implementedModels(c: ClassModel): string[]
+  #unbound(type: string): string
+  #boundModels(c: ClassModel): string[]
+  -listed(keyword: string, types: string[]): string
+  -descends(c: ClassModel, ancestor: string): boolean
   #attributeLine(a: AttributeModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #classLevel(c: ClassModel, kind: string): RelationshipModel[]

@@ -6,10 +6,6 @@ class Defaults {
     return ['uuid', 'displayName', 'icon', 'badge', 'description'];
   }
 
-  static displayNameOf(name: string): string {
-    return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
-  }
-
   static property icon: string get {
     return 'symbol-misc';
   }
@@ -20,5 +16,9 @@ class Defaults {
 
   static property description: string get {
     return 'a Web4MDA unit';
+  }
+
+  static displayNameOf(name: string): string {
+    return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
   }
 }
