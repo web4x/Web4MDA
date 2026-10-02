@@ -1,4 +1,4 @@
-# How to MDA — the refactoring plan for `src/MOF/`
+# How to MDA — the refactoring plan for the MOF component tree (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/`)
 
 *Spec 3 — a PLAN, not yet code. Written 2026-09-14 after Tron corrected the first MOF cut (`b91fc72`). Nothing below is implemented until each increment's gate is green; the increments are the work order.*
 
@@ -62,10 +62,10 @@ ts.toSource() !== es.toSource()                                       // differe
 
 ## 3. Invariants (every increment must keep them)
 
-0. **M3 MUST NOT depend on M2 (Tron, 2026-09-14). ~~M2 may use M3 to instantiate itself.~~** (**SUPERSEDED 2026-09-29, [mof-self.md](mof-self.md): no factories; `new X().init(modelJSON)` only — the static-create part of this line is void, M3-imports-nothing-from-M2 stands.**) `src/MOF/M3/*` imports nothing from `M2/`; every M2 class has `static create()` = `new M3Class().init().instantiate(M2X)`. Gate: import-line scan of `src/MOF/M3` = 0 references to `/M2/` (failable: the same scan finds `M3Class` in every M2 file). Done `52d8b68`→next commit.
+0. **M3 MUST NOT depend on M2 (Tron, 2026-09-14). ~~M2 may use M3 to instantiate itself.~~** (**SUPERSEDED 2026-09-29, [mof-self.md](mof-self.md): no factories; `new X().init(modelJSON)` only — the static-create part of this line is void, M3-imports-nothing-from-M2 stands.**) ~~`src/MOF/M3/*`~~ **[now: `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/**`]** imports nothing from `M2/`; every M2 class has `static create()` = `new M3Class().init().instantiate(M2X)`. Gate: import-line scan of ~~`src/MOF/M3`~~ **[now: `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3`]** = 0 references to `/M2/` (failable: the same scan finds `M3Class` in every M2 file). Done `52d8b68`→next commit.
 1. **Every class has a uuid.** `uuid` is a property of the class's model at every level (M3 keyword/type/class, M2 class, M1 class). Minted once (`crypto.randomUUID()` via a `Uuid` class — an object, not a helper), stored in the JSON, never re-minted for an existing name (check-before-create, radical-oop §9).
 2. **The abstract class has a name.** `M2AbstractClass.model = { uuid, name, attributes, methods }`. No keyword, no visibility literal, no language type string may appear in it.
-3. **Keywords and types are objects.** A renderer emits `keyword.render()`, never `'export '`. Gate: `grep -c "'export\|'class \|'abstract\|'private\|'static\|'get '" src/MOF/M2/*.ts` = **0** outside the keyword-instance declarations of the language classes (the owning class excepted positionally, radical-oop §12).
+3. **Keywords and types are objects.** A renderer emits `keyword.render()`, never `'export '`. Gate: `grep -c "'export\|'class \|'abstract\|'private\|'static\|'get '"` over ~~`src/MOF/M2/*.ts`~~ **[now: `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/**/latest/src/ts/**/*.ts`]** = **0** outside the keyword-instance declarations of the language classes (the owning class excepted positionally, radical-oop §12).
 4. **One JSON → n languages.** The same file yields an M1 class per language with equal `uuid`/`name` and different `source`.
 5. **Everything still follows radical-oop §3** (`constructor() {}`, `private model: Model = {}`, `init(): this`, `isInitialized`) and is gated by `RadicalOopGate`. `RadicalOopGate` itself gains the uuid check once D1 is decided.
 6. **The generator still reproduces disk** (mof.md gate 3) for TypeScript — this is the regression net during the whole refactoring. It may go red only inside an increment, never at an increment's end.
@@ -93,7 +93,7 @@ ts.toSource() !== es.toSource()                                       // differe
 - `M3Keyword` (M3): `create(name, language): M2Keyword`. `M2Keyword` (§3 shape): `{ uuid, name, language }`, `render(): string`.
 - `M2Language` (abstract, M2): owns its keyword instances as **typed attributes** (`readonly export: M2Keyword`, `readonly class: M2Keyword`, …) created by `M3Keyword` in `init()`; `keywords(): M2Keyword[]`.
 - `M2TypescriptLanguage`, `M2ES2020Language`: each declares exactly its keyword set (see §2). ES2020 has **no** `abstract`, `private`, `public`, `protected`, `readonly`.
-- Renderers compose tokens: `[this.language.export, this.language.class, name].map(t => t.render())`. Every string literal keyword in `src/MOF/M2/` disappears.
+- Renderers compose tokens: `[this.language.export, this.language.class, name].map(t => t.render())`. Every string literal keyword in the MOF/M2 component tree disappears.
 - **Gate:** invariant 3 grep = 0 (failable by seeding `'export '` back); every keyword of every language has a uuid and the uuids are distinct across languages (`export`@TS ≠ `export`@ES2020 — same name, different instance); mof.md gate 3 still green; `M2ES2020Language` cannot render `isAbstract` (asserts it has no `abstract` keyword and emits nothing for it).
 
 ### inc-4 — types as objects (W5)
@@ -107,8 +107,8 @@ ts.toSource() !== es.toSource()                                       // differe
 - **Gate (the intent gate):** for each JSON unit: TS and ES2020 M1 classes have equal `uuid` and `name`, different `source`; the TS source equals disk (gate 3); the ES2020 source is valid ECMAScript (parse with `new Function` or `acorn`-free check: `node --check` on a temp file via `Uuid`-named path, cleaned up).
 
 ### inc-6 — write it back (M1 as real files)
-- `M1Class.save(dir)` writes `toSource()` to `<dir>/<name>.<ext>` (`.ts` / `.js` per language). Regenerate `src/*.ts` from `model/*.class.json` and **diff = 0** (normalized) — the repository is now produced by its own model.
-- **Gate:** regeneration reproduces the tree — `git diff --exit-code src/` is clean after `npm start`.
+- `M1Class.save(dir)` writes `toSource()` to `<dir>/<name>.<ext>` (`.ts` / `.js` per language). Regenerate each component's `latest/src/ts/*.ts` from `model/*.class.json` and **diff = 0** (normalized) — the repository is now produced by its own model.
+- **Gate:** regeneration reproduces the tree — ~~`git diff --exit-code src/` is clean after `npm start`~~ **[now: `git diff --exit-code EAMD.ucp/Components` is clean after `npm start`]**.
 
 ## 5. Decisions for Tron (block the increment they are named in; everything else proceeds)
 
@@ -123,4 +123,4 @@ ts.toSource() !== es.toSource()                                       // differe
 - Any language beyond TypeScript and ES2020.
 
 ## 7. Done-when
-All six increments green, `spec/mof.md` rewritten to describe the target (its §2 diagram replaced by this file's §2), this file marked **EXECUTED** at the top with the commit hashes per increment, and `src/` regenerable from `model/`.
+All six increments green, `spec/mof.md` rewritten to describe the target (its §2 diagram replaced by this file's §2), this file marked **EXECUTED** at the top with the commit hashes per increment, and the component tree regenerable from `model/`.
