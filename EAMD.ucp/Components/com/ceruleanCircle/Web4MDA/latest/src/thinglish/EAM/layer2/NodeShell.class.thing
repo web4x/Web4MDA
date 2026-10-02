@@ -1,17 +1,17 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.NodeShellModel.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-entry class NodeShell extends UcpUnit<NodeShellModel> {
-
-  protected defaultModel(): NodeShellModel {
-    return new NodeShellModel();
-  }
+class NodeShell extends UcpUnit {
 
   property isNode: boolean get {
     return globalThis.process?.versions?.node !== undefined;
+  }
+
+  protected defaultModel(): NodeShellModel {
+    return new NodeShellModel();
   }
 
   async packageRoot(): Promise<{ url: URL; marker: string }> {

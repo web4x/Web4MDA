@@ -15,22 +15,11 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 
-entry class M1Sample extends UcpComponent<ClassModel> {
+class M1Sample extends UcpComponent implements ClassModel {
   private attribute root: UcpComponent | undefined = undefined
-
-  fromModel(): this {
-    this.root = new Web4MDA().init().sample();
-    return this;
-  }
 
   property units: UcpUnit[] get {
     return this.root === undefined ? [] : this.collect(this.root, []);
-  }
-
-  private collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[] {
-    out.push(u);
-    for (const end of this.containments(u)) for (const child of this.held(u, end.name)) this.collect(child, out);
-    return out;
   }
 
   property links: RelationshipModel[] get {
@@ -51,6 +40,17 @@ entry class M1Sample extends UcpComponent<ClassModel> {
         }
       }
     }
+    return out;
+  }
+
+  fromModel(): this {
+    this.root = new Web4MDA().init().sample();
+    return this;
+  }
+
+  private collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[] {
+    out.push(u);
+    for (const end of this.containments(u)) for (const child of this.held(u, end.name)) this.collect(child, out);
     return out;
   }
 

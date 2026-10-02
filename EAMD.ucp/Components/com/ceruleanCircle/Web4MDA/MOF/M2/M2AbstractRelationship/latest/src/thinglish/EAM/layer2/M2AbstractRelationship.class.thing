@@ -6,7 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 
-entry class M2AbstractRelationship extends UcpComponent<RelationshipModel> instanceOf M3Relationship {
+class M2AbstractRelationship extends UcpComponent implements RelationshipModel instanceOf M3Relationship {
 
   property relationship: RelationshipModel get {
     return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();

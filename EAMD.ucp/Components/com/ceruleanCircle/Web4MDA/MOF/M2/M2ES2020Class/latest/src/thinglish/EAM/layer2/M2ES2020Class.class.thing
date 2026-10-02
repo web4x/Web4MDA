@@ -17,7 +17,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractCollection.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Attribute.latest
 
-entry class M2ES2020Class extends UcpComponent<ClassModel> instanceOf M3Class {
+class M2ES2020Class extends UcpComponent implements ClassModel instanceOf M3Class {
   private attribute layout: M1Layout | undefined = undefined
 
   property language: string get {
@@ -28,11 +28,11 @@ entry class M2ES2020Class extends UcpComponent<ClassModel> instanceOf M3Class {
     return 'js';
   }
 
-  extensionOf(_c: ClassModel): string {
+  property directory: string get {
     return this.extension;
   }
 
-  property directory: string get {
+  extensionOf(_c: ClassModel): string {
     return this.extension;
   }
 

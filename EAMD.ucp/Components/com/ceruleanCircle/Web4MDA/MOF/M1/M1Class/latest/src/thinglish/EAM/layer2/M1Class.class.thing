@@ -6,14 +6,8 @@ dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 
-entry class M1Class extends UcpComponent<ClassModel> {
+class M1Class extends UcpComponent implements ClassModel {
   private attribute metaclass: M2ES2020Class | undefined = undefined
-
-  override init(model?: Init<ClassModel> | ClassModel, metaclass?: M2ES2020Class): this {
-    super.init(model);
-    this.metaclass = metaclass;
-    return this;
-  }
 
   property classModel: ClassModel get {
     return this.model instanceof ClassModel ? this.model : new ClassModel();
@@ -21,6 +15,12 @@ entry class M1Class extends UcpComponent<ClassModel> {
 
   property extension: string get {
     return this.metaclass === undefined ? '' : this.metaclass.extensionOf(this.classModel);
+  }
+
+  override init(model?: Init<ClassModel> | ClassModel, metaclass?: M2ES2020Class): this {
+    super.init(model);
+    this.metaclass = metaclass;
+    return this;
   }
 
   toSource(): string {

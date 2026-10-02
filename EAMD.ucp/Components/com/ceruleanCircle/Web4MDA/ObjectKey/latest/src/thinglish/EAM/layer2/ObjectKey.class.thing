@@ -1,10 +1,11 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ObjectKeyModel.latest
 dependency com.ceruleanCircle.Web4MDA.RepositoryId.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-entry class ObjectKey extends UcpComponent<ObjectKeyModel> {
+class ObjectKey extends UcpComponent {
+  attribute instanceUuid = ''
 
   property repositoryId: RepositoryId | undefined get {
     return this.model.repositoryId;
@@ -13,6 +14,8 @@ entry class ObjectKey extends UcpComponent<ObjectKeyModel> {
   property isInstance: boolean get {
     return (this.model.instanceUuid ?? '') !== '';
   }
+
+  relationship repositoryId?: RepositoryId contains
 
   override toString(): string {
     return this.isInstance ? (this.model.instanceUuid ?? '') : (this.model.repositoryId?.toString() ?? '');

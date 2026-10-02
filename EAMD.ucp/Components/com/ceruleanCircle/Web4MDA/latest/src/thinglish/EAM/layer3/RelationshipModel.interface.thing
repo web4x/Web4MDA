@@ -1,8 +1,8 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class RelationshipModel extends ItemModel {
+interface RelationshipModel extends ItemView {
   attribute kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | '' = ''
   attribute source = ''
   attribute target = ''

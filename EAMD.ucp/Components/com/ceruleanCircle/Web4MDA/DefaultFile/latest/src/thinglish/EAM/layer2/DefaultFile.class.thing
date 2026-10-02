@@ -5,7 +5,7 @@ dependency com.ceruleanCircle.Web4MDA.FileModel.latest
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
-entry class DefaultFile extends UcpComponent<FileModel> implements File {
+class DefaultFile extends UcpComponent implements File, FileModel {
 
   async read(): Promise<string> {
     return this.refuse('read');

@@ -1,9 +1,0 @@
-namespace com.ceruleanCircle.Web4MDA
-
-dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
-dependency com.ceruleanCircle.Web4MDA.RepositoryId.latest
-
-class ObjectKeyModel extends ItemModel {
-  attribute instanceUuid = ''
-  relationship repositoryId?: RepositoryId contains
-}

@@ -7,17 +7,17 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Method.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 
-entry class M3Class extends M3Element<ClassModel> {
+class M3Class extends M3Element implements ClassModel {
   private attribute relationships: M3Relationship[] = []
+
+  property contained: M3Relationship[] get {
+    return this.relationships;
+  }
 
   override init(json: Init<ClassModel> | ClassModel = this.defaults()): this {
     super.init(json);
     this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init()), this.contains(new M3Relationship().init())];
     return this;
-  }
-
-  property contained: M3Relationship[] get {
-    return this.relationships;
   }
 
   private contains(target: M3Element): M3Relationship {

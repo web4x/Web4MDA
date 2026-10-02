@@ -2,13 +2,14 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
-dependency com.ceruleanCircle.Web4MDA.FileServerModel.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.NodeShell.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-entry class FileServer extends UcpComponent<FileServerModel> containedBy DefaultFolder {
+class FileServer extends UcpComponent containedBy DefaultFolder {
+  attribute port = 0
   private attribute listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined
   private attribute boundPort = 0
 
@@ -32,6 +33,10 @@ entry class FileServer extends UcpComponent<FileServerModel> containedBy Default
     return ['file.read', 'file.write', 'file.exists', 'file.remove', 'folder.exists', 'folder.remove', 'folder.create', 'folder.list'];
   }
 
+  property address: unknown get {
+    return this.listener === undefined ? undefined : this.listener.address();
+  }
+
   async listen(): Promise<this> {
     const http = await import('node:http');
     const server = http.createServer((request, response) => {
@@ -45,10 +50,6 @@ entry class FileServer extends UcpComponent<FileServerModel> containedBy Default
     this.boundPort = typeof address === 'object' && address !== null ? address.port : 0;
     this.listener = server;
     return this;
-  }
-
-  property address: unknown get {
-    return this.listener === undefined ? undefined : this.listener.address();
   }
 
   async close(): Promise<this> {

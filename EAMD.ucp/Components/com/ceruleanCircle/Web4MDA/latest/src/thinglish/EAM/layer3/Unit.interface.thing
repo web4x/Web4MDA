@@ -1,11 +1,8 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 
-interface Unit extends Interface {
-
-  abstract property uuid: string get;
-
-  abstract property references: readonly Readonly<RelationshipModel>[] get;
+interface Unit {
+  property uuid: string get;
+  property references: readonly Readonly<RelationshipModel>[] get;
 }

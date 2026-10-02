@@ -1,0 +1,8 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
+
+interface TaggedComponentModel extends ItemView {
+  attribute tag = 0
+  attribute data = ''
+}

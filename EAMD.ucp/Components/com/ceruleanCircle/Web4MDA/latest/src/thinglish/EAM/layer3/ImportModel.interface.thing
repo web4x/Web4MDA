@@ -1,8 +1,8 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class ImportModel extends ItemModel {
+interface ImportModel extends ItemView {
   attribute declaredBy = ''
   attribute isInterface = false
   attribute isTypeOnly = false

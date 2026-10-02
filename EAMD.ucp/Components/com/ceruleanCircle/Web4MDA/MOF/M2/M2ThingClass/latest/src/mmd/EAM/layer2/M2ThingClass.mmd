@@ -1,21 +1,40 @@
 classDiagram
-  %% M2ThingClass — M1 class e55349ac-08f0-4364-a6b0-da58d074d76d
+  %% M2ThingClass — M1 class 20f74f61-2340-459f-bbf5-489d019310c5
   class M2ThingClass {
     -M1Layout | undefined home
     -Map~string, ClassModel~ declared
     -Map~string, string~~~ trails
+    -ClassModel~~ classes
+    -Set~string~ models
+    -Map~string, ClassModel~ inlined
+    -Map~string, string~ hosts
     +constructor()
     +extension string
     +extensionOf(c) string
     +directory string
     +within(layout) this
     +createExisting(catalog) M1Class[]
+    #plan(classes) void
     +sourceOf(c) string
+    +derived(m1, layout) Promise<string[]>
+    #unitOf(c) string
+    #dependenciesOf(c, hosted) ImportModel[]
     +held(c) string[]
+    +translated(c) string[]
     #defaults() Init<ClassModel>
     #namespaceOf(c) string
     #dependencyOf(c, i) string
     #headerOf(c) string
+    #levelTargets(c, kind) string[]
+    #isInterfaceLike(c) boolean
+    #renamed(name) string
+    #rebased(c) boolean
+    #supersOf(c) string[]
+    #implementedModels(c) string[]
+    #unbound(type) string
+    #boundModels(c) string[]
+    -listed(keyword, types) string
+    -descends(c, ancestor) boolean
     #attributeLine(a) string
     #ends(c) RelationshipModel[]
     #classLevel(c, kind) RelationshipModel[]
