@@ -10,6 +10,7 @@ classDiagram
     +elementOf(keyword) object | undefined
     +versionOf(value) Version
     +instances Record<string, string>
+    +modifiers Record<string, string[]>
     +namespaceOf(value) Namespace
   }
   UcpComponent <|-- ThinglishGrammar

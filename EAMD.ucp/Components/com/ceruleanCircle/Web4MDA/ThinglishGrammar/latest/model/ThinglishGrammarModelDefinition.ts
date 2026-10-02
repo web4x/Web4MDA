@@ -30,7 +30,7 @@ export class ThinglishGrammarModelDefinition {
           name: 'ebnf',
           type: '',
           visibility: 'public',
-          initializer: "`unit         = namespace , { dependency } , ( class | interface ) ;\nnamespace    = \"namespace\" , qualifiedName ;\ndependency   = \"dependency\" , qualifiedName , \".\" , version ;\nclass        = \"class\" , Name , [ typeParams ] , [ \"extends\" , type ] , [ \"implements\" , type , { \",\" , type } ] , \"{\" , { member } , \"}\" ;\ninterface    = \"interface\" , Name , [ typeParams ] , [ \"extends\" , type , { \",\" , type } ] , \"{\" , { member } , \"}\" ;\nmember       = attribute | property | relationship | collection | method ;\nattribute    = \"attribute\" , name , \":\" , type , [ \"=\" , expr ] ;\nproperty     = \"property\" , name , \":\" , type , [ \"get\" , block ] , [ \"set\" , \"(\" , name , \")\" , block ] ;\nrelationship = \"relationship\" , name , \":\" , type ;\ncollection   = \"collection\" , name , \":\" , type ;\nmethod       = name , \"(\" , [ params ] , \")\" , [ \":\" , type ] , block ;\nparams       = param , { \",\" , param } ;\nparam        = name , \":\" , type , [ \"=\" , expr ] ;\nversion      = \"latest\" | \"prod\" | tag ;`",
+          initializer: "`unit              = namespace , { dependency } , ( class | interface ) ;\nnamespace         = \"namespace\" , qualifiedName ;\ndependency        = \"dependency\" , qualifiedName , \".\" , version ;\nclass             = [ \"abstract\" ] , [ \"entry\" ] , \"class\" , Name , [ typeParams ] , [ \"extends\" , type ] , [ \"implements\" , type , { \",\" , type } ] , \"{\" , { member } , \"}\" ;\ninterface         = \"interface\" , Name , [ typeParams ] , [ \"extends\" , type , { \",\" , type } ] , \"{\" , { member } , \"}\" ;\nmember            = attribute | property | relationship | collection | method ;\nattributeModifier = \"static\" | \"private\" | \"protected\" | \"override\" | \"readonly\" ;\nmethodModifier    = \"abstract\" | \"static\" | \"private\" | \"protected\" | \"override\" | \"async\" ;\nattribute         = { attributeModifier } , \"attribute\" , name , \":\" , type , [ \"=\" , expr ] ;\nproperty          = { methodModifier } , \"property\" , name , \":\" , type , [ \"get\" , ( block | \";\" ) ] , [ \"set\" , \"(\" , name , \")\" , ( block | \";\" ) ] ;\nrelationship      = \"relationship\" , name , \":\" , type , [ kind ] , [ \"redefines\" , name ] ;\ncollection        = \"collection\" , name , \":\" , type , [ kind ] , [ \"redefines\" , name ] ;\nkind              = \"contains\" | \"containedBy\" | \"references\" | \"instanceOf\" ;\nmethod            = { methodModifier } , name , [ typeParams ] , \"(\" , [ params ] , \")\" , [ \":\" , type ] , ( block | \";\" ) ;\nparams            = param , { \",\" , param } ;\nparam             = [ \"...\" ] , name , [ \"?\" ] , \":\" , type , [ \"=\" , expr ] ;\nblock             = \"{\" , { TypeScriptStatement } , \"}\" ;\nversion           = \"latest\" | \"prod\" | tag ;`",
         }),
         new AttributeModel().init({
           uuid: 'c690f250-f48d-4a40-b06c-1486c4f9d579',
@@ -52,6 +52,13 @@ export class ThinglishGrammarModelDefinition {
           type: 'Record<string, string>',
           visibility: 'public',
           initializer: "{ namespace: 'Namespace' }",
+        }),
+        new AttributeModel().init({
+          uuid: 'c839a89d-aaa1-484d-8ae6-bee9b6418871',
+          name: 'modifiers',
+          type: 'Record<string, string[]>',
+          visibility: 'public',
+          initializer: "{ abstract: ['M3Class.isAbstract', 'M3Method.isAbstract'], entry: ['M3Class.isEntry'], static: ['M3Attribute.isStatic', 'M3Method.isStatic'], private: ['M3Attribute.visibility', 'M3Method.visibility'], protected: ['M3Attribute.visibility', 'M3Method.visibility'], override: ['M3Attribute.isOverride', 'M3Method.isOverride'], async: ['M3Method.isAsync'], readonly: ['M3Attribute.isReadonly'], contains: ['M3Relationship.kind'], containedBy: ['M3Relationship.kind'], references: ['M3Relationship.kind'], instanceOf: ['M3Relationship.kind'], redefines: ['M3Relationship.redefines'] }",
         }),
       ],
       relationships: [

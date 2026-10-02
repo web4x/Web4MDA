@@ -51,6 +51,11 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
     return this.model.instances ?? {};
   }
 
+  get modifiers(): Record<string, string[]> {
+    // SC8 (Step A, G1/G4): a modifier or relationship-kind keyword maps to ATTRIBUTES of M3 elements — never an element itself
+    return this.model.modifiers ?? {};
+  }
+
   namespaceOf(value: string): Namespace {
     return Namespace.declare(value, this);
   }

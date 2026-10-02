@@ -173,6 +173,19 @@ export class ThinglishGrammarDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: 'b7490614-0bf1-4341-bff8-f793a28fc415',
+          name: 'modifiers',
+          parameters: [
+          ],
+          returnType: 'Record<string, string[]>',
+          body: [
+            '// SC8 (Step A, G1/G4): a modifier or relationship-kind keyword maps to ATTRIBUTES of M3 elements — never an element itself',
+            'return this.model.modifiers ?? {};',
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: 'c047a2c6-522d-470c-81f1-569d09c5479b',
           name: 'namespaceOf',
           parameters: [

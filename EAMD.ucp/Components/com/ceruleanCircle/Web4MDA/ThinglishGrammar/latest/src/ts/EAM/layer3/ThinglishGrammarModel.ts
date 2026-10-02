@@ -1,24 +1,28 @@
 import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
 
-/** The model of a ThinglishGrammar: `ebnf` (grammar of record), `elements` (keyword → M3 element), `instances` (keyword → M1 component), `held` (open rows — empty). */
 export class ThinglishGrammarModel extends ItemModel {
-  ebnf = `unit         = namespace , { dependency } , ( class | interface ) ;
-namespace    = "namespace" , qualifiedName ;
-dependency   = "dependency" , qualifiedName , "." , version ;
-class        = "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , "{" , { member } , "}" ;
-interface    = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , { member } , "}" ;
-member       = attribute | property | relationship | collection | method ;
-attribute    = "attribute" , name , ":" , type , [ "=" , expr ] ;
-property     = "property" , name , ":" , type , [ "get" , block ] , [ "set" , "(" , name , ")" , block ] ;
-relationship = "relationship" , name , ":" , type ;
-collection   = "collection" , name , ":" , type ;
-method       = name , "(" , [ params ] , ")" , [ ":" , type ] , block ;
-params       = param , { "," , param } ;
-param        = name , ":" , type , [ "=" , expr ] ;
-version      = "latest" | "prod" | tag ;`;
+  ebnf = `unit              = namespace , { dependency } , ( class | interface ) ;
+namespace         = "namespace" , qualifiedName ;
+dependency        = "dependency" , qualifiedName , "." , version ;
+class             = [ "abstract" ] , [ "entry" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , "{" , { member } , "}" ;
+interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , { member } , "}" ;
+member            = attribute | property | relationship | collection | method ;
+attributeModifier = "static" | "private" | "protected" | "override" | "readonly" ;
+methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
+attribute         = { attributeModifier } , "attribute" , name , ":" , type , [ "=" , expr ] ;
+property          = { methodModifier } , "property" , name , ":" , type , [ "get" , ( block | ";" ) ] , [ "set" , "(" , name , ")" , ( block | ";" ) ] ;
+relationship      = "relationship" , name , ":" , type , [ kind ] , [ "redefines" , name ] ;
+collection        = "collection" , name , ":" , type , [ kind ] , [ "redefines" , name ] ;
+kind              = "contains" | "containedBy" | "references" | "instanceOf" ;
+method            = { methodModifier } , name , [ typeParams ] , "(" , [ params ] , ")" , [ ":" , type ] , ( block | ";" ) ;
+params            = param , { "," , param } ;
+param             = [ "..." ] , name , [ "?" ] , ":" , type , [ "=" , expr ] ;
+block             = "{" , { TypeScriptStatement } , "}" ;
+version           = "latest" | "prod" | tag ;`;
   elements: Record<string, string> = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
   held: Record<string, string> = {};
   instances: Record<string, string> = { namespace: 'Namespace' };
+  modifiers: Record<string, string[]> = { abstract: ['M3Class.isAbstract', 'M3Method.isAbstract'], entry: ['M3Class.isEntry'], static: ['M3Attribute.isStatic', 'M3Method.isStatic'], private: ['M3Attribute.visibility', 'M3Method.visibility'], protected: ['M3Attribute.visibility', 'M3Method.visibility'], override: ['M3Attribute.isOverride', 'M3Method.isOverride'], async: ['M3Method.isAsync'], readonly: ['M3Attribute.isReadonly'], contains: ['M3Relationship.kind'], containedBy: ['M3Relationship.kind'], references: ['M3Relationship.kind'], instanceOf: ['M3Relationship.kind'], redefines: ['M3Relationship.redefines'] };
   constructor() {
     super();
   }

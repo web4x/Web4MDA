@@ -7,13 +7,6 @@ import { Version } from '../../../../../../Version/latest/src/ts/EAM/layer2/Vers
 import { ThinglishGrammarModel } from '../layer3/ThinglishGrammarModel.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 
-/**
- * ThinglishGrammar — the grammar of record of Thinglish as the minimal PIM language (spec/thinglish.md, spec 13).
- * The EBNF is a MODEL attribute (SC8 clause 1). Clause 2 (Tron 2026-10-01): the keyword set and the version values are
- * DERIVED from the EBNF; each keyword resolves through the model's `elements` to an existing M3 class, or through
- * `instances` to an existing M1 component whose INSTANCES it names (`namespace` → Namespace); `latest`/`prod` are
- * Version instances. Nothing is held.
- */
 export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
   constructor() {
     super();
@@ -56,6 +49,11 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
 
   get instances(): Record<string, string> {
     return this.model.instances ?? {};
+  }
+
+  get modifiers(): Record<string, string[]> {
+    // SC8 (Step A, G1/G4): a modifier or relationship-kind keyword maps to ATTRIBUTES of M3 elements — never an element itself
+    return this.model.modifiers ?? {};
   }
 
   namespaceOf(value: string): Namespace {
