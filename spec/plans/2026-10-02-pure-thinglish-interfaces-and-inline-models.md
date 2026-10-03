@@ -1,5 +1,7 @@
 # Plan — pure Thinglish: plain interfaces, no `entry`, inline models, ordered members
 
+> **⚠ PARTLY SUPERSEDED 2026-10-03** by [2026-10-03-modelunit-and-model-interfaces.md](2026-10-03-modelunit-and-model-interfaces.md) (Tron, plan mode): inlining, the model-interface split and `ItemView` are retired — every XModel is a Thinglish interface, the owner keeps `<XModel>`; member order is now attribute → relationship → collection → property → method; `TypedModel` → `ModelUnit`. Kept: no `entry`, interfaces without marker, inherited members silent, rule 8.
+
 *oopPO, 2026-10-02. **✅ APPROVED by Tron in plan mode** (rulings 1–7 given in plan mode; supersedes the PROPOSED draft `73391b2`). Plan of record.*
 
 ## Context
