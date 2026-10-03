@@ -1,7 +1,7 @@
 import { Defaults } from '../layer2/Defaults.js';
-import { TypedModel } from './TypedModel.js';
+import { ModelUnit } from './ModelUnit.js';
 
-export class ItemModel extends TypedModel {
+export class ItemModel extends ModelUnit {
   displayName = Defaults.displayNameOf(this.name);
   icon = Defaults.icon;
   badge = Defaults.badge;

@@ -130,7 +130,7 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   held(c: ClassModel): string[] {
-    const carried = ['TypedModel.uuid']; // the presentation fields are RENDERED on ItemView now (ruling 6, spec v6 held table, oopTester D3)
+    const carried = ['ModelUnit.uuid']; // the presentation fields are RENDERED on ItemView now (ruling 6, spec v6 held table, oopTester D3)
     const hosted = this.inlined.get(c.name);
     const from = hosted === undefined ? [c] : [hosted, c];
     return [...carried, ...from.flatMap((k) => k.typeAliases.map((t) => `TypeAliasModel ${t.name}`)), ...from.flatMap((k) => k.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`))];

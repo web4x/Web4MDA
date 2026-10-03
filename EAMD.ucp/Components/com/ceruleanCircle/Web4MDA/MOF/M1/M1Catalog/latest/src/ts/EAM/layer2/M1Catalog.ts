@@ -22,7 +22,7 @@ import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/U
 
 /**
  * M1Catalog — the models of the classes that currently exist at M1 in this repository
- * (`src/Model.ts`, `src/TypedModel.ts`, `src/ItemModel.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
+ * (`src/Model.ts`, `src/ModelUnit.ts`, `src/ItemModel.ts`, `src/Web4MDAModel.ts`, `src/Web4MDA.ts`).
  * No scenario store yet (Tron): the models — and their once-minted uuids — live here in code until then.
  * The catalog owns the knowledge "which M1 classes exist and what they look like";
  * the M2 classes create them from it. Gated against the files on disk in M1Catalog.test.ts.

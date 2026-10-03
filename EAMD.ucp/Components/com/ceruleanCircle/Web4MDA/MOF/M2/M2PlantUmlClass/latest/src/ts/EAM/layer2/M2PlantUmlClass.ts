@@ -6,7 +6,7 @@ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/ts/EAM/layer
 import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
-import { TypedModel } from '../../../../../../../../latest/src/ts/EAM/layer3/TypedModel.js';
+import { ModelUnit } from '../../../../../../../../latest/src/ts/EAM/layer3/ModelUnit.js';
 import { UcpUnit } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
@@ -70,7 +70,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string {
     const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];
     for (const u of units) {
-      lines.push(`object "${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
+      lines.push(`object "${u.unit instanceof ModelUnit ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
       for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);
       lines.push('}');
     }

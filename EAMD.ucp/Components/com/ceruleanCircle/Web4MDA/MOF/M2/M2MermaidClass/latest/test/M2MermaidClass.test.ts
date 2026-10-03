@@ -27,9 +27,9 @@ describe('M2MermaidClass', () => {
   it('carries abstract, inheritance, visibility, static and getters in Mermaid syntax', () => {
     const catalog = new M1Catalog().init();
     const m2 = new M2MermaidClass().init();
-    const typed = m2.create(catalog.classNamed('TypedModel')).toSource();
+    const typed = m2.create(catalog.classNamed('ModelUnit')).toSource();
     expect(typed).toContain('    <<abstract>>');
-    expect(typed).toContain('  Model <|-- TypedModel');
+    expect(typed).toContain('  Model <|-- ModelUnit');
     const ucp = m2.create(catalog.classNamed('UcpUnit')).toSource();
     expect(ucp).toContain('    #Partial~M~ model');
     expect(ucp).toContain('    +init(json) this');

@@ -6,7 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.Mof.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.Tree.latest
-dependency com.ceruleanCircle.Web4MDA.TypedModel.latest
+dependency com.ceruleanCircle.Web4MDA.ModelUnit.latest
 dependency com.ceruleanCircle.Web4MDA.Unit.latest
 
 abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
@@ -40,7 +40,7 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   }
 
   property name: string get {
-    const name = this.model instanceof TypedModel ? this.model.name : '';
+    const name = this.model instanceof ModelUnit ? this.model.name : '';
     return name === '' ? this.constructor.name : name;
   }
 

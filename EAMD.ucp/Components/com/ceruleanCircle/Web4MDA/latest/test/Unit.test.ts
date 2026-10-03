@@ -4,7 +4,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 import { Model } from '../src/ts/EAM/layer3/Model.js';
 import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
-import { TypedModel } from '../src/ts/EAM/layer3/TypedModel.js';
+import { ModelUnit } from '../src/ts/EAM/layer3/ModelUnit.js';
 import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Source } from './Source.js';
 
@@ -171,8 +171,8 @@ describe('spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit e
     const checked: string[] = [];
     for (const c of catalog.classes().filter((m) => !m.isAbstract && !m.isInterface)) {
       const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, unknown>)[c.name];
-      if (typeof ctor !== 'function' || !(ctor.prototype instanceof TypedModel)) continue;
-      const model = new (ctor as new () => TypedModel)();
+      if (typeof ctor !== 'function' || !(ctor.prototype instanceof ModelUnit)) continue;
+      const model = new (ctor as new () => ModelUnit)();
       expect(model.references, c.name).toEqual([]);
       expect(Object.keys(model.toJSON()), c.name).toContain('references');
       checked.push(c.name);

@@ -29,7 +29,7 @@ describe('M2PlantUmlClass', () => {
   it('carries abstract, extends, visibility, static and getters in PlantUML syntax', () => {
     const catalog = new M1Catalog().init();
     const m2 = new M2PlantUmlClass().init();
-    expect(m2.create(catalog.classNamed('TypedModel')).toSource()).toContain('abstract class TypedModel extends Model {');
+    expect(m2.create(catalog.classNamed('ModelUnit')).toSource()).toContain('abstract class ModelUnit extends Model {');
     const ucp = m2.create(catalog.classNamed('UcpUnit')).toSource();
     expect(m2.create(catalog.classNamed('UcpComponent')).toSource()).toContain('abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {');
     expect(ucp).toContain('abstract class UcpUnit<M extends Model = Model> extends File implements Unit {');

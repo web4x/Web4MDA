@@ -62,8 +62,8 @@ export class UcpUnitDefinition {
         }),
         new ImportModel().init({
           uuid: '45226c15-e586-4383-af42-4e522ec9c168',
-          name: 'TypedModel',
-          declaredBy: 'TypedModel',
+          name: 'ModelUnit',
+          declaredBy: 'ModelUnit',
         }),
         new ImportModel().init({
           uuid: '27954ea5-ac74-47fc-83eb-be2b2a74b42c',
@@ -244,7 +244,7 @@ export class UcpUnitDefinition {
           name: 'name',
           returnType: 'string',
           body: [
-            "const name = this.model instanceof TypedModel ? this.model.name : '';",
+            "const name = this.model instanceof ModelUnit ? this.model.name : '';",
             "return name === '' ? this.constructor.name : name;",
           ],
           visibility: 'public',

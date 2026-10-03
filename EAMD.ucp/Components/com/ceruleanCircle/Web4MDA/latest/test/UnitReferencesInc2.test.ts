@@ -10,7 +10,7 @@ import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
 import { NodeShellModel } from '../src/ts/EAM/layer3/NodeShellModel.js';
 import { Package } from '../../Package/latest/src/ts/EAM/layer2/Package.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
-import { TypedModel } from '../src/ts/EAM/layer3/TypedModel.js';
+import { ModelUnit } from '../src/ts/EAM/layer3/ModelUnit.js';
 import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Unit } from '../src/ts/EAM/layer3/Unit.js';
 import { Source } from './Source.js';
@@ -81,15 +81,15 @@ const ref = (target: string, source = 'Folder:x'): RelationshipModel =>
   new RelationshipModel().init({ name: 'references', kind: 'references', source: source, target: target, multiplicity: '1', redefines: '' } as never);
 
 describe('T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester)', () => {
-  it('every concrete catalogued MODEL (derived: extends TypedModel) holds references beside uuid — an own [] data field in its JSON', async () => {
+  it('every concrete catalogued MODEL (derived: extends ModelUnit) holds references beside uuid — an own [] data field in its JSON', async () => {
     const d = new Derived().init();
-    const models = d.concrete('TypedModel');
+    const models = d.concrete('ModelUnit');
     expect(models.length).toBeGreaterThan(10); // measured 16 at ed15542; the named members below pin the set
     expect(models.map((m) => m.name)).toEqual(expect.arrayContaining(['NodeShellModel', 'PackageModel', 'RelationshipModel', 'ClassModel']));
     for (const m of models) {
       const k = await d.load(m);
-      const model = new k() as TypedModel;
-      expect(model, m.name).toBeInstanceOf(TypedModel);
+      const model = new k() as ModelUnit;
+      expect(model, m.name).toBeInstanceOf(ModelUnit);
       expect(Object.keys(model), m.name).toEqual(expect.arrayContaining(['uuid', 'references']));
       expect(model.references, m.name).toEqual([]);
       expect(Object.keys(model.toJSON() as object), m.name).toContain('references');
@@ -273,8 +273,8 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     expect(reach.scan('x/ScenarioIndex.ts', stub('ScenarioIndex', 'unlink')).violations).toEqual([]); // unlink does not match REACH
   });
 
-  it('the Unit API surface (Unit, UcpUnit, TypedModel, RelationshipModel prototypes) has `references` and NO link/store/sync/resolve/attach member', () => {
-    const members = [Unit, UcpUnit, TypedModel, RelationshipModel].flatMap((k) => Object.getOwnPropertyNames(k.prototype).map((n) => `${k.name}.${n}`));
+  it('the Unit API surface (Unit, UcpUnit, ModelUnit, RelationshipModel prototypes) has `references` and NO link/store/sync/resolve/attach member', () => {
+    const members = [Unit, UcpUnit, ModelUnit, RelationshipModel].flatMap((k) => Object.getOwnPropertyNames(k.prototype).map((n) => `${k.name}.${n}`));
     expect(members).toContain('UcpUnit.references'); // the concrete view (Unit's getter is ABSTRACT: no runtime member)
     const catalog = new M1Catalog().init();
     const unitModel = catalog.classes().find((m) => m.name === 'Unit');

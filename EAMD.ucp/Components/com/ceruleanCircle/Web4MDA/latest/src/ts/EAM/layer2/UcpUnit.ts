@@ -5,7 +5,7 @@ import { Interface } from './Interface.js';
 import { Mof } from './Mof.js';
 import { RelationshipModel } from '../layer3/RelationshipModel.js';
 import { Tree } from '../layer3/Tree.js';
-import { TypedModel } from '../layer3/TypedModel.js';
+import { ModelUnit } from '../layer3/ModelUnit.js';
 import { Unit } from '../layer3/Unit.js';
 
 /**
@@ -111,7 +111,7 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   }
 
   get name(): string {
-    const name = this.model instanceof TypedModel ? this.model.name : '';
+    const name = this.model instanceof ModelUnit ? this.model.name : '';
     return name === '' ? this.constructor.name : name;
   }
 

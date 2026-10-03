@@ -1,13 +1,13 @@
 import { Defaults } from '../layer2/Defaults.js';
 import type { Init } from './Model.js';
-import { TypedModel } from './TypedModel.js';
+import { ModelUnit } from './ModelUnit.js';
 
 /**
  * ItemModel — the displayable model (Tron): every model that is shown carries displayName, icon, badge, description
  * beside uuid and name. Their defaults are central (`Defaults`, spec/model-json.md AC7): `displayName` derives from
  * `name` — at birth and again in `init()` when the JSON leaves it out — icon, badge and description are the central values.
  */
-export abstract class ItemModel extends TypedModel {
+export abstract class ItemModel extends ModelUnit {
   displayName = Defaults.displayNameOf(this.name);
   icon = Defaults.icon;
   badge = Defaults.badge;

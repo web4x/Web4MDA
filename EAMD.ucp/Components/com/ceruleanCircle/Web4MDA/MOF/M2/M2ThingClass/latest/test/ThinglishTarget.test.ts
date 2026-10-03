@@ -284,7 +284,7 @@ class FactInventory {
   /** TH3's HELD set, re-derived from the MODEL (G5 + F3; ItemModel's presentation rows SUPERSEDED by ruling 6). */
   held(): string[] {
     const c = this.cls;
-    return ['TypedModel.uuid', ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)];
+    return ['ModelUnit.uuid', ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)];
   }
   /** Held facts must be ABSENT: no element's uuid appears in the text (uuids are unique, so a hit is a leak, never a coincidence). */
   leakedUuids(text: string): string[] {
@@ -371,7 +371,7 @@ describe('PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1â€“TH7) â€
     expect(new PureLayout().init([...layout.classes, second]).isInlined(m)).toBe(false);
     const extender = clone(m, { name: 'Web4MDAModel2', superclass: 'Web4MDAModel', imports: [] });
     expect(new PureLayout().init([...layout.classes, extender]).isInlined(m)).toBe(false);
-    const modelRef = new PureLayout().init(layout.classes.map((c) => (c.name === 'Web4MDA' ? clone(c, { superclass: 'TypedModel' }) : c)));
+    const modelRef = new PureLayout().init(layout.classes.map((c) => (c.name === 'Web4MDA' ? clone(c, { superclass: 'ModelUnit' }) : c)));
     expect(modelRef.isInlined(m)).toBe(false);
   });
 

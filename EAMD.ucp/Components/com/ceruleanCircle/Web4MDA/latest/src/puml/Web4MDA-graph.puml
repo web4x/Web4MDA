@@ -51,6 +51,7 @@ class M3Method
 class M3Relationship
 class MethodModel
 abstract class Model
+abstract class ModelUnit
 class Mof
 class Namespace
 class NodeJSFile
@@ -94,7 +95,6 @@ class ThinglishParser
 class ThinglishParserModel
 interface Tree<C>
 class TypeAliasModel
-abstract class TypedModel
 abstract class UcpComponent<M>
 abstract class UcpUnit<M>
 interface Unit
@@ -125,7 +125,7 @@ TaggedProfile <|-- InternetProfile : <InternetProfileModel>
 TaggedProfileModel <|-- InternetProfileModel
 UcpComponent <|-- Ior : <IorModel>
 ItemModel <|-- IorModel
-TypedModel <|-- ItemModel
+ModelUnit <|-- ItemModel
 UcpComponent <|-- Link : <LinkModel>
 ItemModel <|-- LinkModel
 UcpComponent <|-- M1Class : <ClassModel>
@@ -171,6 +171,7 @@ M3Element <|-- M3Method : <MethodModel>
 M3Element <|-- M3Relationship : <RelationshipModel>
 ItemModel <|-- MethodModel
 Unit <|-- Model
+Model <|-- ModelUnit
 DefaultFolder <|-- Namespace
 DefaultFile <|-- NodeJSFile
 DefaultFolder <|-- NodeJSFolder
@@ -213,7 +214,6 @@ UcpComponent <|-- ThinglishParser : <ThinglishParserModel>
 ItemModel <|-- ThinglishParserModel
 Interface <|-- Tree
 ItemModel <|-- TypeAliasModel
-Model <|-- TypedModel
 UcpUnit <|-- UcpComponent : <M>
 Displayable <|.. UcpComponent
 Component <|.. UcpComponent

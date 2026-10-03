@@ -307,7 +307,7 @@ describe('M1Catalog', () => {
       return ctor;
     };
     const Model = await jsClass('Model');
-    const TypedModel = await jsClass('TypedModel');
+    const ModelUnit = await jsClass('ModelUnit');
     const ItemModel = await jsClass('ItemModel');
     const Web4MDAModel = await jsClass('Web4MDAModel');
     const Web4MDA = await jsClass('Web4MDA');
@@ -319,7 +319,7 @@ describe('M1Catalog', () => {
     expect(w.describe()).toBe('Web4MDA v0.1.0');
     const model = new Web4MDAModel() as { uuid: string; name: string; displayName: string; icon: string; badge: string; description: string };
     expect(new Web4MDAModel()).toBeInstanceOf(ItemModel);
-    expect(new Web4MDAModel()).toBeInstanceOf(TypedModel);
+    expect(new Web4MDAModel()).toBeInstanceOf(ModelUnit);
     const concreteModels = new M1Catalog().init().concreteClasses().filter((c) => c.name.endsWith('Model') && c.name !== 'Web4MDAModel').map((c) => c.name); // derived from the catalog (gating canon)
     expect(concreteModels.length).toBeGreaterThanOrEqual(8);
     for (const name of concreteModels) {

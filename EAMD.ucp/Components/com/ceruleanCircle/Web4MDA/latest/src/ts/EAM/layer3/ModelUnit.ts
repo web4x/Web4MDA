@@ -2,11 +2,11 @@ import { Model } from './Model.js';
 import type { RelationshipModel } from './RelationshipModel.js';
 
 /**
- * TypedModel — the typed abstract model (Tron, D1): every attribute a class's model always has
+ * ModelUnit — the typed abstract model (Tron, D1): every attribute a class's model always has
  * (`uuid`, `name`) lives HERE, not on `Model`, so the empty JSON `{}` stays a legal `Model`
- * before `init()`. Every concrete `XModel` extends TypedModel; every model is identified at birth.
+ * before `init()`. Every concrete `XModel` extends ModelUnit; every model is identified at birth.
  */
-export abstract class TypedModel extends Model {
+export abstract class ModelUnit extends Model {
   uuid: string = crypto.randomUUID();
   references: RelationshipModel[] = [];
   name = '';

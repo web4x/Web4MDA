@@ -6,7 +6,7 @@ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.ts
 import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.js';
 import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
-import { TypedModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/TypedModel.class.js';
+import { ModelUnit } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ModelUnit.class.js';
 import { UcpUnit } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpUnit.class.js';
 import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/thinglish.ts/EAM/layer2/PlantUmlServer.class.js';
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.js';
@@ -56,7 +56,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string {
     const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];
     for (const u of units) {
-      lines.push(`object "${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
+      lines.push(`object "${u.unit instanceof ModelUnit ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
       for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);
       lines.push('}');
     }

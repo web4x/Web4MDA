@@ -9,7 +9,7 @@ import { PackageModel } from '../src/ts/EAM/layer3/PackageModel.js';
 import { PlantUmlServer } from '../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { Tree } from '../../../latest/src/ts/EAM/layer3/Tree.js';
-import { TypedModel } from '../../../latest/src/ts/EAM/layer3/TypedModel.js';
+import { ModelUnit } from '../../../latest/src/ts/EAM/layer3/ModelUnit.js';
 import { UcpComponent } from '../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { UcpUnit } from '../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { Unit } from '../../../latest/src/ts/EAM/layer3/Unit.js';
@@ -95,7 +95,7 @@ describe('UCP — Unit · Component · Package (spec/ucp.md)', () => {
     const pkg = new Package().init(model);
     expect(pkg.name).toBe('com.google.EAM.layer2');
     expect(pkg.displayName).toBe('com.google.EAM.layer2');
-    expect(model).toBeInstanceOf(TypedModel);
+    expect(model).toBeInstanceOf(ModelUnit);
   });
 });
 

@@ -115,7 +115,7 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     const units = m2.createExisting(catalog);
     const withAlias = catalog.classes().find((c) => c.typeAliases.length > 0);
     if (withAlias === undefined) throw new Error('fixture: no class with a type alias');
-    expect(m2.held(withAlias)[0]).toBe('TypedModel.uuid');
+    expect(m2.held(withAlias)[0]).toBe('ModelUnit.uuid');
     expect(m2.held(withAlias).filter((h) => h.startsWith('ItemModel.')), 'presentation is RENDERED on ItemView (ruling 6), never held').toEqual([]);
     for (const t of withAlias.typeAliases) expect(m2.held(withAlias)).toContain(`TypeAliasModel ${t.name}`);
     expect(m2.translated(catalog.classNamed('DefaultFolder'))).toEqual(expect.arrayContaining(['isEntry', 'binding UcpComponent<FileModel>']));

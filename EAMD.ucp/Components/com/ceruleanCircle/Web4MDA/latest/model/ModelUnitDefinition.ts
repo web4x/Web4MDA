@@ -4,16 +4,16 @@ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
- * The model source of `TypedModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * The model source of `ModelUnit` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
  * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
-export class TypedModelDefinition {
+export class ModelUnitDefinition {
   constructor() {}
 
   get model(): ClassModel {
     return new ClassModel().init({
       uuid: 'ece4cf5e-9f2d-4585-a861-79703f71161b',
-      name: 'TypedModel',
+      name: 'ModelUnit',
       level: 'M1',
       language: '',
       namespace: '',

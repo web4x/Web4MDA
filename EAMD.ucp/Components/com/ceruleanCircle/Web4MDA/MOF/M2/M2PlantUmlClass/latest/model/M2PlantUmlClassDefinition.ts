@@ -64,8 +64,8 @@ export class M2PlantUmlClassDefinition {
         }),
         new ImportModel().init({
           uuid: 'a51666be-6e7d-490b-afa0-76b8cfe50637',
-          name: 'TypedModel',
-          declaredBy: 'TypedModel',
+          name: 'ModelUnit',
+          declaredBy: 'ModelUnit',
         }),
         new ImportModel().init({
           uuid: 'f9d784b6-59eb-4ca9-910d-2561aa75748b',
@@ -250,7 +250,7 @@ export class M2PlantUmlClassDefinition {
           body: [
             "const lines = ['@startuml', `' ${title} \u2014 M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];",
             'for (const u of units) {',
-            "  lines.push(`object \"${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}\" as ${this.alias(units, u.uuid)} {`);",
+            "  lines.push(`object \"${u.unit instanceof ModelUnit ? u.unit.name : ''} : ${u.constructor.name}\" as ${this.alias(units, u.uuid)} {`);",
             "  for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);",
             "  lines.push('}');",
             '}',

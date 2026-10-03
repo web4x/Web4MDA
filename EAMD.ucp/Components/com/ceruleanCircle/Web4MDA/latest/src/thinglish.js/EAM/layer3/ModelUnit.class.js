@@ -1,6 +1,6 @@
 import { Model } from './Model.class.js';
 
-export class TypedModel extends Model {
+export class ModelUnit extends Model {
   uuid = crypto.randomUUID();
   references = [];
   name = '';

@@ -8,7 +8,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
-dependency com.ceruleanCircle.Web4MDA.TypedModel.latest
+dependency com.ceruleanCircle.Web4MDA.ModelUnit.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
 dependency com.ceruleanCircle.Web4MDA.PlantUmlServer.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest
@@ -55,7 +55,7 @@ class M2PlantUmlClass extends M2ES2020Class instanceOf M3Class {
   objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string {
     const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];
     for (const u of units) {
-      lines.push(`object "${u.unit instanceof TypedModel ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
+      lines.push(`object "${u.unit instanceof ModelUnit ? u.unit.name : ''} : ${u.constructor.name}" as ${this.alias(units, u.uuid)} {`);
       for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);
       lines.push('}');
     }

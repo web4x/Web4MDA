@@ -160,12 +160,12 @@ export class M2ThingClass extends M2ES2020Class {
 
   /**
    * The model facts of `c` the grammar of record does NOT render (spec/thinglish.md G5, the HELD table), each by name:
-   * the identity every element carries (F3: `TypedModel.uuid` — the presentation fields are rendered on ItemView, ruling 6),
+   * the identity every element carries (F3: `ModelUnit.uuid` — the presentation fields are rendered on ItemView, ruling 6),
    * then `TypeAliasModel <name>` and `ImportModel.isTypeOnly <name>` per occurrence.
    * Exactly these and nothing else are absent from the file.
    */
   held(c: ClassModel): string[] {
-    const carried = ['TypedModel.uuid']; // the presentation fields are RENDERED on ItemView now (ruling 6, spec v6 held table, oopTester D3)
+    const carried = ['ModelUnit.uuid']; // the presentation fields are RENDERED on ItemView now (ruling 6, spec v6 held table, oopTester D3)
     const hosted = this.inlined.get(c.name);
     const from = hosted === undefined ? [c] : [hosted, c];
     return [...carried, ...from.flatMap((k) => k.typeAliases.map((t) => `TypeAliasModel ${t.name}`)), ...from.flatMap((k) => k.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`))];

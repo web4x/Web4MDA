@@ -34,8 +34,8 @@ export class ItemModelDefinition {
         }),
         new ImportModel().init({
           uuid: 'b1252fa5-ed3e-4c30-ac22-4eb7350a4b76',
-          name: 'TypedModel',
-          declaredBy: 'TypedModel',
+          name: 'ModelUnit',
+          declaredBy: 'ModelUnit',
         }),
       ],
       attributes: [
@@ -93,10 +93,10 @@ export class ItemModelDefinition {
       relationships: [
         new RelationshipModel().init({
           uuid: 'd81a199d-f1e6-48e8-a957-45ac9c377947',
-          name: 'extends TypedModel',
+          name: 'extends ModelUnit',
           kind: 'generalization',
           source: '',
-          target: 'TypedModel',
+          target: 'ModelUnit',
           multiplicity: '1',
           redefines: '',
         }),
