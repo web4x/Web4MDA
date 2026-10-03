@@ -50,4 +50,4 @@ The executed rules live in [spec/thinglish.md](../thinglish.md) (spec v6). Where
 - **`ItemView.interface.thing`** — a file is named by its type.
 - **TH7 scope** = everything outside `spec/thinglish.md`, the named builders (`M2ThingClass`, `ThinglishGrammar`) and the gate files stays byte-identical (the first wording "only `*.thing` changes" was a false claim).
 
-**Landed:** Web4MDA `55f7b35` (I1 spec v6 + I2) + `f75cefc` (I3 gates), one push; oopPO-verified on a clone: 600 passed + 2 skipped / 602. **Open for Tron:** DONE; vetoes on the refinements above; whether an interface may carry a method WITH a body (`ItemView` carries `ItemModel`'s `init` default — ruling 6 named attributes and properties).
+**Landed:** Web4MDA `55f7b35` (I1 spec v6 + I2) + `f75cefc` (I3 gates), one push; oopPO-verified on a clone: 600 passed + 2 skipped / 602. **Open for Tron:** DONE; vetoes on the refinements above; ~~whether an interface may carry a method WITH a body~~ **ANSWERED by Tron 2026-10-03: yes — default implementations, overridable and extendable with `super()` (spec/thinglish.md rule 8).**
