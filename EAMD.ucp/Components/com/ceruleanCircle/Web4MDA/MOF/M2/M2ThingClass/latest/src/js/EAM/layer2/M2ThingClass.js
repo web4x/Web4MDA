@@ -111,8 +111,9 @@ export class M2ThingClass extends M2ES2020Class {
   headerOf(c) {
     const params = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;
     if (this.isInterfaceLike(c)) {
-      this.classLevel(c, 'instanceOf'); // the interface rule has no class-level clause: any such fact is a named error, never dropped
-      return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))} {`;
+      const container = this.levelTargets(c, 'containedBy'); // rule 12: a role-less containedBy is an interface header clause too (ONE type)
+      if (container.length > 1) throw new Error(`M2ThingClass: interface ${c.name} is containedBy ${container.join(', ')} — the interface rule takes ONE`);
+      return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))}${container.map((t) => ` containedBy ${t}`).join('')} {`;
     }
     const modifiers = c.isAbstract ? 'abstract ' : ''; // no `entry` (ruling 1): isEntry is a translation fact
     const extended = c.superclass === '' ? '' : ` extends ${c.superclass}`; // the owner HOLDS its model: `<XModel>` rendered (plan 4907913)
@@ -163,7 +164,7 @@ export class M2ThingClass extends M2ES2020Class {
     const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === '')));
     const strange = this.ends(c).filter((r) => !/^\w+$/.test(r.name));
     if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);
-    if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === ''))) throw new Error(`M2ThingClass: interface ${c.name} has a class-level relationship — the interface rule has no clause for it`);
+    if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits containedBy only)`);
     return c.relationships.filter((r) => r.kind === kind && (kind === 'instanceOf' || r.name === ''));
   }
 

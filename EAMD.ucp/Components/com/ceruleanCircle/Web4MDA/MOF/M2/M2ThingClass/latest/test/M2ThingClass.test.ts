@@ -117,13 +117,13 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     }
   });
 
-  it('CLASS-LEVEL relationships are header clauses (oopPO F4/F5), each target once; a model (an interface) holds none (ruled 2026-10-03)', () => {
+  it('CLASS-LEVEL relationships are header clauses (oopPO F4/F5), each target once — on an interface too: a role-less containedBy (rule 12)', () => {
     const m1s = thing().createExisting(catalog);
     const headerOf = (name: string): string => (m1s.find((m) => m.name === name)?.toSource() ?? '').split('\n').find((l) => header.test(l)) ?? '';
     expect(headerOf('BrowserFile')).toMatch(/ containedBy DefaultFile \{$/);
     expect(headerOf('M2AbstractClass')).toMatch(/ instanceOf M3Class \{$/);
     expect((headerOf('FileServer').match(/ containedBy /g) ?? []).length).toBe(1);
-    expect(headerOf('FileServerModel')).toBe('interface FileServerModel extends ItemModel {'); // its duplicate containedBy was DELETED (oopPO ruling (1)); placement now derived
+    expect(headerOf('FileServerModel')).toBe('interface FileServerModel extends ItemModel containedBy DefaultFolder {'); // rule 12 (oopPO 2026-10-03): the model CARRIES its containedBy (Tron's relationship-unit ruling, MA3)
   });
 
   it('held(c) names the HELD facts, translated(c) the TRANSLATION facts — none of them rendered', () => {

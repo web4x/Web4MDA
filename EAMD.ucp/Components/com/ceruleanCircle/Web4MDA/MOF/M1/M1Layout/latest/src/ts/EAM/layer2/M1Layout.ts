@@ -109,8 +109,6 @@ export class M1Layout extends UcpComponent<FileModel> {
     if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
-    const holders = [...this.models.values()].filter((k) => !this.descends(k.name, 'Model') && this.boundModel(k.name) === c.name);
-    if (holders.length === 1 && holders[0] !== undefined) return this.ownerOf(holders[0]); // a model lives where the ONE class holding it lives
     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
     return this.packageName;
