@@ -16,12 +16,11 @@ import { Child } from '../../../../../latest/test/Child.js';
 import { PureLayout } from '../../../../../latest/test/PureLayout.js';
 
 // pure Thinglish (.thing) layout: ONE owner of the derivation (oopTester's PureLayout, from the MODEL, never the renderer) —
-// an inlined 1:1 model has NO file (spec v6 rule 4), a model renders as an interface (rules 5-7), ItemModel shows as ItemView (ruling 6)
+// plan 2026-10-03: every class its own file, every model an interface (nothing inlined, nothing renamed)
 const pure = new PureLayout().init(new M1Catalog().init().classes());
 const thing = (n: string, isInterface: boolean): string[] => {
   const c = pure.named(n);
-  if (c !== undefined && pure.isInlined(c)) return [];
-  return [`${pure.typeName(n)}.${isInterface || (c !== undefined && pure.isInterfaceType(c)) ? 'interface' : 'class'}.thing`];
+  return [`${n}.${isInterface || (c !== undefined && pure.isInterfaceType(c)) ? 'interface' : 'class'}.thing`];
 };
 
 /** Source with comment lines and blank lines removed — what generated TS is gated against. */
@@ -199,7 +198,7 @@ describe('M1Catalog', () => {
       'thinglish.js': (n) => `${n}.${kind(n)}.js`,
       puml: (n) => `${n}.puml`,
       mmd: (n) => `${n}.mmd`,
-      thinglish: (n) => thing(n, interfaces.includes(n))[0] ?? `<inlined ${n}: no file>`,
+      thinglish: (n) => thing(n, interfaces.includes(n))[0] ?? '',
     };
     const fileOf = (d: string, n: string): string => (naming[d] ?? (() => `<no naming oracle for ${d}>`))(n);
     const held = catalog.heldLanguage.directory;
