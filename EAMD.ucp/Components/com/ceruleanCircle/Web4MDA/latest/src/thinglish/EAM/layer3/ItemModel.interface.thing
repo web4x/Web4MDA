@@ -2,10 +2,9 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.Defaults.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
-dependency com.ceruleanCircle.Web4MDA.View.latest
-dependency com.ceruleanCircle.Web4MDA.Displayable.latest
+dependency com.ceruleanCircle.Web4MDA.ModelUnit.latest
 
-interface ItemView extends View, Displayable {
+interface ItemModel extends ModelUnit {
   attribute displayName = Defaults.displayNameOf(this.name)
   attribute icon = Defaults.icon
   attribute badge = Defaults.badge

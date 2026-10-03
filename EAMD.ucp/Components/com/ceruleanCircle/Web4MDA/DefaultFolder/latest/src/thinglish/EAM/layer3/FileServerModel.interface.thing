@@ -1,0 +1,7 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+
+interface FileServerModel extends ItemModel {
+  attribute port = 0
+}

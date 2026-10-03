@@ -13,6 +13,7 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected attribute model: Partial<M> = {}
   private attribute initialized = false
   static private readonly attribute leafChildren: Tree[] = []
+  relationship parent?: Tree containedBy
 
   static override property typeParameters: string[] get {
     return ['M'];
@@ -56,8 +57,6 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   property unit: Partial<M> get {
     return this.model;
   }
-
-  relationship parent?: Tree containedBy
 
   static start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = ''): boolean {
     Mof.of(this);

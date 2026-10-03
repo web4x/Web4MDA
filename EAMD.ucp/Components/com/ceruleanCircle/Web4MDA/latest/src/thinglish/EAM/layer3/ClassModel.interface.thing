@@ -1,13 +1,13 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
 dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
 dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.TypeAliasModel.latest
 
-interface ClassModel extends ItemView {
+interface ClassModel extends ItemModel {
   attribute level: 'M1' | 'M2' | 'M3' | '' = ''
   attribute language = ''
   attribute namespace = ''

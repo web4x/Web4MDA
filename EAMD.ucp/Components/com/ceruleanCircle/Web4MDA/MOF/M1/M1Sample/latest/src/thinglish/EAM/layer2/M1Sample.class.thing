@@ -15,7 +15,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 
-class M1Sample extends UcpComponent implements ClassModel {
+class M1Sample extends UcpComponent<ClassModel> {
   private attribute root: UcpComponent | undefined = undefined
 
   property units: UcpUnit[] get {

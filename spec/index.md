@@ -54,7 +54,7 @@ The approved Claude Code plans that drove spec changes, kept **in git** under [`
 | 2026-10-01 | [Typed IOR — a UcpComponent with CORBA IOR extensions](plans/2026-10-01-typed-ior.md) — **✅ APPROVED by Tron in plan mode, as-is** (F1 yes, F2 corbaloc list, F3 SecureTransport) | ior.md (new), scenario.md, README |
 | 2026-10-02 | [per-component `latest/src/thinglish/` pure Thinglish serialization + spec-currency sweep](plans/2026-10-02-thinglish-target-and-spec-sweep.md) — **✅ APPROVED by Tron in plan mode, as-is** (G1–G5 as recommended) | thinglish.md (Step A), README, specs swept (Part 2) |
 | 2026-10-02 | [Pure Thinglish — `entry interface`, inline models, ordered members](plans/2026-10-02-pure-thinglish-interfaces-and-inline-models.md) — **✅ APPROVED by Tron in plan mode** (rulings 1–7: no `entry`, interfaces without marker, inherited members silent, 1:1 models inline, shared/base/standalone models → interfaces, `ItemView extends View, Displayable`; RENDERING ONLY) | thinglish.md |
-| 2026-10-03 | [TypedModel → ModelUnit; every XModel a Thinglish interface (entity class only in TS/JS), no inlining, no ItemView, new member order](plans/2026-10-03-modelunit-and-model-interfaces.md) — **✅ APPROVED by Tron in plan mode** (partly supersedes 2026-10-02) | thinglish.md + spec sweep (howto-mda, mof, radical-oop, ucp, index, model-json, component-model) |
+| 2026-10-03 | [~~TypedModel~~ → ModelUnit; every XModel a Thinglish interface (entity class only in TS/JS), no inlining, no ItemView, new member order](plans/2026-10-03-modelunit-and-model-interfaces.md) — **✅ APPROVED by Tron in plan mode** (partly supersedes 2026-10-02) | thinglish.md + spec sweep (howto-mda, mof, radical-oop, ucp, index, model-json, component-model) |
 
 ## Future tasks
 

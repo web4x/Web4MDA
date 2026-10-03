@@ -1,0 +1,13 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Link.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.latest
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+
+interface ScenarioUnitModel extends ItemModel {
+  attribute model: { uuid?: string; name?: string; [key: string]: unknown } = {}
+  relationship ior: Ior contains
+  relationship ownerIor: Ior contains
+  collection links?: Link contains
+  collection copies?: Ior contains
+}

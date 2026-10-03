@@ -10,7 +10,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 
-class M1Graph extends UcpComponent implements ClassModel {
+class M1Graph extends UcpComponent<ClassModel> {
   private attribute nodes: ClassModel[] = []
   private attribute placed: string[] = []
 

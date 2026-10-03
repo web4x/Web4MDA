@@ -5,7 +5,7 @@ dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.FileModel.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
 
-class NodeJSFolder extends DefaultFolder implements FileModel containedBy DefaultFolder {
+class NodeJSFolder extends DefaultFolder containedBy DefaultFolder {
 
   protected override property fileKind: new () => DefaultFile get {
     return NodeJSFile;

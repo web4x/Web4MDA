@@ -1,10 +1,10 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.NodeShellModel.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class NodeShell extends UcpUnit implements ItemView {
+class NodeShell extends UcpUnit<NodeShellModel> {
 
   property isNode: boolean get {
     return globalThis.process?.versions?.node !== undefined;

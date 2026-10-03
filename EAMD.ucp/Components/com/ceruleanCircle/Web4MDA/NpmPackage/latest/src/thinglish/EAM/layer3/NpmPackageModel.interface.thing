@@ -1,0 +1,15 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+
+interface NpmPackageModel extends ItemModel {
+  attribute version = ''
+  attribute isPrivate = true
+  attribute license = ''
+  attribute moduleType = 'module'
+  attribute main = ''
+  attribute types = ''
+  attribute engineNode = ''
+  attribute startCommand = ''
+  attribute testCommand = ''
+}

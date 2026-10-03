@@ -2,14 +2,13 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
+dependency com.ceruleanCircle.Web4MDA.FileServerModel.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.NodeShell.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class FileServer extends UcpComponent implements ItemView containedBy DefaultFolder {
-  attribute port = 0
+class FileServer extends UcpComponent<FileServerModel> containedBy DefaultFolder {
   private attribute listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined
   private attribute boundPort = 0
 

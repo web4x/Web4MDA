@@ -6,7 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.Folder.latest
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
-class DefaultFolder extends UcpComponent implements Folder, FileModel {
+class DefaultFolder extends UcpComponent<FileModel> implements Folder {
 
   protected property fileKind: new () => DefaultFile get {
     return DefaultFile;

@@ -1,11 +1,9 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.NpmDependencyModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class NpmDependency extends UcpComponent implements ItemView {
-  attribute range = ''
-  attribute isDev = false
+class NpmDependency extends UcpComponent<NpmDependencyModel> {
 
   property range: string get {
     return this.model.range ?? '';

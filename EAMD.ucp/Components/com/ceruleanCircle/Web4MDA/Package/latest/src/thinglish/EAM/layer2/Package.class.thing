@@ -1,10 +1,10 @@
 namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.Namespace.latest
+dependency com.ceruleanCircle.Web4MDA.PackageModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class Package extends UcpComponent implements ItemView {
+class Package extends UcpComponent<PackageModel> {
 
   property components: UcpComponent[] get {
     return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));

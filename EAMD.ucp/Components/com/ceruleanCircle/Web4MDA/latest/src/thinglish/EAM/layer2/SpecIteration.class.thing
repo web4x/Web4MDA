@@ -1,9 +1,9 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.SpecIterationModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class SpecIteration extends UcpUnit implements ItemView {
+class SpecIteration extends UcpUnit<SpecIterationModel> {
 
   protected defaultModel(): SpecIterationModel {
     return new SpecIterationModel();

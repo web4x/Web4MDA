@@ -1,20 +1,18 @@
 namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
+dependency com.ceruleanCircle.Web4MDA.ScenarioIndexModel.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.ScenarioUnit.latest
 dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
-dependency com.ceruleanCircle.Web4MDA.FileModel.latest
 
-class ScenarioIndex extends DefaultFolder implements FileModel {
+class ScenarioIndex extends DefaultFolder {
 
   property profile: InternetProfile | undefined get {
     const m = this.model;
     return m instanceof ScenarioIndexModel ? m.profile : undefined;
   }
-
-  relationship profile: InternetProfile contains
 
   pathOf(uuid: string): string {
     return `${[...uuid.slice(0, 5)].join('/')}/${uuid}.scenario.json`;

@@ -1,8 +1,8 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
-interface TypeAliasModel extends ItemView {
+interface TypeAliasModel extends ItemModel {
   attribute typeParameters: string[] = []
   attribute definition = ''
 }

@@ -2,10 +2,10 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.Ior.latest
+dependency com.ceruleanCircle.Web4MDA.LinkModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class Link extends UcpComponent implements ItemView {
+class Link extends UcpComponent<LinkModel> {
 
   property ior: Ior | undefined get {
     return this.model.ior;
@@ -18,9 +18,6 @@ class Link extends UcpComponent implements ItemView {
   property relativePath: string get {
     return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
   }
-
-  relationship folder?: DefaultFolder contains
-  relationship ior?: Ior contains
 
   override toString(): string {
     return this.ior?.toString() ?? this.relativePath;

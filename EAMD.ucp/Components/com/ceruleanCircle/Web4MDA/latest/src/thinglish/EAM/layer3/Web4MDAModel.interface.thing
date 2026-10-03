@@ -1,0 +1,11 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+
+interface Web4MDAModel extends ItemModel {
+  override attribute displayName = 'Web4 MDA'
+  override attribute icon = 'symbol-structure'
+  override attribute badge = 'M1'
+  override attribute description = 'Web4 Model-Driven Architecture'
+  attribute version = '0.1.0'
+}

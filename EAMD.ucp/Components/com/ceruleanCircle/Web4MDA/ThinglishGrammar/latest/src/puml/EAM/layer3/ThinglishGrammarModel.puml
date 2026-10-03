@@ -6,7 +6,7 @@ namespace         = "namespace" , qualifiedName ;
 dependency        = "dependency" , qualifiedName , "." , version ;
 class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ;
 interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , body , "}" ;
-body              = { attribute } , { property } , { relationship } , { collection } , { method } ;
+body              = { attribute } , { relationship } , { collection } , { property } , { method } ;
 attributeModifier = "static" | "private" | "protected" | "override" | "readonly" ;
 methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
 attribute         = { attributeModifier } , "attribute" , name , [ ":" , type ] , [ "=" , expr ] ;

@@ -1,10 +1,9 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.PlantUmlServerModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class PlantUmlServer extends UcpComponent implements ItemView {
-  attribute url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'
+class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
   private attribute alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
 
   property url: string get {

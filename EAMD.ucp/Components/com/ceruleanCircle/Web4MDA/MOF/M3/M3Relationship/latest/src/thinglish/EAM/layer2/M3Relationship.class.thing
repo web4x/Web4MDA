@@ -4,7 +4,7 @@ dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
 
-class M3Relationship extends M3Element implements RelationshipModel {
+class M3Relationship extends M3Element<RelationshipModel> {
 
   property kind: RelationshipModel['kind'] get {
     return this.model.kind ?? '';

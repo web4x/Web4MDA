@@ -1,11 +1,11 @@
 namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.Namespace.latest
+dependency com.ceruleanCircle.Web4MDA.RepositoryIdModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.Version.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class RepositoryId extends UcpComponent implements ItemView {
+class RepositoryId extends UcpComponent<RepositoryIdModel> {
 
   property namespace: Namespace | undefined get {
     return this.model.namespace;
@@ -14,9 +14,6 @@ class RepositoryId extends UcpComponent implements ItemView {
   property version: Version | undefined get {
     return this.model.version;
   }
-
-  relationship namespace: Namespace contains
-  relationship version: Version contains
 
   override toString(): string {
     const m = this.model;

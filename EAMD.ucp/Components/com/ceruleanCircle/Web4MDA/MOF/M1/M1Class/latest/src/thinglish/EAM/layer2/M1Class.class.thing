@@ -6,7 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 
-class M1Class extends UcpComponent implements ClassModel {
+class M1Class extends UcpComponent<ClassModel> {
   private attribute metaclass: M2ES2020Class | undefined = undefined
 
   property classModel: ClassModel get {

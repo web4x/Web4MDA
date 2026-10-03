@@ -2,13 +2,12 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.Link.latest
 dependency com.ceruleanCircle.Web4MDA.Ior.latest
+dependency com.ceruleanCircle.Web4MDA.ScenarioUnitModel.latest
 dependency com.ceruleanCircle.Web4MDA.ScenarioIndex.latest
 dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class ScenarioUnit extends UcpComponent implements ItemView {
-  attribute model: { uuid?: string; name?: string; [key: string]: unknown } = {}
+class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
 
   property ior: Ior | undefined get {
     return this.model.ior;
@@ -39,11 +38,6 @@ class ScenarioUnit extends UcpComponent implements ItemView {
     const key = this.ior?.typeId?.toString() ?? this.ior?.objectKey?.toString() ?? ''; // from the TYPED parts, never a split of the string
     return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;
   }
-
-  relationship ior: Ior contains
-  relationship ownerIor: Ior contains
-  collection links?: Link contains
-  collection copies?: Ior contains
 
   toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string } {
     // never-drop (spec 14 rule 6): the JSON carries tagged components ONLY for the unit's own ior — on any OTHER Ior they are

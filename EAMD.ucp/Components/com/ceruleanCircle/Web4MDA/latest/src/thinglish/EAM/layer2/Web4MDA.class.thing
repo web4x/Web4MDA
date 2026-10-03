@@ -5,14 +5,9 @@ dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.NodeShell.latest
 dependency com.ceruleanCircle.Web4MDA.NpmPackage.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
+dependency com.ceruleanCircle.Web4MDA.Web4MDAModel.latest
 
-class Web4MDA extends UcpComponent implements ItemView {
-  override attribute displayName = 'Web4 MDA'
-  override attribute icon = 'symbol-structure'
-  override attribute badge = 'M1'
-  override attribute description = 'Web4 Model-Driven Architecture'
-  attribute version = '0.1.0'
+class Web4MDA extends UcpComponent<Web4MDAModel> {
   static attribute running: Promise<boolean> | undefined = undefined
 
   property isNode: boolean get {

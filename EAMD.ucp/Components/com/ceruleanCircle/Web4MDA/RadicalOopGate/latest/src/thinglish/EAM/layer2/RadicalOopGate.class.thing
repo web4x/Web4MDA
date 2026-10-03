@@ -1,9 +1,9 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.RadicalOopGateModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class RadicalOopGate extends UcpComponent implements ItemView {
+class RadicalOopGate extends UcpComponent<RadicalOopGateModel> {
 
   check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[] {
     const violations = [];

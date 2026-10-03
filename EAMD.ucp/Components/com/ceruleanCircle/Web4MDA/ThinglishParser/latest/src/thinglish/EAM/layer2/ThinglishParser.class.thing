@@ -1,12 +1,12 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.ThinglishParserModel.latest
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class ThinglishParser extends UcpComponent implements ItemView {
+class ThinglishParser extends UcpComponent<ThinglishParserModel> {
 
   parse(text: string): ClassModel {
     // implemented in the following spec iteration (spec/scenario.md)

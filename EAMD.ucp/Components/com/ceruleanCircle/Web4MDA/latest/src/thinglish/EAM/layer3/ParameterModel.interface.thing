@@ -1,8 +1,8 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
-interface ParameterModel extends ItemView {
+interface ParameterModel extends ItemModel {
   attribute type = ''
   attribute defaultValue = ''
   attribute isOptional = false

@@ -6,32 +6,10 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Method.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 dependency com.ceruleanCircle.Web4MDA.Version.latest
+dependency com.ceruleanCircle.Web4MDA.ThinglishGrammarModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.ItemView.latest
 
-class ThinglishGrammar extends UcpComponent implements ItemView {
-  attribute ebnf = `unit              = namespace , { dependency } , ( class | interface ) ;
-namespace         = "namespace" , qualifiedName ;
-dependency        = "dependency" , qualifiedName , "." , version ;
-class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ;
-interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , body , "}" ;
-body              = { attribute } , { property } , { relationship } , { collection } , { method } ;
-attributeModifier = "static" | "private" | "protected" | "override" | "readonly" ;
-methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
-attribute         = { attributeModifier } , "attribute" , name , [ ":" , type ] , [ "=" , expr ] ;
-property          = { methodModifier } , "property" , name , ":" , type , [ "get" , ( block | ";" ) ] , [ "set" , "(" , name , ")" , ( block | ";" ) ] ;
-relationship      = "relationship" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ;
-collection        = "collection" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ;
-kind              = "contains" | "containedBy" | "references" | "instanceOf" ;
-method            = { methodModifier } , name , [ typeParams ] , "(" , [ params ] , ")" , [ ":" , type ] , ( block | ";" ) ;
-params            = param , { "," , param } ;
-param             = [ "..." ] , name , [ "?" ] , [ ":" , type ] , [ "=" , expr ] ;
-block             = "{" , { TypeScriptStatement } , "}" ;
-version           = "latest" | "prod" | tag ;`
-  attribute elements: Record<string, string> = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }
-  attribute held: Record<string, string> = {}
-  attribute instances: Record<string, string> = { namespace: 'Namespace' }
-  attribute modifiers: Record<string, string[]> = { abstract: ['M3Class.isAbstract', 'M3Method.isAbstract'], static: ['M3Attribute.isStatic', 'M3Method.isStatic'], private: ['M3Attribute.visibility', 'M3Method.visibility'], protected: ['M3Attribute.visibility', 'M3Method.visibility'], override: ['M3Attribute.isOverride', 'M3Method.isOverride'], async: ['M3Method.isAsync'], readonly: ['M3Attribute.isReadonly'], contains: ['M3Relationship.kind'], containedBy: ['M3Relationship.kind'], references: ['M3Relationship.kind'], instanceOf: ['M3Relationship.kind'], redefines: ['M3Relationship.redefines'] }
+class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
 
   property ebnf: string get {
     return this.model.ebnf ?? '';

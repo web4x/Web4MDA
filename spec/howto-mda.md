@@ -73,7 +73,7 @@ ts.toSource() !== es.toSource()                                       // differe
 ## 4. Refactoring increments (work order; each ends green + committed + pushed)
 
 ### inc-1 — uuid everywhere (W3) — ✅ DONE (D1 ruling; no store yet, so the JSON persistence part waits)
-- `TypedModel extends Model` with `uuid: string = crypto.randomUUID()` + `name = ''`; `ClassModel`/`AttributeModel`/`MethodModel`/`ParameterModel`/`Web4MDAModel` extend it. (`Uuid` helper class not needed — `crypto.randomUUID()` is a browser+Node global; a class would own nothing.)
+- ~~`TypedModel extends Model`~~ `ModelUnit extends Model` with `uuid: string = crypto.randomUUID()` + `name = ''`; `ClassModel`/`AttributeModel`/`MethodModel`/`ParameterModel`/`Web4MDAModel` extend it. (`Uuid` helper class not needed — `crypto.randomUUID()` is a browser+Node global; a class would own nothing.)
 - `M1Catalog` keeps the once-minted uuids of the four existing classes **in code** (Tron: no scenario store yet); JSON units come with the store.
 - **Gate (green):** every catalogued class has a valid v4 uuid; all distinct; a second catalog yields the *same* uuids; the generated JS model carries a uuid at birth.
 
@@ -112,7 +112,7 @@ ts.toSource() !== es.toSource()                                       // differe
 
 ## 5. Decisions for Tron (block the increment they are named in; everything else proceeds)
 
-- **D1 — DECIDED by Tron 2026-09-14: "all attributes like uuid and name go into the empty model as a typed abstract class extending Model."** → `Model` stays memberless (`{}` legal); `TypedModel extends Model` carries `uuid: string = crypto.randomUUID()` and `name = ''`; every `XModel extends TypedModel`. Done in `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.ts`, models rebased, catalog uuids minted once and kept in code (no store yet). None of my three options — Tron's is cleaner: the typing lives in a class, not in optionality.
+- **D1 — DECIDED by Tron 2026-09-14: "all attributes like uuid and name go into the empty model as a typed abstract class extending Model."** → `Model` stays memberless (`{}` legal); ~~`TypedModel extends Model`~~ `ModelUnit extends Model` carries `uuid: string = crypto.randomUUID()` and `name = ''`; every ~~`XModel extends TypedModel`~~ `XModel extends ModelUnit`. Done in ~~`…/layer3/TypedModel.ts`~~ `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ModelUnit.ts`, models rebased, catalog uuids minted once and kept in code (no store yet). None of my three options — Tron's is cleaner: the typing lives in a class, not in optionality.
 - **D2 (inc-1) — JSON unit location + name.** `model/<Name>.class.json` (by name, human-readable) vs `scenario/<uuid>.json` (by uuid, Web4RawBin's one-store convention). Recommended: `model/<Name>.class.json` now; the file carries the uuid inside.
 - **D3 (inc-3) — keyword set per language.** Proposed sets in §2. ES2020 class fields (`model = {}`) are ES2022 syntax strictly; keep calling the language ES2020 as Tron named it, or rename to ES2022? Recommended: keep the name, note the fact.
 - **D4 (inc-3) — `M2Language` as its own class (recommended) vs. keywords declared directly on `M2TypescriptClass`.** A language class lets several class-kinds (class, interface, enum later) share one keyword set and gives the keywords one owner.
