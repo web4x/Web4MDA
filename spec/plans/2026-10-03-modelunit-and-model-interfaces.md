@@ -34,3 +34,10 @@ The pure-Thinglish plan (`cde2bef`, landed `55f7b35`+`f75cefc`) inlined 20 one-o
 - **Rename proven complete:** `git grep -w TypedModel` = 0 hits outside struck spec history; TS/JS/puml/mmd/oosh differ from `66a14e0` **only** by `TypedModel`→`ModelUnit` (a rename-normalised diff is empty); TH7 scope accounts for the rename.
 - Spot-read: `Web4MDA.class.thing` (`extends UcpComponent<Web4MDAModel>`), `Web4MDAModel.interface.thing` (`extends ItemModel`, attributes/relationships/collections then properties), `ItemModel.interface.thing` (`init` default body), no `ItemView` file, `ClassModel.interface.thing` and its 5 owners `extends …<ClassModel>`.
 - Tron reviews the regenerated `.thing` and rules DONE.
+
+## Landed (2026-10-03)
+Web4MDA **`679ca51`** — one fast-forward on `4907913`: `7454e10` I2a rename · `e544a79` I2b rendering · `8c0f6d7` / `5961e74` spec v3/v4 + ruling v4 · `dbf38c9` spec v5 · `679ca51` I3b gates (oopTester, verbatim). oopPO-verified on a clone of exactly this tree: 76/76 files, **602 passed + 2 skipped / 604**; `npm start` on a fresh clone: rc 0, zero diff. Rename outside `spec/plans/`: 13 / 13 struck / 0 live. TH7 live scope: 0 violations (rename-only incl. sort-derived reorder; svgs follow their puml — oopPO rulings).
+
+**Corrections during execution (on record):** oopPO first ruled `FileServerModel`'s role-less `containedBy DefaultFolder` a duplicate to delete (ruling 1), then delete + a derived placement rule (ruling 2); both **WITHDRAWN** — MA3 of the Tron-approved 2026-10-01 plan requires the model to carry it. Final: the fact is kept and rendered as an **interface header clause** (spec/thinglish.md rule 12).
+
+**Open for Tron:** review the regenerated `.thing` and rule DONE · veto or keep rule 12 (role-less `containedBy` on an interface header — F4 extended from classes) · the earlier queue (F2, F4/F5 header clauses).
