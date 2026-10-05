@@ -1,3 +1,4 @@
+// vitest-solo: spawns tsx child processes (the bounded namespace-CYCLE probe) — a CPU contention source AND victim (oopTester S3)
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,6 +8,49 @@ import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog
 import { M2ThingClass } from '../../../../M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.js';
 import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
 import { ThinglishGrammar } from '../../../../../ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.js';
+import { Child } from '../../../../../latest/test/Child.js';
+
+/**
+ * CycleChild — runs `M1Layout.pathsOnly` on a re-placed catalog in a CHILD process bounded by BOUND (oopTester S3, oopPO ruling).
+ * A missing cycle guard makes the layout loop forever and synchronously; in-process that hangs the suite and hides every other red.
+ * In a child the hang is killed at BOUND and reported as a NAMED red.
+ */
+class CycleChild {
+  private readonly bound = 20000;
+  private dir = '';
+  constructor() {}
+  init(): this {
+    this.dir = mkdtempSync(`${tmpdir()}/w4mda-cycle-`);
+    return this;
+  }
+  place(namespaces: Record<string, string>): { hung: boolean; threw: boolean; message: string } {
+    const catalog = new URL('../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', import.meta.url).pathname;
+    const layout = new URL('../src/ts/EAM/layer2/M1Layout.ts', import.meta.url).pathname;
+    const driver = join(this.dir, 'cycle-driver.mts'); // .mts: an ES module wherever it sits (top-level await)
+    writeFileSync(
+      driver,
+      [
+        `import { M1Catalog } from '${catalog}';`,
+        `import { M1Layout } from '${layout}';`,
+        'const ns = JSON.parse(process.argv[2] ?? "{}");',
+        'await M1Catalog.load(); // spec 12 rule 5: once per process, before classes()',
+        'const placed = new (class extends M1Catalog { override classes() { const fresh = super.classes(); for (const k of fresh) k.namespace = ns[k.name] ?? k.namespace; return fresh; } })().init();',
+        'try { M1Layout.pathsOnly(placed); console.log(JSON.stringify({ threw: false, message: "" })); }',
+        'catch (e) { console.log(JSON.stringify({ threw: true, message: String(e) })); }',
+      ].join('\n'),
+    );
+    try {
+      const r = Child.spawnSync('npx', ['tsx', driver, JSON.stringify(namespaces)], { cwd: process.cwd(), encoding: 'utf8', timeout: this.bound });
+      if (r.error !== undefined || r.signal !== null) {
+        return { hung: true, threw: false, message: `layout HUNG on the placement (child ${r.signal ?? r.error?.message} after ${this.bound}ms) — the namespace-CYCLE guard is missing` };
+      }
+      const last = r.stdout.trim().split('\n').pop() ?? '{}';
+      return { hung: false, ...(JSON.parse(last) as { threw: boolean; message: string }) };
+    } finally {
+      rmSync(this.dir, { recursive: true, force: true });
+    }
+  }
+}
 
 /** A catalog whose classes carry IN-MEMORY namespaces (the I3 seed, I4c form) — the real model sources are never edited. */
 class Seeded extends M1Catalog {
@@ -92,26 +136,18 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
   });
 
   it('a namespace CYCLE is refused BY NAME — both units named, before any owner is derived or anything written (oopPO I5c 6); one-way nesting is GREEN', () => {
-    const placed = (ns: Record<string, string>): M1Catalog =>
-      new (class extends M1Catalog {
-        override classes(): ClassModel[] {
-          const fresh = super.classes();
-          for (const k of fresh) k.namespace = ns[k.name] ?? k.namespace;
-          return fresh;
-        }
-      })().init();
-    let message = '';
-    try {
-      M1Layout.pathsOnly(placed({ RepositoryId: 'Web4MDA.Ior.ObjectKey', ObjectKey: 'Web4MDA.Ior.RepositoryId' })); // the seed: each packaged in the other
-    } catch (e) {
-      message = String(e);
-    }
-    expect(message).toMatch(/a namespace CYCLE/);
-    expect(message).toMatch(/\bRepositoryId\b/);
-    expect(message).toMatch(/\bObjectKey\b/);
-    expect(message, 'refused by NAME, never by a crash').not.toMatch(/RangeError|Invalid array length|Maximum call stack/);
-    expect(() => M1Layout.pathsOnly(placed({ RepositoryId: 'Web4MDA.Ior.ObjectKey' }))).not.toThrow(); // GREEN: one-way nesting is no cycle
-  });
+    // BOUNDED (oopPO ruling, oopTester S3): the placement runs ONLY in a child. Without the guard the layout loop is SYNCHRONOUS —
+    // in-process it hangs the whole suite (measured: killed at 120s, no red). In a child a missing guard ends as a NAMED red.
+    const cycle = new CycleChild().init().place({ RepositoryId: 'Web4MDA.Ior.ObjectKey', ObjectKey: 'Web4MDA.Ior.RepositoryId' }); // the seed: each packaged in the other
+    expect(cycle.hung, cycle.message).toBe(false);
+    expect(cycle.message).toMatch(/a namespace CYCLE/);
+    expect(cycle.message).toMatch(/\bRepositoryId\b/);
+    expect(cycle.message).toMatch(/\bObjectKey\b/);
+    expect(cycle.message, 'refused by NAME, never by a crash').not.toMatch(/RangeError|Invalid array length|Maximum call stack/);
+    const oneWay = new CycleChild().init().place({ RepositoryId: 'Web4MDA.Ior.ObjectKey' }); // GREEN: one-way nesting is no cycle
+    expect(oneWay.hung, oneWay.message).toBe(false);
+    expect(oneWay.threw, oneWay.message).toBe(false);
+  }, 50000); // budget = 2 children x BOUND 20000ms + tsx start-up margin (oopTester S3)
 
   it('Thinglish renders NO location clause: the header names the class; the qualified namespace is the system folders + the RELATIVE namespace', () => {
     const seeded = new Seeded().init().pack(IOR_SET);
