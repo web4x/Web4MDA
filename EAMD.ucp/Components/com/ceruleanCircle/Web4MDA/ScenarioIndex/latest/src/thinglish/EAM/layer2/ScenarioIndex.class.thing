@@ -1,6 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.InternetProfile.latest
 dependency com.ceruleanCircle.Web4MDA.ScenarioIndexModel.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest

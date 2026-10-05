@@ -1,0 +1,7 @@
+namespace com.ceruleanCircle.Web4MDA.Ior
+
+dependency com.ceruleanCircle.Web4MDA.Ior.TaggedComponent.latest
+dependency com.ceruleanCircle.Web4MDA.TaggedComponentModel.latest
+
+class UnknownTaggedComponent extends TaggedComponent<TaggedComponentModel> packagedIn Ior {
+}

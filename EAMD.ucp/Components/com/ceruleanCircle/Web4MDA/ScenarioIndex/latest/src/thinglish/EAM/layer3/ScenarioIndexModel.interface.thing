@@ -1,6 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.InternetProfile.latest
 dependency com.ceruleanCircle.Web4MDA.FileModel.latest
 
 interface ScenarioIndexModel extends FileModel {

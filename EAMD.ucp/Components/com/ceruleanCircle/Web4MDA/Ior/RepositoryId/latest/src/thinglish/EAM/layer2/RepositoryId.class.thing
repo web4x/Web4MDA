@@ -1,0 +1,22 @@
+namespace com.ceruleanCircle.Web4MDA.Ior
+
+dependency com.ceruleanCircle.Web4MDA.Namespace.latest
+dependency com.ceruleanCircle.Web4MDA.RepositoryIdModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.Version.latest
+
+class RepositoryId extends UcpComponent<RepositoryIdModel> packagedIn Ior {
+
+  property namespace: Namespace | undefined get {
+    return this.model.namespace;
+  }
+
+  property version: Version | undefined get {
+    return this.model.version;
+  }
+
+  override toString(): string {
+    const m = this.model;
+    return [m.namespace?.namespace ?? '', m.name ?? '', m.version?.name ?? ''].filter((part) => part !== '').join('.');
+  }
+}
