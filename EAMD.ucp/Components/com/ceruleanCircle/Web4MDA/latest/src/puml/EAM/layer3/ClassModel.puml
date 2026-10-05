@@ -19,6 +19,5 @@ class ClassModel extends ItemModel {
   +interfaces: string[]
   +sourceUnit: string
   -bound(target: string): string
-  +toDefinition(prefix: string): string
 }
 @enduml

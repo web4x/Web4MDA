@@ -7,10 +7,5 @@ abstract class ItemModel extends ModelUnit {
   +description = Defaults.description
   +constructor()
   +init(json: Init<this>): this
-  +toLiteral(indent: string): string
-  +modelTypes(): string[]
-  -isWritten(value: unknown): boolean
-  -literalOf(key: string, value: unknown, indent: string): string
-  -quoted(text: string): string
 }
 @enduml

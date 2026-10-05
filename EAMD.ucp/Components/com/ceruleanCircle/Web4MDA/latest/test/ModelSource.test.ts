@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { DefinitionSource } from '../src/ts/EAM/layer2/DefinitionSource.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 
@@ -34,7 +35,7 @@ describe('plan d729ecd I4 FOUNDATION — every model source is a PURE FUNCTION o
     const drifted: string[] = [];
     for (const path of DEFINITIONS) {
       const model = await loaded(path);
-      if (model.toDefinition(layout.definitionPrefix(model.name)) !== readFileSync(path, 'utf8')) drifted.push(path);
+      if (new DefinitionSource().definition(model, layout.definitionPrefix(model.name)) !== readFileSync(path, 'utf8')) drifted.push(path);
     }
     expect(drifted).toEqual([]);
   });
@@ -44,12 +45,12 @@ describe('plan d729ecd I4 FOUNDATION — every model source is a PURE FUNCTION o
     const text = readFileSync(path, 'utf8');
     const model = await loaded(path);
     const prefix = layout.definitionPrefix(model.name);
-    expect(model.toDefinition(prefix)).toBe(text); // GREEN before the seeds
+    expect(new DefinitionSource().definition(model, prefix)).toBe(text); // GREEN before the seeds
     const seeded = await loaded(path);
     seeded.namespace = 'Drifted'; // a state change
-    expect(seeded.toDefinition(prefix)).not.toBe(text);
-    expect(model.toDefinition(`../${prefix}`)).not.toBe(text); // a wrong layout walk
-    expect(text.replace("name: 'FileModel'", 'name: "FileModel"')).not.toBe(model.toDefinition(prefix)); // a hand edit in a non-canonical form
+    expect(new DefinitionSource().definition(seeded, prefix)).not.toBe(text);
+    expect(new DefinitionSource().definition(model, `../${prefix}`)).not.toBe(text); // a wrong layout walk
+    expect(text.replace("name: 'FileModel'", 'name: "FileModel"')).not.toBe(new DefinitionSource().definition(model, prefix)); // a hand edit in a non-canonical form
   });
 
   it('C1: knowledge lives IN the model — no // comment inside any literal, and the moved notes ARE descriptions', async () => {

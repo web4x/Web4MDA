@@ -14,7 +14,7 @@ export class ScenarioUnitModelDefinition {
     return new ClassModel().init({
       uuid: '7606ea0a-5c78-4845-9429-de73e531cd1c',
       name: 'ScenarioUnitModel',
-      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+      description: 'The model generates the `ScenarioUnitModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
       namespace: '',

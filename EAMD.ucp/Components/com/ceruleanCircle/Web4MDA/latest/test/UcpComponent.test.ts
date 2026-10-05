@@ -1,4 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -87,6 +87,15 @@ class StoredPathValues {
           this.allowed.push(`${u.owner}.${key} = ${value} [url]`); // initializer CODE whose only path-like literals are host URLs
           return [];
         }
+        if (/(^|\.)description$/.test(key)) {
+          // a DESCRIPTION may cite a spec as a stable doc reference (oopPO RED-5 ruling, plan d729ecd I4): every path-like
+          // token must be `spec/<name>.md` AND resolve — a renamed spec REDs; any source/component path stays RED
+          const paths = (value.match(/[\w.@-]*\/[\w./@-]*/g) ?? []).map((p) => p.replace(/[.,;:]+$/, ''));
+          if (paths.length > 0 && paths.every((p) => /^spec\/[\w.-]+\.md$/.test(p) && existsSync(p))) {
+            this.allowed.push(`${u.owner}.${key} = ${paths.join(', ')} [spec ref]`);
+            return [];
+          }
+        }
         if (/(^|\.)methods\[\d+\]\.body\[\d+\]$/.test(key)) {
           this.allowed.push(`${u.owner}.${key} [method body]`); // CODE, not a stored value (spec allowance, counted)
           return [];
@@ -159,6 +168,7 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     for (const field of scan.npmManifest) expect(allowedFields, field).toContain(field);
     expect(scan.allowed.filter((x) => x.endsWith('[npm manifest]'))).toHaveLength(scan.npmManifest.length);
     expect(scan.allowed.filter((x) => x.endsWith('[url]')).length).toBeGreaterThan(0);
+    expect(scan.allowed.filter((x) => x.endsWith('[spec ref]')).length).toBeGreaterThan(0); // the RED-5 allowance is exercised by the real catalog
     // CHECKED / ALLOWED / TOTAL — asserted, since passing-test console output is hidden here
     expect(scan.checked).toBeGreaterThan(0);
     expect(scan.total).toBe(scan.checked + scan.allowed.length);
@@ -205,6 +215,23 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
 });
 
 describe('UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29)', () => {
+  it('[spec ref] is NARROW and failable: a description citing a spec that RESOLVES is allowed; a missing spec, a source path, a mixed one, or a spec path in a non-description field is RED', () => {
+    const scan = new StoredPathValues().init([
+      { owner: 'A', json: { description: 'typed graph (spec/ior.md): the string at the boundary' } },
+      { owner: 'B', json: { description: 'see spec/nowhere.md rule 1' } },
+      { owner: 'C', json: { description: 'generated into Ior/latest/src/' } },
+      { owner: 'D', json: { description: 'spec/ior.md and src/X.ts' } },
+      { owner: 'E', json: { name: 'spec/ior.md' } },
+    ]);
+    expect(scan.violations()).toEqual([
+      'B.description = see spec/nowhere.md rule 1',
+      'C.description = generated into Ior/latest/src/',
+      'D.description = spec/ior.md and src/X.ts',
+      'E.name = spec/ior.md',
+    ]);
+    expect(scan.allowed).toEqual(['A.description = spec/ior.md [spec ref]']);
+  });
+
   it('a path in an npm field NOT on the named list is RED; the same value on a listed field is ALLOWED and counted', () => {
     const scan = new StoredPathValues().init([
       { owner: 'NpmPackage.of()', json: { main: 'dist/X.js', bin: 'dist/cli.js' } },

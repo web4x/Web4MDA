@@ -1,0 +1,13 @@
+@startuml
+' DefinitionSource — M1 class 6d5f0808-6758-443b-8a82-c4909c6c561e
+class DefinitionSource {
+  +constructor()
+  +definition(c: ClassModel, prefix: string): string
+  +literal(m: ItemModel, indent: string): string
+  +modelTypes(m: ItemModel): string[]
+  -isShown(m: ItemModel, key: string, value: unknown): boolean
+  -isWritten(value: unknown): boolean
+  -literalOf(key: string, value: unknown, indent: string): string
+  -quoted(text: string): string
+}
+@enduml

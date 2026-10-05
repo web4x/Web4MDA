@@ -13,7 +13,7 @@ export class ScenarioIndexModelDefinition {
     return new ClassModel().init({
       uuid: '2041fddd-14a3-42c9-a38a-f296cdf22d52',
       name: 'ScenarioIndexModel',
-      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+      description: 'The model generates the `ScenarioIndexModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
       namespace: '',

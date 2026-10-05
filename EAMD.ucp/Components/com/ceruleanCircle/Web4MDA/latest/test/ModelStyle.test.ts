@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Defaults } from '../src/ts/EAM/layer2/Defaults.js';
 import { FileModel } from '../src/ts/EAM/layer3/FileModel.js';
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { ItemModel } from '../src/ts/EAM/layer3/ItemModel.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2TypescriptClass } from '../../MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
@@ -98,7 +99,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     for (const f of scanned) expect(rule.blobs(readFileSync(f, 'utf8')), f).toEqual([]);
     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })")).toHaveLength(1);
     const catalog = [new Source().init().of('M1Catalog'), ...new Source().init().definitions].map((f) => readFileSync(f, 'utf8')).join('\n'); // spec 12 rule 4: M1Catalog + the model sources
-    const order = ['uuid', 'name', 'level', 'language', 'namespace', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
+    const order = Object.keys(new ClassModel()); // DERIVED from the model class's declaration order (oopPO, I4), never a hand list
     for (const entry of catalog.matchAll(/return new ClassModel\(\)\.init\(\{\n((?:      \w+: .*\n|(?:      \S.*\n))*?)    \}\);/g)) {
       const keys = [...(entry[1] ?? '').matchAll(/^      (\w+): /gm)].map((m) => m[1] ?? '');
       expect(keys.slice(0, 2)).toEqual(['uuid', 'name']);
@@ -150,7 +151,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
 });
 
 describe('spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation', () => {
-  const order = ['uuid', 'name', 'level', 'language', 'namespace', 'isAbstract', 'isInterface', 'isEntry', 'typeParameters', 'typeArguments', 'superclass', 'interfaces', 'imports', 'attributes', 'methods', 'relationships', 'typeAliases'];
+  const order = Object.keys(new ClassModel()); // DERIVED from the model class's declaration order (oopPO, I4), never a hand list
   const keysOf = (literal: string): string[] => [...literal.matchAll(/^ *(\w+): /gm)].map((m) => m[1] ?? '');
   const uuidNameFirst = (keys: string[]): boolean => keys[0] === 'uuid' && keys[1] === 'name';
   const declaredOrder = (keys: string[]): boolean => [...keys].sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(',') === keys.join(',');

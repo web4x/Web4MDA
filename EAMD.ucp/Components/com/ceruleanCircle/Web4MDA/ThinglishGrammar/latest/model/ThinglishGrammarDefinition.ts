@@ -15,7 +15,7 @@ export class ThinglishGrammarDefinition {
     return new ClassModel().init({
       uuid: 'f1818ced-0a11-4688-926d-34dd6456dd91',
       name: 'ThinglishGrammar',
-      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
+      description: 'The model generates the `ThinglishGrammar` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.',
       level: 'M1',
       language: '',
       namespace: '',

@@ -15,7 +15,7 @@ export class SpecIterationDefinition {
     return new ClassModel().init({
       uuid: '20ce8fa0-69e4-4239-8e50-4a0ecb09ebca',
       name: 'SpecIteration',
-      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+      description: 'The model generates the `SpecIteration` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
       namespace: '',

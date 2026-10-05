@@ -15,7 +15,7 @@ export class ScenarioIndexDefinition {
     return new ClassModel().init({
       uuid: '55a59e52-a105-444d-b9f9-7e1e9a3ba547',
       name: 'ScenarioIndex',
-      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+      description: 'The model generates the `ScenarioIndex` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
       namespace: '',

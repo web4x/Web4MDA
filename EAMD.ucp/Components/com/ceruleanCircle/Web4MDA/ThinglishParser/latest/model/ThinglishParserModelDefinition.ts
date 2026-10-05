@@ -13,7 +13,7 @@ export class ThinglishParserModelDefinition {
     return new ClassModel().init({
       uuid: '19851cd0-f798-40dc-a279-d6b07f791920',
       name: 'ThinglishParserModel',
-      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
+      description: 'The model generates the `ThinglishParserModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.',
       level: 'M1',
       language: '',
       namespace: '',

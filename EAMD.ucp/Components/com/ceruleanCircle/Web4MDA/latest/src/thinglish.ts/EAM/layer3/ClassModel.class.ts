@@ -42,24 +42,4 @@ export class ClassModel extends ItemModel {
     if (args === undefined) return target;
     return `${target}<${args.join(', ')}>`;
   }
-
-  toDefinition(prefix: string): string {
-    const types = this.modelTypes().filter((t) => t !== 'ClassModel').sort();
-    return [
-      ...['ClassModel', ...types].map((t) => `import { ${t} } from '${prefix}${t}.js';`),
-      '',
-      '/**',
-      ` * The model source of \`${this.name}\` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's \`model/\`.`,
-      " * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).",
-      ' */',
-      `export class ${this.name}Definition {`,
-      '  constructor() {}',
-      '',
-      '  get model(): ClassModel {',
-      `    return ${this.toLiteral('    ')};`,
-      '  }',
-      '}',
-      '',
-    ].join('\n');
-  }
 }

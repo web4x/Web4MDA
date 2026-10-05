@@ -32,7 +32,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   });
 
   it('ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 8 interfaces (Process, the layer-4 marker, spec 12 inc 3)', () => {
-    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'Interface', 'Mof']); // UcpUnit is no longer a root: it extends File
+    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'DefinitionSource', 'Interface', 'Mof']); // UcpUnit is no longer a root: it extends File; DefinitionSource (I4) is a root utility like Defaults
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual([]);
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.superclass).toBe('File');
