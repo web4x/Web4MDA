@@ -51,12 +51,12 @@ Relationships are UNITS (`RelationshipModel`, each with its uuid), never strings
 | Kind | Meaning | Multiplicity | Navigation |
 |---|---|---|---|
 | `containedBy` (role-less) | this class is a UNIT of another component (lives in its folder) | 0..1 | one way |
-| **`packagedIn`** | this COMPONENT is a sub-component of another, which is therefore a Package (Tron, [ucp.md](ucp.md) P) | **exactly one placement fact per component**, 0..1 target | one way; the namespace is DERIVED from it |
+| ~~**`packagedIn`**~~ | ~~this COMPONENT is a sub-component of another, which is therefore a Package~~ **REMOVED 2026-10-05 (Tron: DRY with `namespace`) — location is NOT a relationship: it is the ClassModel's relative `namespace` attribute ([thinglish.md](thinglish.md) rule 13)** | — | — |
 | **`dependency`** | what this class depends on — a Thinglish collection | 0..n | **BIDIRECTIONAL** (Tron: *"it should be bidirectional navigatable and therefore it needs to be modeled as a bidirectional relationship in the MDA M3, M2 tree"*) |
 
 - **One fact, two navigations.** A `dependency` is stored ONCE (on the depending class); its opposite end — the class's **dependants** — is DERIVED, never stored twice. At M3 `M3Relationship.opposite` derives the opposite end; at M2 `M2AbstractDependency extends M2AbstractCollection` (a dependency IS a collection) and answers its dependants.
 - **Facts are location-free.** A `dependency` names CLASSES, never paths: so a `move()` rewrites no dependant, and generate re-derives every import specifier from the layout (eamd-ucp rule 8).
-- **`packagedIn` has a deterministic identity.** A component has ONE placement, so the fact's uuid is name-derived from the component's own uuid + `packagedIn` by ONE catalogued class that owns deterministic identity — never random (two equal moves must be byte-identical), never derived from the target (a move changes the target, not the identity).
+- ~~**`packagedIn` has a deterministic identity.** A component has ONE placement, so the fact's uuid is name-derived from the component's own uuid + `packagedIn` by ONE catalogued class that owns deterministic identity — never random (two equal moves must be byte-identical), never derived from the target (a move changes the target, not the identity).~~ **SUPERSEDED (Tron, DRY): location has no relationship and no placement uuid — it is `ClassModel.namespace`, relative to the package, never empty; `move()` changes that one value. `NameUuid` stays only as the owner of deterministic member uuids (OOSH).**
 
 ## Gates (all failable, in each component's `latest/test/` beside its `latest/src/`)
 
