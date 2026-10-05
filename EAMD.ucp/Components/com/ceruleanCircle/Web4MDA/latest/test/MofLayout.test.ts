@@ -18,10 +18,10 @@ class MofComponents {
     this.catalog = catalog;
     return this;
   }
-  /** The MOF components the layout places — catalogued (namespace MOF.*) plus the ONE placed unit (M1Catalog). */
+  /** The MOF components the layout places — catalogued (relative namespace MOF.*) plus the ONE placed unit (M1Catalog). */
   models(layout: M1Layout): ClassModel[] {
     const all = [...this.catalog.classes(), this.catalog.placedModel()];
-    return all.filter((c) => c.namespace.startsWith('MOF.') && layout.ownerOf(c) === c.name);
+    return all.filter((c) => new RelativeNamespace().init(c.namespace).isMof && layout.ownerOf(c) === c.name);
   }
   /** The component's Version folder (`<Component>/latest`), read from the layout's own tree. */
   version(layout: M1Layout, name: string): Version {
@@ -30,6 +30,26 @@ class MofComponents {
     const version = crumbs[at + 1];
     if (!(version instanceof Version)) throw new Error(`${name}: no Version folder below its component`);
     return version;
+  }
+}
+
+/** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at the package segment, never empty — read by RULE. */
+const ROOT = 'Web4MDA';
+class RelativeNamespace {
+  private segments: string[] = [];
+  constructor() {}
+  init(namespace: string): this {
+    const s = namespace.split('.');
+    if (namespace === '' || s[0] !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
+    this.segments = s.slice(1);
+    return this;
+  }
+  /** 'MOF.M2' for 'Web4MDA.MOF.M2'; '' for the package root itself. */
+  get relative(): string {
+    return this.segments.join('.');
+  }
+  get isMof(): boolean {
+    return this.segments[0] === 'MOF';
   }
 }
 
@@ -42,10 +62,10 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     const models = mof.models(layout);
     expect(models.length).toBeGreaterThan(20); // derived; guards only a vacuous pass
     for (const c of models) {
-      const segments = c.namespace.split('.'); // e.g. MOF.M2 → MOF/M2
+      const segments = new RelativeNamespace().init(c.namespace).relative.split('.'); // e.g. Web4MDA.MOF.M2 → MOF/M2
       const path = layout.classFolder(c.name, 'ts').path;
       expect(path, c.name).toContain(`/com/ceruleanCircle/Web4MDA/${segments.join('/')}/${c.name}/latest/src/ts/EAM/`);
-      expect(mof.version(layout, c.name).namespace, c.name).toBe(`com.ceruleanCircle.Web4MDA.${c.namespace}.${c.name}.latest`);
+      expect(mof.version(layout, c.name).namespace, c.name).toBe(`com.ceruleanCircle.Web4MDA.${new RelativeNamespace().init(c.namespace).relative}.${c.name}.latest`);
     }
     expect(mof.version(layout, 'M2AbstractClass').namespace).toBe('com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest'); // the spec's own example, verbatim
   });
@@ -54,23 +74,23 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     expect(existsSync('gen')).toBe(false);
     const pkg = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the Package: its Version `latest` and, BESIDE it, MOF/ (rule 4)
     const models = mof.models(layout);
-    const levels = [...new Set(models.map((c) => c.namespace))].sort();
+    const levels = [...new Set(models.map((c) => new RelativeNamespace().init(c.namespace).relative))].sort();
     expect(levels).toEqual(['MOF.M1', 'MOF.M2', 'MOF.M3']);
     expect(readdirSync(`${pkg}/MOF`).sort()).toEqual(levels.map((l) => l.split('.')[1]));
     expect(existsSync(`${pkg}/latest/MOF`)).toBe(false); // never INSIDE the Version (the pre-b8269f9 placement)
     for (const level of levels) {
       const onDisk = readdirSync(`${pkg}/${level.replace('.', '/')}`).sort();
-      expect(onDisk, level).toEqual(models.filter((c) => c.namespace === level).map((c) => c.name).sort()); // the placed M1Catalog is a real component folder too
+      expect(onDisk, level).toEqual(models.filter((c) => new RelativeNamespace().init(c.namespace).relative === level).map((c) => c.name).sort()); // the placed M1Catalog is a real component folder too
     }
     expect(existsSync(`${pkg}/latest/src/ts/EAM/layer2/M2AbstractClass.ts`)).toBe(false); // not hoisted to the package
   });
 
-  it('rule 5 is failable: the NAMESPACE in the model moves the folder — a seeded MOF.M9 relocates the component, the src path does not', () => {
+  it('rule 5 is failable: the NAMESPACE in the model moves the folder — a seeded Web4MDA.MOF.M9 relocates the component, the src path does not', () => {
     const seeded = new M1Catalog().init();
     const entries = seeded.classes();
     const original = entries.find((c) => c.name === 'M2AbstractClass');
     if (original === undefined) throw new Error('fixture: no M2AbstractClass entry');
-    const moved = new ClassModel().init({ ...original.toJSON(), namespace: 'MOF.M9' }); // the seed: the MODEL field only
+    const moved = new ClassModel().init({ ...original.toJSON(), namespace: `${ROOT}.MOF.M9` }); // the seed: the MODEL field only (rooted, I4c)
     const shadow = Object.create(seeded) as M1Catalog;
     shadow.classes = (): ClassModel[] => entries.map((c) => (c === original ? moved : c));
     const relaid = shadow.homeLayout();
@@ -81,8 +101,8 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     expect(relaid.classFolder('M2AbstractClass', 'ts').path).not.toContain('/Web4MDA/MOF/M2/M2AbstractClass/latest/');
   });
 
-  it('rule 5 — the namespace is a MODEL field: an empty namespace places the class in the package, never under MOF', () => {
-    const plain = catalog.classes().find((c) => c.namespace === '' && layout.ownerOf(c) === c.name);
+  it('rule 5 — the namespace is a MODEL field: a namespace that IS the package root places the class in the package, never under MOF (I4c: never empty, so the root replaces the old empty form)', () => {
+    const plain = catalog.classes().find((c) => c.namespace === ROOT && layout.ownerOf(c) === c.name);
     if (plain === undefined) throw new Error('fixture: no top-level component');
     expect(layout.classFolder(plain.name, 'ts').path).not.toContain('/MOF/');
   });

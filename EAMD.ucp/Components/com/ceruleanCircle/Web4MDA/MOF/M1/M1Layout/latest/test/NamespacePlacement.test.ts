@@ -6,6 +6,7 @@ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.j
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2ThingClass } from '../../../../M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.js';
 import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
+import { ThinglishGrammar } from '../../../../../ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.js';
 
 /** A catalog whose classes carry IN-MEMORY namespaces (the I3 seed, I4c form) — the real model sources are never edited. */
 class Seeded extends M1Catalog {
@@ -84,6 +85,7 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
     expect(() => M1Layout.pathsOnly(broken(''))).toThrow(/RELATIVE to the package, rooted at 'Web4MDA', never empty/);
     expect(() => M1Layout.pathsOnly(broken('com.ceruleanCircle.Web4MDA'))).toThrow(/RELATIVE to the package/); // no system prefix
     expect(() => M1Layout.pathsOnly(broken('Web4MDA.MOF.Ior'))).toThrow(/component Ior is in 'Web4MDA', not 'Web4MDA.MOF'/); // a component segment must BE that component's place
+    expect(() => M1Layout.pathsOnly(broken('Ior'))).toThrow(/RELATIVE to the package, rooted at 'Web4MDA', never empty/); // oopTester I4c gate: the OLD relative form (no root) is the likeliest regression — a named error
     expect(() => M1Layout.pathsOnly(broken('Web4MDA'))).not.toThrow(); // GREEN: the plain root
   });
 
@@ -139,5 +141,108 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
       const valid = new Seeded().init().pack(IOR_SET);
       expect(() => valid.preflight(M1Layout.pathsOnly(valid, base))).not.toThrow(); // GREEN direction: a valid seed renders
     }, 120000);
+  });
+});
+
+describe('I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE from the MODEL; NameUuid lives with its ONLY user', () => {
+  /** The quoted values of a modelled string-union type: "'a' | 'b' | ''" -> ['a', 'b', '']. */
+  const unionOf = (type: string): string[] => [...type.matchAll(/'([^']*)'/g)].map((m) => m[1] ?? '');
+  /** A catalog whose class `user` additionally IMPORTS NameUuid (copied from M2OoshClass's own import) — a SECOND user, seeded in the MODEL. */
+  const withSecondUser = (user: string): M1Catalog =>
+    new (class extends M1Catalog {
+      override classes(): ClassModel[] {
+        const fresh = super.classes();
+        const own = fresh.find((k) => k.name === 'M2OoshClass')?.imports.find((i) => i.declaredBy === 'NameUuid');
+        const target = fresh.find((k) => k.name === user);
+        if (own === undefined || target === undefined) throw new Error('fixture: no NameUuid import on M2OoshClass, or no ' + user);
+        target.imports = [...target.imports, own];
+        return fresh;
+      }
+    })().init();
+
+  it('packagedIn is not a relationship kind, not a grammar keyword, and no class carries it — read from the MODEL, never a source grep', () => {
+    const catalog = new M1Catalog().init();
+    const kind = catalog.classNamed('RelationshipModel').attributes.find((a) => a.name === 'kind');
+    const kinds = unionOf(kind?.type ?? '');
+    expect(kinds, 'non-vacuous: the modelled kinds are read').toEqual(expect.arrayContaining(['contains', 'containedBy', 'dependency']));
+    expect(kinds).not.toContain('packagedIn');
+    // the grammar MODEL: ThinglishGrammarModel's `ebnf` attribute as the catalog LOADED it from its Definition (the runtime reads a GENERATED copy —
+    // reading only that would miss a Definition edit; it is kept below as a second witness)
+    const ebnf = catalog.classNamed('ThinglishGrammarModel').attributes.find((a) => a.name === 'ebnf')?.initializer ?? '';
+    const modelTokens = [...ebnf.matchAll(/"([A-Za-z]+)"/g)].map((m) => m[1] ?? '');
+    expect(modelTokens, 'non-vacuous: the grammar MODEL is read').toEqual(expect.arrayContaining(['namespace', 'dependency', 'containedBy']));
+    expect(modelTokens).not.toContain('packagedIn');
+    const keywords = new ThinglishGrammar().init().keywords;
+    expect(keywords.length, 'non-vacuous: the generated grammar is read').toBeGreaterThan(5);
+    expect(keywords).not.toContain('packagedIn');
+    const relationships = [...catalog.classes(), catalog.placedModel()].flatMap((c) => c.relationships.map((r) => `${c.name}.${r.name}:${r.kind}`));
+    expect(relationships.length, 'non-vacuous: relationships exist').toBeGreaterThan(10);
+    expect(relationships.filter((r) => /packagedIn/.test(r))).toEqual([]);
+  });
+
+  it('NameUuid: M2OoshClass is its ONLY user, so it is held by M2OoshClass (rule 6); a seeded SECOND user must NOT relocate it there', () => {
+    const catalog = new M1Catalog().init();
+    expect(catalog.dependants('NameUuid')).toEqual(['M2OoshClass']);
+    const nameUuid = catalog.classNamed('NameUuid');
+    expect(M1Layout.pathsOnly(catalog).ownerOf(nameUuid)).toBe('M2OoshClass');
+    const seeded = withSecondUser('Link');
+    expect(seeded.dependants('NameUuid').sort(), 'seed took').toEqual(['Link', 'M2OoshClass']);
+    expect(M1Layout.pathsOnly(seeded).ownerOf(seeded.classNamed('NameUuid')), 'shared -> the smallest enclosing Package, never one user').toBe('Web4MDA');
+  });
+});
+
+describe('I4b F2 gate (oopTester, eamd-ucp rule 6): a SHARED unit lives in the SMALLEST Package enclosing every user; the exempt placed unit owns none', () => {
+  /** The component folder of an owner ('' = the Package itself, which encloses everything). */
+  const folderOf = (layout: M1Layout, owner: string): string => (owner === 'Web4MDA' ? '' : `${layout.classFolder(owner, 'ts').path.split(`/${owner}/latest/`)[0]}/${owner}/`);
+
+  it('every unit whose owner does NOT enclose all its users carries an EXPLICIT earlier rule-6 fact (role-less containedBy, or an interface with ONE realiser)', () => {
+    const catalog = new M1Catalog().init();
+    const layout = M1Layout.pathsOnly(catalog);
+    const all = [...catalog.classes(), catalog.placedModel()];
+    const byName = new Map(all.map((c) => [c.name, c]));
+    let shared = 0;
+    const unexplained: string[] = [];
+    for (const c of all) {
+      const owner = layout.ownerOf(c);
+      if (owner === c.name) continue;
+      const userOwners = [...new Set(catalog.dependants(c.name).map((u) => { const m = byName.get(u); if (m === undefined) throw new Error(`fixture: unknown user ${u}`); return layout.ownerOf(m); }))];
+      if (userOwners.length > 1) shared += 1;
+      const of = folderOf(layout, owner);
+      const outside = userOwners.filter((u) => of !== '' && u !== owner && (u === 'Web4MDA' || !folderOf(layout, u).startsWith(of)));
+      if (outside.length === 0) continue;
+      const containedBy = c.relationships.some((r) => r.kind === 'containedBy' && r.name === '');
+      const realisers = all.filter((k) => k.interfaces.map((i) => i.replace(/<.*>$/, '')).includes(c.name)).map((k) => k.name);
+      const oneRealiser = c.isInterface && realisers.length === 1 && realisers[0] === owner;
+      if (!containedBy && !oneRealiser) unexplained.push(`${c.name} in ${owner}, used from ${outside.join(',')}`);
+    }
+    expect(shared, 'non-vacuous: shared units exist').toBeGreaterThan(10);
+    expect(unexplained, 'a shared unit sits in ONE user component without an explicit fact').toEqual([]);
+  });
+
+  it('the exempt placed unit (M1Catalog) owns NO unit — and a unit used ONLY by M1Catalog stays in the Package (seeded in the MODEL)', () => {
+    const catalog = new M1Catalog().init();
+    const layout = M1Layout.pathsOnly(catalog);
+    expect([...catalog.classes()].filter((c) => c.name !== 'M1Catalog' && layout.ownerOf(c) === 'M1Catalog').map((c) => c.name)).toEqual([]);
+    const seeded = new (class extends M1Catalog {
+      /** M2OoshClass's NameUuid import — the seed moves THIS fact to the placed unit. */
+      private nameUuidImport(): ClassModel['imports'][number] {
+        const own = super.classes().find((k) => k.name === 'M2OoshClass')?.imports.find((i) => i.declaredBy === 'NameUuid');
+        if (own === undefined) throw new Error('fixture: M2OoshClass imports no NameUuid');
+        return own;
+      }
+      override classes(): ClassModel[] {
+        const fresh = super.classes();
+        const ooshClass = fresh.find((k) => k.name === 'M2OoshClass');
+        if (ooshClass !== undefined) ooshClass.imports = ooshClass.imports.filter((i) => i.declaredBy !== 'NameUuid');
+        return fresh;
+      }
+      override placedModel(): ClassModel {
+        const placed = super.placedModel(); // the placed unit is NOT in classes(): its model is answered here, fresh per call
+        placed.imports = [...placed.imports, this.nameUuidImport()];
+        return placed;
+      }
+    })().init();
+    expect(seeded.dependants('NameUuid'), 'seed took: M1Catalog is the ONLY user').toEqual(['M1Catalog']);
+    expect(M1Layout.pathsOnly(seeded).ownerOf(seeded.classNamed('NameUuid'))).toBe('Web4MDA');
   });
 });

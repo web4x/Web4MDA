@@ -100,7 +100,7 @@ class LayoutOracle {
   files(n: string, isInterface: boolean): string[] {
     const base = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the repository's component tree (spec 12 rule 6 (a)); a component sits BESIDE the Package's Version (rule 4)
     const owner = this.owner(n);
-    const ns = (this.declared.get(owner)?.namespace ?? '').split('.').filter((x) => x !== '').map((x) => `${x}/`).join('');
+    const ns = new RelativeNamespace().init(this.declared.get(owner)?.namespace ?? '').below.map((x) => `${x}/`).join('');
     const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
     return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`), ...thing(n, isInterface).map((f) => at('thinglish', f))];
@@ -137,6 +137,23 @@ class Imports {
       if (!existsSync(target) && !existsSync(tsTwin)) out.push(`${file}: ${spec}`);
     }
     return out;
+  }
+}
+
+/** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at 'Web4MDA', never empty. The independent oracle
+ *  derives folder segments BELOW the Package from it by this rule (the root segment IS the Package, never a child of it). */
+class RelativeNamespace {
+  private segments: string[] = [];
+  constructor() {}
+  init(namespace: string): this {
+    const s = namespace.split('.');
+    if (namespace === '' || s[0] !== 'Web4MDA') throw new Error(`oracle: namespace '${namespace}' is not rooted at 'Web4MDA' (I4c)`);
+    this.segments = s.slice(1);
+    return this;
+  }
+  /** The folder segments below the Package: ['MOF', 'M3'] for 'Web4MDA.MOF.M3'; [] for the package root itself. */
+  get below(): string[] {
+    return this.segments;
   }
 }
 
@@ -200,9 +217,9 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(owners.size).toBeGreaterThan(0);
     for (const owner of owners) {
       const namespace = classes.find((c) => c.name === owner)?.namespace ?? '';
-      // BESIDE the Version (rule 4): a component hangs on the Package itself, under its Namespace (MOF.M3 → Web4MDA/MOF/M3)
+      // BESIDE the Version (rule 4): a component hangs on the Package itself, under its Namespace (Web4MDA.MOF.M3 → Web4MDA/MOF/M3)
       let parent = layout.packageFolder().parent;
-      for (const segment of namespace.split('.').filter((x) => x !== '')) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
+      for (const segment of new RelativeNamespace().init(namespace).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
       expect(parent, owner).toBeInstanceOf(UcpComponent);
       const folder = parent instanceof UcpComponent ? parent.children.find((f) => f instanceof UcpComponent && f.name === owner) : undefined;
       expect(folder?.constructor.name, owner).toBe(owner);

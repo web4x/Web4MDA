@@ -24,6 +24,32 @@ import { Source } from './Source.js';
  */
 const PKG = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
 const DOT = 'com.ceruleanCircle.Web4MDA';
+/** The package root segment every I4c namespace is rooted at (Tron, I4c: relative to the package, rooted, never empty). */
+const ROOT = DOT.split('.').pop() ?? '';
+
+/** I4c (Tron, DRY): `ClassModel.namespace` is the ONE location fact — RELATIVE to the package, rooted at ROOT, never empty.
+ *  The oracle reads it by that RULE (never by asking the producer); an unrooted or empty namespace throws, so no arm can misderive silently. */
+class RelativeNamespace {
+  private segments: string[] = [];
+  constructor() {}
+  init(namespace: string): this {
+    const s = namespace.split('.');
+    if (namespace === '' || s[0] !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
+    this.segments = s.slice(1);
+    return this;
+  }
+  /** The path below the package root: 'MOF.M1' for 'Web4MDA.MOF.M1'. */
+  get relative(): string {
+    return this.segments.join('.');
+  }
+  /** The MOF level: 'M1' for 'Web4MDA.MOF.M1'; '' when not under MOF. */
+  get mx(): string {
+    return this.segments[0] === 'MOF' ? (this.segments[1] ?? '') : '';
+  }
+  get isMof(): boolean {
+    return this.segments[0] === 'MOF';
+  }
+}
 /**
  * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load).
  * ONE child: re-measured 2026-09-30 as the suite grew — 449..801 ms typical over 5 full runs on 9850d5a, but a tail of
@@ -45,13 +71,13 @@ class ExpectedComponent {
     return this.model.name;
   }
   get mx(): string {
-    return this.model.namespace.split('.')[1] ?? '';
+    return new RelativeNamespace().init(this.model.namespace).mx;
   }
   get folder(): string {
     return `MOF/${this.mx}/${this.name}`;
   }
   get dotted(): string {
-    return `${DOT}.${this.model.namespace}.${this.name}.latest`;
+    return `${DOT}.${new RelativeNamespace().init(this.model.namespace).relative}.${this.name}.latest`;
   }
 }
 
@@ -60,7 +86,7 @@ class ExpectedSet {
   private models: ClassModel[] = [];
   constructor() {}
   init(catalog: M1Catalog = new M1Catalog().init()): this {
-    this.models = [...catalog.classes().filter((c) => c.namespace.startsWith('MOF.')), catalog.placedModel()];
+    this.models = [...catalog.classes().filter((c) => new RelativeNamespace().init(c.namespace).isMof), catalog.placedModel()];
     return this;
   }
   get all(): ClassModel[] {
@@ -472,7 +498,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     const abstracts = expected.packageUnits.map((m) => m.name);
     expect(lineage.witnessCount, 'the render really ran and witnessed metaclasses').toBeGreaterThan(5);
     const bad = expected.all
-      .map((m) => ({ name: m.name, model: m.namespace.split('.')[1] ?? '', runtime: lineage.lineageOf(m.name, abstracts) }))
+      .map((m) => ({ name: m.name, model: new RelativeNamespace().init(m.namespace).mx, runtime: lineage.lineageOf(m.name, abstracts) }))
       .filter((r) => r.model !== r.runtime);
     expect(bad).toEqual([]);
   });
@@ -480,13 +506,13 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   it('is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction', async () => {
     const lineage = await new RuntimeLineage().init(expected);
     const abstracts = expected.packageUnits.map((m) => m.name);
-    const flips: Array<[string, string]> = [['M2AbstractClass', 'MOF.M1'], ['M1Graph', 'MOF.M2'], ['M3Class', 'MOF.M2'], ['M2ES2020Attribute', 'MOF.M3']];
+    const flips: Array<[string, string]> = [['M2AbstractClass', `${ROOT}.MOF.M1`], ['M1Graph', `${ROOT}.MOF.M2`], ['M3Class', `${ROOT}.MOF.M2`], ['M2ES2020Attribute', `${ROOT}.MOF.M3`]];
     for (const [name, wrong] of flips) {
       const seeded = new ExpectedSet().init();
       const m = seeded.all.find((x) => x.name === name);
       expect(m, name).toBeDefined();
       if (m !== undefined) m.namespace = wrong;
-      const bad = seeded.all.filter((x) => (x.namespace.split('.')[1] ?? '') !== lineage.lineageOf(x.name, abstracts)).map((x) => x.name);
+      const bad = seeded.all.filter((x) => new RelativeNamespace().init(x.namespace).mx !== lineage.lineageOf(x.name, abstracts)).map((x) => x.name);
       expect(bad, `${name} as ${wrong}`).toEqual([name]);
     }
   });
@@ -601,7 +627,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   }, TWO_CHILDREN_MS);
 
   it('G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model', () => {
-    const r = new PlacementRun().init().run({ renamespace: ['M1Graph', 'MOF.M2'] });
+    const r = new PlacementRun().init().run({ renamespace: ['M1Graph', `${ROOT}.MOF.M2`] });
     expect(r.error).toBe('');
     expect(r.sourceReads).toEqual([]);
     const g = r.placed.find((p) => p.name === 'M1Graph');

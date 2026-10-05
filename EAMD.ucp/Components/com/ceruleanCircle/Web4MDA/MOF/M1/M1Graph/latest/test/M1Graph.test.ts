@@ -39,6 +39,26 @@ class DefinitionRoots {
   }
 }
 
+/** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at 'Web4MDA', never empty. The oracle derives the MOF
+ *  level from it by this RULE — never by matching a literal full namespace string, which silently empties on a form change. */
+class MofLevel {
+  private segments: string[] = [];
+  constructor() {}
+  init(namespace: string): this {
+    const s = namespace.split('.');
+    if (namespace === '' || s[0] !== 'Web4MDA') throw new Error(`oracle: namespace '${namespace}' is not rooted at 'Web4MDA' (I4c)`);
+    this.segments = s.slice(1);
+    return this;
+  }
+  /** 'M2' for 'Web4MDA.MOF.M2'; '' when the class is not under MOF. */
+  get mx(): string {
+    return this.segments[0] === 'MOF' ? (this.segments[1] ?? '') : '';
+  }
+  get isMof(): boolean {
+    return this.segments[0] === 'MOF';
+  }
+}
+
 describe('M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan)', () => {
   const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
   const catalog = new M1Catalog().init();
@@ -242,13 +262,13 @@ class InstanceOfOracle {
   mismatches(catalog: M1Catalog): string[] {
     return catalog
       .classes()
-      .filter((c) => c.namespace === 'MOF.M2')
+      .filter((c) => new MofLevel().init(c.namespace).mx === 'M2')
       .filter((c) => JSON.stringify(c.relationships.filter((r) => r.kind === 'instanceOf').map((r) => r.target)) !== JSON.stringify([this.m3Of(c.name)]))
       .map((c) => c.name);
   }
   m3Of(m2: string): string {
     const model = this.bound(m2, 'UcpComponent');
-    const matches = this.classes.filter((c) => c.namespace === 'MOF.M3' && this.bound(c.name, 'M3Element') === model).map((c) => c.name);
+    const matches = this.classes.filter((c) => new MofLevel().init(c.namespace).mx === 'M3' && this.bound(c.name, 'M3Element') === model).map((c) => c.name);
     if (matches.length !== 1) throw new Error(`oracle: ${m2} binds ${model}, matching M3 elements ${JSON.stringify(matches)}`);
     return matches[0] ?? '';
   }
@@ -295,7 +315,7 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
     const nodes = mof.classes.map((c) => c.name).sort();
     expect(nodes.length).toBeGreaterThan(20);
     expect(nodes, 'vs src/MOF on disk').toEqual(new MofOnDisk().init().names());
-    expect(nodes, 'vs the catalog + placedModel').toEqual([...catalog.classes().filter((c) => c.namespace.startsWith('MOF.')), catalog.placedModel()].map((c) => c.name).sort());
+    expect(nodes, 'vs the catalog + placedModel').toEqual([...catalog.classes().filter((c) => new MofLevel().init(c.namespace).isMof), catalog.placedModel()].map((c) => c.name).sort());
   });
 
   it('the PLACED unit is ONE node marked <<placed>>, drawn from catalog.placedModel() — never from its source (a renamed placed MODEL renames the node)', () => {
@@ -359,7 +379,7 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
 
   it('INC 4b — every M2 class is modelled instanceOf EXACTLY ONE M3 element (spec rule 2): 15 edges, each target agreeing with an INDEPENDENT oracle (the model type both bind)', () => {
     const oracle = new InstanceOfOracle().init(catalog);
-    const m2 = catalog.classes().filter((c) => c.namespace === 'MOF.M2');
+    const m2 = catalog.classes().filter((c) => new MofLevel().init(c.namespace).mx === 'M2');
     expect(m2.length).toBeGreaterThan(10);
     expect(oracle.mismatches(catalog)).toEqual([]);
     const edges = mof.edges.filter((e) => e.kind === 'instanceOf');
