@@ -239,7 +239,6 @@ export class M1Layout extends UcpComponent {
     const container = model === undefined ? '' : this.containerOf(model);
     if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);
     if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;
-    if (this.models.get(name)?.isAbstract === true) return void Version.latest(Namespace.declare(name, this.parentOf(name))); // the ONE irreducible case (abstract M3Element, no instance can exist): folder FROM THE MODEL — carried to Tron by oopPO
     const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
     if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
     const folder = new ctor().init({
@@ -264,7 +263,7 @@ export class M1Layout extends UcpComponent {
   }
 
   isComponent(name) {
-    return name !== this.packageName && (this.models.get(name)?.isAbstract !== true || this.models.get(name)?.level === 'M3') && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
   }
 
   parentOf(name) {

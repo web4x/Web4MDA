@@ -1,6 +1,6 @@
 import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
-import { M3Element } from '../../../../../../M3Element/latest/src/ts/EAM/layer2/M3Element.js';
+import { M3Element } from '../../../../../../latest/src/ts/EAM/layer2/M3Element.js';
 
 /**
  * M3 — the class of relationships between elements: `<source> <kind> <target>`, e.g. a class CONTAINS

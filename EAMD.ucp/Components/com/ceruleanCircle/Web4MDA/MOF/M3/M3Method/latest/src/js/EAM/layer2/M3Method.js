@@ -1,5 +1,5 @@
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
-import { M3Element } from '../../../../../../M3Element/latest/src/js/EAM/layer2/M3Element.js';
+import { M3Element } from '../../../../../../latest/src/js/EAM/layer2/M3Element.js';
 
 export class M3Method extends M3Element {
   constructor() {

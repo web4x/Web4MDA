@@ -1,5 +1,5 @@
-import { Model } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
-import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+import { Model } from '../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+import { UcpComponent } from '../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 
 export abstract class M3Element<M extends Model = Model> extends UcpComponent<M> {
   constructor() {

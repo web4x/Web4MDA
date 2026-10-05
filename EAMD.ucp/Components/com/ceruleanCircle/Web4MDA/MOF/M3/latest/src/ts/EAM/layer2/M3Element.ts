@@ -1,5 +1,5 @@
-import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
-import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Model } from '../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { UcpComponent } from '../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 
 /**
  * M3 — the common shape of every meta-metaclass (M3Class, M3Attribute, …). M3 knows NOTHING of M2 (Tron: "M3 MUST
