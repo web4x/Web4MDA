@@ -535,7 +535,10 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     const seeded = catalog.classes()[0];
     if (seeded !== undefined) expect(Mof.attach('NotALoadedClass', seeded), 'attaching to an unloaded name must REPORT false, never pretend').toBe(false);
     expect(loaded.ctor('Web4MDA')).toBe(Web4MDA);
-  });
+    // Budget 5000ms (oopPO ruling, I4d 2026-10-05) on a MEASURED basis, not a guess: under the FULL suite this case took 2526ms
+    // against the 2500ms default (load-dependent: `new Loaded().init()` loads the whole catalog while 200 files run in parallel);
+    // isolated it passed 5/5 at 787 / 813 / 832 / 787 / 885 ms. INSTRUMENT, not a defect — the assertions are unchanged.
+  }, 5000);
 
   it('the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start();', async () => {
     const loaded = await new Loaded().init();
