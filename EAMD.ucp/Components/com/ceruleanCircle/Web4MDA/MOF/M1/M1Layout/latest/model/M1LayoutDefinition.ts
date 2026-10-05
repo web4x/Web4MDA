@@ -64,11 +64,6 @@ export class M1LayoutDefinition {
           declaredBy: 'M1Catalog',
           isTypeOnly: true,
         }),
-        new ImportModel().init({
-          uuid: '9f47b607-14de-4ad3-8893-46cf2acc2b6f',
-          name: 'M2AbstractDependency',
-          declaredBy: 'M2AbstractDependency',
-        }),
       ],
       attributes: [
         new AttributeModel().init({
@@ -123,8 +118,9 @@ export class M1LayoutDefinition {
         }),
         new AttributeModel().init({
           uuid: '13de7c28-ae55-4024-9189-36b855c89402',
-          name: 'dependency',
-          type: 'M2AbstractDependency | undefined',
+          name: 'users',
+          displayName: 'dependency',
+          type: 'Map<string, string[]> | undefined',
           visibility: 'private',
           initializer: 'undefined',
         }),
@@ -134,6 +130,20 @@ export class M1LayoutDefinition {
           type: 'Set<string>',
           visibility: 'private',
           initializer: 'new Set()',
+        }),
+        new AttributeModel().init({
+          uuid: '884f087d-63c9-4e9f-8969-f022eb0fd274',
+          name: 'decided',
+          type: 'Map<string, string>',
+          visibility: 'private',
+          initializer: 'new Map()',
+        }),
+        new AttributeModel().init({
+          uuid: '5cdbd672-f24d-4baf-85cc-6c559982e471',
+          name: 'cuts',
+          type: 'number',
+          visibility: 'private',
+          initializer: '0',
         }),
         new AttributeModel().init({
           uuid: 'a4301984-a570-4147-add3-f5afd0a3f27c',
@@ -204,7 +214,7 @@ export class M1LayoutDefinition {
             'this.latest = Version.latest(this.pkg);',
             'for (const c of catalog.classes()) this.models.set(c.name, c);',
             'for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));',
-            'this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)',
+            'this.users = catalog.dependencyUsers(); // the I2 dependency facts, opposite end for every class in one pass: who USES a class (rule 6)',
             'for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));',
             'const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))',
             'this.models.set(placed.name, placed);',
@@ -304,6 +314,28 @@ export class M1LayoutDefinition {
           ],
           returnType: 'string',
           body: [
+            'const known = this.decided.get(c.name);',
+            'if (known !== undefined) return known;',
+            'const cuts = this.cuts;',
+            'const owner = this.decideOwner(c);',
+            'if (this.cuts === cuts) this.decided.set(c.name, owner); // a value derived through the cycle guard is NOT final: never cached',
+            'return owner;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '2d53317f-5471-4ebe-b43a-95ea45168996',
+          name: 'decideOwner',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '70e3c8cb-1303-40fb-8b7a-99adc1a536b3',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
             'if (c.name === this.packageName) return this.packageName;',
             "const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');",
             'if (unit !== undefined) return unit.target;',
@@ -316,7 +348,7 @@ export class M1LayoutDefinition {
             'if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];',
             'return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)',
           ],
-          visibility: 'public',
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: 'b53e4983-5d6d-44c7-8fb3-73502a03fa7a',
@@ -331,9 +363,13 @@ export class M1LayoutDefinition {
           ],
           returnType: 'string',
           body: [
-            'if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle',
+            'if (this.users === undefined) return this.packageName; // no facts yet',
+            'if (this.visiting.has(c.name)) {',
+            '  this.cuts += 1; // a dependency cycle: the Package, provisionally',
+            '  return this.packageName;',
+            '}',
             'this.visiting.add(c.name);',
-            'const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));',
+            'const chains = (this.users.get(c.name) ?? []).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));',
             'this.visiting.delete(c.name);',
             'const first = chains[0];',
             'if (first === undefined) return this.packageName; // used by nothing: a unit of the Package',

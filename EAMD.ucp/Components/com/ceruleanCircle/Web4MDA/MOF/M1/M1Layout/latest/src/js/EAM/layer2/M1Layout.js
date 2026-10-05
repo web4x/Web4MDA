@@ -4,7 +4,6 @@ import { Namespace } from '../../../../../../../../Namespace/latest/src/js/EAM/l
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
 import { Version } from '../../../../../../../../Version/latest/src/js/EAM/layer2/Version.js';
 import { Web4MDA } from '../../../../../../../../latest/src/js/EAM/layer2/Web4MDA.js';
-import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/js/EAM/layer2/M2AbstractDependency.js';
 
 export class M1Layout extends UcpComponent {
   static components = new Map();
@@ -14,8 +13,10 @@ export class M1Layout extends UcpComponent {
   models = new Map();
   owners = new Map();
   layers = new Map();
-  dependency = undefined;
+  users = undefined;
   visiting = new Set();
+  decided = new Map();
+  cuts = 0;
   standIn = false;
   constructor() {
     super();
@@ -42,7 +43,7 @@ export class M1Layout extends UcpComponent {
     this.latest = Version.latest(this.pkg);
     for (const c of catalog.classes()) this.models.set(c.name, c);
     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
-    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+    this.users = catalog.dependencyUsers(); // the I2 dependency facts, opposite end for every class in one pass: who USES a class (rule 6)
     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
     this.models.set(placed.name, placed);
@@ -81,6 +82,15 @@ export class M1Layout extends UcpComponent {
   }
 
   ownerOf(c) {
+    const known = this.decided.get(c.name);
+    if (known !== undefined) return known;
+    const cuts = this.cuts;
+    const owner = this.decideOwner(c);
+    if (this.cuts === cuts) this.decided.set(c.name, owner); // a value derived through the cycle guard is NOT final: never cached
+    return owner;
+  }
+
+  decideOwner(c) {
     if (c.name === this.packageName) return this.packageName;
     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
     if (unit !== undefined) return unit.target;
@@ -95,9 +105,13 @@ export class M1Layout extends UcpComponent {
   }
 
   enclosing(c) {
-    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
+    if (this.users === undefined) return this.packageName; // no facts yet
+    if (this.visiting.has(c.name)) {
+      this.cuts += 1; // a dependency cycle: the Package, provisionally
+      return this.packageName;
+    }
     this.visiting.add(c.name);
-    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
+    const chains = (this.users.get(c.name) ?? []).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
     this.visiting.delete(c.name);
     const first = chains[0];
     if (first === undefined) return this.packageName; // used by nothing: a unit of the Package

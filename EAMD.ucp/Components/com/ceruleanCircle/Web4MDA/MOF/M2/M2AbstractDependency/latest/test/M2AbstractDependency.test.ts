@@ -118,4 +118,25 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
     expect([...stored, 'Ghost -> Ior'].sort()).not.toEqual(stored); // a dependant held anywhere but the facts would break the reverse equality
     expect(() => new M2AbstractDependency().init().dependants('A')).toThrow(/over\(catalog\) first/);
   });
+
+  it('dependantsOfAll() is the SAME opposite end as dependants(), for every unit, in one pass (rule 6 layout, I4b F2)', () => {
+    const relationship = new M2AbstractDependency().init().over(catalog);
+    const index = relationship.dependantsOfAll();
+    const units = [...catalog.classes(), catalog.placedModel()];
+    expect(units.length).toBeGreaterThan(0);
+    const mismatched = units.filter((u) => JSON.stringify(index.get(u.name) ?? []) !== JSON.stringify(relationship.dependants(u.name))).map((u) => u.name);
+    expect(mismatched).toEqual([]);
+    expect([...index.keys()].some((k) => (index.get(k) ?? []).length > 1)).toBe(true); // shared classes exist and were indexed
+  });
+
+  it('dependantsOfAll() is failable: a seeded import is SEEN as a new user, exactly like dependants() sees it (seed -> SEEN)', () => {
+    const seed = catalog.classes();
+    const user = seed.find((c) => c.name === 'Version');
+    if (user === undefined) throw new Error('fixture: Version');
+    user.imports.push(new ImportModel().init({ name: 'NameUuid', declaredBy: 'NameUuid' }));
+    const relationship = new M2AbstractDependency().init().over({ classes: () => seed, placedModel: () => catalog.placedModel() } as unknown as M1Catalog);
+    expect(relationship.dependantsOfAll().get('NameUuid')).toContain('Version');
+    expect(relationship.dependants('NameUuid')).toContain('Version');
+  });
+
 });

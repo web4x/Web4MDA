@@ -8,7 +8,6 @@ dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.Version.latest
 dependency com.ceruleanCircle.Web4MDA.Web4MDA.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
-dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractDependency.latest
 
 class M1Layout extends UcpComponent<FileModel> {
   static private attribute components: Map<string, new () => UcpComponent> = new Map()
@@ -18,8 +17,10 @@ class M1Layout extends UcpComponent<FileModel> {
   private attribute models: Map<string, ClassModel> = new Map()
   private attribute owners: Map<string, string> = new Map()
   private attribute layers: Map<string, string> = new Map()
-  private attribute dependency: M2AbstractDependency | undefined = undefined
+  private attribute users: Map<string, string[]> | undefined = undefined
   private attribute visiting: Set<string> = new Set()
+  private attribute decided: Map<string, string> = new Map()
+  private attribute cuts: number = 0
   private attribute standIn = false
 
   property packageName: string get {
@@ -49,7 +50,7 @@ class M1Layout extends UcpComponent<FileModel> {
     this.latest = Version.latest(this.pkg);
     for (const c of catalog.classes()) this.models.set(c.name, c);
     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
-    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+    this.users = catalog.dependencyUsers(); // the I2 dependency facts, opposite end for every class in one pass: who USES a class (rule 6)
     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
     this.models.set(placed.name, placed);
@@ -88,6 +89,15 @@ class M1Layout extends UcpComponent<FileModel> {
   }
 
   ownerOf(c: ClassModel): string {
+    const known = this.decided.get(c.name);
+    if (known !== undefined) return known;
+    const cuts = this.cuts;
+    const owner = this.decideOwner(c);
+    if (this.cuts === cuts) this.decided.set(c.name, owner); // a value derived through the cycle guard is NOT final: never cached
+    return owner;
+  }
+
+  private decideOwner(c: ClassModel): string {
     if (c.name === this.packageName) return this.packageName;
     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
     if (unit !== undefined) return unit.target;
@@ -102,9 +112,13 @@ class M1Layout extends UcpComponent<FileModel> {
   }
 
   private enclosing(c: ClassModel): string {
-    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
+    if (this.users === undefined) return this.packageName; // no facts yet
+    if (this.visiting.has(c.name)) {
+      this.cuts += 1; // a dependency cycle: the Package, provisionally
+      return this.packageName;
+    }
     this.visiting.add(c.name);
-    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
+    const chains = (this.users.get(c.name) ?? []).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
     this.visiting.delete(c.name);
     const first = chains[0];
     if (first === undefined) return this.packageName; // used by nothing: a unit of the Package

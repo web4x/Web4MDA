@@ -33,6 +33,19 @@ export class M2AbstractDependency extends M2AbstractCollection {
     return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name).includes(name)).map((c) => c.name);
   }
 
+  dependantsOfAll(): Map<string, string[]> {
+    const units = this.units();
+    const index = new Map();
+    for (const c of units) {
+      for (const d of this.dependenciesIn(units, c.name)) {
+        const users = index.get(d) ?? [];
+        users.push(c.name);
+        index.set(d, users);
+      }
+    }
+    return index;
+  }
+
   protected override defaults(): Init<RelationshipModel> {
     return {
       ...super.defaults(),

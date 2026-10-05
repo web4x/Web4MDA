@@ -8,6 +8,7 @@ classDiagram
     +dependantsEnd RelationshipModel
     +dependencies(name) string[]
     +dependants(name) string[]
+    +dependantsOfAll() Map<string, string[]>
     #defaults() Init<RelationshipModel>
     -dependenciesIn(units, name) string[]
     -units() ClassModel[]

@@ -8,8 +8,10 @@ classDiagram
     -Map~string, ClassModel~ models
     -Map~string, string~ owners
     -Map~string, string~ layers
-    -M2AbstractDependency | undefined dependency
+    -Map~string, string~~~ | undefined users
     -Set~string~ visiting
+    -Map~string, string~ decided
+    -number cuts
     -standIn
     +constructor()
     +packageName string
@@ -19,6 +21,7 @@ classDiagram
     +load(catalog)$ Promise<void>
     +layerOf(c) string
     +ownerOf(c) string
+    -decideOwner(c) string
     -enclosing(c) string
     -enclosures(owner) string[]
     +containerOf(c) string

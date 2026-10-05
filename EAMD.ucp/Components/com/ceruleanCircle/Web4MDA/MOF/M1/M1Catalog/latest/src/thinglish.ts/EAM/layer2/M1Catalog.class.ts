@@ -569,6 +569,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return new M2AbstractDependency().init().over(this).dependants(name);
   }
 
+  /** Who USES each class — the derived opposite end of the dependency relationship for every class at once (plan d729ecd I2; rule 6). */
+  dependencyUsers(): Map<string, string[]> {
+    return new M2AbstractDependency().init().over(this).dependantsOfAll();
+  }
+
   /**
    * Persists a class's model as its model source (plan d729ecd I4): DefinitionSource renders the JSON state, the layout
    * says where the Definition lives, the File writes it. Returns the written path (absolute, from this file's own place).
