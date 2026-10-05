@@ -15,6 +15,7 @@ classDiagram
     +add(child) this
     -display(field) string
     +scenario ScenarioUnit
+    +move(target, catalog) Promise<string[]>
     +initFromScenario(unit) this
   }
   UcpUnit <|-- UcpComponent

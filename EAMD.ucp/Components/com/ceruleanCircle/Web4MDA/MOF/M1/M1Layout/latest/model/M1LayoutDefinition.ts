@@ -495,7 +495,7 @@ export class M1LayoutDefinition {
           name: 'definitionPrefix',
           parameters: [
             new ParameterModel().init({
-              uuid: 'b659f311-9d3d-4198-b2bc-8957b1fe73e2',
+              uuid: '2f5904a5-d8fd-48fb-9f2e-210b6f251a13',
               name: 'name',
               type: 'string',
               defaultValue: '',
@@ -503,9 +503,26 @@ export class M1LayoutDefinition {
           ],
           returnType: 'string',
           body: [
+            "return this.walk(this.definitionFolder(name).breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '74f626b0-845f-4f8e-a86f-ef90ebf43a56',
+          name: 'definitionFolder',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '333639eb-79d6-47b5-a824-f582388bcc44',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'UcpComponent',
+          body: [
             'const owner = this.owners.get(name);',
             "if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);",
-            "return this.walk(this.plain(this.versionOf(owner), 'model').breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');",
+            "return this.plain(this.versionOf(owner), 'model');",
           ],
           visibility: 'public',
         }),

@@ -19,6 +19,8 @@ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
 import { TypeAliasModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/TypeAliasModel.class.js';
 import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+import { DefinitionSource } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/DefinitionSource.class.js';
+import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/thinglish.ts/EAM/layer2/M2AbstractDependency.class.js';
 
 /**
  * M1Catalog — the models of the classes that currently exist at M1 in this repository
@@ -399,6 +401,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           name: 'UcpComponent',
           declaredBy: 'UcpComponent',
         }),
+        new ImportModel().init({
+          uuid: '65f6c750-74b2-45c3-a946-d08dbccc2a87',
+          name: 'DefinitionSource',
+          declaredBy: 'DefinitionSource',
+        }),
+        new ImportModel().init({
+          uuid: '2d55c542-7039-4157-abb9-ad30f0163068',
+          name: 'M2AbstractDependency',
+          declaredBy: 'M2AbstractDependency',
+        }),
       ],
       relationships: [
         new RelationshipModel().init({
@@ -522,6 +534,37 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   private static get loaded(): Map<string, { readonly model: ClassModel }> {
     if (M1Catalog.definitions === undefined) throw new Error('M1Catalog: not loaded — await M1Catalog.load() once per process before classes() (spec 12 rule 5)');
     return M1Catalog.definitions;
+  }
+
+  /**
+   * The model of class `name` EXACTLY as its model source defines it — the STORED JSON state, before classes() derives
+   * anything (the namespace from a container, plan d729ecd I3). A state change (move()) edits THIS, never a derived view.
+   */
+  storedModel(name: string): ClassModel {
+    const definition = M1Catalog.loaded.get(name);
+    if (definition === undefined) throw new Error(`M1Catalog: no model source defines '${name}'`);
+    return definition.model;
+  }
+
+  /** The classes that depend on `name` — the DERIVED opposite end of the dependency relationship (plan d729ecd I2), never stored. */
+  dependants(name: string): string[] {
+    return new M2AbstractDependency().init().over(this).dependants(name);
+  }
+
+  /**
+   * Persists a class's model as its model source (plan d729ecd I4): DefinitionSource renders the JSON state, the layout
+   * says where the Definition lives, the File writes it. Returns the written path (absolute, from this file's own place).
+   */
+  async persist(model: ClassModel): Promise<string> {
+    const layout = this.homeLayout('');
+    const repo = decodeURIComponent(new URL('../../../../../../../../../../../../../', import.meta.url).pathname);
+    const path = `${repo}${layout.definitionFolder(model.name).path}/${model.name}Definition.ts`;
+    await new NodeJSFile()
+      .init({
+        name: path,
+      })
+      .write(new DefinitionSource().definition(model, layout.definitionPrefix(model.name)));
+    return path;
   }
 
   /** The catalogued class named `name` (a fresh ClassModel) — THROWS for an unknown name. */

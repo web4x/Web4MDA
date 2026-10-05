@@ -27,6 +27,7 @@ class M1Layout extends UcpComponent {
   -collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]
   +specifier(from: string, to: string, directory: string, file: string): string
   +definitionPrefix(name: string): string
+  +definitionFolder(name: string): UcpComponent
   -walk(a: { name: string }[], b: { name: string }[], file: string): string
   -version: Version
   -versionOf(owner: string): UcpComponent

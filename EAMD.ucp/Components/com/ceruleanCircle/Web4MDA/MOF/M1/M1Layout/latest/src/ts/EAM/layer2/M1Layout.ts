@@ -182,9 +182,14 @@ export class M1Layout extends UcpComponent<FileModel> {
    * rule 4) to the TypeScript folder of the model types (ClassModel's) — `ClassModel.toDefinition(prefix)` (plan d729ecd I4).
    */
   definitionPrefix(name: string): string {
+    return this.walk(this.definitionFolder(name).breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');
+  }
+
+  /** The `model/` folder holding class `name`'s model source: its owner's latest (spec 12 rule 4). */
+  definitionFolder(name: string): UcpComponent {
     const owner = this.owners.get(name);
     if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);
-    return this.walk(this.plain(this.versionOf(owner), 'model').breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');
+    return this.plain(this.versionOf(owner), 'model');
   }
 
   /** The relative walk between two BREADCRUMBS (rule 8), then `file`: `./X.js`, `../../layer3/X.js`, … */
