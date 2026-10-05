@@ -85,22 +85,30 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
     expect(new FolderLaw().init(new M1Catalog().init()).packageMismatches).toEqual([]);
   });
 
-  it('M3Element KEEPS Web4MDA.MOF.M3 and its folder IS MOF/M3 (the old abstract-class-to-Package-root rule is gone); NameUuid stays Web4MDA at the root', () => {
+  it('EVERY M3 class is its OWN UcpComponent (Tron 2026-10-05: "m3xxx … should be themselves UcpComponents") — M3Element at MOF/M3/M3Element/latest, namespace unchanged; NameUuid stays Web4MDA at the root', () => {
     const catalog = new M1Catalog().init();
     const layout = catalog.homeLayout('');
+    const m3 = catalog.classes().filter((c) => c.level === 'M3'); // derived, never a hand list
+    expect(m3.map((c) => c.name)).toContain('M3Element'); // the abstract one is IN the set
+    expect(m3.filter((c) => layout.ownerOf(c) !== c.name).map((c) => c.name), 'every M3 class owns itself').toEqual([]);
     const ns = (n: string): string => catalog.classes().find((c) => c.name === n)?.namespace ?? '';
     expect([ns('M3Element'), ns('NameUuid')]).toEqual(['Web4MDA.MOF.M3', 'Web4MDA']);
-    expect(layout.classFolder('M3Element', 'ts').path).toMatch(/\/Web4MDA\/MOF\/M3\/latest\/src\/ts\/EAM\/layer2$/);
+    expect(layout.classFolder('M3Element', 'ts').path).toMatch(/\/Web4MDA\/MOF\/M3\/M3Element\/latest\/src\/ts\/EAM\/layer2$/);
     expect(layout.classFolder('NameUuid', 'ts').path).toMatch(/\/Web4MDA\/latest\/src\/ts\/EAM\/layer2$/);
   });
 
-  it('is failable: the OLD rule (every Package unit at the Package root) is RED for exactly the Package units with lower namespace segments — M3Element among them', () => {
+  it('is failable: the OLD rule (every Package unit at the Package root) is RED for exactly the Package units with lower namespace segments — none remain since M3Element became a component, so ONE is SEEDED', () => {
     const catalog = new M1Catalog().init();
     const oldRule = (layout: M1Layout, c: ClassModel): UcpComponent => (layout.heldBy(c) === '' ? layout.packageUnitFolder(c, 'ts') : layout.classFolder(c.name, 'ts'));
+    const real = catalog.homeLayout('');
+    expect(catalog.classes().filter((c) => real.heldBy(c) === '' && c.namespace !== real.packageName).map((c) => c.name)).toEqual([]); // M3Element no longer one
+    const orig = catalog.classes.bind(catalog);
+    catalog.classes = () => orig().map((c) => (c.name === 'NameUuid' ? Object.assign(c, { namespace: 'Web4MDA.MOF.M3' }) : c)); // the seed: a Package unit WITH a lower segment
     const layout = catalog.homeLayout('');
     const deep = catalog.classes().filter((c) => layout.heldBy(c) === '' && c.namespace !== layout.packageName).map((c) => c.name).sort(); // derived
-    expect(deep).toContain('M3Element');
-    expect(new FolderLaw().init(catalog, oldRule).folderMismatches).toEqual(deep);
+    expect(deep).toEqual(['NameUuid']);
+    expect(new FolderLaw().init(catalog).folderMismatches, 'the law holds for the seed').toEqual([]);
+    expect(new FolderLaw().init(catalog, oldRule).folderMismatches, 'the old rule REDs exactly it').toEqual(deep);
   });
 
   it('is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED', () => {
