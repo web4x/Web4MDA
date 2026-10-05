@@ -8,6 +8,8 @@ class M1Layout extends UcpComponent {
   -models: Map<string, ClassModel> = new Map()
   -owners: Map<string, string> = new Map()
   -layers: Map<string, string> = new Map()
+  -dependency: M2AbstractDependency | undefined = undefined
+  -visiting: Set<string> = new Set()
   -standIn = false
   +constructor()
   +packageName: string
@@ -17,6 +19,8 @@ class M1Layout extends UcpComponent {
   +{static} load(catalog: M1Catalog): Promise<void>
   +layerOf(c: ClassModel): string
   +ownerOf(c: ClassModel): string
+  -enclosing(c: ClassModel): string
+  -enclosures(owner: string): string[]
   +containerOf(c: ClassModel): string
   +isPackage(name: string): boolean
   +classFolder(name: string, directory: string): UcpComponent

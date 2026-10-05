@@ -1,7 +1,7 @@
-import { TaggedComponentModel } from './TaggedComponentModel.js';
+import { TaggedComponentModel } from '../../../../../../latest/src/ts/EAM/layer3/TaggedComponentModel.js';
 
 export class SecureTransportModel extends TaggedComponentModel {
-  tag = 20;
+  override tag = 20;
   port = 0;
   tlsRequired = true;
   constructor() {

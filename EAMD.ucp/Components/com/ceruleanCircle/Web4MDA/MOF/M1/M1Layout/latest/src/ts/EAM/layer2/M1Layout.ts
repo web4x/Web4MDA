@@ -6,6 +6,7 @@ import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/U
 import { Version } from '../../../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
 import { Web4MDA } from '../../../../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import type { M1Catalog } from '../../../../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/ts/EAM/layer2/M2AbstractDependency.js';
 
 /**
  * M1Layout — the EAMD.ucp layout of the generated tree as OBJECTS (spec/eamd-ucp.md, increment 3). ONE class owns
@@ -30,6 +31,8 @@ export class M1Layout extends UcpComponent<FileModel> {
   private models: Map<string, ClassModel> = new Map();
   private owners: Map<string, string> = new Map();
   private layers: Map<string, string> = new Map();
+  private dependency: M2AbstractDependency | undefined = undefined;
+  private visiting: Set<string> = new Set();
   private standIn = false;
 
   constructor() {
@@ -65,6 +68,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     this.latest = Version.latest(this.pkg);
     for (const c of catalog.classes()) this.models.set(c.name, c);
     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
+    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
     this.models.set(placed.name, placed);
@@ -119,7 +123,30 @@ export class M1Layout extends UcpComponent<FileModel> {
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
-    return this.packageName;
+    return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)
+  }
+
+  /**
+   * eamd-ucp rule 6 (oopPO, I4b F2): a shared interface, model or abstract class is a unit of the SMALLEST Package enclosing
+   * every class that USES it — the users are the I2 dependency facts (M2AbstractDependency's derived dependants), never a hand
+   * list, never its own move(); used by ONE component it lives in that component. Used by nothing, or in a cycle: the Package.
+   */
+  private enclosing(c: ClassModel): string {
+    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
+    this.visiting.add(c.name);
+    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
+    this.visiting.delete(c.name);
+    const first = chains[0];
+    if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
+    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
+  }
+
+  /** An owner and every Package around it, innermost first: the owner, its container, …, the Package. */
+  private enclosures(owner: string): string[] {
+    const out = [owner];
+    for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));
+    if (out[out.length - 1] !== this.packageName) out.push(this.packageName);
+    return out;
   }
 
   /** The component a class is PACKAGED IN (Tron: the `packagedIn` relationship unit, its ONE placement fact) — '' when none. */

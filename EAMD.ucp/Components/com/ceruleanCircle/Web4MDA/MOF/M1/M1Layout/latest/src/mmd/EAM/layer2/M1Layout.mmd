@@ -8,6 +8,8 @@ classDiagram
     -Map~string, ClassModel~ models
     -Map~string, string~ owners
     -Map~string, string~ layers
+    -M2AbstractDependency | undefined dependency
+    -Set~string~ visiting
     -standIn
     +constructor()
     +packageName string
@@ -17,6 +19,8 @@ classDiagram
     +load(catalog)$ Promise<void>
     +layerOf(c) string
     +ownerOf(c) string
+    -enclosing(c) string
+    -enclosures(owner) string[]
     +containerOf(c) string
     +isPackage(name) boolean
     +classFolder(name, directory) UcpComponent

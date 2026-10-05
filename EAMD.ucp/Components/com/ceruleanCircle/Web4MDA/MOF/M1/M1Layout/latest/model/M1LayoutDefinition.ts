@@ -64,6 +64,11 @@ export class M1LayoutDefinition {
           declaredBy: 'M1Catalog',
           isTypeOnly: true,
         }),
+        new ImportModel().init({
+          uuid: '9f47b607-14de-4ad3-8893-46cf2acc2b6f',
+          name: 'M2AbstractDependency',
+          declaredBy: 'M2AbstractDependency',
+        }),
       ],
       attributes: [
         new AttributeModel().init({
@@ -115,6 +120,20 @@ export class M1LayoutDefinition {
           type: 'Map<string, string>',
           visibility: 'private',
           initializer: 'new Map()',
+        }),
+        new AttributeModel().init({
+          uuid: '13de7c28-ae55-4024-9189-36b855c89402',
+          name: 'dependency',
+          type: 'M2AbstractDependency | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
+        new AttributeModel().init({
+          uuid: '7805ea0c-7e26-4963-a1bf-d2b5fd64fed7',
+          name: 'visiting',
+          type: 'Set<string>',
+          visibility: 'private',
+          initializer: 'new Set()',
         }),
         new AttributeModel().init({
           uuid: 'a4301984-a570-4147-add3-f5afd0a3f27c',
@@ -185,6 +204,7 @@ export class M1LayoutDefinition {
             'this.latest = Version.latest(this.pkg);',
             'for (const c of catalog.classes()) this.models.set(c.name, c);',
             'for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));',
+            'this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)',
             'for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));',
             'const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))',
             'this.models.set(placed.name, placed);',
@@ -294,9 +314,52 @@ export class M1LayoutDefinition {
             'if (binders.length === 1 && binders[0] !== undefined) return binders[0];',
             'const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);',
             'if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];',
-            'return this.packageName;',
+            'return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)',
           ],
           visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'b53e4983-5d6d-44c7-8fb3-73502a03fa7a',
+          name: 'enclosing',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '9dded715-d364-4f71-a93e-643e047d687a',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle',
+            'this.visiting.add(c.name);',
+            'const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));',
+            'this.visiting.delete(c.name);',
+            'const first = chains[0];',
+            'if (first === undefined) return this.packageName; // used by nothing: a unit of the Package',
+            'return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '07eca358-ddf0-4583-bf3c-d9e06ecf8810',
+          name: 'enclosures',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '5909fe05-c38d-4556-bd2b-0e35c396a56d',
+              name: 'owner',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const out = [owner];',
+            "for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));",
+            'if (out[out.length - 1] !== this.packageName) out.push(this.packageName);',
+            'return out;',
+          ],
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: '1bffd546-c5fa-480a-91b0-47cd990d246b',
