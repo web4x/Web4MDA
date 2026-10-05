@@ -35,6 +35,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   private visiting: Set<string> = new Set();
   private decided: Map<string, string> = new Map();
   private cuts: number = 0;
+  private standIn = false;
 
   constructor() {
     super();
@@ -76,6 +77,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     this.models.set(placed.name, placed);
     this.layers.set(placed.name, this.layerOf(placed));
     this.owners.set(placed.name, this.ownerOf(placed));
+    M1Layout.components.set(placed.name, catalog.placedClass);
     for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
     return this;
   }
@@ -86,6 +88,7 @@ export class M1Layout extends UcpComponent<FileModel> {
    */
   static pathsOnly(catalog: M1Catalog, base = ''): M1Layout {
     const probe = new M1Layout().init();
+    probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — no class is imported
     return probe.layOutHome(catalog, base);
   }
 
@@ -305,7 +308,14 @@ export class M1Layout extends UcpComponent<FileModel> {
     const container = model === undefined ? '' : this.containerOf(model);
     if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);
     if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;
-    Version.latest(Namespace.declare(name, this.parentOf(name))); // FROM THE MODEL (ruling b): never instantiates a class to find a folder
+    if (this.models.get(name)?.isAbstract === true) return void Version.latest(Namespace.declare(name, this.parentOf(name))); // the ONE irreducible case (abstract M3Element, no instance can exist): folder FROM THE MODEL — carried to Tron by oopPO
+    const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
+    if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
+    const folder = new ctor().init({
+      name: name,
+    });
+    this.parentOf(name).add(folder);
+    Version.latest(folder);
   }
 
   /** `<version>/src/<dir>/EAM/<layer>` — the ONE place the unit path shape is built (spec/eamd-ucp.md layout). */
