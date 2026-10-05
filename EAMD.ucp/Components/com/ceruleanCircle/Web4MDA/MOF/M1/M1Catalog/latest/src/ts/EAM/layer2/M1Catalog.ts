@@ -501,10 +501,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   /** The STORED models a state change has taken in hand this process (I5): an edited model IS the state classes() and every layout see. */
   private static edits: Map<string, ClassModel> = new Map();
   /**
-   * The models PERSISTED this process (I5b): what their model sources on disk say NOW. The ESM cache keeps serving the old
-   * Definition module, so this mirror is the in-process truth after persist(); load() never drops it (it IS stored state).
+   * The model sources persist() WROTE this process, by class name (I5c): the ESM cache would keep serving their OLD Definition
+   * modules, so the next load() RE-READS exactly these from DISK. No model is kept here — DISK is the only store (oopPO I5c 5).
    */
-  private static persisted: Map<string, ClassModel> = new Map();
+  private static written: Map<string, string> = new Map();
+  /** How many re-reads this process did — the cache-busting query that makes the runtime import a written source afresh. */
+  private static rereads = 0;
 
   /**
    * Loads every component's model sources ONCE per process (spec 12 rule 5, oopPO mechanism ruling): walks the Package's
@@ -512,27 +514,39 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * Idempotent; wired where each process starts. `classes()` stays synchronous over the loaded set and THROWS before it.
    */
   static async load(): Promise<void> {
-    M1Catalog.edits = new Map(); // EVERY load() drops the UNPERSISTED in-hand edits — even when the sources are already loaded (oopTester I5 item 2: an edit must not survive load and be rendered)
-    if (M1Catalog.definitions !== undefined) return;
-    const pkg = new URL('../../../../../../../../', import.meta.url); // this file's own place: <Package>/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2
+    M1Catalog.edits = new Map(); // EVERY load() drops the in-hand edits — even when the sources are already loaded (oopTester I5 item 2: an edit must not survive load and be rendered)
+    if (M1Catalog.definitions !== undefined) {
+      // load() answers DISK (oopPO I5c 5): what this process persisted is RE-READ from its model source, never served from memory
+      M1Catalog.rereads += 1;
+      for (const path of M1Catalog.written.values()) await M1Catalog.read(path, M1Catalog.definitions, M1Catalog.places, `?reread=${M1Catalog.rereads}`, true);
+      M1Catalog.written = new Map();
+      return;
+    }
     const found = new Map<string, { readonly model: ClassModel }>();
     const places = new Map<string, string>();
-    const root = decodeURIComponent(pkg.pathname).replace(/\/$/, '');
     const tree = new NodeJSFolder().init({
-      name: root,
+      name: M1Catalog.root,
     });
-    for (const path of await M1Catalog.modelFiles(tree)) {
-      const name = (path.split('/').pop() ?? '').replace(/\.ts$/, '');
-      const specifier = `../../../../../../../../${path.slice(root.length + 1).replace(/\.ts$/, '')}.js` as const; // relative to THIS module, like M1Layout.load: resolved by the runtime, never rewritten at build time
-      const ctor = ((await import(/* @vite-ignore */ specifier)) as Record<string, (new () => { readonly model: ClassModel }) | undefined>)[name];
-      if (ctor === undefined) throw new Error(`M1Catalog.load: ${path} does not export a class '${name}'`);
-      const definition = new ctor();
-      if (found.has(definition.model.name)) throw new Error(`M1Catalog.load: two model sources define '${definition.model.name}'`);
-      found.set(definition.model.name, definition);
-      places.set(definition.model.name, path);
-    }
+    for (const path of await M1Catalog.modelFiles(tree)) await M1Catalog.read(path, found, places, '', false);
     M1Catalog.definitions = found;
     M1Catalog.places = places;
+  }
+
+  /** The Package root this file sits in: `<Package>/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2` → `<Package>` (absolute). */
+  private static get root(): string {
+    return decodeURIComponent(new URL('../../../../../../../../', import.meta.url).pathname).replace(/\/$/, '');
+  }
+
+  /** Imports ONE model source and files its Definition by class name; `query` makes the runtime read it afresh from disk. */
+  private static async read(path: string, found: Map<string, { readonly model: ClassModel }>, places: Map<string, string>, query: string, replace: boolean): Promise<void> {
+    const name = (path.split('/').pop() ?? '').replace(/\.ts$/, '');
+    const specifier = `../../../../../../../../${path.slice(M1Catalog.root.length + 1).replace(/\.ts$/, '')}.js${query}` as const; // relative to THIS module, like M1Layout.load: resolved by the runtime, never rewritten at build time
+    const ctor = ((await import(/* @vite-ignore */ specifier)) as Record<string, (new () => { readonly model: ClassModel }) | undefined>)[name];
+    if (ctor === undefined) throw new Error(`M1Catalog.load: ${path} does not export a class '${name}'`);
+    const definition = new ctor();
+    if (!replace && found.has(definition.model.name)) throw new Error(`M1Catalog.load: two model sources define '${definition.model.name}'`);
+    found.set(definition.model.name, definition);
+    places.set(definition.model.name, path);
   }
 
   /** Where `load()` FOUND each model source (absolute) — the REALISED place, which a pending move() does not change. */
@@ -571,7 +585,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     if (edited !== undefined) return edited;
     const definition = M1Catalog.loaded.get(name);
     if (definition === undefined) throw new Error(`M1Catalog: no model source defines '${name}'`);
-    const model = M1Catalog.stored(name, definition); // a FRESH model each time — the one taken in hand is kept, so an edit is SEEN
+    const model = definition.model; // a Definition answers a FRESH model each time — the one taken in hand is kept, so an edit is SEEN
     M1Catalog.edits.set(name, model);
     return model;
   }
@@ -611,15 +625,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
         name: path,
       })
       .write(new DefinitionSource().definition(model, prefix));
-    M1Catalog.persisted.set(model.name, new ClassModel().init(model.toJSON())); // now STORED: survives load(), no longer an in-hand edit
-    M1Catalog.edits.delete(model.name);
+    M1Catalog.written.set(model.name, path); // the next load() re-reads it from DISK
     return path;
-  }
-
-  /** The stored model of a loaded class, FRESH per access: the persisted state when this process persisted it, else its Definition's. */
-  private static stored(name: string, definition: { readonly model: ClassModel }): ClassModel {
-    const persisted = M1Catalog.persisted.get(name);
-    return persisted === undefined ? definition.model : new ClassModel().init(persisted.toJSON());
   }
 
   /** The relative walk from one absolute directory to another, as the layout spells it: `./` or `../…/`, each segment + `/`. */
@@ -644,7 +651,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * tree, never a hand list), in the tree's own order (NodeJSFolder lists by name). THROWS before `load()`.
    */
   classes(): ClassModel[] {
-    return [...M1Catalog.loaded.entries()].map(([name, definition]) => M1Catalog.edits.get(name) ?? M1Catalog.stored(name, definition)); // the STORED namespace IS the location (I4c); an edit in hand wins
+    return [...M1Catalog.loaded.entries()].map(([name, definition]) => M1Catalog.edits.get(name) ?? definition.model); // the STORED namespace IS the location (I4c); an edit in hand wins
   }
 
   abstractClasses(): ClassModel[] {

@@ -1,4 +1,4 @@
-import { ObjectKeyModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/ObjectKeyModel.class.js';
+import { ObjectKeyModel } from '../layer3/ObjectKeyModel.class.js';
 import { RepositoryId } from '../../../../../../RepositoryId/latest/src/thinglish.ts/EAM/layer2/RepositoryId.class.js';
 import { UcpComponent } from '../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 

@@ -18,6 +18,7 @@ classDiagram
     +packageName string
     +layOutHome(catalog, base) this
     -populate(catalog, components) this
+    -refuseCycles() void
     +pathsOnly(catalog, base)$ M1Layout
     +load(catalog)$ Promise<void>
     +layerOf(c) string

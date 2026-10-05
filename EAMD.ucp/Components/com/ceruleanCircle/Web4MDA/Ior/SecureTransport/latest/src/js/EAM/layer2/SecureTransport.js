@@ -1,4 +1,4 @@
-import { SecureTransportModel } from '../../../../../../latest/src/js/EAM/layer3/SecureTransportModel.js';
+import { SecureTransportModel } from '../layer3/SecureTransportModel.js';
 import { TaggedComponent } from '../../../../../../latest/src/js/EAM/layer2/TaggedComponent.js';
 
 export class SecureTransport extends TaggedComponent {

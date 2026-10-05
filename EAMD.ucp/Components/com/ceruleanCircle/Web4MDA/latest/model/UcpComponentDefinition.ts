@@ -240,8 +240,9 @@ export class UcpComponentDefinition {
           returnType: 'Promise<string[]>',
           body: [
             'const name = this.constructor.name;',
-            'const model = catalog.storedModel(name); // the STORED state: its namespace is the ONE location fact',
             "const layout = catalog.homeLayout('');",
+            "if (layout.ownerOf(catalog.classNamed(name)) !== name) throw new Error(`${name}.move: the subject '${name}' is not a component — a move that would change nothing is refused, never a silent no-op`); // symmetric with the target (oopPO I5c)",
+            'const model = catalog.storedModel(name); // the STORED state: its namespace is the ONE location fact',
             'if (target === name) throw new Error(`${name}.move: a component is never packaged in itself`);',
             "if (target !== '') {",
             "  if (layout.ownerOf(catalog.classNamed(target)) !== target) throw new Error(`${name}.move: '${target}' is not a component`);",

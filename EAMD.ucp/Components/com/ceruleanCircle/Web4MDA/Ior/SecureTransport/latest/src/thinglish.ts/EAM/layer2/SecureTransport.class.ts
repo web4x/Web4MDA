@@ -1,4 +1,4 @@
-import { SecureTransportModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.js';
+import { SecureTransportModel } from '../layer3/SecureTransportModel.class.js';
 import { TaggedComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedComponent.class.js';
 
 export class SecureTransport extends TaggedComponent<SecureTransportModel> {

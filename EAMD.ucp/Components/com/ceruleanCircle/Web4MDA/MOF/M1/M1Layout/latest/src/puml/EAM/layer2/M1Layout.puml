@@ -18,6 +18,7 @@ class M1Layout extends UcpComponent {
   +packageName: string
   +layOutHome(catalog: M1Catalog, base): this
   -populate(catalog: M1Catalog, components: UcpComponent): this
+  -refuseCycles(): void
   +{static} pathsOnly(catalog: M1Catalog, base): M1Layout
   +{static} load(catalog: M1Catalog): Promise<void>
   +layerOf(c: ClassModel): string

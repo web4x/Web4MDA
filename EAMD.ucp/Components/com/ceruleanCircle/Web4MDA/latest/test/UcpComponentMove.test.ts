@@ -5,11 +5,15 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+import { TaggedComponent } from '../../Ior/latest/src/ts/EAM/layer2/TaggedComponent.js';
+import { TaggedProfile } from '../../Ior/latest/src/ts/EAM/layer2/TaggedProfile.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { RepositoryId } from '../../Ior/RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
 
 const MOVED = 'RepositoryId';
 const DEFINITION = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/RepositoryIdDefinition.ts'; // post-I5: X sits IN Ior
+// ruling A (I5c): X's SOLE-user model is OWNED by X and sits in X's folder — move() carries it in the SAME mutation
+const OWNED = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/RepositoryIdModelDefinition.ts';
 
 /**
  * A SCRATCH clone of the committed tree (a gate never real-saves on the served repo): move() + the real generate run there,
@@ -69,20 +73,22 @@ describe('plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of 
   }, 120000);
   afterAll(() => scratch.drop());
 
-  it('move(X -> out of Ior) changes ONE file — X\'s Definition — and only lines INSIDE its JSON literal (post-I5: X starts in Ior)', () => {
+  it('move(X -> out of Ior) changes exactly X\'s Definition AND its owned model\'s (ruling A: same mutation) — each ONE value, INSIDE its JSON literal', () => {
     scratch.move('');
-    expect(scratch.git('status', '--porcelain').split('\n').filter((l) => l !== '')).toEqual([` M ${DEFINITION}`]);
-    const text = readFileSync(`${scratch.dir}/${DEFINITION}`, 'utf8').split('\n');
-    const open = text.findIndex((l) => l === '    return new ClassModel().init({') + 1;
-    const close = text.findIndex((l, i) => i > open && l === '    });') + 1;
-    const hunks = [...scratch.git('diff', '-U0', '--', DEFINITION).matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)].map((m) => [Number(m[1]), Number(m[2] ?? '1')] as const);
-    expect(hunks.length).toBeGreaterThan(0);
-    for (const [start, count] of hunks) {
-      expect(start, 'hunk inside the literal').toBeGreaterThan(open);
-      expect(start + count - 1, 'hunk inside the literal').toBeLessThan(close);
+    expect(scratch.git('status', '--porcelain').split('\n').filter((l) => l !== '').sort()).toEqual([` M ${DEFINITION}`, ` M ${OWNED}`].sort());
+    for (const file of [DEFINITION, OWNED]) {
+      const text = readFileSync(`${scratch.dir}/${file}`, 'utf8').split('\n');
+      const open = text.findIndex((l) => l === '    return new ClassModel().init({') + 1;
+      const close = text.findIndex((l, i) => i > open && l === '    });') + 1;
+      const hunks = [...scratch.git('diff', '-U0', '--', file).matchAll(/^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/gm)].map((m) => [Number(m[1]), Number(m[2] ?? '1')] as const);
+      expect(hunks.length, file).toBeGreaterThan(0);
+      for (const [start, count] of hunks) {
+        expect(start, `${file}: hunk inside the literal`).toBeGreaterThan(open);
+        expect(start + count - 1, `${file}: hunk inside the literal`).toBeLessThan(close);
+      }
+      const changed = scratch.git('diff', '-U0', '--', file).split('\n').filter((l) => /^[-+] /.test(l)); // I4c: the diff is ONE value
+      expect(changed, file).toEqual(["-      namespace: 'Web4MDA.Ior',", "+      namespace: 'Web4MDA',"]);
     }
-    const changed = scratch.git('diff', '-U0', '--', DEFINITION).split('\n').filter((l) => /^[-+] /.test(l)); // I4c: the diff is ONE value
-    expect(changed).toEqual(["-      namespace: 'Web4MDA.Ior',", "+      namespace: 'Web4MDA',"]);
   }, 120000);
 
   it('the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip)', () => {
@@ -114,6 +120,13 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
     const catalog = new M1Catalog().init();
     await expect(new RepositoryId().move(MOVED, catalog)).rejects.toThrow(/never packaged in itself/);
     await expect(new RepositoryId().move('ClassModel', catalog)).rejects.toThrow(/is not a component/);
+    // a NON-component SUBJECT throws too, symmetric with the target — never a silent no-op (oopPO I5c). The seeds are
+    // oopTester's measured hazard: the abstract UNITS TaggedProfile / TaggedComponent, whose move() returned rc 0 and changed
+    // nothing (rehome derived them straight back). Constructed reflectively: abstract in TS, constructible at runtime.
+    for (const ctor of [TaggedProfile, TaggedComponent]) {
+      const unit = Reflect.construct(ctor, []) as TaggedProfile;
+      for (const target of ['', 'Ior']) await expect(unit.move(target, catalog), `${ctor.name} -> '${target}'`).rejects.toThrow(new RegExp(`the subject '${ctor.name}' is not a component`));
+    }
     const packaged = catalog.classNamed('Ior'); // the seed: Ior is packaged IN RepositoryId (its ONE location fact), so RepositoryId -> Ior is a cycle
     packaged.namespace = `Web4MDA.${MOVED}`;
     await expect(new RepositoryId().move('Ior', seeded([], { Ior: packaged }))).rejects.toThrow(/a cycle/);

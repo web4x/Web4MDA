@@ -1,4 +1,4 @@
-import { InternetProfileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js';
+import { InternetProfileModel } from '../layer3/InternetProfileModel.class.js';
 import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
 import { TaggedProfile } from '../../../../../../latest/src/thinglish.js/EAM/layer2/TaggedProfile.class.js';
 

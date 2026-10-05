@@ -1,4 +1,4 @@
-import { ObjectKeyModel } from '../../../../../../latest/src/ts/EAM/layer3/ObjectKeyModel.js';
+import { ObjectKeyModel } from '../layer3/ObjectKeyModel.js';
 import { RepositoryId } from '../../../../../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
 import { UcpComponent } from '../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 

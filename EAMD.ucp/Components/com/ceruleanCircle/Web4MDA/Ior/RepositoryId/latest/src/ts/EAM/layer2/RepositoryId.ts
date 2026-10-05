@@ -1,5 +1,5 @@
 import { Namespace } from '../../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
-import { RepositoryIdModel } from '../../../../../../latest/src/ts/EAM/layer3/RepositoryIdModel.js';
+import { RepositoryIdModel } from '../layer3/RepositoryIdModel.js';
 import { UcpComponent } from '../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { Version } from '../../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
 

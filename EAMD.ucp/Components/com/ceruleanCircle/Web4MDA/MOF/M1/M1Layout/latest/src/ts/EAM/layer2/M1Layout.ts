@@ -69,6 +69,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
     this.latest = Version.latest(this.pkg);
     for (const c of catalog.classes()) this.models.set(c.name, c);
+    this.refuseCycles();
     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
     this.users = catalog.dependencyUsers(); // the I2 dependency facts, opposite end for every class in one pass: who USES a class (rule 6)
     this.placed = catalog.placedModel().name; // the ONE placed MOF unit (d2cf919): known BEFORE any owner is derived
@@ -80,6 +81,24 @@ export class M1Layout extends UcpComponent<FileModel> {
     M1Layout.components.set(placed.name, catalog.placedClass);
     for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
     return this;
+  }
+
+  /** A namespace CYCLE is refused BY NAME before any owner is derived or anything written (oopPO I5c 6): a component packaged, at any depth, inside itself through other components. Names every unit of the cycle; symmetric with the EMPTY / MIXED refusals. */
+  private refuseCycles(): void {
+    for (const c of this.models.values()) {
+      if (!this.isComponent(c.name)) continue;
+      const chain = [c.name];
+      for (let k = this.containerOf(c); k !== ''; ) {
+        if (chain.includes(k)) {
+          const cycle = chain.slice(chain.indexOf(k));
+          throw new Error(`M1Layout: a namespace CYCLE — ${[...cycle, k].join(' -> ')}: ${cycle.join(' and ')} are packaged in each other; refused before anything is written`);
+        }
+        chain.push(k);
+        const m = this.models.get(k);
+        if (m === undefined) break;
+        k = this.containerOf(m);
+      }
+    }
   }
 
   /**
@@ -129,11 +148,11 @@ export class M1Layout extends UcpComponent<FileModel> {
     if (c.name === this.packageName) return this.packageName;
     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
     if (unit !== undefined) return unit.target;
-    const container = this.containerOf(c);
-    if (container !== '' && !this.isComponent(c.name)) return container;
     if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.ownsModel(k.name, c.name)).map((k) => k.name);
-    if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+    if (binders.length === 1 && binders[0] !== undefined) return binders[0]; // ruling A + rule 4 (b): an OWNED model is held by its owner — BEFORE the namespace container, at any depth (I5c)
+    const container = this.containerOf(c);
+    if (container !== '') return container;
     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
     return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)

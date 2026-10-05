@@ -103,18 +103,11 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
     expect(new FolderLaw().init(catalog, oldRule).folderMismatches).toEqual(deep);
   });
 
-  it('is failable: a model LEFT BEHIND by its moving component (the I5 hole) is RED — the pair DERIVED from the live layout (a model its component HOLDS), never a name that a move can change', () => {
-    const live = new M1Catalog().init();
-    const layout = live.homeLayout('');
-    const pair = live
-      .classes()
-      .map((m) => ({ model: m.name, holder: layout.heldBy(m) }))
-      .find((p) => p.holder !== '' && p.holder !== p.model && layout.ownerOf(live.classNamed(p.holder)) === p.holder); // derived: a held model and its holder
-    if (pair === undefined) throw new Error('fixture: no component holds a model');
-    const { model, holder } = pair;
-    const away = live.classNamed(holder).namespace === 'Web4MDA' ? 'Web4MDA.Ior' : 'Web4MDA'; // the holder moves, the model stays
-    const law = new FolderLaw().init(new Seeded().init().seed({ [holder]: away }));
-    expect([...law.folderMismatches, ...law.packageMismatches], `${holder} moved away from ${model}`).toContain(model);
+  it('is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey moves OUT of Ior, ObjectKeyModel still Web4MDA.Ior) is RED', () => {
+    // RESTORED to its I4d biting form (oopTester's seed, oopPO I5c): FIXED names, never a pair derived from the current placement
+    // (a derived pair agrees with the regression it should catch). Post-I5 both sit in Web4MDA.Ior, so the owner moves OUT.
+    const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA' });
+    expect(new FolderLaw().init(seeded).folderMismatches).toEqual(['ObjectKeyModel']);
   });
 
   it('is failable: a shared unit whose rule-6 Package CHANGES but whose namespace keeps the old Package segment is RED (seed: ObjectKey + its model moved INTO M2OoshClass, which thereby becomes a Package — the sole user of NameUuid)', () => {

@@ -91,6 +91,28 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
     expect(() => M1Layout.pathsOnly(broken('Web4MDA'))).not.toThrow(); // GREEN: the plain root
   });
 
+  it('a namespace CYCLE is refused BY NAME — both units named, before any owner is derived or anything written (oopPO I5c 6); one-way nesting is GREEN', () => {
+    const placed = (ns: Record<string, string>): M1Catalog =>
+      new (class extends M1Catalog {
+        override classes(): ClassModel[] {
+          const fresh = super.classes();
+          for (const k of fresh) k.namespace = ns[k.name] ?? k.namespace;
+          return fresh;
+        }
+      })().init();
+    let message = '';
+    try {
+      M1Layout.pathsOnly(placed({ RepositoryId: 'Web4MDA.Ior.ObjectKey', ObjectKey: 'Web4MDA.Ior.RepositoryId' })); // the seed: each packaged in the other
+    } catch (e) {
+      message = String(e);
+    }
+    expect(message).toMatch(/a namespace CYCLE/);
+    expect(message).toMatch(/\bRepositoryId\b/);
+    expect(message).toMatch(/\bObjectKey\b/);
+    expect(message, 'refused by NAME, never by a crash').not.toMatch(/RangeError|Invalid array length|Maximum call stack/);
+    expect(() => M1Layout.pathsOnly(placed({ RepositoryId: 'Web4MDA.Ior.ObjectKey' }))).not.toThrow(); // GREEN: one-way nesting is no cycle
+  });
+
   it('Thinglish renders NO location clause: the header names the class; the qualified namespace is the system folders + the RELATIVE namespace', () => {
     const seeded = new Seeded().init().pack(IOR_SET);
     const thing = new M2ThingClass().init();

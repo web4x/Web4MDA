@@ -1,5 +1,5 @@
 import { Namespace } from '../../../../../../../Namespace/latest/src/thinglish.ts/EAM/layer2/Namespace.class.js';
-import { RepositoryIdModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/RepositoryIdModel.class.js';
+import { RepositoryIdModel } from '../layer3/RepositoryIdModel.class.js';
 import { UcpComponent } from '../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 import { Version } from '../../../../../../../Version/latest/src/thinglish.ts/EAM/layer2/Version.class.js';
 
