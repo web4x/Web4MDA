@@ -22,6 +22,17 @@ export class M3Relationship extends M3Element {
     return this.model.target ?? '';
   }
 
+  opposite(name) {
+    return new RelationshipModel().init({
+      name: name,
+      kind: this.kind,
+      source: this.target,
+      target: this.source,
+      multiplicity: '0..n',
+      redefines: '',
+    });
+  }
+
   defaults() {
     return {
       name: 'M3Relationship',

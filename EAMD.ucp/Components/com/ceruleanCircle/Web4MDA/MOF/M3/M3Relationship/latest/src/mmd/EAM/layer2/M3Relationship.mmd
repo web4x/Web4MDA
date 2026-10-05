@@ -5,6 +5,7 @@ classDiagram
     +kind RelationshipModel['kind']
     +source string
     +target string
+    +opposite(name) RelationshipModel
     #defaults() Init<RelationshipModel>
   }
   M3Element <|-- M3Relationship

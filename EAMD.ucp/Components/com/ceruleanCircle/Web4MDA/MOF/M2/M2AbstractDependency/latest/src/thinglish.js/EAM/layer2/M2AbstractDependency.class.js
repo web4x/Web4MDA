@@ -1,0 +1,53 @@
+import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
+import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/latest/src/thinglish.js/EAM/layer2/M2AbstractCollection.class.js';
+import { M3Relationship } from '../../../../../../../M3/M3Relationship/latest/src/thinglish.js/EAM/layer2/M3Relationship.class.js';
+
+export class M2AbstractDependency extends M2AbstractCollection {
+  catalog = undefined;
+  constructor() {
+    super();
+  }
+
+  over(catalog) {
+    this.catalog = catalog;
+    return this;
+  }
+
+  get dependantsName() {
+    return 'dependants';
+  }
+
+  get dependantsEnd() {
+    return new M3Relationship().init(this.relationship).opposite(this.dependantsName);
+  }
+
+  dependencies(name) {
+    return this.dependenciesIn(this.units(), name);
+  }
+
+  dependants(name) {
+    const units = this.units();
+    return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name).includes(name)).map((c) => c.name);
+  }
+
+  defaults() {
+    return {
+      ...super.defaults(),
+      name: 'dependencies',
+      kind: 'dependency',
+      multiplicity: '0..n',
+    };
+  }
+
+  dependenciesIn(units, name) {
+    const declared = units.find((c) => c.name === name)?.imports.map((i) => i.declaredBy).filter((d) => d !== name) ?? [];
+    return declared.filter((d, k) => declared.indexOf(d) === k);
+  }
+
+  units() {
+    if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');
+    return [...this.catalog.classes(), this.catalog.placedModel()];
+  }
+}
+
+M2AbstractDependency.start();

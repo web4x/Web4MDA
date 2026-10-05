@@ -5,6 +5,7 @@ class M3Relationship extends M3Element {
   +kind: RelationshipModel['kind']
   +source: string
   +target: string
+  +opposite(name: string): RelationshipModel
   #defaults(): Init<RelationshipModel>
 }
 @enduml

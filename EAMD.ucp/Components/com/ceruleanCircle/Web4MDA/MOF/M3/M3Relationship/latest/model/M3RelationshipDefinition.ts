@@ -1,6 +1,7 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -67,6 +68,30 @@ export class M3RelationshipDefinition {
           ],
           visibility: 'public',
           isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '7cbf32e2-5b4d-40c6-8bad-b41881bfccf8',
+          name: 'opposite',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8aedd110-86c9-47f3-a96b-ae4473041cde',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'RelationshipModel',
+          body: [
+            'return new RelationshipModel().init({',
+            '  name: name,',
+            '  kind: this.kind,',
+            '  source: this.target,',
+            '  target: this.source,',
+            '  multiplicity: \'0..n\',',
+            '  redefines: \'\',',
+            '});',
+          ],
+          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: 'e8794e0b-7919-4bbb-b749-308dcb7efd70',

@@ -1,0 +1,53 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractCollection.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
+
+class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationship {
+  private attribute catalog: M1Catalog | undefined = undefined
+
+  property dependantsName: string get {
+    return 'dependants';
+  }
+
+  property dependantsEnd: RelationshipModel get {
+    return new M3Relationship().init(this.relationship).opposite(this.dependantsName);
+  }
+
+  over(catalog: M1Catalog): this {
+    this.catalog = catalog;
+    return this;
+  }
+
+  dependencies(name: string): string[] {
+    return this.dependenciesIn(this.units(), name);
+  }
+
+  dependants(name: string): string[] {
+    const units = this.units();
+    return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name).includes(name)).map((c) => c.name);
+  }
+
+  protected override defaults(): Init<RelationshipModel> {
+    return {
+      ...super.defaults(),
+      name: 'dependencies',
+      kind: 'dependency',
+      multiplicity: '0..n',
+    };
+  }
+
+  private dependenciesIn(units: ClassModel[], name: string): string[] {
+    const declared = units.find((c) => c.name === name)?.imports.map((i) => i.declaredBy).filter((d) => d !== name) ?? [];
+    return declared.filter((d, k) => declared.indexOf(d) === k);
+  }
+
+  private units(): ClassModel[] {
+    if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');
+    return [...this.catalog.classes(), this.catalog.placedModel()];
+  }
+}

@@ -1,0 +1,15 @@
+classDiagram
+  %% M2AbstractDependency — M1 class 75b4bf5d-5646-4d29-ba13-7baf88926f9a
+  class M2AbstractDependency {
+    -M1Catalog | undefined catalog
+    +constructor()
+    +over(catalog) this
+    +dependantsName string
+    +dependantsEnd RelationshipModel
+    +dependencies(name) string[]
+    +dependants(name) string[]
+    #defaults() Init<RelationshipModel>
+    -dependenciesIn(units, name) string[]
+    -units() ClassModel[]
+  }
+  M2AbstractCollection <|-- M2AbstractDependency

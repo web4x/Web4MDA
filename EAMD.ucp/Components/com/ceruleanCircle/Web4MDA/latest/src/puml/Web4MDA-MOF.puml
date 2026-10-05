@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-MOF — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-MOF: 26 modelled classes, 33 edges
+title Web4MDA-MOF: 27 modelled classes, 35 edges
 class M1Catalog <<placed>>
 class M1Class
 class M1Graph
@@ -9,6 +9,7 @@ class M1Sample
 class M2AbstractAttribute
 class M2AbstractClass
 class M2AbstractCollection
+class M2AbstractDependency
 class M2AbstractRelationship
 class M2ES2020Attribute
 class M2ES2020Class
@@ -32,6 +33,8 @@ M2TypescriptClass <|-- M2AbstractClass
 M2AbstractClass ..> M3Class : <<instanceOf>>
 M2AbstractRelationship <|-- M2AbstractCollection
 M2AbstractCollection ..> M3Relationship : <<instanceOf>>
+M2AbstractCollection <|-- M2AbstractDependency
+M2AbstractDependency ..> M3Relationship : <<instanceOf>>
 M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
 M2AbstractAttribute <|-- M2ES2020Attribute
 M2ES2020Attribute ..> M3Attribute : <<instanceOf>>
