@@ -15,9 +15,6 @@ classDiagram
     -parseDoc(doc) { parameters: ParameterModel[]; description: string }
     -findBrace(lines, from) number
     -captureBody(lines, braceLine, braceLineText) { body: string[]; next: number }
-    -sha1(text) string
-    -rotl(x, n) number
-    -hashUuid(seed) string
     -stableUuid(name) string
     +memberUuid(ownerUuid, memberName) string
     #defaults() Init<ClassModel>

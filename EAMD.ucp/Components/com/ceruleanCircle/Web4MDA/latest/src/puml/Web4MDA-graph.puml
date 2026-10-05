@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 104 modelled classes, 125 edges
+title Web4MDA-graph: 105 modelled classes, 125 edges
 class AttributeModel
 class BrowserFile
 class BrowserFolder
@@ -56,6 +56,7 @@ abstract class Model
 abstract class ModelUnit
 class Mof
 class Namespace
+class NameUuid
 class NodeJSFile
 class NodeJSFolder
 class NodeShell

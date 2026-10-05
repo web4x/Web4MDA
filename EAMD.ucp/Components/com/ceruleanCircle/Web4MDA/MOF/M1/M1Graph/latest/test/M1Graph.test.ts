@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -10,6 +11,33 @@ import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
 import { Source } from '../../../../../latest/test/Source.js';
+
+/**
+ * The roots ORACLE (oopTester, I4 verdict (b); adopted in I4b): derived INDEPENDENTLY of the catalog and of M1Graph — every model
+ * source `model/<X>Definition.ts` in the Package whose text holds no `kind: 'generalization'` fact is a root. The next root is a
+ * new Definition, never a hand edit.
+ */
+class DefinitionRoots {
+  private root = '';
+  constructor() {}
+  init(root: string = decodeURIComponent(new URL('../../../../../', import.meta.url).pathname)): this {
+    this.root = root;
+    return this;
+  }
+  names(): string[] {
+    return this.files(this.root)
+      .filter((f) => !readFileSync(f, 'utf8').includes("kind: 'generalization'"))
+      .map((f) => (f.split('/').pop() ?? '').replace(/Definition\.ts$/, ''))
+      .sort();
+  }
+  private files(dir: string): string[] {
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const path = `${dir.replace(/\/$/, '')}/${e.name}`;
+      if (e.isDirectory()) return e.name === 'src' || e.name === 'test' || e.name === 'node_modules' ? [] : this.files(path);
+      return dir.endsWith('/model') && e.name.endsWith('Definition.ts') ? [path] : [];
+    });
+  }
+}
 
 describe('M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan)', () => {
   const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
@@ -31,8 +59,24 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
   });
 
+  it('the roots oracle is failable: a NEW Definition with no generalization fact is a new root; a subclass and a file under src/ are not (seed -> SEEN)', () => {
+    const dir = mkdtempSync(`${tmpdir()}/web4mda-roots-`);
+    try {
+      for (const d of ['A/latest/model', 'B/latest/model', 'C/latest/src/model']) mkdirSync(`${dir}/${d}`, { recursive: true });
+      writeFileSync(`${dir}/A/latest/model/SeedRootDefinition.ts`, "name: 'SeedRoot',\n");
+      writeFileSync(`${dir}/B/latest/model/SeedChildDefinition.ts`, "name: 'SeedChild',\nkind: 'generalization',\n");
+      writeFileSync(`${dir}/C/latest/src/model/SeedHiddenDefinition.ts`, "name: 'SeedHidden',\n");
+      expect(new DefinitionRoots().init(dir).names()).toEqual(['SeedRoot']);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 8 interfaces (Process, the layer-4 marker, spec 12 inc 3)', () => {
-    expect(graph.roots.map((r) => r.name)).toEqual(['Defaults', 'DefinitionSource', 'Interface', 'Mof']); // UcpUnit is no longer a root: it extends File; DefinitionSource (I4) is a root utility like Defaults
+    const derived = new DefinitionRoots().init().names(); // the DERIVED oracle (I4 verdict (b)) — no hand list: a new root is a new Definition
+    expect(derived.length).toBeGreaterThan(0);
+    expect(derived).toContain('Interface'); // the ground-truth root of the type family
+    expect(graph.roots.map((r) => r.name).sort()).toEqual(derived);
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.interfaces).toEqual(['Unit']);
     expect(graph.classes.find((c) => c.name === 'Folder')?.interfaces).toEqual([]);
     expect(graph.classes.find((c) => c.name === 'UcpUnit')?.superclass).toBe('File');

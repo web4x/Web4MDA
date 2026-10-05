@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { M2OoshClass } from '../../MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
+import { NameUuid } from '../src/ts/EAM/layer2/NameUuid.js';
 
 /**
  * The inputs a SHA-1 implementation gets wrong: empty, every length across the 55/56/64-byte padding boundaries and
@@ -46,8 +46,8 @@ class DigestDifferential {
   }
 }
 
-describe('M2OoshClass pure SHA-1 == node:crypto SHA-1 (spec 11 inc 2 replaced node:crypto; the OOSH uuids depend on it)', () => {
-  const oosh = new M2OoshClass().init() as unknown as { sha1(text: string): string };
+describe('NameUuid pure SHA-1 == node:crypto SHA-1 (spec 11 inc 2 replaced node:crypto; lifted from M2OoshClass in I4b; the OOSH uuids and the packagedIn fact depend on it)', () => {
+  const oosh = new NameUuid() as unknown as { sha1(text: string): string }; // the pure SHA-1 now lives in NameUuid (I4b lift); M2OoshClass delegates
   const inputs = new DigestInputs().init().all;
 
   it('the pure SHA-1 equals node:crypto on every input — empty, every length 0..200 across the padding boundaries, unicode, surrogates, random', () => {

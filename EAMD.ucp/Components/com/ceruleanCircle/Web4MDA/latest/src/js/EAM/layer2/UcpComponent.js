@@ -9,6 +9,7 @@ import { ItemModel } from '../layer3/ItemModel.js';
 import { Mof } from './Mof.js';
 import { Model } from '../layer3/Model.js';
 import { UcpUnit } from './UcpUnit.js';
+import { NameUuid } from './NameUuid.js';
 
 export class UcpComponent extends UcpUnit {
   heldUnits = [];
@@ -88,6 +89,7 @@ export class UcpComponent extends UcpUnit {
     if (target !== '') {
       model.relationships.push(
         new RelationshipModel().init({
+          uuid: new NameUuid().of(`${model.uuid}:packagedIn`), // ONE placement fact per component: a move changes its target, never its identity (oopPO ruling (a))
           name: '', // class-level: role-less, as the grammar expresses it (M2ThingClass.classLevel)
           kind: 'packagedIn',
           source: '',

@@ -15,9 +15,6 @@ class M2OoshClass extends M2ES2020Class {
   -parseDoc(doc: string): { parameters: ParameterModel[]; description: string }
   -findBrace(lines: string[], from: number): number
   -captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number }
-  -sha1(text: string): string
-  -rotl(x: number, n: number): number
-  -hashUuid(seed: string): string
   -stableUuid(name: string): string
   +memberUuid(ownerUuid: string, memberName: string): string
   #defaults(): Init<ClassModel>

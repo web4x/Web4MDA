@@ -23,15 +23,20 @@ const loaded = async (path: string): Promise<ClassModel> => {
 
 describe('plan d729ecd I4 FOUNDATION — every model source is a PURE FUNCTION of its JSON state: render(load(D)) == D (oopPO C1+C2)', () => {
   let layout: M1Layout;
+  let walked: string[] = []; // the catalog's OWN derivation: every Definition M1Catalog.load() found by walking the component tree
   beforeAll(async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     layout = catalog.homeLayout('');
+    walked = catalog.classes().map((c) => c.name);
   });
 
   it('render(load(D)) is BYTE-IDENTICAL to D for every Definition (counted by git, not by the walk)', async () => {
-    expect(DEFINITIONS.length, 'git sees the model sources').toBeGreaterThan(100);
+    // F3 (I4b): EQUAL, not "> 100" — git's tracked Definitions and the catalog's walk are two INDEPENDENT derivations of one set
+    const tracked = DEFINITIONS.map((p) => (p.split('/').pop() ?? '').replace(/Definition\.ts$/, '')).sort();
+    expect(tracked.length, 'git sees the model sources').toBeGreaterThan(0);
+    expect(tracked, 'git == the catalog walk, name for name').toEqual([...walked].sort());
     const drifted: string[] = [];
     for (const path of DEFINITIONS) {
       const model = await loaded(path);

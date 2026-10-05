@@ -93,6 +93,11 @@ export class UcpComponentDefinition {
           name: 'UcpUnit',
           declaredBy: 'UcpUnit',
         }),
+        new ImportModel().init({
+          uuid: '8ad77d22-4901-4bfc-8ee7-438d63d9b464',
+          name: 'NameUuid',
+          declaredBy: 'NameUuid',
+        }),
       ],
       attributes: [
         new AttributeModel().init({
@@ -260,6 +265,7 @@ export class UcpComponentDefinition {
             "if (target !== '') {",
             '  model.relationships.push(',
             '    new RelationshipModel().init({',
+            '      uuid: new NameUuid().of(`${model.uuid}:packagedIn`), // ONE placement fact per component: a move changes its target, never its identity (oopPO ruling (a))',
             "      name: '', // class-level: role-less, as the grammar expresses it (M2ThingClass.classLevel)",
             "      kind: 'packagedIn',",
             "      source: '',",

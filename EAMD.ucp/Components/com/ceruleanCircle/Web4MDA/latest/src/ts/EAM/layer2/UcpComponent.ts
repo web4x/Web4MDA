@@ -11,6 +11,7 @@ import { ItemModel } from '../layer3/ItemModel.js';
 import { Mof } from './Mof.js';
 import { Model } from '../layer3/Model.js';
 import { UcpUnit } from './UcpUnit.js';
+import { NameUuid } from './NameUuid.js';
 
 /**
  * UcpComponent — the C of UCP (spec/ucp.md): the base class of every class that has a model (DRY, Tron).
@@ -119,6 +120,7 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     if (target !== '') {
       model.relationships.push(
         new RelationshipModel().init({
+          uuid: new NameUuid().of(`${model.uuid}:packagedIn`), // ONE placement fact per component: a move changes its target, never its identity (oopPO ruling (a))
           name: '', // class-level: role-less, as the grammar expresses it (M2ThingClass.classLevel)
           kind: 'packagedIn',
           source: '',
