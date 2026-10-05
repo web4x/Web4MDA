@@ -9,7 +9,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 import { RepositoryId } from '../../Ior/RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
 
 const MOVED = 'RepositoryId';
-const DEFINITION = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts';
+const DEFINITION = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/RepositoryIdDefinition.ts'; // post-I5: X sits IN Ior
 
 /**
  * A SCRATCH clone of the committed tree (a gate never real-saves on the served repo): move() + the real generate run there,
@@ -69,8 +69,8 @@ describe('plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of 
   }, 120000);
   afterAll(() => scratch.drop());
 
-  it('move(X -> Ior) changes ONE file — X\'s Definition — and only lines INSIDE its JSON literal', () => {
-    scratch.move('Ior');
+  it('move(X -> out of Ior) changes ONE file — X\'s Definition — and only lines INSIDE its JSON literal (post-I5: X starts in Ior)', () => {
+    scratch.move('');
     expect(scratch.git('status', '--porcelain').split('\n').filter((l) => l !== '')).toEqual([` M ${DEFINITION}`]);
     const text = readFileSync(`${scratch.dir}/${DEFINITION}`, 'utf8').split('\n');
     const open = text.findIndex((l) => l === '    return new ClassModel().init({') + 1;
@@ -82,14 +82,15 @@ describe('plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of 
       expect(start + count - 1, 'hunk inside the literal').toBeLessThan(close);
     }
     const changed = scratch.git('diff', '-U0', '--', DEFINITION).split('\n').filter((l) => /^[-+] /.test(l)); // I4c: the diff is ONE value
-    expect(changed).toEqual(["-      namespace: 'Web4MDA',", "+      namespace: 'Web4MDA.Ior',"]);
+    expect(changed).toEqual(["-      namespace: 'Web4MDA.Ior',", "+      namespace: 'Web4MDA',"]);
   }, 120000);
 
   it('the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip)', () => {
     scratch.generate();
     const moved = scratch.git('status', '--porcelain');
-    expect(moved, 'generate relocated X into Ior').toMatch(new RegExp(`/Ior/${MOVED}/`));
-    scratch.move('');
+    expect(moved, 'generate relocated X OUT of Ior: its new home appears').toMatch(new RegExp(`^\\?\\? EAMD\\.ucp/Components/com/ceruleanCircle/Web4MDA/${MOVED}/`, 'm'));
+    expect(moved, 'and its Ior home is gone').toMatch(new RegExp(`^ D EAMD\\.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/${MOVED}/`, 'm'));
+    scratch.move('Ior');
     scratch.generate();
     expect(scratch.git('status', '--porcelain')).toBe('');
   }, 900000);

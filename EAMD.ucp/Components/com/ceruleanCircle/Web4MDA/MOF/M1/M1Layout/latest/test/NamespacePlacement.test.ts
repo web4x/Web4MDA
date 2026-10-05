@@ -51,27 +51,29 @@ class Held {
   }
 }
 
-const IOR_SET = { UnknownTaggedComponent: 'Ior', TaggedProfile: 'Ior', TaggedProfileModel: 'Ior' };
+// post-I5 the three IOR units already live IN Ior (Ior is a Package), so the seed packs them one level deeper — into RepositoryId,
+// a sub-component of Ior that holds none yet: the same units, the same dependants, the container is what the seed turns into a Package.
+const IOR_SET = { UnknownTaggedComponent: 'RepositoryId', TaggedProfile: 'RepositoryId', TaggedProfileModel: 'RepositoryId' };
 
 describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fact — a component containing components IS a Package; generate realises placement', () => {
   it('placement is DERIVED from the namespace: a sub-component hangs beside the container\'s own version, non-components land in its latest; isPackage is derived (failable: no fact -> not a Package)', () => {
     const seeded = new Seeded().init().pack(IOR_SET);
     const layout = M1Layout.pathsOnly(seeded);
-    expect(layout.classFolder('UnknownTaggedComponent', 'ts').path).toMatch(/\/Web4MDA\/Ior\/UnknownTaggedComponent\/latest\/src\/ts\/EAM\/layer2$/);
-    expect(layout.classFolder('TaggedProfile', 'ts').path).toMatch(/\/Web4MDA\/Ior\/latest\/src\/ts\/EAM\/layer2$/);
-    expect(layout.classFolder('TaggedProfileModel', 'ts').path).toMatch(/\/Web4MDA\/Ior\/latest\/src\/ts\/EAM\/layer3$/);
-    expect(layout.classFolder('Ior', 'ts').path).toMatch(/\/Web4MDA\/Ior\/latest\/src\/ts\/EAM\/layer2$/); // Ior's own version is unchanged
-    expect(layout.isPackage('Ior')).toBe(true);
+    expect(layout.classFolder('UnknownTaggedComponent', 'ts').path).toMatch(/\/Web4MDA\/Ior\/RepositoryId\/UnknownTaggedComponent\/latest\/src\/ts\/EAM\/layer2$/);
+    expect(layout.classFolder('TaggedProfile', 'ts').path).toMatch(/\/Web4MDA\/Ior\/RepositoryId\/latest\/src\/ts\/EAM\/layer2$/);
+    expect(layout.classFolder('TaggedProfileModel', 'ts').path).toMatch(/\/Web4MDA\/Ior\/RepositoryId\/latest\/src\/ts\/EAM\/layer3$/);
+    expect(layout.classFolder('RepositoryId', 'ts').path).toMatch(/\/Web4MDA\/Ior\/RepositoryId\/latest\/src\/ts\/EAM\/layer2$/); // the container's own version is unchanged
+    expect(layout.isPackage('RepositoryId')).toBe(true);
     const plain = M1Layout.pathsOnly(new M1Catalog().init());
-    expect(plain.isPackage('Ior')).toBe(false); // the seed is what makes it a Package
-    expect(plain.classFolder('UnknownTaggedComponent', 'ts').path).toMatch(/\/Web4MDA\/UnknownTaggedComponent\/latest\//);
+    expect(plain.isPackage('RepositoryId')).toBe(false); // the seed is what makes it a Package
+    expect(plain.classFolder('UnknownTaggedComponent', 'ts').path).toMatch(/\/Web4MDA\/Ior\/UnknownTaggedComponent\/latest\//);
   });
 
   it('the namespace IS the location (ONE fact): relative, rooted at the package, nested containers resolve; empty, unrooted or inconsistent is a named error', () => {
     const seeded = new Seeded().init().pack({ ...IOR_SET, Link: 'UnknownTaggedComponent' });
-    expect(seeded.classNamed('UnknownTaggedComponent').namespace).toBe('Web4MDA.Ior');
-    expect(seeded.classNamed('Link').namespace).toBe('Web4MDA.Ior.UnknownTaggedComponent'); // nested: the container's own namespace first
-    expect(M1Layout.pathsOnly(seeded).classFolder('Link', 'ts').path).toMatch(/\/Web4MDA\/Ior\/UnknownTaggedComponent\/Link\/latest\//);
+    expect(seeded.classNamed('UnknownTaggedComponent').namespace).toBe('Web4MDA.Ior.RepositoryId');
+    expect(seeded.classNamed('Link').namespace).toBe('Web4MDA.Ior.RepositoryId.UnknownTaggedComponent'); // nested: the container's own namespace first
+    expect(M1Layout.pathsOnly(seeded).classFolder('Link', 'ts').path).toMatch(/\/Web4MDA\/Ior\/RepositoryId\/UnknownTaggedComponent\/Link\/latest\//);
     const broken = (ns: string): M1Catalog => {
       const c = new (class extends M1Catalog {
         override classes(): ClassModel[] {
@@ -95,7 +97,7 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
     thing.within(M1Layout.pathsOnly(seeded));
     const m1 = thing.createExisting(seeded).find((m) => m.name === 'UnknownTaggedComponent');
     if (m1 === undefined) throw new Error('fixture');
-    expect(m1.toSource()).toMatch(/^namespace com\.ceruleanCircle\.Web4MDA\.Ior$/m);
+    expect(m1.toSource()).toMatch(/^namespace com\.ceruleanCircle\.Web4MDA\.Ior\.RepositoryId$/m);
     expect(m1.toSource()).not.toMatch(/packagedIn/);
   });
 
@@ -109,13 +111,13 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
     it('moves the held sources, removes the emptied folder, re-points moved + dependant import lines (bodies untouched); a second run is a no-move; the round trip restores every held file', async () => {
       const seeded = new Seeded().init().pack(IOR_SET);
       const moved = await seeded.realise(M1Layout.pathsOnly(seeded, base));
-      expect(moved.some((p) => p.endsWith('/Ior/UnknownTaggedComponent/latest/src/ts/EAM/layer2/UnknownTaggedComponent.ts'))).toBe(true);
-      expect(moved.some((p) => p.endsWith('/Ior/UnknownTaggedComponent/latest/test/UnknownTaggedComponent.test.ts'))).toBe(true);
-      expect(moved.some((p) => p.endsWith('/Ior/latest/model/TaggedProfileDefinition.ts'))).toBe(true);
-      expect(existsSync(join(pkg, 'UnknownTaggedComponent'))).toBe(false); // the emptied folder is gone
-      expect(existsSync(join(pkg, 'latest/src/ts/EAM/layer2/TaggedProfile.ts'))).toBe(false);
+      expect(moved.some((p) => p.endsWith('/Ior/RepositoryId/UnknownTaggedComponent/latest/src/ts/EAM/layer2/UnknownTaggedComponent.ts'))).toBe(true);
+      expect(moved.some((p) => p.endsWith('/Ior/RepositoryId/UnknownTaggedComponent/latest/test/UnknownTaggedComponent.test.ts'))).toBe(true);
+      expect(moved.some((p) => p.endsWith('/Ior/RepositoryId/latest/model/TaggedProfileDefinition.ts'))).toBe(true);
+      expect(existsSync(join(pkg, 'Ior/UnknownTaggedComponent'))).toBe(false); // the emptied folder is gone
+      expect(existsSync(join(pkg, 'Ior/latest/src/ts/EAM/layer2/TaggedProfile.ts'))).toBe(false); // its old home (post-I5: Ior's latest)
       const dependant = readFileSync(join(pkg, 'Ior/latest/test/Ior.test.ts'), 'utf8'); // a dependant TEST (outside the model), not moved
-      expect(dependant).toContain("from '../src/ts/EAM/layer2/TaggedProfile.js';");
+      expect(dependant).toContain("from '../../RepositoryId/latest/src/ts/EAM/layer2/TaggedProfile.js';"); // re-pointed into the seeded container
       const strip = (t: string): string => t.split('\n').filter((l) => !/^(import|export)\b.* from '\./.test(l)).join('\n');
       expect(strip(dependant)).toBe(strip(before.get('/Ior/latest/test/Ior.test.ts') ?? '')); // only the specifier strings changed
       expect(await seeded.realise(M1Layout.pathsOnly(seeded, base))).toEqual([]); // no-move run: nothing
@@ -126,13 +128,13 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
     }, 120000);
 
     it('ATOMIC + failable: a REWRITTEN file whose import would resolve nowhere THROWS before anything is written — the tree stays byte-identical', async () => {
-      const test = join(pkg, 'UnknownTaggedComponent/latest/test/UnknownTaggedComponent.test.ts');
+      const test = join(pkg, 'Ior/UnknownTaggedComponent/latest/test/UnknownTaggedComponent.test.ts');
       writeFileSync(test, `import { Nowhere } from './Nowhere.js';\n${readFileSync(test, 'utf8')}`); // the seed, in a file the move rewrites
       const seededTree = new Held().init(pkg).snapshot;
       const seeded = new Seeded().init().pack(IOR_SET);
       await expect(seeded.realise(M1Layout.pathsOnly(seeded, base))).rejects.toThrow(/UnknownTaggedComponent\.test\.ts imports '[^']*Nowhere\.js', which resolves nowhere/);
       expect(new Held().init(pkg).snapshot).toEqual(seededTree); // nothing moved, nothing rewritten
-      expect(existsSync(join(pkg, 'Ior/UnknownTaggedComponent'))).toBe(false);
+      expect(existsSync(join(pkg, 'Ior/RepositoryId/UnknownTaggedComponent'))).toBe(false);
     }, 120000);
 
     it('ATOMIC: a model the layout rejects (an unrooted namespace) THROWS before any relocation; a valid seed renders', () => {
