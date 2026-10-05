@@ -1,5 +1,5 @@
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
-import { M3Element } from '../../../../../../latest/src/thinglish.js/EAM/layer2/M3Element.class.js';
+import { M3Element } from '../../../../../../M3Element/latest/src/thinglish.js/EAM/layer2/M3Element.class.js';
 
 export class M3Relationship extends M3Element {
   constructor() {

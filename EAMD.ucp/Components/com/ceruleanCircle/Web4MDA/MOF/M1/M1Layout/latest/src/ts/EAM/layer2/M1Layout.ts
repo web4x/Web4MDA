@@ -35,7 +35,6 @@ export class M1Layout extends UcpComponent<FileModel> {
   private visiting: Set<string> = new Set();
   private decided: Map<string, string> = new Map();
   private cuts: number = 0;
-  private standIn = false;
 
   constructor() {
     super();
@@ -77,7 +76,6 @@ export class M1Layout extends UcpComponent<FileModel> {
     this.models.set(placed.name, placed);
     this.layers.set(placed.name, this.layerOf(placed));
     this.owners.set(placed.name, this.ownerOf(placed));
-    M1Layout.components.set(placed.name, catalog.placedClass);
     for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
     return this;
   }
@@ -88,7 +86,6 @@ export class M1Layout extends UcpComponent<FileModel> {
    */
   static pathsOnly(catalog: M1Catalog, base = ''): M1Layout {
     const probe = new M1Layout().init();
-    probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — no class is imported
     return probe.layOutHome(catalog, base);
   }
 
@@ -308,13 +305,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     const container = model === undefined ? '' : this.containerOf(model);
     if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);
     if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;
-    const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
-    if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
-    const folder = new ctor().init({
-      name: name,
-    });
-    this.parentOf(name).add(folder);
-    Version.latest(folder);
+    Version.latest(Namespace.declare(name, this.parentOf(name))); // FROM THE MODEL (ruling b): never instantiates a class to find a folder
   }
 
   /** `<version>/src/<dir>/EAM/<layer>` — the ONE place the unit path shape is built (spec/eamd-ucp.md layout). */
@@ -333,9 +324,9 @@ export class M1Layout extends UcpComponent<FileModel> {
     return created;
   }
 
-  /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder. */
+  /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder — EXCEPT an M3 class (Tron 2026-10-05: the M3 classes are themselves UcpComponents, M3Element included). */
   private isComponent(name: string): boolean {
-    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    return name !== this.packageName && (this.models.get(name)?.isAbstract !== true || this.models.get(name)?.level === 'M3') && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
   }
 
   /**

@@ -396,10 +396,6 @@ class M1Catalog extends UcpComponent {
       ]
     });
   }
-  /** The class of the placed unit — this class itself, so the layout can construct its component folder. */
-  get placedClass() {
-    return M1Catalog;
-  }
   /**
    * PLACES this unit at its fixed layout location for one language — only when that language's generated files IMPORT it
    * (derived from the rendered sources, never a list). Design (a) 4e9ae61: see placedSource().

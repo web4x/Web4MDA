@@ -13,7 +13,6 @@ class M1Layout extends UcpComponent {
   -visiting: Set<string> = new Set()
   -decided: Map<string, string> = new Map()
   -cuts: number = 0
-  -standIn = false
   +constructor()
   +packageName: string
   +layOutHome(catalog: M1Catalog, base): this

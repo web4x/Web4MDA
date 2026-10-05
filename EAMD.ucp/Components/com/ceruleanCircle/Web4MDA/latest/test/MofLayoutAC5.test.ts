@@ -359,7 +359,6 @@ class PlacementRun {
       // EXACT repo paths (inc 5a: a basename set would sanction a same-named file ANYWHERE): each derived by a path-only
       // layout exactly as M1Layout.load derives its specifiers — the repo mirrors the layout (rule 6)
       const pathLayout = new M1Layout().init();
-      pathLayout.standIn = true;
       pathLayout.layOutHome(catalog, '');
       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path) + '/' + n + '.ts')));
       // M1Catalog.load's set, derived INDEPENDENTLY of its walk: each catalogued class's Definition at its owner's

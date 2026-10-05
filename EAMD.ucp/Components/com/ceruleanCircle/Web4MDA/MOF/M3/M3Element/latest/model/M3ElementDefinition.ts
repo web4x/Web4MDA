@@ -1,6 +1,6 @@
-import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
-import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `M3Element` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
