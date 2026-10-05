@@ -14,6 +14,7 @@ export class M1Layout extends UcpComponent {
   owners = new Map();
   layers = new Map();
   users = undefined;
+  placed = '';
   visiting = new Set();
   decided = new Map();
   cuts = 0;
@@ -44,6 +45,7 @@ export class M1Layout extends UcpComponent {
     for (const c of catalog.classes()) this.models.set(c.name, c);
     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
     this.users = catalog.dependencyUsers(); // the I2 dependency facts, opposite end for every class in one pass: who USES a class (rule 6)
+    this.placed = catalog.placedModel().name; // the ONE placed MOF unit (d2cf919): known BEFORE any owner is derived
     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
     this.models.set(placed.name, placed);
@@ -111,11 +113,18 @@ export class M1Layout extends UcpComponent {
       return this.packageName;
     }
     this.visiting.add(c.name);
-    const chains = (this.users.get(c.name) ?? []).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
+    const chains = (this.users.get(c.name) ?? []).map((u) => this.userEnclosures(u));
     this.visiting.delete(c.name);
     const first = chains[0];
     if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
     return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
+  }
+
+  userEnclosures(user) {
+    if (user === this.placed) return [this.packageName]; // the exempt placed unit owns no units: its users' shared classes stay in the Package (d2cf919)
+    const model = this.models.get(user);
+    if (model === undefined) throw new Error(`M1Layout: '${user}' uses a class but is not a laid-out class — no owner is guessed for it`);
+    return this.enclosures(this.ownerOf(model));
   }
 
   enclosures(owner) {

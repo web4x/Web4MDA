@@ -9,6 +9,7 @@ class M1Layout extends UcpComponent {
   -owners: Map<string, string> = new Map()
   -layers: Map<string, string> = new Map()
   -users: Map<string, string[]> | undefined = undefined
+  -placed: string = ''
   -visiting: Set<string> = new Set()
   -decided: Map<string, string> = new Map()
   -cuts: number = 0
@@ -23,6 +24,7 @@ class M1Layout extends UcpComponent {
   +ownerOf(c: ClassModel): string
   -decideOwner(c: ClassModel): string
   -enclosing(c: ClassModel): string
+  -userEnclosures(user: string): string[]
   -enclosures(owner: string): string[]
   +containerOf(c: ClassModel): string
   +isPackage(name: string): boolean

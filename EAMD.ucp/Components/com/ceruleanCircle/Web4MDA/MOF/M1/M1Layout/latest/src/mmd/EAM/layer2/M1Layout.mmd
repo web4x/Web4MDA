@@ -9,6 +9,7 @@ classDiagram
     -Map~string, string~ owners
     -Map~string, string~ layers
     -Map~string, string~~~ | undefined users
+    -string placed
     -Set~string~ visiting
     -Map~string, string~ decided
     -number cuts
@@ -23,6 +24,7 @@ classDiagram
     +ownerOf(c) string
     -decideOwner(c) string
     -enclosing(c) string
+    -userEnclosures(user) string[]
     -enclosures(owner) string[]
     +containerOf(c) string
     +isPackage(name) boolean
