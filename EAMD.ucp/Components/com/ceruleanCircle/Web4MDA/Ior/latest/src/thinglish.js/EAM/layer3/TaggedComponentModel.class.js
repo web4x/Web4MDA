@@ -1,0 +1,9 @@
+import { ItemModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/ItemModel.class.js';
+
+export class TaggedComponentModel extends ItemModel {
+  tag = 0;
+  data = '';
+  constructor() {
+    super();
+  }
+}

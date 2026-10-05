@@ -1,0 +1,11 @@
+import { ObjectKey } from '../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
+import { TaggedProfileModel } from './TaggedProfileModel.class.js';
+
+export class InternetProfileModel extends TaggedProfileModel {
+  host = '';
+  port = 0;
+  objectKey = undefined;
+  constructor() {
+    super();
+  }
+}

@@ -4,15 +4,15 @@ import { describe, expect, it } from 'vitest';
 import { Child } from '../../../latest/test/Child.js';
 import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Ior } from '../src/ts/EAM/layer2/Ior.js';
-import { RepositoryId } from '../../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
-import { ObjectKey } from '../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
-import { InternetProfile } from '../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { RepositoryId } from '../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
+import { ObjectKey } from '../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+import { InternetProfile } from '../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { Namespace } from '../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
 import { Version } from '../../../Version/latest/src/ts/EAM/layer2/Version.js';
 import { Link } from '../../../Link/latest/src/ts/EAM/layer2/Link.js';
 import { ScenarioUnit } from '../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
-import { SecureTransport } from '../../../SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.js';
-import { UnknownTaggedComponent } from '../../../UnknownTaggedComponent/latest/src/ts/EAM/layer2/UnknownTaggedComponent.js';
+import { SecureTransport } from '../../SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.js';
+import { UnknownTaggedComponent } from '../../UnknownTaggedComponent/latest/src/ts/EAM/layer2/UnknownTaggedComponent.js';
 
 /**
  * The canonical form of the CURRENT increment (spec 14 I3): SC4 component strings and legacy untyped instance strings (I1/I2),

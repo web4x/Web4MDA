@@ -498,6 +498,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
 
   /** The model sources `load()` found — one `XDefinition` per class, by class name (spec 12 rule 5); undefined until loaded. */
   private static definitions: Map<string, { readonly model: ClassModel }> | undefined = undefined;
+  /** The STORED models a state change has taken in hand this process (I5): an edited model IS the state classes() and every layout see. */
+  private static edits: Map<string, ClassModel> = new Map();
 
   /**
    * Loads every component's model sources ONCE per process (spec 12 rule 5, oopPO mechanism ruling): walks the Package's
@@ -524,6 +526,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       places.set(definition.model.name, path);
     }
     M1Catalog.definitions = found;
+    M1Catalog.edits = new Map(); // a (re)load starts from the sources
     M1Catalog.places = places;
   }
 
@@ -559,9 +562,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * anything (the namespace from a container, plan d729ecd I3). A state change (move()) edits THIS, never a derived view.
    */
   storedModel(name: string): ClassModel {
+    const edited = M1Catalog.edits.get(name);
+    if (edited !== undefined) return edited;
     const definition = M1Catalog.loaded.get(name);
     if (definition === undefined) throw new Error(`M1Catalog: no model source defines '${name}'`);
-    return definition.model;
+    const model = definition.model; // a Definition answers a FRESH model each time — the one taken in hand is kept, so an edit is SEEN
+    M1Catalog.edits.set(name, model);
+    return model;
   }
 
   /** The classes that depend on `name` — the DERIVED opposite end of the dependency relationship (plan d729ecd I2), never stored. */
@@ -624,7 +631,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * tree, never a hand list), in the tree's own order (NodeJSFolder lists by name). THROWS before `load()`.
    */
   classes(): ClassModel[] {
-    return [...M1Catalog.loaded.values()].map((definition) => definition.model); // the STORED namespace IS the location (I4c)
+    return [...M1Catalog.loaded.entries()].map(([name, definition]) => M1Catalog.edits.get(name) ?? definition.model); // the STORED namespace IS the location (I4c); an edit in hand wins
   }
 
   abstractClasses(): ClassModel[] {

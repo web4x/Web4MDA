@@ -15,6 +15,7 @@ abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements 
   -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
   +scenario: ScenarioUnit
   +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
   +initFromScenario(unit: ScenarioUnit): this
 }
 @enduml

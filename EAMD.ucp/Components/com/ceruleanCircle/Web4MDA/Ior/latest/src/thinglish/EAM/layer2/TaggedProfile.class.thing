@@ -1,0 +1,16 @@
+namespace com.ceruleanCircle.Web4MDA.Ior
+
+dependency com.ceruleanCircle.Web4MDA.Ior.TaggedComponent.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.TaggedProfileModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+abstract class TaggedProfile<M extends TaggedProfileModel = TaggedProfileModel> extends UcpComponent<M> {
+
+  property tag: number get {
+    return this.model.tag ?? 0;
+  }
+
+  property components: TaggedComponent[] get {
+    return this.model.components ?? [];
+  }
+}

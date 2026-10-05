@@ -333,6 +333,21 @@ export class M1Layout extends UcpComponent<FileModel> {
     return created;
   }
 
+  /**
+   * The namespace a unit's home DERIVES to (I5, oopPO rulings A + 1): a model a component OWNS (rule 4 b) — its holder's;
+   * a shared unit — the Package rule 6 picks over ALL its users, plus the unit's own segments below its old Package (rule 2).
+   */
+  derivedNamespace(c: ClassModel): string {
+    const holder = this.heldBy(c);
+    if (holder !== '') return this.models.get(holder)?.namespace ?? '';
+    const segments = c.namespace.split('.');
+    let i = segments.length - 1;
+    while (i > 0 && !this.isPackageSegment(segments[i] ?? '')) i -= 1;
+    const owner = this.ownerOf(c);
+    const base = owner === this.packageName ? this.packageName : `${this.models.get(owner)?.namespace ?? ''}.${owner}`;
+    return [base, ...segments.slice(i + 1)].join('.');
+  }
+
   /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder. */
   private isComponent(name: string): boolean {
     return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);

@@ -904,6 +904,30 @@ export class M1LayoutDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
+          uuid: '7370eddc-f1c9-4c2a-9ba7-dd3f6494fb14',
+          name: 'derivedNamespace',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '0fa11ae6-12a2-492f-84d4-7fcd7c66cf32',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const holder = this.heldBy(c);',
+            "if (holder !== '') return this.models.get(holder)?.namespace ?? '';",
+            "const segments = c.namespace.split('.');",
+            'let i = segments.length - 1;',
+            "while (i > 0 && !this.isPackageSegment(segments[i] ?? '')) i -= 1;",
+            'const owner = this.ownerOf(c);',
+            "const base = owner === this.packageName ? this.packageName : `${this.models.get(owner)?.namespace ?? ''}.${owner}`;",
+            "return [base, ...segments.slice(i + 1)].join('.');",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: 'eda8c443-0e85-406a-849c-dbaaca5317f1',
           name: 'isComponent',
           parameters: [

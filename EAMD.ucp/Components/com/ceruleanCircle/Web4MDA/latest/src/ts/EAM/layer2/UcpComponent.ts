@@ -115,7 +115,28 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
       if (located.length > 0) throw new Error(`${name}.move: ${d} names a location in a dependency fact (${located.map((i) => i.declaredBy).join(', ')}) — rule 8`);
     }
     model.namespace = target === '' ? layout.packageName : `${catalog.classNamed(target).namespace}.${target}`; // ONE value, relative, never empty (Tron, DRY: I4c)
-    return [await catalog.persist(model)];
+    const written = [await catalog.persist(model)];
+    for (const unit of this.rehome(catalog, [], 0)) written.push(await catalog.persist(unit)); // SAME mutation (I5 rulings A + 1)
+    return written;
+  }
+
+  /**
+   * After a namespace change: every unit whose HOME changed takes its new namespace — derived, never a list (I5, oopPO
+   * rulings A + 1): a model a component OWNS (rule 4 b, sole user) follows its holder; a shared unit takes the Package
+   * segment rule 6 now picks over ALL its users, keeping its lower segments. Components move only by their own move().
+   * Repeats until nothing changes (a moved unit can change another's users' Package). Returns the changed stored models.
+   */
+  private rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[] {
+    if (round > catalog.classes().length) throw new Error(`${this.constructor.name}.move: rehoming does not converge`);
+    const layout = catalog.homeLayout('');
+    const moving = catalog.classes().filter((c) => layout.ownerOf(c) !== c.name && layout.derivedNamespace(c) !== c.namespace);
+    if (moving.length === 0) return changed;
+    for (const c of moving) {
+      const stored = catalog.storedModel(c.name);
+      stored.namespace = layout.derivedNamespace(c);
+      if (!changed.includes(stored)) changed.push(stored);
+    }
+    return this.rehome(catalog, changed, round + 1);
   }
 
   initFromScenario(unit: ScenarioUnit): this {

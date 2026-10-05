@@ -1,7 +1,0 @@
-namespace com.ceruleanCircle.Web4MDA
-
-dependency com.ceruleanCircle.Web4MDA.TaggedComponent.latest
-dependency com.ceruleanCircle.Web4MDA.TaggedComponentModel.latest
-
-class UnknownTaggedComponent extends TaggedComponent<TaggedComponentModel> {
-}

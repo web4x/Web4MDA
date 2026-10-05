@@ -262,6 +262,17 @@ export class M1Layout extends UcpComponent {
     return created;
   }
 
+  derivedNamespace(c) {
+    const holder = this.heldBy(c);
+    if (holder !== '') return this.models.get(holder)?.namespace ?? '';
+    const segments = c.namespace.split('.');
+    let i = segments.length - 1;
+    while (i > 0 && !this.isPackageSegment(segments[i] ?? '')) i -= 1;
+    const owner = this.ownerOf(c);
+    const base = owner === this.packageName ? this.packageName : `${this.models.get(owner)?.namespace ?? ''}.${owner}`;
+    return [base, ...segments.slice(i + 1)].join('.');
+  }
+
   isComponent(name) {
     return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
   }

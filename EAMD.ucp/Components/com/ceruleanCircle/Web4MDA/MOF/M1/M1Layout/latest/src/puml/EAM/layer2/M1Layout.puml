@@ -48,6 +48,7 @@ class M1Layout extends UcpComponent {
   -component(name: string): void
   -unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent
   -plain(parent: UcpComponent, name: string): UcpComponent
+  +derivedNamespace(c: ClassModel): string
   -isComponent(name: string): boolean
   -parentOf(name: string): UcpComponent
   -owningPackage: UcpComponent

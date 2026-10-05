@@ -458,6 +458,8 @@ class M1Catalog extends UcpComponent {
   }
   /** The model sources `load()` found — one `XDefinition` per class, by class name (spec 12 rule 5); undefined until loaded. */
   static definitions = void 0;
+  /** The STORED models a state change has taken in hand this process (I5): an edited model IS the state classes() and every layout see. */
+  static edits = /* @__PURE__ */ new Map();
   /**
    * Loads every component's model sources ONCE per process (spec 12 rule 5, oopPO mechanism ruling): walks the Package's
    * component tree through NodeJSFolder (rule 2) and imports each `<Component>/latest/model/<X>Definition.ts` (Tron Q1).
@@ -486,6 +488,7 @@ class M1Catalog extends UcpComponent {
       places.set(definition.model.name, path);
     }
     M1Catalog.definitions = found;
+    M1Catalog.edits = /* @__PURE__ */ new Map();
     M1Catalog.places = places;
   }
   /** Where `load()` FOUND each model source (absolute) — the REALISED place, which a pending move() does not change. */
@@ -516,9 +519,13 @@ class M1Catalog extends UcpComponent {
    * anything (the namespace from a container, plan d729ecd I3). A state change (move()) edits THIS, never a derived view.
    */
   storedModel(name) {
+    const edited = M1Catalog.edits.get(name);
+    if (edited !== void 0) return edited;
     const definition = M1Catalog.loaded.get(name);
     if (definition === void 0) throw new Error(`M1Catalog: no model source defines '${name}'`);
-    return definition.model;
+    const model = definition.model;
+    M1Catalog.edits.set(name, model);
+    return model;
   }
   /** The classes that depend on `name` — the DERIVED opposite end of the dependency relationship (plan d729ecd I2), never stored. */
   dependants(name) {
@@ -570,7 +577,7 @@ class M1Catalog extends UcpComponent {
    * tree, never a hand list), in the tree's own order (NodeJSFolder lists by name). THROWS before `load()`.
    */
   classes() {
-    return [...M1Catalog.loaded.values()].map((definition) => definition.model);
+    return [...M1Catalog.loaded.entries()].map(([name, definition]) => M1Catalog.edits.get(name) ?? definition.model);
   }
   abstractClasses() {
     return this.classes().filter((c) => c.isAbstract);
