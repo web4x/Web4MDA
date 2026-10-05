@@ -2,7 +2,7 @@ namespace com.ceruleanCircle.Web4MDA.MOF.M3
 
 dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
-dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
+dependency com.ceruleanCircle.Web4MDA.M3Element.latest
 
 class M3Method extends M3Element<MethodModel> {
 

@@ -140,6 +140,14 @@ export class M1Layout extends UcpComponent {
     return '';
   }
 
+  placedNamespace(c) {
+    const owner = this.ownerOf(c);
+    if (owner === this.packageName) return this.packageName;
+    const home = this.models.get(owner);
+    if (home === undefined) throw new Error(`M1Layout: ${c.name} is owned by '${owner}', which is not a laid-out class`);
+    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? home.namespace : `${home.namespace}.${owner}`;
+  }
+
   segmentsOf(c) {
     const segments = c.namespace.split('.');
     if (segments[0] !== this.packageName || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is RELATIVE to the package, rooted at '${this.packageName}', never empty (Tron, I4c)`);

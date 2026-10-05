@@ -445,6 +445,27 @@ export class M1LayoutDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: 'b2fd234c-74a3-4e2c-af26-cfde6ddc2324',
+          name: 'placedNamespace',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '06103a8a-36aa-4f4d-91e4-176577975015',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const owner = this.ownerOf(c);',
+            'if (owner === this.packageName) return this.packageName;',
+            'const home = this.models.get(owner);',
+            "if (home === undefined) throw new Error(`M1Layout: ${c.name} is owned by '${owner}', which is not a laid-out class`);",
+            'return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? home.namespace : `${home.namespace}.${owner}`;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: 'c14138a6-914d-427e-ae5d-156695c1e28f',
           name: 'segmentsOf',
           parameters: [

@@ -15,7 +15,7 @@ export class M3ElementDefinition {
       name: 'M3Element',
       level: 'M3',
       language: '',
-      namespace: 'Web4MDA.MOF.M3',
+      namespace: 'Web4MDA',
       isAbstract: true,
       isEntry: true,
       typeParameters: ['M extends Model = Model'],

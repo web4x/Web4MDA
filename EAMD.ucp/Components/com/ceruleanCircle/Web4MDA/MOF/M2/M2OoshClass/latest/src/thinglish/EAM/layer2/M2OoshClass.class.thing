@@ -12,7 +12,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
-dependency com.ceruleanCircle.Web4MDA.NameUuid.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.NameUuid.latest
 
 class M2OoshClass extends M2ES2020Class instanceOf M3Class {
 

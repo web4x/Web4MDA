@@ -181,6 +181,19 @@ export class M1Layout extends UcpComponent<FileModel> {
     return '';
   }
 
+  /**
+   * The namespace a class's PLACEMENT implies (rule 6 + I4c, oopPO I4d): the Package root for a unit of the Package; a
+   * component's own namespace for the component itself, its bound model and any unit it holds; `<namespace>.<package>` for
+   * a unit of a sub-Package. Stored namespace == this, for EVERY class, at every step (the I4d/I5 folder == namespace arm).
+   */
+  placedNamespace(c: ClassModel): string {
+    const owner = this.ownerOf(c);
+    if (owner === this.packageName) return this.packageName;
+    const home = this.models.get(owner);
+    if (home === undefined) throw new Error(`M1Layout: ${c.name} is owned by '${owner}', which is not a laid-out class`);
+    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? home.namespace : `${home.namespace}.${owner}`;
+  }
+
   /** The segments of a class's relative namespace BELOW the package root — a missing root or an empty segment is a named error. */
   private segmentsOf(c: ClassModel): string[] {
     const segments = c.namespace.split('.');
