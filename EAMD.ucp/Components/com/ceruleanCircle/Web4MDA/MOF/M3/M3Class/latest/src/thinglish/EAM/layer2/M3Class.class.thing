@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA.MOF.M3
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
-dependency com.ceruleanCircle.Web4MDA.M3Element.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Method.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 

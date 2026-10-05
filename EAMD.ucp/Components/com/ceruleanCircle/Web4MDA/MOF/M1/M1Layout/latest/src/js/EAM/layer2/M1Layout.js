@@ -117,7 +117,7 @@ export class M1Layout extends UcpComponent {
     this.visiting.delete(c.name);
     const first = chains[0];
     if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
-    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
+    return first.find((owner) => this.isPackageSegment(owner) && chains.every((chain) => chain.includes(owner))) ?? this.packageName; // rule 6 picks ONLY the Package segment (Tron 2026-10-05)
   }
 
   userEnclosures(user) {
@@ -140,12 +140,14 @@ export class M1Layout extends UcpComponent {
     return '';
   }
 
-  placedNamespace(c) {
+  heldBy(c) {
     const owner = this.ownerOf(c);
-    if (owner === this.packageName) return this.packageName;
-    const home = this.models.get(owner);
-    if (home === undefined) throw new Error(`M1Layout: ${c.name} is owned by '${owner}', which is not a laid-out class`);
-    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? home.namespace : `${home.namespace}.${owner}`;
+    if (owner === this.packageName) return '';
+    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? owner : '';
+  }
+
+  isPackageSegment(owner) {
+    return owner === this.packageName || this.isPackage(owner);
   }
 
   segmentsOf(c) {
@@ -162,7 +164,13 @@ export class M1Layout extends UcpComponent {
     const owner = this.owners.get(name);
     const layer = this.layers.get(name);
     if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);
-    return this.unitFolder(this.versionOf(owner), directory, layer);
+    return this.unitFolder(this.homeOf(name, owner), directory, layer);
+  }
+
+  homeOf(name, owner) {
+    const model = this.models.get(name);
+    const holder = model === undefined ? owner : this.heldBy(model);
+    return holder === '' ? Version.latest(this.parentOf(name)) : this.versionOf(holder);
   }
 
   packageUnitFolder(model, directory) {
@@ -199,7 +207,7 @@ export class M1Layout extends UcpComponent {
   definitionFolder(name) {
     const owner = this.owners.get(name);
     if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);
-    return this.plain(this.versionOf(owner), 'model');
+    return this.plain(this.homeOf(name, owner), 'model');
   }
 
   walk(a, b, file) {

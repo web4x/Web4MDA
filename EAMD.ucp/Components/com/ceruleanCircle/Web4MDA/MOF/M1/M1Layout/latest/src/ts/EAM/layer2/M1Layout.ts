@@ -155,7 +155,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     this.visiting.delete(c.name);
     const first = chains[0];
     if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
-    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
+    return first.find((owner) => this.isPackageSegment(owner) && chains.every((chain) => chain.includes(owner))) ?? this.packageName; // rule 6 picks ONLY the Package segment (Tron 2026-10-05)
   }
 
   /** The Packages around one USER's owner. The exempt placed unit owns no units (d2cf919); an unknown user is an error, never a guess. */
@@ -182,16 +182,18 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   /**
-   * The namespace a class's PLACEMENT implies (rule 6 + I4c, oopPO I4d): the Package root for a unit of the Package; a
-   * component's own namespace for the component itself, its bound model and any unit it holds; `<namespace>.<package>` for
-   * a unit of a sub-Package. Stored namespace == this, for EVERY class, at every step (the I4d/I5 folder == namespace arm).
+   * The COMPONENT whose own folder holds a class — the component itself, its bound model, a unit of a non-Package component —
+   * or '' for a unit of a Package, which sits in its NAMESPACE folder: every namespace maps to a folder (Tron, eamd-ucp rule 2).
    */
-  placedNamespace(c: ClassModel): string {
+  heldBy(c: ClassModel): string {
     const owner = this.ownerOf(c);
-    if (owner === this.packageName) return this.packageName;
-    const home = this.models.get(owner);
-    if (home === undefined) throw new Error(`M1Layout: ${c.name} is owned by '${owner}', which is not a laid-out class`);
-    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? home.namespace : `${home.namespace}.${owner}`;
+    if (owner === this.packageName) return '';
+    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? owner : '';
+  }
+
+  /** Whether an owner is a PACKAGE segment — the root Package or a component that contains components (rule 6 selects only these). */
+  isPackageSegment(owner: string): boolean {
+    return owner === this.packageName || this.isPackage(owner);
   }
 
   /** The segments of a class's relative namespace BELOW the package root — a missing root or an empty segment is a named error. */
@@ -211,7 +213,14 @@ export class M1Layout extends UcpComponent<FileModel> {
     const owner = this.owners.get(name);
     const layer = this.layers.get(name);
     if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);
-    return this.unitFolder(this.versionOf(owner), directory, layer);
+    return this.unitFolder(this.homeOf(name, owner), directory, layer);
+  }
+
+  /** The Version a class's files sit in: its holder's latest or — a Package unit — the latest of its NAMESPACE folder (eamd-ucp rule 2). */
+  private homeOf(name: string, owner: string): UcpComponent {
+    const model = this.models.get(name);
+    const holder = model === undefined ? owner : this.heldBy(model);
+    return holder === '' ? Version.latest(this.parentOf(name)) : this.versionOf(holder);
   }
 
   /**
@@ -265,7 +274,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   definitionFolder(name: string): UcpComponent {
     const owner = this.owners.get(name);
     if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);
-    return this.plain(this.versionOf(owner), 'model');
+    return this.plain(this.homeOf(name, owner), 'model');
   }
 
   /** The relative walk between two BREADCRUMBS (rule 8), then `file`: `./X.js`, `../../layer3/X.js`, … */

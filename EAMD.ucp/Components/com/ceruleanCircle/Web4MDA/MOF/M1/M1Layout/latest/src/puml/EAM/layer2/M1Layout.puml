@@ -27,10 +27,12 @@ class M1Layout extends UcpComponent {
   -userEnclosures(user: string): string[]
   -enclosures(owner: string): string[]
   +containerOf(c: ClassModel): string
-  +placedNamespace(c: ClassModel): string
+  +heldBy(c: ClassModel): string
+  +isPackageSegment(owner: string): boolean
   -segmentsOf(c: ClassModel): string[]
   +isPackage(name: string): boolean
   +classFolder(name: string, directory: string): UcpComponent
+  -homeOf(name: string, owner: string): UcpComponent
   +packageUnitFolder(model: ClassModel, directory: string): UcpComponent
   +packageFolder(segments: string[]): UcpComponent
   -descend(folder: UcpComponent, segments: string[]): UcpComponent

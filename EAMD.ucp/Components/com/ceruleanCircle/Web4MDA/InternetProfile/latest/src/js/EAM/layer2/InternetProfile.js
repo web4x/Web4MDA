@@ -1,4 +1,4 @@
-import { InternetProfileModel } from '../layer3/InternetProfileModel.js';
+import { InternetProfileModel } from '../../../../../../latest/src/js/EAM/layer3/InternetProfileModel.js';
 import { ObjectKey } from '../../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
 import { TaggedProfile } from '../../../../../../latest/src/js/EAM/layer2/TaggedProfile.js';
 

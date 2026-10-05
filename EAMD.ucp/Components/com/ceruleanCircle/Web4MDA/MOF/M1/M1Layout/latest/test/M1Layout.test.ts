@@ -100,8 +100,11 @@ class LayoutOracle {
   files(n: string, isInterface: boolean): string[] {
     const base = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the repository's component tree (spec 12 rule 6 (a)); a component sits BESIDE the Package's Version (rule 4)
     const owner = this.owner(n);
-    const ns = new RelativeNamespace().init(this.declared.get(owner)?.namespace ?? '').below.map((x) => `${x}/`).join('');
-    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
+    // eamd-ucp rule 2 (Tron 2026-10-05, "every namespace maps to a folder"): a Package unit sits in its OWN namespace folder (its
+    // Version there), a held unit in its holder's — the old "Package unit at the Package root" rule is retired (class (a))
+    const home = owner === 'Web4MDA' ? n : owner;
+    const ns = new RelativeNamespace().init(this.declared.get(home)?.namespace ?? '', home).below.map((x) => `${x}/`).join('');
+    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? `${ns}latest/` : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
     return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`), ...thing(n, isInterface).map((f) => at('thinglish', f))];
   }
@@ -145,9 +148,9 @@ class Imports {
 class RelativeNamespace {
   private segments: string[] = [];
   constructor() {}
-  init(namespace: string): this {
+  init(namespace: string, of: string = ''): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== 'Web4MDA') throw new Error(`oracle: namespace '${namespace}' is not rooted at 'Web4MDA' (I4c)`);
+    if (namespace === '' || s[0] !== 'Web4MDA') throw new Error(`oracle: namespace '${namespace}' of '${of}' is not rooted at 'Web4MDA' (I4c)`);
     this.segments = s.slice(1);
     return this;
   }

@@ -1,7 +1,7 @@
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ClassModel.class.js';
 import { M3Attribute } from '../../../../../../M3Attribute/latest/src/thinglish.ts/EAM/layer2/M3Attribute.class.js';
 import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
-import { M3Element } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/M3Element.class.js';
+import { M3Element } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/M3Element.class.js';
 import { M3Method } from '../../../../../../M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.js';
 import { M3Relationship } from '../../../../../../M3Relationship/latest/src/thinglish.ts/EAM/layer2/M3Relationship.class.js';
 

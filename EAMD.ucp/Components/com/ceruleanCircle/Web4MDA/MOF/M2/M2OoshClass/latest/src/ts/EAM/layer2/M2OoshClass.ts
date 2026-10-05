@@ -10,7 +10,7 @@ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/ts/EAM
 import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
 import { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
-import { NameUuid } from './NameUuid.js';
+import { NameUuid } from '../../../../../../../../latest/src/ts/EAM/layer2/NameUuid.js';
 
 /**
  * M2 — the OOSH class concept (Tron, spec/oosh-mda.md): OOSH (pseudo-OOP Bash) as a Web4MDA generation

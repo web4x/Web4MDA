@@ -1,7 +1,7 @@
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { M3Attribute } from '../../../../../../M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
-import { M3Element } from '../../../../../../../../latest/src/ts/EAM/layer2/M3Element.js';
+import { M3Element } from '../../../../../../latest/src/ts/EAM/layer2/M3Element.js';
 import { M3Method } from '../../../../../../M3Method/latest/src/ts/EAM/layer2/M3Method.js';
 import { M3Relationship } from '../../../../../../M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.js';
 

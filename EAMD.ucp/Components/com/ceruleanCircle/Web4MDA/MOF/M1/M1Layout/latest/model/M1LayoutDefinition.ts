@@ -381,7 +381,7 @@ export class M1LayoutDefinition {
             'this.visiting.delete(c.name);',
             'const first = chains[0];',
             'if (first === undefined) return this.packageName; // used by nothing: a unit of the Package',
-            'return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;',
+            'return first.find((owner) => this.isPackageSegment(owner) && chains.every((chain) => chain.includes(owner))) ?? this.packageName; // rule 6 picks ONLY the Package segment (Tron 2026-10-05)',
           ],
           visibility: 'private',
         }),
@@ -446,7 +446,7 @@ export class M1LayoutDefinition {
         }),
         new MethodModel().init({
           uuid: 'b2fd234c-74a3-4e2c-af26-cfde6ddc2324',
-          name: 'placedNamespace',
+          name: 'heldBy',
           parameters: [
             new ParameterModel().init({
               uuid: '06103a8a-36aa-4f4d-91e4-176577975015',
@@ -458,10 +458,25 @@ export class M1LayoutDefinition {
           returnType: 'string',
           body: [
             'const owner = this.ownerOf(c);',
-            'if (owner === this.packageName) return this.packageName;',
-            'const home = this.models.get(owner);',
-            "if (home === undefined) throw new Error(`M1Layout: ${c.name} is owned by '${owner}', which is not a laid-out class`);",
-            'return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? home.namespace : `${home.namespace}.${owner}`;',
+            "if (owner === this.packageName) return '';",
+            "return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? owner : '';",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'bbca2551-03da-4162-80ec-4fb09d5d4351',
+          name: 'isPackageSegment',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '2a65dade-a154-4f01-a0fa-5cf7270de594',
+              name: 'owner',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'return owner === this.packageName || this.isPackage(owner);',
           ],
           visibility: 'public',
         }),
@@ -523,9 +538,34 @@ export class M1LayoutDefinition {
             'const owner = this.owners.get(name);',
             'const layer = this.layers.get(name);',
             "if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);",
-            'return this.unitFolder(this.versionOf(owner), directory, layer);',
+            'return this.unitFolder(this.homeOf(name, owner), directory, layer);',
           ],
           visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '1d1740a2-0130-4239-8987-1a74fd461908',
+          name: 'homeOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '5fdf7a2c-bd35-4a50-98d6-d2ed831a59bf',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'c06a5494-76ba-4c61-879a-a1e912922061',
+              name: 'owner',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'UcpComponent',
+          body: [
+            'const model = this.models.get(name);',
+            'const holder = model === undefined ? owner : this.heldBy(model);',
+            "return holder === '' ? Version.latest(this.parentOf(name)) : this.versionOf(holder);",
+          ],
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: 'a89ea456-bc9d-419b-94cc-b210467f997d',
@@ -693,7 +733,7 @@ export class M1LayoutDefinition {
           body: [
             'const owner = this.owners.get(name);',
             "if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);",
-            "return this.plain(this.versionOf(owner), 'model');",
+            "return this.plain(this.homeOf(name, owner), 'model');",
           ],
           visibility: 'public',
         }),

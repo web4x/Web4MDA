@@ -1,0 +1,7 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M3
+
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+abstract class M3Element<M extends Model = Model> extends UcpComponent<M> {
+}

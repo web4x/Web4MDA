@@ -1,6 +1,6 @@
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
-import { M3Element } from '../../../../../../../../latest/src/ts/EAM/layer2/M3Element.js';
+import { M3Element } from '../../../../../../latest/src/ts/EAM/layer2/M3Element.js';
 
 /**
  * M3 — the class of attributes. An attribute is modelled once (AttributeModel: uuid, name, type,

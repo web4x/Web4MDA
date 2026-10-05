@@ -1,5 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js';
-import { M3Element } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/M3Element.class.js';
+import { M3Element } from '../../../../../../latest/src/thinglish.js/EAM/layer2/M3Element.class.js';
 
 export class M3Attribute extends M3Element {
   constructor() {
