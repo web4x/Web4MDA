@@ -17,7 +17,7 @@ export class BrowserFileDefinition {
       name: 'BrowserFile',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [

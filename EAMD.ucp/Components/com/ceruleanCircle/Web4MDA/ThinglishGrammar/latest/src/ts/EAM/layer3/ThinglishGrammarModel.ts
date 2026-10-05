@@ -4,8 +4,8 @@ export class ThinglishGrammarModel extends ItemModel {
   ebnf = `unit              = namespace , { dependency } , ( class | interface ) ;
 namespace         = "namespace" , qualifiedName ;
 dependency        = "dependency" , qualifiedName , "." , version ;
-class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "packagedIn" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ;
-interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , [ "containedBy" , type ] , [ "packagedIn" , type ] , "{" , body , "}" ;
+class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ;
+interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , [ "containedBy" , type ] , "{" , body , "}" ;
 body              = { attribute } , { relationship } , { collection } , { property } , { method } ;
 attributeModifier = "static" | "private" | "protected" | "override" | "readonly" ;
 methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
@@ -22,7 +22,7 @@ version           = "latest" | "prod" | tag ;`;
   elements: Record<string, string> = { class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
   held: Record<string, string> = {};
   instances: Record<string, string> = { namespace: 'Namespace' };
-  modifiers: Record<string, string[]> = { abstract: ['M3Class.isAbstract', 'M3Method.isAbstract'], static: ['M3Attribute.isStatic', 'M3Method.isStatic'], private: ['M3Attribute.visibility', 'M3Method.visibility'], protected: ['M3Attribute.visibility', 'M3Method.visibility'], override: ['M3Attribute.isOverride', 'M3Method.isOverride'], async: ['M3Method.isAsync'], readonly: ['M3Attribute.isReadonly'], contains: ['M3Relationship.kind'], containedBy: ['M3Relationship.kind'], references: ['M3Relationship.kind'], instanceOf: ['M3Relationship.kind'], packagedIn: ['M3Relationship.kind'], dependency: ['M3Relationship.kind'], redefines: ['M3Relationship.redefines'] };
+  modifiers: Record<string, string[]> = { abstract: ['M3Class.isAbstract', 'M3Method.isAbstract'], static: ['M3Attribute.isStatic', 'M3Method.isStatic'], private: ['M3Attribute.visibility', 'M3Method.visibility'], protected: ['M3Attribute.visibility', 'M3Method.visibility'], override: ['M3Attribute.isOverride', 'M3Method.isOverride'], async: ['M3Method.isAsync'], readonly: ['M3Attribute.isReadonly'], contains: ['M3Relationship.kind'], containedBy: ['M3Relationship.kind'], references: ['M3Relationship.kind'], instanceOf: ['M3Relationship.kind'], dependency: ['M3Relationship.kind'], redefines: ['M3Relationship.redefines'] };
   constructor() {
     super();
   }

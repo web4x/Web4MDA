@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface RelationshipModel extends ItemModel {
-  attribute kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'packagedIn' | '' = ''
+  attribute kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = ''
   attribute source = ''
   attribute target = ''
   attribute multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''

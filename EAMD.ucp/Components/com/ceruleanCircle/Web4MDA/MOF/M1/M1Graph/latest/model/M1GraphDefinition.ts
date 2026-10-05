@@ -18,7 +18,7 @@ export class M1GraphDefinition {
       name: 'M1Graph',
       level: 'M1',
       language: '',
-      namespace: 'MOF.M1',
+      namespace: 'Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [
@@ -165,7 +165,7 @@ export class M1GraphDefinition {
           returnType: 'this',
           body: [
             'const placed = catalog.placedModel();',
-            "this.nodes = [...this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));",
+            "this.nodes = [...this.nodes.filter((n) => n.namespace === 'Web4MDA.MOF' || n.namespace.startsWith('Web4MDA.MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));",
             'this.placed = [placed.name];',
             'return this;',
           ],

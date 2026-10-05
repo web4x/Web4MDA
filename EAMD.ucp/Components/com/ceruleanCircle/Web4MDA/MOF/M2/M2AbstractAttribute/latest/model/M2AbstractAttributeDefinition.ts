@@ -16,7 +16,7 @@ export class M2AbstractAttributeDefinition {
       name: 'M2AbstractAttribute',
       level: 'M2',
       language: '',
-      namespace: 'MOF.M2',
+      namespace: 'Web4MDA.MOF.M2',
       isEntry: true,
       typeArguments: { UcpComponent: ['AttributeModel'] },
       imports: [

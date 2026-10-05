@@ -15,7 +15,7 @@ export class OoshUnitModelDefinition {
       name: 'OoshUnitModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '7f025488-cf67-4984-9df5-355c1f1689e0',

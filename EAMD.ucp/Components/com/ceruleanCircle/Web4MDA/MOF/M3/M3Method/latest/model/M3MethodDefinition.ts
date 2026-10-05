@@ -16,7 +16,7 @@ export class M3MethodDefinition {
       name: 'M3Method',
       level: 'M3',
       language: '',
-      namespace: 'MOF.M3',
+      namespace: 'Web4MDA.MOF.M3',
       isEntry: true,
       typeArguments: { M3Element: ['MethodModel'] },
       imports: [

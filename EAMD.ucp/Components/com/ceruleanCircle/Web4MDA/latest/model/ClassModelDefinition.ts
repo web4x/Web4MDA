@@ -18,7 +18,7 @@ export class ClassModelDefinition {
       name: 'ClassModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
@@ -172,7 +172,7 @@ export class ClassModelDefinition {
           name: 'sourceUnit',
           returnType: 'string',
           body: [
-            "return `${this.namespace === '' ? '' : `${this.namespace.replace(/\\./g, '/')}/`}${this.name}`;",
+            "return [...this.namespace.split('.').slice(1), this.name].join('/'); // the namespace is RELATIVE: its root segment IS the package (I4c)",
           ],
           visibility: 'public',
           isGetter: true,

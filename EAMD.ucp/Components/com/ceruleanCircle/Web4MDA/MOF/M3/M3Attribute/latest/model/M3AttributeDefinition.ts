@@ -16,7 +16,7 @@ export class M3AttributeDefinition {
       name: 'M3Attribute',
       level: 'M3',
       language: '',
-      namespace: 'MOF.M3',
+      namespace: 'Web4MDA.MOF.M3',
       isEntry: true,
       typeArguments: { M3Element: ['AttributeModel'] },
       imports: [

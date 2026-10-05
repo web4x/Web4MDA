@@ -1,6 +1,6 @@
-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
-import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 
 /**
  * The model source of `NameUuid` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
@@ -15,7 +15,7 @@ export class NameUuidDefinition {
       name: 'NameUuid',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       methods: [
         new MethodModel().init({
           uuid: 'e73dd784-4b2b-405c-9a01-30c9c513c0cf',

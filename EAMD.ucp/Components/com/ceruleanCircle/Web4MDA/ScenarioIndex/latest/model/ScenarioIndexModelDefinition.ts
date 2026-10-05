@@ -16,7 +16,7 @@ export class ScenarioIndexModelDefinition {
       description: 'The model generates the `ScenarioIndexModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'a0447ef0-85bd-4969-bc77-9bb06cc6ad90',

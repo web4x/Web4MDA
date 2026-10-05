@@ -17,7 +17,7 @@ export class TaggedProfileModelDefinition {
       description: 'CORBA TaggedProfile `{tag, data}`: the tag and the tagged components (0..n). Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '8dad724b-7a43-4350-b5f3-7a4fa8196077',

@@ -16,7 +16,7 @@ export class RepositoryIdModelDefinition {
       description: 'CORBA type_id: an instance of the existing `Namespace`, the name, an instance of the existing `Version`. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'bf4d1463-346c-492c-b95e-3945f7b71bc5',

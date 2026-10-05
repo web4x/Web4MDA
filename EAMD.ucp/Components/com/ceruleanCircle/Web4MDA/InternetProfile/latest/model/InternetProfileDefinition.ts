@@ -17,7 +17,7 @@ export class InternetProfileDefinition {
       description: 'TAG_INTERNET_IOP: the IIOP profile — `<host>:<port>` and the object key. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { TaggedProfile: ['InternetProfileModel'] },
       imports: [

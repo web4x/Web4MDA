@@ -1,7 +1,7 @@
 import { ItemModel } from './ItemModel.class.js';
 
 export class RelationshipModel extends ItemModel {
-  kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'packagedIn' | '' = '';
+  kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
   source = '';
   target = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';

@@ -44,7 +44,7 @@ export class ClassModel extends ItemModel {
 
   /** Where this class's source unit is below `src/`, DERIVED from its namespace (`MOF.M3` → `MOF/M3/M3Class`) — never stored. */
   get sourceUnit(): string {
-    return `${this.namespace === '' ? '' : `${this.namespace.replace(/\./g, '/')}/`}${this.name}`;
+    return [...this.namespace.split('.').slice(1), this.name].join('/'); // the namespace is RELATIVE: its root segment IS the package (I4c)
   }
 
   /** A target with the type arguments this class binds it to, as TypeScript writes it. */

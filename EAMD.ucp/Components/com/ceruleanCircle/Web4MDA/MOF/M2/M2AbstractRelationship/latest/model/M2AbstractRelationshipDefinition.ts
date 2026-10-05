@@ -16,7 +16,7 @@ export class M2AbstractRelationshipDefinition {
       name: 'M2AbstractRelationship',
       level: 'M2',
       language: '',
-      namespace: 'MOF.M2',
+      namespace: 'Web4MDA.MOF.M2',
       isEntry: true,
       typeArguments: { UcpComponent: ['RelationshipModel'] },
       imports: [

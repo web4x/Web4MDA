@@ -142,7 +142,15 @@ class M1Layout extends UcpComponent<FileModel> {
   }
 
   containerOf(c: ClassModel): string {
-    return c.relationships.find((r) => r.kind === 'packagedIn')?.target ?? '';
+    const segments = this.segmentsOf(c);
+    for (let i = segments.length - 1; i >= 0; i -= 1) if (this.isComponent(segments[i] ?? '')) return segments[i] ?? '';
+    return '';
+  }
+
+  private segmentsOf(c: ClassModel): string[] {
+    const segments = c.namespace.split('.');
+    if (segments[0] !== this.packageName || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is RELATIVE to the package, rooted at '${this.packageName}', never empty (Tron, I4c)`);
+    return segments.slice(1);
   }
 
   isPackage(name: string): boolean {
@@ -246,10 +254,20 @@ class M1Layout extends UcpComponent<FileModel> {
 
   private parentOf(name: string): UcpComponent {
     const model = this.models.get(name);
-    const container = model === undefined ? '' : this.containerOf(model);
-    if (container !== '') return this.folderOf(container);
-    const namespace = model?.namespace ?? '';
-    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+    if (model === undefined) return this.owningPackage;
+    let folder = this.owningPackage;
+    const segments = this.segmentsOf(model);
+    segments.forEach((segment, i) => {
+      if (!this.isComponent(segment)) {
+        folder = Namespace.declare(segment, folder);
+        return;
+      }
+      const expected = [this.packageName, ...segments.slice(0, i)].join('.');
+      const actual = this.models.get(segment)?.namespace ?? '';
+      if (actual !== expected) throw new Error(`M1Layout: ${name} is in '${model.namespace}', but component ${segment} is in '${actual}', not '${expected}'`);
+      folder = this.folderOf(segment);
+    });
+    return folder;
   }
 
   private boundModel(name: string): string {

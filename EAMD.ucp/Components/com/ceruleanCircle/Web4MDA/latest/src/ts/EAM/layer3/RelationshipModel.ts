@@ -11,7 +11,7 @@ import { ItemModel } from './ItemModel.js';
  * never stored (plan d729ecd I2).
  */
 export class RelationshipModel extends ItemModel {
-  kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'packagedIn' | '' = '';
+  kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
   source = '';
   target = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';

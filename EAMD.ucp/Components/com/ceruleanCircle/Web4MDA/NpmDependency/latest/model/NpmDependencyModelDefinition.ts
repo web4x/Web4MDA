@@ -16,7 +16,7 @@ export class NpmDependencyModelDefinition {
       name: 'NpmDependencyModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'b60c9d36-23d7-4b09-a4bd-76411233f78b',

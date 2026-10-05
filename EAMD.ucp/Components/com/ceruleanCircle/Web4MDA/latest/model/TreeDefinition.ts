@@ -15,7 +15,7 @@ export class TreeDefinition {
       name: 'Tree',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isAbstract: true,
       isInterface: true,
       typeParameters: ['C extends Tree<any> = Tree<any>'],

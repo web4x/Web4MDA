@@ -40,7 +40,7 @@ export class M1Graph extends UcpComponent {
 
   mof(catalog = new M1Catalog().init()) {
     const placed = catalog.placedModel();
-    this.nodes = [...this.nodes.filter((n) => n.namespace === 'MOF' || n.namespace.startsWith('MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
+    this.nodes = [...this.nodes.filter((n) => n.namespace === 'Web4MDA.MOF' || n.namespace.startsWith('Web4MDA.MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
     this.placed = [placed.name];
     return this;
   }

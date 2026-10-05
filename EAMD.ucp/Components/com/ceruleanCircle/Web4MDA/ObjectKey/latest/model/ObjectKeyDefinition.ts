@@ -17,7 +17,7 @@ export class ObjectKeyDefinition {
       description: 'CORBA object_key: component vs instance is WHAT IT KEYS (rule 2). Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ObjectKeyModel'] },
       imports: [

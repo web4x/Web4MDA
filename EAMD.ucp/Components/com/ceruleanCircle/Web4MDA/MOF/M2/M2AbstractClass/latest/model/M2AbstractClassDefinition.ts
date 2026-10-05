@@ -17,7 +17,7 @@ export class M2AbstractClassDefinition {
       name: 'M2AbstractClass',
       level: 'M2',
       language: '',
-      namespace: 'MOF.M2',
+      namespace: 'Web4MDA.MOF.M2',
       isEntry: true,
       imports: [
         new ImportModel().init({

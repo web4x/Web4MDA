@@ -18,7 +18,7 @@ export class M2ES2020ClassDefinition {
       name: 'M2ES2020Class',
       level: 'M2',
       language: '',
-      namespace: 'MOF.M2',
+      namespace: 'Web4MDA.MOF.M2',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [

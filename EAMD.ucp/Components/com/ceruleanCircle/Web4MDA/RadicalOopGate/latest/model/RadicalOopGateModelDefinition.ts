@@ -15,7 +15,7 @@ export class RadicalOopGateModelDefinition {
       name: 'RadicalOopGateModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'f442e3d6-9bdb-49d4-b545-b72eeab745c9',

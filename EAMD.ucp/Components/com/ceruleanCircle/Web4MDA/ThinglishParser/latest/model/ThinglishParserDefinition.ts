@@ -18,7 +18,7 @@ export class ThinglishParserDefinition {
       description: 'The model generates the `ThinglishParser` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishParserModel'] },
       imports: [

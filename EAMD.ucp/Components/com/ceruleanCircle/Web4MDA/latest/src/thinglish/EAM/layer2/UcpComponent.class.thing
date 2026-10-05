@@ -2,7 +2,6 @@ namespace com.ceruleanCircle.Web4MDA
 
 dependency com.ceruleanCircle.Web4MDA.ScenarioUnit.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
-dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.Component.latest
@@ -13,7 +12,6 @@ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 dependency com.ceruleanCircle.Web4MDA.Mof.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
-dependency com.ceruleanCircle.Web4MDA.NameUuid.latest
 
 abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implements Displayable, Component, Folder {
   protected attribute heldUnits: UcpUnit[] = []
@@ -68,10 +66,10 @@ abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implemen
 
   async move(target: string, catalog: M1Catalog): Promise<string[]> {
     const name = this.constructor.name;
-    const model = catalog.storedModel(name); // the STORED state — classNamed() carries the derived namespace
+    const model = catalog.storedModel(name); // the STORED state: its namespace is the ONE location fact
+    const layout = catalog.homeLayout('');
     if (target === name) throw new Error(`${name}.move: a component is never packaged in itself`);
     if (target !== '') {
-      const layout = catalog.homeLayout('');
       if (layout.ownerOf(catalog.classNamed(target)) !== target) throw new Error(`${name}.move: '${target}' is not a component`);
       for (let c = target; c !== ''; c = layout.containerOf(catalog.classNamed(c))) if (c === name) throw new Error(`${name}.move: '${target}' is packaged in ${name} — a cycle`);
     }
@@ -79,20 +77,7 @@ abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implemen
       const located = catalog.classNamed(d).imports.filter((i) => /[/.]/.test(i.declaredBy));
       if (located.length > 0) throw new Error(`${name}.move: ${d} names a location in a dependency fact (${located.map((i) => i.declaredBy).join(', ')}) — rule 8`);
     }
-    model.relationships = model.relationships.filter((r) => r.kind !== 'packagedIn');
-    if (target !== '') {
-      model.relationships.push(
-        new RelationshipModel().init({
-          uuid: new NameUuid().of(`${model.uuid}:packagedIn`), // ONE placement fact per component: a move changes its target, never its identity (oopPO ruling (a))
-          name: '', // class-level: role-less, as the grammar expresses it (M2ThingClass.classLevel)
-          kind: 'packagedIn',
-          source: '',
-          target: target,
-          multiplicity: '1',
-          redefines: '',
-        }),
-      );
-    }
+    model.namespace = target === '' ? layout.packageName : `${catalog.classNamed(target).namespace}.${target}`; // ONE value, relative, never empty (Tron, DRY: I4c)
     return [await catalog.persist(model)];
   }
 

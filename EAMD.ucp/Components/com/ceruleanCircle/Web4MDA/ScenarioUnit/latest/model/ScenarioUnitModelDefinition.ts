@@ -17,7 +17,7 @@ export class ScenarioUnitModelDefinition {
       description: 'The model generates the `ScenarioUnitModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'eb30d9bf-0e2b-4a68-9bdf-69fdd199ec28',

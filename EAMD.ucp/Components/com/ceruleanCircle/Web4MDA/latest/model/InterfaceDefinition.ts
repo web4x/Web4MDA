@@ -14,7 +14,7 @@ export class InterfaceDefinition {
       name: 'Interface',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isAbstract: true,
       methods: [
         new MethodModel().init({

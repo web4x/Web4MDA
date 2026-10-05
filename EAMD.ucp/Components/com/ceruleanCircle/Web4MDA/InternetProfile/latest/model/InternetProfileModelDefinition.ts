@@ -17,7 +17,7 @@ export class InternetProfileModelDefinition {
       description: 'TAG_INTERNET_IOP (tag 0): host, port, the object key. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'e9239ec6-a717-4933-9fb9-28950d8e5a26',

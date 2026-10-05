@@ -17,7 +17,7 @@ export class TaggedComponentModelDefinition {
       description: 'CORBA TaggedComponent `{tag, data}`: the extension slot of a profile. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '03181c7d-cf7d-4f11-a4f5-a3760071a937',

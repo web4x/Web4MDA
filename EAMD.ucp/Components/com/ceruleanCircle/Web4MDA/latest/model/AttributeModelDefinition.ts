@@ -16,7 +16,7 @@ export class AttributeModelDefinition {
       name: 'AttributeModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '41c46056-c410-4d90-ab1c-2c1be6a0167f',

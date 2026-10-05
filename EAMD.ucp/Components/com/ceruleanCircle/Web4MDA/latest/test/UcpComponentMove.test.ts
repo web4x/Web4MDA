@@ -81,8 +81,8 @@ describe('plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of 
       expect(start, 'hunk inside the literal').toBeGreaterThan(open);
       expect(start + count - 1, 'hunk inside the literal').toBeLessThan(close);
     }
-    expect(text.join('\n')).toContain("kind: 'packagedIn'");
-    expect(text.join('\n')).toContain("target: 'Ior'");
+    const changed = scratch.git('diff', '-U0', '--', DEFINITION).split('\n').filter((l) => /^[-+] /.test(l)); // I4c: the diff is ONE value
+    expect(changed).toEqual(["-      namespace: 'Web4MDA',", "+      namespace: 'Web4MDA.Ior',"]);
   }, 120000);
 
   it('the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip)', () => {
@@ -113,17 +113,8 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
     const catalog = new M1Catalog().init();
     await expect(new RepositoryId().move(MOVED, catalog)).rejects.toThrow(/never packaged in itself/);
     await expect(new RepositoryId().move('ClassModel', catalog)).rejects.toThrow(/is not a component/);
-    const packaged = catalog.classNamed('Ior'); // the seed: Ior is packaged IN RepositoryId, so RepositoryId -> Ior is a cycle
-    packaged.relationships.push(
-      new RelationshipModel().init({
-        name: '',
-        kind: 'packagedIn',
-        source: '',
-        target: MOVED,
-        multiplicity: '1',
-        redefines: '',
-      }),
-    );
+    const packaged = catalog.classNamed('Ior'); // the seed: Ior is packaged IN RepositoryId (its ONE location fact), so RepositoryId -> Ior is a cycle
+    packaged.namespace = `Web4MDA.${MOVED}`;
     await expect(new RepositoryId().move('Ior', seeded([], { Ior: packaged }))).rejects.toThrow(/a cycle/);
     await expect(new RepositoryId().move('Ior', seeded([], {}))).rejects.toThrow(/persist reached/); // GREEN without the seed
   });

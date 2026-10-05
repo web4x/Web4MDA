@@ -17,7 +17,7 @@ export class RepositoryIdDefinition {
       description: 'CORBA type_id: renders `<ns>.<Name>.<version>` from its Namespace and Version INSTANCES. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['RepositoryIdModel'] },
       imports: [

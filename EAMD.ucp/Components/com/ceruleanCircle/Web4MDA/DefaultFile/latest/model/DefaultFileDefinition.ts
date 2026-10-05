@@ -17,7 +17,7 @@ export class DefaultFileDefinition {
       name: 'DefaultFile',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [

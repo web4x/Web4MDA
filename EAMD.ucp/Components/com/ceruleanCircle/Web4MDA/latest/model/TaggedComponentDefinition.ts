@@ -17,7 +17,7 @@ export class TaggedComponentDefinition {
       description: 'Abstract CORBA TaggedComponent `{tag, data}`: the extension slot. Its JSON is the raw `data` when held (an unknown tag, preserved), else `{tag}`; SecureTransport (I3) is the first known one. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isAbstract: true,
       typeParameters: ['M extends TaggedComponentModel = TaggedComponentModel'],
       typeArguments: { UcpComponent: ['M'] },

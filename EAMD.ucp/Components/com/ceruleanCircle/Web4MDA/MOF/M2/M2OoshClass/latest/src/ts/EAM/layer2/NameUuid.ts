@@ -1,7 +1,7 @@
 /**
  * NameUuid — the ONE owner of deterministic, NAME-DERIVED identity (oopPO ruling (a), I4b): `of(seed)` is SHA-1(seed) laid out
- * as a uuid, so the same seed always yields the same id (OOSH members; a component's ONE `packagedIn` fact, keyed
- * `<component uuid>:packagedIn`). HONEST VERSION: it is NOT random, yet its version nibble is a literal `4` with the RFC 4122
+ * as a uuid, so the same seed always yields the same id (OOSH members — location is NOT a fact with an identity: it is the
+ * class's relative `namespace`, Tron, I4c). HONEST VERSION: it is NOT random, yet its version nibble is a literal `4` with the RFC 4122
  * variant bits — a PURE LIFT of M2OoshClass.hashUuid, kept so the generated OOSH stays byte-identical. RFC 4122 names a
  * SHA-1 name-based uuid version 5; switching the nibble moves every derived id and is a separate, ruled change.
  */

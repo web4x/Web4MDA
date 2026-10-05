@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { NameUuid } from '../src/ts/EAM/layer2/NameUuid.js';
+import { NameUuid } from '../../MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/NameUuid.js';
 
 /**
  * The inputs a SHA-1 implementation gets wrong: empty, every length across the 55/56/64-byte padding boundaries and

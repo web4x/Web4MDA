@@ -17,7 +17,7 @@ export class SecureTransportDefinition {
       description: 'TAG_SSL_SEC_TRANS (rule 6, F3): the first concrete TaggedComponent — TLS required, and the TLS port. Serialized in the scenario-unit JSON next to the IOR string, never inside it. Spec 14 I3.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { TaggedComponent: ['SecureTransportModel'] },
       imports: [

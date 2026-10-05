@@ -17,7 +17,7 @@ export class NodeJSFileDefinition {
       name: 'NodeJSFile',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [

@@ -17,7 +17,7 @@ export class PackageDefinition {
       name: 'Package',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['PackageModel'] },
       imports: [

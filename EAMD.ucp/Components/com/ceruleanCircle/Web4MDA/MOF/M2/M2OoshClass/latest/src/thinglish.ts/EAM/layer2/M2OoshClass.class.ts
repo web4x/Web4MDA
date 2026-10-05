@@ -10,7 +10,7 @@ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thingl
 import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.js';
 import { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.js';
 import { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.js';
-import { NameUuid } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/NameUuid.class.js';
+import { NameUuid } from './NameUuid.class.js';
 
 export class M2OoshClass extends M2ES2020Class {
   constructor() {

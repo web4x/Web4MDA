@@ -174,9 +174,18 @@ export class M1Layout extends UcpComponent<FileModel> {
     return out;
   }
 
-  /** The component a class is PACKAGED IN (Tron: the `packagedIn` relationship unit, its ONE placement fact) — '' when none. */
+  /** The component a class is packaged in: the innermost COMPONENT segment of its relative namespace (Tron, DRY: I4c) — '' when none. */
   containerOf(c: ClassModel): string {
-    return c.relationships.find((r) => r.kind === 'packagedIn')?.target ?? '';
+    const segments = this.segmentsOf(c);
+    for (let i = segments.length - 1; i >= 0; i -= 1) if (this.isComponent(segments[i] ?? '')) return segments[i] ?? '';
+    return '';
+  }
+
+  /** The segments of a class's relative namespace BELOW the package root — a missing root or an empty segment is a named error. */
+  private segmentsOf(c: ClassModel): string[] {
+    const segments = c.namespace.split('.');
+    if (segments[0] !== this.packageName || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is RELATIVE to the package, rooted at '${this.packageName}', never empty (Tron, I4c)`);
+    return segments.slice(1);
   }
 
   /** A component that contains components IS a Package — derived, automatic and always (Tron, plan d729ecd). */
@@ -314,10 +323,20 @@ export class M1Layout extends UcpComponent<FileModel> {
    */
   private parentOf(name: string): UcpComponent {
     const model = this.models.get(name);
-    const container = model === undefined ? '' : this.containerOf(model);
-    if (container !== '') return this.folderOf(container);
-    const namespace = model?.namespace ?? '';
-    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+    if (model === undefined) return this.owningPackage;
+    let folder = this.owningPackage;
+    const segments = this.segmentsOf(model);
+    segments.forEach((segment, i) => {
+      if (!this.isComponent(segment)) {
+        folder = Namespace.declare(segment, folder);
+        return;
+      }
+      const expected = [this.packageName, ...segments.slice(0, i)].join('.');
+      const actual = this.models.get(segment)?.namespace ?? '';
+      if (actual !== expected) throw new Error(`M1Layout: ${name} is in '${model.namespace}', but component ${segment} is in '${actual}', not '${expected}'`);
+      folder = this.folderOf(segment);
+    });
+    return folder;
   }
 
   /** The Package folder the layout was laid out for: its Versions AND its sub-components are its children. */

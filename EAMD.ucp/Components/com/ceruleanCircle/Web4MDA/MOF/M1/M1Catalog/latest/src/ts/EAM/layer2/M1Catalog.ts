@@ -297,7 +297,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'M1Catalog',
       level: 'M1',
       language: '',
-      namespace: 'MOF.M1',
+      namespace: 'Web4MDA.MOF.M1',
       // the 21 classes this unit imports — DECLARED as model facts like every Definition's (oopPO ruling: never parsed
       // from the source; the gate's independent oracle checks model == code). Keeps dependants(X) complete for move().
       imports: [
@@ -624,27 +624,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * tree, never a hand list), in the tree's own order (NodeJSFolder lists by name). THROWS before `load()`.
    */
   classes(): ClassModel[] {
-    const fresh = [...M1Catalog.loaded.values()].map((definition) => definition.model);
-    const derived = fresh.map((c) => this.namespaceOf(c, fresh)); // computed over the STORED facts first, then set
-    fresh.forEach((c, i) => {
-      c.namespace = derived[i] ?? c.namespace;
-    });
-    return fresh;
-  }
-
-  /**
-   * A class's namespace — DERIVED from its `packagedIn` relationship when it has one (Tron, plan d729ecd: ONE placement fact):
-   * the container's own namespace + the container's name (`Ior`, `MOF.M1.X`, …). A Definition that ALSO stores a namespace
-   * holds two facts for one placement — a named error, never a silent preference.
-   */
-  namespaceOf(c: ClassModel, all: ClassModel[]): string {
-    const container = c.relationships.find((r) => r.kind === 'packagedIn')?.target ?? '';
-    if (container === '') return c.namespace;
-    if (c.namespace !== '') throw new Error(`M1Catalog: ${c.name} stores namespace '${c.namespace}' AND is packagedIn ${container} — its namespace is DERIVED from packagedIn (ONE fact)`);
-    const outer = all.find((k) => k.name === container);
-    if (outer === undefined) throw new Error(`M1Catalog: ${c.name} is packagedIn '${container}', which is not a catalogued class`);
-    const outerNamespace = this.namespaceOf(outer, all);
-    return outerNamespace === '' ? container : `${outerNamespace}.${container}`;
+    return [...M1Catalog.loaded.values()].map((definition) => definition.model); // the STORED namespace IS the location (I4c)
   }
 
   abstractClasses(): ClassModel[] {

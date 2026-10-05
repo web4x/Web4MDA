@@ -17,7 +17,7 @@ export class TaggedProfileDefinition {
       description: 'Abstract CORBA TaggedProfile: one way to reach the object; concrete profiles bind their own model. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isAbstract: true,
       typeParameters: ['M extends TaggedProfileModel = TaggedProfileModel'],
       typeArguments: { UcpComponent: ['M'] },

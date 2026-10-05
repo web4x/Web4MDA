@@ -18,7 +18,7 @@ export class NpmPackageDefinition {
       name: 'NpmPackage',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmPackageModel'] },
       imports: [

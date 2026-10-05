@@ -34,7 +34,7 @@ export class ClassModel extends ItemModel {
   }
 
   get sourceUnit(): string {
-    return `${this.namespace === '' ? '' : `${this.namespace.replace(/\./g, '/')}/`}${this.name}`;
+    return [...this.namespace.split('.').slice(1), this.name].join('/'); // the namespace is RELATIVE: its root segment IS the package (I4c)
   }
 
   private bound(target: string): string {

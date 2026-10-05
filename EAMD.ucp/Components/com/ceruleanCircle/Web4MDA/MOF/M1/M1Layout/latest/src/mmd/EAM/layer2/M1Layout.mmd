@@ -27,6 +27,7 @@ classDiagram
     -userEnclosures(user) string[]
     -enclosures(owner) string[]
     +containerOf(c) string
+    -segmentsOf(c) string[]
     +isPackage(name) boolean
     +classFolder(name, directory) UcpComponent
     +packageUnitFolder(model, directory) UcpComponent

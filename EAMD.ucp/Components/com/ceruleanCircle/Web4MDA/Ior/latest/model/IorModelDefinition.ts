@@ -16,7 +16,7 @@ export class IorModelDefinition {
       description: 'CORBA IOR = type_id (0..1 in I1–I2) + sequence<TaggedProfile> (1..n) — relationship ends, never flat strings. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'ea4c9a20-7335-4ccc-af7e-ec9918ab50b3',

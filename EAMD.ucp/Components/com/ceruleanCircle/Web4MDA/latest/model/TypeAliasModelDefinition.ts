@@ -16,7 +16,7 @@ export class TypeAliasModelDefinition {
       name: 'TypeAliasModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '39e4cbbb-bfa8-4703-a3ea-6598b767652a',

@@ -16,7 +16,7 @@ export class NpmDependencyDefinition {
       name: 'NpmDependency',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmDependencyModel'] },
       imports: [

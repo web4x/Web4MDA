@@ -3,31 +3,30 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2ThingClass } from '../../../../M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.js';
 import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
 
-/** A catalog whose classes carry IN-MEMORY `packagedIn` facts (the I3 seed) — the real model sources are never edited. */
+/** A catalog whose classes carry IN-MEMORY namespaces (the I3 seed, I4c form) — the real model sources are never edited. */
 class Seeded extends M1Catalog {
-  private packaged: Record<string, string | string[]> = {};
+  private packaged: Record<string, string> = {};
   constructor() {
     super();
   }
-  pack(packaged: Record<string, string | string[]>): this {
+  pack(packaged: Record<string, string>): this {
     this.packaged = packaged;
     return this;
   }
   override classes(): ClassModel[] {
     const fresh = super.classes();
-    for (const c of fresh) {
-      for (const target of [this.packaged[c.name] ?? []].flat()) c.relationships.push(new RelationshipModel().init({ name: '', kind: 'packagedIn', source: '', target, multiplicity: '1', redefines: '' }));
-    }
-    const derived = fresh.map((c) => this.namespaceOf(c, fresh));
-    fresh.forEach((c, i) => {
-      c.namespace = derived[i] ?? c.namespace;
-    });
+    for (const c of fresh) c.namespace = this.namespaceIn(c.name, fresh);
     return fresh;
+  }
+  /** The ONE location fact (Tron, DRY: I4c): packaged in X -> `<X's namespace>.X`, nesting resolved first. */
+  private namespaceIn(name: string, all: ClassModel[]): string {
+    const container = this.packaged[name];
+    if (container === undefined) return all.find((c) => c.name === name)?.namespace ?? '';
+    return `${this.namespaceIn(container, all)}.${container}`;
   }
 }
 
@@ -53,8 +52,8 @@ class Held {
 
 const IOR_SET = { UnknownTaggedComponent: 'Ior', TaggedProfile: 'Ior', TaggedProfileModel: 'Ior' };
 
-describe('I3 (plan d729ecd) — packagedIn: a component containing components IS a Package; generate realises placement', () => {
-  it('placement is DERIVED from packagedIn: a sub-component hangs beside the container\'s own version, non-components land in its latest; isPackage is derived (failable: no fact -> not a Package)', () => {
+describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fact — a component containing components IS a Package; generate realises placement', () => {
+  it('placement is DERIVED from the namespace: a sub-component hangs beside the container\'s own version, non-components land in its latest; isPackage is derived (failable: no fact -> not a Package)', () => {
     const seeded = new Seeded().init().pack(IOR_SET);
     const layout = M1Layout.pathsOnly(seeded);
     expect(layout.classFolder('UnknownTaggedComponent', 'ts').path).toMatch(/\/Web4MDA\/Ior\/UnknownTaggedComponent\/latest\/src\/ts\/EAM\/layer2$/);
@@ -67,28 +66,35 @@ describe('I3 (plan d729ecd) — packagedIn: a component containing components IS
     expect(plain.classFolder('UnknownTaggedComponent', 'ts').path).toMatch(/\/Web4MDA\/UnknownTaggedComponent\/latest\//);
   });
 
-  it('the namespace is DERIVED from packagedIn (ONE fact): container namespace + container name; a stored namespace beside packagedIn is a named error', () => {
+  it('the namespace IS the location (ONE fact): relative, rooted at the package, nested containers resolve; empty, unrooted or inconsistent is a named error', () => {
     const seeded = new Seeded().init().pack({ ...IOR_SET, Link: 'UnknownTaggedComponent' });
-    expect(seeded.classNamed('UnknownTaggedComponent').namespace).toBe('Ior');
-    expect(seeded.classNamed('Link').namespace).toBe('Ior.UnknownTaggedComponent'); // nested: the container's own derived namespace first
-    const catalog = new M1Catalog().init();
-    const all = catalog.classes();
-    const twice = all.find((c) => c.name === 'UnknownTaggedComponent');
-    if (twice === undefined) throw new Error('fixture');
-    twice.namespace = 'Somewhere';
-    twice.relationships.push(new RelationshipModel().init({ name: '', kind: 'packagedIn', source: '', target: 'Ior', multiplicity: '1', redefines: '' }));
-    expect(() => catalog.namespaceOf(twice, all)).toThrow(/ONE fact/);
+    expect(seeded.classNamed('UnknownTaggedComponent').namespace).toBe('Web4MDA.Ior');
+    expect(seeded.classNamed('Link').namespace).toBe('Web4MDA.Ior.UnknownTaggedComponent'); // nested: the container's own namespace first
+    expect(M1Layout.pathsOnly(seeded).classFolder('Link', 'ts').path).toMatch(/\/Web4MDA\/Ior\/UnknownTaggedComponent\/Link\/latest\//);
+    const broken = (ns: string): M1Catalog => {
+      const c = new (class extends M1Catalog {
+        override classes(): ClassModel[] {
+          const fresh = super.classes();
+          for (const k of fresh) if (k.name === 'UnknownTaggedComponent') k.namespace = ns;
+          return fresh;
+        }
+      })();
+      return c.init();
+    };
+    expect(() => M1Layout.pathsOnly(broken(''))).toThrow(/RELATIVE to the package, rooted at 'Web4MDA', never empty/);
+    expect(() => M1Layout.pathsOnly(broken('com.ceruleanCircle.Web4MDA'))).toThrow(/RELATIVE to the package/); // no system prefix
+    expect(() => M1Layout.pathsOnly(broken('Web4MDA.MOF.Ior'))).toThrow(/component Ior is in 'Web4MDA', not 'Web4MDA.MOF'/); // a component segment must BE that component's place
+    expect(() => M1Layout.pathsOnly(broken('Web4MDA'))).not.toThrow(); // GREEN: the plain root
   });
 
-  it('Thinglish renders packagedIn as a header clause; two containers are a named error', () => {
+  it('Thinglish renders NO location clause: the header names the class; the qualified namespace is the system folders + the RELATIVE namespace', () => {
     const seeded = new Seeded().init().pack(IOR_SET);
     const thing = new M2ThingClass().init();
     thing.within(M1Layout.pathsOnly(seeded));
     const m1 = thing.createExisting(seeded).find((m) => m.name === 'UnknownTaggedComponent');
     if (m1 === undefined) throw new Error('fixture');
-    expect(m1.toSource()).toMatch(/^class \S*UnknownTaggedComponent\b.* packagedIn \S*Ior \{$/m);
-    m1.classModel.relationships.push(new RelationshipModel().init({ name: '', kind: 'packagedIn', source: '', target: 'Link', multiplicity: '1', redefines: '' }));
-    expect(() => m1.toSource()).toThrow(/ONE container/);
+    expect(m1.toSource()).toMatch(/^namespace com\.ceruleanCircle\.Web4MDA\.Ior$/m);
+    expect(m1.toSource()).not.toMatch(/packagedIn/);
   });
 
   describe('generate REALISES placement (on a copy of the repository tree)', () => {
@@ -127,9 +133,9 @@ describe('I3 (plan d729ecd) — packagedIn: a component containing components IS
       expect(existsSync(join(pkg, 'Ior/UnknownTaggedComponent'))).toBe(false);
     }, 120000);
 
-    it('ATOMIC: preflight renders every class in every language and THROWS on a model a renderer rejects (two containers) — generate calls it before the first relocation', () => {
-      const invalid = new Seeded().init().pack({ ...IOR_SET, UnknownTaggedComponent: ['Ior', 'Link'] });
-      expect(() => invalid.preflight(M1Layout.pathsOnly(invalid, base))).toThrow(/ONE container/);
+    it('ATOMIC: a model the layout rejects (an unrooted namespace) THROWS before any relocation; a valid seed renders', () => {
+      const invalid = new Seeded().init().pack({ ...IOR_SET, UnknownTaggedComponent: 'Nowhere' });
+      expect(() => invalid.preflight(M1Layout.pathsOnly(invalid, base))).toThrow(/RELATIVE to the package|is not a catalogued|Nowhere/);
       const valid = new Seeded().init().pack(IOR_SET);
       expect(() => valid.preflight(M1Layout.pathsOnly(valid, base))).not.toThrow(); // GREEN direction: a valid seed renders
     }, 120000);

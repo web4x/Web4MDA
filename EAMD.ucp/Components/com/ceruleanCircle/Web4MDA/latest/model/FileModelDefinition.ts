@@ -15,7 +15,7 @@ export class FileModelDefinition {
       name: 'FileModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',

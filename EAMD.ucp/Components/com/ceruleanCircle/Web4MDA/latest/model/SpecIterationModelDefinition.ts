@@ -16,7 +16,7 @@ export class SpecIterationModelDefinition {
       description: 'The model generates the `SpecIterationModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'be5d1765-6343-4f05-b16b-1d0d78581913',

@@ -16,7 +16,7 @@ export class RelationshipModelDefinition {
       name: 'RelationshipModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '26745538-9fb4-4948-be2c-2a055cf4b296',
@@ -28,7 +28,7 @@ export class RelationshipModelDefinition {
         new AttributeModel().init({
           uuid: 'd0057cb5-2263-4007-a147-3c3bd48fbf01',
           name: 'kind',
-          type: "'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'packagedIn' | ''",
+          type: "'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''",
           visibility: 'public',
           initializer: "''",
         }),

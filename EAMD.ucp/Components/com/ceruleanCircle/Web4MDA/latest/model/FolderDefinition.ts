@@ -17,7 +17,7 @@ export class FolderDefinition {
       name: 'Folder',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isAbstract: true,
       isInterface: true,
       imports: [

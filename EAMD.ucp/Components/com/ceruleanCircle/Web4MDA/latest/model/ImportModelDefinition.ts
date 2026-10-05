@@ -16,7 +16,7 @@ export class ImportModelDefinition {
       name: 'ImportModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'f27b41cb-ee73-48a0-a2f3-c81824a0e87a',

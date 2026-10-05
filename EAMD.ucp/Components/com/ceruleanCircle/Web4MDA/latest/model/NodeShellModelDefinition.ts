@@ -15,7 +15,7 @@ export class NodeShellModelDefinition {
       name: 'NodeShellModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'a8a8250d-e282-41d0-94c4-0a44ff1534de',

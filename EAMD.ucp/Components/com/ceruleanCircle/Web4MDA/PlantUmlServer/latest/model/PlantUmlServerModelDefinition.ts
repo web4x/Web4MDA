@@ -16,7 +16,7 @@ export class PlantUmlServerModelDefinition {
       name: 'PlantUmlServerModel',
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '02509a37-81d1-4053-bdd2-ed5a61bbad77',

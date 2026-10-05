@@ -18,7 +18,7 @@ export class LinkDefinition {
       description: "A link: a remote Ior OR a local ln link whose relative path is derived from its folder's breadcrumb and its name; `toString()` emits today's exact string. Spec 14 I1.",
       level: 'M1',
       language: '',
-      namespace: '',
+      namespace: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['LinkModel'] },
       imports: [
