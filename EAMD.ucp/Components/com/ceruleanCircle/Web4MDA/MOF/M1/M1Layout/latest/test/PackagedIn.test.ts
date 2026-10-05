@@ -10,19 +10,18 @@ import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
 
 /** A catalog whose classes carry IN-MEMORY `packagedIn` facts (the I3 seed) — the real model sources are never edited. */
 class Seeded extends M1Catalog {
-  private packaged: Record<string, string> = {};
+  private packaged: Record<string, string | string[]> = {};
   constructor() {
     super();
   }
-  pack(packaged: Record<string, string>): this {
+  pack(packaged: Record<string, string | string[]>): this {
     this.packaged = packaged;
     return this;
   }
   override classes(): ClassModel[] {
     const fresh = super.classes();
     for (const c of fresh) {
-      const target = this.packaged[c.name];
-      if (target !== undefined) c.relationships.push(new RelationshipModel().init({ name: '', kind: 'packagedIn', source: '', target, multiplicity: '1', redefines: '' }));
+      for (const target of [this.packaged[c.name] ?? []].flat()) c.relationships.push(new RelationshipModel().init({ name: '', kind: 'packagedIn', source: '', target, multiplicity: '1', redefines: '' }));
     }
     const derived = fresh.map((c) => this.namespaceOf(c, fresh));
     fresh.forEach((c, i) => {
@@ -118,11 +117,21 @@ describe('I3 (plan d729ecd) — packagedIn: a component containing components IS
       expect(new Held().init(pkg).snapshot).toEqual(before); // byte-identical held tree
     }, 120000);
 
-    it('is failable: a REWRITTEN file whose import resolves nowhere THROWS, naming file and specifier (an untouched file is never read)', async () => {
+    it('ATOMIC + failable: a REWRITTEN file whose import would resolve nowhere THROWS before anything is written — the tree stays byte-identical', async () => {
       const test = join(pkg, 'UnknownTaggedComponent/latest/test/UnknownTaggedComponent.test.ts');
       writeFileSync(test, `import { Nowhere } from './Nowhere.js';\n${readFileSync(test, 'utf8')}`); // the seed, in a file the move rewrites
+      const seededTree = new Held().init(pkg).snapshot;
       const seeded = new Seeded().init().pack(IOR_SET);
       await expect(seeded.realise(M1Layout.pathsOnly(seeded, base))).rejects.toThrow(/UnknownTaggedComponent\.test\.ts imports '[^']*Nowhere\.js', which resolves nowhere/);
+      expect(new Held().init(pkg).snapshot).toEqual(seededTree); // nothing moved, nothing rewritten
+      expect(existsSync(join(pkg, 'Ior/UnknownTaggedComponent'))).toBe(false);
+    }, 120000);
+
+    it('ATOMIC: preflight renders every class in every language and THROWS on a model a renderer rejects (two containers) — generate calls it before the first relocation', () => {
+      const invalid = new Seeded().init().pack({ ...IOR_SET, UnknownTaggedComponent: ['Ior', 'Link'] });
+      expect(() => invalid.preflight(M1Layout.pathsOnly(invalid, base))).toThrow(/ONE container/);
+      const valid = new Seeded().init().pack(IOR_SET);
+      expect(() => valid.preflight(M1Layout.pathsOnly(valid, base))).not.toThrow(); // GREEN direction: a valid seed renders
     }, 120000);
   });
 });
