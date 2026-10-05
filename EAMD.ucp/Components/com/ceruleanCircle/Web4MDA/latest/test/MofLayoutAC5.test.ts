@@ -98,6 +98,17 @@ class ExpectedSet {
   get packageUnits(): ClassModel[] {
     return this.models.filter((m) => m.isAbstract);
   }
+  /** A package unit's HOME folder = its relative namespace as a path ('' = the Package itself): M3Element (MOF.M3) -> 'MOF/M3'. */
+  homeOf(u: ClassModel): string {
+    return new RelativeNamespace().init(u.namespace).relative.split('.').filter((s) => s !== '').join('/');
+  }
+  /**
+   * Ruling 4 (Tron 2026-10-05, eamd-ucp rule 3's ONE exception): the plain-Namespace folders whose Version is the HOME of Package
+   * units — NOT components. DERIVED from the model (the abstract MOF classes' namespaces), never a hand list.
+   */
+  get homes(): string[] {
+    return [...new Set(this.packageUnits.map((u) => this.homeOf(u)).filter((h) => h !== ''))].sort();
+  }
 }
 
 /** Arms A (rule-6 split), B/C and F on a component tree on disk — the committed one, or a seeded copy. */
@@ -117,8 +128,11 @@ class LayoutOnDisk {
     // FOUND is DERIVED from the tree, never filtered to the model's names (a known-name filter is blind to an unknown extra):
     // every folder at MOF/<Mx>/<X> claims to be a component, and so does every component-SHAPED folder (it has a `latest`
     // child) at any other depth under MOF/ or anywhere below a Version (`…/latest/…`)
+    // ruling 4: a DERIVED home (plain Namespace + its Version) is not a component; an UNDERIVED one is still claimed -> RED by name
+    const homeDirs = expected.homes.flatMap((h) => [h, `${h}/latest`]);
     const found = this.dirs(pkg)
       .filter((d) => {
+        if (homeDirs.includes(d)) return false;
         const s = d.split('/');
         const shaped = existsSync(`${pkg}/${d}/latest`);
         if (s[0] === 'MOF') return s.length === 3 || (!s.includes('latest') && shaped);
@@ -131,9 +145,13 @@ class LayoutOnDisk {
     const mxWant = [...new Set(expected.components.map((c) => c.mx))].sort();
     const mxFound = existsSync(`${pkg}/MOF`) ? readdirSync(`${pkg}/MOF`).sort() : [];
     if (JSON.stringify(mxFound) !== JSON.stringify(mxWant)) v.push(`C: MOF/ holds ${JSON.stringify(mxFound)}, model wants ${JSON.stringify(mxWant)}`);
+    for (const h of expected.homes) if (!existsSync(`${pkg}/${h}/latest/src`)) v.push(`A: home ${h} (ruling 4) has no latest/src`);
     for (const u of expected.packageUnits) {
-      // read in a language that is not class-per-component (puml): a package unit's diagram lives at the Package's own latest/src/puml
-      if (!this.files(`${pkg}/latest/src/puml`).some((f) => f.endsWith(`/${u.name}.puml`))) v.push(`A: package unit ${u.name} missing at the package's latest/src/puml`);
+      // read in a language that is not class-per-component (puml): a package unit's diagram lives at its HOME's latest/src/puml
+      // (ruling 4: its namespace folder's Version; the Package's own latest when its namespace is the Package)
+      const home = expected.homeOf(u);
+      const at = `${pkg}/${home === '' ? '' : home + '/'}latest/src/puml`;
+      if (!this.files(at).some((f) => f.endsWith(`/${u.name}.puml`))) v.push(`A: package unit ${u.name} missing at its home ${home || '(package)'}/latest/src/puml`);
     }
     return v;
   }
@@ -477,7 +495,10 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'UNKNOWN-named stray folder at a component position (not component-shaped)': [(p) => mkdirSync(`${p}/MOF/M1/notes`, { recursive: true }), /^C: extra MOF\/M1\/notes$/],
       'abstract given a component folder': [(p) => mkdirSync(`${p}/MOF/M3/M3Element/latest/src`, { recursive: true }), /^C: extra MOF\/M3\/M3Element$/],
       'EAMD.ucp/Components/ pollution': [(_p, t) => mkdirSync(`${t}/stray`), /^F: EAMD\.ucp\/Components\/ holds/],
-      'package unit dropped from the root': [(p) => { for (const d of readdirSync(`${p}/latest/src/puml/EAM`)) rmSync(`${p}/latest/src/puml/EAM/${d}/M3Element.puml`, { force: true }); }, /^A: package unit M3Element missing/],
+      // ruling 4: M3Element's HOME is MOF/M3/latest — drop it THERE (dropping it at the Package root would be a toothless seed)
+      'package unit dropped from its HOME (ruling 4)': [(p) => { for (const d of readdirSync(`${p}/MOF/M3/latest/src/puml/EAM`)) rmSync(`${p}/MOF/M3/latest/src/puml/EAM/${d}/M3Element.puml`, { force: true }); }, /^A: package unit M3Element missing at its home MOF\/M3/],
+      'UNDERIVED home: a Version inside a plain Namespace no Package unit declares (ruling 4)': [(p) => mkdirSync(`${p}/MOF/M2/latest/src`, { recursive: true }), /^C: extra MOF\/M2$/],
+      'derived HOME emptied (ruling 4)': [(p) => rmSync(`${p}/MOF/M3/latest/src`, { recursive: true, force: true }), /^A: home MOF\/M3 \(ruling 4\) has no latest\/src/],
     };
     for (const [label, [seed, guard]] of Object.entries(seeds)) {
       const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);

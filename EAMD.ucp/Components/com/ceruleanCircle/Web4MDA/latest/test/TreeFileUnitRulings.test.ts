@@ -59,10 +59,17 @@ class Placement {
       }
       return false;
     };
-    return models
-      .filter((m) => !m.isAbstract && !m.isInterface && m.name !== packageName && isComponent(m))
-      .map((m) => `${m.sourceUnit}/latest`)
-      .sort();
+    const components = models.filter((m) => !m.isAbstract && !m.isInterface && m.name !== packageName && isComponent(m)).map((m) => `${m.sourceUnit}/latest`);
+    return [...components, ...this.homes(models, packageName)].sort();
+  }
+  /**
+   * Ruling 4 (Tron 2026-10-05, eamd-ucp rule 3's ONE exception): a Version inside a plain Namespace is the HOME of Package units,
+   * NOT a component — DERIVED from the MODEL: each ABSTRACT class whose namespace reaches BELOW the Package yields
+   * `<namespace below the Package>/latest` (M3Element, Web4MDA.MOF.M3 -> MOF/M3/latest). An underived `latest` stays RED both ways.
+   */
+  homes(models: ClassModel[], packageName: string): string[] {
+    const below = (ns: string): string[] => (ns.split('.')[0] === packageName ? ns.split('.').slice(1) : []);
+    return [...new Set(models.filter((m) => m.isAbstract && below(m.namespace).length > 0).map((m) => `${below(m.namespace).join('/')}/latest`))];
   }
 }
 

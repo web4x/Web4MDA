@@ -84,7 +84,10 @@ class LayoutOracle {
   /** A UNIT: any class whose HELD source lives in ANOTHER component's src — it lives in that component, it is not one (plan 2026-10-01 M3: FileServerModel). */
   private unitHome(n: string): string {
     const home = this.home(n);
-    return home !== n && home !== 'Web4MDA' ? home : '';
+    // ruling 4 (Tron 2026-10-05, eamd-ucp rule 3's ONE exception): a `latest` directly inside a plain NAMESPACE (a folder that is
+    // no class — e.g. MOF/M3 for M3Element) is the HOME of Package units, NOT a holding component -> a Package unit, placed by
+    // files() at its own namespace folder. Only a directory that IS a class holds units.
+    return home !== n && home !== 'Web4MDA' && this.ctors.has(home) ? home : '';
   }
   owner(n: string): string {
     if (n === 'Web4MDA') return 'Web4MDA';

@@ -144,7 +144,7 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
   });
 });
 
-describe('I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE from the MODEL; NameUuid lives with its ONLY user', () => {
+describe('I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE from the MODEL; NameUuid lives at its NAMESPACE (amended I4d, rule 2)', () => {
   /** The quoted values of a modelled string-union type: "'a' | 'b' | ''" -> ['a', 'b', '']. */
   const unionOf = (type: string): string[] => [...type.matchAll(/'([^']*)'/g)].map((m) => m[1] ?? '');
   /** A catalog whose class `user` additionally IMPORTS NameUuid (copied from M2OoshClass's own import) — a SECOND user, seeded in the MODEL. */
@@ -180,14 +180,32 @@ describe('I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE 
     expect(relationships.filter((r) => /packagedIn/.test(r))).toEqual([]);
   });
 
-  it('NameUuid: M2OoshClass is its ONLY user, so it is held by M2OoshClass (rule 6); a seeded SECOND user must NOT relocate it there', () => {
+  /** A catalog whose NameUuid MODEL declares another namespace — seeded in the MODEL, the one location fact (eamd-ucp rule 2). */
+  const withNamespace = (namespace: string): M1Catalog =>
+    new (class extends M1Catalog {
+      override classes(): ClassModel[] {
+        const fresh = super.classes();
+        const nameUuid = fresh.find((k) => k.name === 'NameUuid');
+        if (nameUuid === undefined) throw new Error('fixture: no NameUuid');
+        nameUuid.namespace = namespace;
+        return fresh;
+      }
+    })().init();
+
+  // AMENDED I4d (oopPO-approved, Tron rule 2 2026-10-05: "every namespace maps to a folder" — placement DERIVED from the
+  // namespace, never from its users). The old I4c expectation (held by its only user M2OoshClass) was oopPO's I4c acceptance error.
+  it('NameUuid: its folder is its NAMESPACE (rule 2) — its users never place it; a seeded namespace MOVES it, a seeded second user does NOT', () => {
     const catalog = new M1Catalog().init();
-    expect(catalog.dependants('NameUuid')).toEqual(['M2OoshClass']);
     const nameUuid = catalog.classNamed('NameUuid');
-    expect(M1Layout.pathsOnly(catalog).ownerOf(nameUuid)).toBe('M2OoshClass');
-    const seeded = withSecondUser('Link');
-    expect(seeded.dependants('NameUuid').sort(), 'seed took').toEqual(['Link', 'M2OoshClass']);
-    expect(M1Layout.pathsOnly(seeded).ownerOf(seeded.classNamed('NameUuid')), 'shared -> the smallest enclosing Package, never one user').toBe('Web4MDA');
+    expect(catalog.dependants('NameUuid'), 'non-vacuous: it has exactly one user').toEqual(['M2OoshClass']);
+    expect(nameUuid.namespace, 'the model declares the Package namespace').toBe('Web4MDA');
+    expect(M1Layout.pathsOnly(catalog).ownerOf(nameUuid), 'owner = namespace, not the only user').toBe('Web4MDA');
+    const twoUsers = withSecondUser('Link');
+    expect(twoUsers.dependants('NameUuid').sort(), 'seed took').toEqual(['Link', 'M2OoshClass']);
+    expect(M1Layout.pathsOnly(twoUsers).ownerOf(twoUsers.classNamed('NameUuid')), 'a second USER must not move it').toBe('Web4MDA');
+    const moved = withNamespace('Web4MDA.Ior');
+    expect(moved.classNamed('NameUuid').namespace, 'seed took').toBe('Web4MDA.Ior');
+    expect(M1Layout.pathsOnly(moved).ownerOf(moved.classNamed('NameUuid')), 'a seeded NAMESPACE must move it').not.toBe('Web4MDA');
   });
 });
 

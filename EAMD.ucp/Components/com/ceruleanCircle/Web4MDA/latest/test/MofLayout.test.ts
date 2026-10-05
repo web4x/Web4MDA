@@ -23,6 +23,15 @@ class MofComponents {
     const all = [...this.catalog.classes(), this.catalog.placedModel()];
     return all.filter((c) => new RelativeNamespace().init(c.namespace).isMof && layout.ownerOf(c) === c.name);
   }
+  /**
+   * Ruling 4 (Tron 2026-10-05, eamd-ucp rule 3's ONE exception): a Version inside a plain MOF Namespace is the HOME of Package
+   * units, NOT a component. DERIVED from the MODEL: a level holds `latest` iff an ABSTRACT class declares that namespace (an
+   * abstract class is never a component folder, rule 6) — e.g. M3Element (Web4MDA.MOF.M3) -> MOF.M3.
+   */
+  homes(): string[] {
+    const rel = (c: ClassModel): string => new RelativeNamespace().init(c.namespace).relative;
+    return [...new Set(this.catalog.classes().filter((c) => c.isAbstract && new RelativeNamespace().init(c.namespace).isMof).map(rel))].sort();
+  }
   /** The component's Version folder (`<Component>/latest`), read from the layout's own tree. */
   version(layout: M1Layout, name: string): Version {
     const crumbs = layout.classFolder(name, 'ts').breadcrumb;
@@ -78,9 +87,12 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     expect(levels).toEqual(['MOF.M1', 'MOF.M2', 'MOF.M3']);
     expect(readdirSync(`${pkg}/MOF`).sort()).toEqual(levels.map((l) => l.split('.')[1]));
     expect(existsSync(`${pkg}/latest/MOF`)).toBe(false); // never INSIDE the Version (the pre-b8269f9 placement)
+    const homes = mof.homes();
+    expect(homes, 'non-vacuous: ruling 4 home derived from the model').toEqual(['MOF.M3']);
     for (const level of levels) {
       const onDisk = readdirSync(`${pkg}/${level.replace('.', '/')}`).sort();
-      expect(onDisk, level).toEqual(models.filter((c) => new RelativeNamespace().init(c.namespace).relative === level).map((c) => c.name).sort()); // the placed M1Catalog is a real component folder too
+      const components = models.filter((c) => new RelativeNamespace().init(c.namespace).relative === level).map((c) => c.name); // the placed M1Catalog is a real component folder too
+      expect(onDisk, level).toEqual([...components, ...(homes.includes(level) ? ['latest'] : [])].sort()); // + the Package-unit HOME (ruling 4)
     }
     expect(existsSync(`${pkg}/latest/src/ts/EAM/layer2/M2AbstractClass.ts`)).toBe(false); // not hoisted to the package
   });
