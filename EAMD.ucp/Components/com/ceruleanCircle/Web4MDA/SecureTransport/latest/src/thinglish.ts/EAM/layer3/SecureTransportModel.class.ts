@@ -1,4 +1,4 @@
-import { TaggedComponentModel } from './TaggedComponentModel.js';
+import { TaggedComponentModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/TaggedComponentModel.class.js';
 
 export class SecureTransportModel extends TaggedComponentModel {
   override tag = 20;

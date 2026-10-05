@@ -52,6 +52,7 @@ class M1Layout extends UcpComponent {
   -parentOf(name: string): UcpComponent
   -owningPackage: UcpComponent
   -boundModel(name: string): string
+  -ownsModel(component: string, model: string): boolean
   -descends(name: string, ancestor: string): boolean
   -realises(name: string, iface: string): boolean
   -bare(type: string): string

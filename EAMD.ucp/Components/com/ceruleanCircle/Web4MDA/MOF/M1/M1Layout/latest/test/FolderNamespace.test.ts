@@ -108,9 +108,9 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
     expect(new FolderLaw().init(seeded).folderMismatches).toEqual(['ObjectKeyModel']);
   });
 
-  it('is failable: a shared unit whose rule-6 Package CHANGES but whose namespace keeps the old Package segment is RED (seed: ObjectKey + its model moved into the InternetProfile component, which thereby becomes a Package)', () => {
-    const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.InternetProfile', ObjectKeyModel: 'Web4MDA.InternetProfile' });
+  it('is failable: a shared unit whose rule-6 Package CHANGES but whose namespace keeps the old Package segment is RED (seed: ObjectKey + its model moved INTO M2OoshClass, which thereby becomes a Package — the sole user of NameUuid)', () => {
+    const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.MOF.M2.M2OoshClass', ObjectKeyModel: 'Web4MDA.MOF.M2.M2OoshClass' });
     expect(new FolderLaw().init(seeded).folderMismatches).toEqual([]); // every folder still follows its namespace
-    expect(new FolderLaw().init(seeded).packageMismatches).toEqual(['InternetProfileModel']); // rule 6 now selects InternetProfile for it; its namespace still says Web4MDA — the segment a move() must rewrite
+    expect(new FolderLaw().init(seeded).packageMismatches).toEqual(['NameUuid']); // rule 6 now selects M2OoshClass for it; its namespace still says Web4MDA — the segment a move() must rewrite
   });
 });

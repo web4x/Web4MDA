@@ -52,6 +52,7 @@ classDiagram
     -parentOf(name) UcpComponent
     -owningPackage UcpComponent
     -boundModel(name) string
+    -ownsModel(component, model) boolean
     -descends(name, ancestor) boolean
     -realises(name, iface) boolean
     -bare(type) string

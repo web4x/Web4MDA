@@ -132,7 +132,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     const container = this.containerOf(c);
     if (container !== '' && !this.isComponent(c.name)) return container;
     if (this.isComponent(c.name)) return c.name;
-    const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
+    const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.ownsModel(k.name, c.name)).map((k) => k.name);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
@@ -188,7 +188,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   heldBy(c: ClassModel): string {
     const owner = this.ownerOf(c);
     if (owner === this.packageName) return '';
-    return owner === c.name || !this.isPackage(owner) || this.boundModel(owner) === c.name ? owner : '';
+    return owner === c.name || !this.isPackage(owner) || this.ownsModel(owner, c.name) ? owner : '';
   }
 
   /** Whether an owner is a PACKAGE segment — the root Package or a component that contains components (rule 6 selects only these). */
@@ -368,11 +368,25 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   private boundModel(name: string): string {
+    let env = new Map();
     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
       const bound = c.typeArguments['UcpComponent']?.[0];
-      if (bound !== undefined) return bound;
+      if (bound !== undefined) return env.get(bound) ?? bound;
+      const args = (c.typeArguments[this.bare(c.superclass)] ?? []).map((a) => env.get(a) ?? a);
+      const next = new Map();
+      (this.models.get(this.bare(c.superclass))?.typeParameters ?? []).forEach((p, i) => next.set(p.split(' ')[0] ?? p, args[i] ?? ''));
+      env = next;
     }
     return '';
+  }
+
+  /**
+   * eamd-ucp rule 4 / component-model rule 4 (oopPO ruling (b), 2026-10-05): a component OWNS its RESOLVED model only when it
+   * is that model's SOLE user — a shared core model (ClassModel, …) stays a Package unit by rule 6 even when a component binds it.
+   */
+  private ownsModel(component: string, model: string): boolean {
+    const users = this.users?.get(model) ?? [];
+    return this.boundModel(component) === model && users.length === 1 && users[0] === component;
   }
 
   /** Whether `ancestor` is on the superclass chain of `name` (walked through the catalog's own generalizations). */
