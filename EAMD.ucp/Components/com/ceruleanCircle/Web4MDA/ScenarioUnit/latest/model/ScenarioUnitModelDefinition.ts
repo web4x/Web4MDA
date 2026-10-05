@@ -1,11 +1,11 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `ScenarioUnitModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ScenarioUnitModelDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class ScenarioUnitModelDefinition {
     return new ClassModel().init({
       uuid: '7606ea0a-5c78-4845-9429-de73e531cd1c',
       name: 'ScenarioUnitModel',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -38,9 +39,9 @@ export class ScenarioUnitModelDefinition {
         new AttributeModel().init({
           uuid: '708ccfa8-369f-47fa-8544-839f04415a4d',
           name: 'model',
-          type: "{ uuid?: string; name?: string; [key: string]: unknown }",
+          type: '{ uuid?: string; name?: string; [key: string]: unknown }',
           visibility: 'public',
-          initializer: "{}",
+          initializer: '{}',
         }),
       ],
       relationships: [

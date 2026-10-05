@@ -1,11 +1,11 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `ObjectKeyModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * CORBA object_key: keys the TYPE itself (a RepositoryId) or an instance uuid — never a scheme string. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ObjectKeyModelDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class ObjectKeyModelDefinition {
     return new ClassModel().init({
       uuid: '836a89b6-daf8-436b-bd66-ed616f7f06dc',
       name: 'ObjectKeyModel',
+      description: 'CORBA object_key: keys the TYPE itself (a RepositoryId) or an instance uuid — never a scheme string. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -33,7 +34,7 @@ export class ObjectKeyModelDefinition {
         new AttributeModel().init({
           uuid: 'b7e44c6d-30d6-4430-ac80-2a75f6266a44',
           name: 'instanceUuid',
-          type: "",
+          type: '',
           visibility: 'public',
           initializer: "''",
         }),

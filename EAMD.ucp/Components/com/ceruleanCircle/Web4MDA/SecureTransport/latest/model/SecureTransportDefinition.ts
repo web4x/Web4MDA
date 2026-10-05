@@ -5,7 +5,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `SecureTransport` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * TAG_SSL_SEC_TRANS (rule 6, F3): the first concrete TaggedComponent — TLS required, and the TLS port. Serialized in the scenario-unit JSON next to the IOR string, never inside it. Spec 14 I3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class SecureTransportDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class SecureTransportDefinition {
     return new ClassModel().init({
       uuid: 'b43d3654-8252-4010-827c-d99f15df567e',
       name: 'SecureTransport',
+      description: 'TAG_SSL_SEC_TRANS (rule 6, F3): the first concrete TaggedComponent — TLS required, and the TLS port. Serialized in the scenario-unit JSON next to the IOR string, never inside it. Spec 14 I3.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -35,39 +36,33 @@ export class SecureTransportDefinition {
         new MethodModel().init({
           uuid: 'caafc72e-2ac5-4ee9-aec5-2771eef3824a',
           name: 'port',
-          parameters: [
-          ],
-          returnType: "number",
+          returnType: 'number',
           body: [
-            "return this.model.port ?? 0;",
+            'return this.model.port ?? 0;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '58e8de01-9b91-47a7-ad34-bcc6ca1cad87',
           name: 'isTlsRequired',
-          parameters: [
-          ],
-          returnType: "boolean",
+          returnType: 'boolean',
           body: [
-            "return this.model.tlsRequired ?? true;",
+            'return this.model.tlsRequired ?? true;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '0f5976eb-b03d-4f88-a42a-20be780b2a8f',
           name: 'json',
-          parameters: [
-          ],
-          returnType: "Record<string, unknown>",
+          returnType: 'Record<string, unknown>',
           body: [
-            "return { tag: this.tag, port: this.port, tlsRequired: this.isTlsRequired };",
+            'return { tag: this.tag, port: this.port, tlsRequired: this.isTlsRequired };',
           ],
+          visibility: 'public',
           isOverride: true,
           isGetter: true,
-          visibility: 'public',
         }),
       ],
       relationships: [

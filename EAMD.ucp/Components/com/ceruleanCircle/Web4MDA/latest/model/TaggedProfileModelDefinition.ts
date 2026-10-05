@@ -1,11 +1,11 @@
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `TaggedProfileModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * CORBA TaggedProfile `{tag, data}`: the tag and the tagged components (0..n). Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class TaggedProfileModelDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class TaggedProfileModelDefinition {
     return new ClassModel().init({
       uuid: '685a62c4-14ce-49a6-ab0e-fecfdd4ac950',
       name: 'TaggedProfileModel',
+      description: 'CORBA TaggedProfile `{tag, data}`: the tag and the tagged components (0..n). Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -33,9 +34,9 @@ export class TaggedProfileModelDefinition {
         new AttributeModel().init({
           uuid: '65b2714c-720c-4751-99a0-d888cd855e3e',
           name: 'tag',
-          type: "",
+          type: '',
           visibility: 'public',
-          initializer: "0",
+          initializer: '0',
         }),
       ],
       relationships: [

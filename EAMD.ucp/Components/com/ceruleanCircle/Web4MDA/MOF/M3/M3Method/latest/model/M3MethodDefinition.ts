@@ -44,9 +44,9 @@ export class M3MethodDefinition {
           returnType: 'Init<MethodModel>',
           body: [
             'return {',
-            '  name: \'M3Method\',',
-            '  returnType: \'\',',
-            '  visibility: \'public\',',
+            "  name: 'M3Method',",
+            "  returnType: '',",
+            "  visibility: 'public',",
             '};',
           ],
           visibility: 'protected',

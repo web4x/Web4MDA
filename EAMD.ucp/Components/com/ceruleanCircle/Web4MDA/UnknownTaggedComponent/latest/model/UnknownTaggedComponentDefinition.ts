@@ -1,11 +1,10 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `UnknownTaggedComponent` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * A TaggedComponent whose tag no class knows (rule 6, CORBA): PRESERVED, never dropped — its raw JSON is kept in `data` and re-emitted unchanged. Spec 14 I3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class UnknownTaggedComponentDefinition {
   constructor() {}
@@ -14,6 +13,7 @@ export class UnknownTaggedComponentDefinition {
     return new ClassModel().init({
       uuid: '90518c84-d154-455e-9e9a-6f825dabe0f5',
       name: 'UnknownTaggedComponent',
+      description: 'A TaggedComponent whose tag no class knows (rule 6, CORBA): PRESERVED, never dropped — its raw JSON is kept in `data` and re-emitted unchanged. Spec 14 I3.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -30,8 +30,6 @@ export class UnknownTaggedComponentDefinition {
           name: 'TaggedComponentModel',
           declaredBy: 'TaggedComponentModel',
         }),
-      ],
-      methods: [
       ],
       relationships: [
         new RelationshipModel().init({

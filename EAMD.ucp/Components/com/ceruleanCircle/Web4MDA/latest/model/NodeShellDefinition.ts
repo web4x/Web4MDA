@@ -102,7 +102,7 @@ export class NodeShellDefinition {
             '  if (parent.href === url.href) break;',
             '  url = parent;',
             '}',
-            "throw new Error(`NodeShell: no ${marker} found in any ancestor of ${import.meta.url} \u2014 searched ${searched.join(', ')}`);",
+            "throw new Error(`NodeShell: no ${marker} found in any ancestor of ${import.meta.url} — searched ${searched.join(', ')}`);",
           ],
           visibility: 'private',
           isAsync: true,

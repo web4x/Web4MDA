@@ -1,5 +1,5 @@
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
@@ -383,7 +383,7 @@ export class M2ThingClassDefinition {
             "const params = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;",
             'if (this.isInterfaceLike(c)) {',
             "  const container = this.levelTargets(c, 'containedBy'); // rule 12: a role-less containedBy is an interface header clause too (ONE type)",
-            "  if (container.length > 1) throw new Error(`M2ThingClass: interface ${c.name} is containedBy ${container.join(', ')} \u2014 the interface rule takes ONE`);",
+            "  if (container.length > 1) throw new Error(`M2ThingClass: interface ${c.name} is containedBy ${container.join(', ')} — the interface rule takes ONE`);",
             "  const packaged = this.levelTargets(c, 'packagedIn').map((t) => ` packagedIn ${t}`).join('');",
             "  return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))}${container.map((t) => ` containedBy ${t}`).join('')}${packaged} {`;",
             '}',
@@ -566,10 +566,10 @@ export class M2ThingClassDefinition {
           body: [
             "const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || ((r.kind === 'containedBy' || r.kind === 'packagedIn') && r.name === '')));",
             "const containers = c.relationships.filter((r) => r.kind === 'packagedIn').map((r) => r.target);",
-            "if (containers.length > 1) throw new Error(`M2ThingClass: ${c.name} is packagedIn ${containers.join(', ')} \u2014 a component has ONE container`);",
+            "if (containers.length > 1) throw new Error(`M2ThingClass: ${c.name} is packagedIn ${containers.join(', ')} — a component has ONE container`);",
             'const strange = this.ends(c).filter((r) => !/^\\w+$/.test(r.name));',
             "if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);",
-            "if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf \u2014 the interface rule has no clause for it (rule 12 admits containedBy only)`);",
+            "if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits containedBy only)`);",
             "return c.relationships.filter((r) => r.kind === kind && (kind === 'instanceOf' || r.name === ''));",
           ],
           visibility: 'protected',
@@ -670,7 +670,7 @@ export class M2ThingClassDefinition {
           returnType: 'ClassModel',
           body: [
             'const found = this.declared.get(name);',
-            "if (found === undefined) throw new Error(`M2ThingClass: '${name}' is declared by no catalogued class (or createExisting(catalog) was not asked) \u2014 a dependency is never guessed`);",
+            "if (found === undefined) throw new Error(`M2ThingClass: '${name}' is declared by no catalogued class (or createExisting(catalog) was not asked) — a dependency is never guessed`);",
             'return found;',
           ],
           visibility: 'private',
@@ -738,7 +738,7 @@ export class M2ThingClassDefinition {
           name: 'layoutOf',
           returnType: 'M1Layout',
           body: [
-            "if (this.home === undefined) throw new Error('M2ThingClass: no layout \u2014 qualified names are derived from it; within(layout) first');",
+            "if (this.home === undefined) throw new Error('M2ThingClass: no layout — qualified names are derived from it; within(layout) first');",
             'return this.home;',
           ],
           visibility: 'private',
@@ -754,10 +754,10 @@ export class M2ThingClassDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: an M2 language class is an instance of M3Class (spec rule 2, INC 4b) — a MODEL fact, no source form
         new RelationshipModel().init({
           uuid: '6f2b8c1e-5d3a-4e9b-a7c4-2f1d8e6b9a03',
           name: 'instanceOf M3Class',
+          description: 'instanceOf: an M2 language class is an instance of M3Class (spec rule 2, INC 4b) — a MODEL fact, no source form',
           kind: 'instanceOf',
           source: '',
           target: 'M3Class',

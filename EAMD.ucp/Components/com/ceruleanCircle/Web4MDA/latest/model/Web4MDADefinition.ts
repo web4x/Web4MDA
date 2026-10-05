@@ -125,7 +125,6 @@ export class Web4MDADefinition {
         new MethodModel().init({
           uuid: 'bb5809f7-68f8-4971-bb28-3acf393deac3',
           name: 'generate',
-          parameters: [],
           returnType: 'Promise<string[]>',
           body: [
             'const shell = this.shell();',

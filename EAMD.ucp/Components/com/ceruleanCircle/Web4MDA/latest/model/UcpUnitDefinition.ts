@@ -107,8 +107,8 @@ export class UcpUnitDefinition {
           ],
           visibility: 'public',
           isStatic: true,
-          isGetter: true,
           isOverride: true,
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '196869ab-bd28-492c-9298-b64b796d0f70',
@@ -164,10 +164,10 @@ export class UcpUnitDefinition {
           body: [
             'if (json instanceof Model) this.model = json;',
             'else this.model = this.build(json);',
-            '// TRACKING TIME (oopTester on 87a49ef): the model\'s references become a NON-WRITABLE own property, so an outside',
+            "// TRACKING TIME (oopTester on 87a49ef): the model's references become a NON-WRITABLE own property, so an outside",
             '// holder of the model cannot reassign them (`m.references = …` throws); still enumerable (the JSON carries them) and',
             '// configurable only so init() — the ONE path — can re-track the same model. A deliberate defineProperty/Reflect',
-            '// rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron\'s question.',
+            "// rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron's question.",
             "Object.defineProperty(this.model, 'references', {",
             '  value: this.tracked(this.model.references ?? []),',
             '  writable: false,',
@@ -193,7 +193,7 @@ export class UcpUnitDefinition {
           returnType: 'readonly Readonly<RelationshipModel>[]',
           body: [
             "const refused = entries.filter((r) => r.kind !== 'references');",
-            "if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only \u2014 refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);",
+            "if (refused.length > 0) throw new Error(`${this.constructor.name}: a unit's references are kind 'references' only — refused: ${refused.map((r) => `'${r.kind}'`).join(', ')}`);",
             'return Object.freeze(entries.map((r) => Object.freeze(Object.assign(new RelationshipModel(), r)))); // a COPY: the caller keeps no handle into the tracking data',
           ],
           visibility: 'private',

@@ -124,7 +124,7 @@ export class M2PlantUmlClassDefinition {
           returnType: 'string',
           body: [
             'if (c.isInterface) return this.interfaceSource(c);',
-            "const lines = ['@startuml', `' ${c.name} \u2014 M1 class ${c.uuid}`, `${this.classHeader(c)} {`];",
+            "const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];",
             'for (const a of c.attributes) lines.push(this.attributeLine(a));',
             "lines.push('  +constructor()');",
             'for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));',
@@ -166,7 +166,7 @@ export class M2PlantUmlClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "const lines = ['@startuml', `' ${title} \u2014 the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];",
+            "const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];",
             "for (const n of nodes) lines.push(`${this.nodeHeader(n)}${placed.includes(n.name) ? ' <<placed>>' : ''}`); // a PLACED unit: modelled, not catalogued",
             'for (const e of edges) lines.push(this.edgeLine(e, nodes));',
             "lines.push('@enduml');",
@@ -248,7 +248,7 @@ export class M2PlantUmlClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "const lines = ['@startuml', `' ${title} \u2014 M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];",
+            "const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];",
             'for (const u of units) {',
             "  lines.push(`object \"${u.unit instanceof ModelUnit ? u.unit.name : ''} : ${u.constructor.name}\" as ${this.alias(units, u.uuid)} {`);",
             "  for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);",
@@ -359,7 +359,7 @@ export class M2PlantUmlClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "const lines = ['@startuml', `' ${c.name} \u2014 M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];",
+            "const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];",
             'for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));',
             'for (const m of c.methods) lines.push(...this.methodLines(m, c));',
             "lines.push('}', '@enduml');",
@@ -448,10 +448,10 @@ export class M2PlantUmlClassDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlClass called new M3Class()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: '3abe108a-2af4-423b-9244-7b630303aaff',
           name: 'instanceOf M3Class',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlClass called new M3Class()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Class',

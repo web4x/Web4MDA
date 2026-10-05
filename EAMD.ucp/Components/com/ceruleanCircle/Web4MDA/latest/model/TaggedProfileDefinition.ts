@@ -5,7 +5,7 @@ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `TaggedProfile` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * Abstract CORBA TaggedProfile: one way to reach the object; concrete profiles bind their own model. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class TaggedProfileDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class TaggedProfileDefinition {
     return new ClassModel().init({
       uuid: 'c9aa01da-cd09-4e5c-855b-f996caa3f361',
       name: 'TaggedProfile',
+      description: 'Abstract CORBA TaggedProfile: one way to reach the object; concrete profiles bind their own model. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -41,26 +42,22 @@ export class TaggedProfileDefinition {
         new MethodModel().init({
           uuid: '0b3d1cea-8e9c-451c-abd5-1477f144a13b',
           name: 'tag',
-          parameters: [
-          ],
-          returnType: "number",
+          returnType: 'number',
           body: [
-            "return this.model.tag ?? 0;",
+            'return this.model.tag ?? 0;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'e327a989-c476-4120-9278-365dfed4123d',
           name: 'components',
-          parameters: [
-          ],
-          returnType: "TaggedComponent[]",
+          returnType: 'TaggedComponent[]',
           body: [
-            "return this.model.components ?? [];",
+            'return this.model.components ?? [];',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
       ],
       relationships: [

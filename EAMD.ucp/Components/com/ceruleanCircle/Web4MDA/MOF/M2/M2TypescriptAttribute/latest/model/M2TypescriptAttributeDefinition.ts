@@ -61,10 +61,10 @@ export class M2TypescriptAttributeDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptAttribute called new M3Attribute()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: 'e7dc64b5-c52f-4201-bf34-65ca86395cd6',
           name: 'instanceOf M3Attribute',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptAttribute called new M3Attribute()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Attribute',

@@ -528,10 +528,10 @@ export class M2TypescriptClassDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptClass called new M3Class()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: '0cea36a4-0814-4d54-b966-8803fde44253',
           name: 'instanceOf M3Class',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptClass called new M3Class()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Class',

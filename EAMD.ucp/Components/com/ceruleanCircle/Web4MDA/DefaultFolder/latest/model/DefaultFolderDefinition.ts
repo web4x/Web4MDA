@@ -170,7 +170,7 @@ export class DefaultFolderDefinition {
           ],
           returnType: 'never',
           body: [
-            "throw new Error(`${this.constructor.name}.${operation}(): the folder-unit contract has no I/O here \u2014 use NodeJSFolder (Node) or BrowserFolder (browser) for '${this.path}'`);",
+            "throw new Error(`${this.constructor.name}.${operation}(): the folder-unit contract has no I/O here — use NodeJSFolder (Node) or BrowserFolder (browser) for '${this.path}'`);",
           ],
           visibility: 'protected',
         }),

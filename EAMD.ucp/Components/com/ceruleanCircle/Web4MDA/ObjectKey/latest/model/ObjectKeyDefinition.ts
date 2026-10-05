@@ -5,7 +5,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `ObjectKey` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * CORBA object_key: component vs instance is WHAT IT KEYS (rule 2). Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ObjectKeyDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class ObjectKeyDefinition {
     return new ClassModel().init({
       uuid: '9b34991c-be9a-48db-8f52-cdb208104efb',
       name: 'ObjectKey',
+      description: 'CORBA object_key: component vs instance is WHAT IT KEYS (rule 2). Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -40,38 +41,32 @@ export class ObjectKeyDefinition {
         new MethodModel().init({
           uuid: 'feb368b8-1342-4310-9a1a-a21b30a933d7',
           name: 'repositoryId',
-          parameters: [
-          ],
-          returnType: "RepositoryId | undefined",
+          returnType: 'RepositoryId | undefined',
           body: [
-            "return this.model.repositoryId;",
+            'return this.model.repositoryId;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'be0bd5c7-53b6-4c68-98a5-6dace2545028',
           name: 'isInstance',
-          parameters: [
-          ],
-          returnType: "boolean",
+          returnType: 'boolean',
           body: [
             "return (this.model.instanceUuid ?? '') !== '';",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '6b480ea5-ce78-48fd-a8e1-5325feb69eb9',
           name: 'toString',
-          parameters: [
-          ],
-          returnType: "string",
+          returnType: 'string',
           body: [
             "return this.isInstance ? (this.model.instanceUuid ?? '') : (this.model.repositoryId?.toString() ?? '');",
           ],
-          isOverride: true,
           visibility: 'public',
+          isOverride: true,
         }),
       ],
       relationships: [

@@ -8,5 +8,10 @@ classDiagram
     +description
     +constructor()
     +init(json) this
+    +toLiteral(indent) string
+    +modelTypes() string[]
+    -isWritten(value) boolean
+    -literalOf(key, value, indent) string
+    -quoted(text) string
   }
   ModelUnit <|-- ItemModel

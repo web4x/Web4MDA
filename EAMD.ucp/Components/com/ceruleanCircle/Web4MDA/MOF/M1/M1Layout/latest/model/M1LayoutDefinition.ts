@@ -351,7 +351,7 @@ export class M1LayoutDefinition {
           body: [
             'const owner = this.owners.get(name);',
             'const layer = this.layers.get(name);',
-            "if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class \u2014 no layout folder is guessed for it`);",
+            "if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);",
             'return this.unitFolder(this.versionOf(owner), directory, layer);',
           ],
           visibility: 'public',
@@ -460,25 +460,25 @@ export class M1LayoutDefinition {
           name: 'specifier',
           parameters: [
             new ParameterModel().init({
-              uuid: '2dff2f71-efdc-4fad-baa4-57c1b62c9871',
+              uuid: '093a246e-37d9-48e4-b015-1300e0a599b4',
               name: 'from',
               type: 'string',
               defaultValue: '',
             }),
             new ParameterModel().init({
-              uuid: '2b0f41c4-8b1e-4174-96c3-0d85d3af2559',
+              uuid: '1e7bfdf1-dc43-4091-a571-7992928a91c8',
               name: 'to',
               type: 'string',
               defaultValue: '',
             }),
             new ParameterModel().init({
-              uuid: '0285dacb-1e47-400d-aef0-a6671888e6d5',
+              uuid: 'c7a73959-872d-4bf8-90e2-db320cb9a3ac',
               name: 'directory',
               type: 'string',
               defaultValue: '',
             }),
             new ParameterModel().init({
-              uuid: '9269334e-05b1-4a0e-b233-fbf50adc1b6f',
+              uuid: 'c30ab70e-72af-4d3d-8ea6-28df5217e55f',
               name: 'file',
               type: 'string',
               defaultValue: '',
@@ -486,22 +486,68 @@ export class M1LayoutDefinition {
           ],
           returnType: 'string',
           body: [
-            'const a = this.classFolder(from, directory).breadcrumb;',
-            'const b = this.classFolder(to, directory).breadcrumb;',
+            'return this.walk(this.classFolder(from, directory).breadcrumb, this.classFolder(to, directory).breadcrumb, file);',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '745d6814-ef0d-41cb-b96a-fab611feddb7',
+          name: 'definitionPrefix',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'b659f311-9d3d-4198-b2bc-8957b1fe73e2',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const owner = this.owners.get(name);',
+            "if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);",
+            "return this.walk(this.plain(this.versionOf(owner), 'model').breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'c447a062-8e61-451a-b7b8-2186ed27f3ad',
+          name: 'walk',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '50b69f87-828c-4b5d-b066-8fc952bc4ddb',
+              name: 'a',
+              type: '{ name: string }[]',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'c2e2cf05-7939-48ee-bdb4-5243e42c370a',
+              name: 'b',
+              type: '{ name: string }[]',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: 'f489d8ef-d39f-40fa-8c99-5781aee09e0b',
+              name: 'file',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
             'let common = 0;',
             'while (common < a.length && common < b.length && a[common] === b[common]) common += 1;',
             'const up = a.length - common;',
             "const down = b.slice(common).map((f) => `${f.name}/`).join('');",
             "return `${up === 0 ? './' : '../'.repeat(up)}${down}${file}`;",
           ],
-          visibility: 'public',
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: '20565b0b-7310-41e6-bff6-27bb64de3708',
           name: 'version',
           returnType: 'Version',
           body: [
-            "if (this.latest === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            "if (this.latest === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');",
             'return this.latest;',
           ],
           visibility: 'private',
@@ -539,7 +585,7 @@ export class M1LayoutDefinition {
           returnType: 'UcpComponent',
           body: [
             'const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);',
-            "if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder \u2014 layOut() did not place it`);",
+            "if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);",
             'return component;',
           ],
           visibility: 'private',
@@ -562,7 +608,7 @@ export class M1LayoutDefinition {
             "if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);",
             'if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;',
             'const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);',
-            "if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded \u2014 await M1Layout.load(catalog) before layOut()`);",
+            "if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);",
             'const folder = new ctor().init({',
             '  name: name,',
             '});',
@@ -672,7 +718,7 @@ export class M1LayoutDefinition {
           name: 'owningPackage',
           returnType: 'UcpComponent',
           body: [
-            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');",
             'return this.pkg;',
           ],
           visibility: 'private',

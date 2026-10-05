@@ -163,8 +163,8 @@ export class UcpComponentDefinition {
             'return Object.freeze([...this.heldUnits]);',
           ],
           visibility: 'public',
-          isGetter: true,
           isOverride: true,
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '1be80955-fde7-4201-b0d3-076a95748788',
@@ -206,15 +206,13 @@ export class UcpComponentDefinition {
         new MethodModel().init({
           uuid: '34123ac5-b814-444e-afed-b096680d049b',
           name: 'scenario',
-          parameters: [
-          ],
-          returnType: "ScenarioUnit",
+          returnType: 'ScenarioUnit',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('UcpComponent.scenario');",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'b1dc0466-4277-4f81-9c91-fd9a2f274052',
@@ -223,13 +221,13 @@ export class UcpComponentDefinition {
             new ParameterModel().init({
               uuid: 'cad03df3-8529-48b7-b739-de8874cbcb3b',
               name: 'unit',
-              type: "ScenarioUnit",
+              type: 'ScenarioUnit',
               defaultValue: '',
             }),
           ],
-          returnType: "this",
+          returnType: 'this',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('UcpComponent.initFromScenario');",
           ],
           visibility: 'public',

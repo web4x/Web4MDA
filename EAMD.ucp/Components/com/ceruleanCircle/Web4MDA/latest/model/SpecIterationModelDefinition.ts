@@ -4,7 +4,7 @@ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `SpecIterationModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class SpecIterationModelDefinition {
   constructor() {}
@@ -13,6 +13,7 @@ export class SpecIterationModelDefinition {
     return new ClassModel().init({
       uuid: '544d9186-e0f4-4ab0-929e-a19efde88021',
       name: 'SpecIterationModel',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
       level: 'M1',
       language: '',
       namespace: '',

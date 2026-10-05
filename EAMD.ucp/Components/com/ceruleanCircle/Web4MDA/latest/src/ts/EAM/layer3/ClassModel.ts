@@ -53,4 +53,29 @@ export class ClassModel extends ItemModel {
     if (args === undefined) return target;
     return `${target}<${args.join(', ')}>`;
   }
+
+  /**
+   * This class's model source, `model/<Name>Definition.ts` (spec 12 rule 4), as a PURE FUNCTION of the JSON state (plan
+   * d729ecd I4, oopPO C1+C2): the header imports exactly the model types the literal constructs, ClassModel first; `prefix`
+   * is the layout's walk from the Definition's folder to those types (M1Layout.definitionPrefix).
+   */
+  toDefinition(prefix: string): string {
+    const types = this.modelTypes().filter((t) => t !== 'ClassModel').sort();
+    return [
+      ...['ClassModel', ...types].map((t) => `import { ${t} } from '${prefix}${t}.js';`),
+      '',
+      '/**',
+      ` * The model source of \`${this.name}\` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's \`model/\`.`,
+      " * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).",
+      ' */',
+      `export class ${this.name}Definition {`,
+      '  constructor() {}',
+      '',
+      '  get model(): ClassModel {',
+      `    return ${this.toLiteral('    ')};`,
+      '  }',
+      '}',
+      '',
+    ].join('\n');
+  }
 }

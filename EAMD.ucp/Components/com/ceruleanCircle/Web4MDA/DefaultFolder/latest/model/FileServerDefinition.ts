@@ -241,7 +241,7 @@ export class FileServerDefinition {
           ],
           returnType: 'void',
           body: [
-            "if (method !== 'POST') throw this.refusal(`method '${String(method)}' \u2014 only POST`);",
+            "if (method !== 'POST') throw this.refusal(`method '${String(method)}' — only POST`);",
             "if (headers['host'] !== `${this.host}:${this.port}`) throw this.refusal(`Host '${String(headers['host'])}' is not ${this.host}:${this.port}`);",
             "const origin = headers['origin'];",
             "if (origin !== undefined && origin !== this.origin) throw this.refusal(`Origin '${String(origin)}' is not ${this.origin}`);",

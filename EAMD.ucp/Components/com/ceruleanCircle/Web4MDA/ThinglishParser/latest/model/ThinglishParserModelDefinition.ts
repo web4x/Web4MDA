@@ -4,7 +4,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `ThinglishParserModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ThinglishParserModelDefinition {
   constructor() {}
@@ -13,6 +13,7 @@ export class ThinglishParserModelDefinition {
     return new ClassModel().init({
       uuid: '19851cd0-f798-40dc-a279-d6b07f791920',
       name: 'ThinglishParserModel',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
       level: 'M1',
       language: '',
       namespace: '',

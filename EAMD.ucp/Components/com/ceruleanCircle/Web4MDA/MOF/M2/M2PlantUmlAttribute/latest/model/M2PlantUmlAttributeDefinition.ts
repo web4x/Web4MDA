@@ -59,10 +59,10 @@ export class M2PlantUmlAttributeDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlAttribute called new M3Attribute()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: '628669fe-0093-40f5-965d-bfcdc956e0b1',
           name: 'instanceOf M3Attribute',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlAttribute called new M3Attribute()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Attribute',

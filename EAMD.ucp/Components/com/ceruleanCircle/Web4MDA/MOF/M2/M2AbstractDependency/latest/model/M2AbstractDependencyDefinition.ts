@@ -1,5 +1,5 @@
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
@@ -182,7 +182,7 @@ export class M2AbstractDependencyDefinition {
           name: 'units',
           returnType: 'ClassModel[]',
           body: [
-            "if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first \u2014 a relationship navigates a model, never a guess');",
+            "if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');",
             'return [...this.catalog.classes(), this.catalog.placedModel()];',
           ],
           visibility: 'private',

@@ -1,11 +1,10 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `ScenarioIndexModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ScenarioIndexModelDefinition {
   constructor() {}
@@ -14,6 +13,7 @@ export class ScenarioIndexModelDefinition {
     return new ClassModel().init({
       uuid: '2041fddd-14a3-42c9-a38a-f296cdf22d52',
       name: 'ScenarioIndexModel',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -28,8 +28,6 @@ export class ScenarioIndexModelDefinition {
           name: 'FileModel',
           declaredBy: 'FileModel',
         }),
-      ],
-      attributes: [
       ],
       relationships: [
         new RelationshipModel().init({

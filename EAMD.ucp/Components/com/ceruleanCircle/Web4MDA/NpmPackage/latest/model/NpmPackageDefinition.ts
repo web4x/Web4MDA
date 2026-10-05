@@ -165,7 +165,7 @@ export class NpmPackageDefinition {
           body: [
             'const json = this.toPackageJson();',
             'const missing = this.missingSeed(json);',
-            "if (missing.length > 0) throw new Error(`NpmPackage.write: REFUSED \u2014 the render is missing seed field(s) ${missing.join(', ')}; package.json left unchanged`);",
+            "if (missing.length > 0) throw new Error(`NpmPackage.write: REFUSED — the render is missing seed field(s) ${missing.join(', ')}; package.json left unchanged`);",
             'const directory = new NodeJSFolder().init({',
             '  name: root ?? (await new NodeShell().init().root()),',
             '});',

@@ -88,7 +88,7 @@ export class M2MermaidClassDefinition {
           returnType: 'string',
           body: [
             'if (c.isInterface) return this.interfaceSource(c);',
-            "const lines = ['classDiagram', `  %% ${c.name} \u2014 M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`];",
+            "const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`];",
             "if (c.isAbstract) lines.push('    <<abstract>>');",
             'for (const a of c.attributes) lines.push(this.attributeLine(a));',
             "lines.push('    +constructor()');",
@@ -115,7 +115,7 @@ export class M2MermaidClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "const lines = ['classDiagram', `  %% ${c.name} \u2014 M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`, '    <<interface>>'];",
+            "const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`, '    <<interface>>'];",
             'for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));',
             'for (const m of c.methods) lines.push(...this.methodLines(m, c));',
             "lines.push('  }');",
@@ -218,10 +218,10 @@ export class M2MermaidClassDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidClass called new M3Class()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: '5aac49a0-45ab-450d-bf92-4f676d4691cb',
           name: 'instanceOf M3Class',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidClass called new M3Class()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Class',

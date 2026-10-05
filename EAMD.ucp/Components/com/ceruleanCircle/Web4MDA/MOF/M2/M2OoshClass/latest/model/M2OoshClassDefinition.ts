@@ -118,7 +118,7 @@ export class M2OoshClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "const lines = ['#!/usr/bin/env bash', `# ${c.name} \u2014 OOSH class ${c.uuid}`];",
+            "const lines = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];",
             "if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word",
             "const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.declaredBy)];",
             'if (sources.length > 0) {',
@@ -283,7 +283,7 @@ export class M2OoshClassDefinition {
           ],
           returnType: 'Promise<string[]>',
           body: [
-            "if (sourceDir === '') throw new Error('generate:oosh \u2014 no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');",
+            "if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');",
             'const layout = new M1Catalog().init().homeLayout(home);',
             'const written = [];',
             'for (const name of names) {',
@@ -691,7 +691,7 @@ export class M2OoshClassDefinition {
             '// guess in an env-var costume and silently wrong off this box. Absent → the step SKIPS VISIBLY, never silently.',
             "const sourceDir = globalThis.process?.env['OOSH_DIR'] ?? '';",
             "if (sourceDir === '') {",
-            "  console.log('generate:oosh \u2014 SKIPPED: OOSH_DIR is not set, so the OOSH target is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');",
+            "  console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so the OOSH target is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');",
             '  return true;',
             '}',
             'void M1Catalog.load()',
@@ -716,10 +716,10 @@ export class M2OoshClassDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2OoshClass called new M3Class()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: '5272b092-d505-42a2-bf9d-43d86592283e',
           name: 'instanceOf M3Class',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2OoshClass called new M3Class()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Class',

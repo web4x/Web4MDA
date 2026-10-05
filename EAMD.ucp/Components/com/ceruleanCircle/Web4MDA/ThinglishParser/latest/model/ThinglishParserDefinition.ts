@@ -6,7 +6,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `ThinglishParser` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ThinglishParserDefinition {
   constructor() {}
@@ -15,6 +15,7 @@ export class ThinglishParserDefinition {
     return new ClassModel().init({
       uuid: '98ab9e46-e359-4cdf-b60d-3b21ad5fac10',
       name: 'ThinglishParser',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -55,13 +56,13 @@ export class ThinglishParserDefinition {
             new ParameterModel().init({
               uuid: '9ffd4e4c-d1c3-4fdd-b6e8-d7ca19242597',
               name: 'text',
-              type: "string",
+              type: 'string',
               defaultValue: '',
             }),
           ],
-          returnType: "ClassModel",
+          returnType: 'ClassModel',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ThinglishParser.parse');",
           ],
           visibility: 'public',
@@ -73,13 +74,13 @@ export class ThinglishParserDefinition {
             new ParameterModel().init({
               uuid: '79d1c3b2-7961-4ffb-8df3-6fe7039b6902',
               name: 'unit',
-              type: "ClassModel",
+              type: 'ClassModel',
               defaultValue: '',
             }),
           ],
-          returnType: "ClassModel",
+          returnType: 'ClassModel',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ThinglishParser.toPIM');",
           ],
           visibility: 'public',
@@ -91,13 +92,13 @@ export class ThinglishParserDefinition {
             new ParameterModel().init({
               uuid: '85ac2cb9-505d-49f0-a16b-0e6e0130f5a3',
               name: 'language',
-              type: "M2ES2020Class",
+              type: 'M2ES2020Class',
               defaultValue: '',
             }),
           ],
-          returnType: "string",
+          returnType: 'string',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ThinglishParser.compile');",
           ],
           visibility: 'public',

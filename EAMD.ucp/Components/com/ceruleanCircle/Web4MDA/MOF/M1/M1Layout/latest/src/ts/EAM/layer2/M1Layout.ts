@@ -174,8 +174,21 @@ export class M1Layout extends UcpComponent<FileModel> {
    * `directory`: the relative walk between the two Folders' BREADCRUMBS (rule 8) — `./X.js`, `../../layer3/X.js`, …
    */
   specifier(from: string, to: string, directory: string, file: string): string {
-    const a = this.classFolder(from, directory).breadcrumb;
-    const b = this.classFolder(to, directory).breadcrumb;
+    return this.walk(this.classFolder(from, directory).breadcrumb, this.classFolder(to, directory).breadcrumb, file);
+  }
+
+  /**
+   * The import prefix of class `name`'s model source: the walk from the `model/` folder of its owner's latest (spec 12
+   * rule 4) to the TypeScript folder of the model types (ClassModel's) — `ClassModel.toDefinition(prefix)` (plan d729ecd I4).
+   */
+  definitionPrefix(name: string): string {
+    const owner = this.owners.get(name);
+    if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);
+    return this.walk(this.plain(this.versionOf(owner), 'model').breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');
+  }
+
+  /** The relative walk between two BREADCRUMBS (rule 8), then `file`: `./X.js`, `../../layer3/X.js`, … */
+  private walk(a: { name: string }[], b: { name: string }[], file: string): string {
     let common = 0;
     while (common < a.length && common < b.length && a[common] === b[common]) common += 1;
     const up = a.length - common;

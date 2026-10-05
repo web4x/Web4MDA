@@ -59,10 +59,10 @@ export class M2MermaidAttributeDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidAttribute called new M3Attribute()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: 'd45a86cf-a70c-4d7d-aad4-f1310fcba79e',
           name: 'instanceOf M3Attribute',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidAttribute called new M3Attribute()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Attribute',

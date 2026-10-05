@@ -5,7 +5,7 @@ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `TaggedComponent` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * Abstract CORBA TaggedComponent `{tag, data}`: the extension slot. Its JSON is the raw `data` when held (an unknown tag, preserved), else `{tag}`; SecureTransport (I3) is the first known one. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class TaggedComponentDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class TaggedComponentDefinition {
     return new ClassModel().init({
       uuid: '20fb4a7d-2600-4798-a1c0-81c0c152db02',
       name: 'TaggedComponent',
+      description: 'Abstract CORBA TaggedComponent `{tag, data}`: the extension slot. Its JSON is the raw `data` when held (an unknown tag, preserved), else `{tag}`; SecureTransport (I3) is the first known one. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -36,27 +37,23 @@ export class TaggedComponentDefinition {
         new MethodModel().init({
           uuid: '2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e',
           name: 'tag',
-          parameters: [
-          ],
-          returnType: "number",
+          returnType: 'number',
           body: [
-            "return this.model.tag ?? 0;",
+            'return this.model.tag ?? 0;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'be609cad-e253-4256-af30-27d484855848',
           name: 'json',
-          parameters: [
-          ],
-          returnType: "Record<string, unknown>",
+          returnType: 'Record<string, unknown>',
           body: [
             "const data = this.model.data ?? '';",
             "return data === '' ? { tag: this.tag } : JSON.parse(data);",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
       ],
       relationships: [

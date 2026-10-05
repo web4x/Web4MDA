@@ -5,7 +5,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `InternetProfile` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * TAG_INTERNET_IOP: the IIOP profile — `<host>:<port>` and the object key. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class InternetProfileDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class InternetProfileDefinition {
     return new ClassModel().init({
       uuid: '8dcd8388-4ab4-41da-8c9f-2cc472e81cdb',
       name: 'InternetProfile',
+      description: 'TAG_INTERNET_IOP: the IIOP profile — `<host>:<port>` and the object key. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -40,26 +41,22 @@ export class InternetProfileDefinition {
         new MethodModel().init({
           uuid: 'e47b2992-abaa-4601-99dd-677fe1eeb5e8',
           name: 'address',
-          parameters: [
-          ],
-          returnType: "string",
+          returnType: 'string',
           body: [
             "return `${this.model.host ?? ''}:${this.model.port ?? 0}`;",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '05495b31-c15c-4124-a6bf-8b0a6308464b',
           name: 'objectKey',
-          parameters: [
-          ],
-          returnType: "ObjectKey | undefined",
+          returnType: 'ObjectKey | undefined',
           body: [
-            "return this.model.objectKey;",
+            'return this.model.objectKey;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
       ],
       relationships: [

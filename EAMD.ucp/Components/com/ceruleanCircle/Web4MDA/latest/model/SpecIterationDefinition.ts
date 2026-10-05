@@ -6,7 +6,7 @@ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `SpecIteration` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class SpecIterationDefinition {
   constructor() {}
@@ -15,6 +15,7 @@ export class SpecIterationDefinition {
     return new ClassModel().init({
       uuid: '20ce8fa0-69e4-4239-8e50-4a0ecb09ebca',
       name: 'SpecIteration',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -36,8 +37,6 @@ export class SpecIterationDefinition {
         new MethodModel().init({
           uuid: 'ac8679b0-57bc-4703-a055-dbc6a7fd49db',
           name: 'defaultModel',
-          parameters: [
-          ],
           returnType: 'SpecIterationModel',
           body: [
             'return new SpecIterationModel();',
@@ -51,15 +50,15 @@ export class SpecIterationDefinition {
             new ParameterModel().init({
               uuid: '312e5ff3-cd05-46f6-8bc1-ee979e0d2021',
               name: 'member',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "never",
+          returnType: 'never',
           body: [
-            "const error = new Error(`${member}: implemented in the following spec iteration (spec/scenario.md)`);",
+            'const error = new Error(`${member}: implemented in the following spec iteration (spec/scenario.md)`);',
             "error.name = 'SpecIteration';",
-            "throw error;",
+            'throw error;',
           ],
           visibility: 'public',
         }),

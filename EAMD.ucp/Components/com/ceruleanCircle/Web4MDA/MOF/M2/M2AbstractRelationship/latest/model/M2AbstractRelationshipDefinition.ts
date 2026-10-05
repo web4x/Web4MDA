@@ -165,10 +165,10 @@ export class M2AbstractRelationshipDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractRelationship called new M3Relationship()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: 'c5b66915-d25b-4487-a93d-cb4729d32278',
           name: 'instanceOf M3Relationship',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractRelationship called new M3Relationship()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Relationship',

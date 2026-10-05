@@ -99,16 +99,16 @@ export class DefaultFileDefinition {
             new ParameterModel().init({
               uuid: '1241b694-1c1d-45f4-88e7-bc65530b6d6c',
               name: '_target',
-              type: "string",
+              type: 'string',
               defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
             "return this.refuse('link');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '188e5113-c972-43f1-a868-4be452b8a3e5',
@@ -117,16 +117,16 @@ export class DefaultFileDefinition {
             new ParameterModel().init({
               uuid: '60c25d0d-e83e-4e6d-85f7-f6bfa57d4af4',
               name: '_target',
-              type: "string",
+              type: 'string',
               defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
             "return this.refuse('copyTo');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '8adaf1e1-7c2c-4d26-96cb-afb817583eae',
@@ -141,7 +141,7 @@ export class DefaultFileDefinition {
           ],
           returnType: 'never',
           body: [
-            "throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here \u2014 use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);",
+            "throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);",
           ],
           visibility: 'protected',
         }),

@@ -6,7 +6,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `ThinglishGrammar` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ThinglishGrammarDefinition {
   constructor() {}
@@ -15,6 +15,7 @@ export class ThinglishGrammarDefinition {
     return new ClassModel().init({
       uuid: 'f1818ced-0a11-4688-926d-34dd6456dd91',
       name: 'ThinglishGrammar',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -66,64 +67,54 @@ export class ThinglishGrammarDefinition {
         new MethodModel().init({
           uuid: '2a6df277-487b-4c48-9632-ce9a94cedbd0',
           name: 'ebnf',
-          parameters: [
-          ],
-          returnType: "string",
+          returnType: 'string',
           body: [
             "return this.model.ebnf ?? '';",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '714dfe98-9b8d-4f46-a7ab-bb1330f6d6cd',
           name: 'keywords',
-          parameters: [
-          ],
-          returnType: "string[]",
+          returnType: 'string[]',
           body: [
-            "const values = this.versionValues;",
+            'const values = this.versionValues;',
             "return [...new Set([...this.ebnf.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '56feea67-4405-4210-a4a2-300fff04bb3c',
           name: 'versionValues',
-          parameters: [
-          ],
-          returnType: "string[]",
+          returnType: 'string[]',
           body: [
             "const production = /^version\\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';",
             "return [...production.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? '');",
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '095a6470-43d5-4a1a-a5cb-9a6af353f7db',
           name: 'elements',
-          parameters: [
-          ],
-          returnType: "Record<string, string>",
+          returnType: 'Record<string, string>',
           body: [
-            "return this.model.elements ?? {};",
+            'return this.model.elements ?? {};',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'b0e8581a-f9fd-4933-9e84-e33beec6b382',
           name: 'held',
-          parameters: [
-          ],
-          returnType: "Record<string, string>",
+          returnType: 'Record<string, string>',
           body: [
-            "return this.model.held ?? {};",
+            'return this.model.held ?? {};',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '2cd8b824-f569-4655-b328-ea188b55a75e',
@@ -132,13 +123,13 @@ export class ThinglishGrammarDefinition {
             new ParameterModel().init({
               uuid: '8f9e61b9-32f6-493b-b24d-f5bfa651fe70',
               name: 'keyword',
-              type: "string",
+              type: 'string',
               defaultValue: '',
             }),
           ],
-          returnType: "object | undefined",
+          returnType: 'object | undefined',
           body: [
-            "const m3 = { M3Attribute, M3Class, M3Method, M3Relationship };",
+            'const m3 = { M3Attribute, M3Class, M3Method, M3Relationship };',
             "return Reflect.get(m3, this.elements[keyword] ?? '');",
           ],
           visibility: 'public',
@@ -150,40 +141,36 @@ export class ThinglishGrammarDefinition {
             new ParameterModel().init({
               uuid: 'bde30129-d846-498a-bda4-986cf6553b32',
               name: 'value',
-              type: "string",
+              type: 'string',
               defaultValue: '',
             }),
           ],
-          returnType: "Version",
+          returnType: 'Version',
           body: [
-            "return Version.named(value, this);",
+            'return Version.named(value, this);',
           ],
           visibility: 'public',
         }),
         new MethodModel().init({
           uuid: '3bf92e62-8a70-491c-b59a-6a7d9ca891b1',
           name: 'instances',
-          parameters: [
-          ],
           returnType: 'Record<string, string>',
           body: [
             'return this.model.instances ?? {};',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'b7490614-0bf1-4341-bff8-f793a28fc415',
           name: 'modifiers',
-          parameters: [
-          ],
           returnType: 'Record<string, string[]>',
           body: [
             '// SC8 (Step A, G1/G4): a modifier or relationship-kind keyword maps to ATTRIBUTES of M3 elements — never an element itself',
             'return this.model.modifiers ?? {};',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'c047a2c6-522d-470c-81f1-569d09c5479b',

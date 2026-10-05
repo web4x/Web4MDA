@@ -1,11 +1,11 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `ThinglishGrammarModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ThinglishGrammarModelDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class ThinglishGrammarModelDefinition {
     return new ClassModel().init({
       uuid: '9da9f743-ea8b-4d52-8349-2b058cab7d24',
       name: 'ThinglishGrammarModel',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -35,16 +36,16 @@ export class ThinglishGrammarModelDefinition {
         new AttributeModel().init({
           uuid: 'c690f250-f48d-4a40-b06c-1486c4f9d579',
           name: 'elements',
-          type: "Record<string, string>",
+          type: 'Record<string, string>',
           visibility: 'public',
           initializer: "{ class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }",
         }),
         new AttributeModel().init({
           uuid: 'b58f873d-f737-4546-b996-c46878df43a9',
           name: 'held',
-          type: "Record<string, string>",
+          type: 'Record<string, string>',
           visibility: 'public',
-          initializer: "{}",
+          initializer: '{}',
         }),
         new AttributeModel().init({
           uuid: 'd2263775-8e0e-4359-869e-5eb10ad4c75b',

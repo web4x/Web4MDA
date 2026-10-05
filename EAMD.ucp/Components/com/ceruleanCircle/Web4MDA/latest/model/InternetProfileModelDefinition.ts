@@ -1,11 +1,11 @@
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `InternetProfileModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * TAG_INTERNET_IOP (tag 0): host, port, the object key. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class InternetProfileModelDefinition {
   constructor() {}
@@ -14,6 +14,7 @@ export class InternetProfileModelDefinition {
     return new ClassModel().init({
       uuid: '77675c9e-13ae-40dc-804e-9948f8f52bc0',
       name: 'InternetProfileModel',
+      description: 'TAG_INTERNET_IOP (tag 0): host, port, the object key. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -33,16 +34,16 @@ export class InternetProfileModelDefinition {
         new AttributeModel().init({
           uuid: '1b2d777b-45ea-45a8-bb3f-2496f92db81e',
           name: 'host',
-          type: "",
+          type: '',
           visibility: 'public',
           initializer: "''",
         }),
         new AttributeModel().init({
           uuid: '11b8adf3-ecd4-4992-860f-bfdee43093a2',
           name: 'port',
-          type: "",
+          type: '',
           visibility: 'public',
-          initializer: "0",
+          initializer: '0',
         }),
       ],
       relationships: [

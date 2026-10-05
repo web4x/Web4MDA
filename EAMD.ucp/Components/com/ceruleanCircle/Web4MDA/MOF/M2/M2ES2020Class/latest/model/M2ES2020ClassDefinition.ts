@@ -594,7 +594,7 @@ export class M2ES2020ClassDefinition {
             'const lines = [];',
             "if (c.typeParameters.length > 0 && !c.methods.some((m) => m.name === 'typeParameters')) {",
             '  // a class that declares its OWN typeParameters getter (an override the superclass spelling cannot reveal) is not synthesized',
-            "  const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` \u2192 `M`",
+            "  const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` → `M`",
             "  const genericSuper = c.superclass.includes('<'); // only a generic superclass declares typeParameters already",
             "  lines.push('', `  static ${genericSuper ? this.overrideKeyword(c) : ''}get typeParameters()${this.typeParametersReturnType()} {`, `    return [${bare.map((t) => `'${t}'`).join(', ')}];`, '  }');",
             '}',
@@ -817,10 +817,10 @@ export class M2ES2020ClassDefinition {
           multiplicity: '1',
           redefines: '',
         }),
-        // instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ES2020Class called new M3Class()) — spec/mof-self.md rule 2
         new RelationshipModel().init({
           uuid: '2d80c112-d4b6-4a69-9924-30ee547b46e8',
           name: 'instanceOf M3Class',
+          description: 'instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ES2020Class called new M3Class()) — spec/mof-self.md rule 2',
           kind: 'instanceOf',
           source: '',
           target: 'M3Class',

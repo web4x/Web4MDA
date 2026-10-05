@@ -6,7 +6,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `Link` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * A link: a remote Ior OR a local ln link whose relative path is derived from its folder's breadcrumb and its name; `toString()` emits today's exact string. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class LinkDefinition {
   constructor() {}
@@ -15,6 +15,7 @@ export class LinkDefinition {
     return new ClassModel().init({
       uuid: '5489dbd2-7ccc-4f96-9a4f-0d9b23101a96',
       name: 'Link',
+      description: "A link: a remote Ior OR a local ln link whose relative path is derived from its folder's breadcrumb and its name; `toString()` emits today's exact string. Spec 14 I1.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -46,50 +47,42 @@ export class LinkDefinition {
         new MethodModel().init({
           uuid: 'ec60fa21-0132-4f35-a3d4-c1c2d3311e99',
           name: 'ior',
-          parameters: [
-          ],
-          returnType: "Ior | undefined",
+          returnType: 'Ior | undefined',
           body: [
-            "return this.model.ior;",
+            'return this.model.ior;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '9e5c43c8-d702-46b0-a357-654e00849867',
           name: 'folder',
-          parameters: [
-          ],
-          returnType: "DefaultFolder | undefined",
+          returnType: 'DefaultFolder | undefined',
           body: [
-            "return this.model.folder;",
+            'return this.model.folder;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '0c5a2573-6ebe-4c6c-b5d6-8809599bc66a',
           name: 'relativePath',
-          parameters: [
-          ],
-          returnType: "string",
+          returnType: 'string',
           body: [
-            "return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)",
+            'return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '694de1aa-f7d7-43b3-82d7-bca1c5d3efd3',
           name: 'toString',
-          parameters: [
-          ],
-          returnType: "string",
+          returnType: 'string',
           body: [
-            "return this.ior?.toString() ?? this.relativePath;",
+            'return this.ior?.toString() ?? this.relativePath;',
           ],
-          isOverride: true,
           visibility: 'public',
+          isOverride: true,
         }),
         new MethodModel().init({
           uuid: 'ac046d94-3064-4698-a49c-16b4abc6032b',
@@ -98,29 +91,29 @@ export class LinkDefinition {
             new ParameterModel().init({
               uuid: '543afc88-345e-4fd8-818f-e192e38e8a4a',
               name: 'text',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Link",
+          returnType: 'Link',
           body: [
             "if (text.startsWith('ior:')) {",
-            "  return new Link().init({",
+            '  return new Link().init({',
             "    name: '',",
-            "    folder: undefined,",
-            "    ior: Ior.parse(text),",
-            "  });",
-            "}",
+            '    folder: undefined,',
+            '    ior: Ior.parse(text),',
+            '  });',
+            '}',
             "const segments = text.split('/');",
             "const name = segments.pop() ?? '';",
-            "return new Link().init({",
-            "  name: name,",
-            "  folder: Link.folderOf(segments, undefined),",
-            "  ior: undefined,",
-            "});",
+            'return new Link().init({',
+            '  name: name,',
+            '  folder: Link.folderOf(segments, undefined),',
+            '  ior: undefined,',
+            '});',
           ],
-          isStatic: true,
           visibility: 'public',
+          isStatic: true,
         }),
         new MethodModel().init({
           uuid: 'c3a5a8e7-74c8-40a7-84ae-509674a9dac4',
@@ -129,29 +122,29 @@ export class LinkDefinition {
             new ParameterModel().init({
               uuid: '55f25f24-ed3b-4de5-9814-ad14e9dc1d05',
               name: 'segments',
-              type: "string[]",
-              defaultValue: "",
+              type: 'string[]',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: '2b4faf02-2bc1-4b3a-b50a-72534fe245ee',
               name: 'parent',
-              type: "DefaultFolder | undefined",
-              defaultValue: "",
+              type: 'DefaultFolder | undefined',
+              defaultValue: '',
             }),
           ],
-          returnType: "DefaultFolder | undefined",
+          returnType: 'DefaultFolder | undefined',
           body: [
-            "// in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written",
-            "const [first, ...rest] = segments;",
-            "if (first === undefined) return parent;",
-            "const folder = new DefaultFolder().init({",
-            "  name: first,",
-            "});",
-            "parent?.add(folder);",
-            "return Link.folderOf(rest, folder);",
+            '// in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written',
+            'const [first, ...rest] = segments;',
+            'if (first === undefined) return parent;',
+            'const folder = new DefaultFolder().init({',
+            '  name: first,',
+            '});',
+            'parent?.add(folder);',
+            'return Link.folderOf(rest, folder);',
           ],
-          isStatic: true,
           visibility: 'public',
+          isStatic: true,
         }),
       ],
       relationships: [

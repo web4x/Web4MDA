@@ -26,6 +26,8 @@ classDiagram
     +folders() UcpComponent[]
     -collect(f, all) UcpComponent[]
     +specifier(from, to, directory, file) string
+    +definitionPrefix(name) string
+    -walk(a, b, file) string
     -version Version
     -versionOf(owner) UcpComponent
     -folderOf(owner) UcpComponent

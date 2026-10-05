@@ -127,8 +127,16 @@ export class M1Layout extends UcpComponent {
   }
 
   specifier(from, to, directory, file) {
-    const a = this.classFolder(from, directory).breadcrumb;
-    const b = this.classFolder(to, directory).breadcrumb;
+    return this.walk(this.classFolder(from, directory).breadcrumb, this.classFolder(to, directory).breadcrumb, file);
+  }
+
+  definitionPrefix(name) {
+    const owner = this.owners.get(name);
+    if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no model folder is guessed for it`);
+    return this.walk(this.plain(this.versionOf(owner), 'model').breadcrumb, this.classFolder('ClassModel', 'ts').breadcrumb, '');
+  }
+
+  walk(a, b, file) {
     let common = 0;
     while (common < a.length && common < b.length && a[common] === b[common]) common += 1;
     const up = a.length - common;

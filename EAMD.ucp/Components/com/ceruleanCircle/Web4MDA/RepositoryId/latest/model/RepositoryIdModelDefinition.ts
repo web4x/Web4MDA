@@ -1,11 +1,10 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `RepositoryIdModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * CORBA type_id: an instance of the existing `Namespace`, the name, an instance of the existing `Version`. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class RepositoryIdModelDefinition {
   constructor() {}
@@ -14,6 +13,7 @@ export class RepositoryIdModelDefinition {
     return new ClassModel().init({
       uuid: 'f5269286-0935-406f-bafc-4b5445e6a8e7',
       name: 'RepositoryIdModel',
+      description: 'CORBA type_id: an instance of the existing `Namespace`, the name, an instance of the existing `Version`. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -33,8 +33,6 @@ export class RepositoryIdModelDefinition {
           name: 'Version',
           declaredBy: 'Version',
         }),
-      ],
-      attributes: [
       ],
       relationships: [
         new RelationshipModel().init({

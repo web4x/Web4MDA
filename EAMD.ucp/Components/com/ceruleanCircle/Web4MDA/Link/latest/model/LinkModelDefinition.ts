@@ -1,11 +1,10 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `LinkModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * A link of a scenario unit: a remote `ior` end, OR a local ln link = a `folder` end + its file `name`; its relative path is DERIVED, never stored (eamd-ucp.md AC2). Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class LinkModelDefinition {
   constructor() {}
@@ -14,6 +13,7 @@ export class LinkModelDefinition {
     return new ClassModel().init({
       uuid: '79d9ff1a-2626-4fce-8252-a05b8cf5919f',
       name: 'LinkModel',
+      description: 'A link of a scenario unit: a remote `ior` end, OR a local ln link = a `folder` end + its file `name`; its relative path is DERIVED, never stored (eamd-ucp.md AC2). Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -33,8 +33,6 @@ export class LinkModelDefinition {
           name: 'ItemModel',
           declaredBy: 'ItemModel',
         }),
-      ],
-      attributes: [
       ],
       relationships: [
         new RelationshipModel().init({

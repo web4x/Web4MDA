@@ -6,7 +6,7 @@ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/Relationshi
 
 /**
  * The model source of `ScenarioIndex` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class ScenarioIndexDefinition {
   constructor() {}
@@ -15,6 +15,7 @@ export class ScenarioIndexDefinition {
     return new ClassModel().init({
       uuid: '55a59e52-a105-444d-b9f9-7e1e9a3ba547',
       name: 'ScenarioIndex',
+      description: "The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
       level: 'M1',
       language: '',
       namespace: '',
@@ -58,15 +59,13 @@ export class ScenarioIndexDefinition {
         new MethodModel().init({
           uuid: '01f4f118-58ea-475b-baa7-e55dcc90aaa7',
           name: 'profile',
-          parameters: [
-          ],
-          returnType: "InternetProfile | undefined",
+          returnType: 'InternetProfile | undefined',
           body: [
-            "const m = this.model;",
-            "return m instanceof ScenarioIndexModel ? m.profile : undefined;",
+            'const m = this.model;',
+            'return m instanceof ScenarioIndexModel ? m.profile : undefined;',
           ],
-          isGetter: true,
           visibility: 'public',
+          isGetter: true,
         }),
         new MethodModel().init({
           uuid: 'd463a3de-6ede-4caf-92a7-aa20eddbc2e6',
@@ -75,11 +74,11 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '6cd3702b-65df-44d7-817e-e395c2a9aa4e',
               name: 'uuid',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "string",
+          returnType: 'string',
           body: [
             "return `${[...uuid.slice(0, 5)].join('/')}/${uuid}.scenario.json`;",
           ],
@@ -92,17 +91,17 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '71620dcd-6030-4e30-ae68-ee2835901c8e',
               name: 'unit',
-              type: "ScenarioUnit",
-              defaultValue: "",
+              type: 'ScenarioUnit',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.put');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '6d5b2ab1-9bac-446d-b80b-e8e5e144c015',
@@ -111,17 +110,17 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: 'b0aaa1b0-65e1-49bc-a910-2ce0645a5694',
               name: 'uuid',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<ScenarioUnit>",
+          returnType: 'Promise<ScenarioUnit>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.get');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: 'a6aa92b1-be3b-4d4d-b16f-7cbe8fac4dd3',
@@ -130,17 +129,17 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: 'f30b8408-893d-43da-8c85-10c683a59a03',
               name: 'uuid',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<boolean>",
+          returnType: 'Promise<boolean>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.has');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '06566aed-f64f-49a1-ae7c-477196592ed2',
@@ -149,32 +148,30 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '5ac43e9b-33da-4d0a-ad3a-f76cc7b65b71',
               name: 'uuid',
-              type: "string",
+              type: 'string',
               defaultValue: "''",
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.remove');",
           ],
-          isAsync: true,
-          isOverride: true,
           visibility: 'public',
+          isOverride: true,
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: 'a2c9da27-7627-498b-98a2-c15ae5da6a76',
           name: 'list',
-          parameters: [
-          ],
-          returnType: "Promise<Array<DefaultFile | DefaultFolder>>",
+          returnType: 'Promise<Array<DefaultFile | DefaultFolder>>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.list');",
           ],
-          isAsync: true,
-          isOverride: true,
           visibility: 'public',
+          isOverride: true,
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '37bced70-b79d-47d0-bc95-e0bbdab77e86',
@@ -183,23 +180,23 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '4daa1627-cd80-4978-8446-ad2325b5ed49',
               name: 'unit',
-              type: "ScenarioUnit",
-              defaultValue: "",
+              type: 'ScenarioUnit',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: 'c6e8d497-e330-49c3-b202-f515a769889d',
               name: 'path',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.link');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: 'e8748e7f-511e-4584-8226-4f23d7c9a9a9',
@@ -208,17 +205,17 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '1ca84e21-2327-4e12-862c-2808fbbbd4ff',
               name: 'path',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.unlink');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '0ba06ccf-e689-467c-8d00-64f4ba574c8c',
@@ -227,23 +224,23 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '08a6bcdf-6ad1-4208-a912-a0bc1f863cfc',
               name: 'unit',
-              type: "ScenarioUnit",
-              defaultValue: "",
+              type: 'ScenarioUnit',
+              defaultValue: '',
             }),
             new ParameterModel().init({
               uuid: '6cfbce62-a487-409a-9d38-9e0ca601ae60',
               name: 'target',
-              type: "string",
-              defaultValue: "",
+              type: 'string',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.copy');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '65d3acb8-3845-4200-a243-b27c06d24131',
@@ -252,17 +249,17 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '8f5a75c7-2220-4f10-b5fd-0d92fb029818',
               name: 'unit',
-              type: "ScenarioUnit",
-              defaultValue: "",
+              type: 'ScenarioUnit',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<this>",
+          returnType: 'Promise<this>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.sync');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: 'ff02d075-0987-42ef-8f2d-34cacc984879',
@@ -271,17 +268,17 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '8de2d2f4-fd84-4309-8c88-1cf155584c3a',
               name: 'file',
-              type: "DefaultFile",
-              defaultValue: "",
+              type: 'DefaultFile',
+              defaultValue: '',
             }),
           ],
-          returnType: "Promise<ScenarioUnit>",
+          returnType: 'Promise<ScenarioUnit>',
           body: [
-            "// implemented in the following spec iteration (spec/scenario.md)",
+            '// implemented in the following spec iteration (spec/scenario.md)',
             "return new SpecIteration().init().fail('ScenarioIndex.unitFor');",
           ],
-          isAsync: true,
           visibility: 'public',
+          isAsync: true,
         }),
       ],
       relationships: [

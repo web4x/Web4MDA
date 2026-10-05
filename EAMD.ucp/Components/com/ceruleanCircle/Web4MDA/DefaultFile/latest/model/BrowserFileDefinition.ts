@@ -118,9 +118,9 @@ export class BrowserFileDefinition {
           body: [
             "return this.refuse('link');",
           ],
+          visibility: 'public',
           isOverride: true,
           isAsync: true,
-          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: '67a5955c-f77f-4d9b-8b0c-edc547be6cf2',
@@ -137,9 +137,9 @@ export class BrowserFileDefinition {
           body: [
             "return this.refuse('copyTo');",
           ],
+          visibility: 'public',
           isOverride: true,
           isAsync: true,
-          visibility: 'public',
         }),
       ],
       relationships: [

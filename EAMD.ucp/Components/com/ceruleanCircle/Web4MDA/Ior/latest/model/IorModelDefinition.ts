@@ -1,11 +1,10 @@
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `IorModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
- * CORBA IOR = type_id (0..1 in I1–I2) + sequence<TaggedProfile> (1..n) — relationship ends, never flat strings. Spec 14 I1.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
  */
 export class IorModelDefinition {
   constructor() {}
@@ -14,6 +13,7 @@ export class IorModelDefinition {
     return new ClassModel().init({
       uuid: 'db4478f4-4dcd-41f2-8ac7-a0bb29656e47',
       name: 'IorModel',
+      description: 'CORBA IOR = type_id (0..1 in I1–I2) + sequence<TaggedProfile> (1..n) — relationship ends, never flat strings. Spec 14 I1.',
       level: 'M1',
       language: '',
       namespace: '',
@@ -33,8 +33,6 @@ export class IorModelDefinition {
           name: 'TaggedProfile',
           declaredBy: 'TaggedProfile',
         }),
-      ],
-      attributes: [
       ],
       relationships: [
         new RelationshipModel().init({
