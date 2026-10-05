@@ -1,4 +1,4 @@
-import { InternetProfile } from '../../../../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { InternetProfile } from '../../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
 
 export class ScenarioIndexModel extends FileModel {

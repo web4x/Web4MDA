@@ -1,4 +1,4 @@
-import { InternetProfile } from '../../../../../../InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.js';
+import { InternetProfile } from '../../../../../../Ior/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.class.js';
 import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';

@@ -1,5 +1,5 @@
 import { ItemModel } from './ItemModel.js';
-import { TaggedComponent } from '../layer2/TaggedComponent.js';
+import { TaggedComponent } from '../../../../../Ior/latest/src/ts/EAM/layer2/TaggedComponent.js';
 
 export class TaggedProfileModel extends ItemModel {
   tag = 0;

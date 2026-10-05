@@ -1,0 +1,29 @@
+import { Namespace } from '../../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { RepositoryIdModel } from '../layer3/RepositoryIdModel.js';
+import { UcpComponent } from '../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
+
+export class RepositoryId extends UcpComponent<RepositoryIdModel> {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [RepositoryIdModel] };
+  }
+
+  get namespace(): Namespace | undefined {
+    return this.model.namespace;
+  }
+
+  get version(): Version | undefined {
+    return this.model.version;
+  }
+
+  override toString(): string {
+    const m = this.model;
+    return [m.namespace?.namespace ?? '', m.name ?? '', m.version?.name ?? ''].filter((part) => part !== '').join('.');
+  }
+}
+
+RepositoryId.start();

@@ -133,6 +133,11 @@ class M1Catalog extends UcpComponent {
     for (const [f, text] of writes) if (!destinations.has(f)) await this.fileAt(path, f).write(text);
     for (const [old] of moves) await this.dropGenerated(path, old);
     for (const [old] of moves) await this.prune(path, path.dirname(old), root);
+    const moved = new Map([...moves].map(([from, to]) => [path.resolve(from), path.resolve(to)]));
+    for (const [name, at] of M1Catalog.places) {
+      const to = moved.get(path.resolve(at));
+      if (to !== void 0) M1Catalog.places.set(name, to);
+    }
     return [...moves.values()];
   }
   folderAt(dir) {
@@ -462,6 +467,7 @@ class M1Catalog extends UcpComponent {
     if (M1Catalog.definitions !== void 0) return;
     const pkg = new URL("../../../../../../../../", import.meta.url);
     const found = /* @__PURE__ */ new Map();
+    const places = /* @__PURE__ */ new Map();
     const root = decodeURIComponent(pkg.pathname).replace(/\/$/, "");
     const tree = new NodeJSFolder().init({
       name: root
@@ -477,8 +483,18 @@ class M1Catalog extends UcpComponent {
       const definition = new ctor();
       if (found.has(definition.model.name)) throw new Error(`M1Catalog.load: two model sources define '${definition.model.name}'`);
       found.set(definition.model.name, definition);
+      places.set(definition.model.name, path);
     }
     M1Catalog.definitions = found;
+    M1Catalog.places = places;
+  }
+  /** Where `load()` FOUND each model source (absolute) — the REALISED place, which a pending move() does not change. */
+  static places = /* @__PURE__ */ new Map();
+  /** The absolute path of class `name`'s model source AS FOUND on disk — THROWS for a class no source defines. */
+  foundAt(name) {
+    const path = M1Catalog.places.get(name);
+    if (path === void 0) throw new Error(`M1Catalog: no model source defines '${name}' \u2014 not found by load()`);
+    return path;
   }
   /** Every `latest/model/*Definition.ts` below a folder (a component's `src/` and `test/` are never descended). */
   static async modelFiles(folder) {
@@ -514,12 +530,30 @@ class M1Catalog extends UcpComponent {
    */
   async persist(model) {
     const layout = this.homeLayout("");
-    const repo = decodeURIComponent(new URL("../../../../../../../../../../../../../", import.meta.url).pathname);
-    const path = `${repo}${layout.definitionFolder(model.name).path}/${model.name}Definition.ts`;
+    const found = M1Catalog.places.get(model.name);
+    let path = found ?? "";
+    let prefix = "";
+    if (found === void 0) {
+      const repo = decodeURIComponent(new URL("../../../../../../../../../../../../../", import.meta.url).pathname);
+      path = `${repo}${layout.definitionFolder(model.name).path}/${model.name}Definition.ts`;
+      prefix = layout.definitionPrefix(model.name);
+    } else {
+      const home = this.foundAt("ClassModel").split("/").slice(0, -2).join("/");
+      prefix = M1Catalog.walk(found.split("/").slice(0, -1).join("/"), `${home}/src/ts/EAM/${layout.layerOf(this.classNamed("ClassModel"))}`);
+    }
     await new NodeJSFile().init({
       name: path
-    }).write(new DefinitionSource().definition(model, layout.definitionPrefix(model.name)));
+    }).write(new DefinitionSource().definition(model, prefix));
     return path;
+  }
+  /** The relative walk from one absolute directory to another, as the layout spells it: `./` or `../…/`, each segment + `/`. */
+  static walk(from, to) {
+    const a = from.split("/").filter((s) => s !== "");
+    const b = to.split("/").filter((s) => s !== "");
+    let common = 0;
+    while (common < a.length && common < b.length && a[common] === b[common]) common += 1;
+    const up = a.length - common;
+    return `${up === 0 ? "./" : "../".repeat(up)}${b.slice(common).map((s) => `${s}/`).join("")}`;
   }
   /** The catalogued class named `name` (a fresh ClassModel) — THROWS for an unknown name. */
   classNamed(name) {

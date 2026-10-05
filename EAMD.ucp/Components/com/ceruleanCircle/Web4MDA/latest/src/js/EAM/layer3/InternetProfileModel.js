@@ -1,4 +1,4 @@
-import { ObjectKey } from '../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
+import { ObjectKey } from '../../../../../Ior/ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
 import { TaggedProfileModel } from './TaggedProfileModel.js';
 
 export class InternetProfileModel extends TaggedProfileModel {

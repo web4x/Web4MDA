@@ -149,6 +149,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     for (const [f, text] of writes) if (!destinations.has(f)) await this.fileAt(path, f).write(text);
     for (const [old] of moves) await this.dropGenerated(path, old);
     for (const [old] of moves) await this.prune(path, path.dirname(old), root);
+    const moved = new Map([...moves].map(([from, to]) => [path.resolve(from), path.resolve(to)]));
+    for (const [name, at] of M1Catalog.places) {
+      const to = moved.get(path.resolve(at)); // a moved model source: its REALISED place followed the model
+      if (to !== undefined) M1Catalog.places.set(name, to);
+    }
     return [...moves.values()];
   }
 
@@ -503,6 +508,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     if (M1Catalog.definitions !== undefined) return;
     const pkg = new URL('../../../../../../../../', import.meta.url); // this file's own place: <Package>/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2
     const found = new Map<string, { readonly model: ClassModel }>();
+    const places = new Map<string, string>();
     const root = decodeURIComponent(pkg.pathname).replace(/\/$/, '');
     const tree = new NodeJSFolder().init({
       name: root,
@@ -515,8 +521,20 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       const definition = new ctor();
       if (found.has(definition.model.name)) throw new Error(`M1Catalog.load: two model sources define '${definition.model.name}'`);
       found.set(definition.model.name, definition);
+      places.set(definition.model.name, path);
     }
     M1Catalog.definitions = found;
+    M1Catalog.places = places;
+  }
+
+  /** Where `load()` FOUND each model source (absolute) — the REALISED place, which a pending move() does not change. */
+  private static places: Map<string, string> = new Map();
+
+  /** The absolute path of class `name`'s model source AS FOUND on disk — THROWS for a class no source defines. */
+  foundAt(name: string): string {
+    const path = M1Catalog.places.get(name);
+    if (path === undefined) throw new Error(`M1Catalog: no model source defines '${name}' — not found by load()`);
+    return path;
   }
 
   /** Every `latest/model/*Definition.ts` below a folder (a component's `src/` and `test/` are never descended). */
@@ -557,14 +575,36 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    */
   async persist(model: ClassModel): Promise<string> {
     const layout = this.homeLayout('');
-    const repo = decodeURIComponent(new URL('../../../../../../../../../../../../../', import.meta.url).pathname);
-    const path = `${repo}${layout.definitionFolder(model.name).path}/${model.name}Definition.ts`;
+    const found = M1Catalog.places.get(model.name);
+    let path = found ?? '';
+    let prefix = '';
+    if (found === undefined) {
+      // a NEW class: no realised place yet — it goes where the layout derives it
+      const repo = decodeURIComponent(new URL('../../../../../../../../../../../../../', import.meta.url).pathname);
+      path = `${repo}${layout.definitionFolder(model.name).path}/${model.name}Definition.ts`;
+      prefix = layout.definitionPrefix(model.name);
+    } else {
+      // IN PLACE (plan d729ecd I4b): a move is a pure state change of the stored JSON where it SITS — the next generate
+      // realises it (relocates the source, re-derives its imports). The import prefix is the walk between REALISED places.
+      const home = this.foundAt('ClassModel').split('/').slice(0, -2).join('/');
+      prefix = M1Catalog.walk(found.split('/').slice(0, -1).join('/'), `${home}/src/ts/EAM/${layout.layerOf(this.classNamed('ClassModel'))}`);
+    }
     await new NodeJSFile()
       .init({
         name: path,
       })
-      .write(new DefinitionSource().definition(model, layout.definitionPrefix(model.name)));
+      .write(new DefinitionSource().definition(model, prefix));
     return path;
+  }
+
+  /** The relative walk from one absolute directory to another, as the layout spells it: `./` or `../…/`, each segment + `/`. */
+  private static walk(from: string, to: string): string {
+    const a = from.split('/').filter((s) => s !== '');
+    const b = to.split('/').filter((s) => s !== '');
+    let common = 0;
+    while (common < a.length && common < b.length && a[common] === b[common]) common += 1;
+    const up = a.length - common;
+    return `${up === 0 ? './' : '../'.repeat(up)}${b.slice(common).map((s) => `${s}/`).join('')}`;
   }
 
   /** The catalogued class named `name` (a fresh ClassModel) — THROWS for an unknown name. */
