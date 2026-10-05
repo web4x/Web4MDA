@@ -333,6 +333,25 @@ class Loaded {
   }
 }
 
+/**
+ * The HAZARD of UcpComponent depending on the catalog (oopPO fork ruling, plan d729ecd I4): RUNTIME coupling and browser
+ * contamination — never the token. move() (Tron: persistence is IN the instance method) may name the catalog TYPE-ONLY.
+ */
+class CatalogCoupling {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  violations(source: string): string[] {
+    const out = [...source.matchAll(/^import (?!type )[^\n]*\bM1Catalog\b[^\n]*$/gm)].map((m) => `value import: ${m[0]}`);
+    if (/\bimport\(/.test(source)) out.push('dynamic import(');
+    if (/readFileSync/.test(source)) out.push('readFileSync');
+    const body = /get type\(\): ClassModel \| undefined \{\n([\s\S]*?)\n  \}/.exec(source)?.[1]?.trim() ?? '';
+    if (body !== 'return Mof.of(this.constructor).classModel;') out.push(`type() consults more than the attached model: ${body}`);
+    return out;
+  }
+}
+
 describe('AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter', () => {
   it('after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog', async () => {
     const loaded = await new Loaded().init();
@@ -352,11 +371,31 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     expect(checked.length, 'the derivation must reach real classes, never pass vacuously').toBeGreaterThan(0);
   });
 
-  it('the accessor consults NOTHING: type() reads the attached model, and the catalog is not imported by UcpComponent', () => {
+  it('type() consults NOTHING but the attached model, and UcpComponent has NO RUNTIME coupling to the catalog — move() may name it type-only (oopPO fork ruling, I4)', () => {
+    const held = new Source().init().of('UcpComponent');
+    const source = readFileSync(held, 'utf8');
+    expect(source).toContain('get type(): ClassModel | undefined {'); // (a) the accessor, exact
+    expect(new CatalogCoupling().init().violations(source)).toEqual([]); // (a) its body is exactly the Mof read; (b) no value import / import( / readFileSync
+    // (c) the REAL output: every JS target ERASES the type-only fact — no browser module ever loads the catalog through UcpComponent
+    for (const [dir, file] of [['js', 'UcpComponent.js'], ['thinglish.js', 'UcpComponent.class.js']] as const) {
+      const generated = readFileSync(held.replace('/src/ts/', `/src/${dir}/`).replace(/UcpComponent\.ts$/, file), 'utf8');
+      expect(generated, dir).not.toMatch(/M1Catalog/);
+    }
+  });
+
+  it('the coupling check is FAILABLE: a value import, a dynamic import, and catalog use inside type() are RED; a type-only import is GREEN', () => {
     const source = readFileSync(new Source().init().of('UcpComponent'), 'utf8');
-    expect(source).not.toMatch(/M1Catalog|readFileSync|import\(/);
-    expect(source).toContain('get type(): ClassModel | undefined {');
-    expect(source).toContain('return Mof.of(this.constructor).classModel;');
+    const check = new CatalogCoupling().init();
+    expect(source).toMatch(/^import type \{ M1Catalog \}/m); // the GREEN case is REAL, not hypothetical
+    expect(check.violations(source)).toEqual([]);
+    const value = source.replace(/^import type \{ M1Catalog \}/m, 'import { M1Catalog }');
+    expect(check.violations(value).join('\n')).toMatch(/value import/);
+    const dynamic = source.replace('  async move(', "  async peek(): Promise<unknown> {\n    return import('../../../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js');\n  }\n\n  async move(");
+    expect(dynamic).not.toBe(source);
+    expect(check.violations(dynamic).join('\n')).toMatch(/dynamic import/);
+    const consulted = source.replace('    return Mof.of(this.constructor).classModel;', '    return Mof.of(this.constructor).classModel ?? new M1Catalog().init().classNamed(this.name);');
+    expect(consulted).not.toBe(source);
+    expect(check.violations(consulted).join('\n')).toMatch(/type\(\) consults more/);
   });
 
   it('AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named', () => {
