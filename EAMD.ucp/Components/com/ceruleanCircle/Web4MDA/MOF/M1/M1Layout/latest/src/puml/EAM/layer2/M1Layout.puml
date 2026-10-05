@@ -13,9 +13,12 @@ class M1Layout extends UcpComponent {
   +packageName: string
   +layOutHome(catalog: M1Catalog, base): this
   -populate(catalog: M1Catalog, components: UcpComponent): this
+  +{static} pathsOnly(catalog: M1Catalog, base): M1Layout
   +{static} load(catalog: M1Catalog): Promise<void>
   +layerOf(c: ClassModel): string
   +ownerOf(c: ClassModel): string
+  +containerOf(c: ClassModel): string
+  +isPackage(name: string): boolean
   +classFolder(name: string, directory: string): UcpComponent
   +packageUnitFolder(model: ClassModel, directory: string): UcpComponent
   +packageFolder(segments: string[]): UcpComponent
@@ -25,6 +28,7 @@ class M1Layout extends UcpComponent {
   +specifier(from: string, to: string, directory: string, file: string): string
   -version: Version
   -versionOf(owner: string): UcpComponent
+  -folderOf(owner: string): UcpComponent
   -component(name: string): void
   -unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent
   -plain(parent: UcpComponent, name: string): UcpComponent

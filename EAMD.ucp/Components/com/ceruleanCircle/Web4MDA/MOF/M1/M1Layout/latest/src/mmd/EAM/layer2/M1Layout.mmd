@@ -13,9 +13,12 @@ classDiagram
     +packageName string
     +layOutHome(catalog, base) this
     -populate(catalog, components) this
+    +pathsOnly(catalog, base)$ M1Layout
     +load(catalog)$ Promise<void>
     +layerOf(c) string
     +ownerOf(c) string
+    +containerOf(c) string
+    +isPackage(name) boolean
     +classFolder(name, directory) UcpComponent
     +packageUnitFolder(model, directory) UcpComponent
     +packageFolder(segments) UcpComponent
@@ -25,6 +28,7 @@ classDiagram
     +specifier(from, to, directory, file) string
     -version Version
     -versionOf(owner) UcpComponent
+    -folderOf(owner) UcpComponent
     -component(name) void
     -unitFolder(version, directory, layer) UcpComponent
     -plain(parent, name) UcpComponent

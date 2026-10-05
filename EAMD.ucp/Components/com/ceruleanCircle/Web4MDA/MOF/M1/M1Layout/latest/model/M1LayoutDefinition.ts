@@ -197,6 +197,32 @@ export class M1LayoutDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
+          uuid: '1fec8b4c-ef45-4586-86af-76a395e22ccb',
+          name: 'pathsOnly',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '63947a7a-53de-4e80-973f-f077147ecc5e',
+              name: 'catalog',
+              type: 'M1Catalog',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '10cc118a-37be-4889-ac92-f28e8d2a38e7',
+              name: 'base',
+              type: '',
+              defaultValue: "''",
+            }),
+          ],
+          returnType: 'M1Layout',
+          body: [
+            'const probe = new M1Layout().init();',
+            'probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — no class is imported',
+            'return probe.layOutHome(catalog, base);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
           uuid: '9663f594-0998-4b7f-9b7a-63f83dd90e84',
           name: 'load',
           parameters: [
@@ -209,9 +235,7 @@ export class M1LayoutDefinition {
           ],
           returnType: 'Promise<void>',
           body: [
-            'const probe = new M1Layout().init();',
-            'probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads',
-            'probe.layOutHome(catalog);',
+            'const probe = M1Layout.pathsOnly(catalog);',
             'for (const c of catalog.classes()) {',
             '  if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;',
             "  const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)",
@@ -261,12 +285,48 @@ export class M1LayoutDefinition {
             'if (c.name === this.packageName) return this.packageName;',
             "const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');",
             'if (unit !== undefined) return unit.target;',
+            'const container = this.containerOf(c);',
+            "if (container !== '' && !this.isComponent(c.name)) return container;",
             'if (this.isComponent(c.name)) return c.name;',
             'const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);',
             'if (binders.length === 1 && binders[0] !== undefined) return binders[0];',
             'const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);',
             'if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];',
             'return this.packageName;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '1bffd546-c5fa-480a-91b0-47cd990d246b',
+          name: 'containerOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e870e757-da88-43c9-88aa-43a27cb05a01',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "return c.relationships.find((r) => r.kind === 'packagedIn')?.target ?? '';",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'f18b9e52-52a6-411f-8f43-9fac9dc6aa70',
+          name: 'isPackage',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '333c4d6b-de7a-42a1-9d0d-724ce03833cd',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'return [...this.models.values()].some((k) => this.containerOf(k) === name && this.isComponent(k.name));',
           ],
           visibility: 'public',
         }),
@@ -461,9 +521,26 @@ export class M1LayoutDefinition {
           returnType: 'UcpComponent',
           body: [
             'if (owner === this.packageName) return this.version;',
+            'return Version.latest(this.folderOf(owner));',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '03eee800-ddc9-4f0f-be1a-1819920bf76f',
+          name: 'folderOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '385f2aa0-75a0-4e40-bb82-042abd0514b0',
+              name: 'owner',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'UcpComponent',
+          body: [
             'const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);',
             "if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder \u2014 layOut() did not place it`);",
-            'return Version.latest(component);',
+            'return component;',
           ],
           visibility: 'private',
         }),
@@ -480,6 +557,10 @@ export class M1LayoutDefinition {
           ],
           returnType: 'void',
           body: [
+            'const model = this.models.get(name);',
+            "const container = model === undefined ? '' : this.containerOf(model);",
+            "if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);",
+            'if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;',
             'const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);',
             "if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded \u2014 await M1Layout.load(catalog) before layOut()`);",
             'const folder = new ctor().init({',
@@ -578,7 +659,10 @@ export class M1LayoutDefinition {
           ],
           returnType: 'UcpComponent',
           body: [
-            "const namespace = this.models.get(name)?.namespace ?? '';",
+            'const model = this.models.get(name);',
+            "const container = model === undefined ? '' : this.containerOf(model);",
+            "if (container !== '') return this.folderOf(container);",
+            "const namespace = model?.namespace ?? '';",
             "return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);",
           ],
           visibility: 'private',

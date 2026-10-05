@@ -63,6 +63,7 @@ class M1Catalog extends UcpComponent {
    */
   async generate(home = "") {
     await M1Catalog.load();
+    if (home === "") await this.realise(M1Layout.pathsOnly(this));
     await M1Layout.load(this);
     const target = this.homeLayout(home);
     const written = [];
@@ -80,6 +81,137 @@ class M1Catalog extends UcpComponent {
       written.push(...await this.place(language, target));
     }
     return written;
+  }
+  /**
+   * Generate REALISES placement (plan d729ecd I3; Tron: "a new generate moves the component"). Every HELD source —
+   * `model/<X>Definition.ts`, `src/ts/EAM/<layer>/<X>.ts`, `test/<X>.test.ts` — whose DERIVED place (the layout) differs from
+   * where it sits is moved there. Every held file that moved, or whose relative imports reach a moved file, gets its import
+   * SPECIFIERS re-derived (oopPO ruling): rule 1 — a catalogued class → the layout's path; rule 2 — anything else →
+   * re-anchored to the same target; bodies untouched. The moved classes' old generated files and the emptied folders are
+   * removed. A no-move run touches nothing. Afterwards every REWRITTEN file's relative imports must resolve — or it THROWS,
+   * naming file and specifier. All file access goes through NodeJSFolder / NodeJSFile (rule 2). Returns the moved files' new paths.
+   */
+  async realise(layout) {
+    const path = await import("node:path");
+    const root = path.dirname(layout.packageFolder().path);
+    const names = /* @__PURE__ */ new Set([...this.classes().map((c) => c.name), this.placedModel().name]);
+    const held = await this.heldFiles(path, root);
+    const moves = /* @__PURE__ */ new Map();
+    for (const file of held) {
+      const target = this.derivedPlace(path, file, names, layout);
+      if (target !== "" && target !== file) moves.set(file, target);
+    }
+    if (moves.size > 0) {
+      for (const [from, to] of moves) if (await this.fileAt(path, to).exists()) throw new Error(`M1Catalog.realise: cannot move ${from} -> ${to}: the target already exists`);
+      const dependants = [];
+      for (const f of held) if (!moves.has(f) && this.relativeSpecifiers(await this.fileAt(path, f).read()).some((s) => moves.has(this.heldTarget(path, f, s)))) dependants.push(f);
+      for (const [from, to] of moves) {
+        await this.folderAt(path.dirname(to)).create();
+        await this.fileAt(path, to).write(await this.fileAt(path, from).read());
+        await this.fileAt(path, from).remove();
+      }
+      for (const [old, now] of moves) await this.repoint(path, old, now, moves, names, layout);
+      for (const f of dependants) await this.repoint(path, f, f, moves, names, layout);
+      for (const [old] of moves) await this.dropGenerated(path, old);
+      for (const [old] of moves) await this.prune(path, path.dirname(old), root);
+      for (const f of [...moves.values(), ...dependants]) {
+        for (const s of this.relativeSpecifiers(await this.fileAt(path, f).read())) {
+          const t = path.normalize(path.join(path.dirname(f), s));
+          if (!await this.fileAt(path, t).exists() && !(t.endsWith(".js") && await this.fileAt(path, t.replace(/\.js$/, ".ts")).exists())) throw new Error(`M1Catalog.realise: ${f} imports '${s}', which resolves nowhere`);
+        }
+      }
+    }
+    return [...moves.values()];
+  }
+  folderAt(dir) {
+    return new NodeJSFolder().init({
+      name: dir
+    });
+  }
+  fileAt(path, file) {
+    return this.folderAt(path.dirname(file)).file(path.basename(file));
+  }
+  /** The HELD files below a folder: `model/*Definition.ts`, everything under `src/ts/` and `test/` — never a generated language. */
+  async heldFiles(path, dir) {
+    const out = [];
+    for (const e of await this.folderAt(dir).list()) {
+      const p = path.join(dir, e.name);
+      if (e instanceof DefaultFolder) {
+        if (e.name === "node_modules" || path.basename(dir) === "src" && e.name !== "ts") continue;
+        out.push(...await this.heldFiles(path, p));
+      } else if (e.name.endsWith(".ts") && (path.basename(dir) === "model" ? e.name.endsWith("Definition.ts") : /\/src\/ts\/|\/test(\/|$)/.test(p))) out.push(p);
+    }
+    return out;
+  }
+  /** Where a held file BELONGS by the model ('' = it follows no class: a helper, a non-class test, …). */
+  derivedPlace(path, file, names, layout) {
+    const base = path.basename(file);
+    const dir = path.dirname(file);
+    const owned = (name, ...rest) => names.has(name) ? path.join(this.versionPath(path, layout, name), ...rest) : "";
+    if (path.basename(dir) === "model") return owned(base.replace(/Definition\.ts$/, ""), "model", base);
+    if (/\/src\/ts\/EAM\/layer\d$/.test(dir)) {
+      const name = base.replace(/\.ts$/, "");
+      return names.has(name) ? path.join(layout.classFolder(name, "ts").path, base) : "";
+    }
+    if (/\/latest\/test$/.test(dir) && base.endsWith(".test.ts")) return owned(base.replace(/\.test\.ts$/, ""), "test", base);
+    return "";
+  }
+  /** A class's version folder (`<owner>/latest`), derived from the layout: its TypeScript folder minus `src/ts/EAM/<layer>`. */
+  versionPath(path, layout, name) {
+    return path.normalize(path.join(layout.classFolder(name, "ts").path, "..", "..", "..", ".."));
+  }
+  /** The relative module specifiers of a held file's import / export lines (bodies are never read). */
+  relativeSpecifiers(text) {
+    return [...text.matchAll(/^(?:import|export)\b[^'\n]*? from '(\.[^']*)';$/gm)].map((m) => m[1] ?? "");
+  }
+  /** The HELD file a specifier reaches from a file (a `.js` specifier names its held `.ts`). */
+  heldTarget(path, file, specifier) {
+    const t = path.normalize(path.join(path.dirname(file), specifier));
+    return t.endsWith(".js") ? t.replace(/\.js$/, ".ts") : t;
+  }
+  /** Re-derives the import specifiers of one held file now at `now` (it sat at `old`) — the specifier strings only. */
+  async repoint(path, old, now, moves, names, layout) {
+    const file = this.fileAt(path, now);
+    const text = await file.read();
+    const out = text.replace(/^((?:import|export)\b[^'\n]*? from ')(\.[^']*)(';)$/gm, (_line, head, s, tail) => {
+      const reached = this.heldTarget(path, old, s);
+      const name = path.basename(reached).replace(/\.ts$/, "");
+      const moved = moves.get(reached);
+      const goal = names.has(name) && /\/src\/ts\/EAM\/layer\d\/\w+\.ts$/.test(reached) ? path.join(layout.classFolder(name, "ts").path, `${name}.js`) : moved === void 0 ? path.normalize(path.join(path.dirname(old), s)) : s.endsWith(".js") ? moved.replace(/\.ts$/, ".js") : moved;
+      const relative = path.relative(path.dirname(now), goal);
+      return `${head}${relative.startsWith(".") ? relative : `./${relative}`}${tail}`;
+    });
+    if (out !== text) await file.write(out);
+  }
+  /** A moved class's generated files at its OLD version (every home language): the next generate writes them at the new one. */
+  async dropGenerated(path, old) {
+    const m = /^(.*)\/src\/ts\/EAM\/layer\d\/(\w+)\.ts$/.exec(old);
+    if (m === null) return;
+    for (const directory of this.homeDirectories) {
+      const top = this.folderAt(path.join(m[1] ?? "", "src", directory));
+      if (await top.exists()) await this.dropNamed(top, m[2] ?? "");
+    }
+  }
+  async dropNamed(folder, name) {
+    for (const e of await folder.list()) {
+      if (e instanceof DefaultFolder) await this.dropNamed(e, name);
+      else if (e.name === name || e.name.startsWith(`${name}.`)) await e.remove();
+    }
+  }
+  /** Removes emptied folders: everything empty below the old component, then it and its parents while empty — never `root`. */
+  async prune(path, dir, root) {
+    const version = /^(.*\/latest)(\/|$)/.exec(dir)?.[1] ?? dir;
+    const component = this.folderAt(path.dirname(version));
+    if (await component.exists()) await this.pruneBelow(component);
+    for (let d = component.path; d !== root && d.startsWith(root); d = path.dirname(d)) {
+      const folder = this.folderAt(d);
+      if (!await folder.exists() || (await folder.list()).length > 0) break;
+      await folder.remove();
+    }
+  }
+  async pruneBelow(folder) {
+    for (const e of await folder.list()) if (e instanceof DefaultFolder) await this.pruneBelow(e);
+    if ((await folder.list()).length === 0) await folder.remove();
   }
   /**
    * The generated languages that already LIVE IN THEIR COMPONENT (spec 12 rule 6, Tron (a)): written to
@@ -344,7 +476,26 @@ class M1Catalog extends UcpComponent {
    * tree, never a hand list), in the tree's own order (NodeJSFolder lists by name). THROWS before `load()`.
    */
   classes() {
-    return [...M1Catalog.loaded.values()].map((definition) => definition.model);
+    const fresh = [...M1Catalog.loaded.values()].map((definition) => definition.model);
+    const derived = fresh.map((c) => this.namespaceOf(c, fresh));
+    fresh.forEach((c, i) => {
+      c.namespace = derived[i] ?? c.namespace;
+    });
+    return fresh;
+  }
+  /**
+   * A class's namespace — DERIVED from its `packagedIn` relationship when it has one (Tron, plan d729ecd: ONE placement fact):
+   * the container's own namespace + the container's name (`Ior`, `MOF.M1.X`, …). A Definition that ALSO stores a namespace
+   * holds two facts for one placement — a named error, never a silent preference.
+   */
+  namespaceOf(c, all) {
+    const container = c.relationships.find((r) => r.kind === "packagedIn")?.target ?? "";
+    if (container === "") return c.namespace;
+    if (c.namespace !== "") throw new Error(`M1Catalog: ${c.name} stores namespace '${c.namespace}' AND is packagedIn ${container} \u2014 its namespace is DERIVED from packagedIn (ONE fact)`);
+    const outer = all.find((k) => k.name === container);
+    if (outer === void 0) throw new Error(`M1Catalog: ${c.name} is packagedIn '${container}', which is not a catalogued class`);
+    const outerNamespace = this.namespaceOf(outer, all);
+    return outerNamespace === "" ? container : `${outerNamespace}.${container}`;
   }
   abstractClasses() {
     return this.classes().filter((c) => c.isAbstract);

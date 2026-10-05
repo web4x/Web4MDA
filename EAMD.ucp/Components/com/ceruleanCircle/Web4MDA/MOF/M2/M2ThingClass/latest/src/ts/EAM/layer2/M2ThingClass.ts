@@ -151,15 +151,17 @@ export class M2ThingClass extends M2ES2020Class {
     if (this.isInterfaceLike(c)) {
       const container = this.levelTargets(c, 'containedBy'); // rule 12: a role-less containedBy is an interface header clause too (ONE type)
       if (container.length > 1) throw new Error(`M2ThingClass: interface ${c.name} is containedBy ${container.join(', ')} — the interface rule takes ONE`);
-      return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))}${container.map((t) => ` containedBy ${t}`).join('')} {`;
+      const packaged = this.levelTargets(c, 'packagedIn').map((t) => ` packagedIn ${t}`).join('');
+      return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))}${container.map((t) => ` containedBy ${t}`).join('')}${packaged} {`;
     }
     const modifiers = c.isAbstract ? 'abstract ' : ''; // no `entry` (ruling 1): isEntry is a translation fact
     const extended = c.superclass === '' ? '' : ` extends ${c.superclass}`; // the owner HOLDS its model: `<XModel>` rendered (plan 4907913)
     const implemented = this.listed(' implements ', c.interfaces);
     const container = this.levelTargets(c, 'containedBy').map((t) => ` containedBy ${t}`).join('');
+    const packaged = this.levelTargets(c, 'packagedIn').map((t) => ` packagedIn ${t}`).join('');
     const metaclasses = this.levelTargets(c, 'instanceOf');
     const instanceOf = metaclasses.length === 0 ? '' : ` instanceOf ${metaclasses.join(', ')}`;
-    return `${modifiers}class ${c.name}${params}${extended}${implemented}${container}${instanceOf} {`;
+    return `${modifiers}class ${c.name}${params}${extended}${implemented}${container}${packaged}${instanceOf} {`;
   }
 
   /** The class-level targets of one kind, each target once. */
@@ -210,7 +212,9 @@ export class M2ThingClass extends M2ES2020Class {
    * — or a member end without an identifier name — is a named error: never invented, never dropped (TH5).
    */
   protected classLevel(c: ClassModel, kind: string): RelationshipModel[] {
-    const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === '')));
+    const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || ((r.kind === 'containedBy' || r.kind === 'packagedIn') && r.name === '')));
+    const containers = c.relationships.filter((r) => r.kind === 'packagedIn').map((r) => r.target);
+    if (containers.length > 1) throw new Error(`M2ThingClass: ${c.name} is packagedIn ${containers.join(', ')} — a component has ONE container`);
     const strange = this.ends(c).filter((r) => !/^\w+$/.test(r.name));
     if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);
     if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits containedBy only)`);

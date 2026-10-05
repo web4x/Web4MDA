@@ -79,10 +79,14 @@ export class M1Layout extends UcpComponent<FileModel> {
    * Loads the REAL class of every component the catalog derives (a class descending from UcpComponent), by its
    * file name (file = class). Explicit and once per process: the tree never depends on incidental imports.
    */
-  static async load(catalog: M1Catalog): Promise<void> {
+  static pathsOnly(catalog: M1Catalog, base = ''): M1Layout {
     const probe = new M1Layout().init();
-    probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
-    probe.layOutHome(catalog);
+    probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — no class is imported
+    return probe.layOutHome(catalog, base);
+  }
+
+  static async load(catalog: M1Catalog): Promise<void> {
+    const probe = M1Layout.pathsOnly(catalog);
     for (const c of catalog.classes()) {
       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
       const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)
@@ -106,12 +110,24 @@ export class M1Layout extends UcpComponent<FileModel> {
     if (c.name === this.packageName) return this.packageName;
     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
     if (unit !== undefined) return unit.target;
+    const container = this.containerOf(c);
+    if (container !== '' && !this.isComponent(c.name)) return container;
     if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
     return this.packageName;
+  }
+
+  /** The component a class is PACKAGED IN (Tron: the `packagedIn` relationship unit, its ONE placement fact) — '' when none. */
+  containerOf(c: ClassModel): string {
+    return c.relationships.find((r) => r.kind === 'packagedIn')?.target ?? '';
+  }
+
+  /** A component that contains components IS a Package — derived, automatic and always (Tron, plan d729ecd). */
+  isPackage(name: string): boolean {
+    return [...this.models.values()].some((k) => this.containerOf(k) === name && this.isComponent(k.name));
   }
 
   /** The Folder a class is generated into for one language directory: `<owner>/latest/src/<dir>/EAM/<layer>`. */
@@ -174,12 +190,21 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   private versionOf(owner: string): UcpComponent {
     if (owner === this.packageName) return this.version;
+    return Version.latest(this.folderOf(owner));
+  }
+
+  /** A component's own folder (beside its versions): where its sub-components hang when it is a Package. */
+  private folderOf(owner: string): UcpComponent {
     const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);
     if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);
-    return Version.latest(component);
+    return component;
   }
 
   private component(name: string): void {
+    const model = this.models.get(name);
+    const container = model === undefined ? '' : this.containerOf(model);
+    if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);
+    if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;
     const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);
     if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);
     const folder = new ctor().init({
@@ -216,7 +241,10 @@ export class M1Layout extends UcpComponent<FileModel> {
    * the Package when the namespace is ''. Namespace.declare is check-before-create, so asking again answers the same folder.
    */
   private parentOf(name: string): UcpComponent {
-    const namespace = this.models.get(name)?.namespace ?? '';
+    const model = this.models.get(name);
+    const container = model === undefined ? '' : this.containerOf(model);
+    if (container !== '') return this.folderOf(container);
+    const namespace = model?.namespace ?? '';
     return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
   }
 
