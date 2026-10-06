@@ -1,13 +1,13 @@
-import { InternetProfile } from '../../../../../../InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.js';
+import { InternetProfile } from '../../../../../InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.js';
 import { IorModel } from '../layer3/IorModel.class.js';
 import { Namespace } from '../../../../../../Namespace/latest/src/thinglish.ts/EAM/layer2/Namespace.class.js';
-import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
-import { RepositoryId } from '../../../../../../RepositoryId/latest/src/thinglish.ts/EAM/layer2/RepositoryId.class.js';
-import { SecureTransport } from '../../../../../../SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.js';
-import { TaggedComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedComponent.class.js';
-import { TaggedProfile } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedProfile.class.js';
+import { ObjectKey } from '../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
+import { RepositoryId } from '../../../../../RepositoryId/latest/src/thinglish.ts/EAM/layer2/RepositoryId.class.js';
+import { SecureTransport } from '../../../../../SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.js';
+import { TaggedComponent } from './TaggedComponent.class.js';
+import { TaggedProfile } from './TaggedProfile.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
-import { UnknownTaggedComponent } from '../../../../../../UnknownTaggedComponent/latest/src/thinglish.ts/EAM/layer2/UnknownTaggedComponent.class.js';
+import { UnknownTaggedComponent } from '../../../../../UnknownTaggedComponent/latest/src/thinglish.ts/EAM/layer2/UnknownTaggedComponent.class.js';
 import { Version } from '../../../../../../Version/latest/src/thinglish.ts/EAM/layer2/Version.class.js';
 
 export class Ior extends UcpComponent<IorModel> {

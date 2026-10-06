@@ -1,0 +1,27 @@
+import { ObjectKeyModel } from '../layer3/ObjectKeyModel.js';
+import { RepositoryId } from '../../../../../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
+import { UcpComponent } from '../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+
+export class ObjectKey extends UcpComponent<ObjectKeyModel> {
+  constructor() {
+    super();
+  }
+
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { UcpComponent: [ObjectKeyModel] };
+  }
+
+  get repositoryId(): RepositoryId | undefined {
+    return this.model.repositoryId;
+  }
+
+  get isInstance(): boolean {
+    return (this.model.instanceUuid ?? '') !== '';
+  }
+
+  override toString(): string {
+    return this.isInstance ? (this.model.instanceUuid ?? '') : (this.model.repositoryId?.toString() ?? '');
+  }
+}
+
+ObjectKey.start();

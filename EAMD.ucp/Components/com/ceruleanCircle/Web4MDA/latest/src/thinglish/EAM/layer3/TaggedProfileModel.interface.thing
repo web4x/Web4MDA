@@ -1,9 +1,0 @@
-namespace com.ceruleanCircle.Web4MDA
-
-dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
-dependency com.ceruleanCircle.Web4MDA.TaggedComponent.latest
-
-interface TaggedProfileModel extends ItemModel {
-  attribute tag = 0
-  collection components?: TaggedComponent contains
-}
