@@ -1,9 +1,10 @@
+// test-subject: NpmPackage — all 5 assertions check the manifest NpmPackage writes (cold-seed regeneration + atomic root write) — oopPO W5a ruling 5
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
-import { Child } from './Child.js';
+import { Child } from '../../../latest/test/Child.js';
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { NpmPackage } from '../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
-import { Scratch } from './Scratch.js';
+import { NpmPackage } from '../src/ts/EAM/layer2/NpmPackage.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /**
  * The two bootstrap arms oopExpert did not claim (oopPO routed them to oopTester): AC6's COLD half
