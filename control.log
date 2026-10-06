@@ -1,0 +1,414 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.0 [39m[90m/tmp/oopTester-s1ctl[39m
+
+(node:3000698) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(Use `node --trace-warnings ...` to show where the warning was created)
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Folder.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2397[2mms[22m[39m
+   [32m✓[39m File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) [2m(9)[22m
+     [33m[2m✓[22m[39m generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder[33m 1147[2mms[22m[39m
+   [32m✓[39m File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) [2m(4)[22m
+     [33m[2m✓[22m[39m EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization[33m 1115[2mms[22m[39m
+(node:3000698) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ [31m❯[39m Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 2898[2mms[22m[39m
+   [31m❯[39m bootstrap AC6 cold-half + AC5 root (oopTester) [2m(4)[22m
+[31m     [31m×[31m AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json[39m[33m 2866[2mms[22m[39m
+     [32m✓[39m AC6 cold-half is failable: an incomplete regeneration (a lost dependency unit) does not match the full manifest -> RED[32m 7[2mms[22m[39m
+     [32m✓[39m AC5 at the ROOT (outside the generated files): the atomic WRITE path produces bytes byte-identical to the committed root package.json[32m 21[2mms[22m[39m
+     [32m✓[39m AC5 root is failable: a drifted written manifest no longer matches the committed root file -> RED[32m 2[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/test/M2ThinglishClass.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2972[2mms[22m[39m
+   [32m✓[39m Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts [2m(8)[22m
+     [33m[2m✓[22m[39m thinglish.js: implements is a static getter of Interface classes, inherited; imports are values by kind[33m 1031[2mms[22m[39m
+     [33m[2m✓[22m[39m thinglish.ts: the same files as .class.ts / .interface.ts, abstract members kept, implements typed and TYPE-CHECKED by tsc[33m 979[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 3191[2mms[22m[39m
+   [32m✓[39m M3Class [2m(15)[22m
+     [33m[2m✓[22m[39m spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate[33m 1540[2mms[22m[39m
+     [33m[2m✓[22m[39m AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class[33m 339[2mms[22m[39m
+     [33m[2m✓[22m[39m spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)[33m 526[2mms[22m[39m
+     [33m[2m✓[22m[39m spec 12 AC5 (inc 5b B2): for EVERY catalogued class of EVERY component (derived from the loaded catalog), the committed src equals the TypeScript its model source generates, modulo imports[33m 426[2mms[22m[39m
+ [31m❯[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 3652[2mms[22m[39m
+   [31m❯[39m node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") [2m(7)[22m
+[31m     [31m×[31m ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error[39m[33m 1393[2mms[22m[39m
+     [32m✓[39m AC2 — TWO verbs (amended 2026-09-28), both through the launcher: package.json declares exactly `start` and `test`, wrapped (bootstrap.md rule 1/4)[32m 25[2mms[22m[39m
+     [32m✓[39m AC2 is failable both ways: a THIRD script is seen, and a removed `test` is seen[32m 2[2mms[22m[39m
+[31m     [31m×[31m under node 22 the launcher is a pass-through: the same artifacts, no re-exec message[39m[33m 2172[2mms[22m[39m
+     [32m✓[39m NODE-INDEPENDENT: resolution is pure — the first candidate probing >= 22 wins, in the declared order; none → undefined (the last resort)[32m 1[2mms[22m[39m
+     [32m✓[39m NODE-INDEPENDENT: the last resort is a message with the requirement and the install hint — only when nothing resolves[32m 0[2mms[22m[39m
+     [32m✓[39m is failable: with the resolution seeded to find nothing, the launcher prints the last resort and exits 1 (proven on the current node)[32m 56[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 3660[2mms[22m[39m
+   [32m✓[39m AC3 (oopTester) — FileServer over real HTTP in a child process, from generated [2m(13)[22m
+     [33m[2m✓[22m[39m a BrowserFolder/BrowserFile round trip of this variant equals the disk, both directions, list included[33m 1280[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2128[2mms[22m[39m
+   [32m✓[39m spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) [2m(7)[22m
+     [33m[2m✓[22m[39m every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind[33m 1104[2mms[22m[39m
+     [33m[2m✓[22m[39m every concrete catalogued MODEL class tracks references: [] by default, as a data attribute in its JSON (derived)[33m 881[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitInc1.test.ts [2m([22m[2m16 tests[22m[2m | [22m[33m2 skipped[39m[2m)[22m[33m 1399[2mms[22m[39m
+   [32m✓[39m T2/T3/T4/T6 · increment 1 · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways) [2m(1)[22m
+     [33m[2m✓[22m[39m tsc: a valid program compiles; each seed (add on a leaf, File as a Unit, a plain File into a UcpComponent) is a type error[33m 1238[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Boilerplate.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2229[2mms[22m[39m
+   [32m✓[39m spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) [2m(6)[22m
+     [33m[2m✓[22m[39m AC8 — component-level typed init: new DefaultFolder().init({ … }) yields a FileModel, populated; the JSON is tsc-checked against FileModel[33m 1314[2mms[22m[39m
+     [33m[2m✓[22m[39m AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member[33m 686[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2331[2mms[22m[39m
+   [32m✓[39m T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) [2m(7)[22m
+     [33m[2m✓[22m[39m every concrete catalogued MODEL (derived: extends TypedModel) holds references beside uuid — an own [] data field in its JSON[33m 483[2mms[22m[39m
+     [33m[2m✓[22m[39m every concrete catalogued UNIT (derived, the placed M1Catalog included) exposes a FROZEN, NON-LIVE view; a push throws and changes nothing[33m 593[2mms[22m[39m
+   [32m✓[39m T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds, failable both ways) [2m(1)[22m
+     [33m[2m✓[22m[39m tsc: model.references accepts an entry; unit.references.push is a type error[33m 1041[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1453[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/ModelJson.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2309[2mms[22m[39m
+   [32m✓[39m spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) [2m(5)[22m
+     [33m[2m✓[22m[39m AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run)[33m 1534[2mms[22m[39m
+   [32m✓[39m spec/model-json.md · re-gate FAILABILITY arms (oopTester) [2m(2)[22m
+     [33m[2m✓[22m[39m AC1 is failable (independent tsc): MUTATING an XModel (add an attribute) makes the OLD literal RED; the updated literal GREEN[33m 623[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/TestBudget.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 7102[2mms[22m[39m
+   [32m✓[39m test budget — a test over 2.5s WITHOUT an explicit timeout is RED, named (the DERIVED rule, vitest.config.ts) [2m(2)[22m
+     [33m[2m✓[22m[39m is failable: under the real config an unbudgeted 2.8s test times out, named; a budgeted one passes[33m 7095[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 7788[2mms[22m[39m
+   [32m✓[39m src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) [2m(3)[22m
+     [33m[2m✓[22m[39m the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous)[33m 695[2mms[22m[39m
+     [33m[2m✓[22m[39m the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous)[33m 1636[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN[33m 5268[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts [2m([22m[2m11 tests[22m[2m | [22m[33m9 skipped[39m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 940[2mms[22m[39m
+   [32m✓[39m M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) [2m(15)[22m
+     [33m[2m✓[22m[39m the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)[33m 508[2mms[22m[39m
+[90mstdout[2m | Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts[2m > [22m[2mUcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)[2m > [22m[2mAC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)
+[22m[39mAC2 value scan: CHECKED 11795 / ALLOWED 112 / TOTAL 11907 — PlantUmlServerModel.url = http://localhost:8089 [url] | NpmPackage.of().main = dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.js [npm manifest] | NpmPackage.of().types = dist/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.d.ts [npm manifest] | NpmPackage.of().startCommand = node scripts/node22.mjs 'node scripts/bootstrap.mjs' [npm manifest] | NpmPackage.of().testCommand = node scripts/node22.mjs 'node scripts/bootstrap.mjs test' [npm manifest] | catalog:DefaultFile.methods[4].body[0] [method body] | catalog:NodeJSFile.methods[1].body[0] [method body] | catalog:NodeJSFile.methods[2].body[0] [method body] | catalog:NodeJSFile.methods[3].body[0] [method body] | catalog:NodeJSFile.methods[4].body[0] [method body] | catalog:NodeJSFile.methods[5].body[0] [method body] | catalog:NodeJSFile.methods[6].body[0] [method body] | catalog:DefaultFolder.methods[8].body[0] [method body] | catalog:FileServer.methods[2].body[0] [method body] | catalog:FileServer.methods[8].body[23] [method body] | catalog:FileServer.methods[9].body[5] [method body] | catalog:FileServer.methods[11].body[0] [method body] | catalog:FileServer.methods[11].body[1] [method body] | catalog:FileServer.methods[13].body[3] [method body] | catalog:FileServer.methods[14].body[6] [method body] | catalog:FileServer.methods[18].body[1] [method body] | catalog:FileServer.methods[18].body[4] [method body] | catalog:NodeJSFolder.methods[0].body[0] [method body] | catalog:NodeJSFolder.methods[1].body[0] [method body] | catalog:NodeJSFolder.methods[2].body[0] [method body] | catalog:NodeJSFolder.methods[3].body[0] [method body] | catalog:ClassModel.methods[2].body[0] [method body] | catalog:Defaults.methods[1].body[0] [method body] | catalog:ItemModel.methods[0].body[1] [method body] | catalog:Mof.methods[4].body[13] [method body] | catalog:NodeShell.methods[4].body[1] [method body] | catalog:NodeShell.methods[4].body[5] [method body] | catalog:NodeShell.methods[4].body[8] [method body] | catalog:NodeShell.methods[5].body[0] [method body] | catalog:NodeShell.methods[8].body[2] [method body] | catalog:UcpUnit.methods[2].body[3] [method body] | catalog:UcpUnit.methods[3].body[2] [method body] | catalog:UcpUnit.methods[3].body[3] [method body] | catalog:UcpUnit.methods[3].body[4] [method body] | catalog:UcpUnit.methods[3].body[5] [method body] | catalog:UcpUnit.methods[4].body[2] [method body] | catalog:UcpUnit.methods[7].body[0] [method body] | catalog:UcpUnit.methods[11].body[0] [method body] | catalog:Web4MDA.methods[5].body[6] [method body] | catalog:Web4MDA.methods[6].body[0] [method body] | catalog:M1Graph.methods[16].body[0] [method body] | catalog:M1Layout.methods[2].body[6] [method body] | catalog:M1Layout.methods[3].body[1] [method body] | catalog:M1Layout.methods[3].body[5] [method body] | catalog:M1Layout.methods[3].body[6] [method body] | catalog:M1Layout.methods[4].body[2] [method body] | catalog:M1Layout.methods[12].body[5] [method body] | catalog:M1Layout.methods[12].body[6] [method body] | catalog:M1Layout.methods[22].body[0] [method body] | catalog:M1Layout.methods[24].body[0] [method body] | catalog:M1Sample.methods[5].body[0] [method body] | catalog:M1Sample.methods[6].body[12] [method body] | catalog:M1Sample.methods[6].body[18] [method body] | catalog:M1Sample.methods[6].body[24] [method body] | catalog:M1Sample.methods[13].body[3] [method body] | catalog:M2ES2020Class.methods[6].body[1] [method body] | catalog:M2ES2020Class.methods[25].body[0] [method body] | catalog:M2ES2020Class.methods[26].body[2] [method body] | catalog:M2ES2020Class.methods[26].body[3] [method body] | catalog:M2ES2020Class.methods[26].body[4] [method body] | catalog:M2ES2020Class.methods[26].body[8] [method body] | catalog:M2ES2020Class.methods[32].body[0] [method body] | catalog:M2MermaidAttribute.methods[0].body[1] [method body] | catalog:M2OoshClass.methods[2].body[0] [method body] | catalog:M2OoshClass.methods[2].body[1] [method body] | catalog:M2OoshClass.methods[2].body[5] [method body] | catalog:M2OoshClass.methods[5].body[1] [method body] | catalog:M2OoshClass.methods[5].body[12] [method body] | catalog:M2OoshClass.methods[5].body[18] [method body] | catalog:M2OoshClass.methods[6].body[0] [method body] | catalog:M2OoshClass.methods[7].body[11] [method body] | catalog:M2OoshClass.methods[7].body[15] [method body] | catalog:M2OoshClass.methods[7].body[16] [method body] | catalog:M2OoshClass.methods[7].body[20] [method body] | catalog:M2OoshClass.methods[8].body[1] [method body] | catalog:M2OoshClass.methods[9].body[4] [method body] | catalog:M2OoshClass.methods[9].body[9] [method body] | catalog:M2OoshClass.methods[10].body[2] [method body] | catalog:M2OoshClass.methods[10].body[5] [method body] | catalog:M2OoshClass.methods[12].body[4] [method body] | catalog:M2OoshClass.methods[12].body[5] [method body] | catalog:M2OoshClass.methods[13].body[4] [method body] | catalog:M2OoshClass.methods[15].body[0] [method body] | catalog:M2OoshClass.methods[19].body[1] [method body] | catalog:M2OoshClass.methods[19].body[2] [method body] | catalog:M2OoshClass.methods[19].body[3] [method body] | catalog:M2OoshClass.methods[19].body[4] [method body] | catalog:M2PlantUmlClass.methods[2].body[1] [method body] | catalog:M2ThinglishTypescriptClass.methods[1].body[0] [method body] | catalog:M2TypescriptClass.methods[1].body[0] [method body] | catalog:M2TypescriptClass.methods[1].body[14] [method body] | catalog:M2TypescriptClass.methods[1].body[26] [method body] | catalog:M2TypescriptClass.methods[5].body[0] [method body] | catalog:M2TypescriptClass.methods[11].body[0] [method body] | catalog:Namespace.methods[1].body[0] [method body] | catalog:Namespace.methods[2].body[2] [method body] | catalog:NpmPackage.methods[6].body[7] [method body] | catalog:NpmPackage.methods[7].body[6] [method body] | catalog:NpmPackage.methods[7].body[7] [method body] | catalog:NpmPackage.methods[7].body[9] [method body] | catalog:NpmPackage.methods[7].body[10] [method body] | catalog:NpmPackage.methods[7].body[15] [method body] | catalog:OoshUnit.methods[1].body[0] [method body] | catalog:OoshUnit.methods[1].body[4] [method body] | catalog:OoshUnit.methods[1].body[5] [method body] | catalog:PlantUmlServer.methods[2].body[0] [method body] | catalog:PlantUmlServerModel.attributes[0].initializer = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089' [url]
+
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1623[2mms[22m[39m
+   [32m✓[39m UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) [2m(7)[22m
+     [33m[2m✓[22m[39m AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)[33m 595[2mms[22m[39m
+   [32m✓[39m ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views [2m(6)[22m
+     [33m[2m✓[22m[39m every concrete catalogued UcpComponent SHOWS everything it holds — its Version included (derived from the catalog, loaded at runtime)[33m 935[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/test/M2PlantUmlClass.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1325[2mms[22m[39m
+   [32m✓[39m M2PlantUmlClass [2m(4)[22m
+     [33m[2m✓[22m[39m renders every existing M1 class as a PlantUML class diagram carrying its uuid[33m 1227[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/test/M2TypescriptClass.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 828[2mms[22m[39m
+   [32m✓[39m M2TypescriptClass [2m(6)[22m
+     [33m[2m✓[22m[39m renders each created M1 class to the source that exists on disk (modulo comments/blank lines)[33m 715[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 1570[2mms[22m[39m
+   [32m✓[39m T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways) [2m(1)[22m
+     [33m[2m✓[22m[39m tsc: a model-less concrete UcpUnit does not compile (F1); Package.add rejects a leaf, accepts a component (F2)[33m 1234[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 8985[2mms[22m[39m
+   [32m✓[39m M1Catalog [2m(15)[22m
+     [33m[2m✓[22m[39m the TypeScript rendering is the components' own src (modulo comments/blank lines) — rendered in memory, never read back from generated output (spec 12 AC6)[33m 1548[2mms[22m[39m
+     [33m[2m✓[22m[39m generated JS is semantically identical: it executes as ES modules with the same behaviour[33m 964[2mms[22m[39m
+   [32m✓[39m M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; oopPO: the A claim "classNamed replaces the 74 entry methods" was false at A — 72 remained until B1) [2m(3)[22m
+     [33m[2m✓[22m[39m rule 5: a process that NEVER loads gets classes() -> THROW (exit 1, the message); a loaded control exits 0 (through Child, the sanctioned spawner)[33m 2164[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 399[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/test/M2MermaidClass.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 812[2mms[22m[39m
+   [32m✓[39m M2MermaidClass [2m(5)[22m
+     [33m[2m✓[22m[39m renders every existing M1 class as a Mermaid classDiagram carrying its uuid[33m 707[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/test/M2ES2020Class.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 400[2mms[22m[39m
+   [32m✓[39m M2ES2020Class [2m(2)[22m
+     [33m[2m✓[22m[39m creates the existing M1 classes as ES2020: no types, no visibility, no abstract[33m 358[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/test/M1SampleObjectDiagram.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 438[2mms[22m[39m
+ [31m❯[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m6 failed[39m[2m)[22m[33m 9975[2mms[22m[39m
+   [31m❯[39m ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) [2m(7)[22m
+[31m     [31m×[31m the real pipeline runs green, PRINTS every committed generated file (every artifact is produced), and reproduces them byte for byte — in a SCRATCH copy, never the repo root (AC2b b)[39m[33m 1846[2mms[22m[39m
+[31m     [31m×[31m AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)[39m[33m 1875[2mms[22m[39m
+[31m     [31m×[31m is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED[39m[33m 1301[2mms[22m[39m
+[31m     [31m×[31m is failable: a step removed from the `generate` chain — its artifacts are not produced → RED[39m[33m 1277[2mms[22m[39m
+[31m     [31m×[31m is failable: a stale committed generated file — the real pipeline rewrites it, so the tree is not what was committed → RED[39m[33m 1357[2mms[22m[39m
+[31m     [31m×[31m is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file[39m[33m 1230[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)[33m 1086[2mms[22m[39m
+TestFolder: 61 tests, 14 machinery (declared 14):
+  Components/com/ceruleanCircle/Web4MDA/latest/test/CatalogOracle.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/Slow.fixture.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/GenAtomicityProbe.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/ScratchClone.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/SuiteTreeTouchProbe.ts
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc1.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 341[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/MofPlainNode.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 358[2mms[22m[39m
+ [31m❯[39m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts [2m([22m[2m12 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 10441[2mms[22m[39m
+   [31m❯[39m EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) [2m(12)[22m
+     [32m✓[39m M1Layout has the radical-OOP shape[32m 18[2mms[22m[39m
+[31m     [31m×[31m AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported[39m[33m 2512[2mms[22m[39m
+     [33m[2m✓[22m[39m D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail[33m 1102[2mms[22m[39m
+     [32m✓[39m D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name[32m 67[2mms[22m[39m
+     [33m[2m✓[22m[39m AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED[33m 2270[2mms[22m[39m
+     [32m✓[39m AC7 — retired, not doubled: gen/ does NOT exist (spec 12 inc 6 C4); every generated language lives in its component[32m 1[2mms[22m[39m
+     [32m✓[39m AC7 / rule 8 — every generated import RESOLVES to an existing layout file[32m 24[2mms[22m[39m
+     [32m✓[39m AC7 / rule 8 — every import of the components' OWN src/ts resolves too (the held language, read where it lives, never from generated output)[32m 63[2mms[22m[39m
+     [32m✓[39m AC7 / rule 8 is failable: a seeded WRONG specifier is reported unresolved — RED[32m 2[2mms[22m[39m
+     [33m[2m✓[22m[39m AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class[33m 4355[2mms[22m[39m
+     [32m✓[39m AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file)[32m 21[2mms[22m[39m
+     [32m✓[39m rule 8 — ImportModel carries a CLASS reference, never a stored path: no catalogued import has a path-like declaredBy[32m 2[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 197[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 410[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphFocus.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 304[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshSha1.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 119[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/test/NodeJSFile.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 473[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 487[2mms[22m[39m
+   [32m✓[39m Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 [2m(3)[22m
+     [33m[2m✓[22m[39m every spawn shape carries TSX_DISABLE_CACHE=1 into the child — and keeps a caller-supplied env[33m 463[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 11110[2mms[22m[39m
+   [32m✓[39m AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter [2m(9)[22m
+     [33m[2m✓[22m[39m after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog[33m 1466[2mms[22m[39m
+     [33m[2m✓[22m[39m AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named[33m 2553[2mms[22m[39m
+     [33m[2m✓[22m[39m AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site[33m 2716[2mms[22m[39m
+     [33m[2m✓[22m[39m NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof)[33m 1663[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable: a class whose model was never attached answers type() undefined, and the catalog REPORTS it[33m 1123[2mms[22m[39m
+     [33m[2m✓[22m[39m the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start();[33m 1308[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 165[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 47[2mms[22m[39m
+[90mstdout[2m | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts[2m > [22m[2mspec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list)[2m > [22m[2mARM3 (WIDENED to all docs): every npm-script named in README + every spec EXISTS in package.json, unless blockquoted or struck
+[22m[39mdoc-rot ARM3 allowances (7) — every marked phantom, printed so no allowance hides:
+spec/bootstrap.md:14 build [blockquote]
+spec/bootstrap.md:22 generate:graph [struck]
+spec/bootstrap.md:22 generate:oosh [struck]
+spec/bootstrap.md:22 generate:sample [struck]
+spec/bootstrap.md:30 build [struck]
+spec/bootstrap.md:98 build [struck]
+spec/index.md:17 build [struck]
+
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/test/PlantUmlServer.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 163[2mms[22m[39m
+[90mstdout[2m | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts[2m > [22m[2mspec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list)[2m > [22m[2mARM5: every backticked repo-file citation in README + spec/*.md RESOLVES in the tree, except the EXACT asserted allowance set
+[22m[39mdoc-rot ARM5: 139 repo-file citations, 10 allowed (printed so none hides):
+README.md src/Once.ts [unbuilt]
+spec/component-model.md src/X.ts [placeholder]
+spec/eamd-ucp.md src/MOF/Loose.ts [seed]
+spec/eamd-ucp.md src/X.ts [placeholder]
+spec/index.md session/base-skills/radical-oop-law.md [cross-repo]
+spec/mof.md scripts/preflight.mjs [struck]
+spec/mof.md test/Preflight.test.ts [struck]
+spec/once.md src/Once.ts [unbuilt]
+spec/oosh-mda.md session/base-skills/gating-canon.md [cross-repo]
+spec/ucp.md src/Container.ts [retired]
+
+[90mstdout[2m | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts[2m > [22m[2mARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent)[2m > [22m[2mARM4: every State row checks out against src/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+[22m[39mARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Web4MDA.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts [2m([22m[2m18 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Tree.test.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 90[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/test/NpmPackage.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/test/M2AbstractRelationship.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 203[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/test/M2AbstractClass.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/test/OoshUnit.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/Package/latest/test/Package.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/test/M3Relationship.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/test/M1Sample.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+[90mstdout[2m | Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts[2m > [22m[2mspec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it[2m > [22m[2mG-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed)
+[22m[39mAC6 G-A disclosure: metadata probes under gen/ per step (not content reads): M1Catalog.ts=0, M2OoshClass.ts=0, M1Graph.ts=0, M1Sample.ts=0
+
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/test/RadicalOopGate.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/Version/latest/test/Version.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/FileUnitsMigration.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/Namespace/latest/test/Namespace.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/test/M1Class.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/Model.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/test/M3Attribute.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 12645[2mms[22m[39m
+   [32m✓[39m AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering [2m(4)[22m
+     [33m[2m✓[22m[39m the package graph, the whole MOF and the M2AbstractClass chain render with EVERY fs read API trapped — zero reads[33m 1630[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED)[33m 1846[2mms[22m[39m
+     [33m[2m✓[22m[39m invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical[33m 4922[2mms[22m[39m
+     [33m[2m✓[22m[39m differential: a MODEL change moves the render — the invariance probe is live, not blind[33m 4243[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 14082[2mms[22m[39m
+   [32m✓[39m spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it [2m(3)[22m
+     [33m[2m✓[22m[39m G-A is failable: a seeded READ of gen/ (every read shape) and a seeded IMPORT from gen/ are REPORTED; a write and a metadata probe are not; the control is clean (seed -> RED)[33m 1632[2mms[22m[39m
+ [32m✓[39m Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 17863[2mms[22m[39m
+   [32m✓[39m AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) [2m(12)[22m
+     [33m[2m✓[22m[39m is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed component tree[33m 2881[2mms[22m[39m
+     [33m[2m✓[22m[39m E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND[33m 801[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction[33m 614[2mms[22m[39m
+     [33m[2m✓[22m[39m D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files[33m 2119[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)[33m 2064[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable (S-a, spec-12 AC5): a non-sanctioned MODULE LOAD of a source file is SEEN by the load hook — whatever the file, even a sanctioned one outside its call site[33m 2012[2mms[22m[39m
+     [33m[2m✓[22m[39m is failable (spec-12 AC5, 5b chunk C): a model file loaded OUTSIDE M1Catalog.load, and a cache-busted SECOND instance INSIDE a sanctioned window, are REPORTED — each by its NAMED guard[33m 1896[2mms[22m[39m
+     [33m[2m✓[22m[39m S-a boundary, measured and stated: re-import()ing a module ALREADY in the module cache loads nothing and reads nothing — neither the hook nor the fs traps fire (no source is read)[33m 1434[2mms[22m[39m
+     [33m[2m✓[22m[39m G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement[33m 2620[2mms[22m[39m
+     [33m[2m✓[22m[39m G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model[33m 1371[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 10 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts[2m > [22mbootstrap AC6 cold-half + AC5 root (oopTester)[2m > [22mAC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json
+[31m[1mAssertionError[22m: npm start exit (stderr: /bin/bash: tsx: command not found
+): expected 127 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 127[39m
+
+[36m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts:[2m26:82[22m[39m
+    [90m 24|[39m     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY —…
+    [90m 25|[39m     const r = Child.spawnSync('npm', ['start'], { cwd: dir, encoding: …
+    [90m 26|[39m     expect(r.status, `npm start exit (stderr: ${(r.stderr ?? '').slice…
+    [90m   |[39m                                                                                  [31m^[39m
+    [90m 27|[39m     expect(readFileSync(`${dir}/package.json`, 'utf8'), 'the seed must…
+    [90m 28|[39m     rmSync(dir, { recursive: true, force: true });
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts[2m > [22mnode22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")[2m > [22mENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error
+[31m[1mAssertionError[22m: expected 127 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 127[39m
+
+[36m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts:[2m47:22[22m[39m
+    [90m 45|[39m       scratch.drop();
+    [90m 46|[39m     }
+    [90m 47|[39m     expect(r.status).toBe(0);
+    [90m   |[39m                      [31m^[39m
+    [90m 48|[39m     expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src…
+    [90m 49|[39m     expect(r.out).toContain(gen.packageFile('readme.md', 'src', 'sampl…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts[2m > [22mnode22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")[2m > [22munder node 22 the launcher is a pass-through: the same artifacts, no re-exec message
+[31m[1mAssertionError[22m: expected 127 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 127[39m
+
+[36m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts:[2m86:22[22m[39m
+    [90m 84|[39m       scratch.drop();
+    [90m 85|[39m     }
+    [90m 86|[39m     expect(r.status).toBe(0);
+    [90m   |[39m                      [31m^[39m
+    [90m 87|[39m     expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src…
+    [90m 88|[39m     expect(r.out).not.toContain('Web4MDA needs Node');
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts[2m > [22mROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)[2m > [22mthe real pipeline runs green, PRINTS every committed generated file (every artifact is produced), and reproduces them byte for byte — in a SCRATCH copy, never the repo root (AC2b b)
+[31m[1mError[22m: Command failed: npm start
+/bin/bash: tsx: command not found
+[39m
+[36m [2m❯[22m Function.execFileSync Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:[2m39:12[22m[39m
+    [90m 37|[39m   static execFileSync(file: string, args: readonly string[], options?:…
+    [90m 38|[39m   static execFileSync(file: string, args: readonly string[], options: …
+    [90m 39|[39m     return execFileSync(file, args, {
+    [90m   |[39m            [31m^[39m
+    [90m 40|[39m       ...options,
+    [90m 41|[39m       env: Child.env(options.env),
+[90m [2m❯[22m Pipeline.run Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m44:23[22m[39m
+[90m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m98:57[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts[2m > [22mROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)[2m > [22mAC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)
+[31m[1mError[22m: Command failed: npm start
+/bin/bash: tsx: command not found
+[39m
+[36m [2m❯[22m Function.execFileSync Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:[2m39:12[22m[39m
+    [90m 37|[39m   static execFileSync(file: string, args: readonly string[], options?:…
+    [90m 38|[39m   static execFileSync(file: string, args: readonly string[], options: …
+    [90m 39|[39m     return execFileSync(file, args, {
+    [90m   |[39m            [31m^[39m
+    [90m 40|[39m       ...options,
+    [90m 41|[39m       env: Child.env(options.env),
+[90m [2m❯[22m Pipeline.run Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m44:23[22m[39m
+[90m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m123:57[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts[2m > [22mROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)[2m > [22mis failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED
+[31m[1mError[22m: Command failed: npm start
+/bin/bash: tsx: command not found
+[39m
+[36m [2m❯[22m Function.execFileSync Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:[2m39:12[22m[39m
+    [90m 37|[39m   static execFileSync(file: string, args: readonly string[], options?:…
+    [90m 38|[39m   static execFileSync(file: string, args: readonly string[], options: …
+    [90m 39|[39m     return execFileSync(file, args, {
+    [90m   |[39m            [31m^[39m
+    [90m 40|[39m       ...options,
+    [90m 41|[39m       env: Child.env(options.env),
+[90m [2m❯[22m Pipeline.run Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m44:23[22m[39m
+[90m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m137:57[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts[2m > [22mROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)[2m > [22mis failable: a step removed from the `generate` chain — its artifacts are not produced → RED
+[31m[1mError[22m: Command failed: npm start
+/bin/bash: tsx: command not found
+[39m
+[36m [2m❯[22m Function.execFileSync Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:[2m39:12[22m[39m
+    [90m 37|[39m   static execFileSync(file: string, args: readonly string[], options?:…
+    [90m 38|[39m   static execFileSync(file: string, args: readonly string[], options: …
+    [90m 39|[39m     return execFileSync(file, args, {
+    [90m   |[39m            [31m^[39m
+    [90m 40|[39m       ...options,
+    [90m 41|[39m       env: Child.env(options.env),
+[90m [2m❯[22m Pipeline.run Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m44:23[22m[39m
+[90m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m150:32[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts[2m > [22mROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)[2m > [22mis failable: a stale committed generated file — the real pipeline rewrites it, so the tree is not what was committed → RED
+[31m[1mError[22m: Command failed: npm start
+/bin/bash: tsx: command not found
+[39m
+[36m [2m❯[22m Function.execFileSync Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:[2m39:12[22m[39m
+    [90m 37|[39m   static execFileSync(file: string, args: readonly string[], options?:…
+    [90m 38|[39m   static execFileSync(file: string, args: readonly string[], options: …
+    [90m 39|[39m     return execFileSync(file, args, {
+    [90m   |[39m            [31m^[39m
+    [90m 40|[39m       ...options,
+    [90m 41|[39m       env: Child.env(options.env),
+[90m [2m❯[22m Pipeline.run Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m44:23[22m[39m
+[90m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m164:16[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts[2m > [22mROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)[2m > [22mis failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file
+[31m[1mError[22m: Command failed: npm start
+/bin/bash: tsx: command not found
+[39m
+[36m [2m❯[22m Function.execFileSync Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:[2m39:12[22m[39m
+    [90m 37|[39m   static execFileSync(file: string, args: readonly string[], options?:…
+    [90m 38|[39m   static execFileSync(file: string, args: readonly string[], options: …
+    [90m 39|[39m     return execFileSync(file, args, {
+    [90m   |[39m            [31m^[39m
+    [90m 40|[39m       ...options,
+    [90m 41|[39m       env: Child.env(options.env),
+[90m [2m❯[22m Pipeline.run Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m44:23[22m[39m
+[90m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:[2m177:32[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts[2m > [22mEAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8)[2m > [22mAC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+[31m[1mError[22m: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".[39m
+[36m [2m❯[22m Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:[2m147:3[22m[39m
+    [90m145|[39m   });
+    [90m146|[39m
+    [90m147|[39m   it('AC6 — layout conformance: the class files generated == the set a…
+    [90m   |[39m   [31m^[39m
+    [90m148|[39m     const oracle = await new LayoutOracle().init([...classes, catalog.…
+    [90m149|[39m     // + the ONE placed MOF unit (design (a)): the oracle derives its …
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m4 failed[39m[22m[2m | [22m[1m[32m57 passed[39m[22m[90m (61)[39m
+[2m      Tests [22m [1m[31m10 failed[39m[22m[2m | [22m[1m[32m471 passed[39m[22m[2m | [22m[33m11 skipped[39m[90m (492)[39m
+[2m   Start at [22m 15:39:57
+[2m   Duration [22m 20.44s[2m (tests 67%, transform 18%, setup 13%, import 1%)[22m
+
