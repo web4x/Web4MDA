@@ -1,8 +1,9 @@
+// test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
-import { Source } from './Source.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { NodeShell } from '../../../../../latest/src/ts/EAM/layer2/NodeShell.js';
+import { Source } from '../../../../../latest/test/Source.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 
 /** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
 const GENERATOR = new M1Catalog().init();

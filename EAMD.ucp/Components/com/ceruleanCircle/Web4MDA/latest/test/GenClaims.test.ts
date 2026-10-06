@@ -92,7 +92,7 @@ class ScratchRepo {
 const ALLOWANCE = [
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts :: expect(existsSync('gen'), '{G} is retired: no generator targets it').toBe(false);",
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts :: it('AC7 — retired, not doubled: {G} does NOT exist (spec 12 inc 6 C4); every generated language lives in its component', () => {",
-  "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts :: expect(existsSync('gen'), 'no TypeScript mirror anywhere outside the components: {G} is retired (spec 12 AC6, inc 6 C4)').toBe(false);",
+  "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/ComponentModelInc2.test.ts :: expect(existsSync('gen'), 'no TypeScript mirror anywhere outside the components: {G} is retired (spec 12 AC6, inc 6 C4)').toBe(false);",
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts :: 'import()': `import fs from 'node:fs'; fs.writeFileSync('{G}ac6-import-seed.mjs', 'export const x = 1;'); await import(new URL('{G}ac6-import-seed.mjs', 'file://' + process.cwd() + '/').href);`, // no JS lives in {G} any more: the seed writes one (writes pass), then LOADS it",
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts :: 'probe (passes)': `import fs from 'node:fs'; fs.existsSync('{G}ac6-read-seed.puml');`,",
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts :: 'write (passes)': `import fs from 'node:fs'; fs.writeFileSync('{G}ac6-write-seed.txt', 'x');`,",
