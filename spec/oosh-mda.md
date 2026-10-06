@@ -81,7 +81,7 @@ create.result <RETURN_VALUE:0> <RESULT:string> <option:$1>
 
 `result.save` writes `$CONFIG_PATH/result.env` with the value **and its provenance** — `RESULT_RETURN_VALUE`, `RESULT`, `RESULT_DATE`, `RESULT_CALLER`, `RESULT_CALL_STACK`, `RESULT_SOURCE_STACK`, `RESULT_NEXT_ARGS`. That `result.env` is a **transient result unit** (see §4: `.env` = the OOSH unit).
 
-**Mapping:** `MethodModel.returnType` → the pair `create.result <RETURN_VALUE> <RESULT>` at each return point — `RESULT` carries the typed value, `RETURN_VALUE` the status. A `void`/statusless method emits `RETURN_VALUE` only. A method whose result must cross a `started` (subprocess) boundary is generated with `create.result ... save`. *(PLANNED, I6.1 — [plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md): `ClassModel.isEntry` ⇄ the top-level `<name>.start "$@"` — the process constructor invoked when the script is run directly.)*
+**Mapping:** `MethodModel.returnType` → the pair `create.result <RETURN_VALUE> <RESULT>` at each return point — `RESULT` carries the typed value, `RETURN_VALUE` the status. A `void`/statusless method emits `RETURN_VALUE` only. A method whose result must cross a `started` (subprocess) boundary is generated with `create.result ... save`. *(DELIVERED, I6.1 — [plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md): `ClassModel.isEntry` ⇄ the top-level `<name>.start "$@"` — the process constructor invoked when the script is run directly.)*
 
 ## 4. `init` + `config` = the OOSH MODEL layer (the store and the unit)
 
@@ -139,7 +139,7 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 - **Gates** — `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts` (env-independent LOGIC on the synthetic unit: round-trip, determinism incl. imports, idempotent-generate) + `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts` (real-oosh fidelity: reproduce-consistency, c2-discovery, create.result under real oosh) — every arm proven failable (§6).
 
 **PLANNED — I6 ([plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md), plan approved by oopPO 2026-10-06; each bullet flips to DELIVERED only in the increment commit that turns its gate GREEN):**
-- **Entry** (I6.1) — `parse()` sets `ClassModel.isEntry` from a top-level `<name>.start "$@"`; `sourceOf()` renders it as the last line when `isEntry` (the same field `M2ES2020Class` renders).
+- **Entry** (I6.1) — **DELIVERED** (G1 (A) behaviour arm GREEN: each generated script, run under the real `/root/oosh`, now behaves like the real one) — `parse()` sets `ClassModel.isEntry` from a top-level `<name>.start "$@"`; `sourceOf()` renders it as the last line when `isEntry` (the same field `M2ES2020Class` renders).
 - **Top-level attributes** (I6.2, held for oopPO review of the model shape) — a top-level `: ${VAR:=<initializer>}` ⇄ an `AttributeModel`, rendered in place after the `source` lines.
 - **Lossless parse** (I6.2) — any other top-level non-comment line is a loud, named error from `parse()`; nothing is dropped silently.
 - **`sources`** (I6.6) — the scripts the OOSH target imports are declared ONCE, as the `sources` attribute of `M2OoshClass`'s model; `generate()` defaults to it and `start()` passes no list.
@@ -165,7 +165,7 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 8. **No-flag / header traceability:** a `--flag` variant is a defect; the header carries `c.name` + `c.uuid`.
 
 **PLANNED — I6 gates, RED on `3a2288e` (oopTester ref `oopTester-I6-gate` = b9a003f); each moves to IMPLEMENTED in the commit that turns it GREEN:**
-- **G1 (A) behaviour** (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/OoshExecute.test.ts`) — each generated script, executed under the REAL `/root/oosh` (no shim), behaves like the real script (I6.1).
+- **G1 (A) behaviour** (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/OoshExecute.test.ts`) — each generated script, executed under the REAL `/root/oosh` (no shim), behaves like the real script (I6.1) — **IMPLEMENTED + GREEN at I6.1**. Its companion arm "(A) is SATISFIABLE and FAILABLE" seeds by APPENDING the entry call, an oracle pinned to the pre-fix state; after the fix it must seed by REMOVAL (strip the generated entry call → must differ from the real run) — handed to the gate owner, not edited by the builder.
 - **G1 (B) lossless parse** — dropped top-level non-comment lines == 0 over every real source script (I6.2).
 - **D2 typed references** (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TypedReferences.test.ts`, model-json AC12) — unset references round-trip without a throw (I6.4); set references are `instanceof` their declared class through the JSON text path and the `.env` path (I6.5).
 - **D3 one source** (I6.6) — the generated-folder-derived script list equals the declared `sources`, seeded both ways; behaviour arm: a declared third script is attempted by `generate()`.

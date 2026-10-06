@@ -36,6 +36,10 @@ export class M2OoshClass extends M2ES2020Class {
       lines.push('');
       lines.push(...this.methodSource(c, m));
     }
+    if (c.isEntry) {
+      lines.push('');
+      lines.push(`${c.name}.start "$@"`); // the process constructor, invoked with all arguments (isEntry, oosh-mda s3)
+    }
     return lines.join('\n') + '\n';
   }
 
@@ -77,6 +81,11 @@ export class M2OoshClass extends M2ES2020Class {
         const parsed = this.parseFunction(name, c.uuid, lines, i, header[1] ?? '', header[2] ?? '');
         c.methods.push(parsed.method);
         i = parsed.next;
+        continue;
+      }
+      if (line.trimEnd() === `${name}.start "$@"`) {
+        c.isEntry = true; // the top-level process-constructor call is MODELLED, never dropped (I6 D1)
+        i += 1;
         continue;
       }
       i += 1;
