@@ -70,8 +70,15 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.layout === undefined ? `./${file}` : this.layout.specifier(c.name, i.declaredBy, this.directory, file);
   }
 
+  /** Whether this language renders an attribute's ordered default chain (its fallbacks); only OOSH does (I6.2). */
+  get rendersDefaultChains(): boolean {
+    return false;
+  }
+
   /** Creates an M1 class (an instance of this metaclass) from its model. */
   create(classModel: ClassModel): M1Class {
+    const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);
+    if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
       level: 'M1',

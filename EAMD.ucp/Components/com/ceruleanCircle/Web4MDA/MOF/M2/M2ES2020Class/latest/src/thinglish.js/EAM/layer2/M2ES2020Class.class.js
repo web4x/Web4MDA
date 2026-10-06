@@ -52,7 +52,13 @@ export class M2ES2020Class extends UcpComponent {
     return this.layout === undefined ? `./${file}` : this.layout.specifier(c.name, i.declaredBy, this.directory, file);
   }
 
+  get rendersDefaultChains() {
+    return false;
+  }
+
   create(classModel) {
+    const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);
+    if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
       level: 'M1',

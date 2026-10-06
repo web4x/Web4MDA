@@ -2,6 +2,7 @@ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/Cla
 import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { Defaults } from '../../../../../../../../latest/src/js/EAM/layer2/Defaults.js';
+import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
@@ -24,6 +25,10 @@ export class M2OoshClass extends M2ES2020Class {
     return 'oosh';
   }
 
+  get rendersDefaultChains() {
+    return true;
+  }
+
   sourceOf(c) {
     const lines = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
     if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word
@@ -31,6 +36,10 @@ export class M2OoshClass extends M2ES2020Class {
     if (sources.length > 0) {
       lines.push('');
       for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
+    }
+    if (c.attributes.length > 0) {
+      lines.push('');
+      for (const a of c.attributes) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
     }
     for (const m of c.methods) {
       lines.push('');
@@ -66,12 +75,14 @@ export class M2OoshClass extends M2ES2020Class {
     });
     const lines = source.split('\n');
     let seenFunction = false;
+    let lastDefault = '';
     let i = 0;
     while (i < lines.length) {
       const line = lines[i] ?? '';
       const sourced = line.match(/^(?:source|\.)\s+(\S+)/);
       if (sourced !== null && !seenFunction) {
         c.imports.push(this.importOf(c.uuid, sourced[1] ?? ''));
+        lastDefault = '';
         i += 1;
         continue;
       }
@@ -80,14 +91,41 @@ export class M2OoshClass extends M2ES2020Class {
         seenFunction = true;
         const parsed = this.parseFunction(name, c.uuid, lines, i, header[1] ?? '', header[2] ?? '');
         c.methods.push(parsed.method);
+        lastDefault = '';
         i = parsed.next;
         continue;
       }
       if (line.trimEnd() === `${name}.start "$@"`) {
         c.isEntry = true; // the top-level process-constructor call is MODELLED, never dropped (I6 D1)
+        lastDefault = '';
         i += 1;
         continue;
       }
+      const defaulted = line.match(/^:\s+\$\{([A-Za-z_][A-Za-z0-9_]*):=(.*)\}\s*$/);
+      if (defaulted !== null) {
+        const variable = defaulted[1] ?? '';
+        const link = defaulted[2] ?? '';
+        const declared = c.attributes.find((a) => a.name === variable);
+        if (declared === undefined) {
+          c.attributes.push(
+            new AttributeModel().init({
+              uuid: this.memberUuid(c.uuid, variable),
+              name: variable,
+              type: '',
+              visibility: 'public',
+              initializer: link,
+            }),
+          );
+        } else if (lastDefault === variable) {
+          declared.fallbacks.push(link);
+        } else {
+          throw new Error(`M2OoshClass.parse: ${name} line ${i + 1} redefines the default of ${variable} non-contiguously - one variable is ONE attribute with ONE contiguous default chain (I6.2)`);
+        }
+        lastDefault = variable;
+        i += 1;
+        continue;
+      }
+      if (line.trim() !== '' && !line.trimStart().startsWith('#')) throw new Error(`M2OoshClass.parse: ${name} line ${i + 1} is not modelled (neither source, function, entry call nor a default) - refused, never dropped (I6.2): ${line}`);
       i += 1;
     }
     return c;

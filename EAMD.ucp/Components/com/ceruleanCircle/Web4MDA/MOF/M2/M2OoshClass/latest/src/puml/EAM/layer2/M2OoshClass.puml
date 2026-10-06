@@ -4,6 +4,7 @@ class M2OoshClass extends M2ES2020Class {
   +constructor()
   +extension: string
   +directory: string
+  +rendersDefaultChains: boolean
   +sourceOf(c: ClassModel): string
   -methodSource(c: ClassModel, m: MethodModel): string[]
   -paramToken(p: ParameterModel): string

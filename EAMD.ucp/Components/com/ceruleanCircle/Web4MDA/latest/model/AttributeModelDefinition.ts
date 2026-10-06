@@ -47,6 +47,13 @@ export class AttributeModelDefinition {
           initializer: "''",
         }),
         new AttributeModel().init({
+          uuid: '39d0aed9-a542-42ab-a0d3-392ecc41ebe5',
+          name: 'fallbacks',
+          type: 'string[]',
+          visibility: 'public',
+          initializer: '[]',
+        }),
+        new AttributeModel().init({
           uuid: 'd1081027-3976-40a2-a8b7-c480a2a28636',
           name: 'isOverride',
           type: '',

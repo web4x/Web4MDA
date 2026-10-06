@@ -223,6 +223,16 @@ export class M2ES2020ClassDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: 'f59e229a-9d7e-4acc-8632-1266e353141f',
+          name: 'rendersDefaultChains',
+          returnType: 'boolean',
+          body: [
+            'return false;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '53b166f4-f87e-4154-90c2-f564bd0932df',
           name: 'create',
           parameters: [
@@ -235,6 +245,8 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'M1Class',
           body: [
+            'const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);',
+            "if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);",
             'const m1 = new ClassModel().init({',
             '  ...classModel.toJSON(),',
             "  level: 'M1',",

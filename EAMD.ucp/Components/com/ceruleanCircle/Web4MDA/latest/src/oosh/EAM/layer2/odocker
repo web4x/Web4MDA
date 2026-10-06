@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # odocker — OOSH class 8ec010e8-7a64-4ec2-b0e4-96cfe639febf
 
+: ${ODOCKER_WORKSPACES:=$(config get ODOCKER_WORKSPACES 2>/dev/null)}
+: ${ODOCKER_WORKSPACES:="/var/dev/EAMD.ucp/Components/com/ceruleanCircle/EAM/1_infrastructure/DockerWorkspaces"}
+
 private.odocker.container.list.running()
 {
   docker ps --format '{{.Names}}' 2>/dev/null
