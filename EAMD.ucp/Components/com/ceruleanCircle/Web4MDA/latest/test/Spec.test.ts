@@ -109,6 +109,60 @@ class Docs {
     }
     return { violations: violations.sort(), allowed: allowed.sort() };
   }
+  /**
+   * ARM6 scope, fixed STRUCTURALLY before any result was seen (oopTester 2026-10-02): a TOP-LEVEL path mention is
+   * `gen/`, `src/` or `test/` (and anything after it) NOT preceded by a path character — so `<C>/latest/src/ts/X.ts`
+   * is a component path and out of scope, while bare `src/`, `gen/js/` or prose "test/Foo.test.ts" are in. Backticked
+   * or not, with or without an extension: this is exactly what ARM5 (backticked file citations only) cannot see.
+   */
+  topLevelMentions(line: string): string[] {
+    return [...line.matchAll(/(?<![A-Za-z0-9_./@-])(?:gen|src|test)\/[^\s`'"“”‘’()[\]|,;*]*/g)].map((m) => m[0]);
+  }
+  /** One line -> top-level mentions that are LIVE (violations) vs SKIPPED with the structural marker that exempts them. */
+  classifyTopLevel(line: string): { violations: string[]; skipped: string[] } {
+    const all = this.topLevelMentions(line);
+    if (all.length === 0) return { violations: [], skipped: [] };
+    if (/^\s*>/.test(line)) return { violations: [], skipped: all.map((m) => `${m} [blockquote]`) };
+    const blank = (x: string): string => ' '.repeat(x.length);
+    const noStruck = line.replace(/~~[^~]*~~/g, blank);
+    // ruling oopPO 2026-10-02: a quote is exempt ONLY when EXPLICITLY attributed to Tron — `Tron` within 40 chars before
+    // the opening quote, no other quote between (`Tron, 2026-09-21: "…"`, `Tron: “…”`). An unattributed quote is LIVE:
+    // quoting a stale path must never hide it (a generic quote exemption is an evasion hole).
+    const live = this.topLevelMentions(noStruck.replace(/(?<=\bTron\b[^"“”\n]{0,40})("[^"]*"|“[^”]*”)/g, blank));
+    const afterStrike = this.topLevelMentions(noStruck);
+    const pool = [...live];
+    const take = (m: string): boolean => {
+      const i = pool.indexOf(m);
+      if (i < 0) return false;
+      pool.splice(i, 1);
+      return true;
+    };
+    const skipped: string[] = [];
+    const strikePool = [...afterStrike];
+    for (const m of all) {
+      if (take(m)) continue;
+      const i = strikePool.indexOf(m);
+      if (i >= 0) {
+        strikePool.splice(i, 1);
+        skipped.push(`${m} [tron-verbatim]`);
+      } else skipped.push(`${m} [struck]`);
+    }
+    return { violations: live, skipped };
+  }
+  scanTopLevel(files = this.docFiles()): { violations: string[]; skipped: string[]; total: number } {
+    const violations: string[] = [];
+    const skipped: string[] = [];
+    for (const file of files) {
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((line, i) => {
+          const c = this.classifyTopLevel(line);
+          for (const v of c.violations) violations.push(`${file}:${i + 1} ${v}`);
+          for (const k of c.skipped) skipped.push(`${file}:${i + 1} ${k}`);
+        });
+    }
+    return { violations: violations.sort(), skipped: skipped.sort(), total: violations.length + skipped.length };
+  }
 }
 
 describe('spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list)', () => {
@@ -358,5 +412,51 @@ describe('ARM4 — the README State table is derivable from disk (built = class 
     const r = new StatusTable().init().check(table('| x | **built and gated** — `OoshUnit`; gate `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts` |'));
     expect(r.violations).toContain('[x] class OoshUnit is imported by no cited test');
     expect(r.violations).toContain('[x] test EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts imports no cited class');
+  });
+});
+
+/**
+ * ARM6 (doc-rot, oopTester 2026-10-02, plan of record 2026-10-02-thinglish-target-and-spec-sweep Part 2): no LIVE-NORMATIVE
+ * mention of a top-level `gen/`, `src/` or `test/` path in README + spec/*.md — none exists since S1/AC4b, so every live
+ * mention teaches a layout that is not there. Exempt ONLY by structure: blockquote, struck, a quote attributed to Tron,
+ * and spec/plans/ (dated plans record history; docFiles() is non-recursive). Reported CHECKED/SKIPPED/TOTAL, every
+ * skipped mention printed so no exemption hides.
+ */
+describe('ARM6 — no live-normative top-level gen/ src/ test/ path in README + spec/*.md', () => {
+  it('ARM6: every top-level gen/ src/ test/ mention is struck, blockquoted or a Tron-attributed quote — report CHECKED/SKIPPED/TOTAL', () => {
+    const r = new Docs().init().scanTopLevel();
+    console.log(
+      `ARM6 top-level paths: CHECKED ${r.violations.length} live / SKIPPED ${r.skipped.length} marked / TOTAL ${r.total}` +
+        `\nLIVE (each a violation):\n${r.violations.join('\n')}\nSKIPPED (printed so none hides):\n${r.skipped.join('\n')}`,
+    );
+    expect(r.total).toBeGreaterThan(0); // not hollow: the scan saw real mentions
+    expect(r.violations).toEqual([]);
+  });
+
+  it('ARM6 RED direction is failable: a seeded `gen/js/X.js` is a VIOLATION by name, backticked or in prose', () => {
+    const docs = new Docs().init();
+    expect(docs.classifyTopLevel('the browser build lands in `gen/js/X.js`').violations).toEqual(['gen/js/X.js']);
+    expect(docs.classifyTopLevel('write gen/js/X.js, then src/ and test/Foo.test.ts').violations).toEqual(['gen/js/X.js', 'src/', 'test/Foo.test.ts']);
+  });
+
+  it('ARM6 exemptions are structural and failable: blockquote, struck, Tron-attributed quote are SKIPPED with their marker; component paths are not mentions', () => {
+    const docs = new Docs().init();
+    expect(docs.classifyTopLevel('> history: `gen/js/X.js`')).toEqual({ violations: [], skipped: ['gen/js/X.js [blockquote]'] });
+    expect(docs.classifyTopLevel('the ~~`gen/js/X.js`~~ file is retired')).toEqual({ violations: [], skipped: ['gen/js/X.js [struck]'] });
+    expect(docs.classifyTopLevel('Tron: "put it in gen/js/X.js"')).toEqual({ violations: [], skipped: ['gen/js/X.js [tron-verbatim]'] });
+    expect(docs.classifyTopLevel('(Tron, 2026-09-21: “put it in gen/js/X.js”) — and gen/js/Y.js too')).toEqual({ violations: ['gen/js/Y.js'], skipped: ['gen/js/X.js [tron-verbatim]'] });
+    // the evasion hole is CLOSED: an UNATTRIBUTED quote is LIVE, and so is one whose `Tron` is too far away
+    expect(docs.classifyTopLevel('the old doc said "put it in gen/js/X.js"')).toEqual({ violations: ['gen/js/X.js'], skipped: [] });
+    expect(docs.classifyTopLevel('Tron ruled this long ago, and much later in this very long sentence a note says "gen/js/Z.js"')).toEqual({ violations: ['gen/js/Z.js'], skipped: [] });
+    expect(docs.classifyTopLevel('Tron: "a" and then "gen/js/W.js"')).toEqual({ violations: ['gen/js/W.js'], skipped: [] });
+    expect(docs.topLevelMentions('`EAMD.ucp/Components/X/latest/gen/js/X.js` `<C>/latest/src/ts/A.ts` ../test/x latest/test/ ./src/a')).toEqual([]);
+    expect(docs.topLevelMentions('contest/ subsrc/ gen_x/ mytest/a')).toEqual([]);
+  });
+
+  it('ARM6 scope: spec/plans/ is excluded STRUCTURALLY (non-recursive docFiles) — and the exclusion is real, not vacuous', () => {
+    const files = new Docs().init().docFiles();
+    expect(files.some((f) => f.startsWith('spec/plans/'))).toBe(false);
+    expect(readdirSync('spec/plans').filter((f) => f.endsWith('.md')).length).toBeGreaterThan(0);
+    expect(files).toContain('README.md');
   });
 });

@@ -1,0 +1,29 @@
+diff --git a/spec/plans/2026-10-01-file-units-integration.md b/spec/plans/2026-10-01-file-units-integration.md
+index 05e1f1c..0f0a737 100644
+--- a/spec/plans/2026-10-01-file-units-integration.md
++++ b/spec/plans/2026-10-01-file-units-integration.md
+@@ -11,15 +11,15 @@
+ 
+ Seven component directories under `Components/com/ceruleanCircle/Web4MDA/`, each `latest/{model,src/<language>/EAM/layerN,test}`:
+ 
+-| Today | Its own component dir | Layer | Extends |
+-|---|---|---|---|
+-| `DefaultFile` (+ interface `File`, layer 3) | `DefaultFile/` | 2 | `UcpComponent<FileModel> implements File` |
+-| `DefaultFolder` | `DefaultFolder/` | 2 | `UcpComponent<FileModel> implements Folder` |
+-| `NodeJSFile` | **`NodeJSFile/`** — wrong | 2 | `DefaultFile` — wrong |
+-| `NodeJSFolder` | **`NodeJSFolder/`** — wrong | 2 | `DefaultFolder` — wrong |
+-| `BrowserFile` | **`BrowserFile/`** — wrong | 4 | `DefaultFile implements Process` — wrong |
+-| `BrowserFolder` | **`BrowserFolder/`** — wrong | 4 | `DefaultFolder implements Process` — wrong |
+-| `FileServer` (+ `FileServerModel`, layer 3) | **`FileServer/`** — never specified by Tron | 2 | `UcpComponent<FileServerModel>` |
++| Today | Its own component dir | Layer | Extends | TRON Feedback |
++|---|---|---|---|---|
++| `DefaultFile` (+ interface `File`, layer 3) | `DefaultFile/` | 2 | `UcpComponent<FileModel> implements File` | ok |
++| `DefaultFolder` | `DefaultFolder/` | 2 | `UcpComponent<FileModel> implements Folder` | ok |
++| `NodeJSFile` | **`NodeJSFile/`** — wrong | 2 | `DefaultFile` — ok | ok |
++| `NodeJSFolder` | **`NodeJSFolder/`** — wrong | 2 | `DefaultFolder` — ok | ok |
++| `BrowserFile` | **`BrowserFile/`** — wrong | 4 | `DefaultFile implements Process` — ok | ok |
++| `BrowserFolder` | **`BrowserFolder/`** — wrong | 4 | `DefaultFolder implements Process` — ok | ok |
++| `FileServer` (+ `FileServerModel`, layer 3) | **`FileServer/`** — never specified by Tron | 2 | `UcpComponent<FileServerModel>` | keep |
+ 
+ The spec wrote this shape (spec 12 items 2–3, ucp.md T8); the code followed the spec. The defect is in the spec first.
+ 

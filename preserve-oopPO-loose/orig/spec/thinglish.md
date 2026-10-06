@@ -1,0 +1,172 @@
+# Thinglish — JavaScript (and TypeScript) extended by convention
+
+**Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [Tree/File/Unit plan (2026-09-30)](plans/2026-09-30-tree-treenode-unit.md)
+
+*Spec 4 — Tron, 2026-09-15: "JavaScript does not support interfaces. That's why we create a 'new' JavaScript dialect named Thinglish. It's pure JavaScript in execution but we extend the language by convention." — and, the same day: "TS interfaces don't survive the build, so like `Model` we make them abstract classes. This is a convention for Thinglish in TypeScript: we abandon pure interfaces."*
+
+Thinglish is **not** a transpiled language. A Thinglish.js file is a plain ES module that runs unchanged in Node and in a browser; a Thinglish.ts file is strict TypeScript that `tsc` compiles to exactly that. What Thinglish adds is a set of **conventions** — classes and members with an agreed meaning — that give the language what its grammar lacks or loses at build time. **`src/` of this repository is written in Thinglish.ts.** The MDA renders every M1 class into both dialects: `M2ThinglishTypescriptClass` → `gen/thinglish.ts/`, `M2ThinglishClass` → `gen/thinglish.js/`.
+
+## 1. Interfaces
+
+| Concept | plain TypeScript | plain ES2020 (`gen/js/`) | **Thinglish.ts** (`gen/thinglish.ts/`) | **Thinglish.js** (`gen/thinglish.js/`) |
+|---|---|---|---|---|
+| the interface | `interface Displayable { … }` — erased by the build | *nothing* | `Displayable.interface.ts`: `export abstract class Displayable extends Interface { abstract get displayName(): string; … }` | `Displayable.interface.js`: `export class Displayable extends Interface { get displayName() { throw … } … }` |
+| implementing | `class X implements Displayable` — erased | *nothing* | `X.class.ts`: `implements Displayable` (typed) **and** `static get implements(): Array<typeof Interface> { return [Displayable]; }` (runtime) | `X.class.js`: `static get implements() { return [Displayable]; }` |
+| importing | `import type { Displayable }` | *nothing* | `import { Displayable } from './Displayable.interface.js';` — a **value** import | the same line, verbatim |
+
+**Convention 1 — the marker.** `Interface` (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.ts`) is an empty *abstract* class: `export abstract class Interface { constructor() {} }`. It does nothing; it marks. `typeof Interface` is therefore the type of every interface class, which is what `implements` returns. It is a catalogued M1 class, so it exists in every language.
+
+**Convention 2 — an interface is an abstract class that `extends Interface`.** In TypeScript its members are `abstract` (signatures, no bodies). Because it is a class, it **survives the build**: `tsc` emits `class Displayable extends Interface { constructor() { super(); } }` — the members vanish (that is what plain ES2020 renders), which is why Thinglish.js renders them as members that **throw** (`throw new Error('Displayable.displayName: interface member')`): an interface is a shape, never an object — if one is ever instantiated and used, it says so loudly instead of returning `undefined`. Interface inheritance is ordinary `extends` between interface classes; the root of every interface chain is `Interface`. A class implements an abstract class the same way it implements an interface (`implements Displayable` type-checks against its public shape).
+
+**Convention 3 — `implements` is a DECLARATIVE static getter; the framework unions the chain.** *(2026-09-21, Tron/model-json R4 — supersedes the cumulative form below in place.)* A class returns ONLY what it adds — `static get implements() { return [File]; }` — and never inspects its super; `Mof.of(X)` (exposed as `X.mof`) walks the prototype chain over the classes' OWN getters and unions them: `DefaultFile.implements = [File]`, `DefaultFile.mof.implements = [Unit, Displayable, Component, Folder, File]`. The same for `typeArguments`: a class declares its own bindings, `X.mof.typeArguments` is the merge (a later binding of the same template wins), and the binding a class gives to a generic ANCESTOR (`{ UcpComponent: [FileModel] }`, `{ M3Element: [ClassModel] }`) is its model class, read by `UcpUnit.init(json)` — the framework carries the boilerplate. ~~Previous wording:~~ **implements is a static getter, CUMULATIVE up the chain.** A class declares what it implements with `static get implements()` returning an array of Interface classes (values, hence the value import). In Thinglish.ts it is typed `Array<typeof Interface>` and the header keeps `implements A, B` so `tsc` checks the shape; in Thinglish.js only the getter remains. A class **with a superclass** that declares interfaces renders `static override get implements() { return [...new Set([...super.implements, A, B])]; }` — so the getter always answers the FULL **set** (a redeclared interface appears once): `UcpUnit.implements = [Unit]`, `UcpComponent.implements = [Unit, Displayable, Component, Folder]`, `DefaultFolder.implements = [Unit, Displayable, Component, Folder]`, `Package.implements = […, Folder, Container]`. Always valid because the `Interface` marker itself declares `static get implements() { return []; }` (and `typeArguments {}`), so `super.implements` exists on every chain (the component root `UcpUnit` declares too). A class that declares nothing has no getter and inherits: `Web4MDA.implements` is `UcpComponent`'s. Interface inheritance is not re-listed: a `Folder` IS a `File` through `Object.getPrototypeOf(Folder) === File`. **The getter is generated from the model's `interfaces[]`, never hand-listed twice**: `ClassModel.interfaces` drives the header clause *and* the getter, in every JS-family language.
+
+**Convention 4 — one type per file, named by its kind (Tron).** A class is `<Name>.class.ts` / `.class.js`, an interface is `<Name>.interface.ts` / `.interface.js`; never two types in one file. Imports follow (`./Model.class.js`, `./Displayable.interface.js`); NodeNext resolves `./X.class.js` to `X.class.ts`, so a Thinglish.ts file and its Thinglish.js file carry the *same* import lines. The renderer knows the kind of an imported name from the model: imports are `ImportModel`s (`name`, `from`, `isInterface`), resolved by `M1Catalog.import()`.
+
+**Convention 5 — templates (Tron: "container needs to be a templated class, not supported by neither TypeScript nor JavaScript"; and "container extends tree extends interface").** A type parameter exists neither in JavaScript nor at TypeScript runtime, so Thinglish makes templates visible by convention, generated from the model like `implements`:
+
+```ts
+export abstract class Container<T> extends Tree {               // the template — a Tree with typed children
+  static get typeParameters(): string[] { return ['T']; }        //   declares its parameters
+  abstract get children(): T[];
+}
+export class Folder extends File implements Container<File> {   // a class that BINDS a template
+  static get typeArguments(): Record<string, Array<abstract new () => object>> {
+    return { Container: [File] };                                //   declares the binding — a VALUE, importable, checkable
+  }
+}
+```
+
+Thinglish.ts keeps the generics (`Container<T>`, `implements Container<File>`) *and* the getters; Thinglish.js and plain ES2020 drop the generics (`class Folder extends File`) and keep the getters. `typeArguments` is cumulative like `implements`: with a superclass, `{ ...super.typeArguments, Container: [File] }` — a later binding of the same template wins (`Package` re-binds `Container` to `UcpComponent`). `ClassModel.typeParameters` / `ClassModel.typeArguments` are the model; the superclass/interface strings still carry the TypeScript form (`Container<Unit>`), which the JS family strips (`bare()`). A binder may narrow a binding it inherits by **redefining** the end (`RelationshipModel.redefines`, UML redefinition — rendered as TypeScript `override`; not in use since containment became an added capability). At runtime `Package.typeArguments.Container[0] === UcpComponent`, and `children.every(c => c instanceof that)` is the template check JavaScript never had.
+
+**Convention 7 — model construction is a prettified typed JSON (2026-09-20, spec/model-json.md AC5/AC6).** A model is built as `new XModel().init({ … })` — one attribute per line, `uuid` and `name` first, the class's declared order after, optional keys at their default left out — never `new XModel()` followed by assignments (`M2ES2020Class`/the catalog emit it that way; `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts` gates `src/` and `gen/ts`). Inheriting a model: `new ClassModel().init({ ...super.defaultModel().toJSON(), name: 'M2X' })`.
+
+**Convention 8 — the framework carries the boilerplate (2026-09-21, spec/model-json.md R1–R5).** A component is constructed as `new X().init({ … })` with the model's plain JSON; the caller never constructs a model and never names a model class. `UcpUnit.init` asks the MOF model of the class (`X.mof`, initialized after the class code loads by `X.start()`/first use) for the model class, builds and inits it, assigns it — a class with no declared model keeps `{}` when given nothing and REFUSES to guess when given a JSON. A leaf declares `extends UcpComponent<XModel>` (typed init: `Init<XModel>`, tsc-checked) + `typeArguments { UcpComponent: [XModel] }` (runtime) — the convention-5 pair — and nothing else; pre-filled values go in `protected defaults(): Init<M>` (super-delegating). Generics: `UcpUnit<M extends Model = Model>` / `UcpComponent<M>` — opt-in per leaf, default `Model`; a forward (`extends UcpUnit<M>`) is header-only, never a runtime binding.
+
+**Convention 6 — erased types (2026-09-18, with spec/model-json.md).** A class may OWN type aliases in its file (`export type Json<M> = …;`, modelled as `ClassModel.typeAliases: TypeAliasModel[]`) and use type assertions in bodies (`expr as Json<this>`). Both are names for types, not code: Thinglish.ts / TypeScript render them; Thinglish.js / ES2020 render the alias as nothing and the assertion as its expression (`M2ES2020Class.bodyLine`). Everything else in a body stays plain ES2020 (no annotations, no generics) — the JavaScript family copies bodies verbatim. Radical-oop §2 ("no code outside a class") is read accordingly: a type alias is not code (refinement surfaced to oopPO).
+
+## 2. The interfaces of this repository
+
+| Interface | Members | Implemented by |
+|---|---|---|
+| `Displayable` | `name`, `displayName`, `icon`, `badge`, `description` (getters) | `UcpComponent` (from its `ItemModel`; `name` defaults to the class name, `displayName` to `name`) |
+| `Component` | `extends Tree` — a tree node (`parent`) — + `init(model: Model): this`, `isInitialized` (the radical-oop §3 contract) | `UcpComponent` (and so DefaultFile, DefaultFolder, Package, Web4MDA) |
+| `View` | marker — members arrive with the first view class | — |
+| `Tree<C = Tree>` | **REVISED 2026-09-30 ([ucp.md](ucp.md) T1): a TreeNode AND a container** — `parent: Tree` (`0..1`) + `children: C[]` (`0..n`, the template parameter `C`, default `Tree`). ~~`extends Interface`: `parent` only~~ | every File (as a leaf), Folder, every component |
+| ~~`Container<T>`~~ **RETIRED 2026-09-30 into `Tree` (T1)** | `extends Tree`: adds `children: T[]` (a collection, `0..n`) — a tree node with typed children; the template (convention 5) | `Folder` (`Container<File>`, and so every component), `Package` (re-bound to `Container<UcpComponent>`) |
+| `File` | **`extends Tree`, a LEAF, NOT a Unit (T2)**: children always empty, no `add`, derived `path` — the contract of a raw file ([ucp.md](ucp.md)). ~~`extends Unit`~~ | `DefaultFile`; every component through `Folder` |
+| `Folder` | `extends File`, a container (T3): `parent`, `children: File[]`, `add` — a file that contains. ~~`implements Container<File>`~~ | `UcpComponent` (every component is a folder), `DefaultFolder` |
+| `Unit` | `uuid` — a unit enforces its uuid ([ucp.md](ucp.md)) | `Model` (by `extends`; the uuid is minted in `TypedModel`), `UcpUnit` (its uuid is its model's; **`UcpUnit extends File implements Unit`, T4**) and so `UcpComponent` — ~~`File`, `Folder`~~ (**a File is not a Unit, T2**) |
+
+## 3. What Thinglish does NOT change
+
+Thinglish.ts is `M2TypescriptClass` (types, visibility, `abstract`, `override`, `async`) plus conventions 1–4; Thinglish.js is `M2ES2020Class` (no types, bodies verbatim) plus conventions 1–4. Directories `thinglish.ts` / `thinglish.js` sit beside `ts` / `js` in `gen/`.
+
+## 4. Gates (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/test/M2ThinglishClass.test.ts`, executed against generated files)
+
+1. Both dialects have the §3 shape, create themselves through `M3Class`, `language` = `Thinglish`, `directory` = `thinglish.js` / `thinglish.ts`, `extensionOf` by kind; the catalog's `interfaceClasses()` are exactly `Displayable`, `Component`, `View`, all abstract and extending `Interface`.
+2. `src/` obeys the convention: no `export interface` anywhere; each interface file is `export abstract class X extends Interface`.
+3. Thinglish.js: `Displayable.interface.js` imports `./Interface.class.js`, its members throw with the agreed message, no `interface`/`implements`/`abstract` keyword in code; loaded, `Object.getPrototypeOf(Displayable) === Interface`, `Interface.prototype` owns only `constructor`.
+4. Thinglish.js: `UcpComponent.class.js` carries kind-named value imports (none ending in bare `.js`) and the exact getter; loaded, `UcpComponent.implements` deep-equals ~~`[Displayable, Component]`~~ **its current cumulative set (read it from the class, [ucp.md](ucp.md) — stale literal fixed 2026-09-30)**, each element's prototype is `Interface`, `Web4MDA.implements` inherits it; `Model.class.js` has no getter; `Web4MDA` behaves as in ES2020.
+5. Thinglish.ts: `.class.ts` / `.interface.ts` files keep `abstract` members and the typed getter — and the whole `gen/thinglish.ts/` **type-checks under this repository's strict `tsconfig`** (`tsc --noEmit`, run by the test).
+6. Plain ES2020 renders an interface as its abstract class *without* members; Thinglish keeps them.
+7. Failable: a seeded interface appears in the getter (.js) and the `implements` clause (.ts).
+
+## 5. Lineage
+
+Thinglish is the Web4x / ONCE ("Thing" + English) convention layer: things are classes, and what a language will not say — or will not keep — a convention says. The MDA makes the convention *generated*, never hand-written twice.
+
+## Thinglish as the minimal PIM language — the grammar (Tron, 2026-10-01; spec 13)
+
+> "Thinglish would be the minimal PIM OOP language with a minimal set of keywords to describe the PIM model to the generate e.g. Thinglish.ts … so thinglish would specify these keywords in a ebnf grammar from M3 elements in M2 and the compile the concepts of attributes, properties and relarionships where collections extend relationships as arrays and methods. These would compile to a M2 PIM and into e.g. Thinglish.ts"
+
+Until now Thinglish was conventions only (1–8 above). From spec 13 it is also a **minimal source language for the PIM**: a handful of keywords, each one an **M3 element**, compiled to the M2 PIM (the existing `ClassModel` / `AttributeModel` / `RelationshipModel` / `MethodModel`) and from there to every target language (e.g. Thinglish.ts). **This iteration:** the grammar of record (below, held by the `ThinglishGrammar` class — SC8 keeps them equal) + `ThinglishParser` method **stubs** (`parse(text): ClassModel`, `toPIM(…)`, `compile(language)`); the parser bodies are the following spec iteration.
+
+**Example (Tron's):**
+```
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.prod      // prod = a version
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
+
+class DemoComponent
+  extends UcpComponent<DemoModel>
+  implements Displayable {
+
+  attribute ...          // like the TypeScript DemoModel attributes
+  property ...           // getter/setter belonging to an interface
+      get { .... }
+      set(value) { .... }
+  relationship ...       // a reference to another component        → ONE IOR in a scenario
+  collection ...         // a reference to other components, array  → an IOR ARRAY in a scenario
+
+  someMethod()           // methods with parameters
+  {
+      body....
+  }
+}
+```
+
+**Grammar of record (EBNF):**
+```ebnf
+unit              = namespace , { dependency } , ( class | interface ) ;
+namespace         = "namespace" , qualifiedName ;
+dependency        = "dependency" , qualifiedName , "." , version ;
+class             = [ "abstract" ] , [ "entry" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , "{" , { member } , "}" ;
+interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , { member } , "}" ;
+member            = attribute | property | relationship | collection | method ;
+attributeModifier = "static" | "private" | "protected" | "override" | "readonly" ;
+methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
+attribute         = { attributeModifier } , "attribute" , name , ":" , type , [ "=" , expr ] ;
+property          = { methodModifier } , "property" , name , ":" , type , [ "get" , ( block | ";" ) ] , [ "set" , "(" , name , ")" , ( block | ";" ) ] ;
+relationship      = "relationship" , name , ":" , type , [ kind ] , [ "redefines" , name ] ;
+collection        = "collection" , name , ":" , type , [ kind ] , [ "redefines" , name ] ;
+kind              = "contains" | "containedBy" | "references" | "instanceOf" ;
+method            = { methodModifier } , name , [ typeParams ] , "(" , [ params ] , ")" , [ ":" , type ] , ( block | ";" ) ;
+params            = param , { "," , param } ;
+param             = [ "..." ] , name , [ "?" ] , ":" , type , [ "=" , expr ] ;
+block             = "{" , { TypeScriptStatement } , "}" ;
+version           = "latest" | "prod" | tag ;
+```
+
+> **Tron, 2026-10-01 (verbatim, SC8 clause-2 fork):** "M3Relationship, latest/prod are instances of Version ucpcomponents" — then, asked whether that answered `dependency` or `namespace`: **"1 yes as recommended"** = it answered `dependency`; `namespace` → instances of the existing `Namespace` UcpComponent.
+
+| Keyword | M3 element | M2 PIM | In a scenario ([scenario.md](scenario.md)) |
+|---|---|---|---|
+| `namespace` | ~~(Namespace)~~ ~~**OPEN — asked Tron 2026-10-01:** `M3Relationship` or a new `M3Package`~~ **none directly — a namespace is an INSTANCE of the existing `Namespace` UcpComponent** (Tron 2026-10-01: "1 yes as recommended" — by symmetry with `Version`; his earlier "M3Relationship" answered `dependency` only; NO `M3Package` is minted — check-before-create) | `ClassModel.namespace` | part of the component IOR |
+| `dependency` | ~~(versioned component)~~ **`M3Relationship`** (Tron 2026-10-01) | `ImportModel` | a component IOR → **compiles to an import** |
+| `latest` / `prod` | **none directly — they are INSTANCES of the `Version` UcpComponent** (Tron 2026-10-01): values of the `version` production, whose class `Version` is an M1 UcpComponent (metaclass `M3Class`) | the version of a component IOR | the version segment of a component IOR |
+| `class` / `interface` | M3Class | `ClassModel` (`isInterface`) | the `ior` (type) |
+| `extends` / `implements` | M3Relationship | `generalization` / `realization` | — |
+| `attribute` | M3Attribute | `AttributeModel` | a key of `model` |
+| `property` (`get` / `set`) | M3Method | getter/setter `MethodModel`s | — |
+| `relationship` | M3Relationship (`0..1` / `1`) | `RelationshipModel` | ONE IOR |
+| `collection` | M3Relationship (`0..n` / `1..n`) — *extends* relationship | `RelationshipModel` | an IOR ARRAY |
+| method | M3Method | `MethodModel` | — |
+| `abstract` / `entry` (class) | an ATTRIBUTE of **M3Class**: `isAbstract` / `isEntry` | `ClassModel` | — |
+| `abstract` / `static` / `private` / `protected` / `override` / `async` (method, property) | an ATTRIBUTE of **M3Method**: `isAbstract` / `isStatic` / `visibility` / `isOverride` / `isAsync` | `MethodModel` | — |
+| `static` / `private` / `protected` / `override` / `readonly` (attribute) | an ATTRIBUTE of **M3Attribute**: `isStatic` / `visibility` / `isOverride` / `isReadonly` | `AttributeModel` | — |
+| `contains` / `containedBy` / `references` / `instanceOf` | an ATTRIBUTE of **M3Relationship**: `kind` (`generalization` / `realization` are `extends` / `implements`) | `RelationshipModel` | — |
+| `redefines` | an ATTRIBUTE of **M3Relationship**: `redefines` | `RelationshipModel` | — |
+
+> **Tron, 2026-10-02 (verbatim):** "add to the src also a thinglish folder and serialize the model in pure thinglish with extensions like name.interface.thing and name.class.thing" — asked: modifiers → **"Grammar keywords"**; bodies → **"typescript blocks"**; then the plan of record [plans/2026-10-02-thinglish-target-and-spec-sweep.md](plans/2026-10-02-thinglish-target-and-spec-sweep.md) **approved as-is** (G1–G5). A modifier or kind keyword maps to an **attribute of an existing M3 element, per member kind** — never a new M3 element. `...`, `?` are TypeScript-shaped punctuation (G3), not keywords.
+
+**HELD (G5) — not rendered, not invented, reported by the gate:**
+
+| Model fact | Why held |
+|---|---|
+| `TypeAliasModel` (type aliases) | no M3 element — a keyword would need one (Tron's call) |
+| `ImportModel.isTypeOnly` (type-only imports) | a TypeScript emit concern of a type alias; held with it |
+
+
+## Pure Thinglish serialization — `src/thinglish/` (Tron, 2026-10-02) — specified, not built
+
+Every component's `src/` gains a **`thinglish/`** folder beside `ts/`, `js/`, `thinglish.ts/`, `thinglish.js/`, `puml/`, `mmd/`: the model **serialized in pure Thinglish** (the grammar above), one type per file — **`src/thinglish/EAM/<layer>/<Name>.class.thing`** or **`<Name>.interface.thing`** — rendered from the **model** by the M2 target **`M2ThingClass`** (never parsed from source), generated and committed like every target.
+
+- **TH1 one file per type, derived:** every catalogued class has exactly one `.thing` file of the right kind in its component's `src/thinglish/EAM/<layer>/`; expected set derived from the catalog (CHECKED / SKIPPED / TOTAL, SKIPPED 0); seed a missing or wrong-kind file → RED.
+- **TH2 generated from the model:** `npm start` reproduces every `.thing` with zero diff; seed a hand-edit → RED.
+- **TH3 lossless except EXACTLY the held set:** every model fact appears — namespace, dependencies, kind, type params, extends/implements, attributes (type, initializer, modifiers), properties, methods (type params, params incl. `...`/`?`/defaults, return type, modifiers, TypeScript body or `;`), relationships/collections (kind, `redefines`); seed: drop any one from the renderer → RED by name.
+- **TH4 only grammar keywords:** every keyword used in any `.thing` belongs to the keyword set **derived from `ThinglishGrammar`**, each mapped per SC8 (an M3 element, an instance of `Namespace`/`Version`, or an attribute of an M3 element).
+- **TH5 no invention:** a model fact the grammar cannot express is reported (the held table), never made up and never silently dropped.
+- Parsing `.thing` back (`ThinglishParser`, F6) is out of scope — these files are its input.
+
+**Increments** (plan of record): **A** = this grammar + keyword rows + held table, `ThinglishGrammar` model, oopTester's SC8 extension — ONE atomic push. **B** = `M2ThingClass` + `src/thinglish/` for every component + TH1–TH5, with the target-listing tests' expectations as oopTester's patches.
