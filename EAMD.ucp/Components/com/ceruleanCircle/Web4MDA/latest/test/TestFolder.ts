@@ -35,14 +35,17 @@ export class TestFolder {
       'Scratch.ts': '676ff8fb090ba0c35f32fcad7fb3f05f0b553205e53383946f30afb18bb06ba0',
       'Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
       'SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
-      'TestFolder.ts': '94fdb44a8b88bb8e2db6ad0b1dbe39c29d5f921ebf1e6b7c3a02fb546792d3ee',
+      'TestFolder.ts': 'ab97161c4474413a421c7bc6600433a71e596c19017129be326bd58c7c49775d',
       'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
       'fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
       'fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
       'gates/GenAtomicityProbe.ts': 'd17edef29d983e0092efb40dfa14894ee5193e4032763960bc7751658696d28f',
+      'gates/NoEscapeProbe.ts': 'efadd7d602427a4854e144d607afa2469f9fd7ee287ccde14e02e97d6c0a11ff',
+      'gates/NpmTestPorcelainProbe.ts': '19aa0b73200f84a8038dce0fa69321b9082c0d027f28ebeaec9a0a738f6fddb0',
       'gates/ScratchClone.ts': '63373fe0670792647db0f63eefd19425ecdbffdf492073e4bfb424863bacc417',
       'gates/SuiteTreeTouchProbe.ts': '09710cd105688e6d5bc0f4399274d1091ca064cf54e0e8e3e91dc42d0fed704c',
+      'gates/WriteRecorder.mjs': '98e61e23a3a9bed1d5825195d8ff01d69df314018a08075d6cf209e32c10d721',
     };
   }
 
