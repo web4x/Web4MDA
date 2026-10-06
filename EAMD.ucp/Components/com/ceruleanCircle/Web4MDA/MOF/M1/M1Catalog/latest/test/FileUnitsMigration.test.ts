@@ -1,7 +1,8 @@
+// test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * File/Folder units migration gate (plan spec/plans/2026-10-01-file-units-integration.md, MA1-MA4) — oopTester.
