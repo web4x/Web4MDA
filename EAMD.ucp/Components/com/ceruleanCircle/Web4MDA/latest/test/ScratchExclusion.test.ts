@@ -1,5 +1,5 @@
 // vitest-solo: spawns `vitest list` twice and a full M1Catalog.load() in a child over a scratch copy — whole-tree walks
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Child } from './Child.js';
