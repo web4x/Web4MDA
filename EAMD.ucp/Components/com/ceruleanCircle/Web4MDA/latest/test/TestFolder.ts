@@ -35,7 +35,7 @@ export class TestFolder {
       'Source.ts': '25e65b68171e6dfb9d2f6f96e4a1c0d222040d8e2b892a097d4a660dce8410df',
       'TestFolder.ts': 'c1290cf504b2aef7aaa3dc062e7bc80997d89cc46643d077fb3ad756096ec3ca',
       'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
-      'fixtures/budget/Slow.fixture.ts': '63eeb9084b1997c94f653e98ef1167b4c8356e2c783148b3f7c3c74e52aa4959',
+      'fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
       'fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
       'fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
       'gates/GenAtomicityProbe.ts': 'd17edef29d983e0092efb40dfa14894ee5193e4032763960bc7751658696d28f',

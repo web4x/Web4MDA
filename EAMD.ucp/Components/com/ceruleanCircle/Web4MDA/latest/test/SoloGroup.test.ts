@@ -34,7 +34,7 @@ describe('SoloGroup — the contention-sensitive tests never share the CPU with 
     expect((config as { test?: { include?: string[] } }).test?.include).toBeUndefined(); // a root include would be MERGED into both projects
   });
 
-  it('nothing is skipped or re-budgeted by the grouping: the 2500 ms budget stands', () => {
-    expect((config as { test?: { testTimeout?: number } }).test?.testTimeout).toBe(2500);
+  it('nothing is skipped or re-budgeted by the grouping: the derived 8500 ms default stands (oopPO 2026-10-06)', () => {
+    expect((config as { test?: { testTimeout?: number } }).test?.testTimeout).toBe(8500);
   });
 });
