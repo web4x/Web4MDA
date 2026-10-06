@@ -13,7 +13,7 @@ import { ScratchClone } from './ScratchClone.js';
  *    difference (empty, partial, absent) is counted.
  * GREEN = npm start exit 0, 0 in place, 0 mismatched reads, 0 drifted, 0 added. RED baseline, measured on ebdf7d6
  * before the fix: 535 of 535 rewritten in place, 9 mismatched reads.
- * Run: `node_modules/.bin/tsx test/gates/GenAtomicityProbe.ts [repo root]` — exit 0 GREEN, 1 RED.
+ * Run: `node --import tsx test/gates/GenAtomicityProbe.ts [repo root]` — exit 0 GREEN, 1 RED.
  */
 export class GenAtomicityProbe {
   private origin = '';

@@ -41,7 +41,7 @@ class CycleChild {
       ].join('\n'),
     );
     try {
-      const r = Child.spawnSync('npx', ['tsx', driver, JSON.stringify(namespaces)], { cwd: process.cwd(), encoding: 'utf8', timeout: this.bound });
+      const r = Child.spawnSync(process.execPath, ['--import', 'tsx', driver, JSON.stringify(namespaces)], { cwd: process.cwd(), encoding: 'utf8', timeout: this.bound }); // the tsx LOADER, never the CLI: the CLI opens an IPC socket whose path libuv truncates past 108 bytes (H5x)
       if (r.error !== undefined || r.signal !== null) {
         return { hung: true, threw: false, message: `layout HUNG on the placement (child ${r.signal ?? r.error?.message} after ${this.bound}ms) — the namespace-CYCLE guard is missing` };
       }
@@ -91,7 +91,7 @@ class Held {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
       if (e.isDirectory() && !new M1Catalog().isScratch(p)) this.walk(root, p);
-      else if (/\/(model|test)\/|\/src\/ts\//.test(p)) this.files.set(p.slice(root.length), readFileSync(p, 'utf8'));
+      else if (/\/(model|test)\/|\/src\/ts\//.test(p.slice(root.length))) this.files.set(p.slice(root.length), readFileSync(p, 'utf8')); // judged RELATIVE to the package: the copy itself may live in latest/test/gen (scratch law)
     }
   }
 }

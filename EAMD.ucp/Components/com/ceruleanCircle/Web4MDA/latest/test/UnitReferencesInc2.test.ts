@@ -308,6 +308,7 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
         JSON.stringify({
           extends: `${root}/tsconfig.json`,
           compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${root}/node_modules/@types`] },
+          exclude: [], // the seed lives in the scratch tmp (…/latest/test/gen/tmp), which the inherited repo tsconfig excludes
           include: [`${dir}/*.ts`],
         }),
       );

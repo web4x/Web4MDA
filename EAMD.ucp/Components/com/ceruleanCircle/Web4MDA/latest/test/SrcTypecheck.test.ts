@@ -45,8 +45,9 @@ class TypeCheck {
   compiled(root: string, dir: string, part: 'src' | 'test' | '' = ''): string[] {
     return this.output
       .split('\n')
-      .filter((l) => l.startsWith(`${root}/${dir}/`) && l.endsWith('.ts') && !l.endsWith('.d.ts') && l.includes(`/latest/${part}`))
+      .filter((l) => l.startsWith(`${root}/${dir}/`) && l.endsWith('.ts') && !l.endsWith('.d.ts'))
       .map((l) => relative(root, l))
+      .filter((l) => l.includes(`/latest/${part}`)) // judged RELATIVE to root: a mirror root may itself live in latest/test/gen (the scratch law)
       .sort();
   }
 }

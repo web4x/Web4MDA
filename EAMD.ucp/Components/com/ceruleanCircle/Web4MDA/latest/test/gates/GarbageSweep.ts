@@ -28,7 +28,7 @@ import { Scratch } from '../Scratch.js';
  * SEED (`--seed`, failability): creates `<OS temp root>/web4mda-x`, sweeps (the web4mda-* count must rise by exactly 1,
  * naming it), removes it, sweeps again (back to the count before). Exit 0 = caught and removed.
  * Run (TMPDIR inside the repo, so tsx itself writes nothing to /tmp):
- *   `TMPDIR=<repo>/.tmp node_modules/.bin/tsx <this file> [--seed]` — exit 0 GREEN (every FOUND 0), 1 RED.
+ *   `TMPDIR=<repo>/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/tmp node --import tsx <this file> [--seed]` — exit 0 GREEN (every FOUND 0), 1 RED.
  */
 export class GarbageSweep {
   private tempRoot = '';

@@ -18,7 +18,7 @@ import { Scratch } from '../Scratch.js';
  * `--here`: the FULL run happens in the repository itself (its porcelain is the one compared), not a clone — a full
  * suite in a clone under latest/test/gen is a CONFOUNDED instrument (measured 2026-10-06, e2318e9: EADDRINUSE flood,
  * tsx's IPC socket path in the clone exceeds the 108-byte sun_path). --here cannot be seeded (a seed edits files).
- * Run: `node_modules/.bin/tsx <this file> [repo root] [--seed | --here]` — exit 0 GREEN, 1 RED.
+ * Run: `node --import tsx <this file> [repo root] [--seed | --here]` — exit 0 GREEN, 1 RED.
  */
 export class NpmTestPorcelainProbe {
   private origin = '';

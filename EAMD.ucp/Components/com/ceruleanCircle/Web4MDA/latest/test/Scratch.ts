@@ -22,8 +22,8 @@ export class Scratch {
 
   /**
    * The TMPDIR of every process of a run, so tools that only know the OS tmpdir (Vite's SSR cache, tsx, node's compile
-   * cache) land inside too. It is the SHORT alias `<repo>/<scratchAlias>` -> `<home>tmp` (a unix socket path is capped
-   * at 108 bytes). An INHERITED TMPDIR that already resolves into a scratch tmp is kept, so a run inside a scratch COPY of
+   * cache) land inside too. It is `<home>tmp` ITSELF — no alias, no symlink (Tron); nothing creates a unix socket there
+   * (TypeScript runs through the tsx loader, never the tsx CLI). An INHERITED TMPDIR that already resolves into a scratch tmp is kept, so a run inside a scratch COPY of
    * the repo reuses the outer short path instead of a deeper one.
    */
   get tmp(): string {
@@ -32,9 +32,7 @@ export class Scratch {
     if (inherited !== undefined && existsSync(inherited) && `${realpathSync(inherited)}/`.includes(`/latest/${catalog.scratchTmp}/`)) return inherited;
     const target = `${this.home}tmp`;
     mkdirSync(target, { recursive: true });
-    const alias = `${process.cwd()}/${catalog.scratchAlias}`;
-    if (!this.isLink(alias)) symlinkSync(target, alias);
-    return alias;
+    return target;
   }
 
   /**

@@ -23,11 +23,12 @@ import { Scratch } from '../Scratch.js';
  *
  * `--here`: the FULL run happens in the repository itself, not a clone (measured 2026-10-06, e2318e9: a full suite in
  * a clone under latest/test/gen floods with EADDRINUSE — tsx's IPC socket <clone>/.tmp/tsx-0/<pid>.pipe exceeds the
- * 108-byte sun_path, so a clone run is a CONFOUNDED instrument). The recorder still refuses every write outside the
+ * 108-byte sun_path, so a clone run is a CONFOUNDED instrument — cause REMOVED: TypeScript now runs through the tsx
+ * LOADER, which opens no socket, and the .tmp alias is gone). The recorder still refuses every write outside the
  * repo, so a --here run leaves nothing outside either. --here cannot be seeded (a seed plants a file).
  * KNOWN BLIND SPOTS (disclosed): writes by non-node binaries (git, sh, esbuild); node children started with an
  * environment that drops NODE_OPTIONS; tsx's disk cache (Child sets TSX_DISABLE_CACHE=1 for the whole run).
- * Run: `node_modules/.bin/tsx <this file> [repo root] [--seed | --here]` — exit 0 GREEN, 1 RED.
+ * Run: `node --import tsx <this file> [repo root] [--seed | --here]` — exit 0 GREEN, 1 RED.
  */
 export class NoEscapeProbe {
   private origin = '';

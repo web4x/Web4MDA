@@ -18,6 +18,10 @@ const PACKAGE = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA';
  * subject's code EXECUTED, not that the test is ABOUT it. The build path, if a real case ever appears: V8 coverage
  * counts beyond an empty-test baseline, one file per process — measured to separate all three false-greens (0) from
  * every real declaration (3–69): AI/Claude session/agents/oopExpert@WODA.prod/reports/H5m-coverage-measure-d9a2ca2c.md.
+ * KNOWN FALSE-GREEN inside this residual (oopTester W4 verdict 2a48a1c7, ACCEPTED by oopPO 2026-10-06): a test that
+ * LOADS the subject, DISCARDS the result, and declares a `const` named after the CLASS reads GREEN — the "use in code"
+ * is matched by NAME, so the name-only const counts as a use. It has the shape of the gate's own GREEN twin; closing it
+ * is the coverage path above, not one more text rule.
  */
 class TestPlacement {
   private seeds: Map<string, string> = new Map();

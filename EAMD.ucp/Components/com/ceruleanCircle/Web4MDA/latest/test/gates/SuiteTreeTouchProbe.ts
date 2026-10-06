@@ -13,7 +13,7 @@ import { Scratch } from '../Scratch.js';
  * It can repeat the suite N times on the same clone and counts RED runs (the flake half of AC2b).
  * GREEN = every run: exit code 0, 0 tracked files touched and 0 failed tests. The EXIT CODE is recorded because a global
  * setup/teardown verdict never reaches the test counts (b37b822: 445 passed, JSON success true, exit 1).
- * Run: `node_modules/.bin/tsx test/gates/SuiteTreeTouchProbe.ts [repo root] [runs=1]` — exit 0 GREEN, 1 RED.
+ * Run: `node --import tsx test/gates/SuiteTreeTouchProbe.ts [repo root] [runs=1]` — exit 0 GREEN, 1 RED.
  */
 export class SuiteTreeTouchProbe {
   private origin = '';

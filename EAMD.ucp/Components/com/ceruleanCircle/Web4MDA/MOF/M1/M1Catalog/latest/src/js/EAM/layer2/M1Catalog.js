@@ -60,21 +60,13 @@ class M1Catalog extends UcpComponent {
     return `${this.scratchFolder}/npm`;
   }
   /**
-   * The SHORT repo-root alias of scratchTmp (`.tmp` -> `…/latest/test/gen/tmp`, oopPO ruling option 1): TMPDIR is set to
-   * the alias because a unix socket path (tsx's IPC pipe in TMPDIR) is capped at 108 bytes and the real path is ~131.
-   * Every byte still lands in the scratch folder; the alias is a symlink, gitignored, and a scratch folder for walkers.
-   */
-  get scratchAlias() {
-    return `.${this.scratchTmp.split("/").pop() ?? "tmp"}`;
-  }
-  /**
-   * Whether a folder IS a scratch folder (`…/latest/test/gen`, or the repo-root alias `.tmp` that links into it) — what a
+   * Whether a folder IS a scratch folder (`…/latest/test/gen`) — what a
    * descending walker asks before it descends, so nothing inside one is ever reached. Only the folder's own END decides:
    * a walk rooted INSIDE a scratch copy (a test's scratch clone of the repo) still sees that copy's tree.
    */
   isScratch(dir) {
     const path = `/${dir.replace(/\\/g, "/").replace(/\/+$/, "")}`;
-    return path.endsWith(`/latest/${this.scratchFolder}`) || path.endsWith(`/${this.scratchAlias}`);
+    return path.endsWith(`/latest/${this.scratchFolder}`);
   }
   /**
    * The language the components are WRITTEN in — their own `src/ts` holds it, so a generated copy would only

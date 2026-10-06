@@ -142,8 +142,8 @@ class Served {
         'console.log(JSON.stringify({ port: server.port, address: server.address, root: await new NodeShell().init().root() }));\n' +
         "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",
     );
-    const command = kind === 'src' ? `${process.cwd()}/node_modules/.bin/tsx` : process.execPath;
-    const child = Child.spawn(command, [script], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] });
+    const args = kind === 'src' ? ['--import', 'tsx', script] : [script]; // TypeScript through the tsx LOADER, never the CLI (H5x)
+    const child = Child.spawn(process.execPath, args, { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] });
     this.child = child;
     const line = await new Promise<string>((resolve, reject) => {
       let out = '';

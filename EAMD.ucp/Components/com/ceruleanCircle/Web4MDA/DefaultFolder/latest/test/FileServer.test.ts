@@ -58,7 +58,7 @@ class ServerProcess {
         'console.log(JSON.stringify({ port: server.port, address: server.address }));\n' +
         "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",
     );
-    const child = Child.spawn(`${process.cwd()}/node_modules/.bin/tsx`, [script], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] });
+    const child = Child.spawn(process.execPath, ['--import', 'tsx', script], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'inherit'] }); // the tsx LOADER, never the CLI: the CLI opens an IPC socket whose path libuv truncates past 108 bytes (H5x)
     this.child = child;
     const line = await new Promise<string>((resolve, reject) => {
       let out = '';

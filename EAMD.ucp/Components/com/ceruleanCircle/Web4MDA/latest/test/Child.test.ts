@@ -20,7 +20,7 @@ class ChildProcessReferences {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
       if (e.isDirectory()) return new M1Catalog().isScratch(path) ? [] : this.walk(path); // H3: the ONE exclusion
-      return `/${path}`.includes('/latest/test/') && /\.(ts|mjs|js)$/.test(e.name) ? [path] : [];
+      return `/${path.slice(this.root.length)}`.includes('/latest/test/') && /\.(ts|mjs|js)$/.test(e.name) ? [path] : []; // RELATIVE to the walk root
     });
   }
 }

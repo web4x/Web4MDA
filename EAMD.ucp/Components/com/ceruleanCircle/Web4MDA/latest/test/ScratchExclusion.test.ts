@@ -80,7 +80,7 @@ describe('H4 (c) — a planted test + Definition under latest/test/gen are neith
           '',
         ].join('\n'),
       );
-      const r = Child.spawnSync(`${process.cwd()}/node_modules/.bin/tsx`, ['h4c-load.mts'], { cwd: copy.root, encoding: 'utf8', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }); // never npx (see list())
+      const r = Child.spawnSync(process.execPath, ['--import', 'tsx', 'h4c-load.mts'], { cwd: copy.root, encoding: 'utf8', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }); // never npx (see list())
       const line = `${r.stdout}`.split('\n').find((l) => l.startsWith('H4C ')) ?? `H4C ${JSON.stringify({ error: `${r.stderr}`.slice(0, 400) })}`;
       const found = JSON.parse(line.slice(4)) as { walked?: string; scratch?: string; real?: string; error?: string };
       expect(found.error).toBeUndefined();

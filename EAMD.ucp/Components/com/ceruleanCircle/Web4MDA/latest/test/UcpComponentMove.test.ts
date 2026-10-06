@@ -50,7 +50,7 @@ class Scratch {
       ].join('\n'),
     );
     try {
-      Child.execFileSync('npx', ['tsx', driver], { cwd: this.root, stdio: 'pipe' });
+      Child.execFileSync(process.execPath, ['--import', 'tsx', driver], { cwd: this.root, stdio: 'pipe' }); // the tsx LOADER, never the CLI: the CLI opens an IPC socket whose path libuv truncates past 108 bytes (H5x)
     } finally {
       rmSync(driver);
     }

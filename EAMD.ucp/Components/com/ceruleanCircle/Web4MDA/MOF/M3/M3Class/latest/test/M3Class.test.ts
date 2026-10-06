@@ -71,7 +71,7 @@ class Factories {
     const walk = (d: string): void => {
       for (const e of readdirSync(d, { withFileTypes: true })) {
         if (e.isDirectory() && !new M1Catalog().isScratch(`${d}/${e.name}`)) walk(`${d}/${e.name}`);
-        else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !`${d}/`.includes('/latest/test/') && !GENERATOR.isGenerated(`${d}/`)) out.push(`${d}/${e.name}`); // AC4b: never a component's test/; never generated output (spec 12 rule 6 a)
+        else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !`${d}/`.slice(this.dir.length).includes('/latest/test/') && !GENERATOR.isGenerated(`${d}/`)) out.push(`${d}/${e.name}`); // AC4b: never a component's test/ BELOW the scan root (a seed root may itself live in latest/test/gen — the scratch law); never generated output (spec 12 rule 6 a)
       }
     };
     walk(this.dir);

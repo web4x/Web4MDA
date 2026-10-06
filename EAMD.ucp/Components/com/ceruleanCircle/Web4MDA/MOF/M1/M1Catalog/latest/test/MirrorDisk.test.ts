@@ -49,7 +49,7 @@ class Scratch {
       ].join('\n'),
     );
     try {
-      return JSON.parse(Child.execFileSync('npx', ['tsx', driver], { cwd: this.root, encoding: 'utf8' }).trim().split('\n').pop() ?? '{}');
+      return JSON.parse(Child.execFileSync(process.execPath, ['--import', 'tsx', driver], { cwd: this.root, encoding: 'utf8' }).trim().split('\n').pop() ?? '{}');
     } finally {
       rmSync(driver, { force: true });
     }
@@ -80,7 +80,7 @@ class Scratch {
       ].join('\n'),
     );
     try {
-      return JSON.parse(Child.execFileSync('npx', ['tsx', driver], { cwd: this.root, encoding: 'utf8' }).trim().split('\n').pop() ?? '{}');
+      return JSON.parse(Child.execFileSync(process.execPath, ['--import', 'tsx', driver], { cwd: this.root, encoding: 'utf8' }).trim().split('\n').pop() ?? '{}');
     } finally {
       rmSync(driver, { force: true });
     }

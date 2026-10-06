@@ -159,7 +159,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   it('is failable: a step removed from the `generate` chain — its artifacts are not produced → RED', () => {
     const scratch = new Scratch().init();
     try {
-      scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', "'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
+      scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', "      'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts',\n", ''); // drop the graph step (its own line since Tron's steps formatting, absorbed into the model) from the class that owns the chain
       const pipeline = new Pipeline().init(scratch.root);
       const printed = pipeline.run();
       expect(printed).not.toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'));

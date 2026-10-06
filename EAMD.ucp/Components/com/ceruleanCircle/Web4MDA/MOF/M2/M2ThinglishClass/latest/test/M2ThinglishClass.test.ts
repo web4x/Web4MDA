@@ -146,6 +146,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
           sourceMap: false,
           typeRoots: [`${process.cwd()}/node_modules/@types`],
         },
+        exclude: [], // the seed lives in the scratch tmp (…/latest/test/gen/tmp), which the inherited repo tsconfig excludes
         include: [`${gen.dir}/thinglish.ts/**/*.ts`],
       }),
     );
@@ -211,6 +212,7 @@ describe('thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects 
       JSON.stringify({
         extends: `${process.cwd()}/tsconfig.json`,
         compilerOptions: { rootDir: dir, noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] },
+        exclude: [], // the seed lives in the scratch tmp (…/latest/test/gen/tmp), which the inherited repo tsconfig excludes
         include: [`${dir}/**/*.ts`],
       }),
     );

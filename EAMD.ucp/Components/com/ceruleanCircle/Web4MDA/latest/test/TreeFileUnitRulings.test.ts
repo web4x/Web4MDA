@@ -177,6 +177,7 @@ describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc s
         JSON.stringify({
           extends: `${root}/tsconfig.json`,
           compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${root}/node_modules/@types`] },
+          exclude: [], // the seed lives in the scratch tmp (…/latest/test/gen/tmp), which the inherited repo tsconfig excludes
           include: [`${dir}/*.ts`],
         }),
       );

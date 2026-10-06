@@ -30,7 +30,7 @@ class Tsc {
   init(): this {
     this.dir = new Scratch().temp('web4mda-boilerplate-');
     writeFileSync(`${this.dir}/package.json`, '{ "type": "module" }');
-    writeFileSync(`${this.dir}/tsconfig.json`, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] }, include: [`${this.dir}/*.ts`] }));
+    writeFileSync(`${this.dir}/tsconfig.json`, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] }, exclude: [], include: [`${this.dir}/*.ts`] })); // own exclude: the seed lives in the scratch tmp, which the repo tsconfig excludes
     return this;
   }
   check(name: string, source: string): string {

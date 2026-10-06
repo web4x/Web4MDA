@@ -8,4 +8,3 @@ coverage/
 .env.*
 # the ONE scratch root of the product (plan 2026-10-06 H2/H3; M1Catalog.scratchFolder): disposable, never committed
 **/latest/test/gen/
-/.tmp
