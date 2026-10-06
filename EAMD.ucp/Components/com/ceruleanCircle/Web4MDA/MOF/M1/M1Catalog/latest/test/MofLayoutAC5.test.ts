@@ -1,14 +1,15 @@
-import { Child } from './Child.js';
+// test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
+import { Child } from '../../../../../latest/test/Child.js';
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { M1Class } from '../../MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { M1Class } from '../../../M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+import { Source } from '../../../../../latest/test/Source.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * AC5 (spec/mof-self.md:42 + rules 5/6) — MOF in the layout, gated by an oracle INDEPENDENT of the producer
@@ -439,8 +440,10 @@ class PlacementRun {
         const lay = new M1Layout().init().layOutHome(catalog, genRoot);
         for (const f of lay.folders()) {
           const v = (f.children ?? []).find((c) => c.constructor.name === 'Version');
-          if (f.constructor.name === f.name && v !== undefined && String(f.path).includes('/MOF/'))
-            placed.push({ name: f.name, rel: String(f.path).slice(String(f.path).indexOf('/MOF/') + 1), dotted: v.namespace });
+          // relative to the run's OWN gen root first: the root may itself lie under a MOF component (this test lives in M1Catalog)
+          const local = genRoot !== '' && String(f.path).startsWith(genRoot) ? String(f.path).slice(genRoot.length) : String(f.path);
+          if (f.constructor.name === f.name && v !== undefined && local.includes('/MOF/'))
+            placed.push({ name: f.name, rel: local.slice(local.indexOf('/MOF/') + 1), dotted: v.namespace });
         }
       } catch (e) { error = String(e && e.message).split('\\n')[0]; }
       await drain();
