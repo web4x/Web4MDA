@@ -32,7 +32,7 @@ export class TestFolder {
       'latest/test/Generated.ts': 'e9959252c27caf497f77ef4ae856b112ecc99db4312ba892ec826b16e4041c30',
       'latest/test/LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
       'latest/test/PureLayout.ts': '1a6b9ef77eea72a87f13432e9c826b15ee0764c3b149d1e9c236b895220a554a',
-      'latest/test/Scratch.ts': '589043b161e2e6cd17631ea8f95824e070ce6f26e6fae20508a9b1846aa698cc',
+      'latest/test/Scratch.ts': 'd15cccbffebcfac3d321a2ac731d530f9c7829c41ac91c664f395fb1d31b202b',
       'latest/test/Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
       'latest/test/SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
       'latest/test/TestFolder.ts': 'a43746f8dab1bde727d5398e51a5119443bf5fb6f2a8d0d3eef61588508ef23c',

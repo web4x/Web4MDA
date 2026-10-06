@@ -32,11 +32,34 @@ export class Scratch {
    */
   at(testUrl: string): this {
     const path = fileURLToPath(testUrl);
+    const caller = this.caller();
+    if (caller !== path && caller !== this.ownTest) {
+      throw new Error(`Scratch.at: ${caller} passed ${path} — a module addresses ONLY its own component, with its own import.meta.url (through ANY receiver: new, stored, aliased or passed)`);
+    }
     const i = path.lastIndexOf('/latest/test/');
     if (i < 0) throw new Error(`Scratch.at: ${path} is not inside a component's latest/test/ — scratch belongs to the test's own component`);
     this.gen = `${path.slice(0, i)}/latest/${new M1Catalog().scratchFolder}/`;
     this.owner = basename(path).replace(/\.ts$/, '');
     return this;
+  }
+
+  /**
+   * The MODULE that called at() — the first stack frame outside this file (b2, mechanism not syntax: oopPO F2 on verdict
+   * f3643a55 — a gate over the spelling `new X().at(url)` was green by omission for a stored or passed receiver).
+   */
+  private caller(): string {
+    const self = fileURLToPath(import.meta.url);
+    for (const line of (new Error().stack ?? '').split('\n').slice(1)) {
+      const frame = /\(?((?:file:\/\/)?\/[^():]+):\d+:\d+\)?\s*$/.exec(line.trim());
+      const file = frame?.[1] === undefined ? '' : frame[1].startsWith('file://') ? fileURLToPath(frame[1]) : frame[1];
+      if (file !== '' && file !== self) return file;
+    }
+    return '';
+  }
+
+  /** The ONE structural exception, by path: Scratch's own test, which addresses other components to prove at() derives theirs. */
+  private get ownTest(): string {
+    return fileURLToPath(new URL('./BootstrapScratch.test.ts', import.meta.url));
   }
 
   /** The component scratch root `<Component>/latest/<scratchFolder>/` (Web4MDA's when not addressed), created on demand. */

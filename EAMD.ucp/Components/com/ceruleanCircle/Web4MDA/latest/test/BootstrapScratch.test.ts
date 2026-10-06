@@ -215,43 +215,46 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
 });
 
 /**
- * b2 (oopTester H5n verdict fc215f98): `Scratch.at(url)` TRUSTS its caller's URL — a test passing another file's URL would
- * write into a FOREIGN component's gen. Static gate: every `new <Scratch alias>().at(…)` in the repository passes exactly
- * `import.meta.url`. Aliases are DERIVED from each file's own import of Scratch (`import { Scratch as X }`). STRUCTURAL
- * EXCEPTION, by path: this file — Scratch's own test, which must address other components to prove at() derives theirs.
+ * b2 — a MECHANISM, not a spelling (oopPO F2 on verdict f3643a55; supersedes the static `new X().at(…)` scan of
+ * 54642787, which was GREEN BY OMISSION for a stored, aliased or passed receiver). `Scratch.at(url)` resolves its CALLER's
+ * module from the call stack and refuses any URL that is not that module's own — so a foreign URL fails through ANY
+ * receiver, and every call the suite executes is checked. Seeds are REAL modules written into this test's own fixture;
+ * each is the calling module of its own at(…). The one structural exception (this file, by PATH) cannot mask a seed.
  */
-class ScratchAtScan {
-  static readonly OWN_TEST = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapScratch.test.ts';
-  constructor() {}
+describe('b2 — Scratch.at() accepts ONLY the calling module\'s own import.meta.url (runtime mechanism, oopPO F2)', () => {
+  const scratchUrl = new URL('./Scratch.ts', import.meta.url).href;
+  const foreign = new URL('../../MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts', import.meta.url).href;
+  const seeds = (name: string): string => new Scratch().at(import.meta.url).fixture(name);
+  const load = async (dir: string, file: string, text: string): Promise<() => unknown> => {
+    writeFileSync(`${dir}/${file}`, text);
+    const module = await import(/* @vite-ignore */ pathToFileURL(`${dir}/${file}`).href);
+    return module.run;
+  };
 
-  /** The foreign at(…) calls of one file (`path: argument`). */
-  foreign(path: string, text: string): string[] {
-    if (path === ScratchAtScan.OWN_TEST) return [];
-    const aliases = [...text.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'[^']*\/Scratch\.js';/gm)].flatMap((m) =>
-      (m[1] ?? '').split(',').map((n) => n.trim()).filter((n) => /^Scratch\b/.test(n)).map((n) => n.split(' as ').pop()?.trim() ?? 'Scratch'),
-    );
-    return aliases.flatMap((a) => [...text.matchAll(new RegExp(`new\\s+${a}\\(\\)\\s*\\.at\\(([^)]*\\)?)\\)`, 'g'))].map((m) => (m[1] ?? '').trim()).filter((arg) => arg !== 'import.meta.url').map((arg) => `${path}: ${arg}`));
-  }
-}
-
-describe('b2 — Scratch.at() receives ONLY the caller\'s own import.meta.url (static gate, oopTester verdict fc215f98)', () => {
-  const scan = new ScratchAtScan();
-
-  it('every Scratch.at(…) in the repository passes import.meta.url — the one exception is Scratch\'s own test, by path', () => {
-    const files = new Scratch().list('EAMD.ucp/Components').filter((f) => f.endsWith('.ts')).map((f) => `EAMD.ucp/Components/${f}`).filter((f) => statSync(f).isFile()); // thinglish.ts/ is a FOLDER
-    expect(files.length).toBeGreaterThan(200); // the walk SAW the tree
-    const callers = files.filter((f) => /\.at\(import\.meta\.url\)/.test(readFileSync(f, 'utf8')));
-    expect(callers.length).toBeGreaterThan(40); // non-vacuous: the sanctioned form is everywhere
-    expect(files.flatMap((f) => scan.foreign(f, readFileSync(f, 'utf8')))).toEqual([]);
+  it('GREEN: the calling module\'s OWN import.meta.url passes through a new, a stored, an aliased and a passed receiver', async () => {
+    const dir = seeds('b2-own');
+    const bodies: Record<string, string> = {
+      'OwnNew.ts': `import { Scratch } from '${scratchUrl}';\nexport const run = () => new Scratch().at(import.meta.url);\n`,
+      'OwnStored.ts': `import { Scratch } from '${scratchUrl}';\nconst s = new Scratch();\nexport const run = () => s.at(import.meta.url);\n`,
+      'OwnAlias.ts': `import { Scratch as Root } from '${scratchUrl}';\nexport const run = () => new Root().at(import.meta.url);\n`,
+      'OwnPassed.ts': `import { Scratch } from '${scratchUrl}';\nconst use = (x: Scratch) => x.at(import.meta.url);\nexport const run = () => use(new Scratch());\n`,
+    };
+    for (const [file, text] of Object.entries(bodies)) expect(await load(dir, file, text), file).not.toThrow();
   });
 
-  it('failable: a FOREIGN URL — another file\'s, under the plain name or an alias — is RED; import.meta.url is GREEN', () => {
-    const at = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/test/Seed.test.ts';
-    const plain = "import { Scratch } from '../../../latest/test/Scratch.js';\nconst d = new Scratch().at(new URL('../../M1Catalog/x.ts', import.meta.url).href).fixture('x');\n";
-    const alias = "import { Scratch as Root } from '../../../latest/test/Scratch.js';\nconst d = new Root().at(pathToFileURL('/elsewhere/latest/test/X.test.ts').href).fixture('x');\n";
-    expect(scan.foreign(at, plain)).toHaveLength(1); // seed -> RED
-    expect(scan.foreign(at, alias)).toHaveLength(1); // the alias is derived, not a denylist
-    expect(scan.foreign(at, plain.replace(/new URL\([^)]*\)\.href/, 'import.meta.url'))).toEqual([]); // reverted -> GREEN
-    expect(scan.foreign(ScratchAtScan.OWN_TEST, plain)).toEqual([]); // the structural exception, by path only
+  it('failable: a FOREIGN URL is RED through EVERY receiver shape — the stored instance the static scan missed included (seed -> RED)', async () => {
+    const dir = seeds('b2-foreign');
+    const bodies: Record<string, string> = {
+      'ForeignNew.ts': `import { Scratch } from '${scratchUrl}';\nexport const run = () => new Scratch().at('${foreign}');\n`,
+      'ForeignStored.ts': `import { Scratch } from '${scratchUrl}';\nconst s = new Scratch();\nexport const run = () => s.at('${foreign}');\n`,
+      'ForeignAlias.ts': `import { Scratch as Root } from '${scratchUrl}';\nexport const run = () => new Root().at('${foreign}');\n`,
+      'ForeignPassed.ts': `import { Scratch } from '${scratchUrl}';\nconst use = (x: Scratch, u: string) => x.at(u);\nexport const run = () => use(new Scratch(), '${foreign}');\n`,
+      'BootstrapScratch.test.ts': `import { Scratch } from '${scratchUrl}';\nconst s = new Scratch();\nexport const run = () => s.at('${foreign}');\n`, // same NAME as the exception, other path
+    };
+    for (const [file, text] of Object.entries(bodies)) expect(await load(dir, file, text), file).toThrow(/addresses ONLY its own component/);
+  });
+
+  it('the structural exception is EXACTLY this file, by path: Scratch\'s own test may address another component (to prove derivation)', () => {
+    expect(() => new Scratch().at(foreign)).not.toThrow(); // addressing only — nothing is written into the other component
   });
 });
