@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
+import { SlowReport } from './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/SlowReport.js';
 
 /**
  * The CONTENTION-SENSITIVE test files — DERIVED, never a hand list: each one declares itself with a line
@@ -36,6 +37,9 @@ export default defineConfig({
     // (M1GraphNoSourceRead "differential"), x 1.5 = 8189 -> 8500. Explicit budgets ONLY for named heavy tests above it.
     // Every run is still the timing run: a test over the default WITHOUT a budget fails, named. Proven by test/TestBudget.test.ts.
     testTimeout: 8500,
+    // REPORTING arm (oopPO item 3): every test over HALF the default is a printed FINDING (SlowReport), never a silent bump.
+    slowTestThreshold: 8500 / 2,
+    reporters: ['default', new SlowReport().init()],
     // include lives PER PROJECT: with extends:true a root include would be MERGED into each project's (every file twice)
     projects: [
       // group 0 runs to completion BEFORE group 1 starts (vitest sequence.groupOrder): the solo files never share the CPU with the pool
