@@ -1,6 +1,5 @@
 import { Child } from './Child.js';
-import { mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
@@ -9,6 +8,7 @@ import { TaggedComponent } from '../../Ior/latest/src/ts/EAM/layer2/TaggedCompon
 import { TaggedProfile } from '../../Ior/latest/src/ts/EAM/layer2/TaggedProfile.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { RepositoryId } from '../../Ior/RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
+import { Scratch as ScratchRoot } from './Scratch.js'; // aliased: this file declares its own local Scratch
 
 const MOVED = 'RepositoryId';
 const DEFINITION = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/RepositoryIdDefinition.ts'; // post-I5: X sits IN Ior
@@ -23,7 +23,7 @@ class Scratch {
   private root = '';
   constructor() {}
   init(): this {
-    this.root = mkdtempSync(`${tmpdir()}/web4mda-move-`);
+    this.root = new ScratchRoot().temp('web4mda-move-');
     Child.execFileSync('git', ['clone', '-q', '--no-hardlinks', process.cwd(), this.root]);
     symlinkSync(`${process.cwd()}/node_modules`, `${this.root}/node_modules`);
     writeFileSync(`${this.root}/.git/info/exclude`, 'node_modules\n'); // the shared install is not part of the tree under test

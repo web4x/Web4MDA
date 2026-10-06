@@ -1,6 +1,5 @@
 import { Child } from './Child.js';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
@@ -9,6 +8,7 @@ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Class } from '../../MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * AC5 (spec/mof-self.md:42 + rules 5/6) — MOF in the layout, gated by an oracle INDEPENDENT of the producer
@@ -160,6 +160,7 @@ class LayoutOnDisk {
     for (const e of readdirSync(`${root}/${rel}`, { withFileTypes: true })) {
       if (!e.isDirectory()) continue;
       const r = rel === '' ? e.name : `${rel}/${e.name}`;
+      if (new M1Catalog().isScratch(`${root}/${r}`)) continue; // H3: the ONE exclusion
       out.push(r, ...this.dirs(root, r));
     }
     return out;
@@ -169,7 +170,7 @@ class LayoutOnDisk {
     const out: string[] = [];
     for (const e of readdirSync(root, { withFileTypes: true })) {
       const p = `${root}/${e.name}`;
-      if (e.isDirectory()) out.push(...this.files(p));
+      if (e.isDirectory() && !new M1Catalog().isScratch(p)) out.push(...this.files(p));
       else out.push(p);
     }
     return out;
@@ -265,7 +266,7 @@ class RuntimeLineage {
     const out: string[] = [];
     for (const e of readdirSync(root, { withFileTypes: true })) {
       const p = `${root}/${e.name}`;
-      if (e.isDirectory()) out.push(...this.walk(p));
+      if (e.isDirectory() && !new M1Catalog().isScratch(p)) out.push(...this.walk(p));
       else out.push(p);
     }
     return out;
@@ -500,9 +501,9 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'derived HOME emptied (ruling 4)': [(p) => rmSync(`${p}/MOF/M3/latest/src`, { recursive: true, force: true }), /^A: home MOF\/M3 \(ruling 4\) has no latest\/src/],
     };
     for (const [label, [seed, guard]] of Object.entries(seeds)) {
-      const dir = mkdtempSync(`${tmpdir()}/ac5-seed-`);
+      const dir = new Scratch().temp('ac5-seed-');
       try {
-        cpSync('EAMD.ucp/Components', `${dir}/EAMD.ucp/Components`, { recursive: true });
+        new Scratch().copy('EAMD.ucp/Components', `${dir}/EAMD.ucp/Components`);
         seed(`${dir}/${PKG}`, `${dir}/EAMD.ucp/Components`);
         const v = new LayoutOnDisk().init(`${dir}/EAMD.ucp/Components`).violations(expected);
         expect(v.length, label).toBeGreaterThan(0);
@@ -570,7 +571,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       'fs.readFileSync URL': "fs.readFileSync(new URL('file://' + root + '/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts'), 'utf8')",
       'fs.statSync ../': "fs.statSync(root + '/EAMD.ucp/Components/../Components/com/ceruleanCircle/Web4MDA/MOF')",
       // S-b (oopTester, L3): a MODULE that reads source AS DATA at its top level — its read runs under module evaluation
-      'module top-level read': "{ const f = (await import('node:os')).tmpdir() + '/web4mda-sb-' + process.pid + '.mjs'; fs.writeFileSync(f, 'import fs from ' + JSON.stringify('node:fs') + '; fs.readFileSync(' + JSON.stringify(root + '/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts') + ');'); await import('file://' + f); }",
+      'module top-level read': "{ const f = " + JSON.stringify(new Scratch().tmp) + " + '/web4mda-sb-' + process.pid + '.mjs'; fs.writeFileSync(f, 'import fs from ' + JSON.stringify('node:fs') + '; fs.readFileSync(' + JSON.stringify(root + '/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts') + ');'); await import('file://' + f); }",
     };
     const labels = Object.keys(seeds);
     const r = new PlacementRun().init().run({ seeds: [...Object.values(seeds), 'void (6 * 7)'] });
@@ -632,7 +633,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   }, ONE_CHILD_MS);
 
   it('G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement', () => {
-    const away = mkdtempSync(`${tmpdir()}/ac5-away-`);
+    const away = new Scratch().temp('ac5-away-');
     try {
       const home = new PlacementRun().init().run();
       const moved = new PlacementRun().init().run({ cwd: away, genRoot: `${away}/gen` });

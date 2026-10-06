@@ -44,7 +44,7 @@ class Walk {
     return this;
   }
   files(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.files(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
   }
 }
 

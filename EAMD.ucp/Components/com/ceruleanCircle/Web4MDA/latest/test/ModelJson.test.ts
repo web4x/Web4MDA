@@ -1,7 +1,6 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { FileModel } from '../src/ts/EAM/layer3/FileModel.js';
@@ -11,13 +10,14 @@ import { Model } from '../src/ts/EAM/layer3/Model.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 import { Web4MDAModel } from '../src/ts/EAM/layer3/Web4MDAModel.js';
 import { Generated } from './Generated.js';
+import { Scratch } from './Scratch.js';
 
 /** Runs the repository's strict tsc over one seeded file; answers the compiler's verdict, never a runtime shim. */
 class Tsc {
   private dir = '';
   constructor() {}
   init(): this {
-    this.dir = mkdtempSync(`${tmpdir()}/web4mda-modeljson-`);
+    this.dir = new Scratch().temp('web4mda-modeljson-');
     writeFileSync(`${this.dir}/package.json`, '{ "type": "module" }');
     writeFileSync(
       `${this.dir}/tsconfig.json`,

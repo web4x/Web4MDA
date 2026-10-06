@@ -1,7 +1,8 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Child } from './Child.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec 12 inc 6 honesty gate (oopPO, from oopTester 9224c955): NO text outside spec/ may place output in the retired
@@ -21,6 +22,8 @@ const G = ['g', 'en', '/'].join('');
  */
 const EXPECTED_SKIPPED: string[] = [];
 const TOKEN = new RegExp(`(^|[^A-Za-z0-9_])${G}`);
+/** The ONE scratch folder (plan 2026-10-06 H2, M1Catalog.scratchFolder) is NOT the retired tree: its mentions are removed before the token test. */
+const SCRATCH = `/latest/${new M1Catalog().scratchFolder}`;
 
 class GenClaims {
   private root = '.';
@@ -52,7 +55,7 @@ class GenClaims {
       .flatMap((p) =>
         readFileSync(`${this.root}/${p}`, 'utf8')
           .split('\n')
-          .filter((l) => TOKEN.test(l))
+          .filter((l) => TOKEN.test(l.split(SCRATCH).join('')))
           .map((l) => `${p} :: ${l.trim()}`),
       )
       .sort();
@@ -64,7 +67,7 @@ class ScratchRepo {
   private root = '';
   constructor() {}
   init(): this {
-    this.root = mkdtempSync(`${tmpdir()}/web4mda-genclaims-`);
+    this.root = new Scratch().temp('web4mda-genclaims-');
     Child.execFileSync('git', ['-C', this.root, 'init', '-q']);
     return this;
   }

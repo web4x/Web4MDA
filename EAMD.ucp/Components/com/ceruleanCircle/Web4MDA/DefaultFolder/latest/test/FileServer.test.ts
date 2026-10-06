@@ -1,9 +1,9 @@
+import { dirname, relative } from 'node:path';
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from '../../../latest/test/Child.js';
 import type { ChildProcess } from '../../../latest/test/Child.js';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync, readdirSync } from 'node:fs';
 import { request } from 'node:http';
-import { tmpdir } from 'node:os';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BrowserFile } from '../../../DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.js';
 import { BrowserFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
@@ -12,6 +12,7 @@ import { NodeJSFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/No
 import { NodeShell } from '../../../latest/src/ts/EAM/layer2/NodeShell.js';
 import { Process } from '../../../latest/src/ts/EAM/layer3/Process.js';
 import { RadicalOopGate } from '../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /** One raw HTTP exchange — raw so a test can send what a browser page or a rebinding attacker would (Host, Origin, type). */
 class RawExchange {
@@ -84,7 +85,10 @@ class ServerProcess {
 
 describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3)', () => {
   const server = new ServerProcess();
-  const outside = mkdtempSync(`${tmpdir()}/web4mda-outside-`); // a real directory OUTSIDE the jail
+  // oopPO RULING (H2 option 1): OUTSIDE the jail (= this repo) is the repo's PARENT, derived in beforeAll, used READ-ONLY —
+  // every link lives in the ONE scratch root, nothing is created in the parent, and its listing is proven unchanged.
+  let outside = '';
+  const fresh = (tag: string): string => `web4mda-fs-${tag}-${crypto.randomUUID()}.txt`; // names that cannot pre-exist
   let root = '';
   let scratchName = '';
   let scratch = '';
@@ -92,9 +96,9 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
 
   beforeAll(async () => {
     root = await new NodeShell().init().root();
-    scratchName = `.web4mda-fileserver-${crypto.randomUUID()}`;
-    scratch = `${root}/${scratchName}`;
-    mkdirSync(scratch);
+    outside = dirname(root);
+    scratch = realpathSync(new Scratch().temp('web4mda-fileserver-')); // REAL path: the jail-relative path carries no symlink
+    scratchName = relative(root, scratch);
     await server.init(scratch);
     raw = new RawExchange().init(server.port);
   }, 30000);
@@ -102,7 +106,6 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
   afterAll(async () => {
     expect(await server.drop()).toBe(true);
     rmSync(scratch, { recursive: true, force: true });
-    rmSync(outside, { recursive: true, force: true });
   });
 
   it('every new class has the radical-OOP shape; BrowserFile/BrowserFolder are Processes (the layer-4 marker)', () => {
@@ -150,27 +153,33 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
   });
 
   it("AC3 escapes: '..', an absolute path and a symlink leaving the root are each REFUSED — and nothing lands outside", async () => {
+    const before = readdirSync(outside).sort(); // the no-write claim is MEASURED: the parent's listing, before…
     symlinkSync(outside, `${scratch}/link`);
-    const attempts = [`${scratchName}/../../escape-dotdot.txt`, `${outside}/escape-absolute.txt`, `${scratchName}/link/escape-symlink.txt`];
+    const attempts = [`${scratchName}/${'../'.repeat(scratchName.split('/').length + 1)}${fresh('dotdot')}`, `${outside}/${fresh('absolute')}`, `${scratchName}/link/${fresh('symlink')}`];
     for (const path of attempts) {
       const r = await raw.post(JSON.stringify({ operation: 'file.write', path, content: 'pwned' }), raw.good);
       expect(r.status, path).toBe(403);
       expect(JSON.parse(r.body).error, path).toMatch(/FileServer refused/);
     }
-    expect(existsSync(`${outside}/escape-absolute.txt`)).toBe(false);
-    expect(existsSync(`${outside}/escape-symlink.txt`)).toBe(false);
-    expect(existsSync(`${root}/../escape-dotdot.txt`)).toBe(false);
-    writeFileSync(`${outside}/secret.txt`, 'secret');
-    const read = await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/link/secret.txt` }), raw.good);
+    const read = await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/link/${fresh('read')}` }), raw.good);
     expect(read.status).toBe(403); // a READ through the link is refused too
-    expect(read.body).not.toContain('secret"');
-    symlinkSync(`${outside}/secret.txt`, `${scratch}/filelink.txt`); // a FILE-level link: only the final unit's confine catches it
+    symlinkSync(outside, `${scratch}/filelink.txt`); // a FILE-level link to an EXISTING outside entry: only the final unit's confine catches it
     const viaFile = await raw.post(JSON.stringify({ operation: 'file.write', path: `${scratchName}/filelink.txt`, content: 'pwned' }), raw.good);
     expect(viaFile.status).toBe(403);
-    expect(readFileSync(`${outside}/secret.txt`, 'utf8')).toBe('secret'); // the target outside is UNCHANGED
     const readViaFile = await raw.post(JSON.stringify({ operation: 'file.read', path: `${scratchName}/filelink.txt` }), raw.good);
     expect(readViaFile.status).toBe(403);
-    expect(readViaFile.body).not.toContain('secret"');
+    expect(readdirSync(outside).sort(), '…and after: NOTHING appeared or vanished outside the jail').toEqual(before);
+  });
+
+  it('the link guard is FAILABLE, read-only (oopPO ruling condition d): with confine() seeded away the escape is no longer refused BY ITS NAMED reason; restored, it is', async () => {
+    const before = readdirSync(outside).sort();
+    if (!existsSync(`${scratch}/link`)) symlinkSync(outside, `${scratch}/link`);
+    const request = { operation: 'file.read', path: `${scratchName}/link/${fresh('seed')}` }; // a READ of a name that cannot exist: nothing is ever written
+    await expect(new FileServer().init().execute(request)).rejects.toThrow(/leaves the root through a link/); // GREEN: the named guard refuses
+    const broken = new FileServer().init();
+    Reflect.set(broken, 'confine', async () => {}); // the seed: the link guard removed
+    await expect(broken.execute(request)).rejects.not.toThrow(/leaves the root through a link/); // RED for the arm: the named reason is gone
+    expect(readdirSync(outside).sort()).toEqual(before);
   });
 
   it('AC3 hardening: text/plain, form-urlencoded, multipart, Origin null, a foreign Origin, a foreign Host and the localhost name are each REFUSED and leave the file UNCHANGED', async () => {

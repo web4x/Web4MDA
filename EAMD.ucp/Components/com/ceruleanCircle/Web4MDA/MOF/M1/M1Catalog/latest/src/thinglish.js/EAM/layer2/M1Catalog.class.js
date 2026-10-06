@@ -39,6 +39,36 @@ class M1Catalog extends UcpComponent {
     return unattached;
   }
   /**
+   * The ONE scratch folder of the product, relative to a component's `latest` (plan 2026-10-06 H2/H3, oopPO ruling A):
+   * every test/gate scratch lives in `…/Web4MDA/latest/test/gen/` — never the OS tmpdir — and EVERY walker skips a
+   * `latest/<scratchFolder>` (this catalog's held-file walk, vitest discovery, the layout/tree/doc gates). Owned HERE,
+   * by the walker that must obey it; the test-support Scratch derives its root from it (test -> product, never back).
+   */
+  get scratchFolder() {
+    return "test/gen";
+  }
+  /** The OS tmpdir of every process of a run (TMPDIR), inside the scratch folder: `…/latest/test/gen/tmp`. */
+  get scratchTmp() {
+    return `${this.scratchFolder}/tmp`;
+  }
+  /**
+   * The SHORT repo-root alias of scratchTmp (`.tmp` -> `…/latest/test/gen/tmp`, oopPO ruling option 1): TMPDIR is set to
+   * the alias because a unix socket path (tsx's IPC pipe in TMPDIR) is capped at 108 bytes and the real path is ~131.
+   * Every byte still lands in the scratch folder; the alias is a symlink, gitignored, and a scratch folder for walkers.
+   */
+  get scratchAlias() {
+    return `.${this.scratchTmp.split("/").pop() ?? "tmp"}`;
+  }
+  /**
+   * Whether a folder IS a scratch folder (`…/latest/test/gen`, or the repo-root alias `.tmp` that links into it) — what a
+   * descending walker asks before it descends, so nothing inside one is ever reached. Only the folder's own END decides:
+   * a walk rooted INSIDE a scratch copy (a test's scratch clone of the repo) still sees that copy's tree.
+   */
+  isScratch(dir) {
+    const path = `/${dir.replace(/\\/g, "/").replace(/\/+$/, "")}`;
+    return path.endsWith(`/latest/${this.scratchFolder}`) || path.endsWith(`/${this.scratchAlias}`);
+  }
+  /**
    * The language the components are WRITTEN in — their own `src/ts` holds it, so a generated copy would only
    * mirror them (spec 12 AC6, rule 6: nothing mirrors whatever the component folders hold). generate()
    * never writes it; the reproduce gate proves catalog -> TypeScript == the components' src.
@@ -154,7 +184,7 @@ class M1Catalog extends UcpComponent {
     for (const e of await this.folderAt(dir).list()) {
       const p = path.join(dir, e.name);
       if (e instanceof DefaultFolder) {
-        if (e.name === "node_modules" || path.basename(dir) === "src" && e.name !== "ts") continue;
+        if (e.name === "node_modules" || this.isScratch(p) || path.basename(dir) === "src" && e.name !== "ts") continue;
         out.push(...await this.heldFiles(path, p));
       } else if (e.name.endsWith(".ts") && (path.basename(dir) === "model" ? e.name.endsWith("Definition.ts") : /\/src\/ts\/|\/test(\/|$)/.test(p))) out.push(p);
     }

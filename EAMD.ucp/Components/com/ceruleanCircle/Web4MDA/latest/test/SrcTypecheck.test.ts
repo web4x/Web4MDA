@@ -1,10 +1,10 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Scratch } from './Scratch.js';
 
 /** What the pipeline GENERATES — never counted as a hand-written source. */
 const GENERATOR = new M1Catalog().init();
@@ -58,7 +58,8 @@ class SourceFiles {
   constructor() {}
 
   init(dir: string, part: 'src' | 'test' | '' = ''): this {
-    this.files = (readdirSync(dir, { recursive: true }) as string[])
+    this.files = new Scratch()
+      .list(dir) // H3: never descends into a scratch folder
       .filter((f) => f.endsWith('.ts') && `/${f}`.includes(`/latest/${part}`)) // AC4b: src and test live side by side in each <Component>/latest/
       .filter((f) => !GENERATOR.isGenerated(`/${f}/`)) // spec 12 rule 6 (a): generated thinglish.ts is output — tsconfig excludes it (type-checked by M2ThinglishClass's own gate); the trailing / also drops the DIRECTORY named thinglish.ts (readdirSync recursive lists it and it ends in .ts)
       .map((f) => `${dir}/${f}`)
@@ -104,7 +105,7 @@ class Mirror {
 
   init(root: string): this {
     this.root = root;
-    for (const d of ['EAMD.ucp/Components']) cpSync(d, `${root}/${d}`, { recursive: true }); // AC4b: the tests live inside EAMD.ucp/Components/
+    for (const d of ['EAMD.ucp/Components']) new Scratch().copy(d, `${root}/${d}`); // AC4b: the tests live inside EAMD.ucp/Components/
     cpSync('vitest.config.ts', `${root}/vitest.config.ts`);
     writeFileSync(`${root}/package.json`, '{ "type": "module" }');
     symlinkSync(`${process.cwd()}/node_modules`, `${root}/node_modules`);
@@ -126,7 +127,7 @@ class Mirror {
 }
 
 describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/)', () => {
-  const scratch = mkdtempSync(`${tmpdir()}/w4mda-tsc-`);
+  const scratch = new Scratch().temp('w4mda-tsc-');
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
   it('the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous)', () => {

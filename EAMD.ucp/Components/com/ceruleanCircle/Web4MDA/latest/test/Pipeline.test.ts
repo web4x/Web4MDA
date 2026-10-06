@@ -2,7 +2,6 @@
 import { Child } from './Child.js';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 import { Scratch } from './Scratch.js';
 import { describe, expect, it } from 'vitest';
 import { PlantUmlServer } from '../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
@@ -50,7 +49,7 @@ class Pipeline {
     const out: string[] = [];
     const walk = (dir: string): void => {
       for (const e of readdirSync(`${this.root}/${dir}`, { withFileTypes: true })) {
-        if (e.isDirectory()) walk(`${dir}/${e.name}`);
+        if (e.isDirectory() && !new M1Catalog().isScratch(`${dir}/${e.name}`)) walk(`${dir}/${e.name}`);
         else out.push(`${dir}/${e.name}`);
       }
     };
@@ -94,6 +93,11 @@ describe('ROOT GATE — the committed generated files (every language, in its co
     const clean = SURFACE.status();
     expect(clean, 'the working generated files must BE the committed ones for the comparison below to mean "committed"').toBe('');
     const scratch = new Scratch().init();
+    // H3: the committed side of the comparison WITHOUT the scratch folder — the live tree holds test/gen, and during a run
+    // that holds tsx's IPC sockets, which git diff cannot read (fatal 128, measured). A pristine copy is the committed state:
+    // the working generated files were just proven to BE the committed ones (SURFACE.status above).
+    const pristine = new Scratch().temp('pipeline-pristine-');
+    new Scratch().copy('EAMD.ucp/Components', `${pristine}/EAMD.ucp/Components`);
     try {
       const stamps = new InodeStamps().init(scratch.root, committed);
       const printed = new Pipeline().init(scratch.root).run();
@@ -105,12 +109,13 @@ describe('ROOT GATE — the committed generated files (every language, in its co
       expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
       expect(Child.spawnSync('test', ['-e', `${scratch.root}/gen`]).status, 'gen/ is retired: the real pipeline creates no gen/ (spec 12 inc 6 C4)').not.toBe(0);
       for (const dir of ['EAMD.ucp/Components']) { // every language is generated there; its held sources are copied, so any drift is generated drift
-        const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', dir, `${scratch.root}/${dir}`], { encoding: 'utf8' });
+        const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', `${pristine}/${dir}`, `${scratch.root}/${dir}`], { encoding: 'utf8' });
         expect(drift.stdout, `the real pipeline produced a ${dir}/ that differs from the committed one — commit the regenerate, or the model and the generated files drifted`).toBe('');
         expect(drift.status, dir).toBe(0);
       }
       expect(printed.length).toBeGreaterThan(200);
     } finally {
+      rmSync(pristine, { recursive: true, force: true });
       scratch.drop();
     }
   }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s

@@ -1,12 +1,12 @@
 import { Child } from './Child.js';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TrackedTree } from './TrackedTree.js';
+import { Scratch } from './Scratch.js';
 
 describe('TrackedTree — the AC2b (b) probe: a rewrite of a tracked file is SEEN even when git status is clean', () => {
   it('is failable: a content-IDENTICAL rewrite is invisible to git status yet caught by inode/mtime (seed -> RED)', async () => {
-    const repo = mkdtempSync(`${tmpdir()}/web4mda-tracked-`);
+    const repo = new Scratch().temp('web4mda-tracked-');
     try {
       const git = (...args: string[]): string => Child.execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', ...args]).toString();
       git('init', '-q');

@@ -12,10 +12,27 @@
 // class cannot be loaded yet. It therefore anchors on its OWN module location, which needs no marker and no
 // installed dependency. Its correctness arm is AC1 (cold start), not AC15.
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, realpathSync, symlinkSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const run = (command, args) => spawnSync(command, args, { stdio: 'inherit', cwd: root.pathname }).status ?? 1;
+// TMPDIR BY CONSTRUCTION (plan 2026-10-06 H2): every process of BOTH verbs — tsx's own compile cache, npm, vitest and
+// Vite's SSR cache, every child a test spawns — gets the product's ONE scratch root as its OS tmpdir, so nothing lands
+// in /tmp. Same structurally-forced exemption as the anchor above: the bootstrap precedes the class that owns the
+// folder (M1Catalog.scratchFolder / scratchTmp / scratchAlias), so it names the path itself;
+// test/BootstrapScratch.test.ts proves both spellings equal what Scratch derives from that owner and REDs on any drift.
+// TMPDIR is the SHORT repo-root alias `.tmp` -> scratchTmp: a unix socket path (tsx's IPC pipe) is capped at 108 bytes.
+// An inherited TMPDIR that already resolves into a scratch tmp is KEPT (a run inside a scratch copy reuses the outer one).
+const scratchTmp = new URL('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/tmp/', root);
+const scratchAlias = new URL('.tmp', root);
+const isLink = (url) => { try { return lstatSync(url).isSymbolicLink(); } catch { return false; } };
+const inherited = process.env.TMPDIR;
+const keep = inherited !== undefined && existsSync(inherited) && `${realpathSync(inherited)}/`.includes('/latest/test/gen/tmp/');
+if (!keep) {
+  mkdirSync(scratchTmp, { recursive: true });
+  if (!isLink(scratchAlias)) symlinkSync(scratchTmp.pathname, scratchAlias.pathname);
+}
+const env = { ...process.env, TMPDIR: keep ? inherited : scratchAlias.pathname };
+const run = (command, args) => spawnSync(command, args, { stdio: 'inherit', cwd: root.pathname, env }).status ?? 1;
 
 if (!existsSync(new URL('node_modules', root))) {
   const status = run('npm', ['install', '--no-audit', '--no-fund']);

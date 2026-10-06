@@ -1,8 +1,8 @@
 import { Child } from './Child.js';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec/mof-self.md AC4 — "MOF diagrams are generated from the MODEL, never from source" — proved BEHAVIOURALLY
@@ -114,9 +114,9 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
    * producer that read source at load time would change; a MODEL change must move them (the probe is live).
    */
   const copy = (mutate: (root: string) => void): Record<string, string> => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-render-`);
+    const root = new Scratch().temp('web4mda-render-');
     try {
-      cpSync('EAMD.ucp/Components', `${root}/EAMD.ucp/Components`, { recursive: true });
+      new Scratch().copy('EAMD.ucp/Components', `${root}/EAMD.ucp/Components`);
       mutate(root);
       const result = new RenderReads().init(root).run();
       expect(result.error).toBe('');

@@ -1,7 +1,6 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { Component } from '../src/ts/EAM/layer3/Component.js';
@@ -19,6 +18,7 @@ import { Tree } from '../src/ts/EAM/layer3/Tree.js';
 import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
 import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Unit } from '../src/ts/EAM/layer3/Unit.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec/ucp.md T1-T8, INCREMENT 1 (Tree = TreeNode, File a non-unit leaf, UcpUnit extends File) — oopTester gate at
@@ -62,7 +62,7 @@ class Walk {
     return this;
   }
   files(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.files(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
   }
 }
 
@@ -225,7 +225,7 @@ describe('T2/T4/T6 · increment 1 · the GENERATED JS executes the same rules (o
 
 describe('T2/T3/T4/T6 · increment 1 · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways)', () => {
   it('tsc: a valid program compiles; each seed (add on a leaf, File as a Unit, a plain File into a UcpComponent) is a type error', () => {
-    const dir = mkdtempSync(`${tmpdir()}/inc1-tsc-`);
+    const dir = new Scratch().temp('inc1-tsc-');
     const root = process.cwd();
     try {
       writeFileSync(`${dir}/package.json`, '{ "type": "module" }');

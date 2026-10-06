@@ -1,7 +1,6 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from '../../../../../latest/test/Child.js';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -12,13 +11,14 @@ import { M2TypescriptClass } from '../../../M2TypescriptClass/latest/src/ts/EAM/
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 import { Source } from '../../../../../latest/test/Source.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /** The generated Thinglish of this repository, both dialects, in a scratch root. */
 class Generated {
   private root = '';
   constructor() {}
   async init(): Promise<this> {
-    this.root = mkdtempSync(`${tmpdir()}/web4mda-thinglish-`);
+    this.root = new Scratch().temp('web4mda-thinglish-');
     const catalog = new M1Catalog().init();
     for (const language of [new M2ThinglishTypescriptClass().init(), new M2ThinglishClass().init()]) {
       mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
@@ -204,7 +204,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
 describe('thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects a type error', () => {
   it('is failable: tsc (the gate instrument) FAILS on a .ts referencing an unknown type', () => {
-    const dir = mkdtempSync(`${tmpdir()}/w4mda-tsc-fail-`);
+    const dir = new Scratch().temp('w4mda-tsc-fail-');
     writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
     writeFileSync(
       `${dir}/tsconfig.json`,

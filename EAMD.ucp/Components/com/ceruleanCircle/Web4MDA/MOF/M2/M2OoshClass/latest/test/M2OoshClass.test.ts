@@ -1,6 +1,5 @@
 import { Child } from '../../../../../latest/test/Child.js';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
@@ -9,6 +8,7 @@ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/Paramete
 import { M2OoshClass } from '../src/ts/EAM/layer2/M2OoshClass.js';
 import { M3Class } from '../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /** A hand-written OOSH fixture exercising every convention the parser must read (spec/oosh-mda.md). */
 const FIXTURE = `#!/usr/bin/env bash
@@ -112,7 +112,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     hello.body = ['  create.result 0 "hi $1"'];
     c.methods = [hello];
     const script = new M2OoshClass().init().create(c).toSource();
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-oosh-`);
+    const dir = new Scratch().temp('web4mda-oosh-');
     try {
       const path = `${dir}/greeter`;
       writeFileSync(path, script);
@@ -206,7 +206,7 @@ describe('M2OoshClass — D3 BEHAVIOUR (I6.6): the script list is the model attr
   it('generate() with no list attempts EXACTLY the declared sources — a 3rd declared script IS attempted', async () => {
     const m2 = new M2OoshClass().init();
     m2.sources = [...m2.sources, 'ghostScript'];
-    const empty = mkdtempSync(`${tmpdir()}/oosh-d3-`);
+    const empty = new Scratch().temp('oosh-d3-');
     const warned: string[] = [];
     const spy = vi.spyOn(console, 'warn').mockImplementation((message: unknown) => {
       warned.push(String(message));
@@ -225,7 +225,7 @@ describe('M2OoshClass — D3 BEHAVIOUR (I6.6): the script list is the model attr
     const before = process.env['OOSH_DIR'];
     process.env['OOSH_DIR'] = '/nowhere/oosh';
     try {
-      const entry = `${tmpdir()}/d3-start-probe`;
+      const entry = `${new Scratch().tmp}/d3-start-probe`;
       expect(M2OoshClass.start(['node', entry], new URL(entry, 'file:///').href)).toBe(true);
       await vi.waitFor(() => expect(generate).toHaveBeenCalledTimes(1)); // start generates AFTER (re)loading the catalog + layout
       expect(generate.mock.calls[0]?.[0]).toBe('/nowhere/oosh');

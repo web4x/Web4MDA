@@ -1,8 +1,8 @@
 // vitest-solo: spawns git/tsx child processes — a CPU contention source AND victim (oopTester I5c gate)
 import { Child } from '../../../../../latest/test/Child.js';
-import { mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { Scratch as ScratchRoot } from '../../../../../latest/test/Scratch.js'; // aliased: this file declares its own local Scratch
 
 /**
  * oopTester I5b gate (oopPO order): the I5b fix keeps a PERSISTED MIRROR in memory (`M1Catalog.persisted`) that load() never
@@ -14,7 +14,7 @@ class Scratch {
   private root = '';
   constructor() {}
   init(): this {
-    this.root = mkdtempSync(`${tmpdir()}/web4mda-mirror-`);
+    this.root = new ScratchRoot().temp('web4mda-mirror-');
     Child.execFileSync('git', ['clone', '-q', '--no-hardlinks', process.cwd(), this.root]);
     symlinkSync(`${process.cwd()}/node_modules`, `${this.root}/node_modules`);
     writeFileSync(`${this.root}/.git/info/exclude`, 'node_modules\nmirror-driver.tmp.ts\nreread-driver.tmp.ts\n');

@@ -1,5 +1,4 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -11,6 +10,7 @@ import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
 import { Source } from '../../../../../latest/test/Source.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * The roots ORACLE (oopTester, I4 verdict (b); adopted in I4b): derived INDEPENDENTLY of the catalog and of M1Graph — every model
@@ -80,7 +80,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   });
 
   it('the roots oracle is failable: a NEW Definition with no generalization fact is a new root; a subclass and a file under src/ are not (seed -> SEEN)', () => {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-roots-`);
+    const dir = new Scratch().temp('web4mda-roots-');
     try {
       for (const d of ['A/latest/model', 'B/latest/model', 'C/latest/src/model']) mkdirSync(`${dir}/${d}`, { recursive: true });
       writeFileSync(`${dir}/A/latest/model/SeedRootDefinition.ts`, "name: 'SeedRoot',\n");
@@ -300,7 +300,7 @@ class MofOnDisk {
       .sort();
   }
   private walk(dir: string): string[] {
-    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.walk(`${dir}/${e.name}`) : e.name.endsWith('.ts') ? [`${dir}/${e.name}`] : []));
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${dir}/${e.name}`) ? [] : this.walk(`${dir}/${e.name}`)) : e.name.endsWith('.ts') ? [`${dir}/${e.name}`] : []));
   }
 }
 

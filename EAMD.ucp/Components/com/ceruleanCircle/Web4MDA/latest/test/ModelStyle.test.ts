@@ -30,7 +30,7 @@ class Sources {
   init(root: string): this {
     const walk = (dir: string): void => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
-        if (e.isDirectory()) walk(`${dir}/${e.name}`);
+        if (e.isDirectory() && !new M1Catalog().isScratch(`${dir}/${e.name}`)) walk(`${dir}/${e.name}`);
         else if (e.name.endsWith('.ts') && !GENERATOR.isGenerated(`${dir}/`)) this.paths.push(`${dir}/${e.name}`); // generated thinglish.ts is output, not source
       }
     };

@@ -1,6 +1,5 @@
 // vitest-solo: renders EVERY catalogued class to TypeScript — contention-sensitive (oopTester timeout-class-c41c2a8)
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
@@ -14,6 +13,7 @@ import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
 import { Source } from '../../../../../latest/test/Source.js';
 import { Child } from '../../../../../latest/test/Child.js';
 import { PureLayout } from '../../../../../latest/test/PureLayout.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 // pure Thinglish (.thing) layout: ONE owner of the derivation (oopTester's PureLayout, from the MODEL, never the renderer) —
 // plan 2026-10-03: every class its own file, every model an interface (nothing inlined, nothing renamed)
@@ -75,7 +75,7 @@ class M1SourceFiles {
     const dir = relative === '' ? this.root : `${this.root}/${relative}`;
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = relative === '' ? e.name : `${relative}/${e.name}`;
-      if (e.isDirectory()) return this.walk(path);
+      if (e.isDirectory()) return new M1Catalog().isScratch(`${this.root}/${path}`) ? [] : this.walk(path); // H3: the ONE exclusion
       if (`/${path}`.includes('/latest/test/')) return []; // AC4b: a component's tests are not classes
       if (`/${path}`.includes('/latest/model/')) return []; // spec 12 rule 4: a component's model sources DEFINE classes, they are not classes
       if (M1SourceFiles.generator.isGenerated(`/${path}`)) return []; // spec 12 rule 6 (a): GENERATED home-language output (thinglish.ts…) is not a source
@@ -113,7 +113,7 @@ class CatalogSplit {
 }
 
 describe('M1Catalog', () => {
-  const root = mkdtempSync(`${tmpdir()}/web4mda-gen-`);
+  const root = new Scratch().temp('web4mda-gen-');
   afterAll(() => rmSync(root, { recursive: true, force: true }));
   let generated: string[] = []; // produced ONCE before any arm: every test that reads the tree is self-sufficient (runs alone under -t)
   beforeAll(async () => {
@@ -375,7 +375,7 @@ describe('M1Catalog', () => {
 
 describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan', () => {
   it('eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs', () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-src-`);
+    const root = new Scratch().temp('web4mda-src-');
     try {
       for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
       writeFileSync(`${root}/Real.ts`, '');

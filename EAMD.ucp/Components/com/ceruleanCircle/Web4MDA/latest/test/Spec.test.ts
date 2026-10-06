@@ -1,3 +1,4 @@
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Child } from './Child.js';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
@@ -375,7 +376,7 @@ class StatusTable {
     const walk = (dir: string): void => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
         const p = `${dir}/${e.name}`;
-        if (e.isDirectory()) walk(p);
+        if (e.isDirectory() && !new M1Catalog().isScratch(p)) walk(p);
         else if (e.name.endsWith('.ts') && !p.includes('/latest/test/')) index.set(e.name.slice(0, -3), [...(index.get(e.name.slice(0, -3)) ?? []), p]);
       }
     };

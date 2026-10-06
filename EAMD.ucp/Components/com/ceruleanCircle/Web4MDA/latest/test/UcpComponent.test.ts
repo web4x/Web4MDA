@@ -1,5 +1,4 @@
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
@@ -16,6 +15,7 @@ import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
 const GENERATOR = new M1Catalog().init();
@@ -323,7 +323,7 @@ class AttachSites {
     return out;
   }
   sources(root = 'EAMD.ucp/Components'): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/') && !GENERATOR.isGenerated(f));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.sources(`${root}/${e.name}`)) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/') && !GENERATOR.isGenerated(f));
   }
 }
 
@@ -380,7 +380,7 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
   });
 
   it('ONE attach path is failable: a second path — a parent assignment, a heldUnits write, a push onto a children view — is SEEN (seed -> RED)', () => {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-attach-`);
+    const dir = new Scratch().temp('web4mda-attach-');
     try {
       writeFileSync(
         `${dir}/Sneaky.ts`,

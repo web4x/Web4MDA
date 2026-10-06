@@ -1,8 +1,9 @@
 import { Child } from '../Child.js';
-import { cpSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
-import { cpus, loadavg, tmpdir } from 'node:os';
+import { cpSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { cpus, loadavg } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { ScratchClone } from './ScratchClone.js';
+import { Scratch } from '../Scratch.js';
 
 /**
  * SuiteTreeTouchProbe — oopTester's gate for spec/component-model.md AC2b (b): "no test rewrites the committed tree".
@@ -44,7 +45,7 @@ export class SuiteTreeTouchProbe {
         );
       // the report lives OUTSIDE the measured tree: inside it, its first appearance tripped the AC19c second net
       // (git status '?? .suite-tree-touch.json') on run 1 of every batch — a self-inflicted RED (cf8df48)
-      const reportDir = mkdtempSync(`${tmpdir()}/web4mda-suite-report-`);
+      const reportDir = new Scratch().temp('web4mda-suite-report-');
       const out = `${reportDir}/suite.json`;
       const results = [];
       for (let n = 0; n < this.runs; n += 1) {

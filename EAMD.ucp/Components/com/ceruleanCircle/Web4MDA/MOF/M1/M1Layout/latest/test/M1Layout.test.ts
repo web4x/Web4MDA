@@ -119,7 +119,7 @@ class Tree {
   constructor() {}
   init(dir: string): this {
     const walk = (d: string): void => {
-      for (const e of readdirSync(d, { withFileTypes: true })) (e.isDirectory() ? walk : (p: string) => this.paths.push(p))(`${d}/${e.name}`);
+      for (const e of readdirSync(d, { withFileTypes: true })) if (!new M1Catalog().isScratch(`${d}/${e.name}`)) (e.isDirectory() ? walk : (p: string) => this.paths.push(p))(`${d}/${e.name}`);
     };
     if (existsSync(dir)) walk(dir);
     return this;

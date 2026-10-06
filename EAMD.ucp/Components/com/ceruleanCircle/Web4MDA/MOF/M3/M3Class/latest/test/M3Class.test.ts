@@ -1,7 +1,6 @@
 import { Child } from '../../../../../latest/test/Child.js';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { builtinModules } from 'node:module';
-import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { M2AbstractClass } from '../../../../M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.js';
@@ -13,6 +12,7 @@ import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1C
 import { M3Class } from '../src/ts/EAM/layer2/M3Class.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { Source } from '../../../../../latest/test/Source.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /** The import lines of a source file — the only place a dependency can hide. */
 const GENERATOR = new M1Catalog().init(); // what the pipeline GENERATES (spec 12 rule 6 a) — never scanned as a source
@@ -70,7 +70,7 @@ class Factories {
     const out: string[] = [];
     const walk = (d: string): void => {
       for (const e of readdirSync(d, { withFileTypes: true })) {
-        if (e.isDirectory()) walk(`${d}/${e.name}`);
+        if (e.isDirectory() && !new M1Catalog().isScratch(`${d}/${e.name}`)) walk(`${d}/${e.name}`);
         else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !`${d}/`.includes('/latest/test/') && !GENERATOR.isGenerated(`${d}/`)) out.push(`${d}/${e.name}`); // AC4b: never a component's test/; never generated output (spec 12 rule 6 a)
       }
     };
@@ -128,7 +128,7 @@ describe('M3Class', () => {
 
   it('is failable by INJECTION: the import gate SEES a seeded /M2/ import in a scratch source, and nothing in the same source without it', () => {
     // The seed INJECTS its own fault (oopPO rule, I6): it never relies on a product file happening to import M2.
-    const dir = mkdtempSync(`${tmpdir()}/m3-imports-`);
+    const dir = new Scratch().temp('m3-imports-');
     const clean = "import { Model } from '../../layer3/Model.js';\nexport class X {}\n";
     writeFileSync(`${dir}/Clean.ts`, clean);
     writeFileSync(`${dir}/Seeded.ts`, `import { M2Leak } from '../../../M2/M2Leak/latest/src/ts/EAM/layer2/M2Leak.js';\n${clean}`); // SEED
@@ -144,7 +144,7 @@ describe('M3Class', () => {
   });
 
   it('AC1 is failable by the HAZARD: REAL TypeScript source files with each factory spelling are SEEN (seed -> RED)', async () => {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-ac1-`);
+    const dir = new Scratch().temp('web4mda-ac1-');
     try {
       writeFileSync(`${dir}/Generic.ts`, 'export class Generic {\n  constructor() {}\n  static create<T>(): T | undefined {\n    return undefined;\n  }\n}\n');
       writeFileSync(`${dir}/Async.ts`, 'export class Async {\n  constructor() {}\n  static async create(): Promise<Async> {\n    return new Async();\n  }\n}\n');
@@ -160,7 +160,7 @@ describe('M3Class', () => {
   it('AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class', async () => {
     const scan = new Factories().init('EAMD.ucp/Components');
     const generated = GENERATOR.homeDirectories.flatMap((d) => ['!', '-path', `*/latest/src/${d}/*`]); // the oracle excludes what the generator WROTE — derived from it; -type f: a DIRECTORY named thinglish.ts matches -name '*.ts'
-    const onDisk = Child.execFileSync('find', ['EAMD.ucp/Components', '-type', 'f', '-name', '*.ts', '!', '-name', '*.test.ts', '!', '-path', '*/latest/test/*', ...generated], { encoding: 'utf8' })
+    const onDisk = Child.execFileSync('find', ['EAMD.ucp/Components', '-path', `*/latest/${new M1Catalog().scratchFolder}`, '-prune', '-o', '-type', 'f', '-name', '*.ts', '!', '-name', '*.test.ts', '!', '-path', '*/latest/test/*', ...generated, '-print'], { encoding: 'utf8' }) // H3: find PRUNES the scratch folder
       .split('\n')
       .filter((f) => f !== '')
       .sort();
@@ -204,7 +204,7 @@ describe('M3Class', () => {
 
   it('inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
     const staticNode = new StaticBuiltinImport().init();
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-inc2-`);
+    const dir = new Scratch().temp('web4mda-inc2-');
     try {
       const seeds: Record<string, string> = {
         'Named.ts': "import { writeFileSync } from 'node:fs';\nexport class Named {\n  constructor() {}\n}\n",

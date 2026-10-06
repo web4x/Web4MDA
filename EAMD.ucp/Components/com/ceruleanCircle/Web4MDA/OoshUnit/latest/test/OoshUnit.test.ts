@@ -1,9 +1,9 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { FileModel } from '../../../latest/src/ts/EAM/layer3/FileModel.js';
 import { OoshUnit } from '../src/ts/EAM/layer2/OoshUnit.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /** A real FileModel unit (strings only). */
 const fileModel = (): FileModel => new FileModel().init({ uuid: '5b1c2e0a-1111-4222-8333-444455556666', name: 'readme.md', description: 'the sample readme' });
@@ -55,7 +55,7 @@ describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, 
     await expect(new OoshUnit().parseFile('/no/such/web4mda/unit.env', new FileModel())).rejects.toThrow(/no unit at/);
     await expect(new OoshUnit().writeFile(fileModel(), '')).rejects.toThrow(/no unit path given/);
     // and it loads a real file when the path IS given
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-oosh-unit-`);
+    const dir = new Scratch().temp('web4mda-oosh-unit-');
     try {
       const path = `${dir}/readme.env`;
       writeFileSync(path, new OoshUnit().render(fileModel()));

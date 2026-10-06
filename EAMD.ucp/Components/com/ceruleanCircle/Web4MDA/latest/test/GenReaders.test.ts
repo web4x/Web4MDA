@@ -1,11 +1,11 @@
 import { Child } from './Child.js';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Generated } from './Generated.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * The trap every pipeline step runs under (spec 12 AC6: "nothing reads gen/ for what the components hold"). Judged at
@@ -68,7 +68,7 @@ const GENERATOR = new M1Catalog().init();
 class Walk {
   constructor() {}
   files(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.files(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
   }
 }
 
@@ -104,13 +104,13 @@ const EIGHT_SEEDS_MS = 11000;
 
 describe('spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it', () => {
   // a scratch WITHOUT gen/: the steps must build everything from the components alone
-  const root = mkdtempSync(`${tmpdir()}/web4mda-ac6-`);
+  const root = new Scratch().temp('web4mda-ac6-');
   const trap = `${root}/.trap.mjs`;
   const steps = new Web4MDA().init().steps; // DERIVED: exactly what `npm start` runs
   const results: Array<{ step: string; status: number | null; reads: string[]; loads: string[]; probes: number; stderr: string }> = [];
   beforeAll(() => {
     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${root}/${f}`);
-    for (const d of ['EAMD.ucp/Components', 'scripts']) cpSync(d, `${root}/${d}`, { recursive: true });
+    for (const d of ['EAMD.ucp/Components', 'scripts']) new Scratch().copy(d, `${root}/${d}`);
     // spec 12 rule 6 (a): the HOME languages are generated INTO EAMD.ucp/Components/ — drop every generated file from the copy, so the
     // steps must rebuild them from the held sources alone (otherwise the copy would carry the answer in)
     for (const f of new Walk().files(`${root}/EAMD.ucp/Components`)) if (GENERATOR.isGenerated(f)) rmSync(f);

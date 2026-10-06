@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { normalize } from 'node:path';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * What a `<Component>/latest/test/` folder may hold (AC4b, oopTester's R1 FAIL-OPEN closed): tests (`*.test.ts`) and the
@@ -31,17 +32,17 @@ export class TestFolder {
       'Generated.ts': 'e9959252c27caf497f77ef4ae856b112ecc99db4312ba892ec826b16e4041c30',
       'LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
       'PureLayout.ts': '1a6b9ef77eea72a87f13432e9c826b15ee0764c3b149d1e9c236b895220a554a',
-      'Scratch.ts': '15a9ae4a575d31d05c197204a5abf5b6ce113e1e276b3b8b46549c5bbd87fb02',
-      'Source.ts': '25e65b68171e6dfb9d2f6f96e4a1c0d222040d8e2b892a097d4a660dce8410df',
+      'Scratch.ts': '5d2f81b650ab941945e16a0fea4f58689145c5b0ed7eb5937855b405e3590286',
+      'Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
       'SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
-      'TestFolder.ts': '03698c8d6b8f6cc695d9b7e6bb268ed9ec1547a78e947372a45fd9f776f71476',
+      'TestFolder.ts': '94fdb44a8b88bb8e2db6ad0b1dbe39c29d5f921ebf1e6b7c3a02fb546792d3ee',
       'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
       'fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
       'fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
       'gates/GenAtomicityProbe.ts': 'd17edef29d983e0092efb40dfa14894ee5193e4032763960bc7751658696d28f',
-      'gates/ScratchClone.ts': '7b26cff1c1e9cdd68393ac73569e0c8ac1641db110dd20a90b55672a1e5a8a6b',
-      'gates/SuiteTreeTouchProbe.ts': 'bc914328a8d9a7d29a0861beb7beb78375bc8277bd08f2bc5a799086b93f1c84',
+      'gates/ScratchClone.ts': '63373fe0670792647db0f63eefd19425ecdbffdf492073e4bfb424863bacc417',
+      'gates/SuiteTreeTouchProbe.ts': '09710cd105688e6d5bc0f4399274d1091ca064cf54e0e8e3e91dc42d0fed704c',
     };
   }
 
@@ -113,7 +114,7 @@ export class TestFolder {
   private walk(dir: string): string[] {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
-      if (e.isDirectory()) return e.name === 'node_modules' ? [] : this.walk(path);
+      if (e.isDirectory()) return e.name === 'node_modules' || new M1Catalog().isScratch(path) ? [] : this.walk(path); // H3: the ONE exclusion
       return [path];
     });
   }

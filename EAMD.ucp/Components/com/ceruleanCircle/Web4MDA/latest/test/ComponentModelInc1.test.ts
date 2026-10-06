@@ -1,11 +1,12 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { DefaultFile } from '../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { NodeJSFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec/component-model.md (spec 12) AC1, increment 1 — oopTester gate at 51eb30b. File units do I/O through METHODS on
@@ -49,7 +50,7 @@ class Surface {
     return this;
   }
   private walk(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.walk(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.walk(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
   }
   /** The ONE generated JS file of `name` under a `/src/js/` folder. */
   generated(name: string): string {
@@ -71,7 +72,7 @@ const STATIC_NODE_IMPORT = /^\s*import\b[^(\n]*?['"]node:[^'"]+['"]/m;
 
 /** A fresh, empty temp root; `use` receives it and the root folder unit named by it. */
 async function onTempRoot(Folder: FolderKind, use: (dir: string, root: FolderUnit) => Promise<void>): Promise<void> {
-  const dir = mkdtempSync(`${tmpdir()}/ac1-`);
+  const dir = new Scratch().temp('ac1-');
   try {
     await use(dir, new Folder().init({ name: dir }));
   } finally {
@@ -114,8 +115,8 @@ async function roundTrip(Folder: FolderKind): Promise<void> {
 }
 
 async function storedPath(Folder: FolderKind): Promise<void> {
-  const one = mkdtempSync(`${tmpdir()}/ac1-one-`);
-  const two = mkdtempSync(`${tmpdir()}/ac1-two-`);
+  const one = new Scratch().temp('ac1-one-');
+  const two = new Scratch().temp('ac1-two-');
   try {
     const root = new Folder().init({ name: one });
     const f = root.file('x.txt');

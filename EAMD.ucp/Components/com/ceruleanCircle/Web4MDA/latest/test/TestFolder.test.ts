@@ -1,7 +1,7 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { TestFolder } from './TestFolder.js';
+import { Scratch } from './Scratch.js';
 
 /** oopTester's seeds, byte for byte (ac4b-regate2.sh): a free function + a constructor-parameter class, no model. */
 const SRC = 'export function helperFreeFunction(x: number): number {\n  return x * 2;\n}\n\nexport class Helper {\n  constructor(public a: number) {}\n}\n';
@@ -45,7 +45,7 @@ describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery 
   });
 
   it('MISSING ARM — a declared file that is absent is RED (a stale declaration can never later cover a new file of that name unseen)', () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-testfolder-`);
+    const root = new Scratch().temp('web4mda-testfolder-');
     try {
       const t = `${root}/com/ceruleanCircle/Web4MDA/latest/test`;
       mkdirSync(t, { recursive: true });

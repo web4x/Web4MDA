@@ -1,5 +1,4 @@
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { afterAll, describe, expect, it } from 'vitest';
 import { DefaultFile } from '../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
@@ -8,6 +7,7 @@ import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1
 import { NodeJSFile } from '../src/ts/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
 const GENERATOR = new M1Catalog().init();
@@ -84,7 +84,7 @@ class Propagates {
 }
 
 describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises', () => {
-  const tmp = mkdtempSync(`${tmpdir()}/web4mda-nodejs-`);
+  const tmp = new Scratch().temp('web4mda-nodejs-');
   afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
   it('ROUND TRIP on a temp root: create/list/file/folder/write/read/exists/writeAtomic/remove — at the DERIVED path, units held in the tree', async () => {
@@ -248,7 +248,7 @@ class FsImports {
       .flatMap((raw, i) => (/\bimport\s*\(\s*''\s*\)|\bfrom\s*''/.test(code.of(raw)) && /['"`](node:)?fs(\/promises)?['"`]/.test(raw) ? [`${file}:${i + 1}`] : []));
   }
   sources(root = 'EAMD.ucp/Components'): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.sources(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/') && !GENERATOR.isGenerated(f));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.sources(`${root}/${e.name}`)) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : [])).filter((f) => !f.includes('/latest/test/') && !GENERATOR.isGenerated(f));
   }
 }
 
@@ -262,7 +262,7 @@ describe('spec/component-model.md AC2 (inc 2) — every file I/O routes through 
   });
 
   it('is failable: a raw dynamic import, a static import and a bare fs import are SEEN; a modelled body string and a comment are not (seed -> RED)', () => {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-ac2-`);
+    const dir = new Scratch().temp('web4mda-ac2-');
     try {
       writeFileSync(
         `${dir}/Raw.ts`,

@@ -1,7 +1,6 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
@@ -14,6 +13,7 @@ import { ModelUnit } from '../src/ts/EAM/layer3/ModelUnit.js';
 import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Unit } from '../src/ts/EAM/layer3/Unit.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec/ucp.md T5.4 + plan Increment 2 (2026-09-30-tree-treenode-unit.md) — oopTester gate at ed15542.
@@ -67,7 +67,7 @@ class Code {
       .replace(/"(?:\\.|[^"\\\n])*"/g, '""');
   }
   files(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : []));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.files(`${root}/${e.name}`)) : e.name.endsWith('.ts') ? [`${root}/${e.name}`] : []));
   }
 }
 
@@ -299,7 +299,7 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
 
 describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds, failable both ways)', () => {
   it('tsc: model.references accepts an entry; unit.references.push is a type error', () => {
-    const dir = mkdtempSync(`${tmpdir()}/inc2-tsc-`);
+    const dir = new Scratch().temp('inc2-tsc-');
     const root = process.cwd();
     try {
       writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
@@ -336,7 +336,7 @@ describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds
 
 describe('T5.4 · ed15542 · the GENERATED JS executes it (oopTester)', () => {
   it('generated NodeShell (layout js): references [] by default, frozen, non-live; tracks what its model holds', async () => {
-    const walk = (root: string): string[] => readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    const walk = (root: string): string[] => readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : walk(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
     const hits = walk('EAMD.ucp/Components').filter((f) => f.includes('/src/js/') && f.endsWith('/NodeShell.js')); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js)
     expect(hits).toHaveLength(1);
     const G = ((await import(pathToFileURL(`${process.cwd()}/${hits[0] ?? ''}`).href)) as Record<string, new () => { init(): { references: unknown[] } }>)['NodeShell'];

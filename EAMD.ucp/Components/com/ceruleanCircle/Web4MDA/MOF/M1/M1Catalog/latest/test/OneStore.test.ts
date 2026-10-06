@@ -1,7 +1,7 @@
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * oopTester I5 gate (oopPO order, oopExpert FINDING): M1Catalog keeps STORED models IN HAND (`M1Catalog.edits`) so a state
@@ -20,7 +20,7 @@ describe('ONE STORE (spec: one store, no second store) — an in-hand model edit
 
   beforeAll(async () => {
     await M1Catalog.load();
-    root = mkdtempSync(`${tmpdir()}/web4mda-onestore-`);
+    root = new Scratch().temp('web4mda-onestore-');
   });
   afterAll(() => {
     rmSync(root, { recursive: true, force: true });

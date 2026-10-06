@@ -1,9 +1,9 @@
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Child } from './Child.js';
 import { Generated } from './Generated.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * G1 (oopTester I6, red first on 3a2288e) — the generated OOSH is EXECUTED under a REAL oosh runtime (no shim) and
@@ -21,7 +21,7 @@ const FUNCTION_HEADER = /^\s*(function\s+)?[A-Za-z_][\w.]*\s*\(\)\s*(\{.*)?(#.*)
 
 /** A no-argument run under the REAL oosh, normalised for what is layout, not behaviour: the script's own path and oosh's `line <N>:` trace. */
 const run = (file: string): { output: string; status: number | null } => {
-  const r = Child.spawnSync('bash', [file], { cwd: tmpdir(), env: { ...process.env, OOSH_DIR }, encoding: 'utf8', timeout: 30000 });
+  const r = Child.spawnSync('bash', [file], { cwd: new Scratch().tmp, env: { ...process.env, OOSH_DIR }, encoding: 'utf8', timeout: 30000 });
   return { output: `${r.stdout}${r.stderr}`.replaceAll(file, '<script>').replace(/line \d+:/g, 'line N:'), status: r.status };
 };
 
@@ -64,7 +64,7 @@ describe('G1 (oopTester I6) — the generated OOSH EXECUTES like the real script
   it('(A) is SATISFIABLE and FAILABLE: a COPY of the generated script equals the real run; the copy with its entry call REMOVED does not', (ctx) => {
     if (ooshMissing()) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     // The seed INJECTS its own fault into a copy (oopPO rule, I6): it never depends on the product still lacking the entry call.
-    const tmp = mkdtempSync(`${tmpdir()}/oosh-g1-`);
+    const tmp = new Scratch().temp('oosh-g1-');
     for (const name of names) {
       const entry = `${name}.start "$@"`;
       const body = readFileSync(gen.oosh(name), 'utf8');

@@ -1,14 +1,16 @@
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
 import type { ChildProcess } from './Child.js';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
 import { request } from 'node:http';
-import { networkInterfaces, tmpdir } from 'node:os';
-import { dirname } from 'node:path';
+import { networkInterfaces } from 'node:os';
+import { dirname, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { BrowserFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * oopTester — the independent AC3 gate of spec/component-model.md (spec 12 inc 3) at 82eb001: the FileServer over
@@ -36,7 +38,7 @@ class Generated {
     return this;
   }
   private walk(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.walk(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.walk(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
   }
   file(name: string): string {
     const hits = this.walk('EAMD.ucp/Components').filter((f) => f.includes('/src/js/') && f.endsWith(`/${name}.js`)); // spec 12 rule 6 (a): generated JS lives in its component (<Owner>/latest/src/js)
@@ -171,16 +173,17 @@ const CAP = 16 * 1024 * 1024;
 
 describe.each(['src', 'generated'] as const)('AC3 (oopTester) — FileServer over real HTTP in a child process, from %s', (kind) => {
   const served = new Served();
-  const outside = mkdtempSync(`${tmpdir()}/web4mda-ac3-outside-`);
-  const scratchName = `.web4mda-ac3-${kind}-${crypto.randomUUID()}`;
-  const scratch = `${process.cwd()}/${scratchName}`;
+  // oopPO RULING (H2 option 1): OUTSIDE the jail (= this repo) is the repo's PARENT, derived, used READ-ONLY — every link
+  // and fixture lives in the ONE scratch root; nothing is ever created in the parent, and its listing is proven unchanged.
+  const outside = dirname(process.cwd());
+  const scratch = realpathSync(new Scratch().temp(`web4mda-ac3-${kind}-`)); // REAL path: the jail-relative path carries no symlink
+  const scratchName = relative(process.cwd(), scratch);
   const unique = `web4mda-ac3-dotdot-${crypto.randomUUID()}.txt`;
   let wire = new Wire();
   const guarded = `${scratch}/guarded.txt`;
   const write = JSON.stringify({ operation: 'file.write', path: `${scratchName}/guarded.txt`, content: 'pwned' });
 
   beforeAll(async () => {
-    mkdirSync(scratch);
     await served.init(kind, scratch);
     wire = new Wire().init(served.port);
   }, 30000);
@@ -188,8 +191,6 @@ describe.each(['src', 'generated'] as const)('AC3 (oopTester) — FileServer ove
   afterAll(async () => {
     expect(await served.drop()).toBe(true);
     rmSync(scratch, { recursive: true, force: true });
-    rmSync(outside, { recursive: true, force: true });
-    rmSync(`${dirname(process.cwd())}/${unique}`, { force: true });
   });
 
   it('the jail root IS this repository — otherwise every arm below is confounded', () => {
@@ -221,16 +222,16 @@ describe.each(['src', 'generated'] as const)('AC3 (oopTester) — FileServer ove
   });
 
   it("escapes — '..', absolute, folder link (new + existing), file link, dangling link — each REFUSED by its NAMED guard; nothing outside changes or appears", async () => {
-    writeFileSync(`${outside}/abs.txt`, 'original');
-    writeFileSync(`${outside}/viafile.txt`, 'original');
-    symlinkSync(outside, `${scratch}/dirlink`);
-    symlinkSync(`${outside}/viafile.txt`, `${scratch}/filelink.txt`);
-    symlinkSync(`${outside}/ghost.txt`, `${scratch}/dangling.txt`);
+    const before = readdirSync(outside).sort(); // (c) the no-write claim is MEASURED: the parent's listing, before…
+    const fresh = (tag: string): string => `web4mda-ac3-${tag}-${crypto.randomUUID()}.txt`; // names that cannot pre-exist
+    symlinkSync(outside, `${scratch}/dirlink`); // (b) every link lives in the scratch root, pointing OUT
+    symlinkSync(outside, `${scratch}/filelink.txt`); // a link to an EXISTING outside entry (the parent itself)
+    symlinkSync(`${outside}/${fresh('ghost')}`, `${scratch}/dangling.txt`);
     const cases: Array<[string, string, RegExp]> = [
-      ['dotdot', `${scratchName}/../../${unique}`, /escapes the root \('\.\.'\)/],
-      ['absolute', `${outside}/abs.txt`, /is not a relative path under the root/],
-      ['folder link, new file', `${scratchName}/dirlink/new.txt`, /leaves the root through a link/],
-      ['folder link, existing file', `${scratchName}/dirlink/abs.txt`, /leaves the root through a link/],
+      ['dotdot', `${scratchName}/${'../'.repeat(scratchName.split('/').length + 1)}${unique}`, /escapes the root \('\.\.'\)/],
+      ['absolute', `${outside}/${fresh('abs')}`, /is not a relative path under the root/],
+      ['folder link, new file', `${scratchName}/dirlink/${fresh('new')}`, /leaves the root through a link/],
+      ['folder link, existing entry', `${scratchName}/dirlink`, /leaves the root through a link/],
       ['file link', `${scratchName}/filelink.txt`, /leaves the root through a link/],
       ['dangling link', `${scratchName}/dangling.txt`, /cannot be resolved inside the root/],
     ];
@@ -239,15 +240,10 @@ describe.each(['src', 'generated'] as const)('AC3 (oopTester) — FileServer ove
       expect(r.status, label).toBe(403);
       expect(r.error, label).toMatch(reason);
     }
-    expect(existsSync(`${dirname(process.cwd())}/${unique}`)).toBe(false);
-    expect(readFileSync(`${outside}/abs.txt`, 'utf8')).toBe('original');
-    expect(readFileSync(`${outside}/viafile.txt`, 'utf8')).toBe('original');
-    expect(existsSync(`${outside}/new.txt`)).toBe(false);
-    expect(existsSync(`${outside}/ghost.txt`)).toBe(false);
-    writeFileSync(`${outside}/viafile.txt`, 'secret-content');
     const read = await wire.send('escape read through file link', 'POST', JSON.stringify({ operation: 'file.read', path: `${scratchName}/filelink.txt` }), wire.good);
     expect(read.status).toBe(403);
-    expect(read.body).not.toContain('secret-content');
+    expect(read.error).toMatch(/leaves the root through a link/);
+    expect(readdirSync(outside).sort(), '…and after: NOTHING appeared or vanished outside the jail').toEqual(before);
   });
 
   it('the three CORS-simple Content-Types — and none at all — are each REFUSED; the file is UNCHANGED', async () => {

@@ -1,6 +1,8 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import { SlowReport } from './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/SlowReport.js';
+import { Scratch } from './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.js';
+import { M1Catalog } from './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * The CONTENTION-SENSITIVE test files — DERIVED, never a hand list: each one declares itself with a line
@@ -13,7 +15,8 @@ class SoloTests {
   private files: string[] = [];
   constructor() {}
   init(root: string = 'EAMD.ucp/Components'): this {
-    this.files = readdirSync(root, { recursive: true, encoding: 'utf8' })
+    this.files = new Scratch()
+      .list(root) // H3: the ONE exclusion — never descends into latest/test/gen (a scratch copy is never a test of this repo)
       .map((f) => `${root}/${f}`)
       .filter((f) => /\/latest\/test\/.*\.test\.ts$/.test(f) && /^\/\/ vitest-solo: \S/m.test(readFileSync(f, 'utf8')))
       .sort();
@@ -24,7 +27,12 @@ class SoloTests {
   }
 }
 
+const catalog = new M1Catalog();
+// H2 TMPDIR BY CONSTRUCTION (plan 2026-10-06): set before any worker starts, so Vite's SSR cache, every forked worker and
+// every child a test spawns use the product's ONE scratch root as their OS tmpdir (npm test's bootstrap sets the same).
+process.env.TMPDIR = new Scratch().tmp;
 const tests = 'EAMD.ucp/Components/**/latest/test/**/*.test.ts'; // AC4b: each component's tests live in <Component>/latest/test/
+const scratch = `**/latest/${catalog.scratchFolder}/**`; // H3: the ONE exclusion, from the ONE constant (M1Catalog.scratchFolder)
 const solo = new SoloTests().init().paths;
 
 export default defineConfig({
@@ -43,8 +51,8 @@ export default defineConfig({
     // include lives PER PROJECT: with extends:true a root include would be MERGED into each project's (every file twice)
     projects: [
       // group 0 runs to completion BEFORE group 1 starts (vitest sequence.groupOrder): the solo files never share the CPU with the pool
-      { extends: true, test: { name: 'solo', include: solo, fileParallelism: false, sequence: { groupOrder: 0 } } },
-      { extends: true, test: { name: 'pool', include: [tests], exclude: solo, sequence: { groupOrder: 1 } } },
+      { extends: true, test: { name: 'solo', include: solo, exclude: [scratch], fileParallelism: false, sequence: { groupOrder: 0 } } },
+      { extends: true, test: { name: 'pool', include: [tests], exclude: [...solo, scratch], sequence: { groupOrder: 1 } } },
     ],
   },
 });

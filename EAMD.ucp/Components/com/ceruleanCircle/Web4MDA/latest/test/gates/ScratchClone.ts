@@ -1,6 +1,6 @@
 import { Child } from '../Child.js';
-import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, symlinkSync } from 'node:fs';
+import { Scratch } from '../Scratch.js';
 
 /**
  * ScratchClone — the committed HEAD of a repository, cloned into a temp folder so a gate can run the REAL scripts
@@ -21,7 +21,7 @@ export class ScratchClone {
 
   /** Clones HEAD of the origin, links its node_modules; returns the clone's root. */
   create(label: string): string {
-    this.dir = mkdtempSync(`${tmpdir()}/web4mda-${label}-`);
+    this.dir = new Scratch().temp(`web4mda-${label}-`);
     Child.execFileSync('git', ['clone', '--quiet', '--local', '--no-hardlinks', this.origin, this.dir], { stdio: 'pipe' });
     symlinkSync(`${this.origin}/node_modules`, `${this.dir}/node_modules`);
     return this.dir;

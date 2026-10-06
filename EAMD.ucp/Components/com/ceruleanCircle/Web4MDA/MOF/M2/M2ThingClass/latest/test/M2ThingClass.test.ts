@@ -1,10 +1,10 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { M2ThingClass } from '../src/ts/EAM/layer2/M2ThingClass.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * M2ThingClass's OWN unit test (spec/thinglish.md rules 1–3, 8–11; plan of record 4907913: every model an interface, owners
@@ -109,7 +109,7 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     expect(item.toSource()).toMatch(/\ninterface ItemModel extends ModelUnit \{\n/);
     expect(item.toSource()).toMatch(/\n {2}override init\(json: Init<this>\): this \{\n/); // rule 8: a default body
     expect(units.map((u) => u.toSource()).filter((t) => /\bItemView\b/.test(t))).toEqual([]);
-    const dir = mkdtempSync(`${tmpdir()}/w4mda-thing-`);
+    const dir = new Scratch().temp('w4mda-thing-');
     try {
       expect(await m2.derived(item, catalog.homeLayout(dir))).toEqual([]);
     } finally {

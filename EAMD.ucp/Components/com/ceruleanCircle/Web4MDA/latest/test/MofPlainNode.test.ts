@@ -1,8 +1,8 @@
 import { Child } from './Child.js';
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec/mof-self.md AC2 — "the generated MOF JS executes under PLAIN node" (oopTester, spec-11 inc-3 dispatch 2).
@@ -28,7 +28,7 @@ class PlainNodeMof {
       import { pathToFileURL } from 'node:url';
       const files = [];
       const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = d + '/' + e.name;
-        if (e.isDirectory()) walk(p); else if (p.includes('/src/js/') && p.endsWith('.js') && wanted.has(p.split('/').pop().slice(0, -3))) files.push(p); } };
+        if (e.isDirectory()) { if (!p.endsWith(${JSON.stringify(`/latest/${new M1Catalog().scratchFolder}`)})) walk(p); } else if (p.includes('/src/js/') && p.endsWith('.js') && wanted.has(p.split('/').pop().slice(0, -3))) files.push(p); } };
       const wanted = new Set(JSON.parse(process.argv[2]));
       const abstracts = new Set(JSON.parse(process.argv[3]));
       walk(process.argv[1] + '/EAMD.ucp/Components'); // spec 12 rule 6 (a): the generated MOF js lives in its component
@@ -62,7 +62,7 @@ const mofOnDisk = (): string[] => {
   const walk = (d: string): void => {
     for (const e of readdirSync(d, { withFileTypes: true })) {
       if (e.isDirectory()) {
-        if (e.name !== 'model') walk(`${d}/${e.name}`); // spec 12 rule 4: a component's model/ holds model sources, not classes
+        if (e.name !== 'model' && !new M1Catalog().isScratch(`${d}/${e.name}`)) walk(`${d}/${e.name}`); // spec 12 rule 4: a component's model/ holds model sources, not classes
       } else if (e.name.endsWith('.ts') && !e.name.endsWith('.test.ts') && !GENERATOR.isGenerated(`${d}/`)) out.push(e.name.replace(/\.ts$/, '')); // generated thinglish.ts is output
     }
   };
@@ -83,7 +83,7 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   });
 
   it('is failable: a MOF module that throws under plain node is SEEN and named (seed -> RED)', () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-mofnode-`);
+    const root = new Scratch().temp('web4mda-mofnode-');
     try {
       const dir = `${root}/EAMD.ucp/Components/x/MOF/M9/Broken/latest/src/js/EAM/layer2`;
       mkdirSync(dir, { recursive: true });
@@ -99,7 +99,7 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   });
 
   it('RUNTIME BACKSTOP is failable: string-to-code in an executed MOF module THROWS under the plain-node gate, whatever the spelling (seed -> RED); plain code runs', () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-mofnode-`);
+    const root = new Scratch().temp('web4mda-mofnode-');
     try {
       const dir = `${root}/EAMD.ucp/Components/x/MOF/M9/Evil/latest/src/js/EAM/layer2`;
       mkdirSync(dir, { recursive: true });

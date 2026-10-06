@@ -76,7 +76,7 @@ export class Source {
   private walkModel(dir: string): string[] {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
-      if (e.isDirectory()) return this.walkModel(path);
+      if (e.isDirectory()) return new M1Catalog().isScratch(path) ? [] : this.walkModel(path); // H3: the ONE exclusion
       return e.name.endsWith('Definition.ts') && path.includes('/latest/model/') ? [path] : [];
     });
   }
@@ -84,7 +84,7 @@ export class Source {
   private walk(dir: string): string[] {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
-      if (e.isDirectory()) return this.generator.isGenerated(`${path}/`) ? [] : this.walk(path); // a GENERATED folder (src/<language>/) holds no source: pruned, never descended (every language is home since spec 12 inc 6 C3)
+      if (e.isDirectory()) return this.generator.isGenerated(`${path}/`) || new M1Catalog().isScratch(path) ? [] : this.walk(path); // H3: scratch copies are never sources // a GENERATED folder (src/<language>/) holds no source: pruned, never descended (every language is home since spec 12 inc 6 C3)
       if (this.generator.isGenerated(path)) return []; // generated home-language output (thinglish.ts…) is never a source
       return e.name.endsWith('.ts') && path.includes('/latest/src/') ? [path] : []; // AC4b: a component's test/ sits beside its src/ — sources only
     });

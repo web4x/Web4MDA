@@ -1,7 +1,6 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
-import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Component } from '../src/ts/EAM/layer3/Component.js';
 import { DefaultFile } from '../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
@@ -22,13 +21,14 @@ import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Unit } from '../src/ts/EAM/layer3/Unit.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /** The repository's strict tsc over one seeded file — the compiler's verdict, never a runtime shim. */
 class Tsc {
   private dir = '';
   constructor() {}
   init(): this {
-    this.dir = mkdtempSync(`${tmpdir()}/web4mda-boilerplate-`);
+    this.dir = new Scratch().temp('web4mda-boilerplate-');
     writeFileSync(`${this.dir}/package.json`, '{ "type": "module" }');
     writeFileSync(`${this.dir}/tsconfig.json`, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] }, include: [`${this.dir}/*.ts`] }));
     return this;
@@ -56,7 +56,7 @@ class SourceFiles {
   init(root = 'EAMD.ucp/Components'): this {
     const walk = (dir: string): void => {
       for (const e of readdirSync(dir, { withFileTypes: true })) {
-        if (e.isDirectory()) walk(`${dir}/${e.name}`);
+        if (e.isDirectory() && !new M1Catalog().isScratch(`${dir}/${e.name}`)) walk(`${dir}/${e.name}`);
         else if (e.name.endsWith('.ts')) this.paths.push(`${dir}/${e.name}`);
       }
     };

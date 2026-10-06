@@ -1,3 +1,5 @@
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Scratch } from './Scratch.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import config from '../../../../../../../vitest.config.js';
@@ -15,7 +17,8 @@ describe('SoloGroup — the contention-sensitive tests never share the CPU with 
   const pool = projects.find((p) => p.test.name === 'pool')?.test;
   // an INDEPENDENT derivation of the marked files (a grep of the tree, not the config's class)
   const root = 'EAMD.ucp/Components';
-  const marked = readdirSync(root, { recursive: true, encoding: 'utf8' })
+  const marked = new Scratch()
+    .list(root) // H3: never descends into a scratch folder
     .map((f) => `${root}/${f}`)
     .filter((f) => f.endsWith('.test.ts') && readFileSync(f, 'utf8').split('\n').some((l) => l.startsWith('// vitest-solo: ')))
     .sort();
@@ -30,7 +33,9 @@ describe('SoloGroup — the contention-sensitive tests never share the CPU with 
   it('solo runs FIRST and one file at a time; the pool runs AFTER it and excludes every solo file', () => {
     expect(solo?.fileParallelism).toBe(false);
     expect(solo?.sequence?.groupOrder).toBeLessThan(pool?.sequence?.groupOrder ?? -1);
-    expect(pool?.exclude).toEqual(marked);
+    const scratch = `**/latest/${new M1Catalog().scratchFolder}/**`; // H3: the ONE exclusion, in BOTH projects
+    expect(pool?.exclude).toEqual([...marked, scratch]);
+    expect(solo?.exclude).toEqual([scratch]);
     expect((config as { test?: { include?: string[] } }).test?.include).toBeUndefined(); // a root include would be MERGED into both projects
   });
 

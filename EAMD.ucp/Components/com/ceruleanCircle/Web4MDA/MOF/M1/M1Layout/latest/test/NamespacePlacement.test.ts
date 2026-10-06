@@ -1,6 +1,5 @@
 // vitest-solo: spawns tsx child processes (the bounded namespace-CYCLE probe) — a CPU contention source AND victim (oopTester S3)
-import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
@@ -9,6 +8,7 @@ import { M2ThingClass } from '../../../../M2/M2ThingClass/latest/src/ts/EAM/laye
 import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
 import { ThinglishGrammar } from '../../../../../ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.js';
 import { Child } from '../../../../../latest/test/Child.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * CycleChild — runs `M1Layout.pathsOnly` on a re-placed catalog in a CHILD process bounded by BOUND (oopTester S3, oopPO ruling).
@@ -20,7 +20,7 @@ class CycleChild {
   private dir = '';
   constructor() {}
   init(): this {
-    this.dir = mkdtempSync(`${tmpdir()}/w4mda-cycle-`);
+    this.dir = new Scratch().temp('w4mda-cycle-');
     return this;
   }
   place(namespaces: Record<string, string>): { hung: boolean; threw: boolean; message: string } {
@@ -89,7 +89,7 @@ class Held {
   private walk(root: string, dir: string): void {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
-      if (e.isDirectory()) this.walk(root, p);
+      if (e.isDirectory() && !new M1Catalog().isScratch(p)) this.walk(root, p);
       else if (/\/(model|test)\/|\/src\/ts\//.test(p)) this.files.set(p.slice(root.length), readFileSync(p, 'utf8'));
     }
   }
@@ -160,9 +160,9 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
   });
 
   describe('generate REALISES placement (on a copy of the repository tree)', () => {
-    const base = mkdtempSync(join(tmpdir(), 'web4mda-i3-'));
+    const base = new Scratch().temp('web4mda-i3-');
     afterAll(() => rmSync(base, { recursive: true, force: true }));
-    for (const top of ['EAMD.ucp', 'scripts', 'vitest.config.ts']) cpSync(top, join(base, top), { recursive: true }); // held tests import repo-root files too
+    for (const top of ['EAMD.ucp', 'scripts', 'vitest.config.ts']) new Scratch().copy(top, join(base, top)); // H2: a copy never carries the scratch folder (it would copy into itself) // held tests import repo-root files too
     const pkg = join(base, 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA');
     const before = new Held().init(pkg).snapshot;
 

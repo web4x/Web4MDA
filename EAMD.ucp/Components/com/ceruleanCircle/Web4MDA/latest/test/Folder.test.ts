@@ -1,5 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
@@ -31,6 +30,7 @@ import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
 import { Unit } from '../src/ts/EAM/layer3/Unit.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /** A seed: a realization relationship to `target`. */
 const realization = (target: string): RelationshipModel => {
@@ -160,7 +160,7 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
   });
 
   it('generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder', async () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-folder-`);
+    const root = new Scratch().temp('web4mda-folder-');
     mkdirSync(`${root}/thinglish.js`, { recursive: true });
     for (const m1 of new M2ThinglishClass().init().createExisting(new M1Catalog().init())) await m1.save(`${root}/thinglish.js`);
     const cls = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${root}/thinglish.js/${name}.class.js`).href)) as Record<string, unknown>;

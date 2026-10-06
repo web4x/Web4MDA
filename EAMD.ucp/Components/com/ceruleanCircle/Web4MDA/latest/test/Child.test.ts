@@ -1,7 +1,8 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Child } from './Child.js';
+import { Scratch } from './Scratch.js';
 
 /** Every file under a root's `<Component>/latest/test/` folders that REFERENCES node:child_process, in any spelling. */
 class ChildProcessReferences {
@@ -18,7 +19,7 @@ class ChildProcessReferences {
   private walk(dir: string): string[] {
     return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
       const path = `${dir}/${e.name}`;
-      if (e.isDirectory()) return this.walk(path);
+      if (e.isDirectory()) return new M1Catalog().isScratch(path) ? [] : this.walk(path); // H3: the ONE exclusion
       return `/${path}`.includes('/latest/test/') && /\.(ts|mjs|js)$/.test(e.name) ? [path] : [];
     });
   }
@@ -30,7 +31,7 @@ describe('Child — the ONE owner of test child processes (spec 12 inc 5b chunk 
   });
 
   it('is failable: a test file that spawns directly — in ANY spelling — is SEEN; a mention outside a test folder is not (seed -> RED)', () => {
-    const root = mkdtempSync(`${tmpdir()}/web4mda-child-`);
+    const root = new Scratch().temp('web4mda-child-');
     try {
       mkdirSync(`${root}/Comp/latest/test`, { recursive: true });
       mkdirSync(`${root}/Comp/latest/src`, { recursive: true });

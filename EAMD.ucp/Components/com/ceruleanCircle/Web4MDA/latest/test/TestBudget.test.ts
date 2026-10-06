@@ -1,8 +1,8 @@
 import { Child } from './Child.js';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import config from '../../../../../../../vitest.config.js';
+import { Scratch } from './Scratch.js';
 
 const FIXTURE_CONFIG = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts';
 const FIXTURE = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/Slow.fixture.ts';
@@ -18,7 +18,7 @@ class BudgetRun {
   private exit: { status: number | null; signal: string | null } = { status: null, signal: null };
   constructor() {}
   init(): this {
-    const dir = mkdtempSync(`${tmpdir()}/w4mda-budget-`);
+    const dir = new Scratch().temp('w4mda-budget-');
     const out = `${dir}/results.json`;
     const child = Child.spawnSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', '--config', FIXTURE_CONFIG, '--reporter=json', `--outputFile=${out}`], {
       stdio: 'pipe',

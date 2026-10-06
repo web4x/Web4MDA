@@ -10,6 +10,7 @@
   "exclude": [
     "node_modules",
     "dist",
-    "EAMD.ucp/Components/**/src/thinglish.ts/**"
+    "EAMD.ucp/Components/**/src/thinglish.ts/**",
+    "EAMD.ucp/Components/**/latest/test/gen/**"
   ]
 }

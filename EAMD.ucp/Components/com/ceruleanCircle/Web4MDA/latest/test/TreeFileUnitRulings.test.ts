@@ -1,7 +1,6 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -14,6 +13,7 @@ import { Package } from '../../Package/latest/src/ts/EAM/layer2/Package.js';
 import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
 import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * spec/ucp.md T4 + T6 and spec/eamd-ucp.md rule 4, as RULED by Tron 2026-09-30 and built at 7a7304c — oopTester gate.
@@ -29,7 +29,7 @@ class Placement {
   }
   /** Every directory under `root`, descending INTO every folder (a nested `latest` must be visible). */
   dirs(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? [`${root}/${e.name}`, ...this.dirs(`${root}/${e.name}`)] : []));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() && !new M1Catalog().isScratch(`${root}/${e.name}`) ? [`${root}/${e.name}`, ...this.dirs(`${root}/${e.name}`)] : []));
   }
   /** The component placements below the Package folder P: `<ns...>/<C>/latest`, the Package's own `latest` excluded. */
   measured(p: string): string[] {
@@ -82,7 +82,7 @@ class Walk {
     return this;
   }
   files(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (new M1Catalog().isScratch(`${root}/${e.name}`) ? [] : this.files(`${root}/${e.name}`)) : [`${root}/${e.name}`]));
   }
 }
 
@@ -168,7 +168,7 @@ describe('T4 + T6 · 7a7304c · production classes (oopTester)', () => {
 
 describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways)', () => {
   it('tsc: a model-less concrete UcpUnit does not compile (F1); Package.add rejects a leaf, accepts a component (F2)', () => {
-    const dir = mkdtempSync(`${tmpdir()}/rulings-tsc-`);
+    const dir = new Scratch().temp('rulings-tsc-');
     const root = process.cwd();
     try {
       writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
@@ -260,7 +260,7 @@ describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Versio
   });
 
   it('is failable: the same predicates go RED on a seeded old in-Version placement and on a dropped component', () => {
-    const t = mkdtempSync(`${tmpdir()}/rulings-layout-`);
+    const t = new Scratch().temp('rulings-layout-');
     try {
       mkdirSync(`${t}/latest/PlantUmlServer/latest`, { recursive: true });
       mkdirSync(`${t}/Namespace/latest`, { recursive: true });

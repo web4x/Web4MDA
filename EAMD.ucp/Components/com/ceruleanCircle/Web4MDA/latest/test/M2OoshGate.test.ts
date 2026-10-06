@@ -1,12 +1,12 @@
 import { Child } from './Child.js';
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { M2OoshClass } from '../../MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
 import { Generated } from './Generated.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * The OOSH generation-target gate (oopTester RANK-2). OOSH is a GENERATE target, not a catalog re-renderer:
@@ -31,7 +31,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
   const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
   it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);
+    const tmp = new Scratch().temp('oosh-regen-');
     await regen(tmp);
     for (const name of NAMES) {
       expect(existsSync(gen.oosh(name)), `committed ${gen.oosh(name)}`).toBe(true);
@@ -42,10 +42,10 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
 
   it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const truth = mkdtempSync(`${tmpdir()}/oosh-truth-`);
+    const truth = new Scratch().temp('oosh-truth-');
     await regen(truth);
     const truthOosh = new Generated().init(truth).ooshFolder();
-    const seeded = mkdtempSync(`${tmpdir()}/oosh-seeded-`);
+    const seeded = new Scratch().temp('oosh-seeded-');
     cpSync(gen.ooshFolder(), `${seeded}/oosh`, { recursive: true });
     rmSync(`${seeded}/oosh/odocker`); // seed the e822a9f shape: a dropped generated file
     expect(readdirSync(`${seeded}/oosh`).sort()).not.toEqual(readdirSync(truthOosh).sort()); // DROP detected
@@ -65,7 +65,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
 
   it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const tmp = mkdtempSync(`${tmpdir()}/oosh-c2fail-`);
+    const tmp = new Scratch().temp('oosh-c2fail-');
     await regen(tmp, ['odocker']);
     const file = new Generated().init(tmp).oosh('odocker');
     const dropped = readFileSync(file, 'utf8').replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
@@ -87,7 +87,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     m.body = ['  create.result 0 "hi $1"'];
     c.methods = [m];
     const script = new M2OoshClass().init().create(c).toSource(); // generated OOSH, not hand-written
-    const tmp = mkdtempSync(`${tmpdir()}/oosh-result-`);
+    const tmp = new Scratch().temp('oosh-result-');
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
     // source /root/oosh/this -> the REAL create.result; greeter is sourced so it sets $RESULT in-process.
@@ -105,7 +105,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     m.body = ['  true # deliberately does not call create.result'];
     c.methods = [m];
     const script = new M2OoshClass().init().create(c).toSource();
-    const tmp = mkdtempSync(`${tmpdir()}/oosh-result-fail-`);
+    const tmp = new Scratch().temp('oosh-result-fail-');
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
     const out = bash(`export OOSH_DIR=${OOSH_DIR}; source ${OOSH_DIR}/this; source ${file}; greeter.hello Tron; echo "$RESULT"`).trim();

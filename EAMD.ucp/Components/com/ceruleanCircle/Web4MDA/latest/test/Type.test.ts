@@ -1,5 +1,5 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { readFileSync, readdirSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import type { Node } from 'typescript/unstable/ast';
 import type { CallExpression, ElementAccessExpression } from 'typescript/unstable/ast';
@@ -13,6 +13,7 @@ import { Mof } from '../src/ts/EAM/layer2/Mof.js';
 import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Source } from './Source.js';
+import { Scratch } from './Scratch.js';
 
 /** ONE type-checked program over a list of files (the TS7 checker, `typescript/unstable/sync`): opened, used, closed. */
 class CheckedProgram {
@@ -22,11 +23,11 @@ class CheckedProgram {
   }
   /** Type-check `files` (+ `extra` source texts, written beside them) as one program and hand `use` its program + checker. */
   with<T>(files: string[], extra: Record<string, string>, use: (program: Program, checker: Checker, absolute: string[], dir: string) => T): T {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-checked-`);
+    const dir = new Scratch().temp('web4mda-checked-');
     const config = `${dir}/tsconfig.json`;
     const absolute = files.map((f) => (f.startsWith('/') ? f : `${process.cwd()}/${f}`));
     for (const [name, text] of Object.entries(extra)) writeFileSync(`${dir}/${name}`, text);
-    writeFileSync(config, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true, typeRoots: [`${process.cwd()}/node_modules/@types`] }, include: [...absolute, ...Object.keys(extra).map((n) => `${dir}/${n}`)] }));
+    writeFileSync(config, JSON.stringify({ extends: `${process.cwd()}/tsconfig.json`, compilerOptions: { rootDir: '/', noEmit: true, typeRoots: [`${process.cwd()}/node_modules/@types`] }, include: [...absolute, ...Object.keys(extra).map((n) => `${dir}/${n}`)], exclude: [] })); // EXACTLY the listed files: the base exclude (…/test/**) would silently drop seeds that live in the in-repo scratch root
     const api = new API({ cwd: process.cwd() });
     try {
       const project = api.updateSnapshot({ openProject: config }).getProject(config);
@@ -272,7 +273,7 @@ class Sources {
   private walk(dir: string): void {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory()) this.walk(path);
+      if (entry.isDirectory() && !new M1Catalog().isScratch(path)) this.walk(path);
       else if (entry.name.endsWith('.ts')) this.found.push(path);
     }
   }
@@ -411,7 +412,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
 
   it('AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site', () => {
     const rule = new OneEntryPoint().init();
-    const scratch = mkdtempSync(`${tmpdir()}/web4mda-ac8-`);
+    const scratch = realpathSync(new Scratch().temp('web4mda-ac8-')); // the TS program reports REAL paths (it resolves the .tmp alias)
     const js = (name: string): string => `${process.cwd()}/${new Source().init().of(name).replace(/\.ts$/, '.js')}`; // AC4: the source's mirrored layout path
     const header = `import { Mof } from '${js('Mof')}';\nimport { UcpComponent } from '${js('UcpComponent')}';\n`;
     try {
@@ -445,7 +446,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
       const control = `${scratch}/control.ts`; // a modelled body STRING and a sibling primitive: not a reference to register
       writeFileSync(control, `${header}export class Control extends UcpComponent {\n  static quiet(): void {\n    const body = 'Mof.register(this);';\n    void body;\n    Mof.of(this);\n  }\n}\n`);
       const sites = rule.callSites([...new Sources().init('EAMD.ucp/Components').files.filter((f) => !f.includes('/latest/test/')), ...files, control]);
-      const seeded = sites.filter((site) => site.file.startsWith(scratch)).map((site) => site.method).sort();
+      const seeded = sites.filter((site) => resolve(site.file).startsWith(scratch)).map((site) => site.method).sort(); // sites name files cwd-RELATIVE; the scratch is absolute
       expect(seeded, 'each of the 19 seeds is a site, named by its METHOD').toEqual(Object.keys(seeds).map((n) => `boot${n}`).sort());
       expect(sites.filter((site) => site.file === new Source().init().of('UcpUnit'))).toEqual([{ file: new Source().init().of('UcpUnit'), method: 'start' }]); // the real one is still seen
       expect(sites.some((site) => site.file === control), 'the control is not a site').toBe(false);
@@ -461,7 +462,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
   }, 120000);
 
   it('NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN', () => {
-    const scratch = mkdtempSync(`${tmpdir()}/web4mda-dyn-`);
+    const scratch = new Scratch().temp('web4mda-dyn-');
     try {
       const seeds: Record<string, string> = {
         evalString: "eval('1 + 1');",

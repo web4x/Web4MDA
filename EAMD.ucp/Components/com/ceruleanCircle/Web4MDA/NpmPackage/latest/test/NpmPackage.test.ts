@@ -1,5 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ItemModel } from '../../../latest/src/ts/EAM/layer3/ItemModel.js';
 import { NpmDependency } from '../../../NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.js';
@@ -10,6 +9,7 @@ import { UcpComponent } from '../../../latest/src/ts/EAM/layer2/UcpComponent.js'
 import { UcpUnit } from '../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { Web4MDA } from '../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /** The same package with ONE field overridden — built through the public init(), never by touching a protected model. */
 class Variant {
@@ -105,7 +105,7 @@ describe('NpmPackage — package.json under unit management (spec/bootstrap.md r
 
   it('AC16: write() REFUSES a broken render and touches NO file — proven in a SCRATCH root, never against the real manifest', async () => {
     const before = readFileSync('package.json', 'utf8');
-    const scratch = mkdtempSync(`${tmpdir()}/web4mda-npm-`);
+    const scratch = new Scratch().temp('web4mda-npm-');
     try {
       const broken = new Variant().init({ startCommand: '' }).pkg;
       await expect(broken.write(scratch)).rejects.toThrow(/REFUSED/);

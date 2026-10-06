@@ -1,9 +1,9 @@
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NpmPackage } from '../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * The two bootstrap arms oopExpert did not claim (oopPO routed them to oopTester): AC6's COLD half
@@ -19,9 +19,9 @@ const seedOf = (fullText: string): string => {
 describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
   it('AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json', () => {
     const full = readFileSync('package.json', 'utf8');
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-seed-`);
+    const dir = new Scratch().temp('web4mda-seed-');
     for (const f of ['tsconfig.json', 'package-lock.json']) if (existsSync(f)) cpSync(f, `${dir}/${f}`);
-    for (const d of ['EAMD.ucp/Components', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true }); // the whole tree: every generated language lives in EAMD.ucp/Components/ (spec 12 inc 6 C4)
+    for (const d of ['EAMD.ucp/Components', 'scripts']) new Scratch().copy(d, `${dir}/${d}`); // the whole tree: every generated language lives in EAMD.ucp/Components/ (spec 12 inc 6 C4)
     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY — node_modules ABSENT, never symlinked (real cold shape)
     const r = Child.spawnSync('npm', ['start'], { cwd: dir, encoding: 'utf8', stdio: 'pipe', timeout: 300000 });
     expect(r.status, `npm start exit (stderr: ${(r.stderr ?? '').slice(-300)})`).toBe(0); // child status, never shell $? after a pipe
@@ -36,14 +36,14 @@ describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
   });
 
   it('AC5 at the ROOT (outside the generated files): the atomic WRITE path produces bytes byte-identical to the committed root package.json', async () => {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-write-`);
+    const dir = new Scratch().temp('web4mda-write-');
     await NpmPackage.of().write(dir); // real write path (temp + rename) to a scratch root, never the served repo
     expect(readFileSync(`${dir}/package.json`, 'utf8')).toBe(readFileSync('package.json', 'utf8'));
     rmSync(dir, { recursive: true, force: true });
   });
 
   it('AC5 root is failable: a drifted written manifest no longer matches the committed root file -> RED', async () => {
-    const dir = mkdtempSync(`${tmpdir()}/web4mda-drift-`);
+    const dir = new Scratch().temp('web4mda-drift-');
     await NpmPackage.of().write(dir);
     const written = readFileSync(`${dir}/package.json`, 'utf8');
     const drifted = written.replace('"name": "web4mda"', '"name": "web4mda-DRIFT"');
