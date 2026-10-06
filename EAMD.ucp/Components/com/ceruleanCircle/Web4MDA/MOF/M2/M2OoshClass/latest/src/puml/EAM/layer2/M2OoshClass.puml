@@ -1,6 +1,7 @@
 @startuml
 ' M2OoshClass — M1 class d6915648-b79c-43b9-ac03-826a8520e825
 class M2OoshClass extends M2ES2020Class {
+  +sources: string[] = ['odocker', 'oo']
   +constructor()
   +extension: string
   +directory: string

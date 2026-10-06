@@ -14,7 +14,8 @@ import { Generated } from './Generated.js';
  * Four arms, each proven FAILABLE (seed a real drop -> RED). Visibly skipped (never silent) when /root/oosh is absent.
  */
 const OOSH_DIR = process.env['OOSH_DIR'] ?? ''; // no machine-specific default (oopPO: /root/oosh is WODA-only, /Users/donges/oosh on Mac)
-const NAMES = ['odocker', 'oo'];
+/** The generated scripts as COMMITTED (the output side — a gate may read it; the product never derives its input from its output). */
+const NAMES = readdirSync(new Generated().init('').ooshFolder()).sort();
 const bash = (script: string): string =>
   Child.execSync(script, { shell: '/bin/bash', encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 const c2Functions = (file: string): string =>
@@ -169,4 +170,14 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     expect(imports, 'at least the greeter must exercise an import — never a hollow pass').toBeGreaterThan(0);
   });
 
+});
+
+describe('D3 — ONE source for the OOSH script list (I6.6): the input side is the OOSH target model, the gate reads the output', () => {
+  it('the committed generated oosh folder (derived) EQUALS the declared sources of M2OoshClass; a divergence either way is RED (seeded on copies)', () => {
+    const declared = [...new M2OoshClass().init().sources].sort();
+    expect(NAMES.length).toBeGreaterThan(0); // not a hollow green: the committed folder holds scripts
+    expect(NAMES).toEqual(declared);
+    expect(() => expect(NAMES).toEqual([...declared, 'ghostScript'].sort()), 'seed: a script declared but never generated').toThrow();
+    expect(() => expect(NAMES.slice(1)).toEqual(declared), 'seed: a committed generated script deleted').toThrow();
+  });
 });

@@ -1,4 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
@@ -90,6 +91,15 @@ export class M2OoshClassDefinition {
           uuid: 'f9d0314d-a9ba-452c-8003-cd7f692f15de',
           name: 'NameUuid',
           declaredBy: 'NameUuid',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'f029603d-4b33-45b5-b6a4-a4cd45a3486c',
+          name: 'sources',
+          type: 'string[]',
+          visibility: 'public',
+          initializer: "['odocker', 'oo']",
         }),
       ],
       methods: [
@@ -329,7 +339,7 @@ export class M2OoshClassDefinition {
               uuid: 'ec53b338-4fb0-4218-98e0-e366aeaf9129',
               name: 'names',
               type: 'string[]',
-              defaultValue: "['odocker', 'oo']",
+              defaultValue: 'this.sources',
             }),
             new ParameterModel().init({
               uuid: 'af8a206e-9049-43d9-8b5d-f09a68d614f7',
@@ -670,7 +680,7 @@ export class M2OoshClassDefinition {
             'void M1Catalog.load()',
             '  .then(() => M1Layout.load(new M1Catalog().init()))',
             '  .then(() => {',
-            "  void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], '', true).then((paths) => paths.forEach((p) => console.log(p)));",
+            "  void new M2OoshClass().init().generate(sourceDir, undefined, '', true).then((paths) => paths.forEach((p) => console.log(p)));",
             '});',
             'return true;',
           ],

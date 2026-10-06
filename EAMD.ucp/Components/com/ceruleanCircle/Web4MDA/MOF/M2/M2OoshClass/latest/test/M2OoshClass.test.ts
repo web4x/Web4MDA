@@ -1,7 +1,7 @@
 import { Child } from '../../../../../latest/test/Child.js';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
@@ -198,6 +198,42 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
       const g1 = lang.create(model).toSource();
       const g2 = lang.create(lang.parse(model.name, g1)).toSource();
       expect(g2, model.name).toBe(g1);
+    }
+  });
+});
+
+describe('M2OoshClass — D3 BEHAVIOUR (I6.6): the script list is the model attribute `sources`, read by EXECUTED code, never a grep', () => {
+  it('generate() with no list attempts EXACTLY the declared sources — a 3rd declared script IS attempted', async () => {
+    const m2 = new M2OoshClass().init();
+    m2.sources = [...m2.sources, 'ghostScript'];
+    const empty = mkdtempSync(`${tmpdir()}/oosh-d3-`);
+    const warned: string[] = [];
+    const spy = vi.spyOn(console, 'warn').mockImplementation((message: unknown) => {
+      warned.push(String(message));
+    });
+    try {
+      expect(await m2.generate(empty, undefined, '', true)).toEqual([]); // every source missing -> nothing written, every name VISIBLY skipped
+    } finally {
+      spy.mockRestore();
+      rmSync(empty, { recursive: true, force: true });
+    }
+    expect(warned.map((w) => /SKIPPED (\S+):/.exec(w)?.[1])).toEqual(m2.sources);
+  });
+
+  it('start() passes NO list: generate is called with names undefined, so the attempt set is the model attribute (seed: a hard-coded list -> RED)', async () => {
+    const generate = vi.spyOn(M2OoshClass.prototype, 'generate').mockResolvedValue([]);
+    const before = process.env['OOSH_DIR'];
+    process.env['OOSH_DIR'] = '/nowhere/oosh';
+    try {
+      const entry = `${tmpdir()}/d3-start-probe`;
+      expect(M2OoshClass.start(['node', entry], new URL(entry, 'file:///').href)).toBe(true);
+      await vi.waitFor(() => expect(generate).toHaveBeenCalledTimes(1)); // start generates AFTER (re)loading the catalog + layout
+      expect(generate.mock.calls[0]?.[0]).toBe('/nowhere/oosh');
+      expect(generate.mock.calls[0]?.[1]).toBeUndefined();
+    } finally {
+      generate.mockRestore();
+      if (before === undefined) delete process.env['OOSH_DIR'];
+      else process.env['OOSH_DIR'] = before;
     }
   });
 });

@@ -14,6 +14,7 @@ import { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.
 import { NameUuid } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/NameUuid.class.js';
 
 export class M2OoshClass extends M2ES2020Class {
+  sources: string[] = ['odocker', 'oo'];
   constructor() {
     super();
   }
@@ -140,7 +141,7 @@ export class M2OoshClass extends M2ES2020Class {
     return this.parse(name, await file.read());
   }
 
-  async generate(sourceDir: string, names: string[] = ['odocker', 'oo'], home = '', allowMissing = false): Promise<string[]> {
+  async generate(sourceDir: string, names: string[] = this.sources, home = '', allowMissing = false): Promise<string[]> {
     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
     const layout = new M1Catalog().init().homeLayout(home);
     const written = [];
@@ -288,7 +289,7 @@ export class M2OoshClass extends M2ES2020Class {
     void M1Catalog.load()
       .then(() => M1Layout.load(new M1Catalog().init()))
       .then(() => {
-      void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], '', true).then((paths) => paths.forEach((p) => console.log(p)));
+      void new M2OoshClass().init().generate(sourceDir, undefined, '', true).then((paths) => paths.forEach((p) => console.log(p)));
     });
     return true;
   }

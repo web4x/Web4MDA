@@ -23,6 +23,8 @@ import { NameUuid } from '../../../../../../../../latest/src/ts/EAM/layer2/NameU
  * `create.result <RETURN_VALUE> <RESULT>`. An instance of M3Class. Owner: oopBashExpert@WODA.prod.
  */
 export class M2OoshClass extends M2ES2020Class {
+  sources: string[] = ['odocker', 'oo'];
+
   constructor() {
     super();
   }
@@ -165,7 +167,7 @@ export class M2OoshClass extends M2ES2020Class {
    * M2 → M1: the M2 target (`new M2OoshClass().init()`) makes the M1 class, M1 saves.
    * Returns the written paths.
    */
-  async generate(sourceDir: string, names: string[] = ['odocker', 'oo'], home = '', allowMissing = false): Promise<string[]> {
+  async generate(sourceDir: string, names: string[] = this.sources, home = '', allowMissing = false): Promise<string[]> {
     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
     const layout = new M1Catalog().init().homeLayout(home);
     const written = [];
@@ -322,7 +324,7 @@ export class M2OoshClass extends M2ES2020Class {
     void M1Catalog.load()
       .then(() => M1Layout.load(new M1Catalog().init()))
       .then(() => {
-      void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], '', true).then((paths) => paths.forEach((p) => console.log(p)));
+      void new M2OoshClass().init().generate(sourceDir, undefined, '', true).then((paths) => paths.forEach((p) => console.log(p)));
     });
     return true;
   }
