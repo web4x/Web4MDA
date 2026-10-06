@@ -40,7 +40,7 @@ export class TestFolder {
       'latest/test/fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
       'latest/test/fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
       'MOF/M2/M2OoshClass/latest/test/fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
-      'latest/test/gates/GarbageSweep.ts': 'a37e8f6f62f38ba59828ffcc2fe89bdb09377ee2f2c2422af05a7f4d9e77e901',
+      'latest/test/gates/GarbageSweep.ts': '5da775e7dc080b5b2592dfb277b21713a6120563c380b3f98240305f71c7c45b',
       'latest/test/gates/GenAtomicityProbe.ts': 'd17edef29d983e0092efb40dfa14894ee5193e4032763960bc7751658696d28f',
       'latest/test/gates/NoEscapeProbe.ts': 'e726870e42125d403ac22c0bdad56397bdab6dac765748a443770949145188dc',
       'latest/test/gates/NpmTestPorcelainProbe.ts': '19aa0b73200f84a8038dce0fa69321b9082c0d027f28ebeaec9a0a738f6fddb0',

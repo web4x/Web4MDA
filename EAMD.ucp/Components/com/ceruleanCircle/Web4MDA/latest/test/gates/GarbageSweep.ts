@@ -10,12 +10,20 @@ import { Scratch } from '../Scratch.js';
  *   - OS temp root, by NAME: web4mda-*, w4mda-*, oe-*, oosh-g1-*, oosh-regen-*, oosh-truth-*, oopTester-*;
  *   - OS temp root, by CONTENT: `<entry>/ssr` Vite caches whose files reference this repo (`/EAMD.ucp/Components/` or the
  *     old `/src/MOF/` layout) — other teams' ssr caches are not ours and are not counted;
+ *   - OS temp root, by CONTENT: `tmp.*` (mktemp's default name) holding an OOSH colour env file (color.env,
+ *     color.names.env, bold.color.names.env, setup.color.env, lineFormat.env — what oosh writes into a CONFIG_PATH) or a
+ *     file referencing this repo — the M2OoshGate `CONFIG_PATH=$(mktemp -d)` leak Tron found (1868 dirs, 2026-10-06) while
+ *     this sweep reported 0; an empty or foreign `tmp.*` is not counted (no evidence it is ours);
  *   - home root, by NAME: oopExpert-*, oopTester-*;
  *   - the in-repo scratch root (Scratch.home) beyond its LIVE caches: logs, npm, tmp; inside tmp node-compile-cache,
  *     tsx-0 and `run-<pid>` only while that pid is alive (Scratch.run removes its own folder at teardown).
  * SKIPPED, never silently excluded: `claude-0` in the OS temp root is HARNESS-OWNED — Tron 2026-10-06: no agent work in
  * /tmp, its reads are denied — so garbage INSIDE it cannot be counted; it is reported as SKIPPED with that reason in
  * every OS-temp pattern. An entry that cannot be read is SKIPPED with its error code.
+ *
+ * ★ NAMED RESIDUAL — the pattern list is HAND-WRITTEN: the sweep only sees garbage SHAPES someone already named. A NEW
+ * shape is invisible to it and counts 0 (proven: `tmp.*` was missing and 1868 leaked dirs reported GREEN). GREEN here
+ * means "none of the KNOWN shapes", never "no garbage" — it is not a completeness proof; every new shape must be added.
  *
  * SEED (`--seed`, failability): creates `<OS temp root>/web4mda-x`, sweeps (the web4mda-* count must rise by exactly 1,
  * naming it), removes it, sweeps again (back to the count before). Exit 0 = caught and removed.
@@ -34,6 +42,8 @@ export class GarbageSweep {
   static readonly TEMP_NAMES = ['web4mda-', 'w4mda-', 'oe-', 'oosh-g1-', 'oosh-regen-', 'oosh-truth-', 'oopTester-'];
   static readonly HOME_NAMES = ['oopExpert-', 'oopTester-'];
   static readonly SSR_MARKERS = ['/EAMD.ucp/Components/', '/src/MOF/'];
+  static readonly MKTEMP_PREFIX = 'tmp.';
+  static readonly OOSH_COLOUR_ENV = ['color.env', 'color.names.env', 'bold.color.names.env', 'setup.color.env', 'lineFormat.env'];
   static readonly LIVE_SCRATCH = ['logs', 'npm', 'tmp'];
   static readonly LIVE_SCRATCH_TMP = ['node-compile-cache', 'tsx-0'];
 
@@ -52,6 +62,7 @@ export class GarbageSweep {
     return [
       ...GarbageSweep.TEMP_NAMES.map((p) => this.byName(`${this.tempRoot}/${p}*`, this.tempRoot, temp, p)),
       this.ssr(temp),
+      this.mktemp(temp),
       ...GarbageSweep.HOME_NAMES.map((p) => this.byName(`${this.homeRoot}/${p}*`, this.homeRoot, this.entries(this.homeRoot), p)),
       this.scratch(),
     ];
@@ -95,6 +106,30 @@ export class GarbageSweep {
       }
       try {
         if (this.references(dir)) r.find(dir);
+      } catch (error) {
+        r.skip(dir, `unreadable (${(error as { code?: string }).code ?? 'error'})`);
+      }
+    }
+    return r;
+  }
+
+  /** `tmp.*` dirs that are OURS by content: an OOSH colour env file directly inside, or any file referencing this repo. */
+  private mktemp(names: string[]): SweepReport {
+    const r = new SweepReport().init(
+      `${this.tempRoot}/${GarbageSweep.MKTEMP_PREFIX}* holding ${GarbageSweep.OOSH_COLOUR_ENV.join(' | ')} or referencing ${GarbageSweep.SSR_MARKERS.join(' | ')}`,
+      names.length,
+    );
+    for (const n of names) {
+      const why = this.skipReason(this.tempRoot, n);
+      if (why !== '') {
+        r.skip(`${this.tempRoot}/${n}`, why);
+        continue;
+      }
+      if (!n.startsWith(GarbageSweep.MKTEMP_PREFIX)) continue;
+      const dir = `${this.tempRoot}/${n}`;
+      try {
+        if (!lstatSync(dir).isDirectory()) continue;
+        if (readdirSync(dir).some((f) => GarbageSweep.OOSH_COLOUR_ENV.includes(f)) || this.references(dir)) r.find(dir);
       } catch (error) {
         r.skip(dir, `unreadable (${(error as { code?: string }).code ?? 'error'})`);
       }

@@ -62,7 +62,7 @@ describe('GarbageSweep — the H5b sweep (plan 2026-10-06), failable on fake roo
 
   it('a clean tree counts 0 in EVERY pattern over a non-empty TOTAL (not a hollow green); TOTAL = CHECKED + SKIPPED', () => {
     const reports = fake.reports();
-    expect(reports).toHaveLength(GarbageSweep.TEMP_NAMES.length + 1 + GarbageSweep.HOME_NAMES.length + 1);
+    expect(reports).toHaveLength(GarbageSweep.TEMP_NAMES.length + 2 + GarbageSweep.HOME_NAMES.length + 1);
     for (const r of reports) {
       expect(r.found, r.pattern).toEqual([]);
       expect(r.total, r.pattern).toBeGreaterThan(0);
@@ -89,11 +89,26 @@ describe('GarbageSweep — the H5b sweep (plan 2026-10-06), failable on fake roo
     for (const d of ['vite-ours', 'vite-old', 'vite-theirs']) fake.remove(`tmp/${d}`);
   });
 
+  it('failable by CONTENT: ONE planted tmp.* holding an OOSH colour env file is FOUND 1 (the M2OoshGate mktemp leak Tron found)', () => {
+    const pattern = 'or referencing /EAMD.ucp/Components/ | /src/MOF/';
+    expect(fake.report(pattern).found).toEqual([]);
+    fake.plant('tmp/tmp.OoshColour/color.env', 'COLOR_RED="\\e[31m"\n');
+    expect(fake.report(pattern).found).toEqual([`${fake.root}/tmp/tmp.OoshColour`]);
+    // ours by a repo reference too; NOT ours: a foreign tmp.*, an EMPTY tmp.* (no evidence), a colour file outside tmp.*
+    fake.plant('tmp/tmp.RepoRef/script.sh', 'source /var/dev/x/EAMD.ucp/Components/com/y/oosh/odocker\n');
+    fake.plant('tmp/tmp.Foreign/notes.txt', 'another tool\n');
+    fake.plantDir('tmp/tmp.Empty');
+    fake.plant('tmp/not-mktemp/color.env', 'COLOR_RED=x\n');
+    expect(fake.report(pattern).found.sort()).toEqual([`${fake.root}/tmp/tmp.OoshColour`, `${fake.root}/tmp/tmp.RepoRef`]);
+    for (const d of ['tmp.OoshColour', 'tmp.RepoRef', 'tmp.Foreign', 'tmp.Empty', 'not-mktemp']) fake.remove(`tmp/${d}`);
+    expect(fake.report(pattern).found).toEqual([]);
+  });
+
   it('claude-0 is SKIPPED with its reason in every OS-temp pattern — counted in TOTAL, garbage inside it never read', () => {
     fake.plantDir('tmp/claude-0/session/web4mda-hidden/ssr');
     fake.plant('tmp/claude-0/session/web4mda-hidden/ssr/z.mjs', '/EAMD.ucp/Components/');
     const temp = fake.reports().filter((r) => r.pattern.startsWith(`${fake.root}/tmp/`));
-    expect(temp).toHaveLength(GarbageSweep.TEMP_NAMES.length + 1);
+    expect(temp).toHaveLength(GarbageSweep.TEMP_NAMES.length + 2);
     for (const r of temp) {
       expect(r.skipped.map((s) => s.path), r.pattern).toEqual([`${fake.root}/tmp/claude-0`]);
       expect(r.skipped[0]?.reason, r.pattern).toContain('harness-owned');
