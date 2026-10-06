@@ -13,13 +13,13 @@ Everything below is a consequence of that sentence. A free function, a helper, a
 One class per file; the file is named after the class, exactly.
 
 ```
-src/Web4MDA.ts        → export class Web4MDA
-test/Web4MDA.test.ts  → tests for Web4MDA
-src/ScenarioUnit.ts   → export class ScenarioUnit
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts            → export class Web4MDA
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Web4MDA.test.ts                     → tests for Web4MDA
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.ts → export class ScenarioUnit
 ```
 
 - **Never `index.ts`, `utils.ts`, `helpers.ts`, `types.ts`, `common.ts`.** Those names announce that the content has no owner.
-- The test file carries the class name too, in `test/` mirroring `src/`: `test/<same path>/<Class>.test.ts` — never next to the class.
+- The test file carries the class name too, in each component's `latest/test/` mirroring its `latest/src/`: `<Component>/latest/test/<Class>.test.ts` — never next to the class.
 - Barrel files (`index.ts` re-exporting everything) are not needed: importers name the class they want, `import { Web4MDA } from './Web4MDA.js'`.
 
 ## 2. No code outside a class
