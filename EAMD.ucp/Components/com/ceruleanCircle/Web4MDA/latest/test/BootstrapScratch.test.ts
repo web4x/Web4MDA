@@ -42,16 +42,18 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     expect(catalog.scratchAlias).toBe('.tmp');
     expect(scratch.home).toBe(`${process.cwd()}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/${catalog.scratchFolder}/`);
     const t = scratch.temp('h2-probe-');
-    expect(t.startsWith(`${process.cwd()}/${catalog.scratchAlias}/h2-probe-`)).toBe(true); // addressed through the short alias…
+    expect(t.startsWith(`${process.cwd()}/${catalog.scratchAlias}/`) && t.startsWith(`${scratch.tmp}/h2-probe-`)).toBe(true); // addressed through the short alias, inside this run's folder…
     expect(realpathSync(t).startsWith(scratch.home)).toBe(true); // …physically inside the ONE scratch root
     expect(existsSync(t)).toBe(true);
   });
 
-  it('TMPDIR BY CONSTRUCTION: this worker has the SHORT in-repo alias as its OS tmpdir, and the alias resolves into the scratch tmp', () => {
+  it('TMPDIR BY CONSTRUCTION: this worker has its RUN folder under the SHORT in-repo alias as OS tmpdir; the alias resolves into the scratch tmp', () => {
     expect(process.env.TMPDIR).toBe(scratch.tmp);
-    expect(osTemp()).toBe(`${process.cwd()}/${catalog.scratchAlias}`);
-    expect(lstatSync(osTemp()).isSymbolicLink()).toBe(true);
-    expect(realpathSync(osTemp())).toBe(target);
+    expect(osTemp()).toMatch(new RegExp(`^${process.cwd()}/\\${catalog.scratchAlias}/run-\\d+$`)); // Scratch.run (globalSetup): the run's own folder
+    const alias = `${process.cwd()}/${catalog.scratchAlias}`;
+    expect(lstatSync(alias).isSymbolicLink()).toBe(true);
+    expect(realpathSync(alias)).toBe(target);
+    expect(realpathSync(osTemp()).startsWith(`${target}/run-`)).toBe(true);
     expect(`${osTemp()}/tsx-0/4194304.pipe`.length, 'a unix socket path must fit sun_path (108 bytes incl. NUL)').toBeLessThan(108);
     expect(`${target}/tsx-0/4194304.pipe`.length, 'why the alias exists: the real path does NOT fit').toBeGreaterThan(107);
   });
@@ -89,6 +91,15 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     writeFileSync(`${root}/C/latest/test/Kept.test.ts`, '');
     expect(scratch.list(root).sort()).toEqual(['C', 'C/latest', 'C/latest/test', 'C/latest/test/Kept.test.ts']);
     expect((readdirSync(root, { recursive: true, encoding: 'utf8' }) as string[]).some((f) => f.endsWith('Planted.test.ts'))).toBe(true); // the flat listing SEES it
+  });
+
+  it('GROWTH GUARD: sweep() removes run folders of DEAD processes and keeps live ones (seed -> RED if it did not)', () => {
+    const base = scratch.temp('h2-sweep-');
+    let dead = 4194000;
+    while ((() => { try { process.kill(dead, 0); return true; } catch (e) { return (e as { code?: string }).code === 'EPERM'; } })()) dead -= 1; // a pid with no process
+    for (const n of [`run-${dead}`, `run-${process.pid}`, 'not-a-run']) mkdirSync(`${base}/${n}`);
+    expect(scratch.sweep(base)).toEqual([`run-${dead}`]);
+    expect(readdirSync(base).sort()).toEqual(['not-a-run', `run-${process.pid}`].sort()); // live run and foreign entries untouched
   });
 
   it('the copy skips the scratch folder; a plain recursive copy would carry it (seed -> RED)', () => {

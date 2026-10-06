@@ -86,7 +86,7 @@ class WholeTreeConfig {
         extends: `${process.cwd()}/tsconfig.json`,
         compilerOptions: { rootDir: root, noEmit: true, declaration: false, declarationMap: false, sourceMap: false, typeRoots: [`${process.cwd()}/node_modules/@types`] },
         include: [`${root}/EAMD.ucp/Components/**/*.ts`], // AC4b: sources AND tests, both under EAMD.ucp/Components/
-        exclude: [], // the real tsconfig excludes the tests from the BUILD; this check covers them
+        exclude: [`${root}/EAMD.ucp/Components/**/latest/${new M1Catalog().scratchFolder}/**`], // the real tsconfig excludes the tests from the BUILD; this check covers them — never the scratch folder (H3: copies live there)
       }),
     );
     return this;
