@@ -1,0 +1,30 @@
+(node:3070512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3070524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-s2iso
+
+(node:3070603) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3070615) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3070626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > every new class has the radical-OOP shape; BrowserFile/BrowserFolder are Processes (the layer-4 marker) 3ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > binds 127.0.0.1 ONLY — measured from the OS in the child process, not from a constant 0ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > a BrowserFile/BrowserFolder round trip EQUALS the NodeJS round trip (both directions, list included) 140ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > CONTROL: a well-formed write CHANGES the file — the side-effect probe below can see a change 12ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 escapes: '..', an absolute path and a symlink leaving the root are each REFUSED — and nothing lands outside 20ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: text/plain, form-urlencoded, multipart, Origin null, a foreign Origin, a foreign Host and the localhost name are each REFUSED and leave the file UNCHANGED 19ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: an over-cap body is REFUSED and changes nothing; an operation outside the contract is refused 106ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: a CORS preflight (OPTIONS) and every non-POST method are REFUSED BY THE METHOD GUARD (its reason, not a later guard's) and never answered with an allow header 4ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: NO response carries an Access-Control-Allow-* header — refused, failed or served alike 10ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > the refusals happen BEFORE any fs touch and are failable in-process: every escape shape is named 2ms
+ ✓ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > close() leaves no listener: an in-process server stops accepting 5ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:51:57
+   Duration  2.27s (transform 44%, tests 41%, setup 13%, import 2%)
+

@@ -1,0 +1,42 @@
+(node:3809606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3809618) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3809697) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/NodeJSFile.test.ts (6 tests | 1 failed) 186ms
+   ❯ spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises (6)
+     × NO STORED PATH: the location is DERIVED — a unit re-parented after construction acts at its NEW place (+ seed -> RED) 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > NO STORED PATH: the location is DERIVED — a unit re-parented after construction acts at its NEW place (+ seed -> RED)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "NodeJSFolder.name stores '/tmp/web4mda-nodejs-ewHTVC/derived'",
++ ]
+
+ ❯ test/NodeJSFile.test.ts:159:50
+    157|     expect(readFileSync(`${tmp}/derived/late.txt`, 'utf8')).toBe('here…
+    158|     const rule = new StoredPath().init();
+    159|     expect([...rule.in(root), ...rule.in(file)]).toEqual([]);
+       |                                                  ^
+    160|     class Remembers extends NodeJSFile {
+    161|       at = '';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  14:13:01
+   Duration  1.18s (transform 69%, tests 18%, setup 12%, import 1%)
+

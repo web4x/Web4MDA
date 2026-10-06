@@ -1,0 +1,1058 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:1940360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940383) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940402) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940414) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1940501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940513) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940494) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940507) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940539) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940495) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts (0 test)
+TestFolder: 59 tests, 14 machinery (declared 14):
+  Components/com/ceruleanCircle/Web4MDA/latest/test/CatalogOracle.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/Slow.fixture.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/GenAtomicityProbe.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/ScratchClone.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/SuiteTreeTouchProbe.ts
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM5: every backticked repo-file citation in README + spec/*.md RESOLVES in the tree, except the EXACT asserted allowance set
+doc-rot ARM5: 139 repo-file citations, 10 allowed (printed so none hides):
+README.md src/Once.ts [unbuilt]
+spec/component-model.md src/X.ts [placeholder]
+spec/eamd-ucp.md src/MOF/Loose.ts [seed]
+spec/eamd-ucp.md src/X.ts [placeholder]
+spec/index.md session/base-skills/radical-oop-law.md [cross-repo]
+spec/mof.md scripts/preflight.mjs [struck]
+spec/mof.md test/Preflight.test.ts [struck]
+spec/once.md src/Once.ts [unbuilt]
+spec/oosh-mda.md session/base-skills/gating-canon.md [cross-repo]
+spec/ucp.md src/Container.ts [retired]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts (4 tests | 1 failed) 162ms
+   ❯ bootstrap AC6 cold-half + AC5 root (oopTester) (4)
+     × AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json 139ms
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts (18 tests | 2 failed) 181ms
+   ❯ spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) (12)
+     × ARM5: every backticked repo-file citation in README + spec/*.md RESOLVES in the tree, except the EXACT asserted allowance set 59ms
+   ❯ ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) (6)
+     × ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 41ms
+(node:1940679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts (5 tests | 1 failed) 185ms
+   ❯ spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) (5)
+     × the GENERATED surface (js, thinglish.ts, thinglish.js — derived walk; ts is the components' own src, scanned above, never mirrored into gen/): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language 31ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts (4 tests | 2 failed) 284ms
+   ❯ AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage) (4)
+     × GREEN on the real tree: the machinery present EQUALS the declared set, byte-exact — nothing undeclared, missing or drifted; printed 189ms
+     × CONTENT ARM — S5 (oopTester 73c7e15): a source class APPENDED to a DECLARED file is RED — in a helper, a probe, a fixture, and in TestFolder.ts itself 16ms
+(node:1940698) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940723) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts (7 tests | 2 failed) 291ms
+   ❯ node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") (7)
+     × ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error 133ms
+     × under node 22 the launcher is a pass-through: the same artifacts, no re-exec message 66ms
+(node:1940742) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940778) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts (7 tests | 7 failed) 833ms
+   ❯ ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (7)
+     × the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b) 251ms
+     × AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED) 92ms
+     × is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED 97ms
+     × is failable: a step removed from the `generate` chain — its artifacts are not produced → RED 58ms
+     × is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED 67ms
+     × is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file 85ms
+     × is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED) 179ms
+(node:1940893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts (3 tests | 2 failed) 2932ms
+   ❯ src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) (3)
+     × the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous) 1034ms
+     × is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN 1168ms
+(node:1941281) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940893) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:1941493) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1940893) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:1941610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941694) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941701) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1941884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942295) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942566) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942645) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942667) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942821) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942877) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942905) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1942956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts (12 tests | 1 failed) 10148ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (12)
+     × AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 2544ms
+(node:1942986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts (9 tests | 1 failed) 11718ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog 2546ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts (3 tests | 1 failed) 13369ms
+   ❯ spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it (3)
+     × G-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed) 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts ]
+Error: ENOENT: no such file or directory, scandir 'gen/EAMD.ucp/Components'
+ ❯ Placement.dirs Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts:31:12
+     29|   /** Every directory under `root`, descending INTO every folder (a ne…
+     30|   dirs(root: string): string[] {
+     31|     return readdirSync(root, { withFileTypes: true }).flatMap((e) => (…
+       |            ^
+     32|   }
+     33|   /** The component placements below the Package folder P: `<ns...>/<C…
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts:233:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts:23:55
+     21|     const dir = mkdtempSync(`${tmpdir()}/web4mda-seed-`);
+     22|     for (const f of ['tsconfig.json', 'package-lock.json']) if (exists…
+     23|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${dir…
+       |                                                       ^
+     24|     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY —…
+     25|     const r = Child.spawnSync('npm', ['start'], { cwd: dir, encoding: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > the GENERATED surface (js, thinglish.ts, thinglish.js — derived walk; ts is the components' own src, scanned above, never mirrored into gen/): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language
+Error: ENOENT: no such file or directory, scandir 'gen'
+ ❯ Walk.files Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts:47:12
+     45|   }
+     46|   files(root: string): string[] {
+     47|     return readdirSync(root, { withFileTypes: true }).flatMap((e) => (…
+       |            ^
+     48|   }
+     49| }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts:73:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts > spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it > G-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed)
+Error: ENOENT: no such file or directory, scandir '/tmp/web4mda-ac6-JMd6yg/gen'
+ ❯ Walk.files Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:71:12
+     69|   constructor() {}
+     70|   files(root: string): string[] {
+     71|     return readdirSync(root, { withFileTypes: true }).flatMap((e) => (…
+       |            ^
+     72|   }
+     73| }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:131:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts:40:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > under node 22 the launcher is a pass-through: the same artifacts, no re-exec message
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts:79:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)
+AssertionError: the working gen/ must BE the committed gen/ for the comparison below to mean "committed": expected ' M Components/com/ceruleanCircle/Web4…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/js/EAM/layer2/M1Graph.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/thinglish.js/EAM/layer2/M1Graph.class.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/thinglish.ts/EAM/layer2/M1Graph.class.ts
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/js/EAM/layer2/M1Sample.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/thinglish.js/EAM/layer2/M1Sample.class.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/thinglish.ts/EAM/layer2/M1Sample.class.ts
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js
++  M Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts
++  M Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Web4MDA.js
++  M Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Web4MDA.class.js
++  M Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Web4MDA.class.ts
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/mmd/EAM/layer4/BrowserFile.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/puml/EAM/layer4/BrowserFile.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/svg/EAM/layer4/BrowserFile.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/mmd/EAM/layer4/BrowserFolder.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/puml/EAM/layer4/BrowserFolder.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/svg/EAM/layer4/BrowserFolder.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/mmd/EAM/layer2/DefaultFile.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/mmd/EAM/layer3/File.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/puml/EAM/layer2/DefaultFile.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/puml/EAM/layer3/File.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/svg/EAM/layer2/DefaultFile.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/svg/EAM/layer3/File.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/mmd/EAM/layer2/DefaultFolder.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/puml/EAM/layer2/DefaultFolder.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/svg/EAM/layer2/DefaultFolder.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer2/FileServer.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer3/FileServerModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer2/FileServer.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer3/FileServerModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer2/FileServer.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer3/FileServerModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/puml/EAM/layer2/M1Class.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/svg/EAM/layer2/M1Class.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/mmd/EAM/layer2/M1Graph.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/puml/EAM/layer2/M1Graph.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/svg/EAM/layer2/M1Graph.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/mmd/EAM/layer2/M1Sample.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/puml/EAM/layer2/M1Sample.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/svg/EAM/layer2/M1Sample.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/mmd/EAM/layer2/M2AbstractAttribute.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/puml/EAM/layer2/M2AbstractAttribute.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/svg/EAM/layer2/M2AbstractAttribute.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/mmd/EAM/layer2/M2AbstractClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/puml/EAM/layer2/M2AbstractClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/svg/EAM/layer2/M2AbstractClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/mmd/EAM/layer2/M2AbstractCollection.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/puml/EAM/layer2/M2AbstractCollection.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/svg/EAM/layer2/M2AbstractCollection.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/mmd/EAM/layer2/M2AbstractRelationship.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/puml/EAM/layer2/M2AbstractRelationship.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/svg/EAM/layer2/M2AbstractRelationship.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/mmd/EAM/layer2/M2ES2020Attribute.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/puml/EAM/layer2/M2ES2020Attribute.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/svg/EAM/layer2/M2ES2020Attribute.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/mmd/EAM/layer2/M2ES2020Class.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/puml/EAM/layer2/M2ES2020Class.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/svg/EAM/layer2/M2ES2020Class.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/mmd/EAM/layer2/M2MermaidAttribute.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/puml/EAM/layer2/M2MermaidAttribute.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/svg/EAM/layer2/M2MermaidAttribute.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/mmd/EAM/layer2/M2MermaidClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/puml/EAM/layer2/M2MermaidClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/svg/EAM/layer2/M2MermaidClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/mmd/EAM/layer2/M2OoshClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/puml/EAM/layer2/M2OoshClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/svg/EAM/layer2/M2OoshClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/mmd/EAM/layer2/M2PlantUmlAttribute.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/puml/EAM/layer2/M2PlantUmlAttribute.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/svg/EAM/layer2/M2PlantUmlAttribute.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/mmd/EAM/layer2/M2PlantUmlClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/puml/EAM/layer2/M2PlantUmlClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/svg/EAM/layer2/M2PlantUmlClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/mmd/EAM/layer2/M2ThinglishClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/puml/EAM/layer2/M2ThinglishClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/svg/EAM/layer2/M2ThinglishClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/mmd/EAM/layer2/M2ThinglishTypescriptClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/puml/EAM/layer2/M2ThinglishTypescriptClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/svg/EAM/layer2/M2ThinglishTypescriptClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/mmd/EAM/layer2/M2TypescriptAttribute.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/puml/EAM/layer2/M2TypescriptAttribute.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/svg/EAM/layer2/M2TypescriptAttribute.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/mmd/EAM/layer2/M2TypescriptClass.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/puml/EAM/layer2/M2TypescriptClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/svg/EAM/layer2/M2TypescriptClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/mmd/EAM/layer2/M3Attribute.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/puml/EAM/layer2/M3Attribute.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/svg/EAM/layer2/M3Attribute.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/mmd/EAM/layer2/M3Class.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/puml/EAM/layer2/M3Class.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/svg/EAM/layer2/M3Class.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/mmd/EAM/layer2/M3Method.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/puml/EAM/layer2/M3Method.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/svg/EAM/layer2/M3Method.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/mmd/EAM/layer2/M3Relationship.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/puml/EAM/layer2/M3Relationship.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/svg/EAM/layer2/M3Relationship.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/mmd/EAM/layer2/Namespace.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/puml/EAM/layer2/Namespace.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/svg/EAM/layer2/Namespace.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/mmd/EAM/layer2/NodeJSFile.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/puml/EAM/layer2/NodeJSFile.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/svg/EAM/layer2/NodeJSFile.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/mmd/EAM/layer2/NodeJSFolder.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/puml/EAM/layer2/NodeJSFolder.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/svg/EAM/layer2/NodeJSFolder.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/mmd/EAM/layer2/NpmDependency.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/mmd/EAM/layer3/NpmDependencyModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/puml/EAM/layer2/NpmDependency.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/puml/EAM/layer3/NpmDependencyModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/svg/EAM/layer2/NpmDependency.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/svg/EAM/layer3/NpmDependencyModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/mmd/EAM/layer2/NpmPackage.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/mmd/EAM/layer3/NpmPackageModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/puml/EAM/layer2/NpmPackage.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/puml/EAM/layer3/NpmPackageModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/svg/EAM/layer2/NpmPackage.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/svg/EAM/layer3/NpmPackageModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/mmd/EAM/layer2/OoshUnit.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/mmd/EAM/layer3/OoshUnitModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/puml/EAM/layer2/OoshUnit.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/puml/EAM/layer3/OoshUnitModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/svg/EAM/layer2/OoshUnit.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/svg/EAM/layer3/OoshUnitModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/mmd/EAM/layer2/Package.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/mmd/EAM/layer3/PackageModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/puml/EAM/layer2/Package.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/puml/EAM/layer3/PackageModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/svg/EAM/layer2/Package.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/svg/EAM/layer3/PackageModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/mmd/EAM/layer2/PlantUmlServer.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/mmd/EAM/layer3/PlantUmlServerModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/puml/EAM/layer2/PlantUmlServer.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/puml/EAM/layer3/PlantUmlServerModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/svg/EAM/layer2/PlantUmlServer.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/svg/EAM/layer3/PlantUmlServerModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/mmd/EAM/layer2/RadicalOopGate.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/mmd/EAM/layer3/RadicalOopGateModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/puml/EAM/layer2/RadicalOopGate.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/puml/EAM/layer3/RadicalOopGateModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/svg/EAM/layer2/RadicalOopGate.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/svg/EAM/layer3/RadicalOopGateModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/src/mmd/EAM/layer2/Version.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/src/puml/EAM/layer2/Version.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/src/svg/EAM/layer2/Version.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Defaults.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Interface.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/M3Element.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Mof.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/NodeShell.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpComponent.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpUnit.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Web4MDA.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/AttributeModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ClassModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Component.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Displayable.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/FileModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Folder.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ImportModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ItemModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Model.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/NodeShellModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ParameterModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Process.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/RelationshipModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Tree.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypeAliasModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypedModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Unit.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/View.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Web4MDAModel.mmd
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/odocker
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/oo
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Defaults.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/M3Element.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Mof.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/NodeShell.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpComponent.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpUnit.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Web4MDA.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/AttributeModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ClassModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Component.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Displayable.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/FileModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Folder.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ImportModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ItemModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Model.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/NodeShellModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ParameterModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Process.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/RelationshipModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypeAliasModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypedModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Unit.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/View.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Web4MDAModel.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-M2AbstractClass.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-MOF.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-graph.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-interfaces.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Defaults.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/M3Element.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Mof.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/NodeShell.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpComponent.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpUnit.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Web4MDA.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/AttributeModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ClassModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Component.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Displayable.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/FileModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Folder.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ImportModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ItemModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Model.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/NodeShellModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ParameterModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Process.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/RelationshipModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Tree.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypeAliasModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypedModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Unit.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/View.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Web4MDAModel.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-M2AbstractClass.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-MOF.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-graph.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-interfaces.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-sample.svg
++ D  gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/sample/readme.md
++ ?? Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/mmd/EAM/layer4/BrowserFile.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/puml/EAM/layer4/BrowserFile.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/svg/EAM/layer4/BrowserFile.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/mmd/EAM/layer4/BrowserFolder.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/puml/EAM/layer4/BrowserFolder.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/svg/EAM/layer4/BrowserFolder.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/mmd/EAM/layer2/DefaultFile.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/mmd/EAM/layer3/File.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/puml/EAM/layer2/DefaultFile.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/puml/EAM/layer3/File.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/svg/EAM/layer2/DefaultFile.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/svg/EAM/layer3/File.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/mmd/EAM/layer2/DefaultFolder.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/puml/EAM/layer2/DefaultFolder.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/svg/EAM/layer2/DefaultFolder.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer2/FileServer.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer3/FileServerModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer2/FileServer.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer3/FileServerModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer2/FileServer.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer3/FileServerModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/puml/EAM/layer2/M1Class.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/svg/EAM/layer2/M1Class.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/mmd/EAM/layer2/M1Graph.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/puml/EAM/layer2/M1Graph.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/svg/EAM/layer2/M1Graph.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/mmd/EAM/layer2/M1Sample.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/puml/EAM/layer2/M1Sample.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/svg/EAM/layer2/M1Sample.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/mmd/EAM/layer2/M2AbstractAttribute.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/puml/EAM/layer2/M2AbstractAttribute.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/svg/EAM/layer2/M2AbstractAttribute.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/mmd/EAM/layer2/M2AbstractClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/puml/EAM/layer2/M2AbstractClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/svg/EAM/layer2/M2AbstractClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/mmd/EAM/layer2/M2AbstractCollection.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/puml/EAM/layer2/M2AbstractCollection.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/svg/EAM/layer2/M2AbstractCollection.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/mmd/EAM/layer2/M2AbstractRelationship.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/puml/EAM/layer2/M2AbstractRelationship.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/svg/EAM/layer2/M2AbstractRelationship.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/mmd/EAM/layer2/M2ES2020Attribute.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/puml/EAM/layer2/M2ES2020Attribute.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/svg/EAM/layer2/M2ES2020Attribute.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/mmd/EAM/layer2/M2ES2020Class.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/puml/EAM/layer2/M2ES2020Class.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/svg/EAM/layer2/M2ES2020Class.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/mmd/EAM/layer2/M2MermaidAttribute.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/puml/EAM/layer2/M2MermaidAttribute.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/svg/EAM/layer2/M2MermaidAttribute.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/mmd/EAM/layer2/M2MermaidClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/puml/EAM/layer2/M2MermaidClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/svg/EAM/layer2/M2MermaidClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/mmd/EAM/layer2/M2OoshClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/puml/EAM/layer2/M2OoshClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/svg/EAM/layer2/M2OoshClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/mmd/EAM/layer2/M2PlantUmlAttribute.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/puml/EAM/layer2/M2PlantUmlAttribute.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/svg/EAM/layer2/M2PlantUmlAttribute.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/mmd/EAM/layer2/M2PlantUmlClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/puml/EAM/layer2/M2PlantUmlClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/svg/EAM/layer2/M2PlantUmlClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/mmd/EAM/layer2/M2ThinglishClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/puml/EAM/layer2/M2ThinglishClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/svg/EAM/layer2/M2ThinglishClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/mmd/EAM/layer2/M2ThinglishTypescriptClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/puml/EAM/layer2/M2ThinglishTypescriptClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/svg/EAM/layer2/M2ThinglishTypescriptClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/mmd/EAM/layer2/M2TypescriptAttribute.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/puml/EAM/layer2/M2TypescriptAttribute.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/svg/EAM/layer2/M2TypescriptAttribute.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/mmd/EAM/layer2/M2TypescriptClass.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/puml/EAM/layer2/M2TypescriptClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/svg/EAM/layer2/M2TypescriptClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/mmd/EAM/layer2/M3Attribute.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/puml/EAM/layer2/M3Attribute.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/svg/EAM/layer2/M3Attribute.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/mmd/EAM/layer2/M3Class.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/puml/EAM/layer2/M3Class.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/svg/EAM/layer2/M3Class.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/mmd/EAM/layer2/M3Method.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/puml/EAM/layer2/M3Method.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/svg/EAM/layer2/M3Method.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/mmd/EAM/layer2/M3Relationship.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/puml/EAM/layer2/M3Relationship.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/svg/EAM/layer2/M3Relationship.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/mmd/EAM/layer2/Namespace.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/puml/EAM/layer2/Namespace.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/svg/EAM/layer2/Namespace.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/mmd/EAM/layer2/NodeJSFile.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/puml/EAM/layer2/NodeJSFile.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/svg/EAM/layer2/NodeJSFile.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/mmd/EAM/layer2/NodeJSFolder.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/puml/EAM/layer2/NodeJSFolder.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/svg/EAM/layer2/NodeJSFolder.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/mmd/EAM/layer2/NpmDependency.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/mmd/EAM/layer3/NpmDependencyModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/puml/EAM/layer2/NpmDependency.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/puml/EAM/layer3/NpmDependencyModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/svg/EAM/layer2/NpmDependency.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/svg/EAM/layer3/NpmDependencyModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/mmd/EAM/layer2/NpmPackage.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/mmd/EAM/layer3/NpmPackageModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/puml/EAM/layer2/NpmPackage.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/puml/EAM/layer3/NpmPackageModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/svg/EAM/layer2/NpmPackage.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/svg/EAM/layer3/NpmPackageModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/mmd/EAM/layer2/OoshUnit.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/mmd/EAM/layer3/OoshUnitModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/puml/EAM/layer2/OoshUnit.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/puml/EAM/layer3/OoshUnitModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/svg/EAM/layer2/OoshUnit.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/svg/EAM/layer3/OoshUnitModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/Package/latest/src/mmd/EAM/layer2/Package.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/Package/latest/src/mmd/EAM/layer3/PackageModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/Package/latest/src/puml/EAM/layer2/Package.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/Package/latest/src/puml/EAM/layer3/PackageModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/Package/latest/src/svg/EAM/layer2/Package.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/Package/latest/src/svg/EAM/layer3/PackageModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/mmd/EAM/layer2/PlantUmlServer.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/mmd/EAM/layer3/PlantUmlServerModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/puml/EAM/layer2/PlantUmlServer.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/puml/EAM/layer3/PlantUmlServerModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/svg/EAM/layer2/PlantUmlServer.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/svg/EAM/layer3/PlantUmlServerModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/mmd/EAM/layer2/RadicalOopGate.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/mmd/EAM/layer3/RadicalOopGateModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/puml/EAM/layer2/RadicalOopGate.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/puml/EAM/layer3/RadicalOopGateModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/svg/EAM/layer2/RadicalOopGate.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/svg/EAM/layer3/RadicalOopGateModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/Version/latest/src/mmd/EAM/layer2/Version.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/Version/latest/src/puml/EAM/layer2/Version.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/Version/latest/src/svg/EAM/layer2/Version.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Defaults.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Interface.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/M3Element.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Mof.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/NodeShell.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpComponent.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpUnit.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Web4MDA.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/AttributeModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ClassModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Component.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Displayable.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/FileModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Folder.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ImportModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ItemModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Model.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/NodeShellModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ParameterModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Process.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/RelationshipModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Tree.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypeAliasModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypedModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Unit.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/View.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Web4MDAModel.mmd
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/odocker
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/oo
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Defaults.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/M3Element.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Mof.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/NodeShell.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpComponent.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpUnit.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Web4MDA.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/AttributeModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ClassModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Component.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Displayable.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/FileModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Folder.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ImportModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ItemModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Model.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/NodeShellModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ParameterModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Process.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/RelationshipModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypeAliasModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypedModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Unit.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/View.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Web4MDAModel.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-M2AbstractClass.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-MOF.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-graph.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-interfaces.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/sample/readme.md
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Defaults.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/M3Element.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Mof.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/NodeShell.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpComponent.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpUnit.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Web4MDA.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/AttributeModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ClassModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Component.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Displayable.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/FileModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Folder.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ImportModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ItemModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Model.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/NodeShellModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ParameterModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Process.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/RelationshipModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Tree.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypeAliasModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypedModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Unit.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/View.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Web4MDAModel.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-M2AbstractClass.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-MOF.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-graph.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-interfaces.svg
++ ?? Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-sample.svg
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:94:111
+     92|     const committed = SURFACE.committed();
+     93|     const clean = SURFACE.status();
+     94|     expect(clean, 'the working gen/ must BE the committed gen/ for the…
+       |                                                                                                               ^
+     95|     const scratch = new Scratch().init();
+     96|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:119:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:134:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step removed from the `generate` chain — its artifacts are not produced → RED
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:146:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:159:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:173:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)
+Error: ENOENT: no such file or directory, lstat 'gen'
+ ❯ Scratch.init Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts:12:55
+     10|     this.dir = mkdtempSync(`${tmpdir()}/web4mda-pipeline-`);
+     11|     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${th…
+     12|     for (const d of ['Components', 'gen', 'scripts']) cpSync(d, `${thi…
+       |                                                       ^
+     13|     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_mod…
+     14|     return this;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:186:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM5: every backticked repo-file citation in README + spec/*.md RESOLVES in the tree, except the EXACT asserted allowance set
+AssertionError: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "spec/mof.md:54 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-graph.puml",
++   "spec/mof.md:54 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-graph.svg",
++   "spec/mof.md:59 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-interfaces.puml",
++   "spec/mof.md:59 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-interfaces.svg",
++   "spec/mof.md:62 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml",
++   "spec/mof.md:62 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/sample/readme.md",
++   "spec/ucp.md:65 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml",
++   "spec/ucp.md:65 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-sample.svg",
++   "spec/ucp.md:65 gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/sample/readme.md",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts:209:26
+    207|     console.log(`doc-rot ARM5: ${all.length} repo-file citations, ${v.…
+    208|     expect(all.length).toBeGreaterThan(0); // not a hollow green: the …
+    209|     expect(v.violations).toEqual([]);
+       |                          ^
+    210|     expect(v.allowed).toEqual(PATH_ALLOWANCES);
+    211|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[Catalogued classes generated into TypeSc] cited path missing: gen/EAMD.ucp",
++   "[OOSH as a generation target] cited path missing: gen/EAMD.ucp",
++   "[Class graphs and the M0 sample folder] cited path missing: gen/EAMD.ucp",
++   "[EAMD.ucp layout — generation writes gen/] cited path missing: gen/EAMD.ucp",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts:334:26
+    332|     const r = new StatusTable().init().check();
+    333|     console.log(`ARM4 status table: CHECKED ${r.checked} / SKIPPED ${r…
+    334|     expect(r.violations).toEqual([]);
+       |                          ^
+    335|     expect(r.checked, 'never vacuous').toBeGreaterThan(0);
+    336|     expect(r.checked + r.skipped.length).toBe(r.total);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous)
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(131,44): error TS2554: Expected 0 arguments, but got 1.",
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(332,160): error TS2554: Expected 0 arguments, but got 1.",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts:143:26
+    141|     const at = mkdtempSync(`${scratch}/whole-`);
+    142|     const check = new TypeCheck().init(new WholeTreeConfig().init(proc…
+    143|     expect(check.errors).toEqual([]);
+       |                          ^
+    144|     expect(check.status).toBe(0);
+    145|     const onDisk = new SourceFiles().init('Components', 'test').all;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN
+AssertionError: the copy compiles clean first — a RED below is the seed, never the harness: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "../../tmp/w4mda-tsc-4IHW9G/mirror-y4uLuF/Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(131,44): error TS2554: Expected 0 arguments, but got 1.",
++   "../../tmp/w4mda-tsc-4IHW9G/mirror-y4uLuF/Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(332,160): error TS2554: Expected 0 arguments, but got 1.",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts:156:104
+    154|
+    155|     const clean = new TypeCheck().init(config);
+    156|     expect(clean.errors, 'the copy compiles clean first — a RED below …
+       |                                                                                                        ^
+    157|     expect(clean.compiled(root, 'Components', 'test')).toEqual(new Sou…
+    158|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts > AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage) > GREEN on the real tree: the machinery present EQUALS the declared set, byte-exact — nothing undeclared, missing or drifted; printed
+AssertionError: DRIFTED guard — smuggled CONTENT in a declared file: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts:19:83
+     17|     expect(folder.undeclared, 'UNDECLARED guard — a smuggled FILE').to…
+     18|     expect(folder.missing, 'MISSING guard — a stale declaration').toEq…
+     19|     expect(folder.drifted, 'DRIFTED guard — smuggled CONTENT in a decl…
+       |                                                                                   ^
+     20|     expect(folder.machinery).toEqual([...folder.declared].sort());
+     21|     expect(folder.tests.length).toBeGreaterThan(50); // the walk found…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts > AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage) > CONTENT ARM — S5 (oopTester 73c7e15): a source class APPENDED to a DECLARED file is RED — in a helper, a probe, a fixture, and in TestFolder.ts itself
+AssertionError: Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts:39:36
+     37|     for (const file of [`${t}/Scratch.ts`, `${t}/gates/ScratchClone.ts…
+     38|       const folder = new TestFolder().init().seed(file, `${readFileSyn…
+     39|       expect(folder.drifted, file).toEqual([file]);
+       |                                    ^
+     40|       expect(folder.undeclared, file).toEqual([]); // the PATH is decl…
+     41|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:337:3
+    335|
+    336| describe('AC7 — every class holds a reference to its OWN ClassModel, r…
+    337|   it('after load and start, EVERY catalogued class answers type() with…
+       |   ^
+    338|     const loaded = await new Loaded().init();
+    339|     const checked: string[] = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:129:3
+    127|   });
+    128|
+    129|   it('AC6 — layout conformance: the class files generated == the set a…
+       |   ^
+    130|     const oracle = await new LayoutOracle().init([...classes, catalog.…
+    131|     // + the ONE placed MOF unit (design (a)): the oracle derives its …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/21]⎯
+
+
+ Test Files  11 failed | 48 passed (59)
+      Tests  20 failed | 439 passed | 2 skipped (461)
+   Start at  23:16:30
+   Duration  18.66s (tests 66%, transform 19%, setup 14%, import 1%)
+

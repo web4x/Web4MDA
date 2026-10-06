@@ -1,0 +1,40 @@
+(node:271335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:271376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:271515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Pipeline.test.ts (7 tests | 1 failed) 59989ms
+   ❯ ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (7)
+     × AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED) 7622ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)
+AssertionError: only M1Class.save outputs are flagged: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/Pipeline.test.ts:107:147
+    105|       const inPlace = stamps.inPlace(printed);
+    106|       expect(inPlace.length, 'the non-atomic writer went unseen').toBe…
+    107|       expect(inPlace.every((f) => /\/src\/(ts|js|thinglish\.ts|thingli…
+       |                                                                                                                                                   ^
+    108|       expect(inPlace).not.toContain(gen.packageFile('Web4MDA-graph.pum…
+    109|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  16:23:40
+   Duration  61.11s (tests 99%, transform 1%)
+

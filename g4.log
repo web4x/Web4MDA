@@ -1,0 +1,49 @@
+(node:3717188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3717201) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3717286) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts (4 tests | 1 failed | 3 skipped) 563ms
+   ❯ plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABLE (seeded, in process, nothing written) (2)
+     × into ITSELF, into a NON-component, and into its own sub-component (a cycle) all THROW 561ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABLE (seeded, in process, nothing written) > into ITSELF, into a NON-component, and into its own sub-component (a cycle) all THROW
+AssertionError: promise resolved "[ …(2) ]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[
+  "/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/TaggedProfileDefinition.ts",
+  "/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/TaggedProfileDefinition.ts",
+]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:128:112
+    126|     for (const ctor of [TaggedProfile, TaggedComponent]) {
+    127|       const unit = Reflect.construct(ctor, []) as TaggedProfile;
+    128|       for (const target of ['', 'Ior']) await expect(unit.move(target,…
+       |                                                                                                                ^
+    129|     }
+    130|     const packaged = catalog.classNamed('Ior'); // the seed: Ior is pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  23:19:12
+   Duration  2.63s (transform 56%, tests 24%, setup 19%)
+
+error during close Error: AC2b (b): the suite REWROTE 1 tracked file(s) (inode/mtime moved): EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/TaggedProfileDefinition.ts
+    at Object.teardown [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts:51:34[90m)[39m
+    at TestProject._teardownGlobalSetup (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mvitest[24m/dist/chunks/index.B89dZ0-N.js:12128:100)
+    at file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mvitest[24m/dist/chunks/index.B89dZ0-N.js:21403:68

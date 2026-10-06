@@ -1,0 +1,42 @@
+(node:1365302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1365314) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1365393) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (11 tests | 1 failed | 10 skipped) 1808ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (11)
+     × D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 1806ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files
+AssertionError: S-a: NO module load of a source file in the window outside M1Layout.load's sanctioned closure: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "M1Layout.load Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:443:125
+    441|     const r = new PlacementRun().init().run();
+    442|     expect(r.sourceReads).toEqual([]);
+    443|     expect(r.sourceLoads, 'S-a: NO module load of a source file in the…
+       |                                                                                                                             ^
+    444|     expect(r.sanctionedLoads, 'the load hook SAW the sanctioned loads …
+    445|     expect(r.error).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  20:02:08
+   Duration  3.17s (tests 61%, transform 31%, setup 7%, import 1%)
+

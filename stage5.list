@@ -1,0 +1,10 @@
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-MOF.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-graph.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-MOF.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-graph.svg
+src/MOF/M1/M1Catalog.ts
+test/MOF/M1/M1Graph.test.ts

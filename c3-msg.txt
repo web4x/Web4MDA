@@ -1,0 +1,28 @@
+spec 12 inc 6 C3+C4 (one chunk): EVERY generated language lives in its component — puml, svg, mmd, oosh, sample move home; gen/EAMD.ucp DELETED
+
+- M1Catalog.homeDirectories += puml, svg, mmd, oosh, sample (isGenerated follows); generate(home) writes every
+  language INTO its component and PlantUML's derived svg too; the gen layout (M1Catalog.layout, M1Layout.layOut) is
+  RETIRED — no producer targets gen/ any more; M1Layout.load's probe lays out the home tree
+- writers re-routed (held TS + model Definition each): M1Graph/M1Sample/M2OoshClass generate(home = '') over
+  catalog.homeLayout(home); Web4MDA.generate() has no gen root, its targets are the component tree
+- the M0 sample lives at the Package's latest/src/sample (oopPO ruling 1 / spec 617d20d) — never under test/
+- measured move: 235 gen files -> 235 home files one-to-one (puml 79, svg 79, mmd 74, oosh 2, sample 1); 220
+  byte-identical, 15 differ = exactly the 5 classes whose models changed x their 3 diagrams
+- gen-STRUCTURE gates RETARGETED to the component tree (never left asserting on an absent gen/): M1Layout AC6
+  (oracle base = Components; generated = the tree's generated files) + AC7 (gen/ does NOT exist; each of the 8
+  targets present at home); MofLayout (component tree holds every MOF model incl. the placed M1Catalog);
+  MofLayoutAC5 B/C/F (+ seeded-copy arm on a Components copy; F = Components/ holds only com) + probe on the home
+  layout; TreeFileUnitRulings rule-4 anchors + BOTH WAYS (placed unit is a real folder); GenReaders G-A (steps write
+  NOTHING under gen/; home >400 non-vacuous; read seeds put their own gen/ target file); Pipeline (generated
+  surface = Components; scratch pipeline creates no gen/); ComponentModelInc2 (no gen/ at all)
+- Pipeline dropped-start arm: discriminator = the class-unit folders only step 1 writes (every step now prints home paths)
+- test/Source.walk prunes GENERATED folders instead of descending them (same predicate, same result): the per-call
+  full-tree walk had grown with the moved diagrams and pushed Type.test's attachment arm to 2.7-2.9s vs its 2.5s budget
+- test/Generated: one home layout, init(home) with NO default (GenReaders static gate); Scratch/BootstrapSeed copy no
+  gen/; TestFolder pins re-derived for Generated.ts + Scratch.ts + Source.ts (sha256 of the edited files)
+- docs: only what the doc-rot gates flag + README sentences now false: README rows/prose, spec/mof.md:54/59/62,
+  spec/ucp.md:65 citations repointed (paths only). Other spec prose mentioning gen/ left to its owner.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+

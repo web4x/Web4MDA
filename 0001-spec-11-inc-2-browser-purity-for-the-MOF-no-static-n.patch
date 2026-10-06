@@ -1,0 +1,437 @@
+From 06591d203a2e56fb64ca56b61c1e357b7be60018 Mon Sep 17 00:00:00 2001
+From: freemium user <freemiumuser@example.com>
+Date: Tue, 29 Sep 2026 16:51:56 +0200
+Subject: [PATCH] =?UTF-8?q?spec=2011=20inc=202:=20browser=20purity=20for?=
+ =?UTF-8?q?=20the=20MOF=20=E2=80=94=20no=20static=20node:=20import=20anywh?=
+ =?UTF-8?q?ere=20in=20src/?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- the 6 static node: imports (M1Catalog/M1Class/M1Graph/M1Sample fs; M2OoshClass fs+crypto; M2PlantUmlClass fs) become dynamic `await import('node:fs')` inside async methods (the OoshUnit pattern); M1Class.save, M2OoshClass.parseFile/generate are async, callers await
+- node:crypto replaced by a PURE SHA-1 in M2OoshClass (sync parse kept): identical digest, so the deterministic OOSH uuids are unchanged
+- gate WIDENED (bootstrap AC4 -> all src/**/*.ts, MOF in the scan): no static import/export from 'node:' nor bare import 'node:'; the dynamic form is the sanctioned one and is NOT flagged; failable by real seed files (named, type-only, bare, re-export -> RED; dynamic -> GREEN) and proven once on real src (M1Class.ts seeded -> RED, reverted -> GREEN, disposable worktree)
+- proof: npm start regenerates gen/ BYTE-IDENTICAL (0 changes, 310 files, OOSH regenerated) — which also proves the pure SHA-1
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+---
+ src/MOF/M1/M1Catalog.ts              |  6 +--
+ src/MOF/M1/M1Class.ts                |  6 +--
+ src/MOF/M1/M1Graph.ts                | 10 ++---
+ src/MOF/M1/M1Sample.ts               | 14 +++----
+ src/MOF/M2/M2OoshClass.ts            | 55 ++++++++++++++++++++++------
+ src/MOF/M2/M2PlantUmlClass.ts        |  6 +--
+ test/Folder.test.ts                  |  2 +-
+ test/MOF/M2/M2OoshClass.test.ts      |  6 +--
+ test/MOF/M2/M2OoshGate.test.ts       | 16 ++++----
+ test/MOF/M2/M2ThinglishClass.test.ts |  2 +-
+ test/MOF/M3/M3Class.test.ts          | 27 ++++++++++++++
+ 11 files changed, 105 insertions(+), 45 deletions(-)
+
+diff --git a/src/MOF/M1/M1Catalog.ts b/src/MOF/M1/M1Catalog.ts
+index abfb96b..5ecd8ce 100644
+--- a/src/MOF/M1/M1Catalog.ts
++++ b/src/MOF/M1/M1Catalog.ts
+@@ -1,4 +1,3 @@
+-import { mkdirSync } from 'node:fs';
+ import { Mof } from '../../Mof.js';
+ import { Model } from '../../Model.js';
+ import { AttributeModel } from '../../AttributeModel.js';
+@@ -62,6 +61,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+    * language's derived files (the `svg` from PlantUML). Returns the written paths.
+    */
+   async generate(root = 'gen'): Promise<string[]> {
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+     await M1Layout.load(this);
+     const layout = this.layout(root);
+     const written: string[] = [];
+@@ -69,8 +69,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+       language.within(layout);
+       for (const m1 of language.createExisting(this)) {
+         const folder = layout.classFolder(m1.name, language.directory);
+-        mkdirSync(folder.path, { recursive: true });
+-        const path = m1.save(folder.path);
++        fs.mkdirSync(folder.path, { recursive: true });
++        const path = await m1.save(folder.path);
+         if (path !== '') written.push(path);
+         written.push(...(await language.derived(m1, layout)));
+       }
+diff --git a/src/MOF/M1/M1Class.ts b/src/MOF/M1/M1Class.ts
+index 6d02869..3adae61 100644
+--- a/src/MOF/M1/M1Class.ts
++++ b/src/MOF/M1/M1Class.ts
+@@ -1,4 +1,3 @@
+-import { writeFileSync } from 'node:fs';
+ import type { Init } from '../../Model.js';
+ import { ClassModel } from '../../ClassModel.js';
+ import { UcpComponent } from '../../UcpComponent.js';
+@@ -40,11 +39,12 @@ export class M1Class extends UcpComponent<ClassModel> {
+   }
+ 
+   /** Writes this class to `<dir>/<name>.<extension>` and returns the path — '' when this language has no artifact for it. */
+-  save(dir: string): string {
++  async save(dir: string): Promise<string> {
+     const source = this.toSource();
+     if (source === '') return '';
+     const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;
+-    writeFileSync(path, source);
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
++    fs.writeFileSync(path, source);
+     return path;
+   }
+ }
+diff --git a/src/MOF/M1/M1Graph.ts b/src/MOF/M1/M1Graph.ts
+index 96b72f0..785b5e6 100644
+--- a/src/MOF/M1/M1Graph.ts
++++ b/src/MOF/M1/M1Graph.ts
+@@ -1,4 +1,3 @@
+-import { mkdirSync, writeFileSync } from 'node:fs';
+ import { ClassModel } from '../../ClassModel.js';
+ import type { Init } from '../../Model.js';
+ import { PlantUmlServer } from '../../PlantUmlServer.js';
+@@ -81,22 +80,23 @@ export class M1Graph extends UcpComponent<ClassModel> {
+    * `latest/src/svg`) of the EAMD.ucp layout — a package-level view, not a class unit, so it has no layer (AC5).
+    */
+   async generate(root = 'gen'): Promise<string[]> {
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+     const catalog = new M1Catalog().init();
+     await M1Layout.load(catalog);
+     const layout = catalog.layout(root);
+     const pumlDir = layout.packageFolder('src', 'puml').path;
+-    mkdirSync(pumlDir, { recursive: true });
++    fs.mkdirSync(pumlDir, { recursive: true });
+     const puml = `${pumlDir}/${this.name}.puml`;
+-    writeFileSync(puml, this.toSource());
++    fs.writeFileSync(puml, this.toSource());
+     const server = new PlantUmlServer().init();
+     if (!(await server.isReachable())) {
+       console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+       return [puml];
+     }
+     const svgDir = layout.packageFolder('src', 'svg').path;
+-    mkdirSync(svgDir, { recursive: true });
++    fs.mkdirSync(svgDir, { recursive: true });
+     const svg = `${svgDir}/${this.name}.svg`;
+-    writeFileSync(svg, await server.svg(this.toSource()));
++    fs.writeFileSync(svg, await server.svg(this.toSource()));
+     return [puml, svg];
+   }
+ 
+diff --git a/src/MOF/M1/M1Sample.ts b/src/MOF/M1/M1Sample.ts
+index 44631ce..235ce55 100644
+--- a/src/MOF/M1/M1Sample.ts
++++ b/src/MOF/M1/M1Sample.ts
+@@ -1,4 +1,3 @@
+-import { mkdirSync, writeFileSync } from 'node:fs';
+ import { ClassModel } from '../../ClassModel.js';
+ import { File } from '../../File.js';
+ import { Folder } from '../../Folder.js';
+@@ -76,23 +75,24 @@ export class M1Sample extends UcpComponent<ClassModel> {
+ 
+   /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
+   async generate(root = 'gen'): Promise<string[]> {
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+     const catalog = new M1Catalog().init();
+     await M1Layout.load(catalog);
+     const layout = catalog.layout(root);
+     const written: string[] = [];
+     const pumlDir = layout.packageFolder('src', 'puml').path;
+-    mkdirSync(pumlDir, { recursive: true });
++    fs.mkdirSync(pumlDir, { recursive: true });
+     const puml = `${pumlDir}/${this.name}.puml`;
+-    writeFileSync(puml, this.toSource());
++    fs.writeFileSync(puml, this.toSource());
+     written.push(puml);
+     // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
+     const base = layout.packageFolder('test').path;
+     for (const u of this.units) {
+       if (!(u instanceof UcpComponent)) continue;
+       if (this.declaresFile(u)) {
+-        writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
++        fs.writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
+         written.push(`${base}/${u.path}`);
+-      } else if (this.declaresFolder(u)) mkdirSync(`${base}/${u.path}`, { recursive: true });
++      } else if (this.declaresFolder(u)) fs.mkdirSync(`${base}/${u.path}`, { recursive: true });
+     }
+     const server = new PlantUmlServer().init();
+     if (!(await server.isReachable())) {
+@@ -100,9 +100,9 @@ export class M1Sample extends UcpComponent<ClassModel> {
+       return written;
+     }
+     const svgDir = layout.packageFolder('src', 'svg').path;
+-    mkdirSync(svgDir, { recursive: true });
++    fs.mkdirSync(svgDir, { recursive: true });
+     const svg = `${svgDir}/${this.name}.svg`;
+-    writeFileSync(svg, await server.svg(this.toSource()));
++    fs.writeFileSync(svg, await server.svg(this.toSource()));
+     written.push(svg);
+     return written;
+   }
+diff --git a/src/MOF/M2/M2OoshClass.ts b/src/MOF/M2/M2OoshClass.ts
+index 4bf2aef..e191be2 100644
+--- a/src/MOF/M2/M2OoshClass.ts
++++ b/src/MOF/M2/M2OoshClass.ts
+@@ -1,5 +1,3 @@
+-import { createHash } from 'node:crypto';
+-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+ import { ClassModel } from '../../ClassModel.js';
+ import type { Init } from '../../Model.js';
+ import { Defaults } from '../../Defaults.js';
+@@ -102,9 +100,10 @@ export class M2OoshClass extends M2ES2020Class {
+   }
+ 
+   /** Parse the OOSH script at `path` (the file basename is the object name). */
+-  parseFile(path: string): ClassModel {
++  async parseFile(path: string): Promise<ClassModel> {
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+     const name = path.slice(path.lastIndexOf('/') + 1);
+-    return this.parse(name, readFileSync(path, 'utf8'));
++    return this.parse(name, fs.readFileSync(path, 'utf8'));
+   }
+ 
+   /**
+@@ -112,23 +111,24 @@ export class M2OoshClass extends M2ES2020Class {
+    * M2 → M1: the M2 target (`new M2OoshClass().init()`) makes the M1 class, M1 saves.
+    * Returns the written paths.
+    */
+-  generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
++  async generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): Promise<string[]> {
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
+     const layout = new M1Catalog().init().layout(root);
+     const written: string[] = [];
+     for (const name of names) {
+       const path = `${sourceDir}/${name}`;
+-      if (!existsSync(path)) {
++      if (!fs.existsSync(path)) {
+         const msg = `generate:oosh — SKIPPED ${name}: no source at ${path}`;
+         if (!allowMissing) throw new Error(msg);
+         console.warn(msg); // VISIBLE skip, never silent (spec/oosh-mda.md; a gate/pipeline that skips silently is blind)
+         continue;
+       }
+-      const model = this.parseFile(path);
++      const model = await this.parseFile(path);
+       const m2 = new M2OoshClass().init(); // M3 → M2 (top-down)
+       const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
+-      mkdirSync(dir, { recursive: true });
+-      written.push(m2.create(model).save(dir)); // M2 → M1 → disk
++      fs.mkdirSync(dir, { recursive: true });
++      written.push(await m2.create(model).save(dir)); // M2 → M1 → disk
+     }
+     return written;
+   }
+@@ -226,9 +226,42 @@ export class M2OoshClass extends M2ES2020Class {
+     return { body, next: lines.length };
+   }
+ 
++  /** SHA-1 hex of a UTF-8 string, pure ES2020 — the same digest node:crypto gives, without a node import. */
++  private sha1(text: string): string {
++    const bytes = [...new TextEncoder().encode(text)];
++    const bitLength = bytes.length * 8;
++    bytes.push(0x80);
++    while (bytes.length % 64 !== 56) bytes.push(0);
++    for (let i = 7; i >= 0; i -= 1) bytes.push(Math.floor(bitLength / 2 ** (8 * i)) & 0xff);
++    const h = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476, 0xc3d2e1f0];
++    const w = new Array<number>(80).fill(0);
++    const rotl = (x: number, n: number): number => ((x << n) | (x >>> (32 - n))) >>> 0;
++    for (let c = 0; c < bytes.length; c += 64) {
++      for (let t = 0; t < 16; t += 1) w[t] = (((bytes[c + 4 * t] ?? 0) << 24) | ((bytes[c + 4 * t + 1] ?? 0) << 16) | ((bytes[c + 4 * t + 2] ?? 0) << 8) | (bytes[c + 4 * t + 3] ?? 0)) >>> 0;
++      for (let t = 16; t < 80; t += 1) w[t] = rotl((w[t - 3] ?? 0) ^ (w[t - 8] ?? 0) ^ (w[t - 14] ?? 0) ^ (w[t - 16] ?? 0), 1);
++      let [a, b, cc, d, e] = h as [number, number, number, number, number];
++      for (let t = 0; t < 80; t += 1) {
++        const f = t < 20 ? (b & cc) | (~b & d) : t < 40 ? b ^ cc ^ d : t < 60 ? (b & cc) | (b & d) | (cc & d) : b ^ cc ^ d;
++        const k = t < 20 ? 0x5a827999 : t < 40 ? 0x6ed9eba1 : t < 60 ? 0x8f1bbcdc : 0xca62c1d6;
++        const temp = (rotl(a, 5) + (f >>> 0) + e + k + (w[t] ?? 0)) >>> 0;
++        e = d;
++        d = cc;
++        cc = rotl(b, 30);
++        b = a;
++        a = temp;
++      }
++      h[0] = ((h[0] ?? 0) + a) >>> 0;
++      h[1] = ((h[1] ?? 0) + b) >>> 0;
++      h[2] = ((h[2] ?? 0) + cc) >>> 0;
++      h[3] = ((h[3] ?? 0) + d) >>> 0;
++      h[4] = ((h[4] ?? 0) + e) >>> 0;
++    }
++    return h.map((x) => x.toString(16).padStart(8, '0')).join('');
++  }
++
+   /** A deterministic v4-shaped uuid from a seed (stable across runs; passes the uuid gate). */
+   private hashUuid(seed: string): string {
+-    const h = createHash('sha1').update(seed).digest('hex');
++    const h = this.sha1(seed); // pure (no node:crypto): identical digest, so the uuids are byte-identical
+     const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);
+     return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+   }
+@@ -268,7 +301,7 @@ export class M2OoshClass extends M2ES2020Class {
+       return true;
+     }
+     void M1Layout.load(new M1Catalog().init()).then(() => {
+-      for (const p of new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true)) console.log(p);
++      void new M2OoshClass().init().generate(sourceDir, ['odocker', 'oo'], 'gen', true).then((paths) => paths.forEach((p) => console.log(p)));
+     });
+     return true;
+   }
+diff --git a/src/MOF/M2/M2PlantUmlClass.ts b/src/MOF/M2/M2PlantUmlClass.ts
+index 78cf173..199ad7a 100644
+--- a/src/MOF/M2/M2PlantUmlClass.ts
++++ b/src/MOF/M2/M2PlantUmlClass.ts
+@@ -1,4 +1,3 @@
+-import { mkdirSync, writeFileSync } from 'node:fs';
+ import { AttributeModel } from '../../AttributeModel.js';
+ import { ClassModel } from '../../ClassModel.js';
+ import type { Init } from '../../Model.js';
+@@ -69,10 +68,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
+ 
+   /** The SVG rendering of an M1 class, in its layout Folder for `svg` (spec/eamd-ucp.md AC5 — the tree is the address). */
+   override async derived(m1: M1Class, layout: M1Layout): Promise<string[]> {
++    const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+     const dir = layout.classFolder(m1.name, 'svg').path;
+-    mkdirSync(dir, { recursive: true });
++    fs.mkdirSync(dir, { recursive: true });
+     const path = `${dir}/${m1.name}.svg`;
+-    writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
++    fs.writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
+     return [path];
+   }
+ 
+diff --git a/test/Folder.test.ts b/test/Folder.test.ts
+index a740053..0f87a55 100644
+--- a/test/Folder.test.ts
++++ b/test/Folder.test.ts
+@@ -167,7 +167,7 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as
+   it('generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder', async () => {
+     const root = mkdtempSync(`${tmpdir()}/web4mda-folder-`);
+     mkdirSync(`${root}/thinglish.js`, { recursive: true });
+-    for (const m1 of new M2ThinglishClass().init().createExisting(new M1Catalog().init())) m1.save(`${root}/thinglish.js`);
++    for (const m1 of new M2ThinglishClass().init().createExisting(new M1Catalog().init())) await m1.save(`${root}/thinglish.js`);
+     const cls = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${root}/thinglish.js/${name}.class.js`).href)) as Record<string, unknown>;
+     const iface = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${root}/thinglish.js/${name}.interface.js`).href)) as Record<string, unknown>;
+     const { Folder: FolderJs } = await iface('Folder');
+diff --git a/test/MOF/M2/M2OoshClass.test.ts b/test/MOF/M2/M2OoshClass.test.ts
+index 985d611..836708a 100644
+--- a/test/MOF/M2/M2OoshClass.test.ts
++++ b/test/MOF/M2/M2OoshClass.test.ts
+@@ -181,12 +181,12 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
+     expect(g2).toBe(g1); // the reproduce-consistency LOGIC, env-independent (committed==regen relies on this)
+   });
+ 
+-  it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', () => {
++  it('parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent)', async () => {
+     const dir = process.env['OOSH_DIR'] ?? '/root/oosh';
+     if (!existsSync(`${dir}/odocker`) || !existsSync(`${dir}/oo`)) return;
+     const lang = new M2OoshClass().init();
+-    const odocker = lang.parseFile(`${dir}/odocker`);
+-    const oo = lang.parseFile(`${dir}/oo`);
++    const odocker = await lang.parseFile(`${dir}/odocker`);
++    const oo = await lang.parseFile(`${dir}/oo`);
+     // every parsed method has a name; odocker's object.verb surface is recovered (log + its completion sibling)
+     expect(odocker.methods.every((m) => m.name !== '')).toBe(true);
+     expect(odocker.methods.some((m) => m.name === 'log')).toBe(true);
+diff --git a/test/MOF/M2/M2OoshGate.test.ts b/test/MOF/M2/M2OoshGate.test.ts
+index 4e0ae3d..88f2145 100644
+--- a/test/MOF/M2/M2OoshGate.test.ts
++++ b/test/MOF/M2/M2OoshGate.test.ts
+@@ -22,16 +22,16 @@ const c2Functions = (file: string): string =>
+     `export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=$(mktemp -d); ` +
+       `source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${file}`,
+   );
+-const regen = (root: string, names = NAMES): void => {
+-  new M2OoshClass().init().generate(OOSH_DIR, names, root);
++const regen = async (root: string, names = NAMES): Promise<void> => {
++  await new M2OoshClass().init().generate(OOSH_DIR, names, root);
+ };
+ 
+ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
+   const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+-  it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', (ctx) => {
++  it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', async (ctx) => {
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+     const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);
+-    regen(tmp);
++    await regen(tmp);
+     for (const name of NAMES) {
+       expect(existsSync(gen.oosh(name)), `committed ${gen.oosh(name)}`).toBe(true);
+       expect(readFileSync(gen.oosh(name), 'utf8'), name).toBe(readFileSync(new Generated().init(tmp).oosh(name), 'utf8'));
+@@ -39,10 +39,10 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour
+     rmSync(tmp, { recursive: true, force: true });
+   });
+ 
+-  it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', (ctx) => {
++  it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', async (ctx) => {
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+     const truth = mkdtempSync(`${tmpdir()}/oosh-truth-`);
+-    regen(truth);
++    await regen(truth);
+     const truthOosh = new Generated().init(truth).ooshFolder();
+     const seeded = mkdtempSync(`${tmpdir()}/oosh-seeded-`);
+     cpSync(gen.ooshFolder(), `${seeded}/oosh`, { recursive: true });
+@@ -62,10 +62,10 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour
+     expect(out.split('\n').filter((l) => /^\s*odocker\.[\w.]+\(\)/.test(l)).length).toBeGreaterThanOrEqual(30); // measured 32 public verbs
+   });
+ 
+-  it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', (ctx) => {
++  it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', async (ctx) => {
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+     const tmp = mkdtempSync(`${tmpdir()}/oosh-c2fail-`);
+-    regen(tmp, ['odocker']);
++    await regen(tmp, ['odocker']);
+     const file = new Generated().init(tmp).oosh('odocker');
+     const dropped = readFileSync(file, 'utf8').replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
+     writeFileSync(file, dropped);
+diff --git a/test/MOF/M2/M2ThinglishClass.test.ts b/test/MOF/M2/M2ThinglishClass.test.ts
+index 99aeac1..00d58a2 100644
+--- a/test/MOF/M2/M2ThinglishClass.test.ts
++++ b/test/MOF/M2/M2ThinglishClass.test.ts
+@@ -20,7 +20,7 @@ class Generated {
+     const catalog = new M1Catalog().init();
+     for (const language of [new M2ThinglishTypescriptClass().init(), new M2ThinglishClass().init()]) {
+       mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
+-      for (const m1 of language.createExisting(catalog)) m1.save(`${this.root}/${language.directory}`);
++      for (const m1 of language.createExisting(catalog)) writeFileSync(`${this.root}/${language.directory}/${m1.name}.${m1.extension}`, m1.toSource()); // save() is async now; this sync helper writes the rendered source itself
+     }
+     return this;
+   }
+diff --git a/test/MOF/M3/M3Class.test.ts b/test/MOF/M3/M3Class.test.ts
+index 26e9f5d..7567587 100644
+--- a/test/MOF/M3/M3Class.test.ts
++++ b/test/MOF/M3/M3Class.test.ts
+@@ -111,6 +111,33 @@ describe('M3Class', () => {
+     for (const seed of ['  static create<T>(): T {', '  static async create(): Promise<X> {', '  static readonly create = () => new X();', 'x.instantiate<X>(X)', '  static override create(model?: Model): M2X {']) expect(factory.test(seed), seed).toBe(true);
+   });
+ 
++  it('spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC node: import; node capability is a dynamic import', () => {
++    const staticNode = /^\s*(?:import|export)\b[^;]*?\bfrom\s*['"]node:|^\s*import\s*['"]node:/m;
++    const files = new Factories().init('src').files();
++    expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreaterThan(20); // MOF is IN the scan, not exempt
++    expect(files.filter((f) => staticNode.test(readFileSync(f, 'utf8')))).toEqual([]);
++    expect(files.some((f) => /await import\('node:fs'\)/.test(readFileSync(f, 'utf8')))).toBe(true); // the sanctioned form exists and is NOT flagged
++  });
++
++  it('inc 2 gate is failable: REAL seed files with each static node: form are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
++    const staticNode = /^\s*(?:import|export)\b[^;]*?\bfrom\s*['"]node:|^\s*import\s*['"]node:/m;
++    const dir = mkdtempSync(`${tmpdir()}/web4mda-inc2-`);
++    try {
++      const seeds: Record<string, string> = {
++        'Named.ts': "import { writeFileSync } from 'node:fs';\nexport class Named {\n  constructor() {}\n}\n",
++        'Type.ts': "import type { Stats } from 'node:fs';\nexport class Type {\n  constructor() {}\n}\n",
++        'Bare.ts': "import 'node:process';\nexport class Bare {\n  constructor() {}\n}\n",
++        'ReExport.ts': "export { createHash } from 'node:crypto';\n",
++        'Dynamic.ts': "export class Dynamic {\n  constructor() {}\n  async read(): Promise<string> {\n    const fs = await import('node:fs');\n    return fs.readFileSync('x', 'utf8');\n  }\n}\n",
++      };
++      for (const [f, text] of Object.entries(seeds)) writeFileSync(`${dir}/${f}`, text);
++      const red = new Factories().init(dir).files().filter((f) => staticNode.test(readFileSync(f, 'utf8'))).map((f) => f.replace(`${dir}/`, '')).sort();
++      expect(red).toEqual(['Bare.ts', 'Named.ts', 'ReExport.ts', 'Type.ts']); // Dynamic.ts is GREEN: the sanctioned form
++    } finally {
++      rmSync(dir, { recursive: true, force: true });
++    }
++  });
++
+   it('every M2 class is constructed like any class — new M2X().init() — with no factory in between (AC1)', () => {
+     const abstract = new M2AbstractClass().init();
+     expect(abstract).toBeInstanceOf(M2AbstractClass);
+-- 
+2.25.1
+

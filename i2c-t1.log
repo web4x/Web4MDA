@@ -1,0 +1,53 @@
+(node:3708409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3708421) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3708498) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3708504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3708505) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Unit.test.ts (6 tests | 1 failed) 243ms
+   ❯ spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) (6)
+     × every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind 58ms
+ ❯ test/UnitReferencesInc2.test.ts (13 tests | 1 failed) 584ms
+   ❯ T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) (7)
+     × the view READS the model: what the model tracks is exactly what the unit exposes (a leaf unit and a component) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind
+TypeError: Cannot assign to read only property 'references' of object '#<FileModel>'
+ ❯ UnitClasses.born test/Unit.test.ts:85:12
+     83|   born(ctor: new () => UcpUnit & { init(json?: object): UcpUnit }, ref…
+     84|     const model = Reflect.get(new ctor().init(), 'model') as object;
+     85|     Object.assign(model, {
+       |            ^
+     86|       references: references,
+     87|     });
+ ❯ test/Unit.test.ts:138:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > the view READS the model: what the model tracks is exactly what the unit exposes (a leaf unit and a component)
+TypeError: Cannot assign to read only property 'references' of object '#<NodeShellModel>'
+ ❯ test/UnitReferencesInc2.test.ts:123:14
+    121|       const model = Reflect.get(first, 'model') as { references: Relat…
+    122|       expect(() => model.references.push(a)).toThrow(TypeError);
+    123|       Object.assign(model, { references: [a, b] });
+       |              ^
+    124|       const unit = new (first.constructor as new () => UcpUnit & { ini…
+    125|       expect(unit.references).toEqual([a, b]); // what the model track…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 34 passed (36)
+   Start at  13:28:04
+   Duration  3.03s (tests 56%, transform 35%, setup 7%, import 2%)
+

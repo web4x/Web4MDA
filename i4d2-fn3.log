@@ -1,0 +1,42 @@
+(node:3342936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3342949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3343034) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (6 tests | 1 failed) 514ms
+   ❯ I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) (6)
+     × is failable: a Package unit whose namespace names a Package rule 6 does NOT select is RED (seed: the InternetProfile COMPONENT made a Package, NameUuid put in it) 126ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: a Package unit whose namespace names a Package rule 6 does NOT select is RED (seed: the InternetProfile COMPONENT made a Package, NameUuid put in it)
+AssertionError: expected [ 'InternetProfileModel' ] to deeply equal [ 'NameUuid' ]
+
+- Expected
++ Received
+
+  [
+-   "NameUuid",
++   "InternetProfileModel",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:114:60
+    112|     const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.Inte…
+    113|     expect(new FolderLaw().init(seeded).folderMismatches).toEqual([]);…
+    114|     expect(new FolderLaw().init(seeded).packageMismatches).toEqual(['N…
+       |                                                            ^
+    115|   });
+    116| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  19:41:53
+   Duration  2.34s (transform 57%, tests 24%, setup 19%)
+

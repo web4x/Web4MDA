@@ -1,0 +1,44 @@
+(node:1506279) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1506323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1506605) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1506606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts (9 tests | 1 failed) 257ms
+   ❯ spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central (6)
+     × AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED
+AssertionError: Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts: expected [ '.init({ name: root })' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   ".init({ name: root })",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:95:77
+     93|     const scanned = new Sources().init('Components').files.filter((f) …
+     94|     expect(scanned.length, 'the Components scan is non-empty AND compl…
+     95|     for (const f of scanned) expect(rule.blobs(readFileSync(f, 'utf8')…
+       |                                                                             ^
+     96|     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })"…
+     97|     const catalog = readFileSync(new Source().init().of('M1Catalog'), …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:06:31
+   Duration  6.05s (tests 69%, transform 23%, setup 7%, import 1%)
+

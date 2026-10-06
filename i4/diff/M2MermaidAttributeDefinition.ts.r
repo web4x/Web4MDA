@@ -1,0 +1,59 @@
+    return new ClassModel().init({
+      uuid: '826f7e73-0872-4133-8454-301c9132eb44',
+      name: 'M2MermaidAttribute',
+      level: 'M2',
+      language: '',
+      namespace: 'MOF.M2',
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '9c5e7d46-cb23-4798-98ec-464a04cdd931',
+          name: 'Model',
+          declaredBy: 'Model',
+        }),
+        new ImportModel().init({
+          uuid: '1c9491a1-77b7-43ed-b945-a809bfc6aa85',
+          name: 'M3Attribute',
+          declaredBy: 'M3Attribute',
+        }),
+        new ImportModel().init({
+          uuid: '496ab6ba-df67-4807-aa5f-984a25d6b149',
+          name: 'M2AbstractAttribute',
+          declaredBy: 'M2AbstractAttribute',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'bb2ac046-dd7f-4e22-a207-8f758c96f0f1',
+          name: 'toSource',
+          returnType: 'string',
+          body: [
+            'const a = this.attribute;',
+            "const type = a.type === '' ? '' : `${a.type.replace(/[<>[\\]]/g, '~')} `;",
+            "return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${type}${a.name}${a.isStatic ? '$' : ''}`;",
+          ],
+          visibility: 'public',
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '743c3ac7-057d-4d36-afdc-5541a9a5f96a',
+          name: 'extends M2AbstractAttribute',
+          kind: 'generalization',
+          source: '',
+          target: 'M2AbstractAttribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'd45a86cf-a70c-4d7d-aad4-f1310fcba79e',
+          name: 'instanceOf M3Attribute',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Attribute',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });

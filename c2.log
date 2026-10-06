@@ -1,0 +1,37 @@
+(node:1695632) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1695644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1695726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (12 tests | 1 failed | 11 skipped) 1233ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (12)
+     × is failable (spec-12 AC5, 5b chunk C): a model file loaded OUTSIDE M1Catalog.load, and a cache-busted SECOND instance INSIDE a sanctioned window, are REPORTED — each by its NAMED guard 1230ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (spec-12 AC5, 5b chunk C): a model file loaded OUTSIDE M1Catalog.load, and a cache-busted SECOND instance INSIDE a sanctioned window, are REPORTED — each by its NAMED guard
+AssertionError: cache-busted model file inside M1Catalog.load: expected [] to deeply equal [ StringMatching{…} ]
+
+- Expected
++ Received
+
+- [
+-   StringMatching /^M1Catalog\.load Components\/com\/ceruleanCircle\/Web4MDA\/latest\/model\/Web4MDAModelDefinition\.ts — cache-busted instance \?r1=\d+$/,
+- ]
++ []
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:565:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  21:52:09
+   Duration  2.61s (tests 52%, transform 36%, setup 12%, import 1%)
+

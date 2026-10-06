@@ -1,0 +1,9 @@
+(node:21740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21751) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+SuiteTreeTouchProbe @ f785c57: RED | runs=3 RED=1 | tracked=706
+  run 1: passed=449 failed=0 skipped=2 total=451 TOUCHED=0 {}
+  run 2: passed=448 failed=1 skipped=2 total=451 TOUCHED=0 {}
+    RED Type.test.ts: AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named
+  run 3: passed=449 failed=0 skipped=2 total=451 TOUCHED=0 {}

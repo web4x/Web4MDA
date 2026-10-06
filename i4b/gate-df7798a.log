@@ -1,0 +1,36 @@
+0 no-op persist of 8 models: 0 changed files (expect 0)
+A after 7 chained moves: 7 changed (expect 7 Definitions)
+PLACEMENT after A (every IOR Definition):
+Ior/InternetProfile/latest/model/InternetProfileDefinition.ts
+Ior/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+Ior/ObjectKey/latest/model/ObjectKeyDefinition.ts
+Ior/ObjectKey/latest/model/ObjectKeyModelDefinition.ts
+Ior/RepositoryId/latest/model/RepositoryIdDefinition.ts
+Ior/RepositoryId/latest/model/RepositoryIdModelDefinition.ts
+Ior/SecureTransport/latest/model/SecureTransportDefinition.ts
+Ior/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+Ior/UnknownTaggedComponent/latest/model/UnknownTaggedComponentDefinition.ts
+Ior/latest/model/IorDefinition.ts
+Ior/latest/model/IorModelDefinition.ts
+Ior/latest/model/TaggedComponentDefinition.ts
+Ior/latest/model/TaggedComponentModelDefinition.ts
+Ior/latest/model/TaggedProfileDefinition.ts
+Ior/latest/model/TaggedProfileModelDefinition.ts
+PLACEMENT diff BASE->A, every relocated model source:
+InternetProfile/latest/model/InternetProfileDefinition.ts -> Ior/InternetProfile/latest/model/InternetProfileDefinition.ts
+InternetProfile/latest/model/InternetProfileModelDefinition.ts -> Ior/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+ObjectKey/latest/model/ObjectKeyDefinition.ts -> Ior/ObjectKey/latest/model/ObjectKeyDefinition.ts
+ObjectKey/latest/model/ObjectKeyModelDefinition.ts -> Ior/ObjectKey/latest/model/ObjectKeyModelDefinition.ts
+RepositoryId/latest/model/RepositoryIdDefinition.ts -> Ior/RepositoryId/latest/model/RepositoryIdDefinition.ts
+RepositoryId/latest/model/RepositoryIdModelDefinition.ts -> Ior/RepositoryId/latest/model/RepositoryIdModelDefinition.ts
+SecureTransport/latest/model/SecureTransportDefinition.ts -> Ior/SecureTransport/latest/model/SecureTransportDefinition.ts
+SecureTransport/latest/model/SecureTransportModelDefinition.ts -> Ior/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+UnknownTaggedComponent/latest/model/UnknownTaggedComponentDefinition.ts -> Ior/UnknownTaggedComponent/latest/model/UnknownTaggedComponentDefinition.ts
+latest/model/TaggedComponentDefinition.ts -> Ior/latest/model/TaggedComponentDefinition.ts
+latest/model/TaggedComponentModelDefinition.ts -> Ior/latest/model/TaggedComponentModelDefinition.ts
+latest/model/TaggedProfileDefinition.ts -> Ior/latest/model/TaggedProfileDefinition.ts
+latest/model/TaggedProfileModelDefinition.ts -> Ior/latest/model/TaggedProfileModelDefinition.ts
+A tree 53a0f96919e37f1d46befd81b05e7b952b36a085 == B tree 53a0f96919e37f1d46befd81b05e7b952b36a085 -> IDENTICAL
+round trip tree 9a2dd318bb4be0589e5af8613c8133f5403de4a2 == base 9a2dd318bb4be0589e5af8613c8133f5403de4a2 -> IDENTICAL
+RESULT: GREEN
+exit=0

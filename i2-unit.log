@@ -1,0 +1,171 @@
+(node:1248848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1248860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1248942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1248941) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1248948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files > TH1 one file per type, DERIVED from the catalog: CHECKED / SKIPPED 0 / TOTAL; the right kind
+TH1: CHECKED 69 / SKIPPED 0 / TOTAL 102 (interfaces 8)
+
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts (10 tests | 5 failed) 534ms
+   ❯ Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files (10)
+     × TH1 one file per type, DERIVED from the catalog: CHECKED / SKIPPED 0 / TOTAL; the right kind 36ms
+     × TH3 lossless except EXACTLY the held set — every model fact present in the COMMITTED text; held(c) exact; no held uuid leaks 45ms
+     × TH3 F6 is failable: an INTERFACE model with isAbstract=false is RED by name — "derived" never hides a broken invariant 10ms
+     × TH5 no invention, no silent drop: per class the committed lines match the MODEL one-to-one (namespace, dependencies, header, attributes, ends, members), nothing unclassified 10ms
+     × TH5 is failable: an extra (invented) member line and a dropped one are RED; an INEXPRESSIBLE fact is a NAMED error, never made up or dropped 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files > TH1 one file per type, DERIVED from the catalog: CHECKED / SKIPPED 0 / TOTAL; the right kind
+AssertionError: expected { Object (missing, extra) } to deeply equal { missing: [], extra: [] }
+
+- Expected
++ Received
+
+  {
+-   "extra": [],
+-   "missing": [],
++   "extra": [
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/AttributeModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ClassModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/FileModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ImportModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Model.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ParameterModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/RelationshipModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TypeAliasModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TypedModel.interface.thing",
++   ],
++   "missing": [
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer3/FileServerModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish/EAM/layer3/IorModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish/EAM/layer3/LinkModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish/EAM/layer3/NpmDependencyModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish/EAM/layer3/NpmPackageModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish/EAM/layer3/ObjectKeyModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish/EAM/layer3/OoshUnitModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish/EAM/layer3/PackageModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish/EAM/layer3/PlantUmlServerModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish/EAM/layer3/RadicalOopGateModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish/EAM/layer3/RepositoryIdModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish/EAM/layer3/ScenarioIndexModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish/EAM/layer3/ScenarioUnitModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish/EAM/layer3/ThinglishGrammarModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish/EAM/layer3/ThinglishParserModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/AttributeModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ClassModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/FileModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ImportModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/MethodModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Model.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/NodeShellModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ParameterModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/RelationshipModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SpecIterationModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TypeAliasModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TypedModel.class.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Web4MDAModel.class.thing",
++   ],
+  }
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:275:15
+    273|     expect(expected.length, 'not hollow').toBe(catalog.classes().lengt…
+    274|     expect(expected.length).toBeGreaterThan(0);
+    275|     expect(v).toEqual({ missing: [], extra: [] });
+       |               ^
+    276|     expect(tracked().filter((p) => p.endsWith('.interface.thing')).len…
+    277|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files > TH3 lossless except EXACTLY the held set — every model fact present in the COMMITTED text; held(c) exact; no held uuid leaks
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer3/FileServerModel.class.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:45:12
+     43|   }
+     44|   text(path: string): string {
+     45|     return readFileSync(path, 'utf8');
+       |            ^
+     46|   }
+     47| }
+ ❯ thingOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:249:49
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:302:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files > TH3 F6 is failable: an INTERFACE model with isAbstract=false is RED by name — "derived" never hides a broken invariant
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "File.isAbstract=false on an INTERFACE — F6 derivation broken (an interface IS an abstract class)",
++   "File.path.isAbstract (abstract …;)",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:380:41
+    378|     const broken = Object.assign(Object.create(Object.getPrototypeOf(i…
+    379|     const inv = new FactInventory().init(broken, grammar.versionValues…
+    380|     expect(inv.missing(thingOf(iface))).toEqual([`${iface.name}.isAbst…
+       |                                         ^
+    381|     expect(new FactInventory().init(iface, grammar.versionValues).miss…
+    382|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files > TH5 no invention, no silent drop: per class the committed lines match the MODEL one-to-one (namespace, dependencies, header, attributes, ends, members), nothing unclassified
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer3/FileServerModel.class.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:45:12
+     43|   }
+     44|   text(path: string): string {
+     45|     return readFileSync(path, 'utf8');
+       |            ^
+     46|   }
+     47| }
+ ❯ thingOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:249:49
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:408:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files > TH5 is failable: an extra (invented) member line and a dropped one are RED; an INEXPRESSIBLE fact is a NAMED error, never made up or dropped
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:422:60
+    420|     const text = thingOf(c);
+    421|     const extra = text.replace(/\n {2}(?:[a-z]+ )*attribute /, '\n  at…
+    422|     expect(new ThingParse().init(extra).attributes.length).toBe(c.attr…
+       |                                                            ^
+    423|     const dropped = text.replace(/\n {2}(?:[a-z]+ )*attribute [^\n]*/,…
+    424|     expect(new ThingParse().init(dropped).attributes.length).toBe(c.at…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 failed | 29 passed (34)
+   Start at  21:02:08
+   Duration  2.63s (transform 58%, tests 24%, setup 17%, import 1%)
+

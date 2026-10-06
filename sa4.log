@@ -1,0 +1,104 @@
+(node:1364596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1364615) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1364694) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (11 tests | 6 failed) 1958ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (11)
+     × D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 123ms
+     × is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED) 114ms
+     × is failable (S-a, spec-12 AC5): a non-sanctioned MODULE LOAD of a source file is SEEN by the load hook — whatever the file, even a sanctioned one outside its call site 111ms
+     × S-a boundary, measured and stated: re-import()ing a module ALREADY in the module cache loads nothing and reads nothing — neither the hook nor the fs traps fire (no source is read) 115ms
+     × G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement 114ms
+     × G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model 110ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:55 |       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).replace(/^gen/EAMD.ucp//, '') + '/' + n + '.ts'))); |                                                                                                                                       ^ | 
+ ❯ PlacementRun.run Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:365:28
+    363|     );
+    364|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    365|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    366|     return JSON.parse(line) as {
+    367|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:441:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:55 |       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).replace(/^gen/EAMD.ucp//, '') + '/' + n + '.ts'))); |                                                                                                                                       ^ | 
+ ❯ PlacementRun.run Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:365:28
+    363|     );
+    364|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    365|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    366|     return JSON.parse(line) as {
+    367|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:472:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (S-a, spec-12 AC5): a non-sanctioned MODULE LOAD of a source file is SEEN by the load hook — whatever the file, even a sanctioned one outside its call site
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:55 |       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).replace(/^gen/EAMD.ucp//, '') + '/' + n + '.ts'))); |                                                                                                                                       ^ | 
+ ❯ PlacementRun.run Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:365:28
+    363|     );
+    364|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    365|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    366|     return JSON.parse(line) as {
+    367|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:489:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > S-a boundary, measured and stated: re-import()ing a module ALREADY in the module cache loads nothing and reads nothing — neither the hook nor the fs traps fire (no source is read)
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:55 |       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).replace(/^gen/EAMD.ucp//, '') + '/' + n + '.ts'))); |                                                                                                                                       ^ | 
+ ❯ PlacementRun.run Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:365:28
+    363|     );
+    364|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    365|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    366|     return JSON.parse(line) as {
+    367|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:500:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:55 |       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).replace(/^gen/EAMD.ucp//, '') + '/' + n + '.ts'))); |                                                                                                                                       ^ | 
+ ❯ PlacementRun.run Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:365:28
+    363|     );
+    364|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    365|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    366|     return JSON.parse(line) as {
+    367|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:507:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:55 |       const loadedFiles = new Set([...closure].map((n) => nodePath.resolve(root, String(pathLayout.classFolder(n, 'ts').path).replace(/^gen/EAMD.ucp//, '') + '/' + n + '.ts'))); |                                                                                                                                       ^ | 
+ ❯ PlacementRun.run Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:365:28
+    363|     );
+    364|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    365|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    366|     return JSON.parse(line) as {
+    367|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:520:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  20:01:24
+   Duration  3.21s (tests 66%, transform 26%, setup 7%, import 1%)
+

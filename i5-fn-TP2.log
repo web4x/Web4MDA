@@ -1,0 +1,42 @@
+(node:3564113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3564125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3564207) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (6 tests | 1 failed) 650ms
+   ❯ I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) (6)
+     × is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED 160ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED
+AssertionError: expected [] to deeply equal [ 'ObjectKeyModel' ]
+
+- Expected
++ Received
+
+- [
+-   "ObjectKeyModel",
+- ]
++ []
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:113:65
+    111|     // (after I5 it is a Package unit of Ior) breaks rule 6 — its name…
+    112|     const law = new FolderLaw().init(seeded);
+    113|     expect([...law.folderMismatches, ...law.packageMismatches]).toEqua…
+       |                                                                 ^
+    114|   });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:58:14
+   Duration  2.27s (transform 50%, tests 31%, setup 18%)
+

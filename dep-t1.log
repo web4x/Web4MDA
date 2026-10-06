@@ -1,0 +1,141 @@
+(node:2483849) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2483868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2483949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/test/M2AbstractDependency.test.ts (6 tests | 2 failed) 95996ms
+   ❯ M2AbstractDependency — the Thinglish dependency as ONE bidirectional relationship (6)
+     × BIDIRECTIONAL over the WHOLE catalog: the dependants end is exactly the reverse of the dependency end 47486ms
+     × is failable: removing the ONE stored fact removes BOTH navigations (seed -> RED); a stale reverse pair is SEEN 47092ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/test/M2AbstractDependency.test.ts > M2AbstractDependency — the Thinglish dependency as ONE bidirectional relationship > BIDIRECTIONAL over the WHOLE catalog: the dependants end is exactly the reverse of the dependency end
+AssertionError: expected [ …(380) ] to deeply equal [ …(388) ]
+
+- Expected
++ Received
+
+@@ -75,30 +75,27 @@
+    "M1Class -> M2ES2020Class",
+    "M1Class -> Model",
+    "M1Class -> NodeJSFolder",
+    "M1Class -> UcpComponent",
+    "M1Graph -> ClassModel",
+-   "M1Graph -> M1Catalog",
+    "M1Graph -> M1Layout",
+    "M1Graph -> M2PlantUmlClass",
+    "M1Graph -> Model",
+    "M1Graph -> NodeJSFolder",
+    "M1Graph -> PlantUmlServer",
+    "M1Graph -> RelationshipModel",
+    "M1Graph -> UcpComponent",
+    "M1Layout -> ClassModel",
+    "M1Layout -> DefaultFolder",
+    "M1Layout -> FileModel",
+-   "M1Layout -> M1Catalog",
+    "M1Layout -> Namespace",
+    "M1Layout -> UcpComponent",
+    "M1Layout -> Version",
+    "M1Layout -> Web4MDA",
+    "M1Sample -> ClassModel",
+    "M1Sample -> File",
+    "M1Sample -> Folder",
+-   "M1Sample -> M1Catalog",
+    "M1Sample -> M1Layout",
+    "M1Sample -> M2PlantUmlClass",
+    "M1Sample -> Model",
+    "M1Sample -> NodeJSFile",
+    "M1Sample -> NodeJSFolder",
+@@ -110,21 +107,19 @@
+    "M2AbstractAttribute -> AttributeModel",
+    "M2AbstractAttribute -> M3Attribute",
+    "M2AbstractAttribute -> Model",
+    "M2AbstractAttribute -> UcpComponent",
+    "M2AbstractClass -> ClassModel",
+-   "M2AbstractClass -> M1Catalog",
+    "M2AbstractClass -> M1Class",
+    "M2AbstractClass -> M2TypescriptClass",
+    "M2AbstractClass -> M3Class",
+    "M2AbstractClass -> Model",
+    "M2AbstractCollection -> M2AbstractRelationship",
+    "M2AbstractCollection -> M3Relationship",
+    "M2AbstractCollection -> Model",
+    "M2AbstractCollection -> RelationshipModel",
+    "M2AbstractDependency -> ClassModel",
+-   "M2AbstractDependency -> M1Catalog",
+    "M2AbstractDependency -> M2AbstractCollection",
+    "M2AbstractDependency -> M3Relationship",
+    "M2AbstractDependency -> Model",
+    "M2AbstractDependency -> RelationshipModel",
+    "M2AbstractRelationship -> M3Relationship",
+@@ -135,11 +130,10 @@
+    "M2ES2020Attribute -> M3Attribute",
+    "M2ES2020Attribute -> Model",
+    "M2ES2020Class -> AttributeModel",
+    "M2ES2020Class -> ClassModel",
+    "M2ES2020Class -> ImportModel",
+-   "M2ES2020Class -> M1Catalog",
+    "M2ES2020Class -> M1Class",
+    "M2ES2020Class -> M1Layout",
+    "M2ES2020Class -> M2AbstractCollection",
+    "M2ES2020Class -> M2AbstractRelationship",
+    "M2ES2020Class -> M2ES2020Attribute",
+@@ -161,11 +155,10 @@
+    "M2MermaidClass -> MethodModel",
+    "M2MermaidClass -> Model",
+    "M2OoshClass -> ClassModel",
+    "M2OoshClass -> Defaults",
+    "M2OoshClass -> ImportModel",
+-   "M2OoshClass -> M1Catalog",
+    "M2OoshClass -> M1Layout",
+    "M2OoshClass -> M2ES2020Class",
+    "M2OoshClass -> M3Class",
+    "M2OoshClass -> MethodModel",
+    "M2OoshClass -> Model",
+@@ -191,11 +184,10 @@
+    "M2PlantUmlClass -> RelationshipModel",
+    "M2PlantUmlClass -> UcpUnit",
+    "M2ThingClass -> AttributeModel",
+    "M2ThingClass -> ClassModel",
+    "M2ThingClass -> ImportModel",
+-   "M2ThingClass -> M1Catalog",
+    "M2ThingClass -> M1Class",
+    "M2ThingClass -> M1Layout",
+    "M2ThingClass -> M2ES2020Class",
+    "M2ThingClass -> M3Class",
+    "M2ThingClass -> MethodModel",
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/test/M2AbstractDependency.test.ts:72:21
+     70|     const { stored, derived } = pairs(dependency());
+     71|     expect(stored.length).toBeGreaterThan(200);
+     72|     expect(derived).toEqual(stored);
+       |                     ^
+     73|   });
+     74|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/test/M2AbstractDependency.test.ts > M2AbstractDependency — the Thinglish dependency as ONE bidirectional relationship > is failable: removing the ONE stored fact removes BOTH navigations (seed -> RED); a stale reverse pair is SEEN
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/test/M2AbstractDependency.test.ts:102:3
+    100|   });
+    101|
+    102|   it('is failable: removing the ONE stored fact removes BOTH navigatio…
+       |   ^
+    103|     const linked = new M2AbstractDependency().init().over(tiny(true));
+    104|     expect([linked.dependencies('A'), linked.dependants('B')]).toEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  11:59:07
+   Duration  98.00s (tests 98%, transform 1%)
+

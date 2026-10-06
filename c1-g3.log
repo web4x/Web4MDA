@@ -1,0 +1,21 @@
+(node:1771779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1771792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1771871) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts > spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it > G-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed)
+AC6 G-A disclosure: metadata probes under gen/ per step (not content reads): M1Catalog.ts=0, M2OoshClass.ts=0, M1Graph.ts=0, M1Sample.ts=0
+
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts > spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it > G-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed) 18ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts > spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it > G-A is failable: a seeded READ of gen/ (every read shape) and a seeded IMPORT from gen/ are REPORTED; a write and a metadata probe are not; the control is clean (seed -> RED) 1578ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts > spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it > static: the Generated helper has NO default root — every reader of generated output names the tree it reads (seed -> RED) 0ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  22:25:05
+   Duration  10.56s (tests 88%, transform 9%, setup 3%)
+

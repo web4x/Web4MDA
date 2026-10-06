@@ -1,0 +1,666 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:3332914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3332926) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3332952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3332964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3333041) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333067) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333073) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+11:42:00 AM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/test/MOF/MofLayoutAC5.test.ts
+ ❯ test/Node22.test.ts (0 test)
+ ❯ test/ModelJson.test.ts (0 test)
+ ❯ test/MOF/M1/M1Catalog.test.ts (0 test)
+ ❯ test/Pipeline.test.ts (0 test)
+(node:3333229) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333307) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333213) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M2/M2OoshGate.test.ts (0 test)
+(node:3333533) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/src/NpmPackage.ts:26
+    if (!(child instanceof NpmDependency)) throw new Error(`${this.name}: an NpmPackage holds NpmDependencies only — ${String(child)} is not one`);
+                                                 ^
+
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+    at NpmPackage.add [90m(/root/oopExpert-wt/[39msrc/NpmPackage.ts:26:50[90m)[39m
+    at Function.child [90m(/root/oopExpert-wt/[39msrc/Namespace.ts:44:11[90m)[39m
+    at Function.named [90m(/root/oopExpert-wt/[39msrc/Version.ts:21:20[90m)[39m
+    at Function.latest [90m(/root/oopExpert-wt/[39msrc/Version.ts:16:20[90m)[39m
+    at M1Layout.component [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Layout.ts:182:13[90m)[39m
+    at M1Layout.layOut [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Layout.ts:71:93[90m)[39m
+    at M1Catalog.layout [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Catalog.ts:156:34[90m)[39m
+    at M1Catalog.generate [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Catalog.ts:66:25[90m)[39m
+
+Node.js v22.23.1
+ ❯ test/Web4MDA.test.ts (7 tests | 1 failed) 1441ms
+   ❯ Web4MDA (7)
+     × start() runs when this module is the entry point, and exposes the whole chain as Web4MDA.running (AC3: every step awaited) 1421ms
+(node:3333698) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Layout.test.ts (11 tests | 4 failed) 1595ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (11)
+     × AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 513ms
+     × D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name 123ms
+     × AC7 / rule 8 — every generated import RESOLVES to an existing layout file 2ms
+     × AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class 2ms
+(node:3333781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Graph.test.ts (0 test)
+(node:3333899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333875) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333914) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Sample.test.ts (0 test)
+(node:3333951) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Boilerplate.test.ts (6 tests | 1 failed) 1615ms
+   ❯ spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) (6)
+     × AC11 — start() initialized the MOF model; init reads it to pick the model class; a class without a declared model does not guess 8ms
+ ❯ test/MOF/M2/M2MermaidClass.test.ts (5 tests | 1 failed) 882ms
+   ❯ M2MermaidClass (5)
+     × derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively) 63ms
+(node:3333976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3333991) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334001) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1GraphFocus.test.ts (0 test)
+(node:3334103) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334106) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334186) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334199) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334222) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/MofLayout.test.ts (0 test)
+(node:3334267) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334289) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/M1Sample.test.ts (0 test)
+(node:3334286) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3334329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/MofLayoutAC5.test.ts (9 tests | 3 failed) 5355ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (9)
+     × D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 1361ms
+     × G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement 1396ms
+     × G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model 319ms
+ ❯ test/BootstrapSeed.test.ts (4 tests | 1 failed) 10747ms
+   ❯ bootstrap AC6 cold-half + AC5 root (oopTester) (4)
+     × AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json 10727ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 10 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/M1Sample.test.ts [ test/M1Sample.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/M1Sample.test.ts:15:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  test/ModelJson.test.ts [ test/ModelJson.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/ModelJson.test.ts:51:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  test/Node22.test.ts [ test/Node22.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/Node22.test.ts:33:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  test/Pipeline.test.ts [ test/Pipeline.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/Pipeline.test.ts:75:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  test/MOF/MofLayout.test.ts [ test/MOF/MofLayout.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ test/MOF/MofLayout.test.ts:38:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts [ test/MOF/M1/M1Catalog.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ test/MOF/M1/M1Catalog.test.ts:156:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts [ test/MOF/M1/M1Graph.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/MOF/M1/M1Graph.test.ts:14:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  test/MOF/M1/M1GraphFocus.test.ts [ test/MOF/M1/M1GraphFocus.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/MOF/M1/M1GraphFocus.test.ts:9:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  test/MOF/M1/M1Sample.test.ts [ test/MOF/M1/M1Sample.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/MOF/M1/M1Sample.test.ts:14:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  test/MOF/M2/M2OoshGate.test.ts [ test/MOF/M2/M2OoshGate.test.ts ]
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ Generated.init test/Generated.ts:17:42
+ ❯ test/MOF/M2/M2OoshGate.test.ts:30:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC11 — start() initialized the MOF model; init reads it to pick the model class; a class without a declared model does not guess
+Error: Guess: no model class declared (typeArguments { UcpComponent: [XModel] })
+ ❯ Guess.defaultModel src/UcpComponent.ts:65:41
+     63|   protected defaultModel(): M {
+     64|     const modelClass = Mof.of(this.constructor).modelClass;
+     65|     if (modelClass === undefined) throw new Error(`${this.constructor.…
+       |                                         ^
+     66|     return new modelClass() as M;
+     67|   }
+ ❯ Guess.build src/UcpUnit.ts:120:17
+ ❯ Guess.init src/UcpUnit.ts:66:28
+ ❯ test/Boilerplate.test.ts:153:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json
+AssertionError: npm start exit (stderr: `);
+                              ^
+
+Error: Web4MDA.generate: src/MOF/M1/M1Catalog.ts exited 1
+    at Web4MDA.generate [90m(/tmp/web4mda-seed-m56LWd/[39msrc/Web4MDA.ts:82:31[90m)[39m
+    at async Web4MDA.main [90m(/tmp/web4mda-seed-m56LWd/[39msrc/Web4MDA.ts:150:21[90m)[39m
+
+Node.js v22.23.1
+): expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ test/BootstrapSeed.test.ts:26:82
+     24|     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY —…
+     25|     const r = spawnSync('npm', ['start'], { cwd: dir, encoding: 'utf8'…
+     26|     expect(r.status, `npm start exit (stderr: ${(r.stderr ?? '').slice…
+       |                                                                                  ^
+     27|     expect(readFileSync(`${dir}/package.json`, 'utf8'), 'the seed must…
+     28|     rmSync(dir, { recursive: true, force: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  test/Web4MDA.test.ts > Web4MDA > start() runs when this module is the entry point, and exposes the whole chain as Web4MDA.running (AC3: every step awaited)
+Error: Web4MDA.generate: src/MOF/M1/M1Catalog.ts exited 1
+ ❯ Web4MDA.generate src/Web4MDA.ts:82:31
+     80|     for (const step of this.steps) {
+     81|       const status = await shell.run(`npx tsx ${step}`);
+     82|       if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exi…
+       |                               ^
+     83|     }
+     84|     for (const target of this.targets) if (await shell.exists(`${root}…
+ ❯ Web4MDA.main src/Web4MDA.ts:150:21
+ ❯ test/Web4MDA.test.ts:53:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files
+AssertionError: expected 'NpmPackage: an NpmPackage holds NpmDe…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+
+ ❯ test/MOF/MofLayoutAC5.test.ts:381:21
+    379|     const r = new PlacementRun().init().run();
+    380|     expect(r.sourceReads).toEqual([]);
+    381|     expect(r.error).toBe('');
+       |                     ^
+    382|     const byName = new Map(r.placed.map((p) => [p.name, p]));
+    383|     for (const c of expected.components) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement
+AssertionError: expected 'NpmPackage: an NpmPackage holds NpmDe…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+
+ ❯ test/MOF/MofLayoutAC5.test.ts:416:27
+    414|       const home = new PlacementRun().init().run();
+    415|       const moved = new PlacementRun().init().run({ cwd: away, genRoot…
+    416|       expect(moved.error).toBe('');
+       |                           ^
+    417|       expect(moved.sourceReads).toEqual([]);
+    418|       const key = (xs: Array<{ name: string; rel: string; dotted: stri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model
+AssertionError: expected 'NpmPackage: an NpmPackage holds NpmDe…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+
+ ❯ test/MOF/MofLayoutAC5.test.ts:428:21
+    426|   it('G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one…
+    427|     const r = new PlacementRun().init().run({ renamespace: ['M1Graph',…
+    428|     expect(r.error).toBe('');
+       |                     ^
+    429|     expect(r.sourceReads).toEqual([]);
+    430|     const g = r.placed.find((p) => p.name === 'M1Graph');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+AssertionError: expected [ …(466) ] to deeply equal [ …(473) ]
+
+- Expected
++ Received
+
+@@ -299,11 +299,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Folder.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ImportModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ItemModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/MethodModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Model.js",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/NodeShellModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ParameterModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/RelationshipModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Tree.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/TypeAliasModel.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/TypedModel.js",
+@@ -326,11 +325,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Folder.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ImportModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ItemModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Model.mmd",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/NodeShellModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ParameterModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/RelationshipModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Tree.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypeAliasModel.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypedModel.mmd",
+@@ -353,11 +351,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Folder.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ImportModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ItemModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Model.puml",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/NodeShellModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ParameterModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/RelationshipModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypeAliasModel.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypedModel.puml",
+@@ -380,11 +377,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Folder.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ImportModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ItemModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Model.svg",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/NodeShellModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ParameterModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/RelationshipModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Tree.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypeAliasModel.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypedModel.svg",
+@@ -407,11 +403,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Folder.interface.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ImportModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ItemModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Model.class.js",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/NodeShellModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Tree.interface.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/TypeAliasModel.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/TypedModel.class.js",
+@@ -434,11 +429,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Folder.interface.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ImportModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ItemModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Model.class.ts",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/NodeShellModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Tree.interface.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/TypeAliasModel.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/TypedModel.class.ts",
+@@ -461,11 +455,10 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ItemModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.ts",
+-   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/NodeShellModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ParameterModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypeAliasModel.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.ts",
+
+ ❯ test/MOF/M1/M1Layout.test.ts:130:24
+    128|     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/lay…
+    129|     const skipped = generated.filter((f) => !classFiles.includes(f)); …
+    130|     expect(classFiles).toEqual(expected);
+       |                        ^
+    131|     const report = { CHECKED: classFiles.length, SKIPPED: skipped.leng…
+    132|     expect(report).toEqual({ CHECKED: classes.length * 7 + placed.leng…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ test/MOF/M1/M1Layout.test.ts:155:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 — every generated import RESOLVES to an existing layout file
+AssertionError: expected 268 to be 272 // Object.is equality
+
+- Expected
++ Received
+
+- 272
++ 268
+
+ ❯ test/MOF/M1/M1Layout.test.ts:181:28
+    179|
+    180|   it('AC7 / rule 8 — every generated import RESOLVES to an existing la…
+    181|     expect(modules.length).toBe(units * 4);
+       |                            ^
+    182|     const broken = modules.flatMap((f) => new Imports().unresolved(f, …
+    183|     expect(broken).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class
+AssertionError: expected 134 to be 136 // Object.is equality
+
+- Expected
++ Received
+
+- 136
++ 134
+
+ ❯ test/MOF/M1/M1Layout.test.ts:197:23
+    195|   it('AC7 — the layout JS EXECUTES: every generated ES module (js + th…
+    196|     const js = modules.filter((f) => /\/src\/(js|thinglish\.js)\//.tes…
+    197|     expect(js.length).toBe(units * 2);
+       |                       ^
+    198|     for (const f of js) {
+    199|       const name = (f.split('/').pop() ?? '').replace(/(\.class|\.inte…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+ FAIL  test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively)
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+ ❯ NpmPackage.add src/NpmPackage.ts:26:50
+     24|   /** An npm package holds its DEPENDENCIES only: anything else would …
+     25|   override add(child: NpmDependency): this {
+     26|     if (!(child instanceof NpmDependency)) throw new Error(`${this.nam…
+       |                                                  ^
+     27|     return super.add(child);
+     28|   }
+ ❯ Function.child src/Namespace.ts:44:11
+ ❯ Function.named src/Version.ts:21:20
+ ❯ Function.latest src/Version.ts:16:20
+ ❯ M1Layout.component src/MOF/M1/M1Layout.ts:182:13
+ ❯ M1Layout.layOut src/MOF/M1/M1Layout.ts:71:93
+ ❯ M1Catalog.layout src/MOF/M1/M1Catalog.ts:156:34
+ ❯ test/MOF/M2/M2MermaidClass.test.ts:57:66
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/21]⎯
+
+
+ Test Files  16 failed | 31 passed (47)
+      Tests  11 failed | 244 passed | 2 skipped (257)
+   Start at  11:41:58
+   Duration  12.13s (tests 68%, transform 21%, setup 10%, import 1%)
+
+(node:3332937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

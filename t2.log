@@ -1,0 +1,102 @@
+(node:2206882) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2206894) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2206971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Catalog.test.ts (15 tests | 6 failed) 390ms
+   ❯ M1Catalog (13)
+     × generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd 47ms
+     × generated puml + mmd carry each class by name and uuid 6ms
+     × generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable) 54ms
+     × generated TS is identical to src/ (modulo comments/blank lines) 165ms
+     × generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process 1ms
+     × generated JS is semantically identical: it executes as ES modules with the same behaviour 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd
+Error: M1Layout: 'M1Catalog' is not a catalogued class — no layout folder is guessed for it
+ ❯ M1Layout.classFolder src/MOF/M1/M1Layout.ts:108:59
+    106|     const owner = this.owners.get(name);
+    107|     const layer = this.layers.get(name);
+    108|     if (owner === undefined || layer === undefined) throw new Error(`M…
+       |                                                           ^
+    109|     return this.unitFolder(this.versionOf(owner), directory, layer);
+    110|   }
+ ❯ M1Layout.specifier src/MOF/M1/M1Layout.ts:142:20
+ ❯ M2TypescriptClass.specifier src/MOF/M2/M2ES2020Class.ts:70:66
+ ❯ M2TypescriptClass.importLine src/MOF/M2/M2ES2020Class.ts:133:47
+ ❯ src/MOF/M2/M2TypescriptClass.ts:89:117
+ ❯ M2TypescriptClass.importLines src/MOF/M2/M2TypescriptClass.ts:89:22
+ ❯ M2TypescriptClass.sourceOf src/MOF/M2/M2ES2020Class.ts:98:34
+ ❯ M1Class.toSource src/MOF/M1/M1Class.ts:38:63
+ ❯ M1Class.save src/MOF/M1/M1Class.ts:43:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated puml + mmd carry each class by name and uuid
+Error: ENOENT: no such file or directory, open '/tmp/web4mda-gen-cIP1sZ/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml'
+ ❯ test/MOF/M1/M1Catalog.test.ts:172:14
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)
+Error: ENOENT: no such file or directory, open '/tmp/web4mda-gen-cIP1sZ/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg'
+ ❯ test/MOF/M1/M1Catalog.test.ts:182:19
+    180|     if (!(await new PlantUmlServerTs().init().isReachable())) ctx.skip…
+    181|     for (const name of names) {
+    182|       const svg = readFileSync(`${where(name, 'svg')}/${name}.svg`, 'u…
+       |                   ^
+    183|       expect(svg, name).toMatch(/^<svg /);
+    184|       expect(svg, name).toContain(name);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated TS is identical to src/ (modulo comments/blank lines)
+Error: ENOENT: no such file or directory, open '/tmp/web4mda-gen-cIP1sZ/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'
+ ❯ test/MOF/M1/M1Catalog.test.ts:192:47
+    190|     for (const name of names) {
+    191|       const src = new NormalizedSource().init(readFileSync(`src/${new …
+    192|       const gen = new NormalizedSource().init(readFileSync(`${where(na…
+       |                                               ^
+    193|       expect(gen, name).toBe(src);
+    194|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process
+Error: ENOENT: no such file or directory, open '/tmp/web4mda-gen-cIP1sZ/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Interface.js'
+ ❯ test/MOF/M1/M1Catalog.test.ts:199:18
+    197|   it('generated JS is browser-ready ES module syntax: no types, no TS …
+    198|     for (const name of names) {
+    199|       const js = readFileSync(`${where(name, 'js')}/${name}.js`, 'utf8…
+       |                  ^
+    200|       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated…
+    201|       expect(code, name).not.toMatch(/: (Model|string|boolean|this|rea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is semantically identical: it executes as ES modules with the same behaviour
+Error: Cannot find module 'file:///tmp/web4mda-gen-cIP1sZ/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Model.js' imported from /root/oopExpert-wt/test/MOF/M1/M1Catalog.test.ts
+ ❯ jsClass test/MOF/M1/M1Catalog.test.ts:211:23
+    209|   it('generated JS is semantically identical: it executes as ES module…
+    210|     const jsClass = async (name: string): Promise<new () => unknown> =…
+    211|       const module = (await import(pathToFileURL(`${where(name, 'js')}…
+       |                       ^
+    212|       const ctor = module[name];
+    213|       if (ctor === undefined) throw new Error(`${name} not exported`);
+ ❯ test/MOF/M1/M1Catalog.test.ts:216:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 9 passed (15)
+   Start at  17:06:33
+   Duration  1.38s (transform 52%, tests 33%, setup 10%, import 5%, worker 1%)
+

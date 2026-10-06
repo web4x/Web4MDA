@@ -1,0 +1,370 @@
+From faa7d2b3d16482bbf2a5cdc0b2b4a7539fbcaf8b Mon Sep 17 00:00:00 2001
+From: freemium user <freemiumuser@example.com>
+Date: Thu, 1 Oct 2026 18:50:03 +0200
+Subject: [PATCH] WIP namespace (local, NOT FOR PUSH until oopTester's gate
+ patch): code + oopPO spec patch 79d1d268 verbatim
+
+---
+ .../model/ThinglishGrammarDefinition.ts       | 34 +++++++++++++++++++
+ .../model/ThinglishGrammarModelDefinition.ts  |  9 ++++-
+ .../src/js/EAM/layer2/ThinglishGrammar.js     |  9 +++++
+ .../js/EAM/layer3/ThinglishGrammarModel.js    |  3 +-
+ .../src/mmd/EAM/layer2/ThinglishGrammar.mmd   |  2 ++
+ .../mmd/EAM/layer3/ThinglishGrammarModel.mmd  |  1 +
+ .../src/puml/EAM/layer2/ThinglishGrammar.puml |  2 ++
+ .../EAM/layer3/ThinglishGrammarModel.puml     |  3 +-
+ .../src/svg/EAM/layer2/ThinglishGrammar.svg   |  2 +-
+ .../svg/EAM/layer3/ThinglishGrammarModel.svg  |  2 +-
+ .../EAM/layer2/ThinglishGrammar.class.js      |  9 +++++
+ .../EAM/layer3/ThinglishGrammarModel.class.js |  3 +-
+ .../EAM/layer2/ThinglishGrammar.class.ts      |  9 +++++
+ .../EAM/layer3/ThinglishGrammarModel.class.ts |  3 +-
+ .../src/ts/EAM/layer2/ThinglishGrammar.ts     | 14 ++++++--
+ .../ts/EAM/layer3/ThinglishGrammarModel.ts    |  5 +--
+ spec/scenario.md                              |  2 +-
+ spec/thinglish.md                             |  4 +--
+ 18 files changed, 102 insertions(+), 14 deletions(-)
+
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts
+index b2f4b53..e9925ff 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts
+@@ -21,6 +21,11 @@ export class ThinglishGrammarDefinition {
+       isEntry: true,
+       typeArguments: { UcpComponent: ['ThinglishGrammarModel'] },
+       imports: [
++        new ImportModel().init({
++          uuid: '5bb6a09b-dbbe-4390-8d82-3d7aeceb1430',
++          name: 'Namespace',
++          declaredBy: 'Namespace',
++        }),
+         new ImportModel().init({
+           uuid: 'ec486a04-438a-4e7e-8fec-e2c82e78d479',
+           name: 'M3Attribute',
+@@ -155,6 +160,35 @@ export class ThinglishGrammarDefinition {
+           ],
+           visibility: 'public',
+         }),
++        new MethodModel().init({
++          uuid: '3bf92e62-8a70-491c-b59a-6a7d9ca891b1',
++          name: 'instances',
++          parameters: [
++          ],
++          returnType: 'Record<string, string>',
++          body: [
++            'return this.model.instances ?? {};',
++          ],
++          isGetter: true,
++          visibility: 'public',
++        }),
++        new MethodModel().init({
++          uuid: 'c047a2c6-522d-470c-81f1-569d09c5479b',
++          name: 'namespaceOf',
++          parameters: [
++            new ParameterModel().init({
++              uuid: '3c5b6bd7-8f61-4f34-ba28-1fe151c14990',
++              name: 'value',
++              type: 'string',
++              defaultValue: '',
++            }),
++          ],
++          returnType: 'Namespace',
++          body: [
++            'return Namespace.declare(value, this);',
++          ],
++          visibility: 'public',
++        }),
+       ],
+       relationships: [
+         new RelationshipModel().init({
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts
+index 1f133cd..812542d 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts
+@@ -44,7 +44,14 @@ export class ThinglishGrammarModelDefinition {
+           name: 'held',
+           type: "Record<string, string>",
+           visibility: 'public',
+-          initializer: "{ namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' }",
++          initializer: "{}",
++        }),
++        new AttributeModel().init({
++          uuid: 'd2263775-8e0e-4359-869e-5eb10ad4c75b',
++          name: 'instances',
++          type: 'Record<string, string>',
++          visibility: 'public',
++          initializer: "{ namespace: 'Namespace' }",
+         }),
+       ],
+       relationships: [
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer2/ThinglishGrammar.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer2/ThinglishGrammar.js
+index 7a8827e..036daf9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer2/ThinglishGrammar.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer2/ThinglishGrammar.js
+@@ -1,3 +1,4 @@
++import { Namespace } from '../../../../../../Namespace/latest/src/js/EAM/layer2/Namespace.js';
+ import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/js/EAM/layer2/M3Attribute.js';
+ import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
+ import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js';
+@@ -45,6 +46,14 @@ export class ThinglishGrammar extends UcpComponent {
+   versionOf(value) {
+     return Version.named(value, this);
+   }
++
++  get instances() {
++    return this.model.instances ?? {};
++  }
++
++  namespaceOf(value) {
++    return Namespace.declare(value, this);
++  }
+ }
+ 
+ ThinglishGrammar.start();
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer3/ThinglishGrammarModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer3/ThinglishGrammarModel.js
+index 5379836..94c768a 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer3/ThinglishGrammarModel.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/js/EAM/layer3/ThinglishGrammarModel.js
+@@ -16,7 +16,8 @@ params       = param , { "," , param } ;
+ param        = name , ":" , type , [ "=" , expr ] ;
+ version      = "latest" | "prod" | tag ;`;
+   elements = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
+-  held = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' };
++  held = {};
++  instances = { namespace: 'Namespace' };
+   constructor() {
+     super();
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer2/ThinglishGrammar.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer2/ThinglishGrammar.mmd
+index 1bebd3f..1c8321d 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer2/ThinglishGrammar.mmd
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer2/ThinglishGrammar.mmd
+@@ -9,5 +9,7 @@ classDiagram
+     +held Record<string, string>
+     +elementOf(keyword) object | undefined
+     +versionOf(value) Version
++    +instances Record<string, string>
++    +namespaceOf(value) Namespace
+   }
+   UcpComponent <|-- ThinglishGrammar
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer3/ThinglishGrammarModel.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer3/ThinglishGrammarModel.mmd
+index 3b5a29a..1a8eb1e 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer3/ThinglishGrammarModel.mmd
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/mmd/EAM/layer3/ThinglishGrammarModel.mmd
+@@ -4,6 +4,7 @@ classDiagram
+     +ebnf
+     +Record~string, string~ elements
+     +Record~string, string~ held
++    +Record~string, string~ instances
+     +constructor()
+   }
+   ItemModel <|-- ThinglishGrammarModel
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer2/ThinglishGrammar.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer2/ThinglishGrammar.puml
+index 37e9934..eac6aef 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer2/ThinglishGrammar.puml
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer2/ThinglishGrammar.puml
+@@ -9,5 +9,7 @@ class ThinglishGrammar extends UcpComponent {
+   +held: Record<string, string>
+   +elementOf(keyword: string): object | undefined
+   +versionOf(value: string): Version
++  +instances: Record<string, string>
++  +namespaceOf(value: string): Namespace
+ }
+ @enduml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer3/ThinglishGrammarModel.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer3/ThinglishGrammarModel.puml
+index 0924ddd..07cfe7a 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer3/ThinglishGrammarModel.puml
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/puml/EAM/layer3/ThinglishGrammarModel.puml
+@@ -16,7 +16,8 @@ params       = param , { "," , param } ;
+ param        = name , ":" , type , [ "=" , expr ] ;
+ version      = "latest" | "prod" | tag ;`
+   +elements: Record<string, string> = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }
+-  +held: Record<string, string> = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' }
++  +held: Record<string, string> = {}
++  +instances: Record<string, string> = { namespace: 'Namespace' }
+   +constructor()
+ }
+ @enduml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer2/ThinglishGrammar.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer2/ThinglishGrammar.svg
+index 958dc00..d7b58ce 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer2/ThinglishGrammar.svg
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer2/ThinglishGrammar.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="308px" preserveAspectRatio="none" style="width:377px;height:308px;background:#FFFFFF;" version="1.1" viewBox="0 0 377 308" width="377px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class ThinglishGrammar--><g class="entity" data-qualified-name="ThinglishGrammar" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="178.375" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="355.9844" x="7" y="115"/><ellipse cx="115.835" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M118.8037,136.6406 Q118.2256,136.9375 117.585,137.0781 Q116.9443,137.2344 116.2412,137.2344 Q113.7412,137.2344 112.4131,135.5938 Q111.1006,133.9375 111.1006,130.8125 Q111.1006,127.6875 112.4131,126.0313 Q113.7412,124.375 116.2412,124.375 Q116.9443,124.375 117.585,124.5313 Q118.2412,124.6875 118.8037,124.9844 L118.8037,127.7031 Q118.1787,127.125 117.585,126.8594 Q116.9912,126.5781 116.3662,126.5781 Q115.0225,126.5781 114.335,127.6563 Q113.6475,128.7188 113.6475,130.8125 Q113.6475,132.9063 114.335,133.9844 Q115.0225,135.0469 116.3662,135.0469 Q116.9912,135.0469 117.585,134.7813 Q118.1787,134.5 118.8037,133.9219 L118.8037,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="129.8145" x="136.335" y="135.8467">ThinglishGrammar</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="361.9844" y1="147" y2="147"/><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="160.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80.6572" x="27" y="163.9951">ebnf: string</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="176.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="127.2373" x="27" y="180.292">keywords: string[]</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="193.2422" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="158.3818" x="27" y="196.5889">versionValues: string[]</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="209.5391" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="236.1748" x="27" y="212.8857">elements: Record&lt;string, string&gt;</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="225.8359" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="201.4141" x="27" y="229.1826">held: Record&lt;string, string&gt;</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="361.9844" y1="236.4844" y2="236.4844"/><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="250.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="253.4795">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="266.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="329.9844" x="27" y="269.7764">elementOf(keyword: string): object | undefined</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="282.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="227.4795" x="27" y="286.0732">versionOf(value: string): Version</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="114.94" y="7"/><ellipse cx="129.94" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M132.9088,28.6406 Q132.3306,28.9375 131.69,29.0781 Q131.0494,29.2344 130.3463,29.2344 Q127.8463,29.2344 126.5181,27.5938 Q125.2056,25.9375 125.2056,22.8125 Q125.2056,19.6875 126.5181,18.0313 Q127.8463,16.375 130.3463,16.375 Q131.0494,16.375 131.69,16.5313 Q132.3463,16.6875 132.9088,16.9844 L132.9088,19.7031 Q132.2838,19.125 131.69,18.8594 Q131.0963,18.5781 130.4713,18.5781 Q129.1275,18.5781 128.44,19.6563 Q127.7525,20.7188 127.7525,22.8125 Q127.7525,24.9063 128.44,25.9844 Q129.1275,27.0469 130.4713,27.0469 Q131.0963,27.0469 131.69,26.7813 Q132.2838,26.5 132.9088,25.9219 L132.9088,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="143.94" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="115.94" x2="254.0504" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="115.94" x2="254.0504" y1="47" y2="47"/></g><!--reverse link UcpComponent to ThinglishGrammar--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M184.99,73.45 C184.99,89.11 184.99,92.79 184.99,114.72" fill="none" id="UcpComponent-backto-ThinglishGrammar" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="184.99,55.45,178.99,73.45,190.99,73.45,184.99,55.45" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src VOxDIiD04CVlUOgvsQA1hgOXBSMB1qyYIEr5F6nt9arqCrjsD_r01H_29-oJk4jIA0ezpk__CVyBc5SrhtJjgdihcqPQE7p_m8C0fQLpK8f258em7KaXqYmlYdHodMDwao7csJX7d8Yai_uhefqdHWVFQdrdchLXOWyV2S2bCkoyRPKtTZ2CW9PSJY6mK17lTzflZKLtP2-laMx8kjhmGkgM_aYagGdrWJwH2ibP9rxrfjlegKZZERtlU2m7_VlZY-4KpFADb8TFQ1cfh9dmP518REAc4_-YKvAlNm00?></g></svg>
+\ No newline at end of file
++<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="340px" preserveAspectRatio="none" style="width:377px;height:340px;background:#FFFFFF;" version="1.1" viewBox="0 0 377 340" width="377px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class ThinglishGrammar--><g class="entity" data-qualified-name="ThinglishGrammar" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="210.9688" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="355.9844" x="7" y="115"/><ellipse cx="115.835" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M118.8037,136.6406 Q118.2256,136.9375 117.585,137.0781 Q116.9443,137.2344 116.2412,137.2344 Q113.7412,137.2344 112.4131,135.5938 Q111.1006,133.9375 111.1006,130.8125 Q111.1006,127.6875 112.4131,126.0313 Q113.7412,124.375 116.2412,124.375 Q116.9443,124.375 117.585,124.5313 Q118.2412,124.6875 118.8037,124.9844 L118.8037,127.7031 Q118.1787,127.125 117.585,126.8594 Q116.9912,126.5781 116.3662,126.5781 Q115.0225,126.5781 114.335,127.6563 Q113.6475,128.7188 113.6475,130.8125 Q113.6475,132.9063 114.335,133.9844 Q115.0225,135.0469 116.3662,135.0469 Q116.9912,135.0469 117.585,134.7813 Q118.1787,134.5 118.8037,133.9219 L118.8037,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="129.8145" x="136.335" y="135.8467">ThinglishGrammar</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="361.9844" y1="147" y2="147"/><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="160.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="80.6572" x="27" y="163.9951">ebnf: string</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="176.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="127.2373" x="27" y="180.292">keywords: string[]</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="193.2422" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="158.3818" x="27" y="196.5889">versionValues: string[]</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="209.5391" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="236.1748" x="27" y="212.8857">elements: Record&lt;string, string&gt;</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="225.8359" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="201.4141" x="27" y="229.1826">held: Record&lt;string, string&gt;</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="242.1328" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="237.7539" x="27" y="245.4795">instances: Record&lt;string, string&gt;</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="361.9844" y1="252.7813" y2="252.7813"/><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="266.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="269.7764">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="282.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="329.9844" x="27" y="286.0732">elementOf(keyword: string): object | undefined</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="299.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="227.4795" x="27" y="302.3701">versionOf(value: string): Version</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="315.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="286.7813" x="27" y="318.667">namespaceOf(value: string): Namespace</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="114.94" y="7"/><ellipse cx="129.94" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M132.9088,28.6406 Q132.3306,28.9375 131.69,29.0781 Q131.0494,29.2344 130.3463,29.2344 Q127.8463,29.2344 126.5181,27.5938 Q125.2056,25.9375 125.2056,22.8125 Q125.2056,19.6875 126.5181,18.0313 Q127.8463,16.375 130.3463,16.375 Q131.0494,16.375 131.69,16.5313 Q132.3463,16.6875 132.9088,16.9844 L132.9088,19.7031 Q132.2838,19.125 131.69,18.8594 Q131.0963,18.5781 130.4713,18.5781 Q129.1275,18.5781 128.44,19.6563 Q127.7525,20.7188 127.7525,22.8125 Q127.7525,24.9063 128.44,25.9844 Q129.1275,27.0469 130.4713,27.0469 Q131.0963,27.0469 131.69,26.7813 Q132.2838,26.5 132.9088,25.9219 L132.9088,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="143.94" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="115.94" x2="254.0504" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="115.94" x2="254.0504" y1="47" y2="47"/></g><!--reverse link UcpComponent to ThinglishGrammar--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M184.99,73.37 C184.99,88.88 184.99,92.44 184.99,114.85" fill="none" id="UcpComponent-backto-ThinglishGrammar" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="184.99,55.37,178.99,73.37,190.99,73.37,184.99,55.37" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src VOz1JiCm44NtESNiQ0MHQWXHMY4sB5W14e9k40lNCo4fyJYodG8290x12Ja9jf98LK5Tplj__lmvWBkgvgUcTjMbbLfB2pzVtt0bG3NIEIX58Gf5cCwa46cM5qKwFyunFSaGy-mqHvoBfBV-2Q9NJumExbLxONHhcDZ3Um9mg0mxRplbZPrC8w0Lbmi8B4J4-PdUNen5DxA7nqWtP5rjU2cRZdOaQaY7-41lIONDiruy6apdqLDHW_lq8UEcd0pdnnFJ1PZLcfI73-WOgQoPSAjGsDZ4Jbl-PQz4Knr-bQneRpUMcbmh5VsJTJrgoUSl?></g></svg>
+\ No newline at end of file
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer3/ThinglishGrammarModel.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer3/ThinglishGrammarModel.svg
+index b22a995..0afce65 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer3/ThinglishGrammarModel.svg
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/svg/EAM/layer3/ThinglishGrammarModel.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="455px" preserveAspectRatio="none" style="width:2200px;height:455px;background:#FFFFFF;" version="1.1" viewBox="0 0 2200 455" width="2200px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class ThinglishGrammarModel--><g class="entity" data-qualified-name="ThinglishGrammarModel" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="325.0469" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="2178.7393" x="7" y="115"/><ellipse cx="1006.1953" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M1009.1641,136.6406 Q1008.5859,136.9375 1007.9453,137.0781 Q1007.3047,137.2344 1006.6016,137.2344 Q1004.1016,137.2344 1002.7734,135.5938 Q1001.4609,133.9375 1001.4609,130.8125 Q1001.4609,127.6875 1002.7734,126.0313 Q1004.1016,124.375 1006.6016,124.375 Q1007.3047,124.375 1007.9453,124.5313 Q1008.6016,124.6875 1009.1641,124.9844 L1009.1641,127.7031 Q1008.5391,127.125 1007.9453,126.8594 Q1007.3516,126.5781 1006.7266,126.5781 Q1005.3828,126.5781 1004.6953,127.6563 Q1004.0078,128.7188 1004.0078,130.8125 Q1004.0078,132.9063 1004.6953,133.9844 Q1005.3828,135.0469 1006.7266,135.0469 Q1007.3516,135.0469 1007.9453,134.7813 Q1008.5391,134.5 1009.1641,133.9219 L1009.1641,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="171.8486" x="1026.6953" y="135.8467">ThinglishGrammarModel</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="2184.7393" y1="147" y2="147"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="332.6641" x="27" y="163.9951">namespace    = "namespace" , qualifiedName ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="434.4307" x="27" y="180.292">dependency   = "dependency" , qualifiedName , "." , version ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="906.4658" x="27" y="196.5889">class        = "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , "{" , { member } , "}" ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="770.5332" x="27" y="212.8857">interface    = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , { member } , "}" ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="495.25" x="27" y="229.1826">member       = attribute | property | relationship | collection | method ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="409.459" x="27" y="245.4795">attribute    = "attribute" , name , ":" , type , [ "=" , expr ] ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="336.499" x="27" y="261.7764">relationship = "relationship" , name , ":" , type ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="314.542" x="27" y="278.0732">collection   = "collection" , name , ":" , type ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="270.8535" x="27" y="294.3701">params       = param , { "," , param } ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="324.3379" x="27" y="310.667">param        = name , ":" , type , [ "=" , expr ] ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="257.7217" x="27" y="326.9639">version      = "latest" | "prod" | tag ;`</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="339.9141" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="2152.7393" x="27" y="343.2607">elements: Record&lt;string, string&gt; = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="2184.7393" y1="350.5625" y2="350.5625"/><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="364.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="502.5098" x="27" y="367.5576">ebnf = `unit         = namespace , { dependency } , ( class | interface ) ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="663.5029" x="27" y="383.8545">property     = "property" , name , ":" , type , [ "get" , block ] , [ "set" , "(" , name , ")" , block ] ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="445.4502" x="27" y="400.1514">method       = name , "(" , [ params ] , ")" , [ ":" , type ] , block ;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="413.1016" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="1180.5117" x="27" y="416.4482">held: Record&lt;string, string&gt; = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package &#8212; not mapped until he rules' }</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="429.3984" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="432.7451">constructor()</text></g><!--class ItemModel--><g class="entity" data-qualified-name="ItemModel" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="105.9033" x="1043.42" y="7"/><ellipse cx="1058.42" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M1061.3888,28.6406 Q1060.8106,28.9375 1060.17,29.0781 Q1059.5294,29.2344 1058.8263,29.2344 Q1056.3263,29.2344 1054.9981,27.5938 Q1053.6856,25.9375 1053.6856,22.8125 Q1053.6856,19.6875 1054.9981,18.0313 Q1056.3263,16.375 1058.8263,16.375 Q1059.5294,16.375 1060.17,16.5313 Q1060.8263,16.6875 1061.3888,16.9844 L1061.3888,19.7031 Q1060.7638,19.125 1060.17,18.8594 Q1059.5763,18.5781 1058.9513,18.5781 Q1057.6075,18.5781 1056.92,19.6563 Q1056.2325,20.7188 1056.2325,22.8125 Q1056.2325,24.9063 1056.92,25.9844 Q1057.6075,27.0469 1058.9513,27.0469 Q1059.5763,27.0469 1060.17,26.7813 Q1060.7638,26.5 1061.3888,25.9219 L1061.3888,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="73.9033" x="1072.42" y="27.8467">ItemModel</text><line style="stroke:#181818;stroke-width:0.5;" x1="1044.42" x2="1148.3233" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="1044.42" x2="1148.3233" y1="47" y2="47"/></g><!--reverse link ItemModel to ThinglishGrammarModel--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M1096.37,73.45 C1096.37,88.51 1096.37,91.55 1096.37,114.71" fill="none" id="ItemModel-backto-ThinglishGrammarModel" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="1096.37,55.45,1090.37,73.45,1102.37,73.45,1096.37,55.45" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src bLNDRjf04Bxp52DV0DLKX90cG5EfhQgg1z8eoYsAbBLtW5NijRkxj449KXwYJzWdwUokrpODHGeN_7tpixFVpDXTk5u9kSo4NdrLBC-PcXSSC_Zp_1lcHv1cJ6kOS3PPd8wF1yZEai6Odum6PyVZoM2K34_EKfQSyj6uurttPyC7Wv9h-6OmzynZ1-0D9d81vt2tbi90-9s3P3dgagK8CJm2nv9YKQORs1BHgsfw0Y4DgeLrwyEiqmIv756D8mhwiMQPM0Za5yIISokdSsxmI-yOehUM_ObAYq9Ij2-WBZTosBfK_ZTWDYLUCb90mwqZeae1wsMDWHPvcM6EqZGMU-Sehk7MkKQFaJFac2Ued13HDg9Q6X5yBJL-PJslExKYWWBC62MIjK7gIgcA4fNPqAF2Z1cIJAz4IJ0jiWnJIn38qQmAJgcQM7-16jkZPTM0QQjEAlxSGdme5LKvwzGdLXa2Ff1WYSOIILQazq4HxRceruxhjzrcdPqRqL5jlFyucfRcsdvQQlo_Y4gRzZhKXTr0sVJHbtVJZhwjwoLXl6V8us2hqHvlWoEyEF2Wwc4TWkea16fIyCarWDi7mvOmktEBNWtv5AumBHH_hwd9SXc3__z02TgBFeNk_FYgfMqtzbll39_jKpSEBvLzpirQxRM67Tb9Lm-UOpy6H9OmKCumTyqXbcPebz3_4ktfs7kbUX9UMc5hTLjXnWzgLh_bACFtooyNqBjMXOnXD1oz6nmD1yEZ_XHsKqClBQHXGYB_j05XD0r2Ui-Ms8T20GE9loZYqdFkEo0B0pahI-ImbaPai49GwmnrLINbevhMgIbKhz_P_WK0?></g></svg>
+\ No newline at end of file
++<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="471px" preserveAspectRatio="none" style="width:2200px;height:471px;background:#FFFFFF;" version="1.1" viewBox="0 0 2200 471" width="2200px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class ThinglishGrammarModel--><g class="entity" data-qualified-name="ThinglishGrammarModel" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="341.3438" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="2178.7393" x="7" y="115"/><ellipse cx="1006.1953" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M1009.1641,136.6406 Q1008.5859,136.9375 1007.9453,137.0781 Q1007.3047,137.2344 1006.6016,137.2344 Q1004.1016,137.2344 1002.7734,135.5938 Q1001.4609,133.9375 1001.4609,130.8125 Q1001.4609,127.6875 1002.7734,126.0313 Q1004.1016,124.375 1006.6016,124.375 Q1007.3047,124.375 1007.9453,124.5313 Q1008.6016,124.6875 1009.1641,124.9844 L1009.1641,127.7031 Q1008.5391,127.125 1007.9453,126.8594 Q1007.3516,126.5781 1006.7266,126.5781 Q1005.3828,126.5781 1004.6953,127.6563 Q1004.0078,128.7188 1004.0078,130.8125 Q1004.0078,132.9063 1004.6953,133.9844 Q1005.3828,135.0469 1006.7266,135.0469 Q1007.3516,135.0469 1007.9453,134.7813 Q1008.5391,134.5 1009.1641,133.9219 L1009.1641,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="171.8486" x="1026.6953" y="135.8467">ThinglishGrammarModel</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="2184.7393" y1="147" y2="147"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="332.6641" x="27" y="163.9951">namespace    = "namespace" , qualifiedName ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="434.4307" x="27" y="180.292">dependency   = "dependency" , qualifiedName , "." , version ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="906.4658" x="27" y="196.5889">class        = "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , "{" , { member } , "}" ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="770.5332" x="27" y="212.8857">interface    = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , "{" , { member } , "}" ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="495.25" x="27" y="229.1826">member       = attribute | property | relationship | collection | method ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="409.459" x="27" y="245.4795">attribute    = "attribute" , name , ":" , type , [ "=" , expr ] ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="336.499" x="27" y="261.7764">relationship = "relationship" , name , ":" , type ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="314.542" x="27" y="278.0732">collection   = "collection" , name , ":" , type ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="270.8535" x="27" y="294.3701">params       = param , { "," , param } ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="324.3379" x="27" y="310.667">param        = name , ":" , type , [ "=" , expr ] ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="257.7217" x="27" y="326.9639">version      = "latest" | "prod" | tag ;`</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="339.9141" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="2152.7393" x="27" y="343.2607">elements: Record&lt;string, string&gt; = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="356.2109" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="239.8594" x="27" y="359.5576">held: Record&lt;string, string&gt; = {}</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="372.5078" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="465.1104" x="27" y="375.8545">instances: Record&lt;string, string&gt; = { namespace: 'Namespace' }</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="2184.7393" y1="383.1563" y2="383.1563"/><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="396.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="502.5098" x="27" y="400.1514">ebnf = `unit         = namespace , { dependency } , ( class | interface ) ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="663.5029" x="27" y="416.4482">property     = "property" , name , ":" , type , [ "get" , block ] , [ "set" , "(" , name , ")" , block ] ;</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="445.4502" x="27" y="432.7451">method       = name , "(" , [ params ] , ")" , [ ":" , type ] , block ;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="445.6953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="449.042">constructor()</text></g><!--class ItemModel--><g class="entity" data-qualified-name="ItemModel" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="105.9033" x="1043.42" y="7"/><ellipse cx="1058.42" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M1061.3888,28.6406 Q1060.8106,28.9375 1060.17,29.0781 Q1059.5294,29.2344 1058.8263,29.2344 Q1056.3263,29.2344 1054.9981,27.5938 Q1053.6856,25.9375 1053.6856,22.8125 Q1053.6856,19.6875 1054.9981,18.0313 Q1056.3263,16.375 1058.8263,16.375 Q1059.5294,16.375 1060.17,16.5313 Q1060.8263,16.6875 1061.3888,16.9844 L1061.3888,19.7031 Q1060.7638,19.125 1060.17,18.8594 Q1059.5763,18.5781 1058.9513,18.5781 Q1057.6075,18.5781 1056.92,19.6563 Q1056.2325,20.7188 1056.2325,22.8125 Q1056.2325,24.9063 1056.92,25.9844 Q1057.6075,27.0469 1058.9513,27.0469 Q1059.5763,27.0469 1060.17,26.7813 Q1060.7638,26.5 1061.3888,25.9219 L1061.3888,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="73.9033" x="1072.42" y="27.8467">ItemModel</text><line style="stroke:#181818;stroke-width:0.5;" x1="1044.42" x2="1148.3233" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="1044.42" x2="1148.3233" y1="47" y2="47"/></g><!--reverse link ItemModel to ThinglishGrammarModel--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M1096.37,73.31 C1096.37,88.34 1096.37,91.38 1096.37,114.69" fill="none" id="ItemModel-backto-ThinglishGrammarModel" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="1096.37,55.31,1090.37,73.31,1102.37,73.31,1096.37,55.31" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src bLJDZjem4BxdAKQv06geMc2r_9HALGzL3wogLMzefNMI0Q8cJcgRQX4RgG-nJzWdwTYEdL0eqdB1tpU__ZoJ7dpVPNoRPtBtHR2YO69LffZ3dzyli7eFISwaX5dAPflRoNY8R1eF9-dDQ3WTJsR3KVpkPfgm-3OTJGBhUZaRFYdagOIl2WlB70E0DnZp3IpXSSyp1Uwt1CuAb1LB428uGeeLnI9F3b0JqMzwUeQCAnGRxJQ0HT06cHoXno45_TopFDjacDuHIywTdCQvnUVU4OHlDViBXSnAJj6s0TzkQB1sQVpNe0uLVcEaW8G7GuID0jfB6nsT5LME1NBLMlITmyZ3shY6nz0O2YnY54Q8i0wfbrO4sul7h-pdTLKRmYd0b19Pl5T8hrA9iaAX3dGKc3D5aibTLX5CoZp7H1C42bIxCgLKRQozWCUwD6yUODxfavfVQeXFbQ0k5u6ls6Hm-4g2BIfDn7cP_72AICk5_MxSeEks24vkHAMw-78vcfRssdPQFFvVHADDTnryOskesdUqxQsxqG--NnB6Uhey1dOUskBQES9PmQkgktLmgfCGA4d1P_C0gJuejeN5erdqPiZdS8z9AT8FaXwPRoEm_nyfGNVHvz1RZUyxslOYk_N6y5cVUf7xg5noRjVgejNjo4awFtY6_UGGMTn06SFAF0wnD4EdXFoNw4x7nIlvIJYtGgrrss6UNjFCE6LSAiOJlAwk_nvIhJjtRieaL5I9VQ9AqHy4zLy0?></g></svg>
+\ No newline at end of file
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer2/ThinglishGrammar.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer2/ThinglishGrammar.class.js
+index 669e86f..9e4b460 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer2/ThinglishGrammar.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer2/ThinglishGrammar.class.js
+@@ -1,3 +1,4 @@
++import { Namespace } from '../../../../../../Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js';
+ import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/thinglish.js/EAM/layer2/M3Attribute.class.js';
+ import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js';
+ import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js';
+@@ -45,6 +46,14 @@ export class ThinglishGrammar extends UcpComponent {
+   versionOf(value) {
+     return Version.named(value, this);
+   }
++
++  get instances() {
++    return this.model.instances ?? {};
++  }
++
++  namespaceOf(value) {
++    return Namespace.declare(value, this);
++  }
+ }
+ 
+ ThinglishGrammar.start();
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer3/ThinglishGrammarModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer3/ThinglishGrammarModel.class.js
+index eac482b..6804848 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer3/ThinglishGrammarModel.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer3/ThinglishGrammarModel.class.js
+@@ -16,7 +16,8 @@ params       = param , { "," , param } ;
+ param        = name , ":" , type , [ "=" , expr ] ;
+ version      = "latest" | "prod" | tag ;`;
+   elements = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
+-  held = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' };
++  held = {};
++  instances = { namespace: 'Namespace' };
+   constructor() {
+     super();
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer2/ThinglishGrammar.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer2/ThinglishGrammar.class.ts
+index 8e21595..823ed5c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer2/ThinglishGrammar.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer2/ThinglishGrammar.class.ts
+@@ -1,3 +1,4 @@
++import { Namespace } from '../../../../../../Namespace/latest/src/thinglish.ts/EAM/layer2/Namespace.class.js';
+ import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/thinglish.ts/EAM/layer2/M3Attribute.class.js';
+ import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.js';
+ import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.js';
+@@ -45,6 +46,14 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
+   versionOf(value: string): Version {
+     return Version.named(value, this);
+   }
++
++  get instances(): Record<string, string> {
++    return this.model.instances ?? {};
++  }
++
++  namespaceOf(value: string): Namespace {
++    return Namespace.declare(value, this);
++  }
+ }
+ 
+ ThinglishGrammar.start();
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer3/ThinglishGrammarModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer3/ThinglishGrammarModel.class.ts
+index 66b73c3..17c42d4 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer3/ThinglishGrammarModel.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer3/ThinglishGrammarModel.class.ts
+@@ -16,7 +16,8 @@ params       = param , { "," , param } ;
+ param        = name , ":" , type , [ "=" , expr ] ;
+ version      = "latest" | "prod" | tag ;`;
+   elements: Record<string, string> = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
+-  held: Record<string, string> = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' };
++  held: Record<string, string> = {};
++  instances: Record<string, string> = { namespace: 'Namespace' };
+   constructor() {
+     super();
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.ts
+index 7192fda..07d1b26 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.ts
+@@ -1,3 +1,4 @@
++import { Namespace } from '../../../../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+ import { M3Attribute } from '../../../../../../MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
+ import { M3Class } from '../../../../../../MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+ import { M3Method } from '../../../../../../MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.js';
+@@ -9,8 +10,9 @@ import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComp
+ /**
+  * ThinglishGrammar — the grammar of record of Thinglish as the minimal PIM language (spec/thinglish.md, spec 13).
+  * The EBNF is a MODEL attribute (SC8 clause 1). Clause 2 (Tron 2026-10-01): the keyword set and the version values are
+- * DERIVED from the EBNF; each keyword resolves through the model's `elements` to an existing M3 class; `latest`/`prod`
+- * are instances of the Version component; `namespace` is a visible HELD row until Tron rules.
++ * DERIVED from the EBNF; each keyword resolves through the model's `elements` to an existing M3 class, or through
++ * `instances` to an existing M1 component whose INSTANCES it names (`namespace` → Namespace); `latest`/`prod` are
++ * Version instances. Nothing is held.
+  */
+ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
+   constructor() {
+@@ -51,6 +53,14 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
+   versionOf(value: string): Version {
+     return Version.named(value, this);
+   }
++
++  get instances(): Record<string, string> {
++    return this.model.instances ?? {};
++  }
++
++  namespaceOf(value: string): Namespace {
++    return Namespace.declare(value, this);
++  }
+ }
+ 
+ ThinglishGrammar.start();
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer3/ThinglishGrammarModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer3/ThinglishGrammarModel.ts
+index 8ac0a32..94fdf2b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer3/ThinglishGrammarModel.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/ts/EAM/layer3/ThinglishGrammarModel.ts
+@@ -1,6 +1,6 @@
+ import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
+ 
+-/** The model of a ThinglishGrammar: `ebnf` (the grammar of record), `elements` (keyword → M3 element, Tron's ruling) and `held` (open rows). */
++/** The model of a ThinglishGrammar: `ebnf` (grammar of record), `elements` (keyword → M3 element), `instances` (keyword → M1 component), `held` (open rows — empty). */
+ export class ThinglishGrammarModel extends ItemModel {
+   ebnf = `unit         = namespace , { dependency } , ( class | interface ) ;
+ namespace    = "namespace" , qualifiedName ;
+@@ -17,7 +17,8 @@ params       = param , { "," , param } ;
+ param        = name , ":" , type , [ "=" , expr ] ;
+ version      = "latest" | "prod" | tag ;`;
+   elements: Record<string, string> = { dependency: 'M3Relationship', class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' };
+-  held: Record<string, string> = { namespace: 'OPEN (Tron, 2026-10-01): M3Relationship (containedBy its package) or a new M3Package — not mapped until he rules' };
++  held: Record<string, string> = {};
++  instances: Record<string, string> = { namespace: 'Namespace' };
+   constructor() {
+     super();
+   }
+diff --git a/spec/scenario.md b/spec/scenario.md
+index a36329a..6ba1d52 100644
+--- a/spec/scenario.md
++++ b/spec/scenario.md
+@@ -79,4 +79,4 @@ S0 specs (oopPO) → S1 restore `EAMD.ucp/` (pure move, all root-relative paths
+ - **SC5 stubs are honest:** every declared stub throws the named spec-iteration error; the stub list is DERIVED from the models (seed: a stub that returns silently → RED).
+ - **SC6 no fs leak:** `node:fs` still only in NodeJSFile / NodeJSFolder (AC2, derived).
+ - **SC7 catalogued + generated:** every new class is a catalogued M1 class generated in all languages; reproduce holds; class count = 74 + the new classes.
+-- **SC8 Thinglish grammar of record:** the EBNF held by `ThinglishGrammar` equals the block in [thinglish.md](thinglish.md); every keyword maps to an M3 element (seed a divergence → RED). **AMENDED 2026-10-01 (Tron's ruling, [thinglish.md](thinglish.md) keyword table):** the version values `latest` / `prod` are not mapped to an M3 element — they are **instances of the `Version` UcpComponent**; the gate derives that set from the grammar's `version` production (never a hand list) and asserts each is an instance of `Version`. `dependency` → `M3Relationship`. `namespace` is **OPEN** until Tron rules (M3Relationship or M3Package).
++- **SC8 Thinglish grammar of record:** the EBNF held by `ThinglishGrammar` equals the block in [thinglish.md](thinglish.md); every keyword maps to an M3 element (seed a divergence → RED). **AMENDED 2026-10-01 (Tron's ruling, [thinglish.md](thinglish.md) keyword table):** the version values `latest` / `prod` are not mapped to an M3 element — they are **instances of the `Version` UcpComponent**; the gate derives that set from the grammar's `version` production (never a hand list) and asserts each is an instance of `Version`. `dependency` → `M3Relationship`. ~~`namespace` is **OPEN** until Tron rules (M3Relationship or M3Package).~~ **`namespace` → instances of the existing `Namespace` UcpComponent (Tron, "1 yes as recommended")**; no keyword is held any more, so the gate's held set must be EMPTY.
+diff --git a/spec/thinglish.md b/spec/thinglish.md
+index 2de9e89..8b5a0f5 100644
+--- a/spec/thinglish.md
++++ b/spec/thinglish.md
+@@ -124,11 +124,11 @@ param        = name , ":" , type , [ "=" , expr ] ;
+ version      = "latest" | "prod" | tag ;
+ ```
+ 
+-> **Tron, 2026-10-01 (verbatim, SC8 clause-2 fork):** "M3Relationship, latest/prod are instances of Version ucpcomponents"
++> **Tron, 2026-10-01 (verbatim, SC8 clause-2 fork):** "M3Relationship, latest/prod are instances of Version ucpcomponents" — then, asked whether that answered `dependency` or `namespace`: **"1 yes as recommended"** = it answered `dependency`; `namespace` → instances of the existing `Namespace` UcpComponent.
+ 
+ | Keyword | M3 element | M2 PIM | In a scenario ([scenario.md](scenario.md)) |
+ |---|---|---|---|
+-| `namespace` | ~~(Namespace)~~ **OPEN — asked Tron 2026-10-01:** `M3Relationship` (a class `containedBy` its package, like the ownership ruling) **or** a new `M3Package`. Not built until he rules. | `ClassModel.namespace` | part of the component IOR |
++| `namespace` | ~~(Namespace)~~ ~~**OPEN — asked Tron 2026-10-01:** `M3Relationship` or a new `M3Package`~~ **none directly — a namespace is an INSTANCE of the existing `Namespace` UcpComponent** (Tron 2026-10-01: "1 yes as recommended" — by symmetry with `Version`; his earlier "M3Relationship" answered `dependency` only; NO `M3Package` is minted — check-before-create) | `ClassModel.namespace` | part of the component IOR |
+ | `dependency` | ~~(versioned component)~~ **`M3Relationship`** (Tron 2026-10-01) | `ImportModel` | a component IOR → **compiles to an import** |
+ | `latest` / `prod` | **none directly — they are INSTANCES of the `Version` UcpComponent** (Tron 2026-10-01): values of the `version` production, whose class `Version` is an M1 UcpComponent (metaclass `M3Class`) | the version of a component IOR | the version segment of a component IOR |
+ | `class` / `interface` | M3Class | `ClassModel` (`isInterface`) | the `ior` (type) |
+-- 
+2.25.1
+

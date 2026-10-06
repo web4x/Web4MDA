@@ -1,0 +1,1 @@
+{"extends": "/root/oopExpert-wt/tsconfig.json", "compilerOptions": {"rootDir": "/root/oopExpert-wt/gen", "noEmit": true, "declaration": false, "declarationMap": false, "sourceMap": false, "typeRoots": ["/root/oopExpert-wt/node_modules/@types"]}, "include": ["/root/oopExpert-wt/gen/EAMD.ucp/**/thinglish.ts/**/*.ts"]}

@@ -1,0 +1,42 @@
+(node:1853528) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1853540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1853619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1853620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1853626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/test/NodeJSFile.test.ts (8 tests | 1 failed) 142ms
+   ❯ spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises (6)
+     × the GENERATED JavaScript executes the contract: layout js NodeJSFolder/NodeJSFile round-trip on a temp root 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > the GENERATED JavaScript executes the contract: layout js NodeJSFolder/NodeJSFile round-trip on a temp root
+Error: Cannot find module 'file:///root/oopExpert-wt/gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/js/EAM/layer2/NodeJSFolder.js' imported from /root/oopExpert-wt/Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/test/NodeJSFile.test.ts
+ ❯ load Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/test/NodeJSFile.test.ts:216:77
+    214|   it('the GENERATED JavaScript executes the contract: layout js NodeJS…
+    215|     const layout = new M1Catalog().init().layout('gen');
+    216|     const load = async (name: string): Promise<Record<string, unknown>…
+       |                                                                             ^
+    217|     type JsFile = { read(): Promise<string>; write(t: string): Promise…
+    218|     type JsFolder = { create(): Promise<unknown>; list(): Promise<Arra…
+ ❯ Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/test/NodeJSFile.test.ts:219:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 29 passed (30)
+   Start at  22:49:21
+   Duration  2.18s (transform 58%, tests 21%, setup 19%, import 1%)
+
+  Transform  transforming modules took 2.69s · 58% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

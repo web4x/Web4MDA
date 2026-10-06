@@ -1,0 +1,41 @@
+
+> web4mda@0.1.0 start
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:1596993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1597005) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1597016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/package.json
+(node:1597035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1597054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1597066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:215
+    if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === ''))) throw new Error(`M2ThingClass: interface ${c.name} has a class-level relationship — the interface rule has no clause for it`);
+                                                                                                                                              ^
+
+Error: M2ThingClass: interface FileServerModel has a class-level relationship — the interface rule has no clause for it
+    at M2ThingClass.classLevel [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:215:143[90m)[39m
+    at M2ThingClass.headerOf [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:152:12[90m)[39m
+    at M2ThingClass.unitOf [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:80:25[90m)[39m
+    at M2ThingClass.sourceOf [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:68:17[90m)[39m
+    at M1Class.toSource [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts:39:63[90m)[39m
+    at M1Class.save [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts:44:25[90m)[39m
+    at M1Catalog.generate [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts:89:31[90m)[39m
+
+Node.js v22.23.1
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:82
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+                              ^
+
+Error: Web4MDA.generate: EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts exited 1
+    at Web4MDA.generate [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:82:31[90m)[39m
+    at async Web4MDA.main [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:149:21[90m)[39m
+
+Node.js v22.23.1

@@ -1,0 +1,238 @@
+(node:2215321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2215366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2215443) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Catalog.test.ts (15 tests | 2 failed) 2047ms
+   ❯ M1Catalog (13)
+     × generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd 1371ms
+     × generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd
+AssertionError: expected [ …(473) ] to deeply equal [ …(469) ]
+
+- Expected
++ Received
+
+@@ -64,10 +64,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Unit.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Tree.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Container.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Model.js",
+@@ -131,10 +132,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/js/EAM/layer2/M2ThinglishTypescriptClass.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/js/EAM/layer2/M2TypescriptAttribute.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Interface.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Unit.interface.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Tree.interface.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Container.interface.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Model.class.ts",
+@@ -198,10 +200,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishTypescriptClass.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.ts/EAM/layer2/M2TypescriptAttribute.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Interface.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Unit.interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Tree.interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Container.interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Model.class.js",
+@@ -265,10 +268,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishTypescriptClass.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.js/EAM/layer2/M2TypescriptAttribute.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Unit.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Unit.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml",
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:166:21
+    164|       ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
+    165|     ];
+    166|     expect(written).toEqual(expected);
+       |                     ^
+    167|   });
+    168|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process
+AssertionError: M1Graph: expected 'import { ClassModel } from \'\';\nimp…' not to match /: (Model|string|boolean|this|readonly…/
+
+- Expected:
+/: (Model|string|boolean|this|readonly)\b(?!\.)/
+
++ Received:
+"import { ClassModel } from '';
+import { PlantUmlServer } from '';
+import { RelationshipModel } from '';
+import { UcpComponent } from '';
+import { M1Catalog } from '';
+import { M2PlantUmlClass } from '';
+import { M1Layout } from '';
+
+export class M1Graph extends UcpComponent {
+  nodes = [];
+  constructor() {
+    super();
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  fromModel(catalog = new M1Catalog().init()) {
+    this.nodes = [...catalog.classes()].sort((a, b) => a.name.localeCompare(b.name));
+    return this;
+  }
+
+  focus(centre) {
+    const keep = new Set<string>(this.nodes.filter((n) => n.isInterface || n.name === '').map((n) => n.name));
+    const visit = (name: string): void => {
+      const n = this.nodes.find((x) => x.name === name);
+      if (n === undefined || keep.has(n.name)) return;
+      keep.add(n.name);
+      if (n.superclass !== '') visit(this.bare(n.superclass));
+      for (const i of n.interfaces) visit(this.bare(i));
+    };
+    visit(centre);
+    this.nodes = this.nodes.filter((n) => keep.has(n.name));
+    return this;
+  }
+
+  get classes() {
+    return this.nodes;
+  }
+
+  get edges() {
+    const present = (name: string): boolean => this.nodes.some((n) => n.name === this.bare(name));
+    const edges: RelationshipModel[] = [];
+    for (const n of this.nodes) {
+      for (const r of n.relationships) {
+        if (r.kind !== '' && r.kind !== '') continue;
+        if (present(r.target)) edges.push(this.edge(n.name, r.target, r.kind));
+      }
+    }
+    return edges;
+  }
+
+  get roots() {
+    return this.nodes.filter((n) => n.superclass === '');
+  }
+
+  toSource() {
+    return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges);
+  }
+
+  async generate(root = '') {
+    const fs = await import(''); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)
+    const catalog = new M1Catalog().init();
+    await M1Layout.load(catalog);
+    const layout = catalog.layout(root);
+    const pumlDir = layout.packageFolder('', '').path;
+    fs.mkdirSync(pumlDir, { recursive: true });
+    const puml = `${pumlDir}/${this.name}.puml`;
+    fs.writeFileSync(puml, this.toSource());
+    const server = new PlantUmlServer().init();
+    if (!(await server.isReachable())) {
+      console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+      return [puml];
+    }
+    const svgDir = layout.packageFolder('', '').path;
+    fs.mkdirSync(svgDir, { recursive: true });
+    const svg = `${svgDir}/${this.name}.svg`;
+    fs.writeFileSync(svg, await server.svg(this.toSource()));
+    return [puml, svg];
+  }
+
+  static interfacesOfWeb4MDA() {
+    return new M1Graph()
+      .init({
+        name: '',
+        level: '',
+        language: '',
+        namespace: '',
+      })
+      .fromModel()
+      .focus('');
+  }
+
+  static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
+    if (!super.start(argv, entry)) return false;
+    void new M1Graph()
+      .init()
+      .fromModel()
+      .generate()
+      .then((paths) => paths.forEach((p) => console.log(p)))
+      .then(() => M1Graph.interfacesOfWeb4MDA().generate())
+      .then((paths) => paths.forEach((p) => console.log(p)));
+    return true;
+  }
+
+  defaults() {
+    return {
+      name: '',
+      level: '',
+      language: '',
+      namespace: '',
+    };
+  }
+
+  bare(type) {
+    return type.replace(/<.*>$/, '');
+  }
+
+  edge(source, target, kind) {
+    return new RelationshipModel().init({
+      name: `${source} ${kind === '' ? '' : ''} ${target}`,
+      kind,
+      source,
+      target,
+      multiplicity: '',
+      redefines: '',
+    });
+  }
+}
+
+M1Graph.start();
+"
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:201:30
+    199|       const js = readFileSync(`${where(name, 'js')}/${name}.js`, 'utf8…
+    200|       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated…
+    201|       expect(code, name).not.toMatch(/: (Model|string|boolean|this|rea…
+       |                              ^
+    202|       expect(code, name).not.toMatch(/\b(private|abstract|readonly|pro…
+    203|       expect(js, name).not.toMatch(/from 'node:/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  17:09:16
+   Duration  3.01s (tests 71%, transform 22%, setup 5%, import 3%)
+

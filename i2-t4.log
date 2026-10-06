@@ -1,0 +1,33 @@
+(node:3602577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3602589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3602666) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Unit.test.ts (5 tests | 1 failed) 221ms
+   ❯ spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) (5)
+     × every concrete catalogued MODEL class tracks references: [] by default, as a data attribute in its JSON (derived) 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > every concrete catalogued MODEL class tracks references: [] by default, as a data attribute in its JSON (derived)
+AssertionError: expected 16 to be greater than 20
+ ❯ test/Unit.test.ts:115:28
+    113|       checked.push(c.name);
+    114|     }
+    115|     expect(checked.length).toBeGreaterThan(20);
+       |                            ^
+    116|   });
+    117|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:58:02
+   Duration  1.10s (transform 64%, tests 23%, setup 12%, import 1%)
+

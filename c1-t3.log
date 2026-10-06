@@ -1,0 +1,42 @@
+(node:1762310) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1762322) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1762411) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts (12 tests | 1 failed) 2012ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (12)
+     × AC7 / rule 8 — every import of the components' OWN src/ts resolves too (the held language, read where it lives, never from gen/) 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 — every import of the components' OWN src/ts resolves too (the held language, read where it lives, never from gen/)
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts: ./X.js",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:200:86
+    198|     const own = new Tree().init('Components').files.filter((f) => f.in…
+    199|     expect(own.length).toBeGreaterThanOrEqual(units - 1); // every cat…
+    200|     expect(own.flatMap((f) => new Imports().unresolved(f, readFileSync…
+       |                                                                                      ^
+    201|     expect(own.some((f) => /from '\.\.\//.test(readFileSync(f, 'utf8')…
+    202|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  22:20:26
+   Duration  3.38s (tests 63%, transform 27%, setup 9%, import 1%)
+

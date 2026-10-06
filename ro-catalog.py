@@ -1,0 +1,11 @@
+import sys; sys.path.insert(0, '/root/oopExpert-patches')
+from inc1lib import *
+c = Cat()
+e = c.entry('ucpComponentClass')
+e = edit(e, 'MethodModel', 'children', "returnType: 'UcpUnit[]',", "returnType: 'readonly UcpUnit[]',")
+e = edit(e, 'MethodModel', 'children', "'return this.heldUnits;',", "'return Object.freeze([...this.heldUnits]);',")
+c.put('ucpComponentClass', e)
+e = c.entry('ucpUnitClass')
+e = edit(e, 'MethodModel', 'children', "returnType: 'Tree[]',", "returnType: 'readonly Tree[]',")
+c.put('ucpUnitClass', e)
+c.save(); print('catalog ok')

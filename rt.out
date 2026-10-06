@@ -1,0 +1,7 @@
+imports [33m838[39m
+(node:1523177) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+load [33m81[39m
+graph [33m22[39m
+mof [33m8[39m
+chain [33m13[39m

@@ -1,0 +1,7 @@
+(node:3564545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3564556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileDefinition.ts
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileModelDefinition.ts

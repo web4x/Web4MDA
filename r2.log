@@ -1,0 +1,49 @@
+(node:3140823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3140931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-s2
+
+(node:3141154) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts (14 tests | 1 failed) 1903ms
+   ❯ T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) (4)
+     × no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call — EXCEPT the spec 13 §4 declarations (exact allowance, both ways) 105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts > T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) > no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call — EXCEPT the spec 13 §4 declarations (exact allowance, both ways)
+AssertionError: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish.ts/EAM/layer2/ScenarioIndex.class.ts: sync(",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.ts: sync(",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.ts: sync(",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.ts: sync(",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts:258:48
+    256|     expect(files.length).toBeGreaterThan(50);
+    257|     const scans = files.map((f) => reach.scan(f, readFileSync(f, 'utf8…
+    258|     expect(scans.flatMap((x) => x.violations)).toEqual([]);
+       |                                                ^
+    259|     const listed = Object.entries(ALLOWED).flatMap(([member, owners]) …
+    260|     expect([...new Set(scans.flatMap((x) => x.allowed))].sort()).toEqu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  16:09:11
+   Duration  4.76s (transform 45%, tests 43%, setup 11%)
+
+  Transform  transforming modules took 2.03s · 45% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

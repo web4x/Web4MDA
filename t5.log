@@ -1,0 +1,72 @@
+(node:2223663) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2223675) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2223754) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Catalog.test.ts (15 tests | 1 failed) 1816ms
+   ❯ M1Catalog (13)
+     × generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process
+AssertionError: M2OoshClass: expected 'import { ClassModel } from \'\';\nimp…' not to match /\b(private|abstract|readonly|protecte…/
+
+- Expected:
+/\b(private|abstract|readonly|protected|public|override)\b/
+
++ Received:
+"import { ClassModel } from '';
+import { Defaults } from '';
+import { ImportModel } from '';
+import { MethodModel } from '';
+import { ParameterModel } from '';
+import { M2ES2020Class } from '';
+import { M3Class } from '';
+import { M1Catalog } from '';
+import { M1Layout } from '';
+
+export class M2OoshClass extends M2ES2020Class {
+  constructor() {
+    super();
+  }
+
+  get extension() {
+    return '';
+  }
+
+  get directory() {
+    return '';
+  }
+
+  sourceOf(c) {
+    const lines = ['', `# ${c.name} — OOSH class ${c.uuid}`];
+    if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script''''''''\\n''\\n''private'' ''''{''}''''M1''OOSH''''\\n''''''''''node:fs''/''utf8''odocker''oo''gen''node:fs''''generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed''private.''private.''{''{''''''private''public''#''''''#''''#''''?'':''''''''''#''''{''}''''''''0''''8''M2OoshClass''OOSH''''OOSH_DIR''''''generate:oosh — SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)''odocker''oo''gen', true).then((paths) => paths.forEach((p) => console.log(p)));
+    });
+    return true;
+  }
+}
+
+M2OoshClass.start();
+"
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:207:30
+    205|       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated…
+    206|       expect(code, name).not.toMatch(/: (Model|string|boolean|this|rea…
+    207|       expect(code, name).not.toMatch(/\b(private|abstract|readonly|pro…
+       |                              ^
+    208|       expect(js, name).not.toMatch(/from 'node:/);
+    209|       expect(js, name).not.toMatch(/(?<![.\w])process\./);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  17:14:27
+   Duration  2.73s (tests 70%, transform 23%, setup 5%, import 2%)
+

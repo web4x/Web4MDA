@@ -1,0 +1,60 @@
+(node:3137026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3137038) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-s2
+
+(node:3137118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3137117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3137130) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3137124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts (14 tests | 1 failed) 1187ms
+   ❯ T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) (4)
+     × no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call — EXCEPT the spec 13 §4 declarations (exact allowance, both ways) 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts > T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) > no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call — EXCEPT the spec 13 §4 declarations (exact allowance, both ways)
+AssertionError: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts: DefaultFile.link body is not the declared stub/refusal: [\"}\",\"/** Removes the file. */\",\"async remove(): Promise<this> {\",\"return this.refuse('remove');\",\"}\",\"/** A relative `ln -s` to `target` (spec/scenario.md §4): refused here — the I/O lives in NodeJSFile (BrowserFile refuses too). */\",\"async link(_target: string): Promise<this> {\",\"return this.refuse('link');\",\"}\",\"/** A copy to `target` kept in sync (spec/scenario.md §4): refused here — the I/O lives in NodeJSFile (BrowserFile refuses too). */\",\"async copyTo(_target: string): Promise<this> {\",\"return this.refuse('copyTo');\",\"}\",\"/** The contract's own answer where no I/O implementation stands behind it: a REJECTION naming the operation. */\",\"protected refuse(operation: string): never {\",\"throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);\",\"}\",\"}\",\"DefaultFile.start();\"]",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.ts: NodeJSFile.link body is not the declared stub/refusal: [\"override async remove(): Promise<this> {\",\"const fs = await import('node:fs/promises');\",\"await fs.rm(this.path);\",\"return this;\",\"}\",\"/** A relative `ln -s` to `target` (spec/scenario.md §4). */\",\"override async link(target: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('NodeJSFile.link');\",\"}\",\"/** A copy to `target` kept in sync (spec/scenario.md §4). */\",\"override async copyTo(target: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('NodeJSFile.copyTo');\",\"}\"]",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.ts: BrowserFile.link body is not the declared stub/refusal: [\"return this;\",\"}\",\"/** A relative `ln -s` (spec/scenario.md §4): REFUSED in the browser — the I/O lives in NodeJSFile. */\",\"override async link(_target: string): Promise<this> {\",\"return this.refuse('link');\",\"}\",\"/** A synchronized copy (spec/scenario.md §4): REFUSED in the browser — the I/O lives in NodeJSFile. */\",\"override async copyTo(_target: string): Promise<this> {\",\"return this.refuse('copyTo');\",\"}\",\"}\",\"BrowserFile.start();\"]",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish.ts/EAM/layer2/ScenarioIndex.class.ts: sync(",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.ts: ScenarioIndex.link body is not the declared stub/refusal: [\"}\",\"async link(unit: ScenarioUnit, path: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioIndex.link');\",\"}\",\"async unlink(path: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioIndex.unlink');\",\"}\",\"async copy(unit: ScenarioUnit, target: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioIndex.copy');\",\"}\",\"async sync(unit: ScenarioUnit): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioIndex.sync');\",\"}\",\"async unitFor(file: DefaultFile): Promise<ScenarioUnit> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioIndex.unitFor');\",\"}\",\"}\",\"ScenarioIndex.start();\"]",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.ts: sync(",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.ts: sync(",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.ts: ScenarioUnit.link body is not the declared stub/refusal: [\"}\",\"async link(path: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioUnit.link');\",\"}\",\"async unlink(path: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioUnit.unlink');\",\"}\",\"async copyTo(target: string): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioUnit.copyTo');\",\"}\",\"async sync(): Promise<this> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioUnit.sync');\",\"}\",\"async resolve(ior: string): Promise<ScenarioUnit> {\",\"// implemented in the following spec iteration (spec/scenario.md)\",\"return new SpecIteration().init().fail('ScenarioUnit.resolve');\",\"}\",\"}\",\"ScenarioUnit.start();\"]",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.ts: sync(",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts:254:48
+    252|     expect(files.length).toBeGreaterThan(50);
+    253|     const scans = files.map((f) => reach.scan(f, readFileSync(f, 'utf8…
+    254|     expect(scans.flatMap((x) => x.violations)).toEqual([]);
+       |                                                ^
+    255|     const listed = Object.entries(ALLOWED).flatMap(([member, owners]) …
+    256|     expect([...new Set(scans.flatMap((x) => x.allowed))].sort()).toEqu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 29 passed (30)
+   Start at  16:08:49
+   Duration  2.99s (transform 51%, tests 31%, setup 17%, import 1%)
+
+  Transform  transforming modules took 4.55s · 51% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

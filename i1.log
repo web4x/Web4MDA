@@ -1,0 +1,37 @@
+(node:471184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:471196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:471275) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:471281) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Layout.test.ts (0 test)
+ ❯ test/MOF/M3/M3Class.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts [ test/MOF/M1/M1Layout.test.ts ]
+ FAIL  test/MOF/M3/M3Class.test.ts [ test/MOF/M3/M3Class.test.ts ]
+Error: Cannot find module '/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js' imported from /root/oopExpert-wt/src/MOF/M1/M1Layout.ts
+ ❯ Function.load src/MOF/M1/M1Layout.ts:87:22
+     85|       if (!probe.isComponent(c.name) || M1Layout.components.has(c.name…
+     86|       const specifier = probe.specifier('M1Layout', c.name, 'ts', `${c…
+     87|       const module = await import(/* @vite-ignore */ specifier); // a …
+       |                      ^
+     88|       const ctor = module[c.name];
+     89|       if (ctor === undefined) throw new Error(`M1Layout.load: ${specif…
+ ❯ Function.start test/LayoutSetup.ts:12:5
+ ❯ test/LayoutSetup.ts:16:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  16:50:39
+   Duration  874ms (worker 96%, environment 4%)
+

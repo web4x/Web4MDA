@@ -1,0 +1,183 @@
+(node:508994) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:509131) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509139) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509170) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509173) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+4:58:05 PM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/test/MOF/MofLayoutAC5.test.ts
+stdout | test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ❯ test/Spec.test.ts (14 tests | 2 failed) 76ms
+   ❯ ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) (6)
+     × ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 33ms
+     × ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified) 2ms
+(node:509257) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509151) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ ❯ test/MOF/M1/M1Graph.test.ts (24 tests | 1 failed) 574ms
+   ❯ AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ (9)
+     × Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model) 17ms
+(node:509363) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509151) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ ❯ test/Type.test.ts (9 tests | 2 failed) 4528ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 1118ms
+     × NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof) 819ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[OoshUnit — the §4a READER: a `.env` scen] cited path missing: src/OoshUnit.ts",
++ ]
+
+ ❯ test/Spec.test.ts:211:26
+    209|     const r = new StatusTable().init().check();
+    210|     console.log(`ARM4 status table: CHECKED ${r.checked} / SKIPPED ${r…
+    211|     expect(r.violations).toEqual([]);
+       |                          ^
+    212|     expect(r.checked, 'never vacuous').toBeGreaterThan(0);
+    213|     expect(r.checked + r.skipped.length).toBe(r.total);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified)
+AssertionError: expected [] to include '[x] artifact path src/OoshUnit.ts EXI…'
+ ❯ test/Spec.test.ts:232:26
+    230|   it('ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PAT…
+    231|     const r = new StatusTable().init().check(table('| x | **specified …
+    232|     expect(r.violations).toContain('[x] artifact path src/OoshUnit.ts …
+       |                          ^
+    233|   });
+    234|   it('ARM4 failable (3): a BUILT row whose cited test exists but does …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site
+AssertionError: each of the 19 seeds is a site, named by its METHOD: expected [] to deeply equal [ 'bootalias', 'bootapply', …(17) ]
+
+- Expected
++ Received
+
+- [
+-   "bootalias",
+-   "bootapply",
+-   "bootbind",
+-   "bootcall",
+-   "bootcallCall",
+-   "bootcallback",
+-   "bootcomma",
+-   "bootconstKey",
+-   "bootdestructure",
+-   "bootelement",
+-   "bootforEach",
+-   "bootholder",
+-   "bootnamespaceImport",
+-   "bootoptional",
+-   "bootparen",
+-   "bootreflectApply",
+-   "bootregexBefore",
+-   "bootrenamedImport",
+-   "boottemplateKey",
+- ]
++ []
+
+ ❯ test/Type.test.ts:410:77
+    408|       const sites = rule.callSites([...new Sources().init('Components'…
+    409|       const seeded = sites.filter((site) => site.file.startsWith(scrat…
+    410|       expect(seeded, 'each of the 19 seeds is a site, named by its MET…
+       |                                                                             ^
+    411|       expect(sites.filter((site) => site.file === new Source().init().…
+    412|       expect(sites.some((site) => site.file === control), 'the control…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof)
+AssertionError: expected [ { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "file": "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts",
++     "method": "load",
++     "name": "import",
++   },
++ ]
+
+ ❯ test/Type.test.ts:421:58
+    419|     const files = new Sources().init('Components').files;
+    420|     expect(files.length).toBeGreaterThan(40);
+    421|     expect(new NoDynamicCode().init().violations(files)).toEqual([]);
+       |                                                          ^
+    422|   }, 120000);
+    423|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model)
+AssertionError: vs src/MOF on disk: expected [ 'M1Catalog', 'M1Class', …(23) ] to deeply equal [ 'M1Catalog', 'M1Class', …(22) ]
+
+- Expected
++ Received
+
+@@ -19,8 +19,9 @@
+    "M2ThinglishTypescriptClass",
+    "M2TypescriptAttribute",
+    "M2TypescriptClass",
+    "M3Attribute",
+    "M3Class",
++   "M3Element",
+    "M3Method",
+    "M3Relationship",
+  ]
+
+ ❯ test/MOF/M1/M1Graph.test.ts:245:41
+    243|     const nodes = mof.classes.map((c) => c.name).sort();
+    244|     expect(nodes.length).toBeGreaterThan(20);
+    245|     expect(nodes, 'vs src/MOF on disk').toEqual(new MofOnDisk().init()…
+       |                                         ^
+    246|     expect(nodes, 'vs the catalog + placedModel').toEqual([...catalog.…
+    247|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed | 6 passed (9)
+      Tests  5 failed | 119 passed (124)
+   Start at  16:58:04
+   Duration  7.52s (tests 70%, transform 22%, setup 6%, import 1%)
+

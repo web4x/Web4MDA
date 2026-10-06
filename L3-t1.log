@@ -1,0 +1,79 @@
+(node:669027) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:669124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:669241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+5:41:42 PM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/test/MOF/MofLayoutAC5.test.ts
+ ❯ test/MOF/MofLayoutAC5.test.ts (9 tests | 4 failed) 1992ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (9)
+     × D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 140ms
+     × is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED) 123ms
+     × G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement 132ms
+     × G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model 136ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:35 |         return /^at getSourceSync (node:internal/modules/esm/load:/.test(frames[0] ?? '') && loadedFiles.has(nodePath.basename(nodePath.resolve(pathOf(p)))); |                ^ | 
+ ❯ PlacementRun.run test/MOF/MofLayoutAC5.test.ts:326:28
+    324|     );
+    325|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    326|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    327|     return JSON.parse(line) as {
+    328|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ test/MOF/MofLayoutAC5.test.ts:400:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:35 |         return /^at getSourceSync (node:internal/modules/esm/load:/.test(frames[0] ?? '') && loadedFiles.has(nodePath.basename(nodePath.resolve(pathOf(p)))); |                ^ | 
+ ❯ PlacementRun.run test/MOF/MofLayoutAC5.test.ts:326:28
+    324|     );
+    325|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    326|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    327|     return JSON.parse(line) as {
+    328|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ test/MOF/MofLayoutAC5.test.ts:429:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:35 |         return /^at getSourceSync (node:internal/modules/esm/load:/.test(frames[0] ?? '') && loadedFiles.has(nodePath.basename(nodePath.resolve(pathOf(p)))); |                ^ | 
+ ❯ PlacementRun.run test/MOF/MofLayoutAC5.test.ts:326:28
+    324|     );
+    325|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    326|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    327|     return JSON.parse(line) as {
+    328|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ test/MOF/MofLayoutAC5.test.ts:441:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model
+Error: placement probe produced no result: file:///root/oopExpert-wt/[eval1]:35 |         return /^at getSourceSync (node:internal/modules/esm/load:/.test(frames[0] ?? '') && loadedFiles.has(nodePath.basename(nodePath.resolve(pathOf(p)))); |                ^ | 
+ ❯ PlacementRun.run test/MOF/MofLayoutAC5.test.ts:326:28
+    324|     );
+    325|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+    326|     if (line === '') throw new Error(`placement probe produced no resu…
+       |                            ^
+    327|     return JSON.parse(line) as {
+    328|       placed: Array<{ name: string; rel: string; dotted: string }>;
+ ❯ test/MOF/MofLayoutAC5.test.ts:454:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 5 passed (9)
+   Start at  17:41:41
+   Duration  3.21s (tests 68%, transform 24%, setup 7%, import 1%)
+

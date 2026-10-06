@@ -1,0 +1,36 @@
+(node:2564505) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2564517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2564612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Graph.test.ts (24 tests | 1 failed) 197ms
+   ❯ AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ (9)
+     × is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED) 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED)
+AssertionError: expected [ 'M1Catalog', 'M1Class', …(23) ] to not deeply equal [ 'M1Catalog', 'M1Class', …(23) ]
+
+Compared values have no visual difference.
+
+ ❯ test/MOF/M1/M1Graph.test.ts:344:56
+    342|       }
+    343|     })().init()).mof();
+    344|     expect(lost.classes.map((c) => c.name).sort()).not.toEqual(new Mof…
+       |                                                        ^
+    345|     const seeded = new M1Graph().init().fromModel().mof();
+    346|     const target = seeded.classes.find((c) => c.name === 'M3Class');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+   Start at  18:41:25
+   Duration  1.20s (transform 61%, tests 19%, setup 11%, import 9%)
+

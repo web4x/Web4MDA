@@ -1,0 +1,71 @@
+  /**
+   * The model of the ONE uncatalogued MOF unit — this class itself (Tron d2cf919: it cannot catalogue itself). Held only
+   * so the layout derives its fixed location like any component's: `latest/MOF/M1/M1Catalog/latest/src/<dir>/EAM/layer2/`.
+   */
+  placedModel(): ClassModel {
+    return new ClassModel().init({
+      uuid: '13681374-fc20-4cf2-983f-d1e1fcff9a53',
+      name: 'M1Catalog',
+      level: 'M1',
+      language: '',
+      namespace: 'MOF.M1',
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '4c486b8c-7579-4aa7-b5fc-e53d7fad38b5',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });
+  }
+
+  /** The class of the placed unit — this class itself, so the layout can construct its component folder. */
+  get placedClass(): new () => UcpComponent {
+    return M1Catalog;
+  }
+
+  /**
+   * PLACES this unit at its fixed layout location for one language — only when that language's generated files IMPORT it
+   * (derived from the rendered sources, never a list). Design (a) 4e9ae61: see placedSource().
+   */
+  private async place(language: M2ES2020Class, layout: M1Layout): Promise<string[]> {
+    const placed = this.placedModel();
+    const own = new ImportModel().init({
+      name: placed.name,
+      declaredBy: placed.name,
+    });
+    const importsIt = language.createExisting(this).some((m1) => m1.toSource().includes(` from '${language.specifier(m1.classModel, own)}';`));
+    if (!importsIt) return [];
+    const fs = await import('node:fs');
+    const folder = layout.classFolder(placed.name, language.directory);
+    fs.mkdirSync(folder.path, { recursive: true });
+    const path = `${folder.path}/${placed.name}.${language.extensionOf(placed)}`;
+    fs.writeFileSync(path, await this.placedSource(language));
+    return [path];
+  }
+
+  /**
+   * The placed unit's text in one language: TS = the src text, JS = its deterministic compile (esbuild, type-stripping
+   * only); every import re-pointed EXACTLY as the language points a catalogued class's imports — by the layout when the
+   * language is within one, `./X.<ext>` beside it otherwise (a flat tree).
+   */
+  async placedSource(language: M2ES2020Class): Promise<string> {
+    const placed = this.placedModel();
+    const fs = await import('node:fs');
+    const source = fs.readFileSync(new URL('./M1Catalog.ts', import.meta.url), 'utf8');
+    const repointed = source.replace(/^(import (?:type )?\{ (\w+) \} from ')[^']*(';)$/gm, (_line, head: string, name: string, tail: string) => {
+      const i = new ImportModel().init({
+        name: name,
+        declaredBy: name,
+      });
+      return `${head}${language.specifier(placed, i)}${tail}`;
+    });
+    if (language.extensionOf(placed).endsWith('ts')) return repointed;
+    const compiler = 'esbuild'; // computed specifier: a generator-time (Node) tool, resolved at runtime — never by a type-check or a bundler of the placed copy
+    const esbuild = await import(/* @vite-ignore */ compiler);
+    return esbuild.transformSync(repointed, { loader: 'ts', format: 'esm', target: 'esnext', tsconfigRaw: { compilerOptions: { verbatimModuleSyntax: true } } }).code;
+  }

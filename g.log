@@ -1,0 +1,495 @@
+(node:3231347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3231437) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231438) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231450) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231471) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3231467) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M2/M2AbstractClass.test.ts (3 tests | 1 failed) 59ms
+   ❯ M2AbstractClass (3)
+     × creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent 49ms
+ ❯ test/MOF/M2/M2ES2020Class.test.ts (4 tests | 1 failed) 88ms
+   ❯ M2ES2020Class (2)
+     × creates the existing M1 classes as ES2020: no types, no visibility, no abstract 50ms
+ ❯ test/MOF/M1/M1GraphFocus.test.ts (9 tests | 2 failed) 170ms
+   ❯ M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml (9)
+     × is the closure of Web4MDA plus the interface family: exactly 12 nodes, 15 edges, from the model (File + Folder joined: every component is a Folder) 13ms
+     × draws it: interfaces stereotyped, generics kept, the two implements/extends families, no machinery, no models 13ms
+ ❯ test/MOF/M1/M1Sample.test.ts (5 tests | 1 failed) 276ms
+   ❯ M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units (5)
+     × Web4MDA.sample() creates a Folder with a readme.md File among its children (Container<File>); uuids minted once 13ms
+ ❯ test/MOF/M1/M1Graph.test.ts (24 tests | 2 failed) 252ms
+   ❯ M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) (15)
+     × ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces 14ms
+     × the PlantUML carries every node with its kind and generics, and every edge 16ms
+ ❯ test/MOF/M2/M2PlantUmlClass.test.ts (4 tests | 1 failed) 726ms
+   ❯ M2PlantUmlClass (4)
+     × carries abstract, extends, visibility, static and getters in PlantUML syntax 12ms
+ ❯ test/MOF/M2/M2ThinglishClass.test.ts (9 tests | 3 failed) 1092ms
+   ❯ Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts (8)
+     × both dialects have the §3 shape, create themselves through M3, and file one type per file by kind 40ms
+     × EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build 7ms
+     × convention 5 — templates: typeParameters on the template, typeArguments on the binder, in both dialects, at runtime 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > ground truth (2026-09-17, model): roots Interface + UcpUnit; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component; Folder implements Container; 6 interfaces
+AssertionError: expected [ 'Defaults', 'Interface', 'Mof' ] to deeply equal [ Array(4) ]
+
+- Expected
++ Received
+
+  [
+    "Defaults",
+    "Interface",
+    "Mof",
+-   "UcpUnit",
+  ]
+
+ ❯ test/MOF/M1/M1Graph.test.ts:34:44
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the PlantUML carries every node with its kind and generics, and every edge
+AssertionError: expected '@startuml\n\' Web4MDA-graph — the cla…' to contain 'interface Container<T>'
+
+- Expected
++ Received
+
+- interface Container<T>
++ @startuml
++ ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
++ title Web4MDA-graph: 66 modelled classes, 84 edges
++ class AttributeModel
++ class ClassModel
++ interface Component
++ class DefaultFile
++ class DefaultFolder
++ class Defaults
++ interface Displayable
++ interface File
++ class FileModel
++ interface Folder
++ class ImportModel
++ abstract class Interface
++ abstract class ItemModel
++ class M1Class
++ class M1Graph
++ class M1Layout
++ class M1Sample
++ class M2AbstractAttribute
++ class M2AbstractClass
++ class M2AbstractCollection
++ class M2AbstractRelationship
++ class M2ES2020Attribute
++ class M2ES2020Class
++ class M2MermaidAttribute
++ class M2MermaidClass
++ class M2OoshClass
++ class M2PlantUmlAttribute
++ class M2PlantUmlClass
++ class M2ThinglishClass
++ class M2ThinglishTypescriptClass
++ class M2TypescriptAttribute
++ class M2TypescriptClass
++ class M3Attribute
++ class M3Class
++ abstract class M3Element<M>
++ class M3Method
++ class M3Relationship
++ class MethodModel
++ abstract class Model
++ class Mof
++ class Namespace
++ class NodeShell
++ class NpmDependency
++ class NpmDependencyModel
++ class NpmPackage
++ class NpmPackageModel
++ class OoshUnit
++ class OoshUnitModel
++ class Package
++ class PackageModel
++ class ParameterModel
++ class PlantUmlServer
++ class PlantUmlServerModel
++ class RadicalOopGate
++ class RadicalOopGateModel
++ class RelationshipModel
++ interface Tree<C>
++ class TypeAliasModel
++ abstract class TypedModel
++ abstract class UcpComponent<M>
++ abstract class UcpUnit<M>
++ interface Unit
++ class Version
++ interface View
++ class Web4MDA
++ class Web4MDAModel
++ ItemModel <|-- AttributeModel
++ ItemModel <|-- ClassModel
++ Tree <|-- Component
++ UcpComponent <|-- DefaultFile : <FileModel>
++ File <|.. DefaultFile
++ UcpComponent <|-- DefaultFolder : <FileModel>
++ Folder <|.. DefaultFolder
++ Interface <|-- Displayable
++ Tree <|-- File
++ ItemModel <|-- FileModel
++ File <|-- Folder
++ ItemModel <|-- ImportModel
++ TypedModel <|-- ItemModel
++ UcpComponent <|-- M1Class : <ClassModel>
++ UcpComponent <|-- M1Graph : <ClassModel>
++ UcpComponent <|-- M1Layout : <FileModel>
++ UcpComponent <|-- M1Sample : <ClassModel>
++ UcpComponent <|-- M2AbstractAttribute : <AttributeModel>
++ M2AbstractAttribute ..> M3Attribute : <<instanceOf>>
++ M2TypescriptClass <|-- M2AbstractClass
++ M2AbstractClass ..> M3Class : <<instanceOf>>
++ M2AbstractRelationship <|-- M2AbstractCollection
++ M2AbstractCollection ..> M3Relationship : <<instanceOf>>
++ UcpComponent <|-- M2AbstractRelationship : <RelationshipModel>
++ M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
++ M2AbstractAttribute <|-- M2ES2020Attribute
++ M2ES2020Attribute ..> M3Attribute : <<instanceOf>>
++ UcpComponent <|-- M2ES2020Class : <ClassModel>
++ M2ES2020Class ..> M3Class : <<instanceOf>>
++ M2AbstractAttribute <|-- M2MermaidAttribute
++ M2MermaidAttribute ..> M3Attribute : <<instanceOf>>
++ M2ES2020Class <|-- M2MermaidClass
++ M2MermaidClass ..> M3Class : <<instanceOf>>
++ M2ES2020Class <|-- M2OoshClass
++ M2OoshClass ..> M3Class : <<instanceOf>>
++ M2AbstractAttribute <|-- M2PlantUmlAttribute
++ M2PlantUmlAttribute ..> M3Attribute : <<instanceOf>>
++ M2ES2020Class <|-- M2PlantUmlClass
++ M2PlantUmlClass ..> M3Class : <<instanceOf>>
++ M2ES2020Class <|-- M2ThinglishClass
++ M2ThinglishClass ..> M3Class : <<instanceOf>>
++ M2TypescriptClass <|-- M2ThinglishTypescriptClass
++ M2ThinglishTypescriptClass ..> M3Class : <<instanceOf>>
++ M2AbstractAttribute <|-- M2TypescriptAttribute
++ M2TypescriptAttribute ..> M3Attribute : <<instanceOf>>
++ M2ES2020Class <|-- M2TypescriptClass
++ M2TypescriptClass ..> M3Class : <<instanceOf>>
++ M3Element <|-- M3Attribute : <AttributeModel>
++ M3Element <|-- M3Class : <ClassModel>
++ UcpComponent <|-- M3Element : <M>
++ M3Element <|-- M3Method : <MethodModel>
++ M3Element <|-- M3Relationship : <RelationshipModel>
++ ItemModel <|-- MethodModel
++ Unit <|-- Model
++ DefaultFolder <|-- Namespace
++ UcpUnit <|-- NodeShell
++ UcpComponent <|-- NpmDependency : <NpmDependencyModel>
++ ItemModel <|-- NpmDependencyModel
++ UcpComponent <|-- NpmPackage : <NpmPackageModel>
++ ItemModel <|-- NpmPackageModel
++ UcpComponent <|-- OoshUnit : <OoshUnitModel>
++ ItemModel <|-- OoshUnitModel
++ UcpComponent <|-- Package : <PackageModel>
++ ItemModel <|-- PackageModel
++ ItemModel <|-- ParameterModel
++ UcpComponent <|-- PlantUmlServer : <PlantUmlServerModel>
++ ItemModel <|-- PlantUmlServerModel
++ UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
++ ItemModel <|-- RadicalOopGateModel
++ ItemModel <|-- RelationshipModel
++ Interface <|-- Tree
++ ItemModel <|-- TypeAliasModel
++ Model <|-- TypedModel
++ UcpUnit <|-- UcpComponent : <M>
++ Displayable <|.. UcpComponent
++ Component <|.. UcpComponent
++ Folder <|.. UcpComponent
++ File <|-- UcpUnit
++ Unit <|.. UcpUnit
++ Interface <|-- Unit
++ Namespace <|-- Version
++ Interface <|-- View
++ UcpComponent <|-- Web4MDA : <Web4MDAModel>
++ ItemModel <|-- Web4MDAModel
++ @enduml
++
+
+ ❯ test/MOF/M1/M1Graph.test.ts:62:18
+     60|     expect(puml).toMatch(/^@startuml\n/);
+     61|     expect(puml).toContain('generated top-down, never from source');
+     62|     expect(puml).toContain('interface Container<T>');
+       |                  ^
+     63|     expect(puml).toContain('abstract class UcpComponent');
+     64|     expect(puml).toContain('class Web4MDA\n');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is the closure of Web4MDA plus the interface family: exactly 12 nodes, 15 edges, from the model (File + Folder joined: every component is a Folder)
+AssertionError: expected [ 'Component', 'Displayable', …(9) ] to deeply equal [ 'Component', 'Container', …(10) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,7 @@
+  [
+    "Component",
+-   "Container",
+    "Displayable",
+    "File",
+    "Folder",
+    "Interface",
+    "Tree",
+
+ ❯ test/MOF/M1/M1GraphFocus.test.ts:15:46
+     13|   it('is the closure of Web4MDA plus the interface family: exactly 12 …
+     14|     expect(graph.name).toBe('Web4MDA-interfaces');
+     15|     expect(graph.classes.map((c) => c.name)).toEqual(['Component', 'Co…
+       |                                              ^
+     16|     expect(graph.edges.map((e) => e.name).sort()).toEqual(
+     17|       [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > draws it: interfaces stereotyped, generics kept, the two implements/extends families, no machinery, no models
+AssertionError: expected '@startuml\n\' Web4MDA-interfaces — th…' to contain 'title Web4MDA-interfaces: 12 modelled…'
+
+- Expected
++ Received
+
+- title Web4MDA-interfaces: 12 modelled classes, 15 edges
++ @startuml
++ ' Web4MDA-interfaces — the class graph of the MODEL (M1Catalog), generated top-down, never from source
++ title Web4MDA-interfaces: 11 modelled classes, 14 edges
++ interface Component
++ interface Displayable
++ interface File
++ interface Folder
++ abstract class Interface
++ interface Tree<C>
++ abstract class UcpComponent<M>
++ abstract class UcpUnit<M>
++ interface Unit
++ interface View
++ class Web4MDA
++ Tree <|-- Component
++ Interface <|-- Displayable
++ Tree <|-- File
++ File <|-- Folder
++ Interface <|-- Tree
++ UcpUnit <|-- UcpComponent : <M>
++ Displayable <|.. UcpComponent
++ Component <|.. UcpComponent
++ Folder <|.. UcpComponent
++ File <|-- UcpUnit
++ Unit <|.. UcpUnit
++ Interface <|-- Unit
++ Interface <|-- View
++ UcpComponent <|-- Web4MDA : <Web4MDAModel>
++ @enduml
++
+
+ ❯ test/MOF/M1/M1GraphFocus.test.ts:40:18
+     38|
+     39|   it('draws it: interfaces stereotyped, generics kept, the two impleme…
+     40|     expect(puml).toContain('title Web4MDA-interfaces: 12 modelled clas…
+       |                  ^
+     41|     expect(puml).toContain('interface Container<T>');
+     42|     expect(puml).toContain('abstract class Interface');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > Web4MDA.sample() creates a Folder with a readme.md File among its children (Container<File>); uuids minted once
+AssertionError: expected {} to deeply equal { Container: [ [Function File] ] }
+
+- Expected
++ Received
+
+- {
+-   "Container": [
+-     [Function File],
+-   ],
+- }
++ {}
+
+ ❯ test/MOF/M1/M1Sample.test.ts:29:34
+     27|     expect([folder.uuid, md?.uuid]).toEqual(['5b1c2e0a-7d3f-4c8e-9a61-…
+     28|     expect(new Web4MDA().init().sample().uuid).toBe(folder.uuid);
+     29|     expect(Folder.typeArguments).toEqual({ Container: [File] });
+       |                                  ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent
+AssertionError: expected [ 'Interface', 'Unit', 'Tree', …(11) ] to deeply equal [ 'Interface', 'Unit', 'Tree', …(12) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,9 @@
+  [
+    "Interface",
+    "Unit",
+    "Tree",
+-   "Container",
+    "Model",
+    "TypedModel",
+    "ItemModel",
+    "Displayable",
+    "Component",
+
+ ❯ test/MOF/M2/M2AbstractClass.test.ts:15:36
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class > creates the existing M1 classes as ES2020: no types, no visibility, no abstract
+AssertionError: expected 'import { Model } from \'./Model.js\';…' to contain 'import { Unit } from \'./Unit.js\';\n…'
+
+- Expected
++ Received
+
+- import { Unit } from './Unit.js';
++ import { Model } from './Model.js';
+
+- export class Model extends Unit {
++ export class TypedModel extends Model {
++   uuid = crypto.randomUUID();
++   name = '';
+    constructor() {
+      super();
+    }
++ }
++
+
+ ❯ test/MOF/M2/M2ES2020Class.test.ts:23:24
+     21|     expect(sources[0]).toContain('export class Interface {\n  construc…
+     22|     expect(sources[0]).toContain('  static get implements() {\n    ret…
+     23|     expect(sources[4]).toContain("import { Unit } from './Unit.js';\n\…
+       |                        ^
+     24|     expect(sources[4]).not.toContain('export type');
+     25|     expect(sources[4]).toContain('  toJSON() {\n    return Object.from…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > carries abstract, extends, visibility, static and getters in PlantUML syntax
+AssertionError: expected '@startuml\n\' UcpUnit — M1 class e994…' to contain 'abstract class UcpUnit<M extends Mode…'
+
+- Expected
++ Received
+
+- abstract class UcpUnit<M extends Model = Model> implements Unit {
++ @startuml
++ ' UcpUnit — M1 class e994e082-88ea-4c95-8b53-3a149a8b1717
++ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
++   #model: Partial<M> = {}
++   -initialized = false
++   +constructor()
++   +parent: Tree [0..1]
++   +{static} typeParameters: string[]
++   +{static} mof: Mof
++   +{static} start(argv: readonly string[], entry: string): boolean
++   +init(json: Init<M> | M): this
++   +isInitialized: boolean
++   +uuid: string
++   +children: Tree[]
++   +name: string
++   +breadcrumb: UcpUnit[]
++   +path: string
++   +unit: Partial<M>
++   #defaults(): Init<M>
++   -build(json: Init<M> | undefined): Partial<M>
++ }
++ @enduml
++
+
+ ❯ test/MOF/M2/M2PlantUmlClass.test.ts:35:17
+     33|     const ucp = m2.create(catalog.ucpUnitClass()).toSource();
+     34|     expect(m2.create(catalog.ucpComponentClass()).toSource()).toContai…
+     35|     expect(ucp).toContain('abstract class UcpUnit<M extends Model = Mo…
+       |                 ^
+     36|     expect(ucp).toContain('  #model: Partial<M> = {}');
+     37|     expect(ucp).toContain('  +init(json: Init<M> | M): this');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > both dialects have the §3 shape, create themselves through M3, and file one type per file by kind
+AssertionError: expected [ 'Unit', 'Tree', 'Displayable', …(4) ] to deeply equal [ 'Unit', 'Tree', 'Container', …(5) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,8 @@
+  [
+    "Unit",
+    "Tree",
+-   "Container",
+    "Displayable",
+    "Component",
+    "View",
+    "File",
+    "Folder",
+
+ ❯ test/MOF/M2/M2ThinglishClass.test.ts:67:59
+     65|     expect([js.extensionOf(catalog.displayableClass()), js.extensionOf…
+     66|     expect([ts.extensionOf(catalog.displayableClass()), ts.extensionOf…
+     67|     expect(catalog.interfaceClasses().map((c) => c.name)).toEqual(['Un…
+       |                                                           ^
+     68|   });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build
+AssertionError: expected 7 to be greater than or equal to 8
+ ❯ test/MOF/M2/M2ThinglishClass.test.ts:72:31
+     70|   it('EVERY interface (derived from the catalog) is an abstract class …
+     71|     const interfaces = new M1Catalog().init().interfaceClasses().map((…
+     72|     expect(interfaces.length).toBeGreaterThanOrEqual(8);
+       |                               ^
+     73|     for (const name of interfaces) {
+     74|       const src = readFileSync(`src/${new M1Catalog().init().classes()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > convention 5 — templates: typeParameters on the template, typeArguments on the binder, in both dialects, at runtime
+Error: ENOENT: no such file or directory, open '/tmp/web4mda-thinglish-KMgW0o/thinglish.js/Container.class.js'
+ ❯ test/MOF/M2/M2ThinglishClass.test.ts:154:25
+    152|
+    153|   it('convention 5 — templates: typeParameters on the template, typeAr…
+    154|     const containerJs = readFileSync(gen.js('Container'), 'utf8');
+       |                         ^
+    155|     expect(containerJs).toContain('export class Container extends Tree…
+    156|     expect(containerJs).toContain("  static get typeParameters() {\n  …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  7 failed | 2 passed (9)
+      Tests  11 failed | 69 passed (80)
+   Start at  11:10:48
+   Duration  3.85s (transform 48%, tests 37%, setup 10%, import 5%)
+
+  Transform  transforming modules took 6.96s · 48% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,79 @@
+(node:2666514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2666526) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2666608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2666607) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2666614) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts (9 tests | 3 failed) 255ms
+   ❯ spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central (6)
+     × AC5 — style enforced: no attribute-assignment construction anywhere in the components' src/ (the TypeScript they hold — never mirrored, spec 12 AC6) (seed → RED) 34ms
+     × AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED 22ms
+     × AC7 — one defaults site: no other src file defines a display default; a second site → RED 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC5 — style enforced: no attribute-assignment construction anywhere in the components' src/ (the TypeScript they hold — never mirrored, spec 12 AC6) (seed → RED)
+AssertionError: the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count): expected 209 to be 207 // Object.is equality
+
+- Expected
++ Received
+
+- 207
++ 209
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:71:117
+     69|   it('AC5 — style enforced: no attribute-assignment construction anywh…
+     70|     const sources = new Sources().init('EAMD.ucp/Components').files.fi…
+     71|     expect(sources.length, 'the Components scan is non-empty AND compl…
+       |                                                                                                                     ^
+     72|     for (const f of sources) expect(rule.violations(readFileSync(f, 'u…
+     73|     expect(rule.violations("const c = new ClassModel();\nc.name = 'x';…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED
+AssertionError: the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count): expected 209 to be 207 // Object.is equality
+
+- Expected
++ Received
+
+- 207
++ 209
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:98:117
+     96|   it('AC6 — prettified: multi-line, one attribute per line, stable key…
+     97|     const scanned = new Sources().init('EAMD.ucp/Components').files.fi…
+     98|     expect(scanned.length, 'the Components scan is non-empty AND compl…
+       |                                                                                                                     ^
+     99|     for (const f of scanned) expect(rule.blobs(readFileSync(f, 'utf8')…
+    100|     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC7 — one defaults site: no other src file defines a display default; a second site → RED
+AssertionError: the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count): expected 206 to be 204 // Object.is equality
+
+- Expected
++ Received
+
+- 204
++ 206
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:133:116
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 27 passed (30)
+   Start at  13:13:30
+   Duration  2.92s (transform 56%, tests 27%, setup 17%, import 1%)
+

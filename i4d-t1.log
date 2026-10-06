@@ -1,0 +1,66 @@
+(node:3260688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3260700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3260784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (3 tests | 2 failed) 209ms
+   ❯ I4d/I5 (oopPO): folder == namespace — every class STORES the namespace its placement implies (ONE location fact, I4c) (3)
+     × holds for EVERY class of the real catalog — derived over the whole catalog, no allowance list 92ms
+     × is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED 54ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d/I5 (oopPO): folder == namespace — every class STORES the namespace its placement implies (ONE location fact, I4c) > holds for EVERY class of the real catalog — derived over the whole catalog, no allowance list
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "M3Element: stored Web4MDA.MOF.M3, placed Web4MDA",
++   "NameUuid: stored Web4MDA, placed Web4MDA.MOF.M2",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:51:54
+     49|     const catalog = new M1Catalog().init();
+     50|     expect(catalog.classes().length).toBeGreaterThan(100); // the whol…
+     51|     expect(new Disagreements().init(catalog).report).toEqual([]);
+       |                                                      ^
+     52|   });
+     53|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d/I5 (oopPO): folder == namespace — every class STORES the namespace its placement implies (ONE location fact, I4c) > is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED
+AssertionError: expected [ 'M3Element', 'NameUuid', …(1) ] to deeply equal [ 'ObjectKeyModel' ]
+
+- Expected
++ Received
+
+  [
++   "M3Element",
++   "NameUuid",
+    "ObjectKeyModel",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:61:52
+     59|   it('is failable: a model LEFT BEHIND by its moving component (the I5…
+     60|     const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.Ior'…
+     61|     expect(new Disagreements().init(seeded).names).toEqual(['ObjectKey…
+       |                                                    ^
+     62|   });
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:24:22
+   Duration  2.28s (transform 70%, setup 19%, tests 10%)
+

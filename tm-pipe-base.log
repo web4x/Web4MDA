@@ -1,0 +1,25 @@
+(node:232324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:232430) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:232629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:07:33
+   Duration  75.53s (tests 94%, transform 5%, setup 1%)
+
+error during close Error: AC19c: git status changed during the suite:
+--- before
+?? .web4mda-fileserver-ce206ae6-2373-41f0-89df-2f63d0b29330/
+?? node_modules
+--- after
+?? node_modules
+
+    at Object.teardown [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts:52:44[90m)[39m
+    at TestProject._teardownGlobalSetup (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mvitest[24m/dist/chunks/index.B89dZ0-N.js:12128:100)
+    at file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mvitest[24m/dist/chunks/index.B89dZ0-N.js:21403:68

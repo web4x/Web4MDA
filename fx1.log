@@ -1,0 +1,120 @@
+(node:3677770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3677782) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3677873) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3677880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts (10 tests | 3 failed) 2400ms
+   ❯ I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fact — a component containing components IS a Package; generate realises placement (6)
+     × placement is DERIVED from the namespace: a sub-component hangs beside the container's own version, non-components land in its latest; isPackage is derived (failable: no fact -> not a Package) 180ms
+     ❯ generate REALISES placement (on a copy of the repository tree) (3)
+       × moves the held sources, removes the emptied folder, re-points moved + dependant import lines (bodies untouched); a second run is a no-move; the round trip restores every held file 148ms
+       × ATOMIC + failable: a REWRITTEN file whose import would resolve nowhere THROWS before anything is written — the tree stays byte-identical 2ms
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts (4 tests | 2 failed) 16951ms
+   ❯ plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate (2)
+     × move(X -> Ior) changes ONE file — X's Definition — and only lines INSIDE its JSON literal 2515ms
+     × the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip) 13482ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate > move(X -> Ior) changes ONE file — X's Definition — and only lines INSIDE its JSON literal
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   " M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts",
+- ]
++ []
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:74:86
+     72|   it('move(X -> Ior) changes ONE file — X\'s Definition — and only lin…
+     73|     scratch.move('Ior');
+     74|     expect(scratch.git('status', '--porcelain').split('\n').filter((l)…
+       |                                                                                      ^
+     75|     const text = readFileSync(`${scratch.dir}/${DEFINITION}`, 'utf8').…
+     76|     const open = text.findIndex((l) => l === '    return new ClassMode…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate > the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip)
+AssertionError: generate relocated X into Ior: expected '' to match /\/Ior\/RepositoryId\//Ior\
+
+- Expected:
+/\/Ior\/RepositoryId\//
+
++ Received:
+""
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:91:52
+     89|     scratch.generate();
+     90|     const moved = scratch.git('status', '--porcelain');
+     91|     expect(moved, 'generate relocated X into Ior').toMatch(new RegExp(…
+       |                                                    ^
+     92|     scratch.move('');
+     93|     scratch.generate();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts > I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fact — a component containing components IS a Package; generate realises placement > placement is DERIVED from the namespace: a sub-component hangs beside the container's own version, non-components land in its latest; isPackage is derived (failable: no fact -> not a Package)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts:66:36
+     64|     expect(layout.isPackage('Ior')).toBe(true);
+     65|     const plain = M1Layout.pathsOnly(new M1Catalog().init());
+     66|     expect(plain.isPackage('Ior')).toBe(false); // the seed is what ma…
+       |                                    ^
+     67|     expect(plain.classFolder('UnknownTaggedComponent', 'ts').path).toM…
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts > I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fact — a component containing components IS a Package; generate realises placement > generate REALISES placement (on a copy of the repository tree) > moves the held sources, removes the emptied folder, re-points moved + dependant import lines (bodies untouched); a second run is a no-move; the round trip restores every held file
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts:112:127
+    110|       const seeded = new Seeded().init().pack(IOR_SET);
+    111|       const moved = await seeded.realise(M1Layout.pathsOnly(seeded, ba…
+    112|       expect(moved.some((p) => p.endsWith('/Ior/UnknownTaggedComponent…
+       |                                                                                                                               ^
+    113|       expect(moved.some((p) => p.endsWith('/Ior/UnknownTaggedComponent…
+    114|       expect(moved.some((p) => p.endsWith('/Ior/latest/model/TaggedPro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts > I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fact — a component containing components IS a Package; generate realises placement > generate REALISES placement (on a copy of the repository tree) > ATOMIC + failable: a REWRITTEN file whose import would resolve nowhere THROWS before anything is written — the tree stays byte-identical
+Error: ENOENT: no such file or directory, open '/tmp/web4mda-i3-fvmgTd/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/test/UnknownTaggedComponent.test.ts'
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts:130:71
+    128|     it('ATOMIC + failable: a REWRITTEN file whose import would resolve…
+    129|       const test = join(pkg, 'UnknownTaggedComponent/latest/test/Unkno…
+    130|       writeFileSync(test, `import { Nowhere } from './Nowhere.js';\n${…
+       |                                                                       ^
+    131|       const seededTree = new Held().init(pkg).snapshot;
+    132|       const seeded = new Seeded().init().pack(IOR_SET);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 9 passed (14)
+   Start at  23:03:22
+   Duration  19.06s (tests 83%, transform 12%, setup 4%, import 1%)
+

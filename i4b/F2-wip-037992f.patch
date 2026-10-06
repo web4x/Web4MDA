@@ -1,0 +1,2315 @@
+From 037992fad6007a10269a5872fb387903c7decdba Mon Sep 17 00:00:00 2001
+From: freemium user <freemiumuser@example.com>
+Date: Mon, 5 Oct 2026 15:23:19 +0200
+Subject: [PATCH] =?UTF-8?q?I4b=20F2=20WIP=20(local):=20models=20follow=20t?=
+ =?UTF-8?q?heir=20owning=20component=20=E2=80=94=20generic=20bindings=20de?=
+ =?UTF-8?q?rived,=20owning=20fact=20declared=20where=20none=20existed?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+---
+ .../latest/model/BrowserFileDefinition.ts     |  2 +-
+ .../latest/model/DefaultFileDefinition.ts     |  2 +-
+ .../latest/model/FileDefinition.ts            |  2 +-
+ .../latest/model/NodeJSFileDefinition.ts      |  2 +-
+ .../latest/model/BrowserFolderDefinition.ts   |  2 +-
+ .../latest/model/DefaultFolderDefinition.ts   |  2 +-
+ .../latest/model/FileServerDefinition.ts      |  2 +-
+ .../latest/model/NodeJSFolderDefinition.ts    |  2 +-
+ .../latest/model/InternetProfileDefinition.ts |  2 +-
+ .../model/InternetProfileModelDefinition.ts   |  8 ++++----
+ .../src/js/EAM/layer2/InternetProfile.js      |  2 +-
+ .../src/js/EAM/layer3/InternetProfileModel.js | 11 ++++++++++
+ .../mmd/EAM/layer3/InternetProfileModel.mmd   |  0
+ .../puml/EAM/layer3/InternetProfileModel.puml |  0
+ .../svg/EAM/layer3/InternetProfileModel.svg   |  0
+ .../EAM/layer2/InternetProfile.class.js       |  2 +-
+ .../EAM/layer3/InternetProfileModel.class.js  | 11 ++++++++++
+ .../EAM/layer2/InternetProfile.class.ts       |  2 +-
+ .../EAM/layer3/InternetProfileModel.class.ts  | 11 ++++++++++
+ .../InternetProfileModel.interface.thing      |  0
+ .../src/ts/EAM/layer2/InternetProfile.ts      |  2 +-
+ .../src/ts/EAM/layer3/InternetProfileModel.ts | 11 ++++++++++
+ .../Web4MDA/Ior/latest/model/IorDefinition.ts |  2 +-
+ .../Link/latest/model/LinkDefinition.ts       |  2 +-
+ .../latest/src/js/EAM/layer2/M1Catalog.js     |  2 +-
+ .../EAM/layer2/M1Catalog.class.js             |  2 +-
+ .../EAM/layer2/M1Catalog.class.ts             |  2 +-
+ .../latest/src/ts/EAM/layer2/M1Catalog.ts     |  2 +-
+ .../M1Class/latest/model/M1ClassDefinition.ts |  2 +-
+ .../M1Graph/latest/model/M1GraphDefinition.ts |  2 +-
+ .../latest/model/M1LayoutDefinition.ts        | 20 ++++++++++++++++---
+ .../latest/src/js/EAM/layer2/M1Layout.js      | 18 +++++++++++++++--
+ .../thinglish.js/EAM/layer2/M1Layout.class.js | 18 +++++++++++++++--
+ .../thinglish.ts/EAM/layer2/M1Layout.class.ts | 18 +++++++++++++++--
+ .../thinglish/EAM/layer2/M1Layout.class.thing | 18 +++++++++++++++--
+ .../latest/src/ts/EAM/layer2/M1Layout.ts      | 18 +++++++++++++++--
+ .../latest/model/M1SampleDefinition.ts        |  2 +-
+ .../model/M2AbstractAttributeDefinition.ts    |  2 +-
+ .../latest/model/M2AbstractClassDefinition.ts |  2 +-
+ .../model/M2AbstractCollectionDefinition.ts   |  2 +-
+ .../model/M2AbstractDependencyDefinition.ts   |  2 +-
+ .../model/M2AbstractRelationshipDefinition.ts |  2 +-
+ .../model/M2ES2020AttributeDefinition.ts      |  2 +-
+ .../latest/model/M2ES2020ClassDefinition.ts   |  2 +-
+ .../latest/src/js/EAM/layer2/M2ES2020Class.js |  2 +-
+ .../EAM/layer2/M2ES2020Class.class.js         |  2 +-
+ .../EAM/layer2/M2ES2020Class.class.ts         |  2 +-
+ .../latest/src/ts/EAM/layer2/M2ES2020Class.ts |  2 +-
+ .../model/M2MermaidAttributeDefinition.ts     |  2 +-
+ .../latest/model/M2MermaidClassDefinition.ts  |  2 +-
+ .../src/js/EAM/layer2/M2MermaidClass.js       |  2 +-
+ .../EAM/layer2/M2MermaidClass.class.js        |  2 +-
+ .../EAM/layer2/M2MermaidClass.class.ts        |  2 +-
+ .../src/ts/EAM/layer2/M2MermaidClass.ts       |  2 +-
+ .../latest/model/M2OoshClassDefinition.ts     |  2 +-
+ .../latest/src/js/EAM/layer2/M2OoshClass.js   |  2 +-
+ .../EAM/layer2/M2OoshClass.class.js           |  2 +-
+ .../EAM/layer2/M2OoshClass.class.ts           |  2 +-
+ .../latest/src/ts/EAM/layer2/M2OoshClass.ts   |  2 +-
+ .../latest/test/M2OoshClass.test.ts           |  2 +-
+ .../model/M2PlantUmlAttributeDefinition.ts    |  2 +-
+ .../latest/model/M2PlantUmlClassDefinition.ts |  2 +-
+ .../src/js/EAM/layer2/M2PlantUmlClass.js      |  2 +-
+ .../EAM/layer2/M2PlantUmlClass.class.js       |  2 +-
+ .../EAM/layer2/M2PlantUmlClass.class.ts       |  2 +-
+ .../src/ts/EAM/layer2/M2PlantUmlClass.ts      |  2 +-
+ .../latest/model/M2ThingClassDefinition.ts    |  2 +-
+ .../latest/src/js/EAM/layer2/M2ThingClass.js  |  2 +-
+ .../EAM/layer2/M2ThingClass.class.js          |  2 +-
+ .../EAM/layer2/M2ThingClass.class.ts          |  2 +-
+ .../latest/src/ts/EAM/layer2/M2ThingClass.ts  |  2 +-
+ .../model/M2ThinglishClassDefinition.ts       |  2 +-
+ .../src/js/EAM/layer2/M2ThinglishClass.js     |  2 +-
+ .../EAM/layer2/M2ThinglishClass.class.js      |  2 +-
+ .../EAM/layer2/M2ThinglishClass.class.ts      |  2 +-
+ .../src/ts/EAM/layer2/M2ThinglishClass.ts     |  2 +-
+ .../M2ThinglishTypescriptClassDefinition.ts   |  2 +-
+ .../model/M2TypescriptAttributeDefinition.ts  |  2 +-
+ .../model/M2TypescriptClassDefinition.ts      |  2 +-
+ .../src/js/EAM/layer2/M2TypescriptClass.js    |  2 +-
+ .../EAM/layer2/M2TypescriptClass.class.js     |  2 +-
+ .../EAM/layer2/M2TypescriptClass.class.ts     |  2 +-
+ .../src/ts/EAM/layer2/M2TypescriptClass.ts    |  2 +-
+ .../latest/model/M3AttributeDefinition.ts     |  2 +-
+ .../M3Class/latest/model/M3ClassDefinition.ts |  2 +-
+ .../latest/model/M3MethodDefinition.ts        |  2 +-
+ .../latest/model/MethodModelDefinition.ts     |  8 ++++----
+ .../latest/src/js/EAM/layer2/M3Method.js      |  2 +-
+ .../latest/src/js/EAM/layer3/MethodModel.js   |  4 ++--
+ .../latest/src/mmd/EAM/layer3/MethodModel.mmd |  0
+ .../src/puml/EAM/layer3/MethodModel.puml      |  0
+ .../latest/src/svg/EAM/layer3/MethodModel.svg |  0
+ .../thinglish.js/EAM/layer2/M3Method.class.js |  2 +-
+ .../EAM/layer3/MethodModel.class.js           |  4 ++--
+ .../thinglish.ts/EAM/layer2/M3Method.class.ts |  2 +-
+ .../EAM/layer3/MethodModel.class.ts           |  4 ++--
+ .../EAM/layer3/MethodModel.interface.thing    |  0
+ .../latest/src/ts/EAM/layer2/M3Method.ts      |  2 +-
+ .../latest/src/ts/EAM/layer3/MethodModel.ts   |  4 ++--
+ .../latest/model/M3RelationshipDefinition.ts  |  2 +-
+ .../latest/model/NamespaceDefinition.ts       |  2 +-
+ .../latest/model/NpmDependencyDefinition.ts   |  2 +-
+ .../latest/model/NpmPackageDefinition.ts      |  2 +-
+ .../latest/model/ObjectKeyDefinition.ts       |  2 +-
+ .../latest/model/OoshUnitDefinition.ts        |  2 +-
+ .../Package/latest/model/PackageDefinition.ts |  2 +-
+ .../latest/model/PlantUmlServerDefinition.ts  |  2 +-
+ .../latest/model/RadicalOopGateDefinition.ts  |  2 +-
+ .../latest/model/RepositoryIdDefinition.ts    |  2 +-
+ .../latest/model/ScenarioIndexDefinition.ts   |  2 +-
+ .../latest/model/ScenarioUnitDefinition.ts    |  2 +-
+ .../latest/model/SecureTransportDefinition.ts |  2 +-
+ .../model/SecureTransportModelDefinition.ts   |  8 ++++----
+ .../src/js/EAM/layer2/SecureTransport.js      |  2 +-
+ .../src/js/EAM/layer3/SecureTransportModel.js |  2 +-
+ .../mmd/EAM/layer3/SecureTransportModel.mmd   |  0
+ .../puml/EAM/layer3/SecureTransportModel.puml |  0
+ .../svg/EAM/layer3/SecureTransportModel.svg   |  0
+ .../EAM/layer2/SecureTransport.class.js       |  2 +-
+ .../EAM/layer3/SecureTransportModel.class.js  |  2 +-
+ .../EAM/layer2/SecureTransport.class.ts       |  2 +-
+ .../EAM/layer3/SecureTransportModel.class.ts  |  2 +-
+ .../SecureTransportModel.interface.thing      |  0
+ .../src/ts/EAM/layer2/SecureTransport.ts      |  2 +-
+ .../src/ts/EAM/layer3/SecureTransportModel.ts |  2 +-
+ .../model/ThinglishGrammarDefinition.ts       |  2 +-
+ .../latest/model/ThinglishParserDefinition.ts |  2 +-
+ .../Version/latest/model/VersionDefinition.ts |  2 +-
+ .../latest/model/ClassModelDefinition.ts      |  2 +-
+ .../latest/model/ComponentDefinition.ts       |  2 +-
+ .../latest/model/DefaultsDefinition.ts        |  2 +-
+ .../model/DefinitionSourceDefinition.ts       |  2 +-
+ .../latest/model/DisplayableDefinition.ts     |  2 +-
+ .../Web4MDA/latest/model/FolderDefinition.ts  |  2 +-
+ .../latest/model/InterfaceDefinition.ts       |  2 +-
+ .../latest/model/ItemModelDefinition.ts       |  2 +-
+ .../Web4MDA/latest/model/ModelDefinition.ts   |  2 +-
+ .../Web4MDA/latest/model/MofDefinition.ts     |  2 +-
+ .../latest/model/NameUuidDefinition.ts        |  2 +-
+ .../latest/model/NodeShellDefinition.ts       |  2 +-
+ .../latest/model/SpecIterationDefinition.ts   |  2 +-
+ .../latest/model/TaggedComponentDefinition.ts |  2 +-
+ .../model/TaggedComponentModelDefinition.ts   |  9 +++++++++
+ .../latest/model/TaggedProfileDefinition.ts   |  2 +-
+ .../model/TaggedProfileModelDefinition.ts     |  9 +++++++++
+ .../latest/model/UcpComponentDefinition.ts    |  2 +-
+ .../Web4MDA/latest/model/UcpUnitDefinition.ts |  2 +-
+ .../Web4MDA/latest/model/UnitDefinition.ts    |  2 +-
+ .../Web4MDA/latest/model/Web4MDADefinition.ts |  2 +-
+ .../latest/src/js/EAM/layer3/ClassModel.js    |  2 +-
+ .../src/js/EAM/layer3/InternetProfileModel.js | 11 ----------
+ .../EAM/layer3/ClassModel.class.js            |  2 +-
+ .../EAM/layer3/InternetProfileModel.class.js  | 11 ----------
+ .../EAM/layer3/ClassModel.class.ts            |  2 +-
+ .../EAM/layer3/InternetProfileModel.class.ts  | 11 ----------
+ .../TaggedComponentModel.interface.thing      |  2 +-
+ .../layer3/TaggedProfileModel.interface.thing |  2 +-
+ .../latest/src/ts/EAM/layer3/ClassModel.ts    |  2 +-
+ .../src/ts/EAM/layer3/InternetProfileModel.ts | 11 ----------
+ .../Web4MDA/latest/test/M2OoshGate.test.ts    |  2 +-
+ 160 files changed, 304 insertions(+), 202 deletions(-)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/model/InternetProfileModelDefinition.ts (85%)
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/puml/EAM/layer3/InternetProfileModel.puml (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/svg/EAM/layer3/InternetProfileModel.svg (100%)
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing (100%)
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/model/MethodModelDefinition.ts (90%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/js/EAM/layer3/MethodModel.js (59%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/mmd/EAM/layer3/MethodModel.mmd (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/puml/EAM/layer3/MethodModel.puml (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/svg/EAM/layer3/MethodModel.svg (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js (55%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts (61%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => MOF/M3/M3Method}/latest/src/ts/EAM/layer3/MethodModel.ts (67%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/model/SecureTransportModelDefinition.ts (84%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/js/EAM/layer3/SecureTransportModel.js (58%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/puml/EAM/layer3/SecureTransportModel.puml (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/svg/EAM/layer3/SecureTransportModel.svg (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js (54%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts (56%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/ts/EAM/layer3/SecureTransportModel.ts (59%)
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/BrowserFileDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/BrowserFileDefinition.ts
+index 4530bfb..5cc87d1 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/BrowserFileDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/BrowserFileDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/DefaultFileDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/DefaultFileDefinition.ts
+index 49a5a38..700b514 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/DefaultFileDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/DefaultFileDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/FileDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/FileDefinition.ts
+index 26ef375..d22bc1f 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/FileDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/FileDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/NodeJSFileDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/NodeJSFileDefinition.ts
+index 9aea45f..3b15eec 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/NodeJSFileDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/NodeJSFileDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/BrowserFolderDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/BrowserFolderDefinition.ts
+index 306d51c..142bdea 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/BrowserFolderDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/BrowserFolderDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/DefaultFolderDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/DefaultFolderDefinition.ts
+index 6264293..655c87c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/DefaultFolderDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/DefaultFolderDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts
+index 71957c8..af8e3b3 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/NodeJSFolderDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/NodeJSFolderDefinition.ts
+index 86c61b9..7ef4214 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/NodeJSFolderDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/NodeJSFolderDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileDefinition.ts
+index 6983e29..491e112 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InternetProfileModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+similarity index 85%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InternetProfileModelDefinition.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+index 5385e87..30c0c3c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InternetProfileModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+@@ -1,7 +1,7 @@
+-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
++import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
++import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
++import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
++import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+  * The model source of `InternetProfileModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js
+index f78dead..dcc1fc8 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/js/EAM/layer3/InternetProfileModel.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
+ import { TaggedProfile } from '../../../../../../latest/src/js/EAM/layer2/TaggedProfile.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js
+new file mode 100644
+index 0000000..07bd93a
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/js/EAM/layer3/TaggedProfileModel.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/InternetProfileModel.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/puml/EAM/layer3/InternetProfileModel.puml
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/InternetProfileModel.puml
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/puml/EAM/layer3/InternetProfileModel.puml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/InternetProfileModel.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/svg/EAM/layer3/InternetProfileModel.svg
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/InternetProfileModel.svg
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/svg/EAM/layer3/InternetProfileModel.svg
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js
+index fc0e581..8367586 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.class.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
+ import { TaggedProfile } from '../../../../../../latest/src/thinglish.js/EAM/layer2/TaggedProfile.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+new file mode 100644
+index 0000000..4266535
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/TaggedProfileModel.class.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts
+index 2d12847..f218f14 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.class.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
+ import { TaggedProfile } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedProfile.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+new file mode 100644
+index 0000000..fa6f4f3
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/TaggedProfileModel.class.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey: ObjectKey | undefined = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts
+index 80010f1..2367db4 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/InternetProfileModel.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+ import { TaggedProfile } from '../../../../../../latest/src/ts/EAM/layer2/TaggedProfile.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+new file mode 100644
+index 0000000..0543e91
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/TaggedProfileModel.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey: ObjectKey | undefined = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/IorDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/IorDefinition.ts
+index 1dbced7..3386cc4 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/IorDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/IorDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/model/LinkDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/model/LinkDefinition.ts
+index 985ea79..dd69634 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/model/LinkDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/model/LinkDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
+index 2a2f068..21c1c32 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
+@@ -14,7 +14,7 @@ import { M2MermaidClass } from "../../../../../../../M2/M2MermaidClass/latest/sr
+ import { M2ThingClass } from "../../../../../../../M2/M2ThingClass/latest/src/js/EAM/layer2/M2ThingClass.js";
+ import { M2PlantUmlClass } from "../../../../../../../M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js";
+ import { M2TypescriptClass } from "../../../../../../../M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js";
+-import { MethodModel } from "../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js";
++import { MethodModel } from "../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js";
+ import { ParameterModel } from "../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js";
+ import { RelationshipModel } from "../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js";
+ import { TypeAliasModel } from "../../../../../../../../latest/src/js/EAM/layer3/TypeAliasModel.js";
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
+index e6c8eba..3cc3d48 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
+@@ -14,7 +14,7 @@ import { M2MermaidClass } from "../../../../../../../M2/M2MermaidClass/latest/sr
+ import { M2ThingClass } from "../../../../../../../M2/M2ThingClass/latest/src/thinglish.js/EAM/layer2/M2ThingClass.class.js";
+ import { M2PlantUmlClass } from "../../../../../../../M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js";
+ import { M2TypescriptClass } from "../../../../../../../M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js";
+-import { MethodModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js";
++import { MethodModel } from "../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js";
+ import { ParameterModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js";
+ import { RelationshipModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js";
+ import { TypeAliasModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/TypeAliasModel.class.js";
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
+index 05e9a01..e1623b8 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
+@@ -14,7 +14,7 @@ import { M2MermaidClass } from '../../../../../../../M2/M2MermaidClass/latest/sr
+ import { M2ThingClass } from '../../../../../../../M2/M2ThingClass/latest/src/thinglish.ts/EAM/layer2/M2ThingClass.class.js';
+ import { M2PlantUmlClass } from '../../../../../../../M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.js';
+ import { M2TypescriptClass } from '../../../../../../../M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
+ import { TypeAliasModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/TypeAliasModel.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+index bf41c5a..638a0d0 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+@@ -14,7 +14,7 @@ import { M2MermaidClass } from '../../../../../../../M2/M2MermaidClass/latest/sr
+ import { M2ThingClass } from '../../../../../../../M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.js';
+ import { M2PlantUmlClass } from '../../../../../../../M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.js';
+ import { M2TypescriptClass } from '../../../../../../../M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ import { TypeAliasModel } from '../../../../../../../../latest/src/ts/EAM/layer3/TypeAliasModel.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/model/M1ClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/model/M1ClassDefinition.ts
+index ba866ac..7e3d639 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/model/M1ClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/model/M1ClassDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/M1GraphDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/M1GraphDefinition.ts
+index 3c2c1c4..03c26a7 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/M1GraphDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/M1GraphDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts
+index 3042aae..8839a41 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+@@ -286,7 +286,11 @@ export class M1LayoutDefinition {
+           body: [
+             'if (c.name === this.packageName) return this.packageName;',
+             "const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');",
+-            'if (unit !== undefined) return unit.target;',
++            'if (unit !== undefined) {',
++            '  const holder = this.models.get(unit.target);',
++            "  if (holder === undefined) throw new Error(`M1Layout: ${c.name} is containedBy '${unit.target}', which is not a catalogued class`);",
++            "  return this.ownerOf(holder); // a unit lives where its holder lives: the holder itself when it is a component, else the holder's owner (F2, I4b)",
++            '}',
+             'const container = this.containerOf(c);',
+             "if (container !== '' && !this.isComponent(c.name)) return container;",
+             'if (this.isComponent(c.name)) return c.name;',
+@@ -756,9 +760,19 @@ export class M1LayoutDefinition {
+           ],
+           returnType: 'string',
+           body: [
++            'let binding = new Map(); // a type parameter -> the argument bound to it BELOW, carried up the superclass chain (F2, I4b)',
+             'for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {',
+             "  const bound = c.typeArguments['UcpComponent']?.[0];",
+-            '  if (bound !== undefined) return bound;',
++            '  if (bound !== undefined) return binding.get(bound) ?? bound;',
++            '  const sup = this.models.get(this.bare(c.superclass));',
++            "  if (sup === undefined) return '';",
++            '  const args = c.typeArguments[sup.name] ?? [];',
++            '  const next = new Map();',
++            '  sup.typeParameters.forEach((p, i) => {',
++            '    const arg = args[i];',
++            "    if (arg !== undefined) next.set(p.split(' ')[0], binding.get(arg) ?? arg);",
++            '  });',
++            '  binding = next;',
+             '}',
+             "return '';",
+           ],
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
+index eaa923c..f9589f9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
+@@ -79,7 +79,11 @@ export class M1Layout extends UcpComponent {
+   ownerOf(c) {
+     if (c.name === this.packageName) return this.packageName;
+     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+-    if (unit !== undefined) return unit.target;
++    if (unit !== undefined) {
++      const holder = this.models.get(unit.target);
++      if (holder === undefined) throw new Error(`M1Layout: ${c.name} is containedBy '${unit.target}', which is not a catalogued class`);
++      return this.ownerOf(holder); // a unit lives where its holder lives: the holder itself when it is a component, else the holder's owner (F2, I4b)
++    }
+     const container = this.containerOf(c);
+     if (container !== '' && !this.isComponent(c.name)) return container;
+     if (this.isComponent(c.name)) return c.name;
+@@ -212,9 +216,19 @@ export class M1Layout extends UcpComponent {
+   }
+ 
+   boundModel(name) {
++    let binding = new Map(); // a type parameter -> the argument bound to it BELOW, carried up the superclass chain (F2, I4b)
+     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+       const bound = c.typeArguments['UcpComponent']?.[0];
+-      if (bound !== undefined) return bound;
++      if (bound !== undefined) return binding.get(bound) ?? bound;
++      const sup = this.models.get(this.bare(c.superclass));
++      if (sup === undefined) return '';
++      const args = c.typeArguments[sup.name] ?? [];
++      const next = new Map();
++      sup.typeParameters.forEach((p, i) => {
++        const arg = args[i];
++        if (arg !== undefined) next.set(p.split(' ')[0], binding.get(arg) ?? arg);
++      });
++      binding = next;
+     }
+     return '';
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
+index be62bf1..89a090d 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
+@@ -79,7 +79,11 @@ export class M1Layout extends UcpComponent {
+   ownerOf(c) {
+     if (c.name === this.packageName) return this.packageName;
+     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+-    if (unit !== undefined) return unit.target;
++    if (unit !== undefined) {
++      const holder = this.models.get(unit.target);
++      if (holder === undefined) throw new Error(`M1Layout: ${c.name} is containedBy '${unit.target}', which is not a catalogued class`);
++      return this.ownerOf(holder); // a unit lives where its holder lives: the holder itself when it is a component, else the holder's owner (F2, I4b)
++    }
+     const container = this.containerOf(c);
+     if (container !== '' && !this.isComponent(c.name)) return container;
+     if (this.isComponent(c.name)) return c.name;
+@@ -212,9 +216,19 @@ export class M1Layout extends UcpComponent {
+   }
+ 
+   boundModel(name) {
++    let binding = new Map(); // a type parameter -> the argument bound to it BELOW, carried up the superclass chain (F2, I4b)
+     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+       const bound = c.typeArguments['UcpComponent']?.[0];
+-      if (bound !== undefined) return bound;
++      if (bound !== undefined) return binding.get(bound) ?? bound;
++      const sup = this.models.get(this.bare(c.superclass));
++      if (sup === undefined) return '';
++      const args = c.typeArguments[sup.name] ?? [];
++      const next = new Map();
++      sup.typeParameters.forEach((p, i) => {
++        const arg = args[i];
++        if (arg !== undefined) next.set(p.split(' ')[0], binding.get(arg) ?? arg);
++      });
++      binding = next;
+     }
+     return '';
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
+index 19bfff4..1b0cced 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
+@@ -81,7 +81,11 @@ export class M1Layout extends UcpComponent<FileModel> {
+   ownerOf(c: ClassModel): string {
+     if (c.name === this.packageName) return this.packageName;
+     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+-    if (unit !== undefined) return unit.target;
++    if (unit !== undefined) {
++      const holder = this.models.get(unit.target);
++      if (holder === undefined) throw new Error(`M1Layout: ${c.name} is containedBy '${unit.target}', which is not a catalogued class`);
++      return this.ownerOf(holder); // a unit lives where its holder lives: the holder itself when it is a component, else the holder's owner (F2, I4b)
++    }
+     const container = this.containerOf(c);
+     if (container !== '' && !this.isComponent(c.name)) return container;
+     if (this.isComponent(c.name)) return c.name;
+@@ -214,9 +218,19 @@ export class M1Layout extends UcpComponent<FileModel> {
+   }
+ 
+   private boundModel(name: string): string {
++    let binding = new Map(); // a type parameter -> the argument bound to it BELOW, carried up the superclass chain (F2, I4b)
+     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+       const bound = c.typeArguments['UcpComponent']?.[0];
+-      if (bound !== undefined) return bound;
++      if (bound !== undefined) return binding.get(bound) ?? bound;
++      const sup = this.models.get(this.bare(c.superclass));
++      if (sup === undefined) return '';
++      const args = c.typeArguments[sup.name] ?? [];
++      const next = new Map();
++      sup.typeParameters.forEach((p, i) => {
++        const arg = args[i];
++        if (arg !== undefined) next.set(p.split(' ')[0], binding.get(arg) ?? arg);
++      });
++      binding = next;
+     }
+     return '';
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
+index e0a195c..a97ce99 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
+@@ -86,7 +86,11 @@ class M1Layout extends UcpComponent<FileModel> {
+   ownerOf(c: ClassModel): string {
+     if (c.name === this.packageName) return this.packageName;
+     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+-    if (unit !== undefined) return unit.target;
++    if (unit !== undefined) {
++      const holder = this.models.get(unit.target);
++      if (holder === undefined) throw new Error(`M1Layout: ${c.name} is containedBy '${unit.target}', which is not a catalogued class`);
++      return this.ownerOf(holder); // a unit lives where its holder lives: the holder itself when it is a component, else the holder's owner (F2, I4b)
++    }
+     const container = this.containerOf(c);
+     if (container !== '' && !this.isComponent(c.name)) return container;
+     if (this.isComponent(c.name)) return c.name;
+@@ -209,9 +213,19 @@ class M1Layout extends UcpComponent<FileModel> {
+   }
+ 
+   private boundModel(name: string): string {
++    let binding = new Map(); // a type parameter -> the argument bound to it BELOW, carried up the superclass chain (F2, I4b)
+     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+       const bound = c.typeArguments['UcpComponent']?.[0];
+-      if (bound !== undefined) return bound;
++      if (bound !== undefined) return binding.get(bound) ?? bound;
++      const sup = this.models.get(this.bare(c.superclass));
++      if (sup === undefined) return '';
++      const args = c.typeArguments[sup.name] ?? [];
++      const next = new Map();
++      sup.typeParameters.forEach((p, i) => {
++        const arg = args[i];
++        if (arg !== undefined) next.set(p.split(' ')[0], binding.get(arg) ?? arg);
++      });
++      binding = next;
+     }
+     return '';
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+index a656a67..f9c297c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+@@ -111,7 +111,11 @@ export class M1Layout extends UcpComponent<FileModel> {
+   ownerOf(c: ClassModel): string {
+     if (c.name === this.packageName) return this.packageName;
+     const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+-    if (unit !== undefined) return unit.target;
++    if (unit !== undefined) {
++      const holder = this.models.get(unit.target);
++      if (holder === undefined) throw new Error(`M1Layout: ${c.name} is containedBy '${unit.target}', which is not a catalogued class`);
++      return this.ownerOf(holder); // a unit lives where its holder lives: the holder itself when it is a component, else the holder's owner (F2, I4b)
++    }
+     const container = this.containerOf(c);
+     if (container !== '' && !this.isComponent(c.name)) return container;
+     if (this.isComponent(c.name)) return c.name;
+@@ -275,9 +279,19 @@ export class M1Layout extends UcpComponent<FileModel> {
+   }
+ 
+   private boundModel(name: string): string {
++    let binding = new Map(); // a type parameter -> the argument bound to it BELOW, carried up the superclass chain (F2, I4b)
+     for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
+       const bound = c.typeArguments['UcpComponent']?.[0];
+-      if (bound !== undefined) return bound;
++      if (bound !== undefined) return binding.get(bound) ?? bound;
++      const sup = this.models.get(this.bare(c.superclass));
++      if (sup === undefined) return '';
++      const args = c.typeArguments[sup.name] ?? [];
++      const next = new Map();
++      sup.typeParameters.forEach((p, i) => {
++        const arg = args[i];
++        if (arg !== undefined) next.set(p.split(' ')[0], binding.get(arg) ?? arg);
++      });
++      binding = next;
+     }
+     return '';
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/model/M1SampleDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/model/M1SampleDefinition.ts
+index 9934a81..43c23bc 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/model/M1SampleDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/model/M1SampleDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/M2AbstractAttributeDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/M2AbstractAttributeDefinition.ts
+index 5c6565a..2d19b9c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/M2AbstractAttributeDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/M2AbstractAttributeDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/M2AbstractClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/M2AbstractClassDefinition.ts
+index 9e26090..9e8563c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/M2AbstractClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/M2AbstractClassDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/M2AbstractCollectionDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/M2AbstractCollectionDefinition.ts
+index e4c5ec8..b037189 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/M2AbstractCollectionDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/M2AbstractCollectionDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/model/M2AbstractDependencyDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/model/M2AbstractDependencyDefinition.ts
+index 4c97932..37305ba 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/model/M2AbstractDependencyDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/model/M2AbstractDependencyDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/M2AbstractRelationshipDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/M2AbstractRelationshipDefinition.ts
+index 4e60c7f..38a43d9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/M2AbstractRelationshipDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/M2AbstractRelationshipDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/model/M2ES2020AttributeDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/model/M2ES2020AttributeDefinition.ts
+index 4aa001e..3a28425 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/model/M2ES2020AttributeDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/model/M2ES2020AttributeDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/M2ES2020ClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/M2ES2020ClassDefinition.ts
+index c8f1bca..1d88e21 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/M2ES2020ClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/M2ES2020ClassDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js
+index 429c33c..9172b5a 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js
+@@ -3,7 +3,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3
+ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
+ import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js
+index 73a5030..22ee2fe 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js
+@@ -3,7 +3,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+ import { ImportModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
+ import { UcpComponent } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts
+index fc1a238..31297c0 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts
+@@ -6,7 +6,7 @@ import { ImportModel } from '../../../../../../../../latest/src/thinglish.ts/EAM
+ import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.js';
+ import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.ts/EAM/layer2/M1Class.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
+ import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts
+index dc85055..16f46e6 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts
+@@ -6,7 +6,7 @@ import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/Im
+ import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+ import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/model/M2MermaidAttributeDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/model/M2MermaidAttributeDefinition.ts
+index af2604b..b5fed40 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/model/M2MermaidAttributeDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/model/M2MermaidAttributeDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/M2MermaidClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/M2MermaidClassDefinition.ts
+index bb293a5..f18a7dc 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/M2MermaidClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/M2MermaidClassDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js
+index 8cc87e9..c6b59d2 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js
+@@ -1,6 +1,6 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
+ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js
+index 0d42d0e..d16c02c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js
+@@ -1,6 +1,6 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js';
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.js/EAM/layer2/M2AbstractRelationship.class.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts
+index 3aabdaf..f9c563e 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts
+@@ -1,7 +1,7 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/AttributeModel.class.js';
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ClassModel.class.js';
+ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts
+index 5a3796b..c0738db 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts
+@@ -1,7 +1,7 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/M2OoshClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/M2OoshClassDefinition.ts
+index f19ecf4..cd40e84 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/M2OoshClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/M2OoshClassDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js
+index 1f734f3..2df3882 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js
+@@ -3,7 +3,7 @@ import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/js/EA
+ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+ import { Defaults } from '../../../../../../../../latest/src/js/EAM/layer2/Defaults.js';
+ import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js
+index 0c6eead..4d1ffb8 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js
+@@ -3,7 +3,7 @@ import { NodeJSFile } from '../../../../../../../../DefaultFile/latest/src/thing
+ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
+ import { Defaults } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/Defaults.class.js';
+ import { ImportModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts
+index f2f115f..b9cc579 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts
+@@ -4,7 +4,7 @@ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/t
+ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+ import { Defaults } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/Defaults.class.js';
+ import { ImportModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ImportModel.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts
+index be6a255..cfea2c9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts
+@@ -4,7 +4,7 @@ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/t
+ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+ import { Defaults } from '../../../../../../../../latest/src/ts/EAM/layer2/Defaults.js';
+ import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts
+index 3bf54c6..c0750bc 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts
+@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
+ import { describe, expect, it } from 'vitest';
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { M2OoshClass } from '../src/ts/EAM/layer2/M2OoshClass.js';
+ import { M3Class } from '../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/model/M2PlantUmlAttributeDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/model/M2PlantUmlAttributeDefinition.ts
+index 7d85a14..c175685 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/model/M2PlantUmlAttributeDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/model/M2PlantUmlAttributeDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/M2PlantUmlClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/M2PlantUmlClassDefinition.ts
+index 848ba78..dd7d078 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/M2PlantUmlClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/M2PlantUmlClassDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js
+index fe30805..cbf8424 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js
+@@ -2,7 +2,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3
+ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
+ import { ModelUnit } from '../../../../../../../../latest/src/js/EAM/layer3/ModelUnit.js';
+ import { UcpUnit } from '../../../../../../../../latest/src/js/EAM/layer2/UcpUnit.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js
+index 41d5eae..b83fd32 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js
+@@ -2,7 +2,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
+ import { ModelUnit } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ModelUnit.class.js';
+ import { UcpUnit } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpUnit.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts
+index e2eb148..6048441 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts
+@@ -4,7 +4,7 @@ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/t
+ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.ts/EAM/layer2/M1Class.class.js';
+ import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
+ import { ModelUnit } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ModelUnit.class.js';
+ import { UcpUnit } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpUnit.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts
+index 737f8ef..576c5f9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts
+@@ -4,7 +4,7 @@ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/t
+ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+ import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ import { ModelUnit } from '../../../../../../../../latest/src/ts/EAM/layer3/ModelUnit.js';
+ import { UcpUnit } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/M2ThingClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/M2ThingClassDefinition.ts
+index 6ea4a7d..cbb476b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/M2ThingClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/M2ThingClassDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/js/EAM/layer2/M2ThingClass.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/js/EAM/layer2/M2ThingClass.js
+index 499d743..cefe076 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/js/EAM/layer2/M2ThingClass.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/js/EAM/layer2/M2ThingClass.js
+@@ -2,7 +2,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3
+ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.js/EAM/layer2/M2ThingClass.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.js/EAM/layer2/M2ThingClass.class.js
+index bc0e680..f5960b9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.js/EAM/layer2/M2ThingClass.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.js/EAM/layer2/M2ThingClass.class.js
+@@ -2,7 +2,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+ import { ImportModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.ts/EAM/layer2/M2ThingClass.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.ts/EAM/layer2/M2ThingClass.class.ts
+index abdd0bd..f1cab53 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.ts/EAM/layer2/M2ThingClass.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/thinglish.ts/EAM/layer2/M2ThingClass.class.ts
+@@ -5,7 +5,7 @@ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/l
+ import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.ts/EAM/layer2/M1Class.class.js';
+ import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts
+index 430d328..d338760 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts
+@@ -5,7 +5,7 @@ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Mode
+ import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+ import { M1Class } from '../../../../../../../M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+ import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/model/M2ThinglishClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/model/M2ThinglishClassDefinition.ts
+index b93ad4c..0eb2447 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/model/M2ThinglishClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/model/M2ThinglishClassDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js
+index 9bfd752..db07286 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/js/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js
+index c40cef5..40a7c1a 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+ import { ImportModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.js/EAM/layer2/M2AbstractRelationship.class.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts
+index 28beed8..7d1c474 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ClassModel.class.js';
+ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+ import { ImportModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ImportModel.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts
+index 854f8ed..23f9c37 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+ import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
+ import { M2ES2020Class } from '../../../../../../M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/model/M2ThinglishTypescriptClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/model/M2ThinglishTypescriptClassDefinition.ts
+index bdd62e2..1430ecf 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/model/M2ThinglishTypescriptClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/model/M2ThinglishTypescriptClassDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/model/M2TypescriptAttributeDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/model/M2TypescriptAttributeDefinition.ts
+index 13f106a..ef5f0b7 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/model/M2TypescriptAttributeDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/model/M2TypescriptAttributeDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/M2TypescriptClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/M2TypescriptClassDefinition.ts
+index 08e98f8..b80ef32 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/M2TypescriptClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/M2TypescriptClassDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js
+index 30040ee..9348aa7 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js
+@@ -1,6 +1,6 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
+ import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js
+index 26f34ed..215c7ab 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js
+@@ -1,6 +1,6 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js';
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.js/EAM/layer2/M2AbstractRelationship.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts
+index 58d42f1..18ab0fc 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts
+@@ -1,7 +1,7 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/AttributeModel.class.js';
+ import { ClassModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ClassModel.class.js';
+ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts
+index 32a5b4d..ecc0857 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts
+@@ -1,7 +1,7 @@
+ import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../../../../../M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/model/M3AttributeDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/model/M3AttributeDefinition.ts
+index 9abf5fb..d459ac6 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/model/M3AttributeDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/model/M3AttributeDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/M3ClassDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/M3ClassDefinition.ts
+index c58d0fe..f58982b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/M3ClassDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/M3ClassDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/M3MethodDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/M3MethodDefinition.ts
+index cec66db..b20a396 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/M3MethodDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/M3MethodDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MethodModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/MethodModelDefinition.ts
+similarity index 90%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MethodModelDefinition.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/MethodModelDefinition.ts
+index df5069a..b16ac38 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MethodModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/MethodModelDefinition.ts
+@@ -1,7 +1,7 @@
+-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
++import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
++import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
++import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
++import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+  * The model source of `MethodModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js
+index 122e94e..3e217e3 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js
+@@ -1,4 +1,4 @@
+-import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../layer3/MethodModel.js';
+ import { M3Element } from '../../../../../../../../latest/src/js/EAM/layer2/M3Element.js';
+ 
+ export class M3Method extends M3Element {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/MethodModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js
+similarity index 59%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/MethodModel.js
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js
+index 5cb8d07..856f201 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/MethodModel.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js
+@@ -1,5 +1,5 @@
+-import { ItemModel } from './ItemModel.js';
+-import { ParameterModel } from './ParameterModel.js';
++import { ItemModel } from '../../../../../../../../latest/src/js/EAM/layer3/ItemModel.js';
++import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
+ 
+ export class MethodModel extends ItemModel {
+   parameters = [];
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/mmd/EAM/layer3/MethodModel.mmd
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/mmd/EAM/layer3/MethodModel.mmd
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/puml/EAM/layer3/MethodModel.puml
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/puml/EAM/layer3/MethodModel.puml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/svg/EAM/layer3/MethodModel.svg
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/svg/EAM/layer3/MethodModel.svg
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js
+index a4fa336..1d1b70c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js
+@@ -1,4 +1,4 @@
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../layer3/MethodModel.class.js';
+ import { M3Element } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/M3Element.class.js';
+ 
+ export class M3Method extends M3Element {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
+similarity index 55%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
+index c718866..0ed69c5 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
+@@ -1,5 +1,5 @@
+-import { ItemModel } from './ItemModel.class.js';
+-import { ParameterModel } from './ParameterModel.class.js';
++import { ItemModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ItemModel.class.js';
++import { ParameterModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js';
+ 
+ export class MethodModel extends ItemModel {
+   parameters = [];
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts
+index 43dff9e..2715ae5 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts
+@@ -1,4 +1,4 @@
+-import { MethodModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
++import { MethodModel } from '../layer3/MethodModel.class.js';
+ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
+ import { M3Element } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/M3Element.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
+similarity index 61%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
+index 6eb12c8..99eee75 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
+@@ -1,5 +1,5 @@
+-import { ItemModel } from './ItemModel.class.js';
+-import { ParameterModel } from './ParameterModel.class.js';
++import { ItemModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ItemModel.class.js';
++import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
+ 
+ export class MethodModel extends ItemModel {
+   parameters: ParameterModel[] = [];
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts
+index 8916fe7..f88c16d 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts
+@@ -1,4 +1,4 @@
+-import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../layer3/MethodModel.js';
+ import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
+ import { M3Element } from '../../../../../../../../latest/src/ts/EAM/layer2/M3Element.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.ts
+similarity index 67%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.ts
+index 672dcd4..472ea1a 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.ts
+@@ -1,5 +1,5 @@
+-import { ItemModel } from './ItemModel.js';
+-import { ParameterModel } from './ParameterModel.js';
++import { ItemModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
++import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ 
+ /** The model of one method of an M1 class. */
+ export class MethodModel extends ItemModel {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/M3RelationshipDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/M3RelationshipDefinition.ts
+index 309b7be..d68a454 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/M3RelationshipDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/M3RelationshipDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/NamespaceDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/NamespaceDefinition.ts
+index d703bc1..642718b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/NamespaceDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/NamespaceDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/NpmDependencyDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/NpmDependencyDefinition.ts
+index ba76488..d8c42fd 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/NpmDependencyDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/NpmDependencyDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/NpmPackageDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/NpmPackageDefinition.ts
+index 3420bb6..be47909 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/NpmPackageDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/NpmPackageDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/model/ObjectKeyDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/model/ObjectKeyDefinition.ts
+index d1037a2..08e99a1 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/model/ObjectKeyDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/model/ObjectKeyDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/OoshUnitDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/OoshUnitDefinition.ts
+index e4ef93f..2ec7c2b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/OoshUnitDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/OoshUnitDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/model/PackageDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/model/PackageDefinition.ts
+index e715f83..b05178b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/model/PackageDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/model/PackageDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/PlantUmlServerDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/PlantUmlServerDefinition.ts
+index 8d8b526..d67db0c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/PlantUmlServerDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/PlantUmlServerDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/RadicalOopGateDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/RadicalOopGateDefinition.ts
+index f8b8351..e94f330 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/RadicalOopGateDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/RadicalOopGateDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts
+index 910db86..0053444 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/ScenarioIndexDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/ScenarioIndexDefinition.ts
+index 1655526..95aa7b6 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/ScenarioIndexDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/ScenarioIndexDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/model/ScenarioUnitDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/model/ScenarioUnitDefinition.ts
+index 0ecced4..c3a37ad 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/model/ScenarioUnitDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/model/ScenarioUnitDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportDefinition.ts
+index aec9e31..922d66f 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SecureTransportModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+similarity index 84%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SecureTransportModelDefinition.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+index 08846b3..d45b5c9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SecureTransportModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+@@ -1,7 +1,7 @@
+-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
++import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
++import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
++import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
++import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+  * The model source of `SecureTransportModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js
+index 1bf722c..1de9466 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/js/EAM/layer3/SecureTransportModel.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.js';
+ import { TaggedComponent } from '../../../../../../latest/src/js/EAM/layer2/TaggedComponent.js';
+ 
+ export class SecureTransport extends TaggedComponent {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/SecureTransportModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer3/SecureTransportModel.js
+similarity index 58%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/SecureTransportModel.js
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer3/SecureTransportModel.js
+index 4acc6a9..44b6411 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/SecureTransportModel.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer3/SecureTransportModel.js
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/js/EAM/layer3/TaggedComponentModel.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/SecureTransportModel.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/puml/EAM/layer3/SecureTransportModel.puml
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/SecureTransportModel.puml
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/puml/EAM/layer3/SecureTransportModel.puml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/SecureTransportModel.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/svg/EAM/layer3/SecureTransportModel.svg
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/SecureTransportModel.svg
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/svg/EAM/layer3/SecureTransportModel.svg
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js
+index 43e24be..1762591 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.class.js';
+ import { TaggedComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/TaggedComponent.class.js';
+ 
+ export class SecureTransport extends TaggedComponent {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+similarity index 54%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+index f1e971f..6944398 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.class.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/TaggedComponentModel.class.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts
+index 0c588b8..38bd10b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.class.js';
+ import { TaggedComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedComponent.class.js';
+ 
+ export class SecureTransport extends TaggedComponent<SecureTransportModel> {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+similarity index 56%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+index e283272..2f9add5 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.class.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/TaggedComponentModel.class.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   override tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts
+index 3e714ce..4c6d92c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/ts/EAM/layer3/SecureTransportModel.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.js';
+ import { TaggedComponent } from '../../../../../../latest/src/ts/EAM/layer2/TaggedComponent.js';
+ 
+ export class SecureTransport extends TaggedComponent<SecureTransportModel> {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/SecureTransportModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+similarity index 59%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+index c44ec83..4112246 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/SecureTransportModel.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/ts/EAM/layer3/TaggedComponentModel.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   override tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts
+index 8f2853a..0651530 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/model/ThinglishParserDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/model/ThinglishParserDefinition.ts
+index a2f42d5..d78fc2a 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/model/ThinglishParserDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/model/ThinglishParserDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/VersionDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/VersionDefinition.ts
+index 133e4b1..a8eb7ac 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/VersionDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/VersionDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ClassModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ClassModelDefinition.ts
+index 3b40e27..c0a1368 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ClassModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ClassModelDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ComponentDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ComponentDefinition.ts
+index 0ea0305..36369ba 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ComponentDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ComponentDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefaultsDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefaultsDefinition.ts
+index a381569..38469c9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefaultsDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefaultsDefinition.ts
+@@ -1,5 +1,5 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefinitionSourceDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefinitionSourceDefinition.ts
+index e79c88d..267db0d 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefinitionSourceDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DefinitionSourceDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DisplayableDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DisplayableDefinition.ts
+index 928d673..71bb4c5 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DisplayableDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/DisplayableDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/FolderDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/FolderDefinition.ts
+index 05c4bdb..d38c7c3 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/FolderDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/FolderDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InterfaceDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InterfaceDefinition.ts
+index 0ef6937..e2c6fb6 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InterfaceDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InterfaceDefinition.ts
+@@ -1,5 +1,5 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ 
+ /**
+  * The model source of `Interface` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ItemModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ItemModelDefinition.ts
+index 253d91f..29f26e8 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ItemModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ItemModelDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ModelDefinition.ts
+index 5af1b02..56903c7 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/ModelDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ import { TypeAliasModel } from '../src/ts/EAM/layer3/TypeAliasModel.js';
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MofDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MofDefinition.ts
+index c741024..95329af 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MofDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/MofDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { TypeAliasModel } from '../src/ts/EAM/layer3/TypeAliasModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NameUuidDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NameUuidDefinition.ts
+index f03eb7f..a3faa05 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NameUuidDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NameUuidDefinition.ts
+@@ -1,5 +1,5 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NodeShellDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NodeShellDefinition.ts
+index 4b9c042..26f269c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NodeShellDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/NodeShellDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SpecIterationDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SpecIterationDefinition.ts
+index 0f46c49..50bb3f1 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SpecIterationDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SpecIterationDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentDefinition.ts
+index ff530e9..0302c47 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentModelDefinition.ts
+index 44da768..7c3ab60 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedComponentModelDefinition.ts
+@@ -51,6 +51,15 @@ export class TaggedComponentModelDefinition {
+           multiplicity: '1',
+           redefines: '',
+         }),
++        new RelationshipModel().init({
++          uuid: '20ba3b40-7b2f-4e3c-87ee-d707d72d98de',
++          name: '',
++          kind: 'containedBy',
++          source: 'TaggedComponentModel',
++          target: 'TaggedComponent',
++          multiplicity: '1',
++          redefines: '',
++        }),
+       ],
+     });
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileDefinition.ts
+index 5761aff..2318629 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileModelDefinition.ts
+index eef93bf..216a5a1 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/TaggedProfileModelDefinition.ts
+@@ -58,6 +58,15 @@ export class TaggedProfileModelDefinition {
+           multiplicity: '0..n',
+           redefines: '',
+         }),
++        new RelationshipModel().init({
++          uuid: '7e50ab4c-78ab-4eb1-8034-c49f6f53466b',
++          name: '',
++          kind: 'containedBy',
++          source: 'TaggedProfileModel',
++          target: 'TaggedProfile',
++          multiplicity: '1',
++          redefines: '',
++        }),
+       ],
+     });
+   }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpComponentDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpComponentDefinition.ts
+index 522d354..19b20e7 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpComponentDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpComponentDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpUnitDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpUnitDefinition.ts
+index ceea8ab..75fc430 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpUnitDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UcpUnitDefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UnitDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UnitDefinition.ts
+index 577c429..6678164 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UnitDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/UnitDefinition.ts
+@@ -1,6 +1,6 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDADefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDADefinition.ts
+index 8936237..3ac8fa6 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDADefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDADefinition.ts
+@@ -1,7 +1,7 @@
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+ import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ClassModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ClassModel.js
+index f9cc2c8..993e105 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ClassModel.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ClassModel.js
+@@ -1,7 +1,7 @@
+ import { ItemModel } from './ItemModel.js';
+ import { AttributeModel } from './AttributeModel.js';
+ import { ImportModel } from './ImportModel.js';
+-import { MethodModel } from './MethodModel.js';
++import { MethodModel } from '../../../../../MOF/M3/M3Method/latest/src/js/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from './RelationshipModel.js';
+ import { TypeAliasModel } from './TypeAliasModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js
+deleted file mode 100644
+index 156a2aa..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ClassModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ClassModel.class.js
+index 2db3deb..76ccf16 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ClassModel.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ClassModel.class.js
+@@ -1,7 +1,7 @@
+ import { ItemModel } from './ItemModel.class.js';
+ import { AttributeModel } from './AttributeModel.class.js';
+ import { ImportModel } from './ImportModel.class.js';
+-import { MethodModel } from './MethodModel.class.js';
++import { MethodModel } from '../../../../../MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
+ import { RelationshipModel } from './RelationshipModel.class.js';
+ import { TypeAliasModel } from './TypeAliasModel.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+deleted file mode 100644
+index 037859b..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.class.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ClassModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ClassModel.class.ts
+index f9c8061..171f173 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ClassModel.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ClassModel.class.ts
+@@ -1,7 +1,7 @@
+ import { ItemModel } from './ItemModel.class.js';
+ import { AttributeModel } from './AttributeModel.class.js';
+ import { ImportModel } from './ImportModel.class.js';
+-import { MethodModel } from './MethodModel.class.js';
++import { MethodModel } from '../../../../../MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.js';
+ import { RelationshipModel } from './RelationshipModel.class.js';
+ import { TypeAliasModel } from './TypeAliasModel.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+deleted file mode 100644
+index 089b04a..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.class.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey: ObjectKey | undefined = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing
+index 7a398b3..cb05c9c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing
+@@ -2,7 +2,7 @@ namespace com.ceruleanCircle.Web4MDA
+ 
+ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+ 
+-interface TaggedComponentModel extends ItemModel {
++interface TaggedComponentModel extends ItemModel containedBy TaggedComponent {
+   attribute tag = 0
+   attribute data = ''
+ }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing
+index 10bff68..20871a2 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing
+@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA
+ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+ dependency com.ceruleanCircle.Web4MDA.TaggedComponent.latest
+ 
+-interface TaggedProfileModel extends ItemModel {
++interface TaggedProfileModel extends ItemModel containedBy TaggedProfile {
+   attribute tag = 0
+   collection components?: TaggedComponent contains
+ }
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts
+index c3bfc39..16d575e 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts
+@@ -1,7 +1,7 @@
+ import { ItemModel } from './ItemModel.js';
+ import { AttributeModel } from './AttributeModel.js';
+ import { ImportModel } from './ImportModel.js';
+-import { MethodModel } from './MethodModel.js';
++import { MethodModel } from '../../../../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { RelationshipModel } from './RelationshipModel.js';
+ import { TypeAliasModel } from './TypeAliasModel.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+deleted file mode 100644
+index cae67d6..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey: ObjectKey | undefined = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts
+index f7eb4cc..0814553 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts
+@@ -3,7 +3,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
+ import { tmpdir } from 'node:os';
+ import { describe, expect, it } from 'vitest';
+ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
++import { MethodModel } from '../../MOF/M3/M3Method/latest/src/ts/EAM/layer3/MethodModel.js';
+ import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+ import { M2OoshClass } from '../../MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
+ import { Generated } from './Generated.js';
+-- 
+2.25.1
+

@@ -1,0 +1,19 @@
+(node:1518857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1518869) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1518948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > the package graph, the whole MOF and the M2AbstractClass chain render with EVERY fs read API trapped — zero reads 328ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED) 277ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical 5413ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind 5325ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:08:37
+   Duration  12.52s (tests 92%, transform 6%, setup 2%)
+

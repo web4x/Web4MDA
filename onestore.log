@@ -1,0 +1,34 @@
+(node:3676320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3676338) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3676468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/OneStore.test.ts (3 tests | 1 failed) 2602ms
+   ❯ ONE STORE (spec: one store, no second store) — an in-hand model edit reaches the stored model or dies at load (3)
+     × generate renders ONLY the store: an unpersisted in-hand namespace edit does not reach the rendered output 2504ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/OneStore.test.ts > ONE STORE (spec: one store, no second store) — an in-hand model edit reaches the stored model or dies at load > generate renders ONLY the store: an unpersisted in-hand namespace edit does not reach the rendered output
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/OneStore.test.ts:46:3
+     44|   });
+     45|
+     46|   it('generate renders ONLY the store: an unpersisted in-hand namespac…
+       |   ^
+     47|     const SUBJECT = 'NameUuid';
+     48|     const stored = new M1Catalog().init().classNamed(SUBJECT).namespac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  23:02:53
+   Duration  4.69s (tests 59%, transform 31%, setup 10%)
+

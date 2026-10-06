@@ -1,0 +1,101 @@
+(node:2560781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2560814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2560944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts (14 tests | 3 failed) 372ms
+   ❯ ThinglishGrammar — SC8 clause 2: every keyword maps to an M3 element (Tron 2026-10-01 ruling) — oopTester gate (11)
+     × SC8 clause 2: EVERY derived keyword is EXACTLY one of — mapped to the M3 element the spec table rules, or held OPEN; CHECKED/SKIPPED/TOTAL, SKIPPED 0 14ms
+     × SC8 clause 2 (plan of record G1 + G4, Tron-approved 2026-10-02): every MODIFIER / KIND keyword is a derived keyword, maps to NO M3 element, and resolves to an attribute of the catalog model of EVERY element its rows name (per member kind) — CHECKED/SKIPPED/TOTAL, SKIPPED 0 122ms
+     × SC8 clause 2: the grammar's declared modifiers == EXACTLY the derived map — keyword → [M3X.attribute] over the spec rows × the catalog models (sorted) 107ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts > ThinglishGrammar — SC8 clause 2: every keyword maps to an M3 element (Tron 2026-10-01 ruling) — oopTester gate > SC8 clause 2: EVERY derived keyword is EXACTLY one of — mapped to the M3 element the spec table rules, or held OPEN; CHECKED/SKIPPED/TOTAL, SKIPPED 0
+AssertionError: SC8 clause 2: keyword 'packagedIn' must be EXACTLY one of mapped / held / instance-of-component / modifier (unmapped keyword): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts:200:145
+    198|       const modifier = k in declaredModifiers(grammar);
+    199|       const states = [element === undefined ? '' : 'mapped', k in gram…
+    200|       expect(states, `SC8 clause 2: keyword '${k}' must be EXACTLY one…
+       |                                                                                                                                                 ^
+    201|       if (element !== undefined) expect(element.name, `SC8 clause 2: '…
+    202|       checked++;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts > ThinglishGrammar — SC8 clause 2: every keyword maps to an M3 element (Tron 2026-10-01 ruling) — oopTester gate > SC8 clause 2 (plan of record G1 + G4, Tron-approved 2026-10-02): every MODIFIER / KIND keyword is a derived keyword, maps to NO M3 element, and resolves to an attribute of the catalog model of EVERY element its rows name (per member kind) — CHECKED/SKIPPED/TOTAL, SKIPPED 0
+AssertionError: SC8 modifiers: 'dependency' maps to an M3 ELEMENT — a modifier / kind keyword is an attribute of an existing element, never an element: expected [Function M3Relationship] to be undefined
+
+- Expected:
+undefined
+
++ Received:
+[Function M3Relationship]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts:266:168
+    264|     for (const [k, elements] of ruled) {
+    265|       expect(grammar.keywords, `SC8 modifiers: '${k}' is ruled an attr…
+    266|       expect(grammar.elementOf(k), `SC8 modifiers: '${k}' maps to an M…
+       |                                                                                                                                                                        ^
+    267|       for (const { element: e, model: m } of elements) {
+    268|         expect([e !== '', m !== ''], `SC8 modifiers: the row ruling '$…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts > ThinglishGrammar — SC8 clause 2: every keyword maps to an M3 element (Tron 2026-10-01 ruling) — oopTester gate > SC8 clause 2: the grammar's declared modifiers == EXACTLY the derived map — keyword → [M3X.attribute] over the spec rows × the catalog models (sorted)
+AssertionError: SC8 modifiers: ThinglishGrammar.modifiers differs from the ATTRIBUTE rows of spec/thinglish.md resolved on the catalog: expected { abstract: [ …(2) ], …(11) } to deeply equal { abstract: [ …(2) ], …(13) }
+
+- Expected
++ Received
+
+@@ -10,22 +10,16 @@
+      "M3Relationship.kind",
+    ],
+    "contains": [
+      "M3Relationship.kind",
+    ],
+-   "dependency": [
+-     "M3Relationship.kind",
+-   ],
+    "instanceOf": [
+      "M3Relationship.kind",
+    ],
+    "override": [
+      "M3Attribute.isOverride",
+      "M3Method.isOverride",
+-   ],
+-   "packagedIn": [
+-     "M3Relationship.kind",
+    ],
+    "private": [
+      "M3Attribute.visibility",
+      "M3Method.visibility",
+    ],
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/test/ThinglishGrammar.test.ts:284:144
+    282|       expected[k] = [...new Set(elements.map(({ element: e, model: m }…
+    283|     const declared = Object.fromEntries(Object.entries(declaredModifie…
+    284|     expect(declared, 'SC8 modifiers: ThinglishGrammar.modifiers differ…
+       |                                                                                                                                                ^
+    285|   });
+    286|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed (14)
+   Start at  12:38:49
+   Duration  2.29s (transform 62%, setup 20%, tests 18%, import 1%)
+

@@ -1,0 +1,72 @@
+(node:2706269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2706281) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2706398) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts (4 tests | 1 failed) 17524ms
+   ❯ plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate (2)
+     × the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip) 15064ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate > the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip)
+Error: Command failed: npm start
+(node:2707193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2707208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2707219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2707251) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2707263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2707274) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/tmp/web4mda-move-V0Scfk/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.ts:40
+    if (existing !== undefined) throw new Error(`Namespace.declare: '${name}' under '${under.path}' is a ${existing.constructor.name}, not a ${kind.name} — names are unique per parent regardless of kind (spec/eamd-ucp.md rule 2)`);
+                                      ^
+
+Error: Namespace.declare: 'Ior' under 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA' is a DefaultFolder, not a Namespace — names are unique per parent regardless of kind (spec/eamd-ucp.md rule 2)
+    at Function.child [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.ts:40:39[90m)[39m
+    at Function.declare [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.ts:33:22[90m)[39m
+    at M1Layout.parentOf [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts:266:62[90m)[39m
+    at M1Layout.component [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts:225:14[90m)[39m
+    at M1Layout.populate [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts:74:93[90m)[39m
+    at M1Layout.layOutHome [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts:58:17[90m)[39m
+    at Function.pathsOnly [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts:85:18[90m)[39m
+    at M1Catalog.generate [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts:82:30[90m)[39m
+
+Node.js v22.23.1
+/tmp/web4mda-move-V0Scfk/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:82
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+                              ^
+
+Error: Web4MDA.generate: EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts exited 1
+    at Web4MDA.generate [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:82:31[90m)[39m
+    at async Web4MDA.main [90m(/tmp/web4mda-move-V0Scfk/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:149:21[90m)[39m
+
+Node.js v22.23.1
+
+ ❯ Function.execFileSync EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:39:12
+     37|   static execFileSync(file: string, args: readonly string[], options?:…
+     38|   static execFileSync(file: string, args: readonly string[], options: …
+     39|     return execFileSync(file, args, {
+       |            ^
+     40|       ...options,
+     41|       env: Child.env(options.env),
+ ❯ Scratch.generate EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:55:11
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:93:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  13:27:54
+   Duration  19.14s (tests 93%, transform 6%, setup 2%)
+

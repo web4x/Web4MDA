@@ -1,0 +1,47 @@
+(node:3810906) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3810919) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3810998) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3811006) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3810999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3811005) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/test/Ior.test.ts (13 tests | 1 failed) 27ms
+   ❯ Ior — an IOR is a typed graph of CORBA-shaped units (spec/scenario.md §3, spec 13 S3, spec 14 I1) (7)
+     × static parse(text) rejects malformed text with a NAMED error, one defect each 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/test/Ior.test.ts > Ior — an IOR is a typed graph of CORBA-shaped units (spec/scenario.md §3, spec 13 S3, spec 14 I1) > static parse(text) rejects malformed text with a NAMED error, one defect each
+AssertionError: ior:instance://h:0/276e4981-4415-4e31-af3f-c19217322725: expected 'Ior.parse: port is zero — \'ior:insta…' to contain '1-65535'
+
+Expected: "1-65535"
+Received: "Ior.parse: port is zero — 'ior:instance://h:0/276e4981-4415-4e31-af3f-c19217322725'"
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/test/Ior.test.ts:127:37
+    125|       }
+    126|       expect(caught?.name, text).toBe('IorParseError');
+    127|       expect(caught?.message, text).toContain(defect);
+       |                                     ^
+    128|     }
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 22 passed (23)
+   Start at  01:03:12
+   Duration  2.05s (transform 75%, setup 23%, tests 1%)
+
+  Transform  transforming modules took 5.32s · 75% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

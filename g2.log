@@ -1,0 +1,40 @@
+(node:3713157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3713216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3713394) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts (4 tests | 1 failed | 3 skipped) 568ms
+   ❯ plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABLE (seeded, in process, nothing written) (2)
+     × into ITSELF, into a NON-component, and into its own sub-component (a cycle) all THROW 565ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABLE (seeded, in process, nothing written) > into ITSELF, into a NON-component, and into its own sub-component (a cycle) all THROW
+AssertionError: expected [Function] to throw error matching /the subject 'UcpComponent' is not a c…/ but got 'M1Catalog: no catalogued class \'M1Ca…'
+
+- Expected:
+/the subject 'UcpComponent' is not a component/
+
++ Received:
+"M1Catalog: no catalogued class 'M1Catalog'"
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:125:48
+    123|     // abstract UcpComponent itself (no instance folder, so not a comp…
+    124|     const abstract = Reflect.construct(UcpComponent, []) as UcpCompone…
+    125|     await expect(abstract.move('Ior', catalog)).rejects.toThrow(/the s…
+       |                                                ^
+    126|     await expect(abstract.move('', catalog)).rejects.toThrow(/the subj…
+    127|     const packaged = catalog.classNamed('Ior'); // the seed: Ior is pa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 skipped (4)
+   Start at  23:18:23
+   Duration  4.27s (transform 69%, setup 16%, tests 15%)
+

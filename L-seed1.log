@@ -1,0 +1,42 @@
+(node:600927) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:600939) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:601018) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M3/M3Class.test.ts (13 tests | 1 failed | 12 skipped) 26ms
+   ❯ M3Class (13)
+     × M3 MUST NOT depend on M2 (Tron): no file in src/MOF/M3 imports from M2 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > M3 MUST NOT depend on M2 (Tron): no file in src/MOF/M3 imports from M2
+AssertionError: M3Element: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "import type { M2AbstractClass } from '../../../../../MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.js';",
++ ]
+
+ ❯ test/MOF/M3/M3Class.test.ts:123:84
+    121|     expect(m3).toContain('M3Element');
+    122|     for (const f of m3) {
+    123|       expect(new Imports().init(new Source().init().of(f)).referencing…
+       |                                                                                    ^
+    124|     }
+    125|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  17:25:13
+   Duration  1.11s (transform 75%, setup 20%, tests 3%, import 1%)
+

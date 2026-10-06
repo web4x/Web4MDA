@@ -1,0 +1,6 @@
+(node:3563120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3563131) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/model/ObjectKeyDefinition.ts
+/root/oopExpert-wt/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/model/ObjectKeyModelDefinition.ts

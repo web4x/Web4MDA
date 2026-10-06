@@ -1,0 +1,49 @@
+(node:601040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:601059) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:601138) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M3/M3Class.test.ts (13 tests | 1 failed | 12 skipped) 181ms
+   ❯ M3Class (13)
+     × spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919) 179ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)
+AssertionError: M3/M3Element: expected 'import { Model } from \'Model\';\nimp…' to be 'import { Model } from \'Model\';\nimp…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,10 +1,9 @@
+  import { Model } from 'Model';
+  import { UcpComponent } from 'UcpComponent';
+  export abstract class M3Element<M extends Model = Model> extends UcpComponent<M> {
+    constructor() {
+-     void 0;
+      super();
+    }
+    static override get typeParameters(): string[] {
+      return ['M'];
+    }
+
+ ❯ test/MOF/M3/M3Class.test.ts:233:99
+    231|         expect(entry, `${level}/${name} has no MOF.${level} catalog en…
+    232|         if (entry === undefined) continue;
+    233|         expect(new Reproduced().init(ts.create(entry).toSource()).toSt…
+       |                                                                                                   ^
+    234|         reproduced++;
+    235|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  17:25:15
+   Duration  1.23s (transform 65%, tests 18%, setup 16%, import 1%)
+

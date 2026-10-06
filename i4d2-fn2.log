@@ -1,0 +1,42 @@
+(node:3342753) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3342765) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3342855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (6 tests | 1 failed) 491ms
+   ❯ I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) (6)
+     × is failable: a Package unit whose namespace names a Package rule 6 does NOT select is RED (seed: Ior made a Package, NameUuid put in it) 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: a Package unit whose namespace names a Package rule 6 does NOT select is RED (seed: Ior made a Package, NameUuid put in it)
+AssertionError: expected [] to deeply equal [ 'NameUuid' ]
+
+- Expected
++ Received
+
+- [
+-   "NameUuid",
+- ]
++ []
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:114:60
+    112|     const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.Ior'…
+    113|     expect(new FolderLaw().init(seeded).folderMismatches).toEqual([]);…
+    114|     expect(new FolderLaw().init(seeded).packageMismatches).toEqual(['N…
+       |                                                            ^
+    115|   });
+    116| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  19:41:38
+   Duration  2.36s (transform 58%, tests 23%, setup 18%)
+

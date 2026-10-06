@@ -1,0 +1,262 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:761387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761425) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761475) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:761581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761590) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761613) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761606) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761621) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761643) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761637) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761650) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761633) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761669) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761662) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+6:02:33 PM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts (14 tests | 2 failed) 81ms
+   ❯ ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) (6)
+     × ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 27ms
+     × ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated) 6ms
+(node:761739) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:761833) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762237) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762597) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762597) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:763118) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763154) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:762597) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (9 tests | 2 failed) 5123ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (9)
+     × E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND 65ms
+     × is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction 28ms
+(node:763209) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:763872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764063) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764073) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764130) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764186) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764192) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764217) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764230) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764231) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764251) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764281) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764295) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:764394) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND
+Error: Cannot find module '/Components/com/ceruleanCircle/Web4MDA/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/M3Element.js' imported from /root/oopExpert-wt/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts
+ ❯ RuntimeLineage.init Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:134:20
+    132|     for (const m of expected.all) {
+    133|       const file = this.fileOf(m.name);
+    134|       const mod = (await import(`../../${file.replace(/\.ts$/, '.js')}…
+       |                    ^
+    135|       this.ctors.set(m.name, mod[m.name]);
+    136|     }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:380:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction
+Error: Cannot find module '/Components/com/ceruleanCircle/Web4MDA/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/M3Element.js' imported from /root/oopExpert-wt/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts
+ ❯ RuntimeLineage.init Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:134:20
+    132|     for (const m of expected.all) {
+    133|       const file = this.fileOf(m.name);
+    134|       const mod = (await import(`../../${file.replace(/\.ts$/, '.js')}…
+       |                    ^
+    135|       this.ctors.set(m.name, mod[m.name]);
+    136|     }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:390:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+AssertionError: expected [ …(39) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[Catalogued classes generated into TypeSc] cited path missing: test/MOF/M1/M1Catalog.test.ts",
++   "[Catalogued classes generated into TypeSc] cited path missing: test/MOF/M2/M2TypescriptClass.test.ts",
++   "[Catalogued classes generated into TypeSc] cited path missing: test/MOF/M2/M2ES2020Class.test.ts",
++   "[Catalogued classes generated into TypeSc] cited path missing: test/MOF/M2/M2ThinglishClass.test.ts",
++   "[Catalogued classes generated into TypeSc] cited path missing: test/MOF/M2/M2PlantUmlClass.test.ts",
++   "[Catalogued classes generated into TypeSc] cited path missing: test/MOF/M2/M2MermaidClass.test.ts",
++   "[Catalogued classes generated into TypeSc] cited path missing: test/PlantUmlServer.test.ts",
++   "[Catalogued classes generated into TypeSc] class M1Catalog is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class M2TypescriptClass is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class M2ES2020Class is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class M2ThinglishClass is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class M2ThinglishTypescriptClass is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class M2PlantUmlClass is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class M2MermaidClass is imported by no cited test",
++   "[Catalogued classes generated into TypeSc] class PlantUmlServer is imported by no cited test",
++   "[OOSH as a generation target] cited path missing: test/MOF/M2/M2OoshClass.test.ts",
++   "[OOSH as a generation target] cited path missing: test/MOF/M2/M2OoshGate.test.ts",
++   "[OOSH as a generation target] class M2OoshClass is imported by no cited test",
++   "[OoshUnit — the §4a READER: a `.env` scen] cited path missing: test/OoshUnit.test.ts",
++   "[OoshUnit — the §4a READER: a `.env` scen] class OoshUnit is imported by no cited test",
++   "[Class graphs and the M0 sample folder] cited path missing: test/MOF/M1/M1Graph.test.ts",
++   "[Class graphs and the M0 sample folder] cited path missing: test/MOF/M1/M1GraphFocus.test.ts",
++   "[Class graphs and the M0 sample folder] cited path missing: test/MOF/M1/M1Sample.test.ts",
++   "[Class graphs and the M0 sample folder] class M1Graph is imported by no cited test",
++   "[Class graphs and the M0 sample folder] class M1Sample is imported by no cited test",
++   "[EAMD.ucp layout — generation writes gen/] cited path missing: test/MOF/M1/M1Layout.test.ts",
++   "[EAMD.ucp layout — generation writes gen/] cited path missing: test/Version.test.ts",
++   "[EAMD.ucp layout — generation writes gen/] cited path missing: test/Namespace.test.ts",
++   "[EAMD.ucp layout — generation writes gen/] class M1Layout is imported by no cited test",
++   "[EAMD.ucp layout — generation writes gen/] class Namespace is imported by no cited test",
++   "[EAMD.ucp layout — generation writes gen/] class Version is imported by no cited test",
++   "[One entry point with a stage-0 bootstrap] cited path missing: test/Web4MDA.test.ts",
++   "[One entry point with a stage-0 bootstrap] cited path missing: test/BootstrapSeed.test.ts",
++   "[One entry point with a stage-0 bootstrap] cited path missing: test/NpmPackage.test.ts",
++   "[One entry point with a stage-0 bootstrap] cited path missing: test/Type.test.ts",
++   "[One entry point with a stage-0 bootstrap] class Web4MDA is imported by no cited test",
++   "[One entry point with a stage-0 bootstrap] class NpmPackage is imported by no cited test",
++   "[One entry point with a stage-0 bootstrap] class UcpComponent is imported by no cited test",
++   "[One entry point with a stage-0 bootstrap] class Mof is imported by no cited test",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts:211:26
+    209|     const r = new StatusTable().init().check();
+    210|     console.log(`ARM4 status table: CHECKED ${r.checked} / SKIPPED ${r…
+    211|     expect(r.violations).toEqual([]);
+       |                          ^
+    212|     expect(r.checked, 'never vacuous').toBeGreaterThan(0);
+    213|     expect(r.checked + r.skipped.length).toBe(r.total);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated)
+AssertionError: expected [ …(2) ] to include '[x] test test/MOF/M1/M1Graph.test.ts …'
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts:237:26
+    235|     const r = new StatusTable().init().check(table('| x | **built and …
+    236|     expect(r.violations).toContain('[x] class OoshUnit is imported by …
+    237|     expect(r.violations).toContain('[x] test test/MOF/M1/M1Graph.test.…
+       |                          ^
+    238|   });
+    239| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 54 passed (56)
+      Tests  4 failed | 444 passed | 2 skipped (450)
+   Start at  18:02:31
+   Duration  61.36s (tests 81%, transform 10%, setup 7%, import 1%)
+

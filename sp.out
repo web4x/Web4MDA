@@ -1,0 +1,3 @@
+(node:1527043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+imp [33m1110[39m load [33m105[39m render [33m32[39m

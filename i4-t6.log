@@ -1,0 +1,62 @@
+(node:520694) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:520711) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:520790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:520791) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Type.test.ts (9 tests | 1 failed) 3794ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 891ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site
+AssertionError: each of the 19 seeds is a site, named by its METHOD: expected [] to deeply equal [ 'bootalias', 'bootapply', …(17) ]
+
+- Expected
++ Received
+
+- [
+-   "bootalias",
+-   "bootapply",
+-   "bootbind",
+-   "bootcall",
+-   "bootcallCall",
+-   "bootcallback",
+-   "bootcomma",
+-   "bootconstKey",
+-   "bootdestructure",
+-   "bootelement",
+-   "bootforEach",
+-   "bootholder",
+-   "bootnamespaceImport",
+-   "bootoptional",
+-   "bootparen",
+-   "bootreflectApply",
+-   "bootregexBefore",
+-   "bootrenamedImport",
+-   "boottemplateKey",
+- ]
++ []
+
+ ❯ test/Type.test.ts:410:77
+    408|       const sites = rule.callSites([...new Sources().init('Components'…
+    409|       const seeded = sites.filter((site) => site.file.startsWith(scrat…
+    410|       expect(seeded, 'each of the 19 seeds is a site, named by its MET…
+       |                                                                             ^
+    411|       expect(sites.filter((site) => site.file === new Source().init().…
+    412|       expect(sites.some((site) => site.file === control), 'the control…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 21 passed (22)
+   Start at  16:59:42
+   Duration  4.90s (tests 71%, transform 22%, setup 6%, import 1%)
+

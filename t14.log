@@ -1,0 +1,40 @@
+(node:2299282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2299294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2299373) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/NpmPackage.test.ts (9 tests | 1 failed) 30ms
+   ❯ NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) (9)
+     × has the radical-OOP shape; its dependencies are UNITS with uuids, not strings 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > has the radical-OOP shape; its dependencies are UNITS with uuids, not strings
+AssertionError: esbuild: expected '~0.28.2' to match /^\^\d/
+
+- Expected:
+/^\^\d/
+
++ Received:
+"~0.28.2"
+
+ ❯ test/NpmPackage.test.ts:56:31
+     54|       expect(d, d.name).toBeInstanceOf(NpmDependency);
+     55|       expect(d.uuid, d.name).toMatch(/^[0-9a-f-]{36}$/);
+     56|       expect(d.range, d.name).toMatch(/^\^\d/);
+       |                               ^
+     57|       expect(d.isDev, d.name).toBe(true);
+     58|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  17:27:41
+   Duration  882ms (transform 78%, setup 16%, tests 4%, import 1%, worker 1%)
+

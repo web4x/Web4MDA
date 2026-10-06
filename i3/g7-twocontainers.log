@@ -1,0 +1,2 @@
+G7 twocontainers @ eba88d4: rc=1 named-guard-hits=2 diff-entries=0 Ior/UnknownTaggedComponent=absent
+GREEN: threw by its named guard, tree byte-identical, nothing moved

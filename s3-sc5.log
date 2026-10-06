@@ -1,0 +1,44 @@
+(node:3153343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3153441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-s2
+
+(node:3153520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/test/ThinglishParser.test.ts (3 tests | 1 failed) 65ms
+   ❯ ThinglishParser — STUBS of spec 13 S2 (parse, toPIM, compile) (3)
+     × EVERY stub in the catalog (derived: a body carrying the spec-iteration comment LINE) fails through SpecIteration with ITS OWN Class.member — EXECUTED, every derived stub (oopTester SC5 close) — the error has ONE owner 56ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/test/ThinglishParser.test.ts > ThinglishParser — STUBS of spec 13 S2 (parse, toPIM, compile) > EVERY stub in the catalog (derived: a body carrying the spec-iteration comment LINE) fails through SpecIteration with ITS OWN Class.member — EXECUTED, every derived stub (oopTester SC5 close) — the error has ONE owner
+AssertionError: Ior.parse: expected [ '', '' ] to deeply equal [ 'SpecIteration', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "SpecIteration",
+-   "Ior.parse: implemented in the following spec iteration (spec/scenario.md)",
++   "",
++   "",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/test/ThinglishParser.test.ts:87:49
+     85|       const instance = new exported[s.owner]!().init() as Record<strin…
+     86|       const caught = await new Caught().init(() => instance[s.method.n…
+     87|       expect([caught.name, caught.message], id).toEqual(['SpecIteratio…
+       |                                                 ^
+     88|     }
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  16:11:31
+   Duration  1.71s (transform 71%, setup 23%, tests 4%, import 1%)
+

@@ -1,0 +1,100 @@
+    return new ClassModel().init({
+      uuid: '80bf6119-f313-413c-af01-aeab48cb7767',
+      name: 'Version',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: '1541c8db-9822-46fd-a0fe-921522fa6287',
+          name: 'Namespace',
+          declaredBy: 'Namespace',
+        }),
+        new ImportModel().init({
+          uuid: '7d7cb5f5-0f8f-455a-b515-916763ebd334',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: '8fa89cde-3cd1-47c8-969d-5332a0a51e79',
+          name: 'latest',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '18e1c635-e11e-4792-886d-a514b5bc9abe',
+              name: 'component',
+              type: "UcpComponent",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "Version",
+          body: [
+            "return Version.named('latest', component);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '54b2bd8c-a359-41c3-a21d-1af7aded2e34',
+          name: 'named',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'd063bfc6-ac40-4199-812e-832376daa30b',
+              name: 'tag',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '2e6e3f5b-a624-4cbb-aab6-5b6543b94923',
+              name: 'component',
+              type: 'UcpComponent',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Version',
+          body: [
+            'return Version.child(component, tag, Version) as Version;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '4677ba36-3052-4424-8c4e-0a1dc08a5475',
+          name: 'start',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'ca5f0b97-5d0e-47a2-a0aa-261f5983b98b',
+              name: 'argv',
+              type: "readonly string[]",
+              defaultValue: "globalThis.process?.argv ?? []",
+            }),
+            new ParameterModel().init({
+              uuid: 'e0287d2f-72cd-4d88-b7d5-81a25ef122cd',
+              name: 'entry',
+              type: "string",
+              defaultValue: "import.meta.url",
+            }),
+          ],
+          returnType: "boolean",
+          body: [
+            "return super.start(argv, entry);",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isOverride: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'e12937d5-dfc9-4d44-88d5-fa830fc2e750',
+          name: 'extends Namespace',
+          kind: 'generalization',
+          source: '',
+          target: 'Namespace',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });

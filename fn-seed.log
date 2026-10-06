@@ -1,0 +1,42 @@
+(node:3457721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3457733) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3457816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (6 tests | 1 failed | 5 skipped) 93ms
+   ❯ I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) (6)
+     × EVERY M3 class is its OWN UcpComponent (Tron 2026-10-05: "m3xxx … should be themselves UcpComponents") — M3Element at MOF/M3/M3Element/latest, namespace unchanged; NameUuid stays Web4MDA at the root 91ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > EVERY M3 class is its OWN UcpComponent (Tron 2026-10-05: "m3xxx … should be themselves UcpComponents") — M3Element at MOF/M3/M3Element/latest, namespace unchanged; NameUuid stays Web4MDA at the root
+AssertionError: every M3 class owns itself: expected [ 'M3Element' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "M3Element",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:93:109
+     91|     const m3 = catalog.classes().filter((c) => c.level === 'M3'); // d…
+     92|     expect(m3.map((c) => c.name)).toContain('M3Element'); // the abstr…
+     93|     expect(m3.filter((c) => layout.ownerOf(c) !== c.name).map((c) => c…
+       |                                                                                                             ^
+     94|     const ns = (n: string): string => catalog.classes().find((c) => c.…
+     95|     expect([ns('M3Element'), ns('NameUuid')]).toEqual(['Web4MDA.MOF.M3…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  20:55:16
+   Duration  1.97s (transform 70%, setup 24%, tests 5%)
+

@@ -1,0 +1,95 @@
+(node:2702937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2702949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2703035) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts (4 tests | 2 failed) 4970ms
+   ❯ plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate (2)
+     × move(X -> Ior) changes ONE file — X's Definition — and only lines INSIDE its JSON literal 1764ms
+     × the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip) 2593ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate > move(X -> Ior) changes ONE file — X's Definition — and only lines INSIDE its JSON literal
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   " M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts",
++   "M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/model/RepositoryIdDefinition.ts",
++   "?? node_modules",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:72:69
+     70|   it('move(X -> Ior) changes ONE file — X\'s Definition — and only lin…
+     71|     scratch.move('Ior');
+     72|     expect(scratch.git('status', '--porcelain').trim().split('\n')).to…
+       |                                                                     ^
+     73|     const text = readFileSync(`${scratch.dir}/${DEFINITION}`, 'utf8').…
+     74|     const open = text.findIndex((l) => l === '    return new ClassMode…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts > plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of the model JSON, realised by generate > the next generate REALISES the move; move(X -> back) + generate returns the tree BYTE-IDENTICAL (round trip)
+Error: Command failed: npm start
+(node:2703176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2703189) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2703200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2703235) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2703281) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2703293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/tmp/web4mda-move-WN5t10/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:219
+    if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);
+                                                    ^
+
+Error: M2ThingClass: RepositoryId has a relationship the grammar cannot express: packagedIn 'packagedIn Ior'
+    at M2ThingClass.classLevel [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:219:53[90m)[39m
+    at M2ThingClass.levelTargets [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:169:26[90m)[39m
+    at M2ThingClass.headerOf [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:160:28[90m)[39m
+    at M2ThingClass.unitOf [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:80:25[90m)[39m
+    at M2ThingClass.sourceOf [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:68:17[90m)[39m
+    at M1Class.toSource [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts:39:63[90m)[39m
+    at M1Catalog.preflight [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts:230:58[90m)[39m
+    at M1Catalog.generate [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts:83:12[90m)[39m
+
+Node.js v22.23.1
+/tmp/web4mda-move-WN5t10/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:82
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+                              ^
+
+Error: Web4MDA.generate: EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts exited 1
+    at Web4MDA.generate [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:82:31[90m)[39m
+    at async Web4MDA.main [90m(/tmp/web4mda-move-WN5t10/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts:149:21[90m)[39m
+
+Node.js v22.23.1
+
+ ❯ Function.execFileSync EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts:39:12
+     37|   static execFileSync(file: string, args: readonly string[], options?:…
+     38|   static execFileSync(file: string, args: readonly string[], options: …
+     39|     return execFileSync(file, args, {
+       |            ^
+     40|       ...options,
+     41|       env: Child.env(options.env),
+ ❯ Scratch.generate EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:53:11
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponentMove.test.ts:87:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  13:26:20
+   Duration  6.68s (tests 77%, transform 17%, setup 5%)
+

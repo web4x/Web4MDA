@@ -1,0 +1,5 @@
+(node:14862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14873) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+GenAtomicityProbe @ f785c57: GREEN | npm start exit=0 | gen files=535 untouched=0 atomic=535 IN-PLACE=0 drifted=0 added=0 | poll reads=529459 mismatched=0

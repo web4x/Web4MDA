@@ -1,0 +1,37 @@
+(node:676595) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:676607) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:676686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+5:42:44 PM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/test/MOF/MofLayoutAC5.test.ts
+ ❯ test/MOF/MofLayoutAC5.test.ts (9 tests | 1 failed | 8 skipped) 337ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (9)
+     × is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED) 335ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)
+AssertionError: module top-level read: expected 0 to be greater than 0
+ ❯ test/MOF/MofLayoutAC5.test.ts:436:54
+    434|     expect(r.seeded).toHaveLength(labels.length + 1);
+    435|     labels.forEach((label, i) => {
+    436|       expect(r.seeded[i]?.sourceReads.length, label).toBeGreaterThan(0…
+       |                                                      ^
+    437|       expect(r.seeded[i]?.error, label).toMatch(/^source read during p…
+    438|     });
+ ❯ test/MOF/MofLayoutAC5.test.ts:435:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  17:42:43
+   Duration  1.38s (transform 55%, tests 29%, setup 14%, import 1%)
+

@@ -1,0 +1,168 @@
+import { Child } from './Child.js';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { pathToFileURL } from 'node:url';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
+import { Generated } from './Generated.js';
+
+/**
+ * The trap every pipeline step runs under (spec 12 AC6: "nothing reads gen/ for what the components hold"). Judged at
+ * RUNTIME by the code path, never by a string match: every fs READ (content or listing) whose RESOLVED path is under
+ * `<cwd>/gen` is recorded, whatever its spelling (URL, file:, ./, ../); every MODULE LOAD of a gen/ file is recorded by a
+ * module.register load hook. Writes pass. Metadata probes (stat/access/exists/realpath) read no content: counted, not
+ * reported, and DISCLOSED as a count. The report is written at beforeExit, after the hook is drained.
+ */
+const TRAP = `
+import fs from 'node:fs';
+import nodePath from 'node:path';
+import { register, syncBuiltinESMExports } from 'node:module';
+import { MessageChannel } from 'node:worker_threads';
+const gen = nodePath.resolve(process.cwd(), 'gen');
+const pathOf = (p) => (p instanceof URL ? decodeURIComponent(p.pathname) : String(p).startsWith('file:') ? decodeURIComponent(new URL(String(p)).pathname) : String(p));
+const under = (p) => { if (p === undefined || p === null || typeof p === 'number') return false; const abs = nodePath.resolve(pathOf(p)); return abs === gen || abs.startsWith(gen + '/'); };
+const reads = [];
+let probes = 0;
+const isReadOpen = (flags) => flags === undefined || (typeof flags === 'string' ? flags.startsWith('r') && !flags.includes('+') : (flags & 3) === 0);
+const wrap = (owner, name, kind, label) => {
+  const orig = owner[name];
+  if (typeof orig !== 'function') return;
+  owner[name] = function (...a) {
+    if (under(a[0])) {
+      if (kind === 'read' || (kind === 'open' && isReadOpen(a[1]))) reads.push(label + name + ' ' + nodePath.relative(process.cwd(), nodePath.resolve(pathOf(a[0]))));
+      else if (kind === 'probe') probes++;
+    }
+    return orig.apply(this, a);
+  };
+};
+for (const n of ['readFileSync', 'readFile', 'readdirSync', 'readdir', 'createReadStream', 'opendirSync', 'opendir']) wrap(fs, n, 'read', 'fs.');
+for (const n of ['statSync', 'stat', 'lstatSync', 'lstat', 'existsSync', 'exists', 'accessSync', 'access', 'realpathSync', 'realpath']) wrap(fs, n, 'probe', 'fs.');
+for (const n of ['open', 'openSync']) wrap(fs, n, 'open', 'fs.');
+for (const n of ['readFile', 'readdir', 'opendir']) wrap(fs.promises, n, 'read', 'fs.promises.');
+for (const n of ['stat', 'lstat', 'access', 'realpath']) wrap(fs.promises, n, 'probe', 'fs.promises.');
+wrap(fs.promises, 'open', 'open', 'fs.promises.');
+syncBuiltinESMExports();
+const HOOK = "let port; export async function initialize(d) { port = d.port; port.on('message', () => port.postMessage({ flushed: true })); } export async function load(url, context, next) { port.postMessage({ url }); return next(url, context); }";
+const { port1, port2 } = new MessageChannel();
+const loads = [];
+let flushed = () => {};
+port1.on('message', (m) => { if (m.flushed) flushed(); else if (String(m.url).startsWith('file:') && under(m.url)) loads.push(nodePath.relative(process.cwd(), pathOf(m.url))); });
+port1.unref();
+register('data:text/javascript,' + encodeURIComponent(HOOK), { data: { port: port2 }, transferList: [port2] });
+let reported = false;
+process.on('beforeExit', async () => {
+  if (reported) return;
+  reported = true;
+  port1.ref();
+  await new Promise((resolve) => { flushed = resolve; port1.postMessage('flush'); });
+  port1.close();
+  fs.writeFileSync(process.env.GEN_READS_REPORT, JSON.stringify({ reads, loads, probes }));
+});
+`;
+
+/** Every file below a directory (the scratch's produced gen/ — the test's own tree, not the repo's). */
+class Walk {
+  constructor() {}
+  files(root: string): string[] {
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${root}/${e.name}`) : [`${root}/${e.name}`]));
+  }
+}
+
+/** One trapped run of a module (a pipeline step or a seed) in a scratch tree: its exit status and what it read of gen/. */
+class TrappedRun {
+  private root = '';
+  private trap = '';
+  constructor() {}
+  init(root: string, trap: string): this {
+    this.root = root;
+    this.trap = trap;
+    return this;
+  }
+  run(file: string): { status: number | null; reads: string[]; loads: string[]; probes: number; stderr: string } {
+    const report = `${this.root}/.gen-reads-${Date.now()}-${Math.random().toString(36).slice(2)}.json`;
+    const r = Child.spawnSync(
+      process.execPath,
+      ['--import', pathToFileURL(`${this.root}/node_modules/tsx/dist/loader.mjs`).href, '--import', pathToFileURL(this.trap).href, file],
+      { cwd: this.root, encoding: 'utf8', env: { ...process.env, GEN_READS_REPORT: report } },
+    );
+    let found = { reads: ['NO REPORT — the trap did not run to beforeExit'], loads: [] as string[], probes: 0 };
+    try {
+      found = JSON.parse(readFileSync(report, 'utf8')) as typeof found;
+    } catch {
+      // keep the NO REPORT marker: a harness that did not run can never pass
+    }
+    return { status: r.status, ...found, stderr: r.stderr.split('\n').slice(0, 3).join(' | ') };
+  }
+}
+
+describe('spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it', () => {
+  // a scratch WITHOUT gen/: the steps must build everything from the components alone
+  const root = mkdtempSync(`${tmpdir()}/web4mda-ac6-`);
+  const trap = `${root}/.trap.mjs`;
+  const steps = new Web4MDA().init().steps; // DERIVED: exactly what `npm start` runs
+  const results: Array<{ step: string; status: number | null; reads: string[]; loads: string[]; probes: number; stderr: string }> = [];
+  beforeAll(() => {
+    for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${root}/${f}`);
+    for (const d of ['Components', 'scripts']) cpSync(d, `${root}/${d}`, { recursive: true });
+    symlinkSync(`${process.cwd()}/node_modules`, `${root}/node_modules`);
+    writeFileSync(trap, TRAP);
+    const run = new TrappedRun().init(root, trap);
+    for (const step of steps) results.push({ step, ...run.run(step) });
+  }, 600000);
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+  it('G-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed)', () => {
+    expect(steps.length).toBeGreaterThan(0);
+    for (const r of results) {
+      expect(r.status, `${r.step} exited 0 (${r.stderr})`).toBe(0);
+      expect(r.reads, `${r.step}: fs reads under gen/`).toEqual([]);
+      expect(r.loads, `${r.step}: module loads under gen/`).toEqual([]);
+    }
+    const produced = new Walk().files(`${root}/gen`);
+    expect(produced.length, 'the steps really produced gen/ from the components alone (non-vacuous)').toBeGreaterThan(400);
+    expect(produced.filter((f) => f.includes('/src/ts/')), 'no TypeScript mirror: the components hold it (rule 6)').toEqual([]);
+    console.log(`AC6 G-A disclosure: metadata probes under gen/ per step (not content reads): ${results.map((r) => `${r.step.split('/').pop()}=${r.probes}`).join(', ')}`);
+  });
+
+  it('G-A is failable: a seeded READ of gen/ (every read shape) and a seeded IMPORT from gen/ are REPORTED; a write and a metadata probe are not; the control is clean (seed -> RED)', () => {
+    const gen = new Generated().init('gen');
+    const js = gen.classFile('M3Element', 'js', 'M3Element.js'); // a generated file that exists after the steps
+    const seeds: Record<string, string> = {
+      readFileSync: `import fs from 'node:fs'; fs.readFileSync(${JSON.stringify(js)}, 'utf8');`,
+      'readFileSync ../ spelling': `import fs from 'node:fs'; fs.readFileSync('./scripts/../' + ${JSON.stringify(js)}, 'utf8');`,
+      'fs.promises.readdir': `const p = await import('node:fs/promises'); await p.readdir('gen/EAMD.ucp');`,
+      openSync: `import fs from 'node:fs'; fs.closeSync(fs.openSync(${JSON.stringify(js)}, 'r'));`,
+      'import()': `await import(new URL(${JSON.stringify(js)}, 'file://' + process.cwd() + '/').href);`,
+      'write (passes)': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-write-seed.txt', 'x');`,
+      'probe (passes)': `import fs from 'node:fs'; fs.existsSync('gen/EAMD.ucp');`,
+      control: 'void (6 * 7);',
+    };
+    const run = new TrappedRun().init(root, trap);
+    const out: Record<string, { status: number | null; reads: string[]; loads: string[]; probes: number }> = {};
+    for (const [label, code] of Object.entries(seeds)) {
+      const file = `${root}/.seed-${label.replace(/\W+/g, '-')}.mjs`;
+      writeFileSync(file, code);
+      out[label] = run.run(file);
+    }
+    expect(out['readFileSync']?.reads).toEqual([`fs.readFileSync ${js}`]);
+    expect(out['readFileSync ../ spelling']?.reads).toEqual([`fs.readFileSync ${js}`]);
+    expect(out['fs.promises.readdir']?.reads).toEqual(['fs.promises.readdir gen/EAMD.ucp']);
+    expect(out['openSync']?.reads).toEqual([`fs.openSync ${js}`]);
+    expect(out['import()']?.loads).toContain(js);
+    for (const label of ['write (passes)', 'probe (passes)', 'control']) {
+      expect(out[label]?.status, label).toBe(0);
+      expect([out[label]?.reads, out[label]?.loads], label).toEqual([[], []]);
+    }
+    expect(out['probe (passes)']?.probes, 'a probe is counted, not reported').toBeGreaterThan(0);
+  });
+
+  it('static: the Generated helper has NO default root — every reader of generated output names the tree it reads (seed -> RED)', () => {
+    expect(Generated.prototype.init.length, 'init(root) with no default: arity 1').toBe(1);
+    class Defaulted {
+      init(_root = 'gen'): this {
+        return this;
+      }
+    }
+    expect(Defaulted.prototype.init.length, 'the seed: a default root drops the arity to 0').toBe(0);
+  });
+});

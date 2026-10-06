@@ -1,0 +1,1027 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:474646) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474658) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474669) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:474779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474818) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474786) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474819) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474798) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474846) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474853) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474851) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474827) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:474834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+4:54:02 PM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/test/MOF/MofLayoutAC5.test.ts
+ ❯ test/MOF/M3/M3Class.test.ts (13 tests | 4 failed) 626ms
+   ❯ M3Class (13)
+     × spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate 11ms
+     × AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class 81ms
+     × AC1 secondary — the file scan also catches the four spellings (generic, async, arrow property, generic call) 4ms
+     × spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC import of a node builtin (node:x OR bare, from module.builtinModules); node capability is a dynamic import 1ms
+(node:475272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1GraphNoSourceRead.test.ts (4 tests | 3 failed) 1452ms
+   ❯ AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering (4)
+     × is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED) 409ms
+     × invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical 367ms
+     × differential: a MODEL change moves the render — the invariance probe is live, not blind 269ms
+(node:475658) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:475649) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/UnitReferencesInc2.test.ts (13 tests | 1 failed) 1916ms
+   ❯ T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) (3)
+     × no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call 10ms
+(node:475817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:475893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:475959) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/root/oopExpert-wt/src/FileServer.ts' imported from /root/oopExpert-wt/.web4mda-ac3-src-6cc09c80-a466-4187-b580-8b19f131cb1c/serve.mts
+[90m    at finalizeResolution (node:internal/modules/esm/resolve:275:11)[39m
+[90m    at moduleResolve (node:internal/modules/esm/resolve:861:10)[39m
+[90m    at defaultResolve (node:internal/modules/esm/resolve:985:11)[39m
+[90m    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)[39m
+[90m    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)[39m
+[90m    at nextStep (node:internal/modules/customization_hooks:189:26)[39m
+    at resolveBaseSync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:13445)
+    at resolve (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:15991) {
+  code: [32m'ERR_MODULE_NOT_FOUND'[39m,
+  url: [32m'file:///root/oopExpert-wt/src/FileServer.ts'[39m
+}
+
+Node.js v22.23.1
+(node:476196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476161) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:475658) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:476275) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Type.test.ts (9 tests | 3 failed) 3454ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named 61ms
+     × AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 186ms
+     × NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof) 5ms
+ ❯ test/ComponentModelInc3.test.ts (26 tests | 13 skipped) 1453ms
+(node:476401) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476533) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Boilerplate.test.ts (6 tests | 1 failed) 1799ms
+   ❯ spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) (6)
+     × AC8 — the call site is user-centric (R1): the sample and every src site pass a JSON, never a constructed model; seed the two-step call → RED 20ms
+(node:476579) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476902) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/SrcTypecheck.test.ts (3 tests | 1 failed) 5491ms
+   ❯ src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) (3)
+     × the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous) 563ms
+(node:476972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476973) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476997) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477010) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/UcpComponent.test.ts (17 tests | 1 failed) 1380ms
+   ❯ ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views (6)
+     × ONE attach path: the folder tree is written only inside UcpComponent.add (derived scan over every src file) 7ms
+ ❯ test/NodeJSFile.test.ts (8 tests | 1 failed) 205ms
+   ❯ spec/component-model.md AC2 (inc 2) — every file I/O routes through the file units: node:fs ONLY in NodeJSFile/NodeJSFolder (2)
+     × a derived scan of every src file finds node:fs imported ONLY by NodeJSFile and NodeJSFolder 11ms
+ ❯ test/ModelStyle.test.ts (9 tests | 1 failed) 198ms
+   ❯ spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central (6)
+     × AC6 — the generator reproduces the prettified style: the TS rendering of a catalog entry equals src (init literals survive the round trip) 68ms
+(node:477102) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Catalog.test.ts (17 tests | 3 failed) 6259ms
+   ❯ M1Catalog (15)
+     × lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919) 22ms
+     × design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN 18ms
+   ❯ M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan (2)
+     × is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry 7ms
+(node:477095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477115) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477137) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477193) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Graph.test.ts (24 tests | 1 failed) 761ms
+   ❯ AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ (9)
+     × Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model) 26ms
+(node:477212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/ComponentModelInc2.test.ts (5 tests | 1 failed) 121ms
+   ❯ spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) (5)
+     × src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog's modelled node:fs body strings are data, not imports 13ms
+(node:477243) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477233) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477287) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Tree.test.ts (12 tests | 1 failed) 56ms
+   ❯ spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) (12)
+     × CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship 11ms
+(node:477308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477341) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477330) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477355) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ❯ test/Spec.test.ts (14 tests | 4 failed) 69ms
+   ❯ ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) (6)
+     × ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 38ms
+     × ARM4 failable (2): a SPECIFIED-ONLY row whose artifact already exists is RED (built but still marked specified) 3ms
+     × ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified) 1ms
+     × ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated) 2ms
+(node:477366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:477377) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Layout.test.ts (11 tests | 1 failed) 7978ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (11)
+     × AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file) 12ms
+ ❯ test/MOF/MofLayoutAC5.test.ts (9 tests | 3 failed) 8700ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (9)
+     × E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND 11ms
+     × is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction 2ms
+     × is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED) 691ms
+ ❯ test/Pipeline.test.ts (7 tests | 1 failed) 56579ms
+   ❯ ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (7)
+     × the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b) 149ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src
+Error: FileServer child (src) exited early (1)
+ ❯ ChildProcess.<anonymous> test/ComponentModelInc3.test.ts:149:41
+    147|         if (out.includes('\n')) resolve(out.split('\n')[0] ?? '');
+    148|       });
+    149|       child.on('exit', (code) => reject(new Error(`FileServer child ($…
+       |                                         ^
+    150|     });
+    151|     const started = JSON.parse(line) as { port: number; address: { add…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/32]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC8 — the call site is user-centric (R1): the sample and every src site pass a JSON, never a constructed model; seed the two-step call → RED
+AssertionError: expected 0 to be greater than or equal to 57
+ ❯ test/Boilerplate.test.ts:94:26
+     92|     const twoStep = /new \w+\(\)\.init\(\s*new \w+Model\(\)\.init\(/;
+     93|     const files = new SourceFiles().init('src').all; // derived from d…
+     94|     expect(files.length).toBeGreaterThanOrEqual(57);
+       |                          ^
+     95|     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMa…
+     96|     expect("new DefaultFolder().init(\n  new FileModel().init({ name: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/32]⎯
+
+ FAIL  test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog's modelled node:fs body strings are data, not imports
+AssertionError: expected 0 to be greater than 50
+ ❯ test/ComponentModelInc2.test.ts:56:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/32]⎯
+
+ FAIL  test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — the generator reproduces the prettified style: the TS rendering of a catalog entry equals src (init literals survive the round trip)
+AssertionError: Web4MDA: expected 'import { DefaultFile } from \'./Defau…' to be 'import { DefaultFile } from \'../../.…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+- import { DefaultFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+- import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
++ import { DefaultFile } from './DefaultFile.js';
++ import { DefaultFolder } from './DefaultFolder.js';
+  import { NodeShell } from './NodeShell.js';
+- import { NpmPackage } from '../../../../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
++ import { NpmPackage } from './NpmPackage.js';
+  import { UcpComponent } from './UcpComponent.js';
+- import { Web4MDAModel } from '../layer3/Web4MDAModel.js';
++ import { Web4MDAModel } from './Web4MDAModel.js';
+  export class Web4MDA extends UcpComponent<Web4MDAModel> {
+    static running: Promise<boolean> | undefined = undefined;
+    constructor() {
+      super();
+    }
+
+ ❯ test/ModelStyle.test.ts:124:76
+    122|       const c = catalog.classes().find((x) => x.name === name);
+    123|       expect(c, name).toBeDefined();
+    124|       expect(norm(ts.create(c as NonNullable<typeof c>).toSource()), n…
+       |                                                                            ^
+    125|     }
+    126|     expect(new FileModel().init({ name: 'x' })).toBeInstanceOf(ItemMod…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/32]⎯
+
+ FAIL  test/NodeJSFile.test.ts > spec/component-model.md AC2 (inc 2) — every file I/O routes through the file units: node:fs ONLY in NodeJSFile/NodeJSFolder > a derived scan of every src file finds node:fs imported ONLY by NodeJSFile and NodeJSFolder
+AssertionError: expected 0 to be greater than 60
+ ❯ test/NodeJSFile.test.ts:256:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/32]⎯
+
+ FAIL  test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)
+AssertionError: the working gen/ must BE the committed gen/ for the comparison below to mean "committed": expected ' M gen/EAMD.ucp/Components/com/cerule…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.js/EAM/layer2/NpmPackage.class.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Web4MDA.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Web4MDA.class.js
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Web4MDA.class.ts
++  M gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts
++
+
+ ❯ test/Pipeline.test.ts:78:111
+     76|     const committed = execFileSync('git', ['ls-files', 'gen'], { stdio…
+     77|     const clean = execFileSync('git', ['status', '--porcelain', '--', …
+     78|     expect(clean, 'the working gen/ must BE the committed gen/ for the…
+       |                                                                                                               ^
+     79|     const scratch = new Scratch().init();
+     80|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/32]⎯
+
+ FAIL  test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+AssertionError: expected [ …(40) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[Catalogued classes generated into TypeSc] class M1Catalog resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class M2TypescriptClass resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class M2ES2020Class resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class M2ThinglishClass resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class M2ThinglishTypescriptClass resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class M2PlantUmlClass resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class M2MermaidClass resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] class PlantUmlServer resolves to 0 src files",
++   "[Catalogued classes generated into TypeSc] test test/MOF/M1/M1Catalog.test.ts imports no cited class",
++   "[Catalogued classes generated into TypeSc] test test/MOF/M2/M2TypescriptClass.test.ts imports no cited class",
++   "[Catalogued classes generated into TypeSc] test test/MOF/M2/M2ES2020Class.test.ts imports no cited class",
++   "[Catalogued classes generated into TypeSc] test test/MOF/M2/M2ThinglishClass.test.ts imports no cited class",
++   "[Catalogued classes generated into TypeSc] test test/MOF/M2/M2PlantUmlClass.test.ts imports no cited class",
++   "[Catalogued classes generated into TypeSc] test test/MOF/M2/M2MermaidClass.test.ts imports no cited class",
++   "[Catalogued classes generated into TypeSc] test test/PlantUmlServer.test.ts imports no cited class",
++   "[OOSH as a generation target] class M2OoshClass resolves to 0 src files",
++   "[OOSH as a generation target] test test/MOF/M2/M2OoshClass.test.ts imports no cited class",
++   "[OOSH as a generation target] test test/MOF/M2/M2OoshGate.test.ts imports no cited class",
++   "[OoshUnit — the §4a READER: a `.env` scen] cited path missing: src/OoshUnit.ts",
++   "[OoshUnit — the §4a READER: a `.env` scen] class OoshUnit resolves to 0 src files",
++   "[OoshUnit — the §4a READER: a `.env` scen] test test/OoshUnit.test.ts imports no cited class",
++   "[Class graphs and the M0 sample folder] class M1Graph resolves to 0 src files",
++   "[Class graphs and the M0 sample folder] class M1Sample resolves to 0 src files",
++   "[Class graphs and the M0 sample folder] test test/MOF/M1/M1Graph.test.ts imports no cited class",
++   "[Class graphs and the M0 sample folder] test test/MOF/M1/M1GraphFocus.test.ts imports no cited class",
++   "[Class graphs and the M0 sample folder] test test/MOF/M1/M1Sample.test.ts imports no cited class",
++   "[EAMD.ucp layout — generation writes gen/] class M1Layout resolves to 0 src files",
++   "[EAMD.ucp layout — generation writes gen/] class Namespace resolves to 0 src files",
++   "[EAMD.ucp layout — generation writes gen/] class Version resolves to 0 src files",
++   "[EAMD.ucp layout — generation writes gen/] test test/MOF/M1/M1Layout.test.ts imports no cited class",
++   "[EAMD.ucp layout — generation writes gen/] test test/Version.test.ts imports no cited class",
++   "[EAMD.ucp layout — generation writes gen/] test test/Namespace.test.ts imports no cited class",
++   "[One entry point with a stage-0 bootstrap] class Web4MDA resolves to 0 src files",
++   "[One entry point with a stage-0 bootstrap] class NpmPackage resolves to 0 src files",
++   "[One entry point with a stage-0 bootstrap] class UcpComponent resolves to 0 src files",
++   "[One entry point with a stage-0 bootstrap] class Mof resolves to 0 src files",
++   "[One entry point with a stage-0 bootstrap] test test/Web4MDA.test.ts imports no cited class",
++   "[One entry point with a stage-0 bootstrap] test test/BootstrapSeed.test.ts imports no cited class",
++   "[One entry point with a stage-0 bootstrap] test test/NpmPackage.test.ts imports no cited class",
++   "[One entry point with a stage-0 bootstrap] test test/Type.test.ts imports no cited class",
++ ]
+
+ ❯ test/Spec.test.ts:211:26
+    209|     const r = new StatusTable().init().check();
+    210|     console.log(`ARM4 status table: CHECKED ${r.checked} / SKIPPED ${r…
+    211|     expect(r.violations).toEqual([]);
+       |                          ^
+    212|     expect(r.checked, 'never vacuous').toBeGreaterThan(0);
+    213|     expect(r.checked + r.skipped.length).toBe(r.total);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/32]⎯
+
+ FAIL  test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (2): a SPECIFIED-ONLY row whose artifact already exists is RED (built but still marked specified)
+AssertionError: expected [] to include '[x] artifact OoshUnit EXISTS in src b…'
+ ❯ test/Spec.test.ts:224:26
+    222|   it('ARM4 failable (2): a SPECIFIED-ONLY row whose artifact already e…
+    223|     const r = new StatusTable().init().check(table('| x | **specified …
+    224|     expect(r.violations).toContain('[x] artifact OoshUnit EXISTS in sr…
+       |                          ^
+    225|   });
+    226|   it('ARM4 (4): a SPECIFIED-ONLY row citing its ABSENT future path is …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/32]⎯
+
+ FAIL  test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified)
+AssertionError: expected [] to include '[x] artifact path src/OoshUnit.ts EXI…'
+ ❯ test/Spec.test.ts:232:26
+    230|   it('ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PAT…
+    231|     const r = new StatusTable().init().check(table('| x | **specified …
+    232|     expect(r.violations).toContain('[x] artifact path src/OoshUnit.ts …
+       |                          ^
+    233|   });
+    234|   it('ARM4 failable (3): a BUILT row whose cited test exists but does …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/32]⎯
+
+ FAIL  test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated)
+AssertionError: expected [ …(2) ] to include '[x] class OoshUnit is imported by no …'
+ ❯ test/Spec.test.ts:236:26
+    234|   it('ARM4 failable (3): a BUILT row whose cited test exists but does …
+    235|     const r = new StatusTable().init().check(table('| x | **built and …
+    236|     expect(r.violations).toContain('[x] class OoshUnit is imported by …
+       |                          ^
+    237|     expect(r.violations).toContain('[x] test test/MOF/M1/M1Graph.test.…
+    238|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/32]⎯
+
+ FAIL  test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous)
+AssertionError: expected 0 to be greater than 0
+ ❯ test/SrcTypecheck.test.ts:130:27
+    128|     expect(check.status).toBe(0);
+    129|     const onDisk = new SourceFiles().init('src').all;
+    130|     expect(onDisk.length).toBeGreaterThan(0);
+       |                           ^
+    131|     expect(check.compiled(process.cwd(), 'src')).toEqual(onDisk);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/32]⎯
+
+ FAIL  test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship
+Error: Source: 0 source files for class 'Container' under Components/
+ ❯ Source.of test/Source.ts:37:55
+     35|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     36|     const hit = hits[0];
+     37|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     38|     return hit;
+     39|   }
+ ❯ test/Tree.test.ts:226:43
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/32]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named
+Error: AC8: src/Mof.ts is not in the program — the declaration cannot be resolved
+ ❯ test/Type.test.ts:74:36
+     72|       const mofFile = `${process.cwd()}/Components/com/ceruleanCircle/…
+     73|       const mof = program.getSourceFile(mofFile);
+     74|       if (mof === undefined) throw new Error('AC8: src/Mof.ts is not i…
+       |                                    ^
+     75|       const name = new CheckedProgram().init().nodes(mof).map((n) => n…
+     76|       const register = name === undefined ? undefined : checker.getSym…
+ ❯ CheckedProgram.with test/Type.test.ts:34:14
+ ❯ OneEntryPoint.callSites test/Type.test.ts:71:40
+ ❯ test/Type.test.ts:364:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/32]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site
+Error: AC8: src/Mof.ts is not in the program — the declaration cannot be resolved
+ ❯ test/Type.test.ts:74:36
+     72|       const mofFile = `${process.cwd()}/Components/com/ceruleanCircle/…
+     73|       const mof = program.getSourceFile(mofFile);
+     74|       if (mof === undefined) throw new Error('AC8: src/Mof.ts is not i…
+       |                                    ^
+     75|       const name = new CheckedProgram().init().nodes(mof).map((n) => n…
+     76|       const register = name === undefined ? undefined : checker.getSym…
+ ❯ CheckedProgram.with test/Type.test.ts:34:14
+ ❯ OneEntryPoint.callSites test/Type.test.ts:71:40
+ ❯ test/Type.test.ts:408:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/32]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof)
+AssertionError: expected 0 to be greater than 40
+ ❯ test/Type.test.ts:420:26
+    418|   it('NO DYNAMIC CODE in src: no eval, no code built by Function — der…
+    419|     const files = new Sources().init('src').files;
+    420|     expect(files.length).toBeGreaterThan(40);
+       |                          ^
+    421|     expect(new NoDynamicCode().init().violations(files)).toEqual([]);
+    422|   }, 120000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/32]⎯
+
+ FAIL  test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > ONE attach path: the folder tree is written only inside UcpComponent.add (derived scan over every src file)
+AssertionError: expected 0 to be greater than 60
+ ❯ test/UcpComponent.test.ts:348:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/32]⎯
+
+ FAIL  test/UnitReferencesInc2.test.ts > T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) > no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call
+AssertionError: expected 0 to be greater than 50
+ ❯ test/UnitReferencesInc2.test.ts:192:26
+    190|     const code = new Code().init();
+    191|     const files = code.files('src');
+    192|     expect(files.length).toBeGreaterThan(50);
+       |                          ^
+    193|     const hits = files.flatMap((f) => {
+    194|       const text = readFileSync(f, 'utf8');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/32]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND
+Error: E: no source file for M3Element
+ ❯ RuntimeLineage.fileOf test/MOF/MofLayoutAC5.test.ts:210:34
+    208|   private fileOf(name: string): string {
+    209|     const hit = this.walk('Components/com/ceruleanCircle/Web4MDA/MOF')…
+    210|     if (hit === undefined) throw new Error(`E: no source file for ${na…
+       |                                  ^
+    211|     return hit;
+    212|   }
+ ❯ RuntimeLineage.init test/MOF/MofLayoutAC5.test.ts:133:25
+ ❯ test/MOF/MofLayoutAC5.test.ts:358:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/32]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction
+Error: E: no source file for M3Element
+ ❯ RuntimeLineage.fileOf test/MOF/MofLayoutAC5.test.ts:210:34
+    208|   private fileOf(name: string): string {
+    209|     const hit = this.walk('Components/com/ceruleanCircle/Web4MDA/MOF')…
+    210|     if (hit === undefined) throw new Error(`E: no source file for ${na…
+       |                                  ^
+    211|     return hit;
+    212|   }
+ ❯ RuntimeLineage.init test/MOF/MofLayoutAC5.test.ts:133:25
+ ❯ test/MOF/MofLayoutAC5.test.ts:368:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/32]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED)
+AssertionError: fs.promises.readdir: expected 0 to be greater than 0
+ ❯ test/MOF/MofLayoutAC5.test.ts:408:54
+    406|     expect(r.seeded).toHaveLength(labels.length + 1);
+    407|     labels.forEach((label, i) => {
+    408|       expect(r.seeded[i]?.sourceReads.length, label).toBeGreaterThan(0…
+       |                                                      ^
+    409|       expect(r.seeded[i]?.error, label).toMatch(/^source read during p…
+    410|     });
+ ❯ test/MOF/MofLayoutAC5.test.ts:407:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/32]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919)
+AssertionError: expected [ 'AttributeModel', …(73) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "AttributeModel",
++   "BrowserFile",
++   "BrowserFolder",
++   "ClassModel",
++   "Component",
++   "DefaultFile",
++   "DefaultFolder",
++   "Defaults",
++   "Displayable",
++   "File",
++   "FileModel",
++   "FileServer",
++   "FileServerModel",
++   "Folder",
++   "ImportModel",
++   "Interface",
++   "ItemModel",
++   "M1Class",
++   "M1Graph",
++   "M1Layout",
++   "M1Sample",
++   "M2AbstractAttribute",
++   "M2AbstractClass",
++   "M2AbstractCollection",
++   "M2AbstractRelationship",
++   "M2ES2020Attribute",
++   "M2ES2020Class",
++   "M2MermaidAttribute",
++   "M2MermaidClass",
++   "M2OoshClass",
++   "M2PlantUmlAttribute",
++   "M2PlantUmlClass",
++   "M2ThinglishClass",
++   "M2ThinglishTypescriptClass",
++   "M2TypescriptAttribute",
++   "M2TypescriptClass",
++   "M3Attribute",
++   "M3Class",
++   "M3Element",
++   "M3Method",
++   "M3Relationship",
++   "MethodModel",
++   "Model",
++   "Mof",
++   "Namespace",
++   "NodeJSFile",
++   "NodeJSFolder",
++   "NodeShell",
++   "NodeShellModel",
++   "NpmDependency",
++   "NpmDependencyModel",
++   "NpmPackage",
++   "NpmPackageModel",
++   "OoshUnit",
++   "OoshUnitModel",
++   "Package",
++   "PackageModel",
++   "ParameterModel",
++   "PlantUmlServer",
++   "PlantUmlServerModel",
++   "Process",
++   "RadicalOopGate",
++   "RadicalOopGateModel",
++   "RelationshipModel",
++   "Tree",
++   "TypeAliasModel",
++   "TypedModel",
++   "UcpComponent",
++   "UcpUnit",
++   "Unit",
++   "Version",
++   "View",
++   "Web4MDA",
++   "Web4MDAModel",
++ ]
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:119:24
+    117|     const onDisk = new M1SourceFiles().init().names();
+    118|     const catalogued = new M1Catalog().init().classes().map((c) => c.n…
+    119|     expect(catalogued).toEqual(onDisk);
+       |                        ^
+    120|   });
+    121|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/32]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN
+AssertionError: expected 'import { Mof } from \'../../../../../…' not to be 'import { Mof } from \'../../../../../…' // Object.is equality
+ ❯ test/MOF/M1/M1Catalog.test.ts:251:20
+    249|     const ts = readFileSync(`${where('M1Catalog', 'ts')}/M1Catalog.ts`…
+    250|     expect(specifierless(ts)).toBe(specifierless(src));
+    251|     expect(ts).not.toBe(src); // the imports ARE re-pointed: the place…
+       |                    ^
+    252|     const js = readFileSync(`${where('M1Catalog', 'js')}/M1Catalog.js`…
+    253|     expect(() => transformSync(js, { loader: 'js', format: 'esm' })).n…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/32]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry
+AssertionError: expected [ 'AttributeModel', …(73) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "AttributeModel",
++   "BrowserFile",
++   "BrowserFolder",
++   "ClassModel",
++   "Component",
++   "DefaultFile",
++   "DefaultFolder",
++   "Defaults",
++   "Displayable",
++   "File",
++   "FileModel",
++   "FileServer",
++   "FileServerModel",
++   "Folder",
++   "ImportModel",
++   "Interface",
++   "ItemModel",
++   "M1Class",
++   "M1Graph",
++   "M1Layout",
++   "M1Sample",
++   "M2AbstractAttribute",
++   "M2AbstractClass",
++   "M2AbstractCollection",
++   "M2AbstractRelationship",
++   "M2ES2020Attribute",
++   "M2ES2020Class",
++   "M2MermaidAttribute",
++   "M2MermaidClass",
++   "M2OoshClass",
++   "M2PlantUmlAttribute",
++   "M2PlantUmlClass",
++   "M2ThinglishClass",
++   "M2ThinglishTypescriptClass",
++   "M2TypescriptAttribute",
++   "M2TypescriptClass",
++   "M3Attribute",
++   "M3Class",
++   "M3Element",
++   "M3Method",
++   "M3Relationship",
++   "MethodModel",
++   "Model",
++   "Mof",
++   "Namespace",
++   "NodeJSFile",
++   "NodeJSFolder",
++   "NodeShell",
++   "NodeShellModel",
++   "NpmDependency",
++   "NpmDependencyModel",
++   "NpmPackage",
++   "NpmPackageModel",
++   "OoshUnit",
++   "OoshUnitModel",
++   "Package",
++   "PackageModel",
++   "ParameterModel",
++   "PlantUmlServer",
++   "PlantUmlServerModel",
++   "Process",
++   "RadicalOopGate",
++   "RadicalOopGateModel",
++   "RelationshipModel",
++   "Tree",
++   "TypeAliasModel",
++   "TypedModel",
++   "UcpComponent",
++   "UcpUnit",
++   "Unit",
++   "Version",
++   "View",
++   "Web4MDA",
++   "Web4MDAModel",
++ ]
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:374:24
+    372|     const onDisk = new M1SourceFiles().init().names();
+    373|     const catalogued = new M1Catalog().init().classes().map((c) => c.n…
+    374|     expect(catalogued).toEqual(onDisk); // the gate, green on the real…
+       |                        ^
+    375|     expect(catalogued).not.toEqual([...onDisk, 'M2Ghost'].sort()); // …
+    376|     expect(catalogued.slice(0, -1)).not.toEqual(onDisk); // a DROPPED …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/32]⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model)
+AssertionError: vs src/MOF on disk: expected [ 'M1Catalog', 'M1Class', …(23) ] to deeply equal [ 'M1Catalog', 'M1Class', …(22) ]
+
+- Expected
++ Received
+
+@@ -19,8 +19,9 @@
+    "M2ThinglishTypescriptClass",
+    "M2TypescriptAttribute",
+    "M2TypescriptClass",
+    "M3Attribute",
+    "M3Class",
++   "M3Element",
+    "M3Method",
+    "M3Relationship",
+  ]
+
+ ❯ test/MOF/M1/M1Graph.test.ts:245:41
+    243|     const nodes = mof.classes.map((c) => c.name).sort();
+    244|     expect(nodes.length).toBeGreaterThan(20);
+    245|     expect(nodes, 'vs src/MOF on disk').toEqual(new MofOnDisk().init()…
+       |                                         ^
+    246|     expect(nodes, 'vs the catalog + placedModel').toEqual([...catalog.…
+    247|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/32]⎯
+
+ FAIL  test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED)
+AssertionError: fs.readFileSync: expected 0 to be greater than 0
+ ❯ test/MOF/M1/M1GraphNoSourceRead.test.ts:103:40
+    101|         expect(r?.error, label).toBe('');
+    102|       } else {
+    103|         expect(r?.reads.length, label).toBeGreaterThan(0);
+       |                                        ^
+    104|         expect(r?.error, label).toMatch(/^source read during render: f…
+    105|       }
+ ❯ test/MOF/M1/M1GraphNoSourceRead.test.ts:97:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/32]⎯
+
+ FAIL  test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical
+Error: render probe produced no result: node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/web4mda-render-hOZAfk/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts' imported from /root/oopExpert-wt/[eval1]
+[90m    at finalizeResolution (node:internal/modules/esm/resolve:275:11)[39m
+[90m    at moduleResolve (node:internal/modules/esm/resolve:861:10)[39m
+[90m    at defaultResolve (node:internal/modules/esm/resolve:985:11)[39m
+[90m    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)[39m
+[90m    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)[39m
+[90m    at nextStep (node:internal/modules/customization_hooks:189:26)[39m
+    at resolveBaseSync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:13445)
+    at resolve (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:15991) {
+  code: [32m'ERR_MODULE_NOT_FOUND'[39m,
+  url: [32m'file:///tmp/web4mda-render-hOZAfk/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'[39m
+}
+
+Node.js v22.23.1
+
+ ❯ resolveBaseSync ../../var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:10932
+ ❯ resolveDirectorySync ../../var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:12238
+ ❯ resolveTsPathsSync ../../var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:13445
+ ❯ RenderReads.run test/MOF/M1/M1GraphNoSourceRead.test.ts:70:28
+     68|     const r = spawnSync(process.execPath, ['--import', 'tsx', '--input…
+     69|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+     70|     if (line === '') throw new Error(`render probe produced no result:…
+       |                            ^
+     71|     return JSON.parse(line) as { seeded: Array<{ reads: string[]; erro…
+     72|   }
+ ❯ copy test/MOF/M1/M1GraphNoSourceRead.test.ts:120:51
+ ❯ test/MOF/M1/M1GraphNoSourceRead.test.ts:130:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/32]⎯
+
+ FAIL  test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind
+Error: render probe produced no result: node:internal/modules/esm/resolve:275
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/web4mda-render-pqcH0m/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts' imported from /root/oopExpert-wt/[eval1]
+[90m    at finalizeResolution (node:internal/modules/esm/resolve:275:11)[39m
+[90m    at moduleResolve (node:internal/modules/esm/resolve:861:10)[39m
+[90m    at defaultResolve (node:internal/modules/esm/resolve:985:11)[39m
+[90m    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)[39m
+[90m    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)[39m
+[90m    at nextStep (node:internal/modules/customization_hooks:189:26)[39m
+    at resolveBaseSync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:10932)
+    at resolveDirectorySync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:12238)
+    at resolveTsPathsSync (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:13445)
+    at resolve (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:15991) {
+  code: [32m'ERR_MODULE_NOT_FOUND'[39m,
+  url: [32m'file:///tmp/web4mda-render-pqcH0m/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'[39m
+}
+
+Node.js v22.23.1
+
+ ❯ resolveBaseSync ../../var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:10932
+ ❯ resolveDirectorySync ../../var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:12238
+ ❯ resolveTsPathsSync ../../var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mtsx[24m/dist/register-SoqaU4rg.mjs:2:13445
+ ❯ RenderReads.run test/MOF/M1/M1GraphNoSourceRead.test.ts:70:28
+     68|     const r = spawnSync(process.execPath, ['--import', 'tsx', '--input…
+     69|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+     70|     if (line === '') throw new Error(`render probe produced no result:…
+       |                            ^
+     71|     return JSON.parse(line) as { seeded: Array<{ reads: string[]; erro…
+     72|   }
+ ❯ copy test/MOF/M1/M1GraphNoSourceRead.test.ts:120:51
+ ❯ test/MOF/M1/M1GraphNoSourceRead.test.ts:142:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/32]⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file)
+AssertionError: expected 0 to be greater than 40
+ ❯ test/MOF/M1/M1Layout.test.ts:214:24
+    212|     const flat = /(['`])gen\/(ts|js|thinglish|puml|svg|mmd|oosh|sample…
+    213|     const src = new Tree().init('src').files.filter((f) => f.endsWith(…
+    214|     expect(src.length).toBeGreaterThan(40);
+       |                        ^
+    215|     expect(src.filter((f) => flat.test(readFileSync(f, 'utf8')))).toEq…
+    216|     expect(flat.test('mkdirSync(`${root}/puml`)')).toBe(true); // fail…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/32]⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate
+AssertionError: expected 0 to be greater than 40
+ ❯ test/MOF/M3/M3Class.test.ts:131:43
+    129|   it('spec/mof-self.md AC1 — no factories, by the HAZARD: every src cl…
+    130|     const scan = new Factories().init('src');
+    131|     expect((await scan.classes()).length).toBeGreaterThan(40); // ever…
+       |                                           ^
+    132|     expect(await scan.violations()).toEqual([]);
+    133|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/32]⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class
+AssertionError: expected [] to deeply equal [ …(75) ]
+
+- Expected
++ Received
+
+- [
+-   "Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/ts/EAM/layer4/BrowserFile.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer3/FileServerModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/ts/EAM/layer2/M2MermaidAttribute.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/ts/EAM/layer2/M2PlantUmlAttribute.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/ts/EAM/layer3/NpmDependencyModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer3/NpmPackageModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer3/OoshUnitModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer3/PackageModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer3/PlantUmlServerModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer3/RadicalOopGateModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Version/latest/src/ts/EAM/layer2/Version.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Defaults.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/M3Element.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ItemModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/NodeShellModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ParameterModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Process.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypeAliasModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/View.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Web4MDAModel.ts",
+- ]
++ []
+
+ ❯ test/MOF/M3/M3Class.test.ts:156:33
+    154|       .sort();
+    155|     expect(onDisk.filter((f) => f.startsWith('Components/com/ceruleanC…
+    156|     expect(scan.files().sort()).toEqual(onDisk); // the walk reaches e…
+       |                                 ^
+    157|     const withClass = new Set((await scan.classes()).map((c) => c.file…
+    158|     expect(onDisk.filter((f) => !withClass.has(f))).toEqual([]); // no…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/32]⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > AC1 secondary — the file scan also catches the four spellings (generic, async, arrow property, generic call)
+AssertionError: expected 0 to be greater than 40
+ ❯ test/MOF/M3/M3Class.test.ts:164:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/32]⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC import of a node builtin (node:x OR bare, from module.builtinModules); node capability is a dynamic import
+AssertionError: expected 0 to be greater than 20
+ ❯ test/MOF/M3/M3Class.test.ts:173:61
+    171|     expect(staticNode.names).toBeGreaterThan(50); // the builtin list …
+    172|     const files = new Factories().init('src').files();
+    173|     expect(files.filter((f) => f.includes('/MOF/')).length).toBeGreate…
+       |                                                             ^
+    174|     expect(files.filter((f) => staticNode.in(readFileSync(f, 'utf8')))…
+    175|     // the sanctioned form exists AS CODE and is NOT flagged (node:fs/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/32]⎯
+
+
+ Test Files  18 failed | 38 passed (56)
+      Tests  31 failed | 404 passed | 15 skipped (450)
+   Start at  16:54:00
+   Duration  58.75s (tests 81%, transform 10%, setup 7%, import 1%)
+

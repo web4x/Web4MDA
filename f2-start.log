@@ -1,0 +1,42 @@
+
+> web4mda@0.1.0 start
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:3332785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3332797) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/package.json
+(node:3332823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3332842) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3332853) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/src/NpmPackage.ts:26
+    if (!(child instanceof NpmDependency)) throw new Error(`${this.name}: an NpmPackage holds NpmDependencies only — ${String(child)} is not one`);
+                                                 ^
+
+Error: NpmPackage: an NpmPackage holds NpmDependencies only — [object Object] is not one
+    at NpmPackage.add [90m(/root/oopExpert-wt/[39msrc/NpmPackage.ts:26:50[90m)[39m
+    at Function.child [90m(/root/oopExpert-wt/[39msrc/Namespace.ts:44:11[90m)[39m
+    at Function.named [90m(/root/oopExpert-wt/[39msrc/Version.ts:21:20[90m)[39m
+    at Function.latest [90m(/root/oopExpert-wt/[39msrc/Version.ts:16:20[90m)[39m
+    at M1Layout.component [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Layout.ts:182:13[90m)[39m
+    at M1Layout.layOut [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Layout.ts:71:93[90m)[39m
+    at M1Catalog.layout [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Catalog.ts:156:34[90m)[39m
+    at M1Catalog.generate [90m(/root/oopExpert-wt/[39msrc/MOF/M1/M1Catalog.ts:66:25[90m)[39m
+
+Node.js v22.23.1
+(node:3332808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+/root/oopExpert-wt/src/Web4MDA.ts:82
+      if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);
+                              ^
+
+Error: Web4MDA.generate: src/MOF/M1/M1Catalog.ts exited 1
+    at Web4MDA.generate [90m(/root/oopExpert-wt/[39msrc/Web4MDA.ts:82:31[90m)[39m
+    at async Web4MDA.main [90m(/root/oopExpert-wt/[39msrc/Web4MDA.ts:150:21[90m)[39m
+
+Node.js v22.23.1

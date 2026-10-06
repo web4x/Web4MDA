@@ -1,0 +1,155 @@
+test/NodeJSFile.test.ts:140:    for (const f of ['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']) {
+test/NodeJSFile.test.ts:246:  sources(root = 'src'): string[] {
+test/NodeJSFile.test.ts:257:    expect(importers).toEqual(['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']); // the two, by exact path — no pattern exemption
+test/UnitReferencesInc2.test.ts:46:    const url = pathToFileURL(`${process.cwd()}/src/${m.sourceUnit}.ts`).href;
+test/UnitReferencesInc2.test.ts:190:    const files = code.files('src');
+test/BootstrapSeed.test.ts:23:    for (const d of ['src', 'gen', 'scripts']) cpSync(d, `${dir}/${d}`, { recursive: true });
+test/Scratch.ts:12:    for (const d of ['src', 'gen', 'scripts']) cpSync(d, `${this.dir}/${d}`, { recursive: true });
+test/Boilerplate.test.ts:54:  init(root = 'src'): this {
+test/Boilerplate.test.ts:88:    const sample = readFileSync('src/Web4MDA.ts', 'utf8');
+test/Boilerplate.test.ts:92:    const files = new SourceFiles().init('src').all; // derived from disk: every src site, not a list someone remembered
+test/Boilerplate.test.ts:103:      .map((c) => `src/${c.sourceUnit}.ts`);
+test/Boilerplate.test.ts:104:    expect(leaves.sort()).toEqual(['src/DefaultFile.ts', 'src/DefaultFolder.ts']); // today's ground truth; the scan itself is derived
+test/Boilerplate.test.ts:116:      'src/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'refuse'],
+test/Boilerplate.test.ts:117:      'src/DefaultFolder.ts': ['exists', 'remove', 'create', 'list', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'],
+test/Boilerplate.test.ts:120:      const methods = catalog.classes().find((c) => `src/${c.sourceUnit}.ts` === f)?.methods.map((m) => m.name) ?? [];
+test/Boilerplate.test.ts:127:    for (const f of new M1Catalog().init().classes().map((c) => `src/${c.sourceUnit}.ts`)) {
+test/UcpComponent.test.ts:142:      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, new () => { toJSON(): Record<string, unkn
+test/UcpComponent.test.ts:294:  sources(root = 'src'): string[] {
+test/UcpComponent.test.ts:310:      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+test/UcpComponent.test.ts:348:    expect(sites.in(files).map((s) => s.replace(/:\d+ in /, ' in '))).toEqual(['src/UcpComponent.ts in add()', 'src/UcpComponent.ts in add()
+test/Unit.test.ts:77:      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+test/Unit.test.ts:172:      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, unknown>)[c.name];
+test/NpmPackage.test.ts:68:    expect(readFileSync('src/NpmPackageModel.ts', 'utf8')).not.toMatch(/^\s+scripts/m);
+test/NpmPackage.test.ts:123:    const source = readFileSync('src/Web4MDA.ts', 'utf8');
+test/Namespace.test.ts:13:    const root = new DefaultFolder().init({ name: 'src' });
+test/Namespace.test.ts:21:    expect(first.path).toBe('src/com/ceruleanCircle'); // a Namespace is a Folder: its path is derived like any other
+test/Namespace.test.ts:25:    const root = new DefaultFolder().init({ name: 'src' });
+test/Namespace.test.ts:32:    const root = new DefaultFolder().init({ name: 'src' });
+test/Namespace.test.ts:41:    const root = new DefaultFolder().init({ name: 'src' });
+test/Namespace.test.ts:43:    expect(() => Namespace.declare('com.ceruleanCircle', root)).toThrow(/'com' under 'src' is a DefaultFolder, not a Namespace — names are uni
+test/Node22.test.ts:47:    expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
+test/Node22.test.ts:62:    expect(bootstrap).toContain('src/Web4MDA.ts');
+test/Node22.test.ts:86:    expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
+test/ComponentModelInc1.test.ts:185:  const sources = (name: string): string[] => [`src/${name}.ts`, SURFACE.generated(name)];
+test/Type.test.ts:289:      const url = pathToFileURL(`${process.cwd()}/src/${c.sourceUnit}.ts`).href;
+test/Type.test.ts:355:    const source = readFileSync('src/UcpComponent.ts', 'utf8');
+test/Type.test.ts:363:    const sites = rule.callSites(new Sources().init('src').files);
+test/Type.test.ts:366:    expect(sites.map((site) => site.file)).toEqual(['src/UcpUnit.ts']);
+test/Type.test.ts:369:    expect(rule.hasSingleStart('src/UcpUnit.ts'), 'the ONE static start()').toBe(true);
+test/Type.test.ts:407:      const sites = rule.callSites([...new Sources().init('src').files, ...files, control]);
+test/Type.test.ts:410:      expect(sites.filter((site) => site.file === 'src/UcpUnit.ts')).toEqual([{ file: 'src/UcpUnit.ts', method: 'start' }]); // the real one is stil
+test/Type.test.ts:418:    const files = new Sources().init('src').files;
+test/Type.test.ts:505:      const source = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf8');
+test/ComponentModelInc2.test.ts:7: * units; NO `node:fs` import outside NodeJSFile / NodeJSFolder (stage-0 `scripts/` exempt), on `src/` AND on the generated
+test/ComponentModelInc2.test.ts:53:  it('src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog\'s modelled node:fs body st
+test/ComponentModelInc2.test.ts:54:    const files = WALK.files('src').filter((f) => f.endsWith('.ts'));
+test/ComponentModelInc2.test.ts:56:    expect(files.filter((f) => IMPORTS.fs(readFileSync(f, 'utf8'))).sort()).toEqual(['src/NodeJSFile.ts', 'src/NodeJSFolder.ts']);
+test/ComponentModelInc2.test.ts:57:    expect(readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8')).toContain("import('node:fs/promises')"); // the modelled bodies ARE there �
+test/ComponentModelInc2.test.ts:58:    expect(IMPORTS.fs(readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8'))).toBe(false); // … and are not an import
+test/ComponentModelInc2.test.ts:88:    const text = readFileSync('src/OoshUnit.ts', 'utf8');
+test/TreeFileUnitInc1.test.ts:91:    const src = new Walk().init().files('src');
+test/TreeFileUnitRulings.test.ts:95:      const url = pathToFileURL(`${process.cwd()}/src/${m.sourceUnit}.ts`).href;
+test/ModelStyle.test.ts:54:    for (const f of [...new Sources().init('src').files, ...new Sources().init('gen/EAMD.ucp').files.filter((f) => f.includes('/src/ts/'))]) ex
+test/ModelStyle.test.ts:60:    const catalog = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
+test/ModelStyle.test.ts:77:    for (const f of new Sources().init('src').files) expect(rule.blobs(readFileSync(f, 'utf8')), f).toEqual([]);
+test/ModelStyle.test.ts:79:    const catalog = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
+test/ModelStyle.test.ts:90:    const item = readFileSync('src/ItemModel.ts', 'utf8');
+test/ModelStyle.test.ts:110:    const others = new Sources().init('src').files.filter((f) => !f.endsWith('/Defaults.ts') && !f.endsWith('/ItemModel.ts') && !f.endsWith('/
+test/ModelStyle.test.ts:123:      expect(norm(ts.create(c as NonNullable<typeof c>).toSource()), name).toBe(norm(readFileSync(`src/${new M1Catalog().init().classes().find
+test/ModelStyle.test.ts:148:    const catalog = readFileSync('src/MOF/M1/M1Catalog.ts', 'utf8');
+test/Tree.test.ts:225:    expect(existsSync('src/Container.ts')).toBe(false);
+test/Spec.test.ts:154:    walk('src');
+test/Spec.test.ts:223:    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `OoshUnit` in `src/` |'));
+test/Spec.test.ts:227:    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/NoSuchFutureOnce.ts` yet |'))
+test/Spec.test.ts:231:    const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `src/OoshUnit.ts` yet |'));
+test/Pipeline.test.ts:102:      scratch.edit('src/MOF/M1/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
+test/Pipeline.test.ts:108:      expect(inPlace).not.toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // another writer (M1Graph) stays atomic: the check d
+test/Pipeline.test.ts:117:      scratch.edit('src/MOF/M1/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
+test/Pipeline.test.ts:120:      expect(printed).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // later steps still run: the loss is silent without the 
+test/Pipeline.test.ts:129:      scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
+test/Pipeline.test.ts:132:      expect(printed).not.toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'));
+test/Pipeline.test.ts:133:      expect(pipeline.files()).toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml')); // committed but now orphaned
+test/Pipeline.test.ts:156:      scratch.edit('src/MOF/M1/M1Graph.ts', 'const puml = pumlDir.file(`${this.name}.puml`);', 'const puml = pumlDir.file(`${this.name}.wrong.pu
+test/Pipeline.test.ts:159:      expect(printed).toContain(gen.packageFile('Web4MDA-graph.wrong.puml', 'src', 'puml'));
+test/Pipeline.test.ts:160:      expect(printed).not.toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
+test/Pipeline.test.ts:170:      scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts'", "'src/Failing.ts', 'src/MOF/M1/M1Graph.ts'");
+test/Folder.test.ts:55:    const url = (name: string): string => pathToFileURL(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.t
+test/MOF/M3/M3Class.test.ts:119:    for (const f of readdirSync('src/MOF/M3')) {
+test/MOF/M3/M3Class.test.ts:120:      expect(new Imports().init(`src/MOF/M3/${f}`).referencing('/M2/'), f).toEqual([]);
+test/MOF/M3/M3Class.test.ts:125:    expect(new Imports().init('src/MOF/M1/M1Catalog.ts').referencing('/M2/').length).toBeGreaterThan(0);
+test/MOF/M3/M3Class.test.ts:129:    const scan = new Factories().init('src');
+test/MOF/M3/M3Class.test.ts:149:    const scan = new Factories().init('src');
+test/MOF/M3/M3Class.test.ts:150:    const onDisk = execFileSync('find', ['src', '-name', '*.ts', '!', '-name', '*.test.ts'], { encoding: 'utf8' })
+test/MOF/M3/M3Class.test.ts:154:    expect(onDisk.filter((f) => f.startsWith('src/MOF/')).length).toBeGreaterThan(0); // non-empty: src/MOF is in the enumeration
+test/MOF/M3/M3Class.test.ts:162:    const files = new Factories().init('src').files();
+test/MOF/M3/M3Class.test.ts:171:    const files = new Factories().init('src').files();
+test/MOF/M3/M3Class.test.ts:223:      const files = readdirSync(`src/MOF/${level}`).filter((f) => f.endsWith('.ts')).map((f) => f.replace(/\.ts$/, '')); // derived from d
+test/MOF/M3/M3Class.test.ts:230:        expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${level}/${name}`).toBe(new Reproduced().init(readFileSync(
+test/MOF/M3/M3Class.test.ts:245:    expect(generated).not.toBe(new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString());
+test/MOF/M3/M3Class.test.ts:252:      const src = new Reproduced().init(readFileSync(`src/${entry.sourceUnit}.ts`, 'utf8')).toString();
+test/MOF/MofPlainNode.test.ts:65:  walk('src/MOF');
+test/SrcTypecheck.test.ts:100:    for (const d of ['src', 'test']) cpSync(d, `${root}/${d}`, { recursive: true });
+test/SrcTypecheck.test.ts:121:describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/)', () => {
+test/SrcTypecheck.test.ts:129:    const onDisk = new SourceFiles().init('src').all;
+test/SrcTypecheck.test.ts:131:    expect(check.compiled(process.cwd(), 'src')).toEqual(onDisk);
+test/SrcTypecheck.test.ts:153:    const src = 'src/MOF/M2/M2PlantUmlClass.ts';
+test/ComponentModelInc3.test.ts:128:  async init(kind: 'src' | 'generated', scratch: string): Promise<this> {
+test/ComponentModelInc3.test.ts:130:    const from = (name: string): string => (kind === 'src' ? `${process.cwd()}/src/${name}.ts` : pathToFileURL(generated.file(name)).h
+test/ComponentModelInc3.test.ts:131:    const script = `${scratch}/serve.${kind === 'src' ? 'mts' : 'mjs'}`;
+test/ComponentModelInc3.test.ts:140:    const command = kind === 'src' ? `${process.cwd()}/node_modules/.bin/tsx` : process.execPath;
+test/ComponentModelInc3.test.ts:169:describe.each(['src', 'generated'] as const)('AC3 (oopTester) — FileServer over real HTTP in a child process, from %s', (kind) => {
+test/ComponentModelInc3.test.ts:330:    const Kind: FolderKind = kind === 'src' ? (BrowserFolder as unknown as FolderKind) : (((await import(/* @vite-ignore */ pathToFile
+test/MOF/M2/M2ThinglishClass.test.ts:74:      const src = readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceUnit ?? name}.ts`, 'utf
+test/MOF/M2/M2ThinglishClass.test.ts:78:    expect(readFileSync('src/Interface.ts', 'utf8')).toContain('export abstract class Interface {');
+test/MOF/M2/M2ThinglishClass.test.ts:79:    expect(readFileSync('src/UcpComponent.ts', 'utf8')).toContain('implements Displayable, Component, Folder {');
+test/M1Sample.test.ts:39:    expect(readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8')).toBe(rendered);
+test/M1Sample.test.ts:58:    const committed = readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8');
+test/MOF/M2/M2AbstractClass.test.ts:19:    expect(readFileSync('src/Interface.ts', 'utf8')).toContain(source.trimEnd());
+test/MOF/M1/M1GraphNoSourceRead.test.ts:84:      'fs.readFileSync': "fs.readFileSync('src/MOF/M1/M1Graph.ts', 'utf8')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:85:      "fs['read' + 'FileSync']": "fs['read' + 'FileSync']('src/MOF/M1/M1Graph.ts', 'utf8')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:86:      'fs.promises.readFile': "await fs.promises.readFile('src/MOF/M1/M1Graph.ts', 'utf8')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:87:      "import('node:fs')": "(await import('node:fs')).readFileSync('src/MOF/M1/M1Graph.ts', 'utf8')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:88:      "import('node:fs/promises')": "await (await import('node:fs/promises')).readFile('src/MOF/M1/M1Graph.ts', 'utf8')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:89:      'process.getBuiltinModule': "process.getBuiltinModule('node:fs').readFileSync('src/MOF/M1/M1Graph.ts', 'utf8')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:90:      'fs.createReadStream': "fs.createReadStream('src/MOF/M1/M1Graph.ts')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:91:      'fs.readdirSync': "fs.readdirSync('src/MOF')",
+test/MOF/M1/M1GraphNoSourceRead.test.ts:117:      cpSync('src', `${root}/src`, { recursive: true });
+test/MOF/M2/M2TypescriptClass.test.ts:40:      const onDisk = new NormalizedSource().init(readFileSync(`src/${m1.classModel.sourceUnit}.ts`, 'utf8')).toString();
+test/MOF/M2/M2TypescriptClass.test.ts:52:    expect(generated).not.toBe(readFileSync('src/Web4MDAModel.ts', 'utf8'));
+test/MOF/M2/M2TypescriptClass.test.ts:68:    expect(readFileSync('src/OoshUnit.ts', 'utf8')).toContain('  parse<M extends Model>(text: string, model: M): M {');
+test/MOF/M1/M1GraphFocus.test.ts:59:    expect(readFileSync(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'), 'utf8')).toBe(puml);
+test/MOF/M1/M1GraphFocus.test.ts:60:    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).toBe(new M1Graph().init().fromModel().toSource(
+test/MOF/M1/M1GraphFocus.test.ts:61:    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).not.toBe(puml);
+test/MOF/M1/M1GraphFocus.test.ts:66:    const svg = readFileSync(gen.packageFile('Web4MDA-interfaces.svg', 'src', 'svg'), 'utf8');
+test/MOF/M1/M1GraphFocus.test.ts:104:    const committed = readFileSync(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'), 'utf8');
+test/MOF/M1/M1Graph.test.ts:22:    const producer = readFileSync('src/MOF/M1/M1Graph.ts', 'utf8');
+test/MOF/M1/M1Graph.test.ts:55:      const onDisk = ts.parseDeclaration(readFileSync(`src/${c.sourceUnit}.ts`, 'utf8'));
+test/MOF/M1/M1Graph.test.ts:81:    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).toBe(puml);
+test/MOF/M1/M1Graph.test.ts:86:    const svg = readFileSync(gen.packageFile('Web4MDA-graph.svg', 'src', 'svg'), 'utf8');
+test/MOF/M1/M1Graph.test.ts:126:    const committed = readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8');
+test/MOF/M1/M1Graph.test.ts:225:    return this.walk('src/MOF')
+test/MOF/M1/M1Graph.test.ts:297:    for (const g of [mof, chain]) expect(readFileSync(gen.packageFile(`${g.name}.puml`, 'src', 'puml'), 'utf8'), g.name).toBe(g.toSource()
+test/MOF/M1/M1Graph.test.ts:300:      const svg = readFileSync(gen.packageFile(`${g.name}.svg`, 'src', 'svg'), 'utf8');
+test/MOF/MofLayoutAC5.test.ts:208:    const hit = this.walk('src/MOF').find((p) => p.endsWith(`/${name}.ts`));
+test/MOF/MofLayoutAC5.test.ts:231:   * or a relative `src/…`, inside the window `await M1Layout.load(catalog); layOut(catalog, genRoot)`. It is recorded
+test/MOF/MofLayoutAC5.test.ts:257:      const isSource = (p) => { const s = String(p); return s.startsWith(root + '/src') || s === 'src' || s.startsWith('src/') || s.star
+test/MOF/MofLayoutAC5.test.ts:397:      'fs.readdirSync': "fs.readdirSync('src/MOF')",
+test/MOF/MofLayoutAC5.test.ts:401:      'fs.promises.readdir': "await fs.promises.readdir('src')",
+test/MOF/MofLayoutAC5.test.ts:435:    expect(existsSync('src/MOF/M1/M1Graph.ts'), 'the source file never moved').toBe(true);
+test/MOF/M1/M1Catalog.test.ts:36: * (a loose `MOF/Loose.ts` included), is an M1 class and must be catalogued. The former flat `readdirSync('src')`
+test/MOF/M1/M1Catalog.test.ts:37: * could not see below `src/`, which is how `MOF/OoshUnit.ts` escaped the catalog.
+test/MOF/M1/M1Catalog.test.ts:40:  private root = 'src';
+test/MOF/M1/M1Catalog.test.ts:42:  init(root: string = 'src'): this {
+test/MOF/M1/M1Catalog.test.ts:201:      const src = new NormalizedSource().init(readFileSync(`src/${new M1Catalog().init().classes().find((k) => k.name === name)?.sourceU
+test/MOF/M1/M1Catalog.test.ts:247:    const src = readFileSync(`src/${new M1Catalog().init().placedModel().sourceUnit}.ts`, 'utf8');
+test/MOF/M2/M2AbstractRelationship.test.ts:76:  it('src/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Containe
+test/MOF/M2/M2AbstractRelationship.test.ts:95:    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get parent(): Tree | undefined;');
+test/MOF/M2/M2AbstractRelationship.test.ts:96:    expect(readFileSync('src/Tree.ts', 'utf8')).toContain('  abstract get children(): readonly C[];');
+test/MOF/M1/M1Sample.test.ts:51:    expect(readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8')).toBe(puml);
+test/MOF/M1/M1Sample.test.ts:57:    const svg = readFileSync(gen.packageFile('Web4MDA-sample.svg', 'src', 'svg'), 'utf8');
+test/MOF/M1/M1Layout.test.ts:28:      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, Ctor | undefined>)[c.name];
+test/MOF/M1/M1Layout.test.ts:29:      if (ctor === undefined) throw new Error(`LayoutOracle: src/${c.sourceUnit}.ts exports no ${c.name}`);
+test/MOF/M1/M1Layout.test.ts:75:    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/
+test/MOF/M1/M1Layout.test.ts:142:      const ctor = ((await import(pathToFileURL(`src/${c.sourceUnit}.ts`).href)) as Record<string, (new () => UcpComponent) | undefined>)
+test/MOF/M1/M1Layout.test.ts:212:    const src = new Tree().init('src').files.filter((f) => f.endsWith('.ts'));

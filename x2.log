@@ -1,0 +1,197 @@
+(node:2535953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2535967) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2536049) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Graph.test.ts (23 tests | 1 failed) 240ms
+   ❯ M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) (15)
+     × the PlantUML carries every node with its kind and generics, and every edge 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the PlantUML carries every node with its kind and generics, and every edge
+AssertionError: M2AbstractAttribute instanceOf M3Attribute: expected '@startuml\n\' Web4MDA-graph — the cla…' to contain 'M3Attribute <|-- M2AbstractAttribute'
+
+- Expected
++ Received
+
+- M3Attribute <|-- M2AbstractAttribute
++ @startuml
++ ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
++ title Web4MDA-graph: 67 modelled classes, 86 edges
++ class AttributeModel
++ class ClassModel
++ interface Component
++ interface Container<T>
++ class DefaultFile
++ class DefaultFolder
++ class Defaults
++ interface Displayable
++ interface File
++ class FileModel
++ interface Folder
++ class ImportModel
++ abstract class Interface
++ abstract class ItemModel
++ class M1Class
++ class M1Graph
++ class M1Layout
++ class M1Sample
++ class M2AbstractAttribute
++ class M2AbstractClass
++ class M2AbstractCollection
++ class M2AbstractRelationship
++ class M2ES2020Attribute
++ class M2ES2020Class
++ class M2MermaidAttribute
++ class M2MermaidClass
++ class M2OoshClass
++ class M2PlantUmlAttribute
++ class M2PlantUmlClass
++ class M2ThinglishClass
++ class M2ThinglishTypescriptClass
++ class M2TypescriptAttribute
++ class M2TypescriptClass
++ class M3Attribute
++ class M3Class
++ abstract class M3Element<M>
++ class M3Method
++ class M3Relationship
++ class MethodModel
++ abstract class Model
++ class Mof
++ class Namespace
++ class NodeShell
++ class NpmDependency
++ class NpmDependencyModel
++ class NpmPackage
++ class NpmPackageModel
++ class OoshUnit
++ class OoshUnitModel
++ class Package
++ class PackageModel
++ class ParameterModel
++ class PlantUmlServer
++ class PlantUmlServerModel
++ class RadicalOopGate
++ class RadicalOopGateModel
++ class RelationshipModel
++ interface Tree
++ class TypeAliasModel
++ abstract class TypedModel
++ abstract class UcpComponent<M>
++ abstract class UcpUnit<M>
++ interface Unit
++ class Version
++ interface View
++ class Web4MDA
++ class Web4MDAModel
++ ItemModel <|-- AttributeModel
++ ItemModel <|-- ClassModel
++ Tree <|-- Component
++ Tree <|-- Container
++ UcpComponent <|-- DefaultFile : <FileModel>
++ File <|.. DefaultFile
++ UcpComponent <|-- DefaultFolder : <FileModel>
++ Folder <|.. DefaultFolder
++ Interface <|-- Displayable
++ Unit <|-- File
++ ItemModel <|-- FileModel
++ File <|-- Folder
++ Container <|.. Folder : <File>
++ ItemModel <|-- ImportModel
++ TypedModel <|-- ItemModel
++ UcpComponent <|-- M1Class : <ClassModel>
++ UcpComponent <|-- M1Graph : <ClassModel>
++ UcpComponent <|-- M1Layout : <FileModel>
++ UcpComponent <|-- M1Sample : <ClassModel>
++ UcpComponent <|-- M2AbstractAttribute : <AttributeModel>
++ M2AbstractAttribute ..> M3Attribute : <<instanceOf>>
++ M2TypescriptClass <|-- M2AbstractClass
++ M2AbstractClass ..> M3Class : <<instanceOf>>
++ M2AbstractRelationship <|-- M2AbstractCollection
++ M2AbstractCollection ..> M3Relationship : <<instanceOf>>
++ UcpComponent <|-- M2AbstractRelationship : <RelationshipModel>
++ M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
++ M2AbstractAttribute <|-- M2ES2020Attribute
++ M2ES2020Attribute ..> M3Attribute : <<instanceOf>>
++ UcpComponent <|-- M2ES2020Class : <ClassModel>
++ M2ES2020Class ..> M3Class : <<instanceOf>>
++ M2AbstractAttribute <|-- M2MermaidAttribute
++ M2MermaidAttribute ..> M3Attribute : <<instanceOf>>
++ M2ES2020Class <|-- M2MermaidClass
++ M2MermaidClass ..> M3Class : <<instanceOf>>
++ M2ES2020Class <|-- M2OoshClass
++ M2OoshClass ..> M3Class : <<instanceOf>>
++ M2AbstractAttribute <|-- M2PlantUmlAttribute
++ M2PlantUmlAttribute ..> M3Attribute : <<instanceOf>>
++ M2ES2020Class <|-- M2PlantUmlClass
++ M2PlantUmlClass ..> M3Class : <<instanceOf>>
++ M2ES2020Class <|-- M2ThinglishClass
++ M2ThinglishClass ..> M3Class : <<instanceOf>>
++ M2TypescriptClass <|-- M2ThinglishTypescriptClass
++ M2ThinglishTypescriptClass ..> M3Class : <<instanceOf>>
++ M2AbstractAttribute <|-- M2TypescriptAttribute
++ M2TypescriptAttribute ..> M3Attribute : <<instanceOf>>
++ M2ES2020Class <|-- M2TypescriptClass
++ M2TypescriptClass ..> M3Class : <<instanceOf>>
++ M3Element <|-- M3Attribute : <AttributeModel>
++ M3Element <|-- M3Class : <ClassModel>
++ UcpComponent <|-- M3Element : <M>
++ M3Element <|-- M3Method : <MethodModel>
++ M3Element <|-- M3Relationship : <RelationshipModel>
++ ItemModel <|-- MethodModel
++ Unit <|-- Model
++ DefaultFolder <|-- Namespace
++ UcpUnit <|-- NodeShell
++ UcpComponent <|-- NpmDependency : <NpmDependencyModel>
++ ItemModel <|-- NpmDependencyModel
++ UcpComponent <|-- NpmPackage : <NpmPackageModel>
++ ItemModel <|-- NpmPackageModel
++ UcpComponent <|-- OoshUnit : <OoshUnitModel>
++ ItemModel <|-- OoshUnitModel
++ UcpComponent <|-- Package : <PackageModel>
++ Container <|.. Package : <UcpComponent>
++ ItemModel <|-- PackageModel
++ ItemModel <|-- ParameterModel
++ UcpComponent <|-- PlantUmlServer : <PlantUmlServerModel>
++ ItemModel <|-- PlantUmlServerModel
++ UcpComponent <|-- RadicalOopGate : <RadicalOopGateModel>
++ ItemModel <|-- RadicalOopGateModel
++ ItemModel <|-- RelationshipModel
++ Interface <|-- Tree
++ ItemModel <|-- TypeAliasModel
++ Model <|-- TypedModel
++ UcpUnit <|-- UcpComponent : <M>
++ Displayable <|.. UcpComponent
++ Component <|.. UcpComponent
++ Folder <|.. UcpComponent
++ Unit <|.. UcpUnit
++ Interface <|-- Unit
++ Namespace <|-- Version
++ Interface <|-- View
++ UcpComponent <|-- Web4MDA : <Web4MDAModel>
++ ItemModel <|-- Web4MDAModel
++ @enduml
++
+
+ ❯ test/MOF/M1/M1Graph.test.ts:70:55
+     68|     expect(puml).toContain('Displayable <|.. UcpComponent');
+     69|     for (const c of graph.classes) expect(puml, c.name).toMatch(new Re…
+     70|     for (const e of graph.edges) expect(puml, e.name).toContain(`${e.t…
+       |                                                       ^
+     71|     expect(puml).not.toMatch(/<\|-- \w+<T>/);
+     72|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  18:37:01
+   Duration  1.43s (transform 60%, tests 19%, setup 12%, import 9%)
+

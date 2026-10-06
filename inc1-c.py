@@ -1,0 +1,13 @@
+import sys; sys.path.insert(0, '/root/oopExpert-patches')
+from inc1lib import *
+c = Cat()
+e = c.entry('ucpUnitClass')
+m = meth('typeParameters', 'string[]', ["return ['M'];"], override=True)
+m = m.replace("          visibility: 'public',", "          visibility: 'public',\n          isStatic: true,")
+e = before(e, 'MethodModel', 'mof', m)
+c.put('ucpUnitClass', e)
+e = c.entry('npmPackageClass')
+e = remove(e, 'AttributeModel', 'children')
+if '      attributes: [\n      ],\n' in e: e = e.replace('      attributes: [\n      ],\n', '')
+c.put('npmPackageClass', e)
+c.save(); print('inc1-c applied')

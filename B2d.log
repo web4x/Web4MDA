@@ -1,0 +1,35 @@
+(node:1644692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1644704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1644783) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > has the radical-OOP shape (spec §3)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > every generation step ends with its process constructor — a silent no-op pipeline is RED (mof.md §6, as amended: the chain is Web4MDA.steps, not package.json)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > every catalogued class has a distinct, once-minted uuid (D1)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > splits abstract and concrete classes — the PARTITION LAW against the flags of every model, never a pinned list (INC-1b)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > INC-1b: the partition law is FAILABLE — a split that drops a concrete class, or files a concrete class as abstract, is RED
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generated puml + mmd carry each class by name and uuid
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generated TS is identical to src/ (modulo comments/blank lines)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > the browser JS gate is failable: a JS parser REDs every TS residue the M1/M2 bodies carried, and stays GREEN on the same words as data (seed -> RED)
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generated JS is semantically identical: it executes as ES modules with the same behaviour
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs
+ ↓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry
+ ✓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; oopPO: the A claim "classNamed replaces the 74 entry methods" was false at A — 72 remained until B1) > GREEN on the real source: ONE init literal (placedModel) and NO catalogued name as a literal — every per-class entry method is gone 4ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; oopPO: the A claim "classNamed replaces the 74 entry methods" was false at A — 72 remained until B1) > is failable: a seeded per-class entry method, a seeded literal name list and a seeded defined() slot are each SEEN (seed -> RED) 2ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; oopPO: the A claim "classNamed replaces the 74 entry methods" was false at A — 72 remained until B1) > rule 5: a process that NEVER loads gets classes() -> THROW (exit 1, the message); a loaded control exits 0 (through Child, the sanctioned spawner) 1394ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed | 17 skipped (20)
+   Start at  21:38:51
+   Duration  2.96s (tests 51%, transform 35%, setup 11%, import 3%)
+

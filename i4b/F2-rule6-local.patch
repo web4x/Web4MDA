@@ -1,0 +1,853 @@
+From 5551d7418cd505f640f3a8bc6bbe38c3d1cbaed2 Mon Sep 17 00:00:00 2001
+From: freemium user <freemiumuser@example.com>
+Date: Mon, 5 Oct 2026 15:41:33 +0200
+Subject: [PATCH] =?UTF-8?q?I4b=20F2=20(local,=20under=20gate):=20eamd-ucp?=
+ =?UTF-8?q?=20rule=206=20=E2=80=94=20a=20shared=20interface/model/abstract?=
+ =?UTF-8?q?=20class=20is=20a=20unit=20of=20the=20SMALLEST=20Package=20encl?=
+ =?UTF-8?q?osing=20every=20user=20(I2=20dependency=20facts);=20used=20by?=
+ =?UTF-8?q?=20one=20component=20->=20in=20it?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+---
+ .../model/InternetProfileModelDefinition.ts   |  8 +--
+ .../src/js/EAM/layer2/InternetProfile.js      |  2 +-
+ .../src/js/EAM/layer3/InternetProfileModel.js | 11 ++++
+ .../mmd/EAM/layer3/InternetProfileModel.mmd   |  0
+ .../puml/EAM/layer3/InternetProfileModel.puml |  0
+ .../svg/EAM/layer3/InternetProfileModel.svg   |  0
+ .../EAM/layer2/InternetProfile.class.js       |  2 +-
+ .../EAM/layer3/InternetProfileModel.class.js  | 11 ++++
+ .../EAM/layer2/InternetProfile.class.ts       |  2 +-
+ .../EAM/layer3/InternetProfileModel.class.ts  | 11 ++++
+ .../InternetProfileModel.interface.thing      |  0
+ .../src/ts/EAM/layer2/InternetProfile.ts      |  2 +-
+ .../src/ts/EAM/layer3/InternetProfileModel.ts | 11 ++++
+ .../latest/model/M1LayoutDefinition.ts        | 65 ++++++++++++++++++-
+ .../latest/src/js/EAM/layer2/M1Layout.js      | 23 ++++++-
+ .../latest/src/mmd/EAM/layer2/M1Layout.mmd    |  4 ++
+ .../latest/src/puml/EAM/layer2/M1Layout.puml  |  4 ++
+ .../latest/src/svg/EAM/layer2/M1Layout.svg    |  2 +-
+ .../thinglish.js/EAM/layer2/M1Layout.class.js | 23 ++++++-
+ .../thinglish.ts/EAM/layer2/M1Layout.class.ts | 23 ++++++-
+ .../thinglish/EAM/layer2/M1Layout.class.thing | 23 ++++++-
+ .../latest/src/ts/EAM/layer2/M1Layout.ts      | 29 ++++++++-
+ .../model/SecureTransportModelDefinition.ts   |  8 +--
+ .../src/js/EAM/layer2/SecureTransport.js      |  2 +-
+ .../src/js/EAM/layer3/SecureTransportModel.js |  2 +-
+ .../mmd/EAM/layer3/SecureTransportModel.mmd   |  0
+ .../puml/EAM/layer3/SecureTransportModel.puml |  0
+ .../svg/EAM/layer3/SecureTransportModel.svg   |  0
+ .../EAM/layer2/SecureTransport.class.js       |  2 +-
+ .../EAM/layer3/SecureTransportModel.class.js  |  2 +-
+ .../EAM/layer2/SecureTransport.class.ts       |  2 +-
+ .../EAM/layer3/SecureTransportModel.class.ts  |  2 +-
+ .../SecureTransportModel.interface.thing      |  0
+ .../src/ts/EAM/layer2/SecureTransport.ts      |  2 +-
+ .../src/ts/EAM/layer3/SecureTransportModel.ts |  2 +-
+ .../src/js/EAM/layer3/InternetProfileModel.js | 11 ----
+ .../EAM/layer3/InternetProfileModel.class.js  | 11 ----
+ .../EAM/layer3/InternetProfileModel.class.ts  | 11 ----
+ .../src/ts/EAM/layer3/InternetProfileModel.ts | 11 ----
+ 39 files changed, 253 insertions(+), 71 deletions(-)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/model/InternetProfileModelDefinition.ts (85%)
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/puml/EAM/layer3/InternetProfileModel.puml (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/svg/EAM/layer3/InternetProfileModel.svg (100%)
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => InternetProfile}/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing (100%)
+ create mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/model/SecureTransportModelDefinition.ts (84%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/js/EAM/layer3/SecureTransportModel.js (58%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/puml/EAM/layer3/SecureTransportModel.puml (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/svg/EAM/layer3/SecureTransportModel.svg (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js (54%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts (56%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing (100%)
+ rename EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/{ => SecureTransport}/latest/src/ts/EAM/layer3/SecureTransportModel.ts (59%)
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+ delete mode 100644 EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InternetProfileModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+similarity index 85%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InternetProfileModelDefinition.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+index 5385e87..30c0c3c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/InternetProfileModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/model/InternetProfileModelDefinition.ts
+@@ -1,7 +1,7 @@
+-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
++import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
++import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
++import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
++import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+  * The model source of `InternetProfileModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js
+index f78dead..dcc1fc8 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/js/EAM/layer3/InternetProfileModel.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
+ import { TaggedProfile } from '../../../../../../latest/src/js/EAM/layer2/TaggedProfile.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js
+new file mode 100644
+index 0000000..07bd93a
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer3/InternetProfileModel.js
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/js/EAM/layer3/TaggedProfileModel.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/mmd/EAM/layer3/InternetProfileModel.mmd
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/InternetProfileModel.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/puml/EAM/layer3/InternetProfileModel.puml
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/InternetProfileModel.puml
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/puml/EAM/layer3/InternetProfileModel.puml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/InternetProfileModel.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/svg/EAM/layer3/InternetProfileModel.svg
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/InternetProfileModel.svg
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/svg/EAM/layer3/InternetProfileModel.svg
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js
+index fc0e581..8367586 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.class.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
+ import { TaggedProfile } from '../../../../../../latest/src/thinglish.js/EAM/layer2/TaggedProfile.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+new file mode 100644
+index 0000000..4266535
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/TaggedProfileModel.class.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts
+index 2d12847..f218f14 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer2/InternetProfile.class.ts
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.class.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
+ import { TaggedProfile } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedProfile.class.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+new file mode 100644
+index 0000000..fa6f4f3
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/TaggedProfileModel.class.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey: ObjectKey | undefined = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts
+index 80010f1..2367db4 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.ts
+@@ -1,4 +1,4 @@
+-import { InternetProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/InternetProfileModel.js';
++import { InternetProfileModel } from '../layer3/InternetProfileModel.js';
+ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+ import { TaggedProfile } from '../../../../../../latest/src/ts/EAM/layer2/TaggedProfile.js';
+ 
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+new file mode 100644
+index 0000000..0543e91
+--- /dev/null
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+@@ -0,0 +1,11 @@
++import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
++import { TaggedProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/TaggedProfileModel.js';
++
++export class InternetProfileModel extends TaggedProfileModel {
++  host = '';
++  port = 0;
++  objectKey: ObjectKey | undefined = undefined;
++  constructor() {
++    super();
++  }
++}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts
+index 3042aae..e8f2810 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts
+@@ -64,6 +64,11 @@ export class M1LayoutDefinition {
+           declaredBy: 'M1Catalog',
+           isTypeOnly: true,
+         }),
++        new ImportModel().init({
++          uuid: '9f47b607-14de-4ad3-8893-46cf2acc2b6f',
++          name: 'M2AbstractDependency',
++          declaredBy: 'M2AbstractDependency',
++        }),
+       ],
+       attributes: [
+         new AttributeModel().init({
+@@ -116,6 +121,20 @@ export class M1LayoutDefinition {
+           visibility: 'private',
+           initializer: 'new Map()',
+         }),
++        new AttributeModel().init({
++          uuid: '13de7c28-ae55-4024-9189-36b855c89402',
++          name: 'dependency',
++          type: 'M2AbstractDependency | undefined',
++          visibility: 'private',
++          initializer: 'undefined',
++        }),
++        new AttributeModel().init({
++          uuid: '7805ea0c-7e26-4963-a1bf-d2b5fd64fed7',
++          name: 'visiting',
++          type: 'Set<string>',
++          visibility: 'private',
++          initializer: 'new Set()',
++        }),
+         new AttributeModel().init({
+           uuid: 'a4301984-a570-4147-add3-f5afd0a3f27c',
+           name: 'standIn',
+@@ -185,6 +204,7 @@ export class M1LayoutDefinition {
+             'this.latest = Version.latest(this.pkg);',
+             'for (const c of catalog.classes()) this.models.set(c.name, c);',
+             'for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));',
++            'this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)',
+             'for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));',
+             'const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))',
+             'this.models.set(placed.name, placed);',
+@@ -294,10 +314,53 @@ export class M1LayoutDefinition {
+             'if (binders.length === 1 && binders[0] !== undefined) return binders[0];',
+             'const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);',
+             'if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];',
+-            'return this.packageName;',
++            'return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)',
+           ],
+           visibility: 'public',
+         }),
++        new MethodModel().init({
++          uuid: 'b53e4983-5d6d-44c7-8fb3-73502a03fa7a',
++          name: 'enclosing',
++          parameters: [
++            new ParameterModel().init({
++              uuid: '9dded715-d364-4f71-a93e-643e047d687a',
++              name: 'c',
++              type: 'ClassModel',
++              defaultValue: '',
++            }),
++          ],
++          returnType: 'string',
++          body: [
++            'if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle',
++            'this.visiting.add(c.name);',
++            'const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));',
++            'this.visiting.delete(c.name);',
++            'const first = chains[0];',
++            'if (first === undefined) return this.packageName; // used by nothing: a unit of the Package',
++            'return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;',
++          ],
++          visibility: 'private',
++        }),
++        new MethodModel().init({
++          uuid: '07eca358-ddf0-4583-bf3c-d9e06ecf8810',
++          name: 'enclosures',
++          parameters: [
++            new ParameterModel().init({
++              uuid: '5909fe05-c38d-4556-bd2b-0e35c396a56d',
++              name: 'owner',
++              type: 'string',
++              defaultValue: '',
++            }),
++          ],
++          returnType: 'string[]',
++          body: [
++            'const out = [owner];',
++            "for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));",
++            'if (out[out.length - 1] !== this.packageName) out.push(this.packageName);',
++            'return out;',
++          ],
++          visibility: 'private',
++        }),
+         new MethodModel().init({
+           uuid: '1bffd546-c5fa-480a-91b0-47cd990d246b',
+           name: 'containerOf',
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
+index eaa923c..cdfd0d3 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
+@@ -4,6 +4,7 @@ import { Namespace } from '../../../../../../../../Namespace/latest/src/js/EAM/l
+ import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+ import { Version } from '../../../../../../../../Version/latest/src/js/EAM/layer2/Version.js';
+ import { Web4MDA } from '../../../../../../../../latest/src/js/EAM/layer2/Web4MDA.js';
++import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/js/EAM/layer2/M2AbstractDependency.js';
+ 
+ export class M1Layout extends UcpComponent {
+   static components = new Map();
+@@ -13,6 +14,8 @@ export class M1Layout extends UcpComponent {
+   models = new Map();
+   owners = new Map();
+   layers = new Map();
++  dependency = undefined;
++  visiting = new Set();
+   standIn = false;
+   constructor() {
+     super();
+@@ -39,6 +42,7 @@ export class M1Layout extends UcpComponent {
+     this.latest = Version.latest(this.pkg);
+     for (const c of catalog.classes()) this.models.set(c.name, c);
+     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
++    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+     this.models.set(placed.name, placed);
+@@ -87,7 +91,24 @@ export class M1Layout extends UcpComponent {
+     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
+     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
+-    return this.packageName;
++    return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)
++  }
++
++  enclosing(c) {
++    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
++    this.visiting.add(c.name);
++    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
++    this.visiting.delete(c.name);
++    const first = chains[0];
++    if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
++    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
++  }
++
++  enclosures(owner) {
++    const out = [owner];
++    for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));
++    if (out[out.length - 1] !== this.packageName) out.push(this.packageName);
++    return out;
+   }
+ 
+   containerOf(c) {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
+index 319a537..43890b2 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
+@@ -8,6 +8,8 @@ classDiagram
+     -Map~string, ClassModel~ models
+     -Map~string, string~ owners
+     -Map~string, string~ layers
++    -M2AbstractDependency | undefined dependency
++    -Set~string~ visiting
+     -standIn
+     +constructor()
+     +packageName string
+@@ -17,6 +19,8 @@ classDiagram
+     +load(catalog)$ Promise<void>
+     +layerOf(c) string
+     +ownerOf(c) string
++    -enclosing(c) string
++    -enclosures(owner) string[]
+     +containerOf(c) string
+     +isPackage(name) boolean
+     +classFolder(name, directory) UcpComponent
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
+index 8367fdc..1bf3264 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
+@@ -8,6 +8,8 @@ class M1Layout extends UcpComponent {
+   -models: Map<string, ClassModel> = new Map()
+   -owners: Map<string, string> = new Map()
+   -layers: Map<string, string> = new Map()
++  -dependency: M2AbstractDependency | undefined = undefined
++  -visiting: Set<string> = new Set()
+   -standIn = false
+   +constructor()
+   +packageName: string
+@@ -17,6 +19,8 @@ class M1Layout extends UcpComponent {
+   +{static} load(catalog: M1Catalog): Promise<void>
+   +layerOf(c: ClassModel): string
+   +ownerOf(c: ClassModel): string
++  -enclosing(c: ClassModel): string
++  -enclosures(owner: string): string[]
+   +containerOf(c: ClassModel): string
+   +isPackage(name: string): boolean
+   +classFolder(name: string, directory: string): UcpComponent
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
+index be32a3e..a7166f1 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="846px" preserveAspectRatio="none" style="width:630px;height:846px;background:#FFFFFF;" version="1.1" viewBox="0 0 630 846" width="630px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class M1Layout--><g class="entity" data-qualified-name="M1Layout" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="716.1719" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="608.2168" x="7" y="115"/><ellipse cx="272.5693" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M275.5381,136.6406 Q274.96,136.9375 274.3193,137.0781 Q273.6787,137.2344 272.9756,137.2344 Q270.4756,137.2344 269.1475,135.5938 Q267.835,133.9375 267.835,130.8125 Q267.835,127.6875 269.1475,126.0313 Q270.4756,124.375 272.9756,124.375 Q273.6787,124.375 274.3193,124.5313 Q274.9756,124.6875 275.5381,124.9844 L275.5381,127.7031 Q274.9131,127.125 274.3193,126.8594 Q273.7256,126.5781 273.1006,126.5781 Q271.7568,126.5781 271.0693,127.6563 Q270.3818,128.7188 270.3818,130.8125 Q270.3818,132.9063 271.0693,133.9844 Q271.7568,135.0469 273.1006,135.0469 Q273.7256,135.0469 274.3193,134.7813 Q274.9131,134.5 275.5381,133.9219 L275.5381,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="68.5781" x="293.0693" y="135.8467">M1Layout</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="614.2168" y1="147" y2="147"/><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="157.6484"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="307.583" x="27" y="163.9951">root: DefaultFolder | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="173.9453"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="318.2813" x="27" y="180.292">pkg: UcpComponent | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="190.2422"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="276.2129" x="27" y="196.5889">latest: Version | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="206.5391"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106.0596" x="27" y="212.8857">standIn = false</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="225.8359" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="150.0078" x="27" y="229.1826">packageName: string</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="239.1328"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="113.0117" x="27" y="245.4795">version: Version</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="255.4297"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="226.7207" x="27" y="261.7764">owningPackage: UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="614.2168" y1="269.0781" y2="269.0781"/><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="279.7266"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="477.0254" x="27" y="286.0732">components: Map&lt;string, new () =&gt; UcpComponent&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="296.0234"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="335.501" x="27" y="302.3701">models: Map&lt;string, ClassModel&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="312.3203"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="296.4883" x="27" y="318.667">owners: Map&lt;string, string&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="328.6172"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="288.3535" x="27" y="334.9639">layers: Map&lt;string, string&gt; = new Map()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="347.9141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="351.2607">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="364.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="310.9941" x="27" y="367.5576">layOutHome(catalog: M1Catalog, base): this</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="377.5078"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="455.6973" x="27" y="383.8545">populate(catalog: M1Catalog, components: UcpComponent): this</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="396.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="337.7363" x="27" y="400.1514">pathsOnly(catalog: M1Catalog, base): M1Layout</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="413.1016" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="294.9023" x="27" y="416.4482">load(catalog: M1Catalog): Promise&lt;void&gt;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="429.3984" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="207.0811" x="27" y="432.7451">layerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="445.6953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="215.2158" x="27" y="449.042">ownerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="461.9922" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="238.2939" x="27" y="465.3389">containerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="478.2891" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="235.2109" x="27" y="481.6357">isPackage(name: string): boolean</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="494.5859" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="416.9717" x="27" y="497.9326">classFolder(name: string, directory: string): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="510.8828" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="512.6338" x="27" y="514.2295">packageUnitFolder(model: ClassModel, directory: string): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="527.1797" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="360.2949" x="27" y="530.5264">packageFolder(segments: string[]): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="540.4766"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="482.8633" x="27" y="546.8232">descend(folder: UcpComponent, segments: string[]): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="559.7734" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="187.0586" x="27" y="563.1201">folders(): UcpComponent[]</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="573.0703"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="460.6328" x="27" y="579.417">collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="592.3672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="475.1729" x="27" y="595.7139">specifier(from: string, to: string, directory: string, file: string): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="608.6641" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="255.1514" x="27" y="612.0107">definitionPrefix(name: string): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="624.9609" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="326.9219" x="27" y="628.3076">definitionFolder(name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="638.2578"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="469.9775" x="27" y="644.6045">walk(a: { name: string }[], b: { name: string }[], file: string): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="654.5547"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="288.0391" x="27" y="660.9014">versionOf(owner: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="670.8516"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="277.4023" x="27" y="677.1982">folderOf(owner: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="687.1484"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="217.9775" x="27" y="693.4951">component(name: string): void</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="703.4453"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="582.2168" x="27" y="709.792">unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="719.7422"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="423.7529" x="27" y="726.0889">plain(parent: UcpComponent, name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="736.0391"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="257.585" x="27" y="742.3857">isComponent(name: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="752.3359"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="279.4053" x="27" y="758.6826">parentOf(name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="768.6328"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="235.457" x="27" y="774.9795">boundModel(name: string): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="784.9297"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="350.4033" x="27" y="791.2764">descends(name: string, ancestor: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="801.2266"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="311.0146" x="27" y="807.5732">realises(name: string, iface: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="817.5234"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="172.7441" x="27" y="823.8701">bare(type: string): string</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="241.05" y="7"/><ellipse cx="256.05" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M259.0188,28.6406 Q258.4406,28.9375 257.8,29.0781 Q257.1594,29.2344 256.4563,29.2344 Q253.9563,29.2344 252.6281,27.5938 Q251.3156,25.9375 251.3156,22.8125 Q251.3156,19.6875 252.6281,18.0313 Q253.9563,16.375 256.4563,16.375 Q257.1594,16.375 257.8,16.5313 Q258.4563,16.6875 259.0188,16.9844 L259.0188,19.7031 Q258.3938,19.125 257.8,18.8594 Q257.2063,18.5781 256.5813,18.5781 Q255.2375,18.5781 254.55,19.6563 Q253.8625,20.7188 253.8625,22.8125 Q253.8625,24.9063 254.55,25.9844 Q255.2375,27.0469 256.5813,27.0469 Q257.2063,27.0469 257.8,26.7813 Q258.3938,26.5 259.0188,25.9219 L259.0188,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="270.05" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="242.05" x2="380.1604" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="242.05" x2="380.1604" y1="47" y2="47"/></g><!--reverse link UcpComponent to M1Layout--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M311.11,73.35 C311.11,87.92 311.11,90.51 311.11,114.83" fill="none" id="UcpComponent-backto-M1Layout" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="311.11,55.35,305.11,73.35,317.11,73.35,311.11,55.35" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src bLLDZzem4Btlh_2jGH0990fLjCk5gcgbKhXiBuZ3n7PO2yUEOcTPH5VgZ-Wlx2_f9E732I7GKnBxpVFCUpFE1p8RV8UTpYpv-_iFVX0gmHWo_3Zi3pxrnpvZG-OFep7pmr4uykcOXgFXe4_7uUYXX9u8-9lbYXdoJ9EfZXEjkB9a_q28lpSMhA3lX1xNJK1ca3mQcmgrxX75jyJhaAT99NX2deeTH7gTd2VLsWRaCuyWa_QBbeodv1V95EEHK9mX_FIUmvFDEgXcqmAMOBb1zfyyDKAhDcYi6PUr2gQv5hDyuo9hlLN8MOMNpmkeXDszK9HKiMyAboEGXkDIbsg5u8nQdHQORW9q0sl-0s8U77ZoPJnbdjclEkOU1GjIeqopmRHyxP4G3Ey4nBu8KwYeaomNfn7h6kegVOxldinFmBwOkPAxjbEFtLI9b1fOGn325wcEXU6FhrgmoQ4sdiuZZmQE9Hst-iAELWJgQ47SGWcpAENrbAClGaAj9GTLCEMXPQDMK3t2HCfpetPEe2kWOz-p4eTczuhESpFwBw83YU7hk7Ii35YkBaDynWt5QVQY8gQwZprv1qMt33LURMkvolcfbXBpzg8wDKXPnpSHT4t2gOW4rXDX3vo5jRf5v1w9X7IzEjjPpBUmEFgB55_Vwgus8HkSRP1o2tBZGK3sn0MIz-KAkxvv-LgM_cjvEvskAMSDcxLexPPCIaVk09x6kbvRFcSv83ltv2cbgeyDsXUpsN9g8d7gl0HI_AxJtT1OcEcrbC_Zw9VKMFyDDfG7DmxZVRaTQlmT5EDtjKcEysDgOm-Aubz6fytvfHmatcRr8141lL9HY1LvTfSq9F7-3m00?></g></svg>
+\ No newline at end of file
++<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="911px" preserveAspectRatio="none" style="width:630px;height:911px;background:#FFFFFF;" version="1.1" viewBox="0 0 630 911" width="630px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class M1Layout--><g class="entity" data-qualified-name="M1Layout" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="781.3594" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="608.2168" x="7" y="115"/><ellipse cx="272.5693" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M275.5381,136.6406 Q274.96,136.9375 274.3193,137.0781 Q273.6787,137.2344 272.9756,137.2344 Q270.4756,137.2344 269.1475,135.5938 Q267.835,133.9375 267.835,130.8125 Q267.835,127.6875 269.1475,126.0313 Q270.4756,124.375 272.9756,124.375 Q273.6787,124.375 274.3193,124.5313 Q274.9756,124.6875 275.5381,124.9844 L275.5381,127.7031 Q274.9131,127.125 274.3193,126.8594 Q273.7256,126.5781 273.1006,126.5781 Q271.7568,126.5781 271.0693,127.6563 Q270.3818,128.7188 270.3818,130.8125 Q270.3818,132.9063 271.0693,133.9844 Q271.7568,135.0469 273.1006,135.0469 Q273.7256,135.0469 274.3193,134.7813 Q274.9131,134.5 275.5381,133.9219 L275.5381,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="68.5781" x="293.0693" y="135.8467">M1Layout</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="614.2168" y1="147" y2="147"/><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="157.6484"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="307.583" x="27" y="163.9951">root: DefaultFolder | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="173.9453"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="318.2813" x="27" y="180.292">pkg: UcpComponent | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="190.2422"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="276.2129" x="27" y="196.5889">latest: Version | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="206.5391"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="438.3955" x="27" y="212.8857">dependency: M2AbstractDependency | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="222.8359"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106.0596" x="27" y="229.1826">standIn = false</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="242.1328" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="150.0078" x="27" y="245.4795">packageName: string</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="255.4297"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="113.0117" x="27" y="261.7764">version: Version</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="271.7266"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="226.7207" x="27" y="278.0732">owningPackage: UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="614.2168" y1="285.375" y2="285.375"/><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="296.0234"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="477.0254" x="27" y="302.3701">components: Map&lt;string, new () =&gt; UcpComponent&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="312.3203"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="335.501" x="27" y="318.667">models: Map&lt;string, ClassModel&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="328.6172"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="296.4883" x="27" y="334.9639">owners: Map&lt;string, string&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="344.9141"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="288.3535" x="27" y="351.2607">layers: Map&lt;string, string&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="361.2109"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="234.2334" x="27" y="367.5576">visiting: Set&lt;string&gt; = new Set()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="380.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="383.8545">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="396.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="310.9941" x="27" y="400.1514">layOutHome(catalog: M1Catalog, base): this</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="410.1016"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="455.6973" x="27" y="416.4482">populate(catalog: M1Catalog, components: UcpComponent): this</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="429.3984" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="337.7363" x="27" y="432.7451">pathsOnly(catalog: M1Catalog, base): M1Layout</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="445.6953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="294.9023" x="27" y="449.042">load(catalog: M1Catalog): Promise&lt;void&gt;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="461.9922" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="207.0811" x="27" y="465.3389">layerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="478.2891" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="215.2158" x="27" y="481.6357">ownerOf(c: ClassModel): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="491.5859"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="222.5918" x="27" y="497.9326">enclosing(c: ClassModel): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="507.8828"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="239.2852" x="27" y="514.2295">enclosures(owner: string): string[]</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="527.1797" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="238.2939" x="27" y="530.5264">containerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="543.4766" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="235.2109" x="27" y="546.8232">isPackage(name: string): boolean</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="559.7734" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="416.9717" x="27" y="563.1201">classFolder(name: string, directory: string): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="576.0703" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="512.6338" x="27" y="579.417">packageUnitFolder(model: ClassModel, directory: string): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="592.3672" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="360.2949" x="27" y="595.7139">packageFolder(segments: string[]): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="605.6641"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="482.8633" x="27" y="612.0107">descend(folder: UcpComponent, segments: string[]): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="624.9609" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="187.0586" x="27" y="628.3076">folders(): UcpComponent[]</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="638.2578"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="460.6328" x="27" y="644.6045">collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="657.5547" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="475.1729" x="27" y="660.9014">specifier(from: string, to: string, directory: string, file: string): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="673.8516" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="255.1514" x="27" y="677.1982">definitionPrefix(name: string): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="690.1484" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="326.9219" x="27" y="693.4951">definitionFolder(name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="703.4453"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="469.9775" x="27" y="709.792">walk(a: { name: string }[], b: { name: string }[], file: string): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="719.7422"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="288.0391" x="27" y="726.0889">versionOf(owner: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="736.0391"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="277.4023" x="27" y="742.3857">folderOf(owner: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="752.3359"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="217.9775" x="27" y="758.6826">component(name: string): void</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="768.6328"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="582.2168" x="27" y="774.9795">unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="784.9297"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="423.7529" x="27" y="791.2764">plain(parent: UcpComponent, name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="801.2266"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="257.585" x="27" y="807.5732">isComponent(name: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="817.5234"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="279.4053" x="27" y="823.8701">parentOf(name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="833.8203"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="235.457" x="27" y="840.167">boundModel(name: string): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="850.1172"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="350.4033" x="27" y="856.4639">descends(name: string, ancestor: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="866.4141"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="311.0146" x="27" y="872.7607">realises(name: string, iface: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="882.7109"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="172.7441" x="27" y="889.0576">bare(type: string): string</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="241.05" y="7"/><ellipse cx="256.05" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M259.0188,28.6406 Q258.4406,28.9375 257.8,29.0781 Q257.1594,29.2344 256.4563,29.2344 Q253.9563,29.2344 252.6281,27.5938 Q251.3156,25.9375 251.3156,22.8125 Q251.3156,19.6875 252.6281,18.0313 Q253.9563,16.375 256.4563,16.375 Q257.1594,16.375 257.8,16.5313 Q258.4563,16.6875 259.0188,16.9844 L259.0188,19.7031 Q258.3938,19.125 257.8,18.8594 Q257.2063,18.5781 256.5813,18.5781 Q255.2375,18.5781 254.55,19.6563 Q253.8625,20.7188 253.8625,22.8125 Q253.8625,24.9063 254.55,25.9844 Q255.2375,27.0469 256.5813,27.0469 Q257.2063,27.0469 257.8,26.7813 Q258.3938,26.5 259.0188,25.9219 L259.0188,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="270.05" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="242.05" x2="380.1604" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="242.05" x2="380.1604" y1="47" y2="47"/></g><!--reverse link UcpComponent to M1Layout--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M311.11,73.44 C311.11,87.97 311.11,90.5 311.11,114.86" fill="none" id="UcpComponent-backto-M1Layout" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="311.11,55.44,305.11,73.44,317.11,73.44,311.11,55.44" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src bLNHQjim57tlL-Xj2ecX6LaoJ5iOAME3PIsCxgNquLgwJaKLoLXosz0LzX7xmdt9hkt4iHt7wPuYI-SUtNlFFSexjXX_WxNDFFlx-mzzCA71EJRvC3aTVpoT1L9EP329PpA8fj4q43CHJIVZKp6BfYSbj2B0Puz6EdOZahbT9TQWyUpbXB7WnNdmIhmoiTrt8Lj0SkPyginon0m-CJvWvnUDu0jsNfmGaWzodjHQ7x9BZ27J_hFL4bFsYsL6OgmCIe9NwnoUF2p3PZOzO0qU7R7_nDGfQ_gWAojHjogOvxrOv0TxMTidGvnDUFcx1zMmVYjKOaBTHYFM17__AI8O27zPxVOLyAYSyaGQiX_epveNq4vv0Mbcv5T3sp5eXxGr5DOGE1FUfWLcc81uW2L-XnM6cqJpRIhZAlDVx0gv00_QqasByRnSZbW43WSXy_VA5JBP9CkxtucjJqnTobtyi9gk1Fozkp9wtNVhTbmRaTg2x0WY-7LgLyhXsQDLyc9J6wPNCHTXJVD1lVf2xpv4GFfew-ZZA2PBqV62S7jMWMxlDf9uK4Sk72ftNIh5JKqgWaJMQWHJCEMXfQaQg16JAiLSytKjiAv5RH9kZDeOanSkgMVqNqGR4eVBLId-jkZz4BA24pJrF2vYckVadpTG3CjGnrj7HOy3ORMcl7dSfWQjs_WkWg5BKAXOKJqnZTEkiTxsD7d4OgLnJ_QShx0oETYQwvIMpsrLkv0TodQqyWdq0uUGlR0waBtUtf61khSFPHaybYzfzQJMzcXOsqFTpgHKv0t0weLervPRDWTakvciKchgsD7xmkOzjoQQNCSJIEcxJNUanyhD3wMyisDGKbFzHzYeFNImiVV-SMJfvI_iTt18jlvnBTk34VIFQDFk_584JGzZEqZ580vK5555tA-JZYHU_m40?></g></svg>
+\ No newline at end of file
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
+index be62bf1..b0a4920 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
+@@ -4,6 +4,7 @@ import { Namespace } from '../../../../../../../../Namespace/latest/src/thinglis
+ import { UcpComponent } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
+ import { Version } from '../../../../../../../../Version/latest/src/thinglish.js/EAM/layer2/Version.class.js';
+ import { Web4MDA } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/Web4MDA.class.js';
++import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/thinglish.js/EAM/layer2/M2AbstractDependency.class.js';
+ 
+ export class M1Layout extends UcpComponent {
+   static components = new Map();
+@@ -13,6 +14,8 @@ export class M1Layout extends UcpComponent {
+   models = new Map();
+   owners = new Map();
+   layers = new Map();
++  dependency = undefined;
++  visiting = new Set();
+   standIn = false;
+   constructor() {
+     super();
+@@ -39,6 +42,7 @@ export class M1Layout extends UcpComponent {
+     this.latest = Version.latest(this.pkg);
+     for (const c of catalog.classes()) this.models.set(c.name, c);
+     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
++    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+     this.models.set(placed.name, placed);
+@@ -87,7 +91,24 @@ export class M1Layout extends UcpComponent {
+     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
+     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
+-    return this.packageName;
++    return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)
++  }
++
++  enclosing(c) {
++    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
++    this.visiting.add(c.name);
++    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
++    this.visiting.delete(c.name);
++    const first = chains[0];
++    if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
++    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
++  }
++
++  enclosures(owner) {
++    const out = [owner];
++    for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));
++    if (out[out.length - 1] !== this.packageName) out.push(this.packageName);
++    return out;
+   }
+ 
+   containerOf(c) {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
+index 19bfff4..62df446 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
+@@ -6,6 +6,7 @@ import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EA
+ import { Version } from '../../../../../../../../Version/latest/src/thinglish.ts/EAM/layer2/Version.class.js';
+ import { Web4MDA } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/Web4MDA.class.js';
+ import type { M1Catalog } from '../../../../../../M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.js';
++import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/thinglish.ts/EAM/layer2/M2AbstractDependency.class.js';
+ 
+ export class M1Layout extends UcpComponent<FileModel> {
+   private static components: Map<string, new () => UcpComponent> = new Map();
+@@ -15,6 +16,8 @@ export class M1Layout extends UcpComponent<FileModel> {
+   private models: Map<string, ClassModel> = new Map();
+   private owners: Map<string, string> = new Map();
+   private layers: Map<string, string> = new Map();
++  private dependency: M2AbstractDependency | undefined = undefined;
++  private visiting: Set<string> = new Set();
+   private standIn = false;
+   constructor() {
+     super();
+@@ -41,6 +44,7 @@ export class M1Layout extends UcpComponent<FileModel> {
+     this.latest = Version.latest(this.pkg);
+     for (const c of catalog.classes()) this.models.set(c.name, c);
+     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
++    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+     this.models.set(placed.name, placed);
+@@ -89,7 +93,24 @@ export class M1Layout extends UcpComponent<FileModel> {
+     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
+     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
+-    return this.packageName;
++    return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)
++  }
++
++  private enclosing(c: ClassModel): string {
++    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
++    this.visiting.add(c.name);
++    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
++    this.visiting.delete(c.name);
++    const first = chains[0];
++    if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
++    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
++  }
++
++  private enclosures(owner: string): string[] {
++    const out = [owner];
++    for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));
++    if (out[out.length - 1] !== this.packageName) out.push(this.packageName);
++    return out;
+   }
+ 
+   containerOf(c: ClassModel): string {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
+index e0a195c..3cb1490 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
+@@ -8,6 +8,7 @@ dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+ dependency com.ceruleanCircle.Web4MDA.Version.latest
+ dependency com.ceruleanCircle.Web4MDA.Web4MDA.latest
+ dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
++dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractDependency.latest
+ 
+ class M1Layout extends UcpComponent<FileModel> {
+   static private attribute components: Map<string, new () => UcpComponent> = new Map()
+@@ -17,6 +18,8 @@ class M1Layout extends UcpComponent<FileModel> {
+   private attribute models: Map<string, ClassModel> = new Map()
+   private attribute owners: Map<string, string> = new Map()
+   private attribute layers: Map<string, string> = new Map()
++  private attribute dependency: M2AbstractDependency | undefined = undefined
++  private attribute visiting: Set<string> = new Set()
+   private attribute standIn = false
+ 
+   property packageName: string get {
+@@ -46,6 +49,7 @@ class M1Layout extends UcpComponent<FileModel> {
+     this.latest = Version.latest(this.pkg);
+     for (const c of catalog.classes()) this.models.set(c.name, c);
+     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
++    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+     this.models.set(placed.name, placed);
+@@ -94,7 +98,24 @@ class M1Layout extends UcpComponent<FileModel> {
+     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
+     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
+-    return this.packageName;
++    return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)
++  }
++
++  private enclosing(c: ClassModel): string {
++    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
++    this.visiting.add(c.name);
++    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
++    this.visiting.delete(c.name);
++    const first = chains[0];
++    if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
++    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
++  }
++
++  private enclosures(owner: string): string[] {
++    const out = [owner];
++    for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));
++    if (out[out.length - 1] !== this.packageName) out.push(this.packageName);
++    return out;
+   }
+ 
+   containerOf(c: ClassModel): string {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+index a656a67..f2cb6d8 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+@@ -6,6 +6,7 @@ import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/U
+ import { Version } from '../../../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
+ import { Web4MDA } from '../../../../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+ import type { M1Catalog } from '../../../../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
++import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/ts/EAM/layer2/M2AbstractDependency.js';
+ 
+ /**
+  * M1Layout — the EAMD.ucp layout of the generated tree as OBJECTS (spec/eamd-ucp.md, increment 3). ONE class owns
+@@ -30,6 +31,8 @@ export class M1Layout extends UcpComponent<FileModel> {
+   private models: Map<string, ClassModel> = new Map();
+   private owners: Map<string, string> = new Map();
+   private layers: Map<string, string> = new Map();
++  private dependency: M2AbstractDependency | undefined = undefined;
++  private visiting: Set<string> = new Set();
+   private standIn = false;
+ 
+   constructor() {
+@@ -65,6 +68,7 @@ export class M1Layout extends UcpComponent<FileModel> {
+     this.latest = Version.latest(this.pkg);
+     for (const c of catalog.classes()) this.models.set(c.name, c);
+     for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
++    this.dependency = new M2AbstractDependency().init().over(catalog); // the I2 dependency facts: who USES a class (rule 6)
+     for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
+     const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) — PLACED at its fixed location (design (a))
+     this.models.set(placed.name, placed);
+@@ -119,7 +123,30 @@ export class M1Layout extends UcpComponent<FileModel> {
+     if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+     const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
+     if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
+-    return this.packageName;
++    return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)
++  }
++
++  /**
++   * eamd-ucp rule 6 (oopPO, I4b F2): a shared interface, model or abstract class is a unit of the SMALLEST Package enclosing
++   * every class that USES it — the users are the I2 dependency facts (M2AbstractDependency's derived dependants), never a hand
++   * list, never its own move(); used by ONE component it lives in that component. Used by nothing, or in a cycle: the Package.
++   */
++  private enclosing(c: ClassModel): string {
++    if (this.dependency === undefined || this.visiting.has(c.name)) return this.packageName; // no facts yet, or a dependency cycle
++    this.visiting.add(c.name);
++    const chains = this.dependency.dependants(c.name).map((u) => this.enclosures(this.ownerOf(this.models.get(u) ?? c)));
++    this.visiting.delete(c.name);
++    const first = chains[0];
++    if (first === undefined) return this.packageName; // used by nothing: a unit of the Package
++    return first.find((owner) => chains.every((chain) => chain.includes(owner))) ?? this.packageName;
++  }
++
++  /** An owner and every Package around it, innermost first: the owner, its container, …, the Package. */
++  private enclosures(owner: string): string[] {
++    const out = [owner];
++    for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));
++    if (out[out.length - 1] !== this.packageName) out.push(this.packageName);
++    return out;
+   }
+ 
+   /** The component a class is PACKAGED IN (Tron: the `packagedIn` relationship unit, its ONE placement fact) — '' when none. */
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SecureTransportModelDefinition.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+similarity index 84%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SecureTransportModelDefinition.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+index 08846b3..d45b5c9 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/SecureTransportModelDefinition.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/model/SecureTransportModelDefinition.ts
+@@ -1,7 +1,7 @@
+-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
+-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
++import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
++import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
++import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
++import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+ 
+ /**
+  * The model source of `SecureTransportModel` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js
+index 1bf722c..1de9466 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/js/EAM/layer3/SecureTransportModel.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.js';
+ import { TaggedComponent } from '../../../../../../latest/src/js/EAM/layer2/TaggedComponent.js';
+ 
+ export class SecureTransport extends TaggedComponent {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/SecureTransportModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer3/SecureTransportModel.js
+similarity index 58%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/SecureTransportModel.js
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer3/SecureTransportModel.js
+index 4acc6a9..44b6411 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/SecureTransportModel.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer3/SecureTransportModel.js
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/js/EAM/layer3/TaggedComponentModel.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/mmd/EAM/layer3/SecureTransportModel.mmd
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/SecureTransportModel.puml b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/puml/EAM/layer3/SecureTransportModel.puml
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/SecureTransportModel.puml
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/puml/EAM/layer3/SecureTransportModel.puml
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/SecureTransportModel.svg b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/svg/EAM/layer3/SecureTransportModel.svg
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/SecureTransportModel.svg
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/svg/EAM/layer3/SecureTransportModel.svg
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js
+index 43e24be..1762591 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.class.js';
+ import { TaggedComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/TaggedComponent.class.js';
+ 
+ export class SecureTransport extends TaggedComponent {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+similarity index 54%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+index f1e971f..6944398 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer3/SecureTransportModel.class.js
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.class.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/TaggedComponentModel.class.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts
+index 0c588b8..38bd10b 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer2/SecureTransport.class.ts
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.class.js';
+ import { TaggedComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/TaggedComponent.class.js';
+ 
+ export class SecureTransport extends TaggedComponent<SecureTransportModel> {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+similarity index 56%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+index e283272..2f9add5 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.ts/EAM/layer3/SecureTransportModel.class.ts
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.class.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/TaggedComponentModel.class.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   override tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing
+similarity index 100%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts
+index 3e714ce..4c6d92c 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer2/SecureTransport.ts
+@@ -1,4 +1,4 @@
+-import { SecureTransportModel } from '../../../../../../latest/src/ts/EAM/layer3/SecureTransportModel.js';
++import { SecureTransportModel } from '../layer3/SecureTransportModel.js';
+ import { TaggedComponent } from '../../../../../../latest/src/ts/EAM/layer2/TaggedComponent.js';
+ 
+ export class SecureTransport extends TaggedComponent<SecureTransportModel> {
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/SecureTransportModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+similarity index 59%
+rename from EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+rename to EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+index c44ec83..4112246 100644
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/SecureTransportModel.ts
++++ b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/ts/EAM/layer3/SecureTransportModel.ts
+@@ -1,4 +1,4 @@
+-import { TaggedComponentModel } from './TaggedComponentModel.js';
++import { TaggedComponentModel } from '../../../../../../latest/src/ts/EAM/layer3/TaggedComponentModel.js';
+ 
+ export class SecureTransportModel extends TaggedComponentModel {
+   override tag = 20;
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js
+deleted file mode 100644
+index 156a2aa..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/InternetProfileModel.js
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
+deleted file mode 100644
+index 037859b..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/InternetProfileModel.class.js
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.class.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
+deleted file mode 100644
+index 089b04a..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/InternetProfileModel.class.ts
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.class.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey: ObjectKey | undefined = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+diff --git a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts b/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts
+deleted file mode 100644
+index cae67d6..0000000
+--- a/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/InternetProfileModel.ts
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import { ObjectKey } from '../../../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+-import { TaggedProfileModel } from './TaggedProfileModel.js';
+-
+-export class InternetProfileModel extends TaggedProfileModel {
+-  host = '';
+-  port = 0;
+-  objectKey: ObjectKey | undefined = undefined;
+-  constructor() {
+-    super();
+-  }
+-}
+-- 
+2.25.1
+

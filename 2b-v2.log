@@ -1,0 +1,635 @@
+(node:71276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71541) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-iso
+
+(node:71847) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71881) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71862) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71850) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71910) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71959) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71943) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71979) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71947) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:71969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+4:00:44 PM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-iso/test/MOF/MofLayoutAC5.test.ts
+(node:72715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > File and Folder are interfaces: File extends Tree (a LEAF, NOT a Unit — Tron 2026-09-30); Folder extends File and adds nothing but narrowed children + add 119ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > every concrete catalogued MODEL (derived: extends TypedModel) holds references beside uuid — an own [] data field in its JSON 136ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > the package graph, the whole MOF and the M2AbstractClass chain render with EVERY fs read API trapped — zero reads 479ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > M1Layout has the radical-OOP shape 24ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > every concrete catalogued UNIT (derived, the placed M1Catalog included) exposes a FROZEN, NON-LIVE view; a push throws and changes nothing 247ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 270ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > both dialects have the §3 shape, create themselves through M3, and file one type per file by kind 53ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog 511ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED) 557ms
+(node:72743) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail 362ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build 324ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > the jail root IS this repository — otherwise every arm below is confounded 2ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > CONTROL: a well-formed write CHANGES the file — the unchanged-on-disk probe below can see a change 72ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > binds 127.0.0.1 ONLY: the OS reports 127.0.0.1/IPv4 and the port is unreachable on ::1 44ms
+ ✓ test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous) 1031ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > binds 127.0.0.1 ONLY: the port is unreachable on every non-loopback IPv4 of this host 53ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name 253ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > escapes — '..', absolute, folder link (new + existing), file link, dangling link — each REFUSED by its NAMED guard; nothing outside changes or appears 61ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > the three CORS-simple Content-Types — and none at all — are each REFUSED; the file is UNCHANGED 38ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > a foreign Origin — another site, 'null', another port, the localhost name — is REFUSED, file UNCHANGED; its own Origin is admitted 53ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.js: interface members throw, Interface is an empty marker, imports name the kind 147ms
+(node:71947) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > a foreign Host — a rebinding name, localhost, another port — is REFUSED by FileServer; none at all by node:http; the file is UNCHANGED 24ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > only POST: GET, PUT and a CORS preflight OPTIONS are REFUSED; nothing is written 30ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > the Interface marker declares that it implements nothing and binds nothing (a root declaration, not super inspection) 1ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > EVERY UcpComponent is a Folder (Tron: "all ucpComponents are folders holding their unit class and model files"): parent, children: File[], path 30ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > DefaultFile implements File and DefaultFolder implements Folder — both UcpComponents with a FileModel; implements is a SET (no duplicate Folder) 5ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > a Package is a Folder: its children are components (a component IS a UcpUnit) — the redefinition of children 1ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > the filesystem tree: a DefaultFolder holds DefaultFiles and sub-folders in ONE children collection 0ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > the catalog gate for cumulative implements/typeArguments: every declaring class with a superclass has an ancestor that declares (root Interface — UcpUnit reaches it through File → Tree) 26ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder 1297ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > a body over the 16 MiB cap is REFUSED and changes nothing 123ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > an operation outside the contract is REFUSED (no shell) 3ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > is failable: dropping the Folder realization from UcpComponent removes Folder from the rendered implements; a seeded extra realization appears 13ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > is failable: File is a Thinglish INTERFACE — seeding its model to a concrete class flips its file kind (seed -> RED) 1ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > is failable: DefaultFile implements File / DefaultFolder implements Folder — dropping the realization changes the rendering (seed -> RED) 7ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED 384ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > a BrowserFolder/BrowserFile round trip of this variant equals the disk, both directions, list included 221ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 — replaced, not doubled: gen/ holds ONLY EAMD.ucp; no flat ts/js/thinglish/puml/svg/mmd/oosh/sample remains 1ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 — every generated import RESOLVES to an existing layout file 127ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from src > NO response of any kind — served, refused, failed, preflight, over-cap — carried an Access-Control-Allow-* header 3ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 is failable: a seeded WRONG specifier is reported unresolved — RED 4ms
+(node:73480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.js: implements is a static getter of Interface classes, inherited; imports are values by kind 912ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > the view READS the model: what the model tracks is exactly what the unit exposes (a leaf unit and a component) 1ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > round trip (the repo contract, spec/model-json.md): init(m.toJSON()) rebuilds references as RelationshipModel; a unit rebuilt from its model keeps uuid + references 1ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > is failable: the predicates go RED on a lossy JSON (references dropped) and on a live view 0ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > FINDING T5.4 kind (oopTester, measured on ed15542) — FIXED: an entry of kind `contains` is REFUSED at the one entry path (throws; nothing tracked, nothing exposed); a `references` entry is accepted 1ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > FINDING T5.4 read-only (oopTester, measured on ed15542) — FIXED: entries are FROZEN SNAPSHOTS; was: the view is frozen ONE level deep — `unit.references[0].target = …` does not throw and REWRITES the tracked reference in the model. Owner: oopExpert (frozen entries or copies). Flip when fixed. 0ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · 87a49ef re-gate · the model FIELD is a second entry path (oopTester finding) > FINDING T5.4 one-entry-path (oopTester, measured on 87a49ef) — FIXED: once a unit tracks a model, an outside holder cannot reassign its references (non-writable at tracking time: the assignment THROWS); the unit exposes only kind references 0ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) > no src file (derived walk, comments + strings stripped) reaches for a link API, a shell ln, a store/synchroniser type or a sync call 43ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) > the Unit API surface (Unit, UcpUnit, TypedModel, RelationshipModel prototypes) has `references` and NO link/store/sync/resolve/attach member 35ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, no sync (oopTester) > is failable: both scans go RED on a seeded link call, a Store type, a sync call and a linkTo member — and NOT on the doc sentence 1ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds, failable both ways) > tsc: model.references accepts an entry; unit.references.push is a type error 1628ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > the jail root IS this repository — otherwise every arm below is confounded 0ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > CONTROL: a well-formed write CHANGES the file — the unchanged-on-disk probe below can see a change 18ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > binds 127.0.0.1 ONLY: the OS reports 127.0.0.1/IPv4 and the port is unreachable on ::1 1ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > binds 127.0.0.1 ONLY: the port is unreachable on every non-loopback IPv4 of this host 12ms
+(node:71947) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > escapes — '..', absolute, folder link (new + existing), file link, dangling link — each REFUSED by its NAMED guard; nothing outside changes or appears 81ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > the three CORS-simple Content-Types — and none at all — are each REFUSED; the file is UNCHANGED 19ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > a foreign Origin — another site, 'null', another port, the localhost name — is REFUSED, file UNCHANGED; its own Origin is admitted 18ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > a foreign Host — a rebinding name, localhost, another port — is REFUSED by FileServer; none at all by node:http; the file is UNCHANGED 6ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > only POST: GET, PUT and a CORS preflight OPTIONS are REFUSED; nothing is written 3ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run) 1935ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > a body over the 16 MiB cap is REFUSED and changes nothing 103ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > an operation outside the contract is REFUSED (no shell) 4ms
+ ✓ test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · the GENERATED JS executes it (oopTester) > generated NodeShell (layout js): references [] by default, frozen, non-live; tracks what its model holds 387ms
+ ✓ test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous) 1478ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.ts: the same files as .class.ts / .interface.ts, abstract members kept, implements typed and TYPE-CHECKED by tsc 701ms
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > a BrowserFolder/BrowserFile round trip of this variant equals the disk, both directions, list included 531ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > A: the expected set comes from the MODEL — MOF classes + the placed M1Catalog; abstract classes are Package units 7ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > B/C/F: the committed gen/ holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else 25ms
+(node:73718) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/ComponentModelInc3.test.ts > AC3 (oopTester) — FileServer over real HTTP in a child process, from generated > NO response of any kind — served, refused, failed, preflight, over-cap — carried an Access-Control-Allow-* header 1ms
+ × test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed gen/ 2780ms
+   → Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > convention 5 — templates: typeParameters on the template (Tree<C>), typeArguments on the binder (Package), in both dialects, at runtime 331ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization 1641ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > is failable: Package is a Folder THROUGH UcpComponent — dropping its generalization changes the rendering (seed -> RED) 1ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC2 — toJSON() == attributes: exactly the model's data keys, no methods; adding an attribute adds a key 3ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC3 — round trip: init(m.toJSON()) reconstructs m on every attribute, nested models included 1ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC4 — generated from the model: the mechanism is ONE base method pair on Model, carried by every catalogued XModel; the base is reproduced by the generator 72ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > is failable: a lossy toJSON (dropping a key) breaks the round trip; a JSON with a foreign key is rejected by tsc (AC1 above) not by the runtime 0ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md · re-gate FAILABILITY arms (oopTester) > AC1 is failable (independent tsc): MUTATING an XModel (add an attribute) makes the OLD literal RED; the updated literal GREEN 747ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND 362ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md · re-gate FAILABILITY arms (oopTester) > AC4 is failable/derived (catalog): every *Model descends Model and NONE declares its own toJSON/init — except ItemModel's init, the ONE central-defaults hook (AC7) (drift-proof) 74ms
+(node:73894) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:73929) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction 331ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them 1ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > is failable: a seeded interface shows up in implements (both dialects) and in the diagram 7ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects a type error > is failable: tsc (the gate instrument) FAILS on a .ts referencing an unknown type 371ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > has the radical-OOP shape (spec §3) 9ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > M3 MUST NOT depend on M2 (Tron): no file in src/MOF/M3 imports from M2 8ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > is failable: the import gate SEES an /M2/ import where one genuinely exists (M1 imports M2) 20ms
+(node:73953) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > the accessor consults NOTHING: type() reads the attached model, and the catalog is not imported by UcpComponent 1ms
+(node:74043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 645ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T1: Tree is a TreeNode template — Tree<C = Tree>, an Interface, typeParameters [C] 5ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T1: Container is RETIRED — no src file, no catalog class, no reference in any interfaces/superclass/typeArguments, not in the graph (derived scan) 105ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T2: File is NOT a Unit — Unit is not in its chain nor its implements, and nothing in its chain defines uuid (T7: raw files carry none) 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T2: a File LEAF — children empty, FROZEN, one shared value, no add; a push is refused 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T2: path and breadcrumb are DERIVED by walking parent (move the leaf -> its path moves) 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T3: Folder is a File that contains — Folder extends File; concrete folders add and hold children 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T4: UcpUnit extends File and realises Unit — a unit is a file that is ALSO unique 7ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T5.1: a unit WITH a model is unique — a v4 uuid, a different one per instance 1ms
+ ↓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T5.2-T5.5: ONE central place, ln-link references, references tracked in UnitModel, copies in sync — HELD (the Unit/scenario store) / references = increment 2
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T6: UcpComponent extends UcpUnit, implements Displayable + Component + Folder, holds UcpUnits ONLY (runtime guard) 2ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T7: Model extends Unit — every object with a model is a unit 0ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T8: DefaultFile is a UcpComponent — therefore a unit (uuid) and a folder (add) 1ms
+ ↓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T8: DefaultFile as the layer-2 async Node fs wrapper, and a layer-4 BrowserFile executed server-side — NOT BUILT (spec'd LATER)
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > the model draws the new chain — Tree <|-- File, File <|-- Folder, File <|-- UcpUnit, Unit <|.. UcpUnit, UcpUnit <|-- UcpComponent 18ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate 1007ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > has the radical-OOP shape (spec §3) 17ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > every generation step ends with its process constructor — a silent no-op pipeline is RED (mof.md §6, as amended: the chain is Web4MDA.steps, not package.json) 9ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919) 41ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > every catalogued class has a distinct, once-minted uuid (D1) 39ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > AC1 is failable by the HAZARD: REAL TypeScript source files with each factory spelling are SEEN (seed -> RED) 40ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class 187ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > splits abstract and concrete classes — the PARTITION LAW against the flags of every model, never a pinned list (INC-1b) 87ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > INC-1b: the partition law is FAILABLE — a split that drops a concrete class, or files a concrete class as abstract, is RED 139ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop) 274ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd 59ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated puml + mmd carry each class by name and uuid 38ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED) 712ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED) 149ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > AC1 secondary — the file scan also catches the four spellings (generic, async, arrow property, generic call) 6ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC import of a node builtin (node:x OR bare, from module.builtinModules); node capability is a dynamic import 26ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN) 3ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919) 282ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED) 5ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED) 8ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > every M2 class is constructed like any class — new M2X().init() — with no factory in between (AC1) 1ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > c2-discovery: real oosh c2.get.functions lists the generated odocker object.verbs 320ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED) 429ms
+(node:74581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable) 28ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process 383ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated TS is identical to src/ (modulo comments/blank lines) 539ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · production classes (oopTester) > T4 (F1): every concrete LEAF unit (UcpUnit, not UcpComponent — derived from the catalog) has its model and a v4 uuid 38ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · production classes (oopTester) > T6 (F2): a Package's children is EVERYTHING held — its Version AND its sub-components; `components` is the NAMED narrower view 2ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · production classes (oopTester) > T6 (F2): ONE attach path — Version.latest attaches THROUGH add, and is minted once 7ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · production classes (oopTester) > T6 (F2): Package.add REFUSES a leaf at runtime, and nothing is silently kept 1ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · production classes (oopTester) > T6 (F2): NpmPackage.dependencies is its OWN relationship — not a filter over children 6ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · production classes (oopTester) > FINDING T6 one-path (oopTester, measured on 7a7304c) — FIXED: children is a FROZEN read-only view, so a push past Package.add THROWS and tsc refuses it; nothing lands 1ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways) > tsc: a model-less concrete UcpUnit does not compile (F1); Package.add rejects a leaf, accepts a component (F2) 1330ms
+ × test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named 2893ms
+   → Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 2075ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC8 — component-level typed init: new DefaultFolder().init({ … }) yields a FileModel, populated; the JSON is tsc-checked against FileModel 1563ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > create.result under REAL oosh: a GENERATED greeter returns via OOSH create.result (no shim) 37ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > create.result RUN is FAILABLE: a generated method that does NOT create.result yields empty $RESULT (seed -> RED) 36ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > round-trip: parse(generate(parse(x))) == parse(x) WITH uuids (deterministic, option C) for real odocker + oo 45ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > the browser JS gate is failable: a JS parser REDs every TS residue the M1/M2 bodies carried, and stays GREEN on the same words as data (seed -> RED) 19ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN 53ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > round-trip is FAILABLE: a dropped method in the text yields a different model (seed -> RED) 6ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > determinism sub-gate (option C): member uuids derive from owner+name, stable across parses 21ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > determinism is FAILABLE: a perturbed name / owner yields a different derived uuid (seed -> RED) 1ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > import-uuid determinism on the PROD surface: every OOSH unit that HAS imports gets a derived (deterministic) uuid — the REAL scripts plus the checked-in greeter as a guaranteed-non-empty guard (never hollow; a real script gaining imports is auto-covered) 12ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC8 — the call site is user-centric (R1): the sample and every src site pass a JSON, never a constructed model; seed the two-step call → RED 12ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC9 — no boilerplate in the leaf: every default component (the classes realizing File or Folder directly, derived from the catalog) declares its model class and what it adds, nothing else 115ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member 31ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC11 — start() initialized the MOF model; init reads it to pick the model class; a class without a declared model does not guess 3ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > is failable: a leaf whose runtime binding names the WRONG model class builds the wrong model — the declaration IS the truth the framework reads 1ms
+ ✓ test/TreeFileUnitRulings.test.ts > T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopTester) > generated: NodeShell has a v4 uuid; Package keeps Version + sub-component in children, names the view, refuses a leaf; latest once; npm deps are not children 634ms
+ ✓ test/TreeFileUnitInc1.test.ts > T2/T4/T6 · increment 1 · the GENERATED JS executes the same rules (oopTester) > generated: File is not a Unit; the leaf is frozen, shared, add-less; UcpComponent refuses a non-UcpUnit 149ms
+ ✓ test/TreeFileUnitInc1.test.ts > T2/T3/T4/T6 · increment 1 · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways) > tsc: a valid program compiles; each seed (add on a leaf, File as a Unit, a plain File into a UcpComponent) is a type error 1726ms
+(node:75030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (committed gen, model-derived oracle) > the Package folder is found (exactly one) and holds its own Version `latest` as a direct child 1ms
+ ✓ test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (committed gen, model-derived oracle) > BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does 80ms
+ ✓ test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (committed gen, model-derived oracle) > the OLD in-Version placement is absent: no `latest` folder anywhere below another `latest` 54ms
+ ✓ test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (committed gen, model-derived oracle) > is failable: the same predicates go RED on a seeded old in-Version placement and on a dropped component 17ms
+(node:75090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement 1641ms
+(node:75050) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75123) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75135) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical 5936ms
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > ONE entry path: once a unit tracks a model, an OUTSIDE holder of that model cannot reassign its references (throws); init() may re-track it 9ms
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > GREEN: a unit born with two references tracks FROZEN SNAPSHOTS of them — equal by value, not the caller's objects; read-only at every depth; JSON carries them 7ms
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > KIND: a unit's references are kind `references` ONLY — any other kind is REFUSED at the one entry path (throws, nothing tracked) 7ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — no model stores a path under ANY name: the catalog attribute scan (/path/i, anywhere in the name) is empty 65ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 name scan is failable: a seeded `filePath` attribute is RED, named 13ms
+(node:75162) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof) 1474ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model 745ms
+stdout | test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)
+AC2 value scan: CHECKED 11702 / ALLOWED 113 / TOTAL 11815 — PlantUmlServerModel.url = http://localhost:8089 [url] | NpmPackage.of().main = dist/Web4MDA.js [npm manifest] | NpmPackage.of().types = dist/Web4MDA.d.ts [npm manifest] | NpmPackage.of().startCommand = node scripts/node22.mjs 'node scripts/bootstrap.mjs' [npm manifest] | NpmPackage.of().testCommand = node scripts/node22.mjs 'node scripts/bootstrap.mjs test' [npm manifest] | catalog:ItemModel.methods[0].body[1] [method body] | catalog:Defaults.methods[1].body[0] [method body] | catalog:Mof.methods[4].body[13] [method body] | catalog:UcpUnit.methods[2].body[3] [method body] | catalog:UcpUnit.methods[3].body[2] [method body] | catalog:UcpUnit.methods[3].body[3] [method body] | catalog:UcpUnit.methods[3].body[4] [method body] | catalog:UcpUnit.methods[3].body[5] [method body] | catalog:UcpUnit.methods[4].body[2] [method body] | catalog:UcpUnit.methods[7].body[0] [method body] | catalog:UcpUnit.methods[11].body[0] [method body] | catalog:ClassModel.methods[2].body[0] [method body] | catalog:DefaultFile.methods[4].body[0] [method body] | catalog:DefaultFolder.methods[8].body[0] [method body] | catalog:FileServer.methods[2].body[0] [method body] | catalog:FileServer.methods[8].body[23] [method body] | catalog:FileServer.methods[9].body[5] [method body] | catalog:FileServer.methods[11].body[0] [method body] | catalog:FileServer.methods[11].body[1] [method body] | catalog:FileServer.methods[13].body[3] [method body] | catalog:FileServer.methods[14].body[6] [method body] | catalog:FileServer.methods[18].body[1] [method body] | catalog:FileServer.methods[18].body[4] [method body] | catalog:NodeJSFile.methods[1].body[0] [method body] | catalog:NodeJSFile.methods[2].body[0] [method body] | catalog:NodeJSFile.methods[3].body[0] [method body] | catalog:NodeJSFile.methods[4].body[0] [method body] | catalog:NodeJSFile.methods[5].body[0] [method body] | catalog:NodeJSFile.methods[6].body[0] [method body] | catalog:NodeJSFolder.methods[0].body[0] [method body] | catalog:NodeJSFolder.methods[1].body[0] [method body] | catalog:NodeJSFolder.methods[2].body[0] [method body] | catalog:NodeJSFolder.methods[3].body[0] [method body] | catalog:NpmPackage.methods[6].body[7] [method body] | catalog:NpmPackage.methods[7].body[6] [method body] | catalog:NpmPackage.methods[7].body[7] [method body] | catalog:NpmPackage.methods[7].body[9] [method body] | catalog:NpmPackage.methods[7].body[10] [method body] | catalog:NpmPackage.methods[7].body[15] [method body] | catalog:PlantUmlServerModel.attributes[0].initializer = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089' [url] | catalog:PlantUmlServer.methods[2].body[0] [method body] | catalog:NodeShell.methods[4].body[1] [method body] | catalog:NodeShell.methods[4].body[5] [method body] | catalog:NodeShell.methods[4].body[8] [method body] | catalog:NodeShell.methods[5].body[0] [method body] | catalog:NodeShell.methods[8].body[2] [method body] | catalog:OoshUnit.methods[1].body[0] [method body] | catalog:OoshUnit.methods[1].body[4] [method body] | catalog:OoshUnit.methods[1].body[5] [method body] | catalog:Namespace.methods[1].body[0] [method body] | catalog:Namespace.methods[2].body[2] [method body] | catalog:Web4MDA.methods[5].body[7] [method body] | catalog:Web4MDA.methods[6].body[0] [method body] | catalog:M1Graph.methods[16].body[0] [method body] | catalog:M1Layout.methods[1].body[12] [method body] | catalog:M1Layout.methods[2].body[4] [method body] | catalog:M1Layout.methods[2].body[5] [method body] | catalog:M1Layout.methods[2].body[7] [method body] | catalog:M1Layout.methods[3].body[2] [method body] | catalog:M1Layout.methods[11].body[5] [method body] | catalog:M1Layout.methods[11].body[6] [method body] | catalog:M1Layout.methods[21].body[0] [method body] | catalog:M1Layout.methods[23].body[0] [method body] | catalog:M1Sample.methods[5].body[0] [method body] | catalog:M1Sample.methods[6].body[11] [method body] | catalog:M1Sample.methods[6].body[17] [method body] | catalog:M1Sample.methods[6].body[23] [method body] | catalog:M1Sample.methods[13].body[3] [method body] | catalog:M2ES2020Class.methods[6].body[1] [method body] | catalog:M2ES2020Class.methods[25].body[0] [method body] | catalog:M2ES2020Class.methods[26].body[2] [method body] | catalog:M2ES2020Class.methods[26].body[3] [method body] | catalog:M2ES2020Class.methods[26].body[4] [method body] | catalog:M2ES2020Class.methods[26].body[8] [method body] | catalog:M2ES2020Class.methods[32].body[0] [method body] | catalog:M2MermaidAttribute.methods[0].body[1] [method body] | catalog:M2OoshClass.methods[2].body[0] [method body] | catalog:M2OoshClass.methods[2].body[1] [method body] | catalog:M2OoshClass.methods[2].body[5] [method body] | catalog:M2OoshClass.methods[5].body[1] [method body] | catalog:M2OoshClass.methods[5].body[12] [method body] | catalog:M2OoshClass.methods[5].body[18] [method body] | catalog:M2OoshClass.methods[6].body[0] [method body] | catalog:M2OoshClass.methods[7].body[11] [method body] | catalog:M2OoshClass.methods[7].body[15] [method body] | catalog:M2OoshClass.methods[7].body[16] [method body] | catalog:M2OoshClass.methods[7].body[20] [method body] | catalog:M2OoshClass.methods[8].body[1] [method body] | catalog:M2OoshClass.methods[9].body[4] [method body] | catalog:M2OoshClass.methods[9].body[9] [method body] | catalog:M2OoshClass.methods[10].body[2] [method body] | catalog:M2OoshClass.methods[10].body[5] [method body] | catalog:M2OoshClass.methods[12].body[4] [method body] | catalog:M2OoshClass.methods[12].body[5] [method body] | catalog:M2OoshClass.methods[13].body[4] [method body] | catalog:M2OoshClass.methods[15].body[0] [method body] | catalog:M2OoshClass.methods[19].body[1] [method body] | catalog:M2OoshClass.methods[19].body[2] [method body] | catalog:M2OoshClass.methods[19].body[3] [method body] | catalog:M2OoshClass.methods[19].body[4] [method body] | catalog:M2OoshClass.methods[19].body[7] [method body] | catalog:M2PlantUmlClass.methods[2].body[1] [method body] | catalog:M2ThinglishTypescriptClass.methods[1].body[0] [method body] | catalog:M2TypescriptClass.methods[1].body[0] [method body] | catalog:M2TypescriptClass.methods[1].body[14] [method body] | catalog:M2TypescriptClass.methods[1].body[26] [method body] | catalog:M2TypescriptClass.methods[5].body[0] [method body] | catalog:M2TypescriptClass.methods[11].body[0] [method body]
+
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances) 183ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > every new class has the radical-OOP shape; BrowserFile/BrowserFolder are Processes (the layer-4 marker) 4ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > binds 127.0.0.1 ONLY — measured from the OS in the child process, not from a constant 1ms
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind 302ms
+ ✓ test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN 4921ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN 269ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is semantically identical: it executes as ES modules with the same behaviour 1605ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > a BrowserFile/BrowserFolder round trip EQUALS the NodeJS round trip (both directions, list included) 344ms
+(node:75269) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 at RUNTIME: a class is NOT registered until its start() runs — start() IS the initialisation path, by behaviour 1ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > has the radical-OOP shape (spec §3) 7ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > renders every existing M1 class as a Mermaid classDiagram carrying its uuid 782ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > CONTROL: a well-formed write CHANGES the file — the side-effect probe below can see a change 12ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 escapes: '..', an absolute path and a symlink leaving the root are each REFUSED — and nothing lands outside 40ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: text/plain, form-urlencoded, multipart, Origin null, a foreign Origin, a foreign Host and the localhost name are each REFUSED and leave the file UNCHANGED 21ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > carries abstract, inheritance, visibility, static and getters in Mermaid syntax 2ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively) 53ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > INC-1b: the catalog oracle is FAILABLE — a M2MermaidClass that drops one class is RED (output vs catalog, never output vs itself) 31ms
+ ✓ test/TestBudget.test.ts > test budget — a test over 2.5s WITHOUT an explicit timeout is RED, named (the DERIVED rule, vitest.config.ts) > the rule lives in the REAL config: the default testTimeout is 2500 ms 4ms
+ ✓ test/TestBudget.test.ts > test budget — a test over 2.5s WITHOUT an explicit timeout is RED, named (the DERIVED rule, vitest.config.ts) > is failable: under the real config an unbudgeted 2.8s test times out, named; a budgeted one passes 7007ms
+(node:75293) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module 3ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs 6ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry 7ms
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > every concrete catalogued MODEL class tracks references: [] by default, as a data attribute in its JSON (derived) 468ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: an over-cap body is REFUSED and changes nothing; an operation outside the contract is refused 205ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 value scan is failable: a path smuggled into `description` is RED, named 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > path and breadcrumb are derived from the parent chain; a root is its own name 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — re-parenting changes path and breadcrumb of EVERY descendant, observed BEFORE and AFTER the move 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 re-parenting is failable against the REAL class: memoizing UcpUnit.prototype.path (where path lives since UcpUnit extends File) makes the check RED 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > a path in an npm field NOT on the named list is RED; the same value on a listed field is ALLOWED and counted 0ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > the scan walks NESTED data: a stored path inside an array of objects is SEEN (the 91 ImportModel.from hole) — RED 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > an attribute INITIALIZER is allowed only when every path-like literal in it is a host URL — a smuggled path literal is RED 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > the URL allowance is http/https WITH A HOST ONLY: a file: URL or a host-less https:///x is a filesystem path — RED (oopTester finding A, oopPO inc-3) 0ms
+ ✓ test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > every concrete catalogued UcpComponent SHOWS everything it holds — its Version included (derived from the catalog, loaded at runtime) 519ms
+ ✓ test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > is failable: a LIVE children getter (the 7a7304c shape: `return this.heldUnits`) is REPORTED — the push lands past add() (seed -> RED) 2ms
+ ✓ test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > is failable: a FILTERING children getter (the pre-2026-09-30 Package/NpmPackage shape) is REPORTED (seed -> RED) 1ms
+ ✓ test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > ONE attach path: the folder tree is written only inside UcpComponent.add (derived scan over every src file) 27ms
+ ✓ test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > ONE attach path is failable: a second path — a parent assignment, a heldUnits write, a push onto a children view — is SEEN (seed -> RED) 2ms
+ ✓ test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > named views: Package.components = its sub-components (not its Versions); NpmPackage.dependencies is its OWN relationship, never in children 1ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: a CORS preflight (OPTIONS) is REFUSED and never answered with an allow header 3ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > AC3 hardening: NO response carries an Access-Control-Allow-* header — refused, failed or served alike 13ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > the refusals happen BEFORE any fs touch and are failable in-process: every escape shape is named 2ms
+ ✓ test/FileServer.test.ts > FileServer + BrowserFile/BrowserFolder — spec/component-model.md rule 3, AC3 (spec 12 inc 3) > close() leaves no listener: an in-process server stops accepting 5ms
+(node:75347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75331) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > is failable: a STALE view (not the model's) and a THAWED view (writable entries) are REPORTED; a Model without references does not compile (seed -> RED) 1ms
+ ✓ test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > the GENERATED JavaScript executes it: layout js NodeShell + RelationshipModel refuse a wrong kind, track frozen snapshots, serialise 235ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > is failable: a class whose model was never attached answers type() undefined, and the catalog REPORTS it 590ms
+(node:75377) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > has the radical-OOP shape (spec §3) 15ms
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > renders every existing M1 class as a PlantUML class diagram carrying its uuid 1310ms
+(node:75391) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > carries abstract, extends, visibility, static and getters in PlantUML syntax 2ms
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > INC-1b: the catalog oracle is FAILABLE — a M2PlantUmlClass that drops one class is RED (output vs catalog, never output vs itself) 22ms
+(node:75406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75418) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process 289ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > has the radical-OOP shape, is named Web4MDA, and reads NO source: no fs reading, no parsing in the producer 4ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less 21ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 8 interfaces (Process, the layer-4 marker, spec 12 inc 3) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not) 21ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the PlantUML carries every node with its kind and generics, and every edge 29ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the committed layout puml Web4MDA-graph.puml IS what the model renders (reproduce, model-generated) 1ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · NodeJS file units do I/O through methods on their DERIVED path (oopTester) > round trip on a temp root: create / write / read / exists / writeAtomic / list / remove — production classes 48ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · NodeJS file units do I/O through methods on their DERIVED path (oopTester) > a STORED path string is never used: after the unit moves, I/O follows its derived path — production classes 6ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · NodeJS file units do I/O through methods on their DERIVED path (oopTester) > no error is SWALLOWED: missing read/remove/list/write reject ENOENT, exists() rethrows ENOTDIR, a failed writeAtomic rejects and cleans its temp — production classes 7ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · NodeJS file units do I/O through methods on their DERIVED path (oopTester) > the CONTRACT classes refuse every operation with a named error (DefaultFile / DefaultFolder hold no I/O) 3ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the committed svg is a real rendering of it (skipped visibly without a PlantUML server) 97ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a dropped node or edge is missing from the rendering 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a MISSING implements edge no longer renders + drifts from truth (seed -> RED) 12ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a wrong KIND (class rendered as interface) is caught (seed -> RED) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: committed-vs-regenerated DRIFT is detected (seed -> RED) 7ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a dropped EXTENDS edge with the node KEPT no longer renders + drifts (seed -> RED) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: ADDING a realization to a model produces a new <|.. edge in the graph (seed -> RED) 16ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: dropping a generalization empties the superclass getter AND the TS rendering loses extends (seed -> RED) 3ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > INC-1b: the node oracle is FAILABLE — a graph produced from a catalog that loses one class is RED against the REAL catalog 18ms
+ ✓ test/MOF/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > is failable: a MOF module that throws under plain node is SEEN and named (seed -> RED) 96ms
+ ✓ test/MOF/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > RUNTIME BACKSTOP is failable: string-to-code in an executed MOF module THROWS under the plain-node gate, whatever the spelling (seed -> RED); plain code runs 103ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC5 — style enforced: no attribute-assignment construction anywhere in src/ or the generated TypeScript of the EAMD.ucp layout (seed → RED) 100ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · the GENERATED JS executes the same (oopTester) > generated NodeJSFolder/NodeJSFile: round trip, derived path, no swallowed error 140ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model) 12ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the PLACED unit is ONE node marked <<placed>>, drawn from catalog.placedModel() — never from its source (a renamed placed MODEL renames the node) 17ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > Web4MDA-MOF: edges == every generalization / realization / instanceOf relationship the catalog models between MOF nodes (derived), each rendered 25ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the focused M2AbstractClass diagram is its superclass CHAIN to UcpComponent<ClassModel> — derived from the model, the binding shown 39ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is the closure of Web4MDA plus the interface family: exactly 12 nodes, 15 edges, from the model (Tree = TreeNode, Container retired; File a Tree leaf; UcpUnit extends File; Process = the layer-4 marker, spec 12 inc 3) 118ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · no SYNC fallback, browser purity (oopTester) > the NodeJS units (src + generated JS) make NO sync fs call and import only node:fs/promises — dynamically, never statically 42ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · no SYNC fallback, browser purity (oopTester) > browser purity: the CONTRACT classes (src + generated JS) name no node: module at all 63ms
+ ✓ test/ComponentModelInc1.test.ts > spec 12 AC1 · 51eb30b · no SYNC fallback, browser purity (oopTester) > is failable: each scan goes RED on its seeded shape — a sync call, a non-promises fs import, a static node: import — and NOT on a comment 5ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class > has the radical-OOP shape (spec §3) 4ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class > creates the existing M1 classes as ES2020: no types, no visibility, no abstract 383ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > Web4MDA.sample() creates a Folder with a readme.md File among its children (a Folder narrows children to Files); uuids minted once 10ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > M1Sample walks the sample along the MODEL's containment ends: 2 units, 1 link named by the end 191ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC5 — the catalog IS init literals: every entry returns new ClassModel().init({ and nested units are init({ too; no helper assignments 51ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED 21ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC7 — central defaults: ItemModel carries no empty placeholder; Defaults is the one place; changing it changes every model relying on it 2ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC7 — one defaults site: no other src file defines a display default; a second site → RED 24ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — the generator reproduces the prettified style: the TS rendering of a catalog entry equals src (init literals survive the round trip) 65ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types > is failable: the no-types check catches a TypeScript type annotation, passes clean ES2020 2ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types > INC-1b: the catalog oracle is FAILABLE — a M2ES2020Class that drops one class is RED (output vs catalog, never output vs itself) 37ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > ROUND TRIP on a temp root: create/list/file/folder/write/read/exists/writeAtomic/remove — at the DERIVED path, units held in the tree 38ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > the CONTRACT refuses I/O loudly (a named rejection, never a silent no-op); file()/folder() are tree operations of the contract 7ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > NO SYNC FALLBACK, NO STATIC fs IMPORT in NodeJSFile/NodeJSFolder — fs/promises by dynamic import only (+ seed -> RED) 2ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > NO STORED PATH: the location is DERIVED — a unit re-parented after construction acts at its NEW place (+ seed -> RED) 12ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > NO SWALLOWED ERROR: failures REJECT (missing file read/remove, a path below a missing folder); only exists() answers ENOENT (+ seed -> RED) 11ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation > is failable: uuid/name NOT first is caught (seed -> RED) 10ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation > is failable: attributes after methods (declared-order violation) is caught (seed -> RED) 1ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation > the real catalog obeys both (positive, ground truth) 14ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the committed puml of BOTH diagrams IS what the model renders (reproduce), and each svg is a real rendering (skipped visibly without a server) 12ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > INC 4b — every M2 class is modelled instanceOf EXACTLY ONE M3 element (spec rule 2): 15 edges, each target agreeing with an INDEPENDENT oracle (the model type both bind) 23ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > INC 4b is failable: a WRONG instanceOf target in the model is RED against the oracle (seed -> RED) 42ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED) 32ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the MOF diagram is produced from the MODEL: a MOF class present only in a catalog (not on disk) IS a node — the producer never looks at src/ 13ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > draws it: interfaces stereotyped, generics kept, the two implements/extends families, no machinery, no models 1ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > the committed layout puml Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate 6ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > the committed svg is a real rendering (skipped visibly without a PlantUML server) 83ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: focusing elsewhere or dropping an implements changes the closure 65ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > the object diagram carries both objects with their unit fields and the containment link 21ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > the committed artifacts ARE what the sample renders: puml, the md file on disk, and a real svg (visible skip) 79ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > has the radical-OOP shape (spec §3) 13ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > creates the existing M1 classes of this repository 122ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises > the GENERATED JavaScript executes the contract: layout js NodeJSFolder/NodeJSFile round-trip on a temp root 272ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class 7187ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: a dropped NODE removes it and its edge from the focused rendering (seed -> RED) 17ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: a dropped EXTENDS edge with the node KEPT no longer renders (seed -> RED) 11ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: committed-vs-model DRIFT is detected (seed -> RED) 1ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: the focus FILTER is real — machinery/models in the full model are EXCLUDED from the focus (not vacuous) 12ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file) 7ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > rule 8 — ImportModel carries a CLASS reference, never a stored path: no catalogued import has a path-like declaredBy 2ms
+(node:75520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > renders each created M1 class to the source that exists on disk (modulo comments/blank lines) 39ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > is failable: a changed attribute no longer matches disk 1ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > MethodModel.typeParameters (eamd-ucp AC1 / OoshUnit): TypeScript + PlantUML render <…>, the JS family drops it — and it is failable 3ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > INC-1b: the catalog oracle is FAILABLE — a M2TypescriptClass that drops one class is RED (output vs catalog, never output vs itself) 34ms
+(node:75555) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC2 (inc 2) — every file I/O routes through the file units: node:fs ONLY in NodeJSFile/NodeJSFolder > a derived scan of every src file finds node:fs imported ONLY by NodeJSFile and NodeJSFolder 100ms
+ ✓ test/NodeJSFile.test.ts > spec/component-model.md AC2 (inc 2) — every file I/O routes through the file units: node:fs ONLY in NodeJSFile/NodeJSFolder > is failable: a raw dynamic import, a static import and a bare fs import are SEEN; a modelled body string and a comment are not (seed -> RED) 3ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start(); 988ms
+(node:75543) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > is failable: a second file and a subfolder appear as more objects and links; an emptied folder renders none 246ms
+(node:75568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75589) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75609) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75599) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75619) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75641) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > has the radical-OOP shape (spec §3) 3ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > encodes PlantUML source the way plantuml.com does (deflate + PlantUML's alphabet) 80ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > uses the url of its model 2ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > reports an unreachable server as not reachable and throws on svg() 15ms
+ ✓ test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > src/ (derived walk): the files that import node:fs are EXACTLY the two NodeJS units — and M1Catalog's modelled node:fs body strings are data, not imports 24ms
+ ✓ test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > the GENERATED surface (ts, js, thinglish.ts, thinglish.js — derived walk): node:fs is imported only by NodeJSFile / NodeJSFolder, in EVERY language 68ms
+ ✓ test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > the declared semantic edge — exists() tolerates ENOENT only — keeps the real caller working: NodeShell.exists answers false for a missing path, true for node_modules 2ms
+ ✓ test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > is failable: the import reader flags every import SHAPE of fs and nothing that is only TEXT 1ms
+ ✓ test/ComponentModelInc2.test.ts > spec 12 AC2 · 57927eb · NO node:fs import outside NodeJSFile / NodeJSFolder (oopTester) > FINDING spec 12 inc 2 (oopTester, recorded on 57927eb) — FIXED at 9b8632e: OoshUnit.ts no longer says LOAD/SAVE "reach node:fs through a dynamic import"; they go through NodeJSFile (OoshUnit imports no fs) 0ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > renders a class diagram to SVG on the configured server (skipped when no server is reachable) 45ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer · FAILABILITY (oopTester RANK-1): Welcome-page confound guard > is failable: the guard catches a server Welcome page, passes a real svg (server-independent) 1ms
+ ✓ test/MOF/M2/M2OoshSha1.test.ts > M2OoshClass pure SHA-1 == node:crypto SHA-1 (spec 11 inc 2 replaced node:crypto; the OOSH uuids depend on it) > the pure SHA-1 equals node:crypto on every input — empty, every length 0..200 across the padding boundaries, unicode, surrogates, random 83ms
+ ✓ test/MOF/M2/M2OoshSha1.test.ts > M2OoshClass pure SHA-1 == node:crypto SHA-1 (spec 11 inc 2 replaced node:crypto; the OOSH uuids depend on it) > is failable through the SAME comparator: a digest that is wrong only past the 55-byte padding boundary is caught 24ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > U: every model is a Unit and a unit enforces its uuid — every catalogued model class carries one at birth 60ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > C: a component is a TREE NODE, a unit — and a FOLDER (Tron, design A): Component extends Tree; UcpComponent implements Folder, holding its unit class + model files 2ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > C: the tree: Tree extends Interface; File extends Tree; Folder extends File; a component has a parent (its Package) — the Package holds it 1ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > C: before init() a component holds the empty model {} — a model with nothing yet — never a half unit 1ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > P: a package is the COMPONENT container — a component whose children are components (it narrows children: UcpComponent[]) 1ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > P: a package has a PackageModel whose name is the package path 0ms
+ ✓ test/Package.test.ts > UCP · FAILABILITY (oopTester RANK-1): every-unit-has-a-uuid > is failable: the v4-uuid gate rejects a unit stripped of its uuid, accepts a real one 10ms
+ ✓ test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > has the radical-OOP shape (spec §3) 8ms
+ ✓ test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent 54ms
+ ✓ test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > forces every class it creates to be abstract 1ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > has the §3 shape, creates itself through M3Class, is the OOSH language 6ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > WRITES a ClassModel as an OOSH script: nouns=objects/verbs=methods, uuid header, source=import, no --flag 7ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > READS an OOSH script into a ClassModel: methods, params (<req>/<?opt>), private., source=import 12ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > ROUND-TRIP: render(parse(x)) is a fixed point — parsing generated OOSH regenerates it identically 4ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > is failable: a seeded --flag variant in generated OOSH breaks the no-flag assertion 1ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > RUNS under bash: the generated object.verb is callable and returns via the RESULT system (create.result) 15ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > synthetic unit is present (checked in — not hostage to /root/oosh) 0ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC round-trip (any box): parse(generate(parse(x))) == parse(x) WITH uuids on the synthetic unit 4ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC round-trip is FAILABLE (any box): a dropped method in the text yields a different model (seed -> RED) 3ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC determinism (any box): member uuids derive from owner+name, stable across parses on the synthetic unit 7ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC generate is idempotent (any box): render(parse(x)) is a fixed point on the synthetic unit 10ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent) 90ms
+(node:75725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > Tree is the TreeNode: parent + children of kind C (default Tree); a tree IS a container 4ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > LEAF: a File (a plain UcpUnit and a raw file alike) holds no children, by VALUE, and has no add() 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > LEAF is failable: a seeded File that HOLDS a pushed child, that silently LOSES it (a fresh [] per read), or that has add(), is reported (seed -> RED) 27ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > NOT A UNIT: File reaches Unit neither by extends nor by implements; UcpUnit IS a File and realises Unit 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > NOT A UNIT is failable: a seeded "File extends Unit" is reported (seed -> RED) 0ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINERS: Folder (UcpComponent) and Package add and NARROW children; a raw File as a UcpComponent child is refused — by type and at runtime 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > typeArguments catalog vs runtime (the plan's stale spot): the runtime getter == the catalog binding minus FORWARDED type parameters (header-only: `extends UcpUnit<M>`) 53ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > UNIT = uuid, UNREPRESENTABLE otherwise (oopPO ruling on oopTester finding 1): a concrete UcpUnit without a model does not COMPILE; NodeShell has its model and a uuid 2ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > PACKAGE REFUSES a non-component (oopPO ruling on oopTester finding 2): held-then-hidden was a silent loss — tsc rejects, runtime throws, nothing is held 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > PACKAGE REFUSES is failable: the base UcpComponent.add (the pre-fix path) ACCEPTS the NodeShell — the refusal is load-bearing; and children never HIDE what is held (ucp.md T6, 2026-09-30) 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship 12ms
+(node:75704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINER RETIRED is failable: a seeded realization of Container in one entry is SEEN (seed -> RED) 10ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > both have the §3 shape and create themselves through M3Relationship; a collection IS a relationship 8ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > a relationship is 0..1 by default (one other thing, or none); a collection is 0..n (many) 1ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > the tree: parent is a relationship 0..1, children a collection 0..n — same uuid as their models, language-independent facts 1ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > src/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Container retired — reproduced from the model 58ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > every language renders a relationship end its own way; the same two ends, five renderings 2ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > in a CLASS (not an interface) an end is a field: parent = undefined, children = []; an end the class implements by its OWN accessor is that accessor 18ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > is failable: a seeded 1..n end renders as many and required 1ms
+(node:75748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 (WIDENED to all docs): every npm-script named in README + every spec EXISTS in package.json, unless blockquoted or struck
+doc-rot ARM3 allowances (7) — every marked phantom, printed so no allowance hides:
+spec/bootstrap.md:11 build [blockquote]
+spec/bootstrap.md:19 generate:graph [struck]
+spec/bootstrap.md:19 generate:oosh [struck]
+spec/bootstrap.md:19 generate:sample [struck]
+spec/bootstrap.md:27 build [struck]
+spec/bootstrap.md:95 build [struck]
+spec/index.md:14 build [struck]
+
+(node:75769) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > every MOF component sits at Web4MDA/MOF/<Mx>/<Component>/latest/src/… and its dotted name is EXACT 26ms
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > the committed gen/ holds exactly the derived MOF components per <Mx> folder, and gen/ holds only EAMD.ucp 14ms
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > rule 5 is failable: the NAMESPACE in the model moves the folder — a seeded MOF.M9 relocates the component, the src path does not 35ms
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > rule 5 — the namespace is a MODEL field: an empty namespace places the class in the package, never under MOF 12ms
+(node:75766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ✓ test/TrackedTree.test.ts > TrackedTree — the AC2b (b) probe: a rewrite of a tracked file is SEEN even when git status is clean > is failable: a content-IDENTICAL rewrite is invisible to git status yet caught by inode/mtime (seed -> RED) 52ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM1: every spec/ file except index.md is referenced by spec/index.md 12ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM1 is failable: a spec the index never names is REPORTED (derived, not a hard list) 1ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM2: README points at spec/index.md, so it never duplicates a list that rots 0ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM2 is failable: a README that never links the index is REPORTED 0ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 (WIDENED to all docs): every npm-script named in README + every spec EXISTS in package.json, unless blockquoted or struck 20ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 GREEN direction on REAL disk: the allowance set is EXACT — an ADDED or a REMOVED allowance REDs (a marker is a disclosed exemption, never a silent one) 7ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 exact allowance set is failable BOTH ways: added, removed and duplicated allowances all differ from the asserted multiset 1ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 RED direction is failable: a plain current-tense phantom instruction is a VIOLATION, a marked one is ALLOWED 1ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 27ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (1): a BUILT row naming a class that does not exist is RED with that reason 11ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (2): a SPECIFIED-ONLY row whose artifact already exists is RED (built but still marked specified) 1ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 (4): a SPECIFIED-ONLY row citing its ABSENT future path is GREEN (the spec-fixed name, not yet built) 0ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified) 0ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated) 1ms
+(node:75750) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:75807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > has the radical-OOP shape; its dependencies are UNITS with uuids, not strings 5ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC2 by CONSTRUCTION: the model has no `scripts` field, only the two verb fields, so a THIRD verb is UNREPRESENTABLE — the gate is the proof, not the defence 19ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC5: the COMMITTED package.json is byte-identical to what the model renders 0ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC5 is failable: a changed model value no longer matches the committed file 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC6: the SEED is a SUBSET of the full render, checked by CONTENT not by key — which is what makes AC5 and AC6 cohere 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC16 is failable at CONTENT depth: a present-but-empty scripts.start or engines.node is MISSING, not satisfied 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC17: the rendered file carries ONLY npm keys — no uuid, displayName, icon or badge (npm would carry our metadata) 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC16: write() REFUSES a broken render and touches NO file — proven in a SCRATCH root, never against the real manifest 7ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > the ORDERING is a contract rule: main() regenerates package.json BEFORE install, so the dependency UNITS are what gets installed 1ms
+(node:75815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R2 — read returns a rehydrated MODEL instance (the sh twin of init(json)) 10ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R1 — the input is a UNIT not a script: an executable (non-assignment) line is a LOUD, named error 2ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R3 — the mapping is DERIVED from the model, undeclared key is a LOUD, named error (never guessed) 0ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R4 — round-trip BOTH directions, and TYPED (bool survives, not stringified) 6ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R4 — a value containing a single quote (apostrophe) round-trips (sh escape) 0ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R5 — no machine defaults: the unit path is a required parameter; absent → loud error 17ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R6 — FAILABLE: seed each violation and observe it caught (a gate that cannot fail is not a gate) 1ms
+(node:75817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Web4MDA.test.ts > Web4MDA > has an empty, parameterless constructor (spec §3) 2ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > is not initialized after construction; its model is the empty JSON {} (spec §3) 2ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > init() sets the model, marks initialized, and returns this (spec §3) 2ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > describes itself from its model 0ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > start() does nothing when imported (not the entry point) 1ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > start() runs the chain when this module is the entry point, and exposes it as Web4MDA.running — without writing the repo 1ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > start() sets no chain running when this module is NOT the entry point (the guard is the only path) 0ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > has the radical-OOP shape and IS a Folder (a DefaultFolder) 13ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > AC3 — declare is idempotent and nested: twice → one com → one ceruleanCircle; the same leaf both times 3ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > AC3 is failable: the "exactly one" count SEES a duplicate segment when one exists 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > the dotted namespace is DERIVED from the breadcrumb, never stored: re-parenting under another Namespace changes it 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > names are unique per parent REGARDLESS of kind: a same-named non-Namespace sibling is a NAMED error, never a 2nd sibling 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > a missing `under` is a NAMED error, never a raw TypeError 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > a plain folder is identified by EXACT class: a component that builds on DefaultFolder IS a namespace segment (oopTester finding C) 1ms
+ ✓ test/RadicalOopGate.test.ts > RadicalOopGate > passes a class with the spec §3 shape 3ms
+ ✓ test/RadicalOopGate.test.ts > RadicalOopGate > is failable: names every violation of a bad class 2ms
+ ✓ test/RadicalOopGate.test.ts > RadicalOopGate > gates itself 0ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > Web4MDA.sample() is a DefaultFolder named sample with ONE child: a plain readme.md DefaultFile (not a subfolder) 9ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > renders the folder, the md DefaultFile, and the children containment link 1ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > the committed layout puml Web4MDA-sample.puml IS what the model renders (reproduce) 1ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > is failable: a sample folder with the readme.md child dropped renders WITHOUT it (seed -> RED) 19ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > is failable: committed-vs-rendered DRIFT is detected (seed -> RED) 0ms
+ ✓ test/Model.test.ts > Model > is abstract with a parameterless constructor; {} is the empty model before init(), typed Partial<Model> (spec §3) 4ms
+ ✓ test/Model.test.ts > Model > is a Unit (spec/ucp.md): Model extends Unit extends Interface, and a unit enforces its uuid 6ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > has the radical-OOP shape (spec §3) and names itself 3ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > instantiates an M2 attribute with its model (generic construction, no ctor args) 1ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > every M2 attribute class has the §3 shape and creates itself through M3Attribute 1ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > the SAME attribute model renders differently in every language (same uuid, different syntax) 1ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > TypeScript is the only language that renders override; Mermaid maps generics to ~ 0ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > has the radical-OOP shape and IS a Namespace (so a Folder) 3ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > AC4 — a component folder holds exactly ONE `latest` Version, however often it is asked for 1ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > AC4 is failable: the "exactly one latest" check SEES a second Version when one exists 0ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > the model admits named siblings (a semver tag) beside latest 0ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > Version.latest over an existing NON-Version child named latest is a NAMED error — one latest per component 1ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > AC3 — a component version namespace is com.ceruleanCircle.Web4MDA.latest: Namespaces, the component and its Version; plain folders are not segments 1ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > M3Method and M3Relationship have the radical-OOP shape (spec §3) and name themselves 5ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > M3Class contains M3Attribute, M3Method and M3Relationship — as relationships, each an M3 element with a uuid 2ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > the targets are the M3 elements themselves, not literals: their names come from the elements 0ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > is failable: a relationship built from a foreign model is not a containment 5ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > an uninitialised M3Class contains nothing; init() is what establishes the M3 relationships 0ms
+ ✓ test/MOF/M1/M1Class.test.ts > M1Class > has the radical-OOP shape (spec §3) 3ms
+ ✓ test/MOF/M1/M1Class.test.ts > M1Class > answers honestly without a metaclass 0ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind 4161ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error 15417ms
+ ✓ test/Pipeline.test.ts > AC2b (a) — every generated file is written ATOMICALLY: a reader never sees an empty or half-written gen/ file > GREEN: polling every generated ts/js class file through a real npm start reads the committed bytes EVERY time 15773ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json 22161ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC6 cold-half is failable: an incomplete regeneration (a lost dependency unit) does not match the full manifest -> RED 1ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC5 at the ROOT (outside gen/): the atomic WRITE path produces bytes byte-identical to the committed root package.json 29ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC5 root is failable: a drifted written manifest no longer matches the committed root file -> RED 2ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > AC2 — TWO verbs (amended 2026-09-28), both through the launcher: package.json declares exactly `start` and `test`, wrapped (bootstrap.md rule 1/4) 3ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > AC2 is failable both ways: a THIRD script is seen, and a removed `test` is seen 2ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > under node 22 the launcher is a pass-through: the same artifacts, no re-exec message 9618ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > NODE-INDEPENDENT: resolution is pure — the first candidate probing >= 22 wins, in the declared order; none → undefined (the last resort) 1ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > NODE-INDEPENDENT: the last resort is a message with the requirement and the install hint — only when nothing resolves 0ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > is failable: with the resolution seeded to find nothing, the launcher prints the last resort and exits 1 (proven on the current node) 46ms
+ ✓ test/Pipeline.test.ts > AC2b (a) — every generated file is written ATOMICALLY: a reader never sees an empty or half-written gen/ file > is failable: seeded back to the non-atomic write in M1Class.save, the same poll CATCHES torn reads (seed -> RED) 9498ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b) 7582ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED 6889ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step removed from the `generate` chain — its artifacts are not produced → RED 6642ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED 7816ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file 7860ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED) 5229ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/Type.test.ts:361:3
+    359|   });
+    360|
+    361|   it('AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation p…
+       |   ^
+    362|     const rule = new OneEntryPoint().init();
+    363|     const sites = rule.callSites(new Sources().init('src').files);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed gen/
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/MOF/MofLayoutAC5.test.ts:330:3
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 54 passed (56)
+      Tests  2 failed | 447 passed | 2 skipped (451)
+   Start at  16:00:40
+   Duration  71.29s (tests 77%, transform 15%, setup 6%, import 1%)
+

@@ -1,0 +1,124 @@
+(node:3342245) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3342258) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3342342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (6 tests | 4 failed) 500ms
+   ❯ I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) (6)
+     × holds for EVERY class of the real catalog (+ the placed M1Catalog): folder namespace == stored namespace, ALL segments, zero exemptions 123ms
+     × is failable: the OLD rule (every Package unit at the Package root) is RED for exactly the Package units with lower namespace segments — M3Element among them 115ms
+     × is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED 69ms
+     × is failable: a Package unit whose namespace names a Package rule 6 does NOT select is RED (seed: Ior made a Package, NameUuid put in it) 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > holds for EVERY class of the real catalog (+ the placed M1Catalog): folder namespace == stored namespace, ALL segments, zero exemptions
+AssertionError: expected [ 'BrowserFolder', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "BrowserFolder",
++   "DefaultFolder",
++   "FileServer",
++   "FileServerModel",
++   "NodeJSFolder",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:75:60
+     73|     const catalog = new M1Catalog().init();
+     74|     expect(catalog.classes().length).toBeGreaterThan(100); // the whol…
+     75|     expect(new FolderLaw().init(catalog).folderMismatches).toEqual([]);
+       |                                                            ^
+     76|   });
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: the OLD rule (every Package unit at the Package root) is RED for exactly the Package units with lower namespace segments — M3Element among them
+AssertionError: expected [ 'BrowserFolder', …(5) ] to deeply equal [ 'M3Element' ]
+
+- Expected
++ Received
+
+  [
++   "BrowserFolder",
++   "DefaultFolder",
++   "FileServer",
++   "FileServerModel",
+    "M3Element",
++   "NodeJSFolder",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:97:69
+     95|     const deep = catalog.classes().filter((c) => layout.heldBy(c) === …
+     96|     expect(deep).toContain('M3Element');
+     97|     expect(new FolderLaw().init(catalog, oldRule).folderMismatches).to…
+       |                                                                     ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey in Ior, ObjectKeyModel still Web4MDA) is RED
+AssertionError: expected [ 'BrowserFolder', …(5) ] to deeply equal [ 'ObjectKeyModel' ]
+
+- Expected
++ Received
+
+  [
++   "BrowserFolder",
++   "DefaultFolder",
++   "FileServer",
++   "FileServerModel",
++   "NodeJSFolder",
+    "ObjectKeyModel",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:102:59
+    100|   it('is failable: a model LEFT BEHIND by its moving component (the I5…
+    101|     const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.Ior'…
+    102|     expect(new FolderLaw().init(seeded).folderMismatches).toEqual(['Ob…
+       |                                                           ^
+    103|   });
+    104|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: a Package unit whose namespace names a Package rule 6 does NOT select is RED (seed: Ior made a Package, NameUuid put in it)
+AssertionError: expected [ 'BrowserFolder', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "BrowserFolder",
++   "DefaultFolder",
++   "FileServer",
++   "FileServerModel",
++   "NodeJSFolder",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:107:59
+    105|   it('is failable: a Package unit whose namespace names a Package rule…
+    106|     const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.Ior'…
+    107|     expect(new FolderLaw().init(seeded).folderMismatches).toEqual([]);…
+       |                                                           ^
+    108|     expect(new FolderLaw().init(seeded).packageMismatches).toEqual(['N…
+    109|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  19:40:59
+   Duration  2.46s (transform 59%, tests 22%, setup 18%)
+

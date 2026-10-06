@@ -1,0 +1,21 @@
+spec 12 inc 6 C1: gen/EAMD.ucp no longer mirrors the TypeScript the components hold; the 4 R1 readers repointed; AC6 gate (runtime, per pipeline step)
+
+- M1Catalog.heldLanguage (the language the components are WRITTEN in, their own src/ts): generate() never writes it
+  -> the 75-file TS mirror (and the placed M1Catalog.ts copy) leave gen/; regenerated from an EMPTY gen/: 0 ts files
+- Web4MDA.generate: the step list IS the proof (every step exited 0 -> the targets) — the exists(gen/EAMD.ucp) probe
+  is gone (src + Definition); no name-sanction needed
+- R1 readers repointed to the components' own src/ts: ModelStyle AC5 (gen half dropped), Pipeline stale-seed arm
+  (-> generated js), M1Layout AC7 resolve (ts half now over Components, import matcher anchored to statements),
+  ComponentModelInc2 (ts half = its src scan); M1Catalog tests: TS rendered in memory == src, placed copy checked on
+  thinglish.ts; MofLayoutAC5 arm A in generated js; AC6/AC7 counts DERIVED from heldLanguage
+- AC6 gate GenReaders.test: every step of Web4MDA.steps (derived) runs in a scratch WITHOUT gen/, under an fs trap
+  (resolved path, every spelling; content reads + listings + read-opens) and a module.register load hook -> 0 reads,
+  0 loads under gen/, exit 0, >400 files produced, no ts mirror. Disclosed: metadata probes per step = 0.
+  Failable: seeded readFileSync (+ ../ spelling), fs.promises.readdir, openSync 'r', import() of a gen js -> each
+  REPORTED; a write and a probe pass; control clean. Mutation-checked: trap blinded -> the seeded arm REDs.
+- static: Generated.init(root) has NO default (arity 1; seeded default -> arity 0 RED); its 12 callers name 'gen'
+- TestFolder: Generated.ts's DECLARED content hash re-declared (the default root removed — a deliberate machinery change)
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+

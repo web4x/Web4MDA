@@ -1,0 +1,64 @@
+(node:2223208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2223222) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2223299) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Catalog.test.ts (15 tests | 1 failed | 14 skipped) 1405ms
+   ❯ M1Catalog (13)
+     × generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd 1339ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd
+AssertionError: expected [ …(473) ] to deeply equal [ …(473) ]
+
+- Expected
++ Received
+
+@@ -200,11 +200,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishTypescriptClass.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.ts/EAM/layer2/M2TypescriptAttribute.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Interface.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Unit.interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Tree.interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Container.interface.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Model.class.js",
+@@ -268,11 +268,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishTypescriptClass.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.js/EAM/layer2/M2TypescriptAttribute.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Unit.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Unit.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml",
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:171:21
+    169|       ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
+    170|     ];
+    171|     expect(written).toEqual(expected);
+       |                     ^
+    172|   });
+    173|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  17:14:06
+   Duration  2.37s (tests 63%, transform 29%, setup 5%, import 2%)
+

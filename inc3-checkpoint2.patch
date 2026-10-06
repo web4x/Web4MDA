@@ -1,0 +1,2190 @@
+diff --git a/src/ImportModel.ts b/src/ImportModel.ts
+index 4cae43a..80ecca9 100644
+--- a/src/ImportModel.ts
++++ b/src/ImportModel.ts
+@@ -1,13 +1,15 @@
+ import { ItemModel } from './ItemModel.js';
+ 
+ /**
+- * The model of one import of a class: which name, from which sibling module, and whether that name is an
++ * The model of one import of a class: which name, declared by which CLASS, and whether that name is an
+  * interface — a language that files interfaces apart (Thinglish: `X.interface.js`) needs to know.
+- * `name` is the imported symbol; `from` is the module specifier as TypeScript writes it (`./X.js`); `isTypeOnly`
+- * marks `import type` — a TypeScript-only import that the JavaScript family drops (nothing survives the build).
++ * `name` is the imported symbol; `declaredBy` is the NAME of the class (or OOSH script) that declares it — a
++ * reference, never a path (spec/eamd-ucp.md rule 8): each language derives the specifier from the layout, so the
++ * same model imports correctly from a flat `src/` and from `gen/EAMD.ucp`. `isTypeOnly` marks `import type` — a
++ * TypeScript-only import that the JavaScript family drops (nothing survives the build).
+  */
+ export class ImportModel extends ItemModel {
+-  from = '';
++  declaredBy = '';
+   isInterface = false;
+   isTypeOnly = false;
+ 
+diff --git a/src/MOF/M1/M1Catalog.ts b/src/MOF/M1/M1Catalog.ts
+index 123a5f3..51d9bca 100644
+--- a/src/MOF/M1/M1Catalog.ts
++++ b/src/MOF/M1/M1Catalog.ts
+@@ -4,6 +4,7 @@ import { Model } from '../../Model.js';
+ import { AttributeModel } from '../../AttributeModel.js';
+ import { ClassModel } from '../../ClassModel.js';
+ import { M2ES2020Class } from '../M2/M2ES2020Class.js';
++import { M1Layout } from './M1Layout.js';
+ import { M2ThinglishClass } from '../M2/M2ThinglishClass.js';
+ import { M2ThinglishTypescriptClass } from '../M2/M2ThinglishTypescriptClass.js';
+ import { ImportModel } from '../../ImportModel.js';
+@@ -56,24 +57,31 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+   }
+ 
+   /**
+-   * Generates every existing M1 class in every language under `<root>/<directory>/<Name>.<extension>`
+-   * (`gen/ts/…`, `gen/js/…`, `gen/thinglish.ts/…`, `gen/thinglish.js/…`, `gen/puml/…`, `gen/mmd/…`) plus each language's derived files
+-   * (`gen/svg/…` from PlantUML). Returns the written paths.
++   * Generates every existing M1 class in every language, each file written
++   * at its Folder in the EAMD.ucp layout (`…/<owner>/latest/src/<language>/EAM/<layer>/`, spec/eamd-ucp.md) plus each
++   * language's derived files (the `svg` from PlantUML). Returns the written paths.
+    */
+   async generate(root = 'gen'): Promise<string[]> {
++    const layout = this.layout(root);
+     const written: string[] = [];
+     for (const language of this.languages()) {
+-      const dir = `${root}/${language.directory}`;
+-      mkdirSync(dir, { recursive: true });
++      language.within(layout);
+       for (const m1 of language.createExisting(this)) {
+-        const path = m1.save(dir);
++        const folder = layout.classFolder(m1.name, language.directory);
++        mkdirSync(folder.path, { recursive: true });
++        const path = m1.save(folder.path);
+         if (path !== '') written.push(path);
+-        written.push(...(await language.derived(m1, root)));
++        written.push(...(await language.derived(m1, layout)));
+       }
+     }
+     return written;
+   }
+ 
++  /** The EAMD.ucp layout of every catalogued class under `root` (spec/eamd-ucp.md): the only address a writer has. */
++  layout(root = 'gen'): M1Layout {
++    return new M1Layout().init().layOut(this, root);
++  }
++
+   /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
+   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {
+     if (!super.start(argv, entry)) return false;
+@@ -192,7 +200,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '441a4943-964c-43d7-8ace-d710b051a5c6',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+       ],
+       methods: [
+@@ -232,7 +240,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'd0d67a12-40c4-49b8-90e2-fcc76cc6107e',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+       ],
+       relationships: [
+@@ -272,7 +280,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '217de59b-afec-4418-8df5-a461d8d92d19',
+           name: 'Tree',
+-          from: './Tree.js',
++          declaredBy: 'Tree',
+           isInterface: true,
+         }),
+       ],
+@@ -311,7 +319,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '12bc8fbc-2f76-4685-8b0b-823d93bc0833',
+           name: 'Unit',
+-          from: './Unit.js',
++          declaredBy: 'Unit',
+           isInterface: true,
+         }),
+       ],
+@@ -401,7 +409,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'f4bf6f73-b9b5-42ef-a3ad-efcef4bc5e7b',
+           name: 'Model',
+-          from: './Model.js',
++          declaredBy: 'Model',
+         }),
+       ],
+       attributes: [
+@@ -446,18 +454,18 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '5f612a49-c819-4e53-9d80-6cf12e961021',
+           name: 'Defaults',
+-          from: './Defaults.js',
++          declaredBy: 'Defaults',
+         }),
+         new ImportModel().init({
+           uuid: '684ad750-9f61-4815-9f14-49bfb5229ca5',
+           name: 'Init',
+-          from: './Model.js',
++          declaredBy: 'Model',
+           isTypeOnly: true,
+         }),
+         new ImportModel().init({
+           uuid: 'b1252fa5-ed3e-4c30-ac22-4eb7350a4b76',
+           name: 'TypedModel',
+-          from: './TypedModel.js',
++          declaredBy: 'TypedModel',
+         }),
+       ],
+       attributes: [
+@@ -539,7 +547,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '05c6df89-e83f-4b9b-aae5-3d6690896dbc',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+       ],
+       methods: [
+@@ -611,12 +619,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'bed95722-f7d5-4899-8a18-21a932679e49',
+           name: 'Model',
+-          from: './Model.js',
++          declaredBy: 'Model',
+         }),
+         new ImportModel().init({
+           uuid: 'c8f23479-89e5-473d-9d2e-99275d5e0040',
+           name: 'Tree',
+-          from: './Tree.js',
++          declaredBy: 'Tree',
+           isInterface: true,
+         }),
+       ],
+@@ -673,7 +681,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'a7ea963a-b8af-40f5-8c58-7afa6d4c33d1',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+       ],
+       relationships: [
+@@ -775,17 +783,17 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: '00c9acd2-bf52-4930-8ccb-ecefd8f6a7c6',
+           name: 'ClassModel',
+-          from: './ClassModel.js',
++          declaredBy: 'ClassModel',
+         }),
+         new ImportModel().init({
+           uuid: '08b99f7a-c9e4-4421-9d24-e9ccf4933c08',
+           name: 'Model',
+-          from: './Model.js',
++          declaredBy: 'Model',
+         }),
+       ],
+       attributes: [
+@@ -1013,28 +1021,28 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '88a2018d-1cd7-40a0-8bf4-1cba11b6728d',
+           name: 'Model',
+-          from: './Model.js',
++          declaredBy: 'Model',
+         }),
+         new ImportModel().init({
+           uuid: 'b5bf5e8a-d092-4fd8-886b-b4d988758b1d',
+           name: 'Init',
+-          from: './Model.js',
++          declaredBy: 'Model',
+           isTypeOnly: true,
+         }),
+         new ImportModel().init({
+           uuid: '27947869-9d51-487c-9d49-f42ceb6e4cba',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: 'd42a0c51-ddf9-4d11-aec4-95b1e3a7ab9b',
+           name: 'Mof',
+-          from: './Mof.js',
++          declaredBy: 'Mof',
+         }),
+         new ImportModel().init({
+           uuid: '27954ea5-ac74-47fc-83eb-be2b2a74b42c',
+           name: 'Unit',
+-          from: './Unit.js',
++          declaredBy: 'Unit',
+           isInterface: true,
+         }),
+       ],
+@@ -1214,7 +1222,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '05797d49-9e76-407e-a295-a42968368d5d',
+           name: 'Unit',
+-          from: './Unit.js',
++          declaredBy: 'Unit',
+           isInterface: true,
+         }),
+       ],
+@@ -1256,24 +1264,24 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '8b925fa9-375d-467c-b4ac-eb769d6156aa',
+           name: 'Container',
+-          from: './Container.js',
++          declaredBy: 'Container',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '5ecb182c-6589-4b16-8de3-84eb03a905ec',
+           name: 'File',
+-          from: './File.js',
++          declaredBy: 'File',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '7e251e67-6edd-4fcf-b2c4-b6f1ef07c2fc',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: 'e3bd987a-9216-466f-a8bb-693346807e06',
+           name: 'Tree',
+-          from: './Tree.js',
++          declaredBy: 'Tree',
+           isInterface: true,
+         }),
+       ],
+@@ -1342,67 +1350,67 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '05e82636-404a-416c-8c92-7c63f676da6b',
+           name: 'ClassModel',
+-          from: './ClassModel.js',
++          declaredBy: 'ClassModel',
+         }),
+         new ImportModel().init({
+           uuid: 'ed506da1-5cfe-49ae-9652-2bac2e8af47c',
+           name: 'Component',
+-          from: './Component.js',
++          declaredBy: 'Component',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: 'bd19f0bd-71d0-4fef-9a09-4ddbb3e58071',
+           name: 'Displayable',
+-          from: './Displayable.js',
++          declaredBy: 'Displayable',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: 'bcfc6fd5-27a1-4d8b-a374-796be391101d',
+           name: 'File',
+-          from: './File.js',
++          declaredBy: 'File',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '97a467c4-1a1c-4bef-9496-062b473a10fc',
+           name: 'Folder',
+-          from: './Folder.js',
++          declaredBy: 'Folder',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '9c659db5-67de-471c-bbc4-c22cd9357bd7',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: 'eed4f0c1-3c0c-474d-9237-ad3246625d80',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+         new ImportModel().init({
+           uuid: 'c5c7155b-8a0c-40a8-af1e-2290133561aa',
+           name: 'Mof',
+-          from: './Mof.js',
++          declaredBy: 'Mof',
+         }),
+         new ImportModel().init({
+           uuid: '88cd004a-1032-4afb-9a94-fd307f77ffc1',
+           name: 'Model',
+-          from: './Model.js',
++          declaredBy: 'Model',
+         }),
+         new ImportModel().init({
+           uuid: '2532cc3c-3c83-4d5f-a1a8-92917c39a202',
+           name: 'Tree',
+-          from: './Tree.js',
++          declaredBy: 'Tree',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: 'a80b30cb-503f-499b-8d69-673badad15fe',
+           name: 'TypedModel',
+-          from: './TypedModel.js',
++          declaredBy: 'TypedModel',
+         }),
+         new ImportModel().init({
+           uuid: 'e9763f52-a8ed-4806-a02e-10110fa96842',
+           name: 'UcpUnit',
+-          from: './UcpUnit.js',
++          declaredBy: 'UcpUnit',
+         }),
+       ],
+       methods: [
+@@ -1596,7 +1604,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '41c46056-c410-4d90-ab1c-2c1be6a0167f',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -1668,7 +1676,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '0812b76f-135b-4416-9477-c4a4fd0518e7',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -1719,13 +1727,13 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'f27b41cb-ee73-48a0-a2f3-c81824a0e87a',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+         new AttributeModel().init({
+           uuid: '47ef7598-6716-4556-8244-ed4420d1356e',
+-          name: 'from',
++          name: 'declaredBy',
+           type: '',
+           visibility: 'public',
+           initializer: "''",
+@@ -1770,12 +1778,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '96963db2-3d84-44c0-96eb-1e9e530f385c',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+         new ImportModel().init({
+           uuid: 'd53c18df-340c-4f37-a13b-9a2e94ba798f',
+           name: 'ParameterModel',
+-          from: './ParameterModel.js',
++          declaredBy: 'ParameterModel',
+         }),
+       ],
+       attributes: [
+@@ -1875,7 +1883,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '26745538-9fb4-4948-be2c-2a055cf4b296',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -1940,7 +1948,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '39e4cbbb-bfa8-4703-a3ea-6598b767652a',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -1984,32 +1992,32 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+         new ImportModel().init({
+           uuid: '323aee12-c7a9-43a5-bc41-31063e2c6606',
+           name: 'AttributeModel',
+-          from: './AttributeModel.js',
++          declaredBy: 'AttributeModel',
+         }),
+         new ImportModel().init({
+           uuid: '80d85f94-476d-44a1-a744-4f8ca6365c5c',
+           name: 'ImportModel',
+-          from: './ImportModel.js',
++          declaredBy: 'ImportModel',
+         }),
+         new ImportModel().init({
+           uuid: '3bc61778-baac-4016-9a4d-3ebc1c031620',
+           name: 'MethodModel',
+-          from: './MethodModel.js',
++          declaredBy: 'MethodModel',
+         }),
+         new ImportModel().init({
+           uuid: '0f2e15ad-da42-4e4a-b34c-2a7389901e26',
+           name: 'RelationshipModel',
+-          from: './RelationshipModel.js',
++          declaredBy: 'RelationshipModel',
+         }),
+         new ImportModel().init({
+           uuid: '5fd0c63f-9876-4e65-8dc8-ae5c36f10425',
+           name: 'TypeAliasModel',
+-          from: './TypeAliasModel.js',
++          declaredBy: 'TypeAliasModel',
+         }),
+       ],
+       attributes: [
+@@ -2166,7 +2174,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       relationships: [
+@@ -2196,23 +2204,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'c70620b9-16cc-4020-a680-ba4d762c2502',
+           name: 'File',
+-          from: './File.js',
++          declaredBy: 'File',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '2f05aa45-dd66-4006-84c4-0e22c9a4ec3a',
+           name: 'FileModel',
+-          from: './FileModel.js',
++          declaredBy: 'FileModel',
+         }),
+         new ImportModel().init({
+           uuid: '3eb36dc8-e8ec-4bc2-9650-9459cf92d374',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: 'f7932d85-a217-4cc4-8619-cf90ea56a0c3',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       relationships: [
+@@ -2251,23 +2259,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'e63da4e1-311b-4c7c-b5d7-093725935177',
+           name: 'FileModel',
+-          from: './FileModel.js',
++          declaredBy: 'FileModel',
+         }),
+         new ImportModel().init({
+           uuid: 'df5df94f-f967-4ca6-bae5-21b6192c1ce3',
+           name: 'Folder',
+-          from: './Folder.js',
++          declaredBy: 'Folder',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '1ec8797c-ea26-4854-bf94-cf4ab25ebe33',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: 'e90cf07b-2f3e-44af-b917-3c0a4c2665de',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       relationships: [
+@@ -2304,7 +2312,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '6118b605-73e1-4c41-b384-651e91675b07',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       relationships: [
+@@ -2334,23 +2342,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'ffc24ec1-50be-40c0-875a-fa26a665e7e9',
+           name: 'Container',
+-          from: './Container.js',
++          declaredBy: 'Container',
+           isInterface: true,
+         }),
+         new ImportModel().init({
+           uuid: '9871b0a8-d0f8-4d1e-a4a1-09f3e209828f',
+           name: 'Interface',
+-          from: './Interface.js',
++          declaredBy: 'Interface',
+         }),
+         new ImportModel().init({
+           uuid: 'd5ed593a-95cb-48f2-a845-e224c8f13cad',
+           name: 'PackageModel',
+-          from: './PackageModel.js',
++          declaredBy: 'PackageModel',
+         }),
+         new ImportModel().init({
+           uuid: '970e87aa-7a7e-4a52-a523-cd094afb4e0a',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       relationships: [
+@@ -2396,7 +2404,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'b60c9d36-23d7-4b09-a4bd-76411233f78b',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -2442,12 +2450,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'b458e97d-256e-4fdb-81b7-79ac9dd637df',
+           name: 'NpmDependencyModel',
+-          from: './NpmDependencyModel.js',
++          declaredBy: 'NpmDependencyModel',
+         }),
+         new ImportModel().init({
+           uuid: '82508bce-08c9-4466-b19c-83b2831d6fa4',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       methods: [
+@@ -2497,7 +2505,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'c2f92e27-1a48-4a5e-8eff-e0c1d57794a7',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -2592,22 +2600,22 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '0fa44f71-0de0-4a79-9408-dedcefcc9812',
+           name: 'NodeShell',
+-          from: './NodeShell.js',
++          declaredBy: 'NodeShell',
+         }),
+         new ImportModel().init({
+           uuid: 'a9abe2f2-444f-4f52-b8c8-f25834913e16',
+           name: 'NpmDependency',
+-          from: './NpmDependency.js',
++          declaredBy: 'NpmDependency',
+         }),
+         new ImportModel().init({
+           uuid: '47cdaf96-e0d9-4364-b8ec-0efc31eb59e2',
+           name: 'NpmPackageModel',
+-          from: './NpmPackageModel.js',
++          declaredBy: 'NpmPackageModel',
+         }),
+         new ImportModel().init({
+           uuid: 'b9694b56-beb2-45ff-93ca-83d942916d27',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       attributes: [
+@@ -2838,7 +2846,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '02509a37-81d1-4053-bdd2-ed5a61bbad77',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -2877,12 +2885,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'a36a031a-6100-41d9-9f2a-eb2161868d99',
+           name: 'PlantUmlServerModel',
+-          from: './PlantUmlServerModel.js',
++          declaredBy: 'PlantUmlServerModel',
+         }),
+         new ImportModel().init({
+           uuid: '6876ce85-8bd9-4cf5-bbec-a2c4f6a71547',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       attributes: [
+@@ -3047,7 +3055,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'e01eec03-c86c-45c7-be92-89f2004366af',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       methods: [
+@@ -3103,7 +3111,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e',
+           name: 'UcpUnit',
+-          from: './UcpUnit.js',
++          declaredBy: 'UcpUnit',
+         }),
+       ],
+       methods: [
+@@ -3288,7 +3296,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: 'ace8fd52-06ac-436d-80ec-6e783507c649',
+           name: 'ItemModel',
+-          from: './ItemModel.js',
++          declaredBy: 'ItemModel',
+         }),
+       ],
+       attributes: [
+@@ -3359,18 +3367,18 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '169e40dc-6bfa-49d1-b9b7-7de8bbc4a447',
+           name: 'Init',
+-          from: './Model.js',
++          declaredBy: 'Model',
+           isTypeOnly: true,
+         }),
+         new ImportModel().init({
+           uuid: 'aa7610fe-4b5a-41f8-89cb-5f544ab7fd68',
+           name: 'Model',
+-          from: './Model.js',
++          declaredBy: 'Model',
+         }),
+         new ImportModel().init({
+           uuid: '59a597c9-2646-457a-8f6e-5156100aab82',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       methods: [
+@@ -3578,12 +3586,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '22bfca3f-9a59-4dad-b5db-f13136208d7a',
+           name: 'DefaultFolder',
+-          from: './DefaultFolder.js',
++          declaredBy: 'DefaultFolder',
+         }),
+         new ImportModel().init({
+           uuid: 'b8f68117-f852-4eb9-bee4-6c6239593415',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       methods: [
+@@ -3713,12 +3721,12 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '1541c8db-9822-46fd-a0fe-921522fa6287',
+           name: 'Namespace',
+-          from: './Namespace.js',
++          declaredBy: 'Namespace',
+         }),
+         new ImportModel().init({
+           uuid: '7d7cb5f5-0f8f-455a-b515-916763ebd334',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+       ],
+       methods: [
+@@ -3816,32 +3824,32 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+         new ImportModel().init({
+           uuid: '14dc4483-45cd-49ce-bc19-de7363f242e5',
+           name: 'DefaultFile',
+-          from: './DefaultFile.js',
++          declaredBy: 'DefaultFile',
+         }),
+         new ImportModel().init({
+           uuid: 'e58e96ab-dd8f-482c-8ea8-264dfb74a7b8',
+           name: 'DefaultFolder',
+-          from: './DefaultFolder.js',
++          declaredBy: 'DefaultFolder',
+         }),
+         new ImportModel().init({
+           uuid: 'b1f21226-5b11-4d7f-b6b3-d9ba51f8b72e',
+           name: 'NodeShell',
+-          from: './NodeShell.js',
++          declaredBy: 'NodeShell',
+         }),
+         new ImportModel().init({
+           uuid: 'd00b5587-21c3-4982-8b12-dfc412a24113',
+           name: 'NpmPackage',
+-          from: './NpmPackage.js',
++          declaredBy: 'NpmPackage',
+         }),
+         new ImportModel().init({
+           uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
+           name: 'UcpComponent',
+-          from: './UcpComponent.js',
++          declaredBy: 'UcpComponent',
+         }),
+         new ImportModel().init({
+           uuid: 'e451d3f8-6bb3-4498-96ae-f60e4d28cce7',
+           name: 'Web4MDAModel',
+-          from: './Web4MDAModel.js',
++          declaredBy: 'Web4MDAModel',
+         }),
+       ],
+       attributes: [
+@@ -3954,7 +3962,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
+           name: 'targets',
+           returnType: 'string[]',
+           body: [
+-            "return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];",
++            "return ['EAMD.ucp'];",
+           ],
+           visibility: 'public',
+           isGetter: true,
+diff --git a/src/MOF/M1/M1Graph.ts b/src/MOF/M1/M1Graph.ts
+index abb0928..c899e31 100644
+--- a/src/MOF/M1/M1Graph.ts
++++ b/src/MOF/M1/M1Graph.ts
+@@ -14,7 +14,7 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
+  * of `src/` (Tron: parsing source to draw the graph inverts MDA; the model is the truth, source is its output).
+  * Whatever the model does not describe is not in the graph — that is a measurement of the model's completeness,
+  * not a gap to paper over with a parser (spec/mof.md, "B — the self-describing MDA").
+- * `gen/puml/Web4MDA-graph.puml` + `gen/svg/Web4MDA-graph.svg` — its own name, because `Web4MDA.puml` is the class
++ * `Web4MDA-graph.puml` + `Web4MDA-graph.svg` in the Package's `latest/src/puml|svg` — its own name, because `Web4MDA.puml` is the class
+  * diagram of the class Web4MDA that the catalog writes. Scope: generalization + realization; containment is not drawn.
+  */
+ export class M1Graph extends UcpComponent<ClassModel> {
+@@ -75,18 +75,24 @@ export class M1Graph extends UcpComponent<ClassModel> {
+     return M2PlantUmlClass.create().graphSource(this.name, this.classes, this.edges);
+   }
+ 
+-  /** Writes `<root>/puml/<name>.puml` and, when a PlantUML server is reachable, `<root>/svg/<name>.svg`; returns the paths. */
++  /**
++   * Writes the package diagram into the Package's own `latest/src/puml` (and, when a PlantUML server is reachable,
++   * `latest/src/svg`) of the EAMD.ucp layout — a package-level view, not a class unit, so it has no layer (AC5).
++   */
+   async generate(root = 'gen'): Promise<string[]> {
+-    mkdirSync(`${root}/puml`, { recursive: true });
+-    const puml = `${root}/puml/${this.name}.puml`;
++    const layout = new M1Catalog().init().layout(root);
++    const pumlDir = layout.packageFolder('src', 'puml').path;
++    mkdirSync(pumlDir, { recursive: true });
++    const puml = `${pumlDir}/${this.name}.puml`;
+     writeFileSync(puml, this.toSource());
+     const server = new PlantUmlServer().init();
+     if (!(await server.isReachable())) {
+       console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+       return [puml];
+     }
+-    mkdirSync(`${root}/svg`, { recursive: true });
+-    const svg = `${root}/svg/${this.name}.svg`;
++    const svgDir = layout.packageFolder('src', 'svg').path;
++    mkdirSync(svgDir, { recursive: true });
++    const svg = `${svgDir}/${this.name}.svg`;
+     writeFileSync(svg, await server.svg(this.toSource()));
+     return [puml, svg];
+   }
+diff --git a/src/MOF/M1/M1Layout.ts b/src/MOF/M1/M1Layout.ts
+new file mode 100644
+index 0000000..16beabe
+--- /dev/null
++++ b/src/MOF/M1/M1Layout.ts
+@@ -0,0 +1,202 @@
++import type { ClassModel } from '../../ClassModel.js';
++import { DefaultFolder } from '../../DefaultFolder.js';
++import { FileModel } from '../../FileModel.js';
++import { Namespace } from '../../Namespace.js';
++import { Package } from '../../Package.js';
++import { UcpComponent } from '../../UcpComponent.js';
++import { Version } from '../../Version.js';
++import { Web4MDA } from '../../Web4MDA.js';
++import type { M1Catalog } from './M1Catalog.js';
++
++/**
++ * M1Layout — the EAMD.ucp layout of the generated tree as OBJECTS (spec/eamd-ucp.md, increment 3). ONE class owns
++ * the layout: it builds `<root>/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/…` from Folder, Namespace,
++ * Version and the real component instances, and every generator asks it for a Folder and writes at that Folder's
++ * derived `path` (AC5) — no generator concatenates a layout string.
++ *
++ * Everything placed is DERIVED from the catalog's own data (never a hand list):
++ * - layer (rule 5): interface or model → layer3, implements View → layer5, any other class → layer2;
++ * - grouping (rule 6): a class descending from UcpComponent → its own component folder; the model it binds (the
++ *   first `typeArguments.UcpComponent` up its chain) and the interfaces only it realises → units inside it; shared
++ *   models/interfaces and every other class → the Package's own `src`. `Web4MDA` is the Package itself, so its own
++ *   class is a unit of the Package, never a component nested inside itself.
++ * - import specifiers (rule 8): the RELATIVE walk between two Folders' breadcrumbs, never concatenated.
++ */
++export class M1Layout extends UcpComponent<FileModel> {
++  private root: DefaultFolder | undefined = undefined;
++  private pkg: UcpComponent | undefined = undefined;
++  private latest: Version | undefined = undefined;
++  private models: Map<string, ClassModel> = new Map();
++  private owners: Map<string, string> = new Map();
++  private layers: Map<string, string> = new Map();
++
++  constructor() {
++    super();
++  }
++
++  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
++    return { UcpComponent: [FileModel] };
++  }
++
++  /** The package this repository IS — the Package folder of the layout. */
++  get packageName(): string {
++    return 'Web4MDA';
++  }
++
++  /**
++   * Lays out the tree for every catalogued class. `rootDirectory` is where `EAMD.ucp` lives (rule 7: the caller
++   * passes the repository's `gen`, found not assumed; a test passes a scratch directory). Each component folder is a
++   * `Package` — "a UcpComponent folder whose children are UcpComponents" (its Versions) — named after the class.
++   * NOT the real component instance: measured 2026-09-29, 2 of 10 components (RadicalOopGate, OoshUnit) declare no
++   * model class, so a real instance cannot carry its own name; one uniform folder class never depends on that.
++   */
++  layOut(catalog: M1Catalog, rootDirectory = 'gen'): this {
++    this.root = new DefaultFolder().init({
++      name: rootDirectory,
++    });
++    const eamd = this.plain(this.root, 'EAMD.ucp');
++    const components = this.plain(eamd, 'Components');
++    this.plain(eamd, 'Scenarios');
++    this.pkg = new Web4MDA().init();
++    Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
++    this.latest = Version.latest(this.pkg);
++    for (const c of catalog.classes()) this.models.set(c.name, c);
++    for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));
++    for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));
++    for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);
++    return this;
++  }
++
++  /** The layer of a class, derived from its model (rule 5). */
++  layerOf(c: ClassModel): string {
++    if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';
++    if (this.realises(c.name, 'View')) return 'layer5';
++    return 'layer2';
++  }
++
++  /** The component (or the Package) whose `src` holds a class (rule 6). */
++  ownerOf(c: ClassModel): string {
++    if (c.name === this.packageName) return this.packageName;
++    if (this.descends(c.name, 'UcpComponent')) return c.name;
++    const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);
++    if (binders.length === 1 && binders[0] !== undefined) return binders[0];
++    const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);
++    if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];
++    return this.packageName;
++  }
++
++  /** The Folder a class is generated into for one language directory: `<owner>/latest/src/<dir>/EAM/<layer>`. */
++  classFolder(name: string, directory: string): UcpComponent {
++    const owner = this.owners.get(name);
++    const layer = this.layers.get(name);
++    if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);
++    return this.unitFolder(this.versionOf(owner), directory, layer);
++  }
++
++  /**
++   * The Folder of a unit that is NOT a catalogued class but still belongs to the Package (the OOSH target's parsed
++   * scripts): the Package's own `latest/src/<dir>/EAM/<layer>`, the layer derived from the unit's model (rule 5).
++   */
++  packageUnitFolder(model: ClassModel, directory: string): UcpComponent {
++    return this.unitFolder(this.version, directory, this.layerOf(model));
++  }
++
++  /** A folder of the Package's own `latest` that is not a class unit (the package diagrams, the M0 sample). */
++  packageFolder(...segments: string[]): UcpComponent {
++    return segments.reduce((folder: UcpComponent, segment) => this.plain(folder, segment), this.version);
++  }
++
++  /** Every Folder in the tree, root first — the layout's own inventory. */
++  folders(): UcpComponent[] {
++    const all: UcpComponent[] = [];
++    const visit = (f: UcpComponent): void => {
++      all.push(f);
++      for (const child of f.children) if (child instanceof UcpComponent) visit(child);
++    };
++    if (this.root !== undefined) visit(this.root);
++    return all;
++  }
++
++  /**
++   * The import specifier from the file of class `from` to the file `file` of class `to`, both in language
++   * `directory`: the relative walk between the two Folders' BREADCRUMBS (rule 8) — `./X.js`, `../../layer3/X.js`, …
++   */
++  specifier(from: string, to: string, directory: string, file: string): string {
++    const a = this.classFolder(from, directory).breadcrumb;
++    const b = this.classFolder(to, directory).breadcrumb;
++    let common = 0;
++    while (common < a.length && common < b.length && a[common] === b[common]) common += 1;
++    const up = a.length - common;
++    const down = b.slice(common).map((f) => `${f.name}/`).join('');
++    return `${up === 0 ? './' : '../'.repeat(up)}${down}${file}`;
++  }
++
++  private get version(): Version {
++    if (this.latest === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
++    return this.latest;
++  }
++
++  private versionOf(owner: string): UcpComponent {
++    if (owner === this.packageName) return this.version;
++    const component = this.version.children.find((f) => f instanceof UcpComponent && f.name === owner);
++    if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);
++    return Version.latest(component);
++  }
++
++  private component(name: string): void {
++    const folder = new Package().init({
++      name: name,
++    });
++    this.version.add(folder);
++    Version.latest(folder);
++  }
++
++  /** `<version>/src/<dir>/EAM/<layer>` — the ONE place the unit path shape is built (spec/eamd-ucp.md layout). */
++  private unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent {
++    return this.plain(this.plain(this.plain(this.plain(version, 'src'), directory), 'EAM'), layer);
++  }
++
++  /** A plain structural folder under `parent` — check-before-create, so asking twice answers the same Folder. */
++  private plain(parent: UcpComponent, name: string): UcpComponent {
++    const existing = parent.children.find((f) => f instanceof UcpComponent && f.name === name);
++    if (existing instanceof UcpComponent) return existing;
++    const created = new DefaultFolder().init({
++      name: name,
++    });
++    parent.add(created);
++    return created;
++  }
++
++  private isComponent(name: string): boolean {
++    return name !== this.packageName && this.descends(name, 'UcpComponent');
++  }
++
++  private boundModel(name: string): string {
++    for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
++      const bound = c.typeArguments['UcpComponent']?.[0];
++      if (bound !== undefined) return bound;
++    }
++    return '';
++  }
++
++  /** Whether `ancestor` is on the superclass chain of `name` (walked through the catalog's own generalizations). */
++  private descends(name: string, ancestor: string): boolean {
++    const seen = new Set<string>();
++    for (let s = this.bare(this.models.get(name)?.superclass ?? ''); s !== '' && !seen.has(s); s = this.bare(this.models.get(s)?.superclass ?? '')) {
++      if (s === ancestor) return true;
++      seen.add(s);
++    }
++    return false;
++  }
++
++  private realises(name: string, iface: string): boolean {
++    for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {
++      if (c.interfaces.map((i) => this.bare(i)).includes(iface)) return true;
++    }
++    return false;
++  }
++
++  private bare(type: string): string {
++    return type.replace(/<.*$/, '');
++  }
++}
+diff --git a/src/MOF/M1/M1Sample.ts b/src/MOF/M1/M1Sample.ts
+index f2cb450..6b05216 100644
+--- a/src/MOF/M1/M1Sample.ts
++++ b/src/MOF/M1/M1Sample.ts
+@@ -14,8 +14,8 @@ import { M2PlantUmlClass } from '../M2/M2PlantUmlClass.js';
+ /**
+  * M1Sample — the M0 sample of this repository: the DefaultFolder + readme.md DefaultFile (a child, like any subfolder would be) that `Web4MDA.sample()` creates, walked
+  * along the MODEL's containment ends (`M1Catalog` relationships of kind `contains`) into units + links, rendered
+- * by the PlantUML language as an OBJECT diagram (`gen/puml/Web4MDA-sample.puml` + svg) and realized on disk
+- * (`gen/sample/readme.md`). Model-driven: which fields are containment comes from the catalog, never from a guess.
++ * by the PlantUML language as an OBJECT diagram (`Web4MDA-sample.puml` + svg in the Package's `latest/src/puml|svg`)
++ * and realized on disk under the Package's `latest/test/sample/` (EAMD.ucp layout). Model-driven: which fields are containment comes from the catalog, never from a guess.
+  */
+ export class M1Sample extends UcpComponent<ClassModel> {
+   private root: UcpComponent | undefined = undefined;
+@@ -75,25 +75,30 @@ export class M1Sample extends UcpComponent<ClassModel> {
+ 
+   /** Writes the object diagram (+ svg when a server is reachable) and realizes the sample folder + file on disk. */
+   async generate(root = 'gen'): Promise<string[]> {
++    const layout = new M1Catalog().init().layout(root);
+     const written: string[] = [];
+-    mkdirSync(`${root}/puml`, { recursive: true });
+-    const puml = `${root}/puml/${this.name}.puml`;
++    const pumlDir = layout.packageFolder('src', 'puml').path;
++    mkdirSync(pumlDir, { recursive: true });
++    const puml = `${pumlDir}/${this.name}.puml`;
+     writeFileSync(puml, this.toSource());
+     written.push(puml);
++    // the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 — derived)
++    const base = layout.packageFolder('test').path;
+     for (const u of this.units) {
+       if (!(u instanceof UcpComponent)) continue;
+       if (this.declaresFile(u)) {
+-        writeFileSync(`${root}/${u.path}`, this.markdownOf(u));
+-        written.push(`${root}/${u.path}`);
+-      } else if (this.declaresFolder(u)) mkdirSync(`${root}/${u.path}`, { recursive: true });
++        writeFileSync(`${base}/${u.path}`, this.markdownOf(u));
++        written.push(`${base}/${u.path}`);
++      } else if (this.declaresFolder(u)) mkdirSync(`${base}/${u.path}`, { recursive: true });
+     }
+     const server = new PlantUmlServer().init();
+     if (!(await server.isReachable())) {
+       console.log(`M1Sample: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);
+       return written;
+     }
+-    mkdirSync(`${root}/svg`, { recursive: true });
+-    const svg = `${root}/svg/${this.name}.svg`;
++    const svgDir = layout.packageFolder('src', 'svg').path;
++    mkdirSync(svgDir, { recursive: true });
++    const svg = `${svgDir}/${this.name}.svg`;
+     writeFileSync(svg, await server.svg(this.toSource()));
+     written.push(svg);
+     return written;
+diff --git a/src/MOF/M2/M2ES2020Class.ts b/src/MOF/M2/M2ES2020Class.ts
+index ece16f7..aebd6ea 100644
+--- a/src/MOF/M2/M2ES2020Class.ts
++++ b/src/MOF/M2/M2ES2020Class.ts
+@@ -4,6 +4,7 @@ import { AttributeModel } from '../../AttributeModel.js';
+ import { ClassModel } from '../../ClassModel.js';
+ import { ImportModel } from '../../ImportModel.js';
+ import type { M1Catalog } from '../M1/M1Catalog.js';
++import type { M1Layout } from '../M1/M1Layout.js';
+ import { M1Class } from '../M1/M1Class.js';
+ import { MethodModel } from '../../MethodModel.js';
+ import { ParameterModel } from '../../ParameterModel.js';
+@@ -20,6 +21,8 @@ import { M2ES2020Attribute } from './M2ES2020Attribute.js';
+  * An instance of M3Class.
+  */
+ export class M2ES2020Class extends UcpComponent<ClassModel> {
++  private layout: M1Layout | undefined = undefined;
++
+   constructor() {
+     super();
+   }
+@@ -48,6 +51,26 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
+     return this.extension;
+   }
+ 
++  /** Renders INTO a layout (spec/eamd-ucp.md rule 8): import specifiers then walk the layout's Folders. */
++  within(layout: M1Layout): this {
++    this.layout = layout;
++    return this;
++  }
++
++  /** The file an import of `i` points at, in this language's naming — the runtime module of the declaring class. */
++  importFileOf(i: ImportModel): string {
++    return `${i.declaredBy}.js`;
++  }
++
++  /**
++   * The import specifier of `i` from class `c`: DERIVED, never stored (rule 8). Inside a layout it is the relative
++   * walk between the two classes' Folders; without one it is the sibling form of the flat `src/`.
++   */
++  specifier(c: ClassModel, i: ImportModel): string {
++    const file = this.importFileOf(i);
++    return this.layout === undefined ? `./${file}` : this.layout.specifier(c.name, i.declaredBy, this.directory, file);
++  }
++
+   /** Creates an M1 class (an instance of this metaclass) from its model. */
+   create(classModel: ClassModel): M1Class {
+     const m1 = new ClassModel().init({
+@@ -67,7 +90,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
+    * Files derived from an M1 class beyond its source (e.g. an SVG rendering), written under `root`.
+    * Plain code languages derive nothing.
+    */
+-  async derived(_m1: M1Class, _root: string): Promise<string[]> {
++  async derived(_m1: M1Class, _layout: M1Layout): Promise<string[]> {
+     return [];
+   }
+ 
+@@ -106,12 +129,12 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
+   }
+ 
+   protected importLines(c: ClassModel): string[] {
+-    return c.imports.filter((i) => !i.isTypeOnly).map((i) => this.importLine(i));
++    return c.imports.filter((i) => !i.isTypeOnly).map((i) => this.importLine(i, c));
+   }
+ 
+-  /** `import { X } from './X.js';` — a dialect that files kinds apart rewrites the specifier. */
+-  importLine(i: ImportModel): string {
+-    return `import { ${i.name} } from '${i.from}';`;
++  /** `import { X } from '<specifier>';` — the specifier is derived (rule 8); a dialect only renames the file. */
++  importLine(i: ImportModel, c: ClassModel): string {
++    return `import { ${i.name} } from '${this.specifier(c, i)}';`;
+   }
+ 
+   /** The containment ENDS of a class — the relationships that are members (parent, children); hierarchy relationships are not. */
+diff --git a/src/MOF/M2/M2OoshClass.ts b/src/MOF/M2/M2OoshClass.ts
+index 3e80460..dd8abc5 100644
+--- a/src/MOF/M2/M2OoshClass.ts
++++ b/src/MOF/M2/M2OoshClass.ts
+@@ -8,11 +8,12 @@ import { MethodModel } from '../../MethodModel.js';
+ import { ParameterModel } from '../../ParameterModel.js';
+ import { M2ES2020Class } from './M2ES2020Class.js';
+ import { M3Class } from '../M3/M3Class.js';
++import { M1Catalog } from '../M1/M1Catalog.js';
+ 
+ /**
+  * M2 — the OOSH class concept (Tron, spec/oosh-mda.md): OOSH (pseudo-OOP Bash) as a Web4MDA generation
+  * TARGET. The OOSH language reads AND writes itself — `sourceOf(model)` renders a ClassModel as an OOSH
+- * script (into `gen/oosh/`, extensionless), and `parse(name, source)` reads a hand-written OOSH script back
++ * script (into the Package's layout Folder for `oosh`, extensionless), and `parse(name, source)` reads a hand-written OOSH script back
+  * into a ClassModel (the c2 interface: each `name.verb() # <params> # desc` method, `<req>`/`<?opt>`/
+  * `<name:default>` parameters, `source` lines as imports; bodies captured verbatim). `generate(...)` drives
+  * the round trip TOP-DOWN M3 → M2 → M1. object.verb = no `--flag`; `source` = extends + import; return =
+@@ -43,7 +44,7 @@ export class M2OoshClass extends M2ES2020Class {
+   override sourceOf(c: ClassModel): string {
+     const lines: string[] = ['#!/usr/bin/env bash', `# ${c.name} — OOSH class ${c.uuid}`];
+     if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script's word
+-    const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.from)];
++    const sources = [...(c.superclass === '' ? [] : [c.superclass]), ...c.imports.map((i) => i.declaredBy)];
+     if (sources.length > 0) {
+       lines.push('');
+       for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
+@@ -111,13 +112,13 @@ export class M2OoshClass extends M2ES2020Class {
+   }
+ 
+   /**
+-   * Parse each named OOSH script under `sourceDir` and regenerate it into `<root>/oosh/<name>`, TOP-DOWN
++   * Parse each named OOSH script under `sourceDir` and regenerate it into the Package's layout Folder for `oosh`, TOP-DOWN
+    * through M3 → M2 → M1 (Tron): `M3Class` makes the M2 target, the M2 target makes the M1 class, M1 saves.
+    * Returns the written paths.
+    */
+   generate(sourceDir: string, names: string[] = ['odocker', 'oo'], root = 'gen', allowMissing = false): string[] {
+     if (sourceDir === '') throw new Error('generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed');
+-    mkdirSync(`${root}/oosh`, { recursive: true });
++    const layout = new M1Catalog().init().layout(root);
+     const written: string[] = [];
+     for (const name of names) {
+       const path = `${sourceDir}/${name}`;
+@@ -129,7 +130,9 @@ export class M2OoshClass extends M2ES2020Class {
+       }
+       const model = this.parseFile(path);
+       const m2 = new M3Class().init().instantiate(M2OoshClass); // M3 → M2 (top-down)
+-      written.push(m2.create(model).save(`${root}/oosh`)); // M2 → M1 → disk
++      const dir = layout.packageUnitFolder(model, this.directory).path; // the tree is the address (eamd-ucp AC5)
++      mkdirSync(dir, { recursive: true });
++      written.push(m2.create(model).save(dir)); // M2 → M1 → disk
+     }
+     return written;
+   }
+@@ -138,7 +141,7 @@ export class M2OoshClass extends M2ES2020Class {
+     return new ImportModel().init({
+       uuid: this.memberUuid(classUuid, target), // deterministic (option C): imports round-trip WITH identity, no crypto.randomUUID
+       name: target,
+-      from: target,
++      declaredBy: target,
+     });
+   }
+ 
+diff --git a/src/MOF/M2/M2PlantUmlClass.ts b/src/MOF/M2/M2PlantUmlClass.ts
+index 3bc8a53..debc399 100644
+--- a/src/MOF/M2/M2PlantUmlClass.ts
++++ b/src/MOF/M2/M2PlantUmlClass.ts
+@@ -3,6 +3,7 @@ import { AttributeModel } from '../../AttributeModel.js';
+ import { ClassModel } from '../../ClassModel.js';
+ import type { Init } from '../../Model.js';
+ import { M1Class } from '../M1/M1Class.js';
++import type { M1Layout } from '../M1/M1Layout.js';
+ import { MethodModel } from '../../MethodModel.js';
+ import { RelationshipModel } from '../../RelationshipModel.js';
+ import { TypedModel } from '../../TypedModel.js';
+@@ -71,9 +72,9 @@ export class M2PlantUmlClass extends M2ES2020Class {
+     return lines.join('\n') + '\n';
+   }
+ 
+-  /** The SVG rendering of an M1 class, next to its `.puml`: `<root>/svg/<Name>.svg`. */
+-  override async derived(m1: M1Class, root: string): Promise<string[]> {
+-    const dir = `${root}/svg`;
++  /** The SVG rendering of an M1 class, in its layout Folder for `svg` (spec/eamd-ucp.md AC5 — the tree is the address). */
++  override async derived(m1: M1Class, layout: M1Layout): Promise<string[]> {
++    const dir = layout.classFolder(m1.name, 'svg').path;
+     mkdirSync(dir, { recursive: true });
+     const path = `${dir}/${m1.name}.svg`;
+     writeFileSync(path, await new PlantUmlServer().init().svg(m1.toSource()));
+diff --git a/src/MOF/M2/M2ThinglishClass.ts b/src/MOF/M2/M2ThinglishClass.ts
+index 5a1d92e..bef7f95 100644
+--- a/src/MOF/M2/M2ThinglishClass.ts
++++ b/src/MOF/M2/M2ThinglishClass.ts
+@@ -10,7 +10,7 @@ import { M3Class } from '../M3/M3Class.js';
+  * M2 — the Thinglish.js class concept (Tron, spec/thinglish.md): pure JavaScript in execution, extended by
+  * CONVENTION. An interface is an abstract class that `extends Interface` — here its abstract members become
+  * members that THROW; `implements` is the static getter every JS-family language renders. One type per
+- * file, named by kind: `gen/thinglish.js/X.class.js`, `gen/thinglish.js/X.interface.js`. An instance of M3Class.
++ * file, named by kind: `X.class.js`, `X.interface.js` (in the layout's `thinglish.js` Folders). An instance of M3Class.
+  */
+ export class M2ThinglishClass extends M2ES2020Class {
+   constructor() {
+@@ -32,8 +32,8 @@ export class M2ThinglishClass extends M2ES2020Class {
+   }
+ 
+   /** Imports point at the kind-named files: `./X.interface.js` for an interface, `./X.class.js` for a class. */
+-  override importLine(i: ImportModel): string {
+-    return `import { ${i.name} } from '${i.from.replace(/\.js$/, i.isInterface ? '.interface.js' : '.class.js')}';`;
++  override importFileOf(i: ImportModel): string {
++    return `${i.declaredBy}.${i.isInterface ? 'interface' : 'class'}.js`;
+   }
+ 
+   /** An abstract member is rendered — as a member that throws: an interface is a shape, never an object. */
+diff --git a/src/MOF/M2/M2ThinglishTypescriptClass.ts b/src/MOF/M2/M2ThinglishTypescriptClass.ts
+index cef5a87..270f768 100644
+--- a/src/MOF/M2/M2ThinglishTypescriptClass.ts
++++ b/src/MOF/M2/M2ThinglishTypescriptClass.ts
+@@ -9,7 +9,7 @@ import { M3Class } from '../M3/M3Class.js';
+  * M2 — the Thinglish.ts class concept (Tron): TypeScript written the Thinglish way. An interface is an
+  * abstract class `extends Interface` (TypeScript interfaces do not survive the build); `implements X` stays
+  * (typed) AND the static `implements` getter is there (runtime); one type per file, named by kind:
+- * `gen/thinglish.ts/X.class.ts`, `gen/thinglish.ts/X.interface.ts`. Thinglish.ts compiles to Thinglish.js, so
++ * `X.class.ts`, `X.interface.ts` (in the layout's `thinglish.ts` Folders). Thinglish.ts compiles to Thinglish.js, so
+  * it asks the .js dialect for its file naming. An instance of M3Class.
+  */
+ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
+@@ -34,8 +34,8 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
+   }
+ 
+   /** NodeNext resolves `./X.class.js` to `X.class.ts`: the specifier is the .js dialect's, verbatim. */
+-  override importLine(i: ImportModel): string {
+-    return this.js.importLine(i);
++  override importFileOf(i: ImportModel): string {
++    return this.js.importFileOf(i);
+   }
+ 
+   protected override defaults(): Init<ClassModel> {
+diff --git a/src/MOF/M2/M2TypescriptClass.ts b/src/MOF/M2/M2TypescriptClass.ts
+index f85d067..40b911a 100644
+--- a/src/MOF/M2/M2TypescriptClass.ts
++++ b/src/MOF/M2/M2TypescriptClass.ts
+@@ -88,7 +88,7 @@ export class M2TypescriptClass extends M2ES2020Class {
+ 
+   /** TypeScript keeps every import; a type-only one is written `import type { X } from './X.js';`. */
+   protected override importLines(c: ClassModel): string[] {
+-    return c.imports.map((i) => (i.isTypeOnly ? this.importLine(i).replace(/^import \{/, 'import type {') : this.importLine(i)));
++    return c.imports.map((i) => (i.isTypeOnly ? this.importLine(i, c).replace(/^import \{/, 'import type {') : this.importLine(i, c)));
+   }
+ 
+   /** The type aliases a class owns, before its header: `export type Json<M> = …;` — TypeScript only (erased at build). */
+diff --git a/src/Web4MDA.ts b/src/Web4MDA.ts
+index 108bd0a..8420ad1 100644
+--- a/src/Web4MDA.ts
++++ b/src/Web4MDA.ts
+@@ -90,9 +90,9 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
+     return ['src/MOF/M1/M1Catalog.ts', 'src/MOF/M2/M2OoshClass.ts', 'src/MOF/M1/M1Graph.ts', 'src/MOF/M1/M1Sample.ts'];
+   }
+ 
+-  /** What every step together must have produced: one directory per language plus the realized sample. */
++  /** What every step together must have produced: the EAMD.ucp layout root (spec/eamd-ucp.md) — the flat per-language directories are gone. */
+   get targets(): string[] {
+-    return ['ts', 'js', 'thinglish.ts', 'thinglish.js', 'puml', 'mmd', 'oosh', 'sample/readme.md'];
++    return ['EAMD.ucp'];
+   }
+ 
+   /** `tsc -p tsconfig.json` — the former `build` script, as a method (`compile`, since `build` is the framework's model-builder). */
+diff --git a/test/Generated.ts b/test/Generated.ts
+new file mode 100644
+index 0000000..4aaa3c6
+--- /dev/null
++++ b/test/Generated.ts
+@@ -0,0 +1,49 @@
++import { ClassModel } from '../src/ClassModel.js';
++import { M1Catalog } from '../src/MOF/M1/M1Catalog.js';
++import type { M1Layout } from '../src/MOF/M1/M1Layout.js';
++
++/**
++ * Generated — where a generated file IS, answered by the EAMD.ucp layout (spec/eamd-ucp.md AC5), never by a pinned
++ * path string. Every test that reads generated output asks this class, so a layout change moves the tests with it.
++ */
++export class Generated {
++  private layout: M1Layout | undefined = undefined;
++  private root = 'gen';
++
++  constructor() {}
++
++  init(root = 'gen'): this {
++    this.root = root;
++    this.layout = new M1Catalog().init().layout(root);
++    return this;
++  }
++
++  /** A catalogued class's file in one language directory: `<its Folder>/<file>`. */
++  classFile(name: string, directory: string, file: string): string {
++    return `${this.tree.classFolder(name, directory).path}/${file}`;
++  }
++
++  /** A package-level file (the package diagrams, the M0 sample): `<Package latest>/<segments…>/<file>`. */
++  packageFile(file: string, ...segments: string[]): string {
++    return `${this.tree.packageFolder(...segments).path}/${file}`;
++  }
++
++  /** A generated OOSH script: the Package's unit Folder for `oosh` (a plain parsed class → its derived layer). */
++  oosh(name: string): string {
++    return `${this.ooshFolder()}/${name}`;
++  }
++
++  ooshFolder(): string {
++    return this.tree.packageUnitFolder(new ClassModel(), 'oosh').path;
++  }
++
++  /** The same path relative to the root directory (what a printed/committed file list shows under `gen/`). */
++  relative(path: string): string {
++    return path.startsWith(`${this.root}/`) ? path.slice(this.root.length + 1) : path;
++  }
++
++  private get tree(): M1Layout {
++    if (this.layout === undefined) throw new Error('Generated: call init(root) first');
++    return this.layout;
++  }
++}
+diff --git a/test/M1Sample.test.ts b/test/M1Sample.test.ts
+index 4724bb8..f9291e5 100644
+--- a/test/M1Sample.test.ts
++++ b/test/M1Sample.test.ts
+@@ -4,13 +4,15 @@ import { DefaultFile } from '../src/DefaultFile.js';
+ import { DefaultFolder } from '../src/DefaultFolder.js';
+ import { M1Sample } from '../src/MOF/M1/M1Sample.js';
+ import { Web4MDA } from '../src/Web4MDA.js';
++import { Generated } from './Generated.js';
+ 
+ /**
+  * The M0 sample gate (oopTester): Web4MDA.sample() builds a DefaultFolder with a readme.md DefaultFile in its children
+  * (a file, like any subfolder would be — a Folder is a Container<File>), rendered by M1Sample
+- * into gen/puml/Web4MDA-sample.puml. Model/render-derived, source-independent; each arm failable.
++ * into the Package src/puml/Web4MDA-sample.puml (EAMD.ucp layout). Model/render-derived, source-independent; each arm failable.
+  */
+ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   const rendered = new M1Sample().init().fromModel().toSource();
+ 
+   it('Web4MDA.sample() is a DefaultFolder named sample with ONE child: a plain readme.md DefaultFile (not a subfolder)', () => {
+@@ -33,8 +35,8 @@ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile i
+     expect(rendered).toContain(': children');
+   });
+ 
+-  it('the committed gen/puml/Web4MDA-sample.puml IS what the model renders (reproduce)', () => {
+-    expect(readFileSync('gen/puml/Web4MDA-sample.puml', 'utf8')).toBe(rendered);
++  it('the committed layout puml Web4MDA-sample.puml IS what the model renders (reproduce)', () => {
++    expect(readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8')).toBe(rendered);
+   });
+ 
+   it('is failable: a sample folder with the readme.md child dropped renders WITHOUT it (seed -> RED)', () => {
+@@ -49,7 +51,7 @@ describe('M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile i
+   });
+ 
+   it('is failable: committed-vs-rendered DRIFT is detected (seed -> RED)', () => {
+-    const committed = readFileSync('gen/puml/Web4MDA-sample.puml', 'utf8');
++    const committed = readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8');
+     expect(committed).toBe(rendered); // reproduce holds on the real committed file
+     const drifted = committed.replace('readme.md : DefaultFile', 'TAMPERED : DefaultFile');
+     expect(drifted).not.toBe(committed); // the seed changed something
+diff --git a/test/MOF/M1/M1Catalog.test.ts b/test/MOF/M1/M1Catalog.test.ts
+index 46b0553..16fdd50 100644
+--- a/test/MOF/M1/M1Catalog.test.ts
++++ b/test/MOF/M1/M1Catalog.test.ts
+@@ -17,6 +17,9 @@ class NormalizedSource {
+     this.text = text
+       .split('\n')
+       .filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l))
++      // eamd-ucp AC7: MODULO import specifiers — both sides normalised to the imported NAME (src/ is flat, the layout
++      // is not). A broken path cannot hide here: M1Layout.test proves every layout import resolves and executes.
++      .map((l) => l.replace(/^(import (?:type )?\{[^}]*\} from )'[^']*\/([A-Za-z0-9]+)(?:\.class|\.interface)?\.js';$/, "$1'$2';"))
+       .join('\n');
+     return this;
+   }
+@@ -143,16 +146,21 @@ describe('M1Catalog', () => {
+ 
+   const interfaces = ['Unit', 'Tree', 'Container', 'Displayable', 'Component', 'View', 'File', 'Folder'];
+ 
++  // eamd-ucp AC5: the generated tree is the ONLY address — every read asks the layout for the class's Folder.
++  const layout = new M1Catalog().init().layout(root);
++  const where = (name: string, directory: string): string => layout.classFolder(name, directory).path;
++
+   it('generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd', async () => {
+     const written = (await new M1Catalog().init().generate(root)).map((p) => p.slice(root.length + 1));
+     const svgReachable = await new PlantUmlServerTs().init().isReachable();
++    const at = (n: string, directory: string, file: string): string => `${where(n, directory).slice(root.length + 1)}/${file}`;
+     const expected = [
+-      ...names.map((n) => `ts/${n}.ts`),
+-      ...names.map((n) => `js/${n}.js`),
+-      ...names.map((n) => `thinglish.ts/${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`),
+-      ...names.map((n) => `thinglish.js/${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`),
+-      ...names.flatMap((n) => (svgReachable ? [`puml/${n}.puml`, `svg/${n}.svg`] : [`puml/${n}.puml`])),
+-      ...names.map((n) => `mmd/${n}.mmd`),
++      ...names.map((n) => at(n, 'ts', `${n}.ts`)),
++      ...names.map((n) => at(n, 'js', `${n}.js`)),
++      ...names.map((n) => at(n, 'thinglish.ts', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.ts`)),
++      ...names.map((n) => at(n, 'thinglish.js', `${n}.${interfaces.includes(n) ? 'interface' : 'class'}.js`)),
++      ...names.flatMap((n) => (svgReachable ? [at(n, 'puml', `${n}.puml`), at(n, 'svg', `${n}.svg`)] : [at(n, 'puml', `${n}.puml`)])),
++      ...names.map((n) => at(n, 'mmd', `${n}.mmd`)),
+     ];
+     expect(written).toEqual(expected);
+   });
+@@ -160,17 +168,17 @@ describe('M1Catalog', () => {
+   it('generated puml + mmd carry each class by name and uuid', () => {
+     const catalog = new M1Catalog().init();
+     for (const c of catalog.classes()) {
+-      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
+-      expect(readFileSync(`${root}/puml/${c.name}.puml`, 'utf8')).toContain(c.uuid);
+-      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`);
+-      expect(readFileSync(`${root}/mmd/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
++      expect(readFileSync(`${where(c.name, 'puml')}/${c.name}.puml`, 'utf8')).toContain(`${c.isInterface ? 'interface' : 'class'} ${c.name}`);
++      expect(readFileSync(`${where(c.name, 'puml')}/${c.name}.puml`, 'utf8')).toContain(c.uuid);
++      expect(readFileSync(`${where(c.name, 'mmd')}/${c.name}.mmd`, 'utf8')).toContain(`class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`);
++      expect(readFileSync(`${where(c.name, 'mmd')}/${c.name}.mmd`, 'utf8')).toContain(c.uuid);
+     }
+   });
+ 
+   it('generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable)', async (ctx) => {
+     if (!(await new PlantUmlServerTs().init().isReachable())) ctx.skip();
+     for (const name of names) {
+-      const svg = readFileSync(`${root}/svg/${name}.svg`, 'utf8');
++      const svg = readFileSync(`${where(name, 'svg')}/${name}.svg`, 'utf8');
+       expect(svg, name).toMatch(/^<svg /);
+       expect(svg, name).toContain(name);
+       expect(svg, name).not.toContain('Welcome to PlantUML');
+@@ -180,26 +188,26 @@ describe('M1Catalog', () => {
+   it('generated TS is identical to src/ (modulo comments/blank lines)', () => {
+     for (const name of names) {
+       const src = new NormalizedSource().init(readFileSync(`src/${name}.ts`, 'utf8')).toString();
+-      const gen = new NormalizedSource().init(readFileSync(`${root}/ts/${name}.ts`, 'utf8')).toString();
++      const gen = new NormalizedSource().init(readFileSync(`${where(name, 'ts')}/${name}.ts`, 'utf8')).toString();
+       expect(gen, name).toBe(src);
+     }
+   });
+ 
+   it('generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process', () => {
+     for (const name of names) {
+-      const js = readFileSync(`${root}/js/${name}.js`, 'utf8');
++      const js = readFileSync(`${where(name, 'js')}/${name}.js`, 'utf8');
+       const code = js.replace(/'[^']*'/g, "''"); // keywords are gated in CODE, not inside string literals ('public' is a legal value)
+       expect(code, name).not.toMatch(/: (Model|string|boolean|this|readonly)\b(?!\.)/); // ': this.' is a property access, never a type
+       expect(code, name).not.toMatch(/\b(private|abstract|readonly|protected|public|override)\b/);
+       expect(js, name).not.toMatch(/from 'node:/);
+       expect(js, name).not.toMatch(/(?<![.\w])process\./);
+-      expect(js, name).toMatch(/^(import .* from '\.\/\w+\.js';\n)*\n?export class \w+/);
++      expect(js, name).toMatch(/^(import .* from '(?:\.\/|(?:\.\.\/)+)[\w./]+\.js';\n)*\n?export class \w+/);
+     }
+   });
+ 
+   it('generated JS is semantically identical: it executes as ES modules with the same behaviour', async () => {
+     const jsClass = async (name: string): Promise<new () => unknown> => {
+-      const module = (await import(pathToFileURL(`${root}/js/${name}.js`).href)) as Record<string, new () => unknown>;
++      const module = (await import(pathToFileURL(`${where(name, 'js')}/${name}.js`).href)) as Record<string, new () => unknown>;
+       const ctor = module[name];
+       if (ctor === undefined) throw new Error(`${name} not exported`);
+       return ctor;
+@@ -258,15 +266,17 @@ describe('M1Catalog', () => {
+     expect(await server.init().encode('@startuml\nclass A\n@enduml')).toBe(await new PlantUmlServerTs().init().encode('@startuml\nclass A\n@enduml'));
+   });
+ 
+-  it('is failable: a seeded node: import in the model breaks the browser gate', () => {
++  it('a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module', () => {
+     const catalog = new M1Catalog().init();
+     const c = catalog.web4MDAClass();
+     const seeded = new ImportModel();
+     seeded.name = 'pathToFileURL';
+-    seeded.from = 'node:url';
++    seeded.declaredBy = 'node:url'; // the seed: try to smuggle a platform module in as a "class"
+     c.imports.unshift(seeded);
+     const js = catalog.languages()[1]?.create(c).toSource() ?? '';
+-    expect(js).toMatch(/from 'node:/);
++    expect(js).not.toMatch(/from 'node:/);
++    expect(js).toContain("import { pathToFileURL } from './node:url.js';");
++    expect(() => catalog.languages()[1]?.within(layout).create(c).toSource()).toThrow(/'node:url' is not a catalogued class/);
+   });
+ });
+ 
+diff --git a/test/MOF/M1/M1Graph.test.ts b/test/MOF/M1/M1Graph.test.ts
+index 0716e07..27562f0 100644
+--- a/test/MOF/M1/M1Graph.test.ts
++++ b/test/MOF/M1/M1Graph.test.ts
+@@ -7,8 +7,10 @@ import { M2TypescriptClass } from '../../../src/MOF/M2/M2TypescriptClass.js';
+ import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
+ import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+ import { CatalogOracle } from '../../CatalogOracle.js';
++import { Generated } from '../../Generated.js';
+ 
+-describe('M1Graph — the class graph of the MODEL, generated top-down into gen/puml/Web4MDA-graph.puml (never from a source scan)', () => {
++describe('M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan)', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   const catalog = new M1Catalog().init();
+   const graph = new M1Graph().init().fromModel(catalog);
+   const puml = graph.toSource();
+@@ -68,13 +70,13 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
+     expect(puml).not.toMatch(/<\|-- \w+<T>/);
+   });
+ 
+-  it('the committed gen/puml/Web4MDA-graph.puml IS what the model renders (reproduce, model-generated)', () => {
+-    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).toBe(puml);
++  it('the committed layout puml Web4MDA-graph.puml IS what the model renders (reproduce, model-generated)', () => {
++    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).toBe(puml);
+   });
+ 
+   it('the committed svg is a real rendering of it (skipped visibly without a PlantUML server)', async (ctx) => {
+     if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
+-    const svg = readFileSync('gen/svg/Web4MDA-graph.svg', 'utf8');
++    const svg = readFileSync(gen.packageFile('Web4MDA-graph.svg', 'src', 'svg'), 'utf8');
+     expect(svg).toMatch(/^<svg /);
+     expect(svg).not.toContain('Welcome to PlantUML');
+     for (const c of graph.classes) expect(svg, c.name).toContain(c.name); // every node, derived from the graph
+@@ -114,7 +116,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into gen/
+   });
+ 
+   it('is failable: committed-vs-regenerated DRIFT is detected (seed -> RED)', () => {
+-    const committed = readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8');
++    const committed = readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8');
+     expect(committed).toBe(puml); // reproduce holds on the real committed file
+     const drifted = committed.replace('class Web4MDA\n', 'class Web4MDA_DRIFT\n');
+     expect(drifted).not.toBe(committed); // the seed actually changed something
+diff --git a/test/MOF/M1/M1GraphFocus.test.ts b/test/MOF/M1/M1GraphFocus.test.ts
+index 8a1b23b..602f8e9 100644
+--- a/test/MOF/M1/M1GraphFocus.test.ts
++++ b/test/MOF/M1/M1GraphFocus.test.ts
+@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
+ import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
+ import { M1Graph } from '../../../src/MOF/M1/M1Graph.js';
+ import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
++import { Generated } from '../../Generated.js';
+ 
+-describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into gen/puml/Web4MDA-interfaces.puml', () => {
++describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   const graph = M1Graph.interfacesOfWeb4MDA();
+   const puml = graph.toSource();
+ 
+@@ -51,15 +53,15 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
+     for (const absent of ['Model', 'ItemModel', 'Web4MDAModel', 'Package', 'DefaultFile', 'DefaultFolder', 'M3Class', 'PlantUmlServer']) expect(puml).not.toContain(`class ${absent}\n`);
+   });
+ 
+-  it('the committed gen/puml/Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate', () => {
+-    expect(readFileSync('gen/puml/Web4MDA-interfaces.puml', 'utf8')).toBe(puml);
+-    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).toBe(new M1Graph().init().fromModel().toSource());
+-    expect(readFileSync('gen/puml/Web4MDA-graph.puml', 'utf8')).not.toBe(puml);
++  it('the committed layout puml Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate', () => {
++    expect(readFileSync(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'), 'utf8')).toBe(puml);
++    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).toBe(new M1Graph().init().fromModel().toSource());
++    expect(readFileSync(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'), 'utf8')).not.toBe(puml);
+   });
+ 
+   it('the committed svg is a real rendering (skipped visibly without a PlantUML server)', async (ctx) => {
+     if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
+-    const svg = readFileSync('gen/svg/Web4MDA-interfaces.svg', 'utf8');
++    const svg = readFileSync(gen.packageFile('Web4MDA-interfaces.svg', 'src', 'svg'), 'utf8');
+     expect(svg).toMatch(/^<svg /);
+     expect(svg).not.toContain('Welcome to PlantUML');
+     for (const c of graph.classes) expect(svg, c.name).toContain(c.name); // every node, derived from the graph
+@@ -97,7 +99,7 @@ describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER
+   });
+ 
+   it('is failable: committed-vs-model DRIFT is detected (seed -> RED)', () => {
+-    const committed = readFileSync('gen/puml/Web4MDA-interfaces.puml', 'utf8');
++    const committed = readFileSync(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'), 'utf8');
+     expect(committed).toBe(puml); // reproduce holds on the real committed file
+     const drifted = committed.replace('class Web4MDA\n', 'class Web4MDA_DRIFT\n');
+     expect(drifted).not.toBe(committed); // the seed changed something
+diff --git a/test/MOF/M1/M1Layout.test.ts b/test/MOF/M1/M1Layout.test.ts
+new file mode 100644
+index 0000000..efa0d27
+--- /dev/null
++++ b/test/MOF/M1/M1Layout.test.ts
+@@ -0,0 +1,172 @@
++import { existsSync, readdirSync, readFileSync } from 'node:fs';
++import { dirname, join } from 'node:path';
++import { pathToFileURL } from 'node:url';
++import { describe, expect, it } from 'vitest';
++import { Interface } from '../../../src/Interface.js';
++import { Model } from '../../../src/Model.js';
++import { M1Catalog } from '../../../src/MOF/M1/M1Catalog.js';
++import { M1Layout } from '../../../src/MOF/M1/M1Layout.js';
++import { UcpComponent } from '../../../src/UcpComponent.js';
++import { View } from '../../../src/View.js';
++import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
++
++type Ctor = (abstract new () => object) & { implements?: Array<typeof Interface>; typeArguments?: Record<string, Array<abstract new () => object>> };
++
++/**
++ * The AC6 ORACLE — where each class MUST be, derived from rules 4–6 by a DIFFERENT method than M1Layout: M1Layout
++ * reads the catalog's DATA (generalizations, typeArguments), this reads the loaded CLASSES (prototype chains,
++ * `static implements`, `typeArguments`). Two independent derivations must agree; neither grades itself.
++ */
++class LayoutOracle {
++  private ctors: Map<string, Ctor> = new Map();
++  constructor() {}
++  async init(names: string[]): Promise<this> {
++    for (const n of names) {
++      const ctor = ((await import(pathToFileURL(`src/${n}.ts`).href)) as Record<string, Ctor | undefined>)[n];
++      if (ctor === undefined) throw new Error(`LayoutOracle: src/${n}.ts exports no ${n}`);
++      this.ctors.set(n, ctor);
++    }
++    return this;
++  }
++  private is(n: string, ancestor: Ctor): boolean {
++    const c = this.ctors.get(n);
++    return c !== undefined && c !== ancestor && c.prototype instanceof ancestor;
++  }
++  private implementsOf(n: string): Array<typeof Interface> {
++    const all: Array<typeof Interface> = [];
++    for (let c: Ctor | undefined = this.ctors.get(n); c !== undefined && c !== Object; c = Object.getPrototypeOf(c) as Ctor | undefined) {
++      if (Object.prototype.hasOwnProperty.call(c, 'implements')) all.push(...(c.implements ?? []));
++      if (Object.getPrototypeOf(c) === Function.prototype) break;
++    }
++    return all;
++  }
++  layer(n: string): string {
++    if (this.is(n, Interface) || this.is(n, Model) || n === 'Model') return 'layer3';
++    if (this.implementsOf(n).includes(View)) return 'layer5';
++    return 'layer2';
++  }
++  owner(n: string): string {
++    if (n === 'Web4MDA') return 'Web4MDA';
++    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.is(k, UcpComponent as unknown as Ctor));
++    if (components.includes(n)) return n;
++    const binders = components.filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
++    if (binders.length === 1 && binders[0] !== undefined) return binders[0];
++    const realisers = [...this.ctors.keys()].filter((k) => Object.prototype.hasOwnProperty.call(this.ctors.get(k), 'implements') && (this.ctors.get(k)?.implements ?? []).some((i) => i.name === n));
++    if (this.is(n, Interface) && realisers.length === 1 && realisers[0] !== undefined && components.includes(realisers[0])) return realisers[0];
++    return 'Web4MDA';
++  }
++  files(n: string, isInterface: boolean): string[] {
++    const base = 'gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest';
++    const owner = this.owner(n);
++    const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? '' : `${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
++    const kind = isInterface ? 'interface' : 'class';
++    return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`)];
++  }
++}
++
++/** Every file under a directory, recursively. */
++class Tree {
++  private paths: string[] = [];
++  constructor() {}
++  init(dir: string): this {
++    const walk = (d: string): void => {
++      for (const e of readdirSync(d, { withFileTypes: true })) (e.isDirectory() ? walk : (p: string) => this.paths.push(p))(`${d}/${e.name}`);
++    };
++    if (existsSync(dir)) walk(dir);
++    return this;
++  }
++  get files(): string[] {
++    return [...this.paths].sort();
++  }
++}
++
++/** Every relative import specifier of a generated module, and whether it resolves to an existing layout file. */
++class Imports {
++  constructor() {}
++  unresolved(file: string, text: string): string[] {
++    const out: string[] = [];
++    for (const m of text.matchAll(/from '(\.{1,2}\/[^']+)'/g)) {
++      const spec = m[1] ?? '';
++      const target = join(dirname(file), spec);
++      const tsTwin = target.replace(/\.js$/, '.ts'); // a TS module imports its sibling by the RUNTIME name (.js)
++      if (!existsSync(target) && !existsSync(tsTwin)) out.push(`${file}: ${spec}`);
++    }
++    return out;
++  }
++}
++
++describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8)', () => {
++  const catalog = new M1Catalog().init();
++  const classes = catalog.classes();
++  const generated = new Tree().init('gen/EAMD.ucp').files;
++  const modules = generated.filter((f) => /\/src\/(js|ts|thinglish\.js|thinglish\.ts)\/EAM\//.test(f));
++
++  it('M1Layout has the radical-OOP shape', () => {
++    expect(new RadicalOopGate().init().check(M1Layout)).toEqual([]);
++  });
++
++  it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
++    const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
++    const expected = classes.flatMap((c) => oracle.files(c.name, c.isInterface)).sort();
++    const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
++    const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
++    expect(classFiles).toEqual(expected);
++    const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
++    expect(report).toEqual({ CHECKED: classes.length * 7, SKIPPED: skipped.length, TOTAL: classes.length * 7 + skipped.length });
++    expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/test\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
++  });
++
++  it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
++    const oracle = await new LayoutOracle().init(classes.map((c) => c.name));
++    const expected = new Set(classes.flatMap((c) => oracle.files(c.name, c.isInterface)));
++    const right = oracle.files('NpmPackageModel', false)[0] ?? '';
++    expect(expected.has(right)).toBe(true);
++    expect(expected.has(right.replace('/layer3/', '/layer2/'))).toBe(false); // wrong layer
++    expect(expected.has(right.replace('/NpmPackage/latest/', '/'))).toBe(false); // hoisted out of its component
++  });
++
++  it('AC7 — replaced, not doubled: gen/ holds ONLY EAMD.ucp; no flat ts/js/thinglish/puml/svg/mmd/oosh/sample remains', () => {
++    expect(readdirSync('gen')).toEqual(['EAMD.ucp']);
++    expect(readdirSync('gen/EAMD.ucp').sort()).toEqual(['Components', 'Scenarios'].filter((d) => existsSync(`gen/EAMD.ucp/${d}`)));
++  });
++
++  it('AC7 / rule 8 — every generated import RESOLVES to an existing layout file', () => {
++    expect(modules.length).toBe(classes.length * 4);
++    const broken = modules.flatMap((f) => new Imports().unresolved(f, readFileSync(f, 'utf8')));
++    expect(broken).toEqual([]);
++    expect(modules.some((f) => /from '\.\.\//.test(readFileSync(f, 'utf8')))).toBe(true); // cross-folder imports exist and were checked
++  });
++
++  it('AC7 / rule 8 is failable: a seeded WRONG specifier is reported unresolved — RED', () => {
++    const file = modules.find((f) => f.endsWith('/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js')) ?? '';
++    const text = readFileSync(file, 'utf8');
++    const seeded = text.replace(/from '(\.\.\/[^']*)UcpComponent\.js'/, "from '$1Nowhere.js'");
++    expect(seeded).not.toBe(text);
++    expect(new Imports().unresolved(file, seeded)).toHaveLength(1);
++  });
++
++  it('AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class', async () => {
++    const js = modules.filter((f) => /\/src\/(js|thinglish\.js)\//.test(f));
++    expect(js.length).toBe(classes.length * 2);
++    for (const f of js) {
++      const name = (f.split('/').pop() ?? '').replace(/(\.class|\.interface)?\.js$/, '');
++      const module = (await import(pathToFileURL(f).href)) as Record<string, unknown>;
++      expect(typeof module[name], f).toBe('function');
++    }
++  }, 60000);
++
++  it('AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file)', () => {
++    const flat = /(['`])gen\/(ts|js|thinglish|puml|svg|mmd|oosh|sample)\b|\$\{root\}\/(ts|js|thinglish|puml|svg|mmd|oosh|sample)\b|\$\{root\}\/\$\{language/;
++    const src = new Tree().init('src').files.filter((f) => f.endsWith('.ts'));
++    expect(src.length).toBeGreaterThan(40);
++    expect(src.filter((f) => flat.test(readFileSync(f, 'utf8')))).toEqual([]);
++    expect(flat.test('mkdirSync(`${root}/puml`)')).toBe(true); // failable: the pre-inc-3 writer shape is SEEN
++  });
++
++  it('rule 8 — ImportModel carries a CLASS reference, never a stored path: no catalogued import has a path-like declaredBy', () => {
++    const imports = classes.flatMap((c) => c.imports.map((i) => `${c.name}: ${i.declaredBy}`));
++    expect(imports.length).toBeGreaterThan(80);
++    expect(imports.filter((i) => /[/.]/.test(i.split(': ')[1] ?? ''))).toEqual([]);
++    expect(Object.keys(new M1Layout().init())).not.toContain('from');
++  });
++});
+diff --git a/test/MOF/M1/M1Sample.test.ts b/test/MOF/M1/M1Sample.test.ts
+index 02b5c51..d830622 100644
+--- a/test/MOF/M1/M1Sample.test.ts
++++ b/test/MOF/M1/M1Sample.test.ts
+@@ -8,8 +8,10 @@ import { M1Sample } from '../../../src/MOF/M1/M1Sample.js';
+ import { PlantUmlServer } from '../../../src/PlantUmlServer.js';
+ import { RadicalOopGate } from '../../../src/RadicalOopGate.js';
+ import { Web4MDA } from '../../../src/Web4MDA.js';
++import { Generated } from '../../Generated.js';
+ 
+ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   const sample = new M1Sample().init().fromModel();
+   const puml = sample.toSource();
+ 
+@@ -46,13 +48,13 @@ describe('M1Sample — Web4MDA creates a sample md file in a folder (Tron); rend
+   });
+ 
+   it('the committed artifacts ARE what the sample renders: puml, the md file on disk, and a real svg (visible skip)', async (ctx) => {
+-    expect(readFileSync('gen/puml/Web4MDA-sample.puml', 'utf8')).toBe(puml);
+-    const md = readFileSync('gen/sample/readme.md', 'utf8');
++    expect(readFileSync(gen.packageFile('Web4MDA-sample.puml', 'src', 'puml'), 'utf8')).toBe(puml);
++    const md = readFileSync(gen.packageFile('readme.md', 'test', 'sample'), 'utf8');
+     expect(md).toBe(sample.markdownOf(new Web4MDA().init().sample().children[0] as DefaultFile));
+     expect(md).toMatch(/^# readme\.md\n/);
+     expect(md).toContain('- uuid: c9e4f7a2-1b6d-4e0f-8c35-7a2d9b1e6f04');
+     if (!(await new PlantUmlServer().init().isReachable())) ctx.skip();
+-    const svg = readFileSync('gen/svg/Web4MDA-sample.svg', 'utf8');
++    const svg = readFileSync(gen.packageFile('Web4MDA-sample.svg', 'src', 'svg'), 'utf8');
+     expect(svg).toMatch(/^<svg /);
+     expect(svg).toContain('readme.md');
+     expect(svg).not.toContain('Welcome to PlantUML');
+diff --git a/test/MOF/M2/M2MermaidClass.test.ts b/test/MOF/M2/M2MermaidClass.test.ts
+index 3651af1..974ab7c 100644
+--- a/test/MOF/M2/M2MermaidClass.test.ts
++++ b/test/MOF/M2/M2MermaidClass.test.ts
+@@ -54,7 +54,7 @@ describe('M2MermaidClass', () => {
+   it('derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively)', async () => {
+     const catalog = new M1Catalog().init();
+     const m1 = new M2MermaidClass().init().create(catalog.modelClass());
+-    expect(await new M2MermaidClass().init().derived(m1, '/nonexistent')).toEqual([]);
++    expect(await new M2MermaidClass().init().derived(m1, catalog.layout('/nonexistent'))).toEqual([]);
+   });
+ 
+   it('INC-1b: the catalog oracle is FAILABLE — a M2MermaidClass that drops one class is RED (output vs catalog, never output vs itself)', () => {
+diff --git a/test/MOF/M2/M2OoshClass.test.ts b/test/MOF/M2/M2OoshClass.test.ts
+index 855bd39..e31e39a 100644
+--- a/test/MOF/M2/M2OoshClass.test.ts
++++ b/test/MOF/M2/M2OoshClass.test.ts
+@@ -46,7 +46,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
+       name: 'greeter',
+       level: 'M1',
+       language: 'OOSH',
+-      imports: [new ImportModel().init({ name: 'line', from: 'line' })],
++      imports: [new ImportModel().init({ name: 'line', declaredBy: 'line' })],
+       methods: [
+         new MethodModel().init({
+           name: 'hello',
+@@ -72,7 +72,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
+   it('READS an OOSH script into a ClassModel: methods, params (<req>/<?opt>), private., source=import', () => {
+     const c = M2OoshClass.create().parse('greeter', FIXTURE);
+     expect(c.name).toBe('greeter');
+-    expect(c.imports.map((i) => i.from)).toEqual(['line', 'oo']);
++    expect(c.imports.map((i) => i.declaredBy)).toEqual(['line', 'oo']);
+     expect(c.methods.map((m) => m.name)).toEqual(['hello', 'secret', 'workspace.set.completion.path']);
+     const hello = c.methods.find((m) => m.name === 'hello');
+     expect(hello?.description).toBe('greets a name');
+@@ -141,7 +141,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
+     const model2 = lang.parse('greeter', lang.create(model).toSource());
+     expect(model2).toEqual(model); // full identity (option C: deterministic member uuids)
+     // the conventions the unit exercises are recovered:
+-    expect(model.imports.map((i) => i.from)).toEqual(['line', 'oo']);
++    expect(model.imports.map((i) => i.declaredBy)).toEqual(['line', 'oo']);
+     expect(model.methods.map((m) => m.name)).toEqual(['hello', 'hello.loud', 'secret', 'workspace.set.completion.path']);
+     const hello = model.methods.find((m) => m.name === 'hello');
+     expect(hello?.parameters.map((p) => [p.name, p.isOptional, p.defaultValue])).toEqual([
+diff --git a/test/MOF/M2/M2OoshGate.test.ts b/test/MOF/M2/M2OoshGate.test.ts
+index cd254a8..61999d6 100644
+--- a/test/MOF/M2/M2OoshGate.test.ts
++++ b/test/MOF/M2/M2OoshGate.test.ts
+@@ -6,10 +6,11 @@ import { ClassModel } from '../../../src/ClassModel.js';
+ import { MethodModel } from '../../../src/MethodModel.js';
+ import { ParameterModel } from '../../../src/ParameterModel.js';
+ import { M2OoshClass } from '../../../src/MOF/M2/M2OoshClass.js';
++import { Generated } from '../../Generated.js';
+ 
+ /**
+  * The OOSH generation-target gate (oopTester RANK-2). OOSH is a GENERATE target, not a catalog re-renderer:
+- * the prod surface is the generated scripts in gen/oosh/ AND their behaviour under a REAL oosh runtime.
++ * the prod surface is the generated scripts in the Package layout Folder for oosh (EAMD.ucp) AND their behaviour under a REAL oosh runtime.
+  * Four arms, each proven FAILABLE (seed a real drop -> RED). Visibly skipped (never silent) when /root/oosh is absent.
+  */
+ const OOSH_DIR = process.env['OOSH_DIR'] ?? ''; // no machine-specific default (oopPO: /root/oosh is WODA-only, /Users/donges/oosh on Mac)
+@@ -26,13 +27,14 @@ const regen = (root: string, names = NAMES): void => {
+ };
+ 
+ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
+-  it('reproduce-consistency: committed gen/oosh == regenerated (closes the e822a9f drop)', (ctx) => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
++  it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', (ctx) => {
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+     const tmp = mkdtempSync(`${tmpdir()}/oosh-regen-`);
+     regen(tmp);
+     for (const name of NAMES) {
+-      expect(existsSync(`gen/oosh/${name}`), `committed gen/oosh/${name}`).toBe(true);
+-      expect(readFileSync(`gen/oosh/${name}`, 'utf8'), name).toBe(readFileSync(`${tmp}/oosh/${name}`, 'utf8'));
++      expect(existsSync(gen.oosh(name)), `committed ${gen.oosh(name)}`).toBe(true);
++      expect(readFileSync(gen.oosh(name), 'utf8'), name).toBe(readFileSync(new Generated().init(tmp).oosh(name), 'utf8'));
+     }
+     rmSync(tmp, { recursive: true, force: true });
+   });
+@@ -41,20 +43,21 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+     const truth = mkdtempSync(`${tmpdir()}/oosh-truth-`);
+     regen(truth);
++    const truthOosh = new Generated().init(truth).ooshFolder();
+     const seeded = mkdtempSync(`${tmpdir()}/oosh-seeded-`);
+-    cpSync('gen/oosh', `${seeded}/oosh`, { recursive: true });
++    cpSync(gen.ooshFolder(), `${seeded}/oosh`, { recursive: true });
+     rmSync(`${seeded}/oosh/odocker`); // seed the e822a9f shape: a dropped generated file
+-    expect(readdirSync(`${seeded}/oosh`).sort()).not.toEqual(readdirSync(`${truth}/oosh`).sort()); // DROP detected
+-    cpSync('gen/oosh/odocker', `${seeded}/oosh/odocker`); // restore the list, now seed a CONTENT change
++    expect(readdirSync(`${seeded}/oosh`).sort()).not.toEqual(readdirSync(truthOosh).sort()); // DROP detected
++    cpSync(gen.oosh('odocker'), `${seeded}/oosh/odocker`); // restore the list, now seed a CONTENT change
+     writeFileSync(`${seeded}/oosh/oo`, `${readFileSync(`${seeded}/oosh/oo`, 'utf8')}\n# tampered\n`);
+-    expect(readFileSync(`${seeded}/oosh/oo`, 'utf8')).not.toBe(readFileSync(`${truth}/oosh/oo`, 'utf8')); // ALTER detected
++    expect(readFileSync(`${seeded}/oosh/oo`, 'utf8')).not.toBe(readFileSync(`${truthOosh}/oo`, 'utf8')); // ALTER detected
+     rmSync(truth, { recursive: true, force: true });
+     rmSync(seeded, { recursive: true, force: true });
+   });
+ 
+   it('c2-discovery: real oosh c2.get.functions lists the generated odocker object.verbs', (ctx) => {
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+-    const out = c2Functions(`${process.cwd()}/gen/oosh/odocker`);
++    const out = c2Functions(`${process.cwd()}/${gen.oosh('odocker')}`);
+     expect(out).toContain('odocker.build()'); // c2 lists the PUBLIC object.verb surface
+     expect(out.split('\n').filter((l) => /^\s*odocker\.[\w.]+\(\)/.test(l)).length).toBeGreaterThanOrEqual(30); // measured 32 public verbs
+   });
+@@ -63,7 +66,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour
+     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+     const tmp = mkdtempSync(`${tmpdir()}/oosh-c2fail-`);
+     regen(tmp, ['odocker']);
+-    const file = `${tmp}/oosh/odocker`;
++    const file = new Generated().init(tmp).oosh('odocker');
+     const dropped = readFileSync(file, 'utf8').replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
+     writeFileSync(file, dropped);
+     expect(c2Functions(file)).not.toContain('odocker.build()'); // dropped verb gone (build.all remains, so match exact) -> RED
+diff --git a/test/ModelJson.test.ts b/test/ModelJson.test.ts
+index 96fa05d..ad59fa5 100644
+--- a/test/ModelJson.test.ts
++++ b/test/ModelJson.test.ts
+@@ -9,6 +9,7 @@ import { M2ThinglishTypescriptClass } from '../src/MOF/M2/M2ThinglishTypescriptC
+ import { Model } from '../src/Model.js';
+ import { RelationshipModel } from '../src/RelationshipModel.js';
+ import { Web4MDAModel } from '../src/Web4MDAModel.js';
++import { Generated } from './Generated.js';
+ 
+ /** Runs the repository's strict tsc over one seeded file; answers the compiler's verdict, never a runtime shim. */
+ class Tsc {
+@@ -47,6 +48,7 @@ class Tsc {
+ const importModel = `import { FileModel } from '${process.cwd()}/src/FileModel.js';\n`;
+ 
+ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO)', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   it('AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run)', () => {
+     const tsc = new Tsc().init();
+     try {
+@@ -111,8 +113,8 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
+     expect(ts).toContain('export type Json<M> = ');
+     expect(ts).toContain('  toJSON(): Json<this> {');
+     expect(ts).toContain('  init(json: Init<this>): this {');
+-    expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
+-    expect(readFileSync('gen/thinglish.js/Model.class.js', 'utf8')).not.toMatch(/\bas\s+Json|export type/);
++    expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
++    expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).not.toMatch(/\bas\s+Json|export type/);
+   });
+ 
+   it('is failable: a lossy toJSON (dropping a key) breaks the round trip; a JSON with a foreign key is rejected by tsc (AC1 above) not by the runtime', () => {
+diff --git a/test/ModelStyle.test.ts b/test/ModelStyle.test.ts
+index 48c1827..5c41614 100644
+--- a/test/ModelStyle.test.ts
++++ b/test/ModelStyle.test.ts
+@@ -50,8 +50,8 @@ class StyleRule {
+ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central', () => {
+   const rule = new StyleRule();
+ 
+-  it('AC5 — style enforced: no attribute-assignment construction anywhere in src/ or gen/ts (seed → RED)', () => {
+-    for (const f of [...new Sources().init('src').files, ...new Sources().init('gen/ts').files]) expect(rule.violations(readFileSync(f, 'utf8')), f).toEqual([]);
++  it('AC5 — style enforced: no attribute-assignment construction anywhere in src/ or the generated TypeScript of the EAMD.ucp layout (seed → RED)', () => {
++    for (const f of [...new Sources().init('src').files, ...new Sources().init('gen/EAMD.ucp').files.filter((f) => f.includes('/src/ts/'))]) expect(rule.violations(readFileSync(f, 'utf8')), f).toEqual([]);
+     expect(rule.violations("const c = new ClassModel();\nc.name = 'x';\nc.level = 'M1';\n")).toHaveLength(1);
+     expect(rule.violations('const m1 = new ClassModel();\nObject.assign(m1, classModel);\n')).toHaveLength(1);
+   });
+diff --git a/test/Node22.test.ts b/test/Node22.test.ts
+index 1c19913..df15724 100644
+--- a/test/Node22.test.ts
++++ b/test/Node22.test.ts
+@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
+ // @ts-expect-error plain JS, deliberately: the launcher must run on ANY node, so it is not TypeScript
+ import { REQUIRED_MAJOR, candidates, lastResort, majorOf, resolve } from '../scripts/node22.mjs';
++import { Generated } from './Generated.js';
+ 
+ type Resolve = (list: string[], probe: (c: string) => string) => string | undefined;
+ const resolveNode = resolve as Resolve;
+@@ -29,13 +30,14 @@ const NODE22 = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
+ const scripts = (): string[] => Object.keys((JSON.parse(readFileSync('package.json', 'utf8')) as { scripts: Record<string, string> }).scripts);
+ 
+ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK")', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   it('ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error', (ctx) => {
+     const shell = new Shell().init(AMBIENT);
+     if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution
+     const r = shell.run('start');
+     expect(r.status).toBe(0);
+-    expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
+-    expect(r.out).toContain('gen/sample/readme.md');
++    expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
++    expect(r.out).toContain(gen.packageFile('readme.md', 'test', 'sample'));
+     expect(r.out).not.toContain('Web4MDA needs Node');
+     expect(r.out).not.toContain('ERR_UNKNOWN_FILE_EXTENSION');
+   }, 180000);
+@@ -67,7 +69,7 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
+   it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {
+     const r = new Shell().init(NODE22).run('start');
+     expect(r.status).toBe(0);
+-    expect(r.out).toContain('gen/puml/Web4MDA-graph.puml');
++    expect(r.out).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
+     expect(r.out).not.toContain('Web4MDA needs Node');
+   }, 180000);
+ 
+diff --git a/test/Pipeline.test.ts b/test/Pipeline.test.ts
+index fab9a6e..48d9886 100644
+--- a/test/Pipeline.test.ts
++++ b/test/Pipeline.test.ts
+@@ -4,6 +4,7 @@ import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, wr
+ import { tmpdir } from 'node:os';
+ import { describe, expect, it } from 'vitest';
+ import { PlantUmlServer } from '../src/PlantUmlServer.js';
++import { Generated } from './Generated.js';
+ 
+ /**
+  * The REAL generation pipeline as a child process — bare `npm start`, the ONE verb (the chain lives in `Web4MDA.generate()`, not package.json) —
+@@ -71,12 +72,13 @@ class Scratch {
+ }
+ 
+ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md)', () => {
++  const gen = new Generated().init(); // eamd-ucp AC5: every generated path is ASKED of the layout
+   it('the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty', async () => {
+     const pipeline = new Pipeline().init(process.cwd());
+     const svgReachable = await new PlantUmlServer().init().isReachable();
+     const printed = pipeline.run();
+     const committed = execFileSync('git', ['ls-files', 'gen'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '').sort();
+-    const expected = committed.filter((f) => svgReachable || !f.startsWith('gen/svg/'));
++    const expected = committed.filter((f) => svgReachable || !f.endsWith('.svg'));
+     const notProduced = expected.filter((f) => !printed.includes(f));
+     expect(notProduced, 'committed under gen/ but produced by no script (orphan or lost step)').toEqual([]);
+     const notCommitted = printed.filter((f) => !committed.includes(f));
+@@ -86,13 +88,13 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare
+     expect(printed.length).toBeGreaterThan(200);
+   }, 60000);
+ 
+-  it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers gen/ts → RED', () => {
++  it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
+     const scratch = new Scratch().init();
+     try {
+       scratch.edit('src/MOF/M1/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
+       const printed = new Pipeline().init(scratch.root).run();
+-      expect(printed.some((p) => p.startsWith('gen/ts/'))).toBe(false);
+-      expect(printed).toContain('gen/puml/Web4MDA-graph.puml'); // later steps still run: the loss is silent without the coverage check
++      expect(printed.some((p) => p.includes('/src/ts/'))).toBe(false);
++      expect(printed).toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml')); // later steps still run: the loss is silent without the coverage check
+     } finally {
+       scratch.drop();
+     }
+@@ -104,8 +106,8 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare
+       scratch.edit('src/Web4MDA.ts', "'src/MOF/M1/M1Graph.ts', ", ''); // drop the graph step from the class that owns the chain
+       const pipeline = new Pipeline().init(scratch.root);
+       const printed = pipeline.run();
+-      expect(printed).not.toContain('gen/puml/Web4MDA-interfaces.puml');
+-      expect(pipeline.files()).toContain('gen/puml/Web4MDA-interfaces.puml'); // committed but now orphaned
++      expect(printed).not.toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml'));
++      expect(pipeline.files()).toContain(gen.packageFile('Web4MDA-interfaces.puml', 'src', 'puml')); // committed but now orphaned
+     } finally {
+       scratch.drop();
+     }
+@@ -114,12 +116,12 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare
+   it('is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED', () => {
+     const scratch = new Scratch().init();
+     try {
+-      scratch.edit('gen/ts/Web4MDA.ts', /export class Web4MDA/, '// STALE\nexport class Web4MDA');
++      scratch.edit(gen.classFile('Web4MDA', 'ts', 'Web4MDA.ts'), /export class Web4MDA/, '// STALE\nexport class Web4MDA');
+       const pipeline = new Pipeline().init(scratch.root);
+       const before = pipeline.fingerprint();
+       pipeline.run();
+       expect(pipeline.fingerprint()).not.toBe(before);
+-      expect(readFileSync(`${scratch.root}/gen/ts/Web4MDA.ts`, 'utf8')).not.toContain('// STALE');
++      expect(readFileSync(`${scratch.root}/${gen.classFile('Web4MDA', 'ts', 'Web4MDA.ts')}`, 'utf8')).not.toContain('// STALE');
+     } finally {
+       scratch.drop();
+     }
+@@ -128,11 +130,11 @@ describe('ROOT GATE — committed gen/ == what the REAL pipeline produces (bare
+   it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
+     const scratch = new Scratch().init();
+     try {
+-      scratch.edit('src/MOF/M1/M1Graph.ts', "const puml = `${root}/puml/${this.name}.puml`;", "const puml = `${root}/puml/${this.name}.wrong.puml`;");
++      scratch.edit('src/MOF/M1/M1Graph.ts', "const puml = `${pumlDir}/${this.name}.puml`;", "const puml = `${pumlDir}/${this.name}.wrong.puml`;");
+       const pipeline = new Pipeline().init(scratch.root);
+       const printed = pipeline.run();
+-      expect(printed).toContain('gen/puml/Web4MDA-graph.wrong.puml');
+-      expect(printed).not.toContain('gen/puml/Web4MDA-graph.puml');
++      expect(printed).toContain(gen.packageFile('Web4MDA-graph.wrong.puml', 'src', 'puml'));
++      expect(printed).not.toContain(gen.packageFile('Web4MDA-graph.puml', 'src', 'puml'));
+     } finally {
+       scratch.drop();
+     }
+diff --git a/test/UcpComponent.test.ts b/test/UcpComponent.test.ts
+index 0d654d4..c56427b 100644
+--- a/test/UcpComponent.test.ts
++++ b/test/UcpComponent.test.ts
+@@ -46,22 +46,40 @@ class StoredPathValues {
+   get total(): number {
+     return this.checked + this.allowed.length;
+   }
++  /**
++   * Walks the unit data NESTED (eamd-ucp rule 8, 2d04bcb): a top-level-only scan let 91 stored `ImportModel.from`
++   * paths through, because they sat inside `imports[]`. Every string leaf is classified under its full key path.
++   */
+   violations(): string[] {
++    const leaves = (key: string, value: unknown): Array<[string, string]> => {
++      if (typeof value === 'string') return [[key, value]];
++      if (Array.isArray(value)) return value.flatMap((v, i) => leaves(`${key}[${i}]`, v));
++      if (value !== null && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => leaves(key === '' ? k : `${key}.${k}`, v));
++      return [];
++    };
+     return this.units.flatMap((u) =>
+-      Object.entries(u.json).flatMap(([key, value]) => {
+-        if (typeof value !== 'string') return [];
++      leaves('', u.json).flatMap(([key, value]) => {
+         if (!value.includes('/')) {
+           this.checked += 1;
+           return [];
+         }
+-        if (/^https?:\/\//.test(value)) {
+-          this.allowed.push(`${u.owner}.${key} = ${value} [url]`);
++        if (/^https?:\/\/[^/\s]+/.test(value)) {
++          this.allowed.push(`${u.owner}.${key} = ${value} [url]`); // a URL must NAME A HOST: https:///x is not one
+           return [];
+         }
+         if (this.npmManifest.includes(`${u.owner}.${key}`)) {
+           this.allowed.push(`${u.owner}.${key} = ${value} [npm manifest]`);
+           return [];
+         }
++        const literals = /(^|\.)attributes\[\d+\]\.initializer$/.test(key) ? (value.match(/'[^']*\/[^']*'/g) ?? []) : [];
++        if (literals.length > 0 && literals.every((l) => /^'https?:\/\/[^/\s']+/.test(l))) {
++          this.allowed.push(`${u.owner}.${key} = ${value} [url]`); // initializer CODE whose only path-like literals are host URLs
++          return [];
++        }
++        if (/(^|\.)methods\[\d+\]\.body\[\d+\]$/.test(key)) {
++          this.allowed.push(`${u.owner}.${key} [method body]`); // CODE, not a stored value (spec allowance, counted)
++          return [];
++        }
+         return [`${u.owner}.${key} = ${value}`];
+       }),
+     );
+@@ -120,6 +138,8 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
+     const sample = new Web4MDA().init().sample();
+     for (const u of [sample, ...sample.children]) if (u instanceof UcpComponent) units.push({ owner: `sample:${u.name}`, json: JSON.parse(JSON.stringify(u.unit)) as Record<string, unknown> });
+     units.push({ owner: 'NpmPackage.of()', json: JSON.parse(JSON.stringify(NpmPackage.of().unit)) as Record<string, unknown> });
++    // the catalog's REAL unit data, nested — never only defaults (2d04bcb): every ClassModel with its imports, members, bodies
++    for (const c of new M1Catalog().init().classes()) units.push({ owner: `catalog:${c.name}`, json: JSON.parse(JSON.stringify(c)) as Record<string, unknown> });
+     const scan = new StoredPathValues().init(units);
+     expect(scan.violations()).toEqual([]);
+     expect(units.length).toBeGreaterThan(10); // the scan saw real data, not an empty list
+@@ -183,9 +203,23 @@ describe('UcpComponent — the value-scan ALLOWANCES are named and failable (oop
+     expect([scan.checked, scan.allowed.length, scan.total]).toEqual([0, 1, 1]);
+   });
+ 
+-  it('the URL allowance is http/https ONLY: a file: URL is a filesystem path — RED (oopTester finding A)', () => {
+-    const scan = new StoredPathValues().init([{ owner: 'X', json: { a: 'file:///x', b: 'https://example.com/p' } }]);
+-    expect(scan.violations()).toEqual(['X.a = file:///x']);
++  it('the scan walks NESTED data: a stored path inside an array of objects is SEEN (the 91 ImportModel.from hole) — RED', () => {
++    const scan = new StoredPathValues().init([{ owner: 'C', json: { imports: [{ name: 'X', declaredBy: 'X' }, { name: 'Y', from: './Y.js' }], methods: [{ body: ['return a / b;'] }] } }]);
++    expect(scan.violations()).toEqual(['C.imports[1].from = ./Y.js']);
++    expect(scan.allowed).toEqual(['C.methods[0].body[0] [method body]']);
++  });
++
++  it('an attribute INITIALIZER is allowed only when every path-like literal in it is a host URL — a smuggled path literal is RED', () => {
++    const ok = "env['X'] ?? 'http://localhost:8089'";
++    const smuggled = "env['X'] ?? 'gen/ts/X.js'";
++    const scan = new StoredPathValues().init([{ owner: 'M', json: { attributes: [{ initializer: ok }, { initializer: smuggled }] } }]);
++    expect(scan.violations()).toEqual([`M.attributes[1].initializer = ${smuggled}`]);
++    expect(scan.allowed).toEqual([`M.attributes[0].initializer = ${ok} [url]`]);
++  });
++
++  it('the URL allowance is http/https WITH A HOST ONLY: a file: URL or a host-less https:///x is a filesystem path — RED (oopTester finding A, oopPO inc-3)', () => {
++    const scan = new StoredPathValues().init([{ owner: 'X', json: { a: 'file:///x', b: 'https://example.com/p', c: 'https:///x' } }]);
++    expect(scan.violations()).toEqual(['X.a = file:///x', 'X.c = https:///x']); // a URL with no HOST is a path in disguise — RED
+     expect(scan.allowed).toEqual(['X.b = https://example.com/p [url]']);
+   });
+ });

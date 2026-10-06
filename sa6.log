@@ -1,0 +1,33 @@
+(node:1365068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1365080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1365173) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts ]
+Error: Cannot find module '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts?physical-seed' imported from /root/oopExpert-wt/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+ ❯ Function.load Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts:82:5
+     80|   static async load(catalog: M1Catalog): Promise<void> {
+     81|     const smuggled = '../../../../../M1Catalog/latest/src/ts/EAM/layer…
+     82|     await import(/* @vite-ignore */ smuggled);
+       |     ^
+     83|     const probe = new M1Layout().init();
+     84|     probe.standIn = true; // a PATH-ONLY layout: component folders are…
+ ❯ Function.start Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts:12:5
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts:16:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:01:55
+   Duration  847ms (worker 96%, environment 4%)
+

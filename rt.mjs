@@ -1,0 +1,12 @@
+import { pathToFileURL } from 'node:url';
+const root = process.argv[2];
+const T = (l, t) => console.log(l, Math.round(performance.now() - t));
+let t = performance.now();
+const { M1Graph } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts').href);
+const { M1Catalog } = await import(pathToFileURL(root + '/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts').href);
+T('imports', t); t = performance.now();
+if (typeof M1Catalog.load === 'function') await M1Catalog.load();
+T('load', t); t = performance.now();
+new M1Graph().init().fromModel(new M1Catalog().init()).toSource(); T('graph', t); t = performance.now();
+M1Graph.mofOfWeb4MDA().toSource(); T('mof', t); t = performance.now();
+M1Graph.m2AbstractClassChain().toSource(); T('chain', t);

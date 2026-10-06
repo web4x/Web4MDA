@@ -1,0 +1,681 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+(node:1671093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+added 46 packages in 1s
+(node:1671125) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671137) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671167) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671186) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-iso
+
+(node:1671268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671274) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671286) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671267) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671307) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671299) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671313) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671329) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671447) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671466) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671498) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671511) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671522) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH1 one file per SHOWN type, DERIVED (rules 4–7): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; no file for an inlined model
+TH1: CHECKED 81 / SKIPPED 0 / TOTAL 82
+
+(node:1671546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts (15 tests | 5 failed) 1070ms
+   ❯ PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files (15)
+     × TH1 one file per SHOWN type, DERIVED (rules 4–7): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; no file for an inlined model 37ms
+     × TH3 lossless except EXACTLY the held set — facts on the OWNER (inlined) or the model-interface; DERIVED explicit; held(c) exact; no uuid leak 411ms
+     × TH3 oracle corrections (rulings 2/6) are failable on their NEAREST dangerous member: a body on an interface member, `abstract` stripped from a CLASS member, a non-marker interface dependency, ItemView without View 54ms
+     × TH5 no invention, no silent drop: per shown type the committed lines match the MODEL (own + inlined) one-to-one, nothing unclassified 148ms
+     × TH6 member order: in every .thing body the member kinds run attribute → property → relationship → collection → method 12ms
+(node:1671562) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671682) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671721) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671925) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671935) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671973) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1671993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672054) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672078) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672101) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672157) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TestFolder: 76 tests, 15 machinery (declared 15):
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/CatalogOracle.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/PureLayout.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/Slow.fixture.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gates/GenAtomicityProbe.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gates/ScratchClone.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gates/SuiteTreeTouchProbe.ts
+context canceled
+(node:1672177) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672393) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672350) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672417) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672453) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672635) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672662) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672647) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672798) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672841) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1672919) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673471) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts (20 tests | 1 failed) 5502ms
+   ❯ M1Catalog (15)
+     × generate() writes every class in every language the components do NOT hold — the set and order DERIVED from languages(), never the held one (spec 12 AC6); per-file naming an independent oracle 44ms
+(node:1673669) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts (12 tests | 1 failed) 4240ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (12)
+     × AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 1211ms
+(node:1673800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673800) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:1673856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673800) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:1673868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673891) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673921) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1673994) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1674095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1674219) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1677196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1677317) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1677519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1677701) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1678817) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language the components do NOT hold — the set and order DERIVED from languages(), never the held one (spec 12 AC6); per-file naming an independent oracle
+AssertionError: expected [ …(717) ] to deeply equal [ …(697) ]
+
+- Expected
++ Received
+
+@@ -619,33 +619,39 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish/EAM/layer3/File.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish/EAM/layer2/NodeJSFile.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer4/BrowserFolder.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer2/DefaultFolder.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer2/FileServer.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer3/FileServerModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer2/NodeJSFolder.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/thinglish/EAM/layer2/InternetProfile.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish/EAM/layer2/Ior.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish/EAM/layer3/IorModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/AttributeModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ClassModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Component.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/Defaults.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Displayable.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/FileModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Folder.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ImportModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/Interface.class.thing",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/M3Element.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Model.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ModelUnit.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/Mof.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/NodeShell.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/NodeShellModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ParameterModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Process.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/RelationshipModel.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/SpecIteration.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SpecIterationModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/TaggedComponent.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/TaggedProfile.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Tree.interface.thing",
+@@ -653,11 +659,13 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Unit.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/View.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/Web4MDA.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Web4MDAModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish/EAM/layer2/Link.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish/EAM/layer3/LinkModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/thinglish/EAM/layer2/M1Class.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/thinglish/EAM/layer2/M1Graph.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/thinglish/EAM/layer2/M1Sample.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/thinglish/EAM/layer2/M2AbstractAttribute.class.thing",
+@@ -680,20 +688,32 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish/EAM/layer2/M3Class.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish/EAM/layer2/M3Method.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish/EAM/layer2/M3Relationship.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/thinglish/EAM/layer2/Namespace.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish/EAM/layer2/NpmDependency.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish/EAM/layer3/NpmDependencyModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish/EAM/layer2/NpmPackage.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish/EAM/layer3/NpmPackageModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish/EAM/layer2/ObjectKey.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish/EAM/layer3/ObjectKeyModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish/EAM/layer2/OoshUnit.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish/EAM/layer3/OoshUnitModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish/EAM/layer2/Package.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish/EAM/layer3/PackageModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish/EAM/layer2/PlantUmlServer.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish/EAM/layer3/PlantUmlServerModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish/EAM/layer2/RadicalOopGate.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish/EAM/layer3/RadicalOopGateModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish/EAM/layer2/RepositoryId.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish/EAM/layer3/RepositoryIdModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish/EAM/layer2/ScenarioIndex.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish/EAM/layer3/ScenarioIndexModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish/EAM/layer2/ScenarioUnit.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish/EAM/layer3/ScenarioUnitModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish/EAM/layer2/SecureTransport.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish/EAM/layer2/ThinglishGrammar.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish/EAM/layer3/ThinglishGrammarModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish/EAM/layer2/ThinglishParser.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish/EAM/layer3/ThinglishParserModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/src/thinglish/EAM/layer2/UnknownTaggedComponent.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/src/thinglish/EAM/layer2/Version.class.thing",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts:214:21
+    212|       ...(codeLanguages.includes(d) ? [at(placed, d, fileOf(d, placed)…
+    213|     ]);
+    214|     expect(written).toEqual(expected);
+       |                     ^
+    215|   });
+    216|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+AssertionError: expected [ …(717) ] to deeply equal [ …(697) ]
+
+- Expected
++ Received
+
+@@ -58,10 +58,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer3/FileServerModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer4/BrowserFolder.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer2/DefaultFolder.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer2/FileServer.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer2/NodeJSFolder.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer3/FileServerModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer4/BrowserFolder.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/mmd/EAM/layer2/InternetProfile.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/puml/EAM/layer2/InternetProfile.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/InternetProfile/latest/src/svg/EAM/layer2/InternetProfile.svg",
+@@ -79,10 +80,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish.js/EAM/layer2/Ior.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish.js/EAM/layer3/IorModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish.ts/EAM/layer2/Ior.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish.ts/EAM/layer3/IorModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish/EAM/layer2/Ior.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish/EAM/layer3/IorModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/js/EAM/layer2/Link.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/js/EAM/layer3/LinkModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/mmd/EAM/layer2/Link.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/mmd/EAM/layer3/LinkModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/puml/EAM/layer2/Link.puml",
+@@ -92,10 +94,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish.js/EAM/layer2/Link.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish.js/EAM/layer3/LinkModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish.ts/EAM/layer2/Link.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish.ts/EAM/layer3/LinkModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish/EAM/layer2/Link.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish/EAM/layer3/LinkModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/js/EAM/layer2/M1Class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd",
+@@ -283,10 +286,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish.js/EAM/layer2/NpmDependency.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish.js/EAM/layer3/NpmDependencyModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish.ts/EAM/layer2/NpmDependency.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish.ts/EAM/layer3/NpmDependencyModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish/EAM/layer2/NpmDependency.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish/EAM/layer3/NpmDependencyModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/js/EAM/layer3/NpmPackageModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/mmd/EAM/layer2/NpmPackage.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/mmd/EAM/layer3/NpmPackageModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/puml/EAM/layer2/NpmPackage.puml",
+@@ -296,10 +300,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.js/EAM/layer2/NpmPackage.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.js/EAM/layer3/NpmPackageModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.ts/EAM/layer3/NpmPackageModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish/EAM/layer2/NpmPackage.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish/EAM/layer3/NpmPackageModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/js/EAM/layer3/ObjectKeyModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/mmd/EAM/layer2/ObjectKey.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/mmd/EAM/layer3/ObjectKeyModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/puml/EAM/layer2/ObjectKey.puml",
+@@ -309,10 +314,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish.js/EAM/layer2/ObjectKey.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish.js/EAM/layer3/ObjectKeyModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish.ts/EAM/layer2/ObjectKey.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish.ts/EAM/layer3/ObjectKeyModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish/EAM/layer2/ObjectKey.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish/EAM/layer3/ObjectKeyModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/js/EAM/layer2/OoshUnit.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/js/EAM/layer3/OoshUnitModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/mmd/EAM/layer2/OoshUnit.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/mmd/EAM/layer3/OoshUnitModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/puml/EAM/layer2/OoshUnit.puml",
+@@ -322,10 +328,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish.js/EAM/layer2/OoshUnit.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish.js/EAM/layer3/OoshUnitModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish.ts/EAM/layer2/OoshUnit.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish.ts/EAM/layer3/OoshUnitModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish/EAM/layer2/OoshUnit.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish/EAM/layer3/OoshUnitModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/js/EAM/layer2/Package.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/js/EAM/layer3/PackageModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/mmd/EAM/layer2/Package.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/mmd/EAM/layer3/PackageModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/puml/EAM/layer2/Package.puml",
+@@ -335,10 +342,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish.js/EAM/layer2/Package.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish.js/EAM/layer3/PackageModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish.ts/EAM/layer2/Package.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish.ts/EAM/layer3/PackageModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish/EAM/layer2/Package.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish/EAM/layer3/PackageModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/js/EAM/layer2/PlantUmlServer.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/js/EAM/layer3/PlantUmlServerModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/mmd/EAM/layer2/PlantUmlServer.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/mmd/EAM/layer3/PlantUmlServerModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/puml/EAM/layer2/PlantUmlServer.puml",
+@@ -348,10 +356,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish.js/EAM/layer2/PlantUmlServer.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish.js/EAM/layer3/PlantUmlServerModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish.ts/EAM/layer2/PlantUmlServer.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish.ts/EAM/layer3/PlantUmlServerModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish/EAM/layer2/PlantUmlServer.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish/EAM/layer3/PlantUmlServerModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/js/EAM/layer2/RadicalOopGate.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/js/EAM/layer3/RadicalOopGateModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/mmd/EAM/layer2/RadicalOopGate.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/mmd/EAM/layer3/RadicalOopGateModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/puml/EAM/layer2/RadicalOopGate.puml",
+@@ -361,10 +370,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish.js/EAM/layer2/RadicalOopGate.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish.js/EAM/layer3/RadicalOopGateModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish.ts/EAM/layer2/RadicalOopGate.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish.ts/EAM/layer3/RadicalOopGateModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish/EAM/layer2/RadicalOopGate.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish/EAM/layer3/RadicalOopGateModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/js/EAM/layer2/RepositoryId.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/js/EAM/layer3/RepositoryIdModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/mmd/EAM/layer2/RepositoryId.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/mmd/EAM/layer3/RepositoryIdModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/puml/EAM/layer2/RepositoryId.puml",
+@@ -374,10 +384,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish.js/EAM/layer2/RepositoryId.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish.js/EAM/layer3/RepositoryIdModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish.ts/EAM/layer2/RepositoryId.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish.ts/EAM/layer3/RepositoryIdModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish/EAM/layer2/RepositoryId.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish/EAM/layer3/RepositoryIdModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/js/EAM/layer2/ScenarioIndex.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/js/EAM/layer3/ScenarioIndexModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/mmd/EAM/layer2/ScenarioIndex.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/mmd/EAM/layer3/ScenarioIndexModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/puml/EAM/layer2/ScenarioIndex.puml",
+@@ -387,10 +398,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish.js/EAM/layer2/ScenarioIndex.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish.js/EAM/layer3/ScenarioIndexModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish.ts/EAM/layer2/ScenarioIndex.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish.ts/EAM/layer3/ScenarioIndexModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish/EAM/layer2/ScenarioIndex.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish/EAM/layer3/ScenarioIndexModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/js/EAM/layer2/ScenarioUnit.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/js/EAM/layer3/ScenarioUnitModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/mmd/EAM/layer2/ScenarioUnit.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/mmd/EAM/layer3/ScenarioUnitModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/puml/EAM/layer2/ScenarioUnit.puml",
+@@ -400,10 +412,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish.js/EAM/layer2/ScenarioUnit.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish.js/EAM/layer3/ScenarioUnitModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish.ts/EAM/layer3/ScenarioUnitModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish/EAM/layer2/ScenarioUnit.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish/EAM/layer3/ScenarioUnitModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/mmd/EAM/layer2/SecureTransport.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/puml/EAM/layer2/SecureTransport.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/svg/EAM/layer2/SecureTransport.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/SecureTransport/latest/src/thinglish.js/EAM/layer2/SecureTransport.class.js",
+@@ -420,10 +433,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer2/ThinglishGrammar.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.js/EAM/layer3/ThinglishGrammarModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer2/ThinglishGrammar.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish.ts/EAM/layer3/ThinglishGrammarModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish/EAM/layer2/ThinglishGrammar.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish/EAM/layer3/ThinglishGrammarModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/js/EAM/layer2/ThinglishParser.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/js/EAM/layer3/ThinglishParserModel.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/mmd/EAM/layer2/ThinglishParser.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/mmd/EAM/layer3/ThinglishParserModel.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/puml/EAM/layer2/ThinglishParser.puml",
+@@ -433,10 +447,11 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish.js/EAM/layer2/ThinglishParser.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish.js/EAM/layer3/ThinglishParserModel.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish.ts/EAM/layer2/ThinglishParser.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish.ts/EAM/layer3/ThinglishParserModel.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish/EAM/layer2/ThinglishParser.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish/EAM/layer3/ThinglishParserModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/src/js/EAM/layer2/UnknownTaggedComponent.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/src/mmd/EAM/layer2/UnknownTaggedComponent.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/src/puml/EAM/layer2/UnknownTaggedComponent.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/src/svg/EAM/layer2/UnknownTaggedComponent.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/UnknownTaggedComponent/latest/src/thinglish.js/EAM/layer2/UnknownTaggedComponent.class.js",
+@@ -681,19 +696,24 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Component.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Displayable.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/FileModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Folder.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ImportModel.interface.thing",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/MethodModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Model.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ModelUnit.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/NodeShellModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ParameterModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Process.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/RelationshipModel.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SpecIterationModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedComponentModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TaggedProfileModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Tree.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/TypeAliasModel.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Unit.interface.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/View.interface.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Web4MDAModel.interface.thing",
+  ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:168:36
+    166|     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/lay…
+    167|     const skipped = generated.filter((f) => !classFiles.includes(f)); …
+    168|     expect([...classFiles].sort()).toEqual(expected);
+       |                                    ^
+    169|     const report = { CHECKED: classFiles.length, SKIPPED: skipped.leng…
+    170|     expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skippe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH1 one file per SHOWN type, DERIVED (rules 4–7): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; no file for an inlined model
+AssertionError: expected { …(2) } to deeply equal { missing: [], extra: [] }
+
+- Expected
++ Received
+
+  {
+-   "extra": [],
+-   "missing": [],
++   "extra": [
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish/EAM/layer3/FileServerModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/src/thinglish/EAM/layer3/IorModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link/latest/src/thinglish/EAM/layer3/LinkModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish/EAM/layer3/NpmDependencyModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish/EAM/layer3/NpmPackageModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ObjectKey/latest/src/thinglish/EAM/layer3/ObjectKeyModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish/EAM/layer3/OoshUnitModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish/EAM/layer3/PackageModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish/EAM/layer3/PlantUmlServerModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish/EAM/layer3/RadicalOopGateModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RepositoryId/latest/src/thinglish/EAM/layer3/RepositoryIdModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/thinglish/EAM/layer3/ScenarioIndexModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioUnit/latest/src/thinglish/EAM/layer3/ScenarioUnitModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/src/thinglish/EAM/layer3/ThinglishGrammarModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishParser/latest/src/thinglish/EAM/layer3/ThinglishParserModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/InternetProfileModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/NodeShellModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SecureTransportModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/SpecIterationModel.interface.thing",
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/Web4MDAModel.interface.thing",
++   ],
++   "missing": [
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing",
++   ],
+  }
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:383:15
+    381|     console.log(`TH1: CHECKED ${expected.length - v.missing.length} / …
+    382|     expect(expected.length).toBe(82);
+    383|     expect(v).toEqual({ missing: [], extra: [] });
+       |               ^
+    384|     expect(tracked().filter((p) => p.endsWith('.interface.thing')).len…
+    385|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH3 lossless except EXACTLY the held set — facts on the OWNER (inlined) or the model-interface; DERIVED explicit; held(c) exact; no uuid leak
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:50:12
+     48|   }
+     49|   text(path: string): string {
+     50|     return readFileSync(path, 'utf8');
+       |            ^
+     51|   }
+     52| }
+ ❯ thingOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:334:49
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:408:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH3 oracle corrections (rulings 2/6) are failable on their NEAREST dangerous member: a body on an interface member, `abstract` stripped from a CLASS member, a non-marker interface dependency, ItemView without View
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:50:12
+     48|   }
+     49|   text(path: string): string {
+     50|     return readFileSync(path, 'utf8');
+       |            ^
+     51|   }
+     52| }
+ ❯ thingOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:334:49
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:462:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH5 no invention, no silent drop: per shown type the committed lines match the MODEL (own + inlined) one-to-one, nothing unclassified
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer3/ItemView.interface.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:50:12
+     48|   }
+     49|   text(path: string): string {
+     50|     return readFileSync(path, 'utf8');
+       |            ^
+     51|   }
+     52| }
+ ❯ thingOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:334:49
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:495:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH6 member order: in every .thing body the member kinds run attribute → property → relationship → collection → method
+AssertionError: expected [ …(17) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 19: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 23: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 28: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 32: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 36: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 40: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpComponent.class.thing: line 44: property after collection",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 18: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 22: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 26: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 30: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 34: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 38: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 43: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 48: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 53: property after relationship",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish/EAM/layer2/UcpUnit.class.thing: line 57: property after relationship",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:529:17
+    527|   it('TH6 member order: in every .thing body the member kinds run attr…
+    528|     const off = tracked().flatMap((p) => new ThingParse().init(files.t…
+    529|     expect(off).toEqual([]);
+       |                 ^
+    530|   });
+    531|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 73 passed (76)
+      Tests  7 failed | 593 passed | 2 skipped (602)
+   Start at  13:18:56
+   Duration  149.67s (tests 71%, transform 15%, setup 12%, import 1%)
+

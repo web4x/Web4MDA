@@ -1,0 +1,697 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:3438139) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438158) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3438282) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438283) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438289) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438301) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438295) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438334) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438525) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438779) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438881) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3438889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH1 one file per type, DERIVED (plan 2026-10-03): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; every model its own .interface.thing
+TH1: CHECKED 105 / SKIPPED 0 / TOTAL 105
+
+(node:3438942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts (17 tests | 3 failed) 1080ms
+   ❯ PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files (17)
+     × TH1 one file per type, DERIVED (plan 2026-10-03): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; every model its own .interface.thing 31ms
+     × TH4 only GRAMMAR keywords: every keyword-position token in every .thing belongs to the set DERIVED from ThinglishGrammar — `entry` is not one 22ms
+     × TH6 member order: the grammar body order (DERIVED) == the plan (attribute → relationship → collection → property → method), and every .thing body follows it 12ms
+(node:3438986) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439014) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelSource.test.ts (3 tests | 2 failed) 260ms
+   ❯ plan d729ecd I4 FOUNDATION — every model source is a PURE FUNCTION of its JSON state: render(load(D)) == D (oopPO C1+C2) (3)
+     × render(load(D)) is BYTE-IDENTICAL to D for every Definition (counted by git, not by the walk) 14ms
+     × C1: knowledge lives IN the model — no // comment inside any literal, and the moved notes ARE descriptions 8ms
+(node:3439058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439217) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TestFolder: 82 tests, 15 machinery (declared 15):
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/CatalogOracle.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/PureLayout.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/Slow.fixture.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gates/GenAtomicityProbe.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gates/ScratchClone.ts
+  EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gates/SuiteTreeTouchProbe.ts
+(node:3439267) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts (6 tests | 2 failed) 771ms
+   ❯ I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) (6)
+     × M3Element KEEPS Web4MDA.MOF.M3 and its folder IS MOF/M3 (the old abstract-class-to-Package-root rule is gone); NameUuid stays Web4MDA at the root 85ms
+     × is failable: the OLD rule (every Package unit at the Package root) is RED for exactly the Package units with lower namespace segments — M3Element among them 79ms
+(node:3439479) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439490) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts (9 tests | 3 failed) 543ms
+   ❯ spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central (6)
+     × AC5 — style enforced: no attribute-assignment construction anywhere in the components' src/ (the TypeScript they hold — never mirrored, spec 12 AC6) (seed → RED) 53ms
+     × AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED 103ms
+     × AC7 — one defaults site: no other src file defines a display default; a second site → RED 29ms
+(node:3439519) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439539) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439622) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439681) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439709) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439701) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439758) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts (5 tests | 2 failed) 215ms
+   ❯ spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) (5)
+     × the found set EQUALS the exact allowance — the guards only; every claim was fixed at its source 30ms
+     × the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); the SKIPPED set == the declared literal EXPECTED_SKIPPED; text beyond the old extension list IS checked 15ms
+(node:3439865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439947) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3439957) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440017) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440015) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440062) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440117) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440138) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440153) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440211) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440217) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440273) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440266) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440298) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3440326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts (10 tests | 1 failed) 13699ms
+   ❯ I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE from the MODEL; NameUuid lives with its ONLY user (2)
+     × NameUuid: M2OoshClass is its ONLY user, so it is held by M2OoshClass (rule 6); a seeded SECOND user must NOT relocate it there 76ms
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (12 tests | 3 failed) 22804ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (12)
+     × B/C/F: the committed component tree holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else 49ms
+     × D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 2737ms
+     × G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model 1749ms
+(node:3441577) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts (12 tests | 2 failed) 4936ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (12)
+     × AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 1519ms
+     × D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name 81ms
+(node:3441607) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts (12 tests | 1 failed) 862ms
+   ❯ eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle) (4)
+     × BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does 44ms
+(node:3441705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts (7 tests | 2 failed) 54411ms
+   ❯ ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (7)
+     × the real pipeline runs green, PRINTS every committed generated file (every artifact is produced), and reproduces them byte for byte — in a SCRATCH copy, never the repo root (AC2b b) 121ms
+     × AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED) 192ms
+(node:3443810) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3444808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445338) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445549) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445897) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445990) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446003) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446014) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445990) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:3446045) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3445990) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:3446057) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446141) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446474) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3446488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed generated file (every artifact is produced), and reproduces them byte for byte — in a SCRATCH copy, never the repo root (AC2b b)
+AssertionError: the working generated files must BE the committed ones for the comparison below to mean "committed": expected ' M EAMD.ucp/Components/com/ceruleanCi…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish/EAM/layer2/M1Layout.class.thing
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/js/EAM/layer2/M3Attribute.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/thinglish.js/EAM/layer2/M3Attribute.class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/thinglish.ts/EAM/layer2/M3Attribute.class.ts
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/js/EAM/layer2/M3Class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.ts
++  A EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/js/EAM/layer2/M3Element.js
++  R EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/mmd/EAM/layer2/M3Element.mmd -> EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/mmd/EAM/layer2/M3Element.mmd
++  R EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/puml/EAM/layer2/M3Element.puml -> EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/puml/EAM/layer2/M3Element.puml
++  R EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/svg/EAM/layer2/M3Element.svg -> EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/svg/EAM/layer2/M3Element.svg
++  A EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/thinglish.js/EAM/layer2/M3Element.class.js
++  R EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish.ts/EAM/layer2/M3Element.class.ts -> EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/thinglish.ts/EAM/layer2/M3Element.class.ts
++  R EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish/EAM/layer2/M3Element.class.thing -> EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/thinglish/EAM/layer2/M3Element.class.thing
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/js/EAM/layer2/M3Relationship.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish.js/EAM/layer2/M3Relationship.class.js
++  M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish.ts/EAM/layer2/M3Relationship.class.ts
++  D EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/js/EAM/layer2/M3Element.js
++  D EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish.js/EAM/layer2/M3Element.class.js
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:95:122
+     93|     const committed = SURFACE.committed();
+     94|     const clean = SURFACE.status();
+     95|     expect(clean, 'the working generated files must BE the committed o…
+       |                                                                                                                          ^
+     96|     const scratch = new Scratch().init();
+     97|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)
+Error: ENOENT: no such file or directory, stat '/tmp/web4mda-pipeline-TWfyvK/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/js/EAM/layer2/M3Element.js'
+ ❯ InodeStamps.init EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:80:47
+     78|   init(root: string, files: string[]): this {
+     79|     this.root = root;
+     80|     for (const f of files) this.inodes.set(f, statSync(`${root}/${f}`,…
+       |                                               ^
+     81|     return this;
+     82|   }
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:123:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle) > BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does
+AssertionError: expected [ 'DefaultFile/latest', …(47) ] to deeply equal [ 'DefaultFile/latest', …(46) ]
+
+- Expected
++ Received
+
+@@ -26,10 +26,11 @@
+    "MOF/M2/M2ThinglishTypescriptClass/latest",
+    "MOF/M2/M2TypescriptAttribute/latest",
+    "MOF/M2/M2TypescriptClass/latest",
+    "MOF/M3/M3Attribute/latest",
+    "MOF/M3/M3Class/latest",
++   "MOF/M3/M3Element/latest",
+    "MOF/M3/M3Method/latest",
+    "MOF/M3/M3Relationship/latest",
+    "Namespace/latest",
+    "NpmDependency/latest",
+    "NpmPackage/latest",
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts:245:31
+    243|     const expected = PLACE.expected(new M1Catalog().init(), packageNam…
+    244|     expect(expected.length).toBeGreaterThan(0);
+    245|     expect(PLACE.measured(p)).toEqual(expected);
+       |                               ^
+    246|   });
+    247|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+AssertionError: expected [ …(738) ] to deeply equal [ …(738) ]
+
+- Expected
++ Received
+
+@@ -266,10 +266,17 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/puml/EAM/layer2/M3Class.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/svg/EAM/layer2/M3Class.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish/EAM/layer2/M3Class.class.thing",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/js/EAM/layer2/M3Element.js",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/mmd/EAM/layer2/M3Element.mmd",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/puml/EAM/layer2/M3Element.puml",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/svg/EAM/layer2/M3Element.svg",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/thinglish.js/EAM/layer2/M3Element.class.js",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/thinglish.ts/EAM/layer2/M3Element.class.ts",
++   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/thinglish/EAM/layer2/M3Element.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/mmd/EAM/layer2/M3Method.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/puml/EAM/layer2/M3Method.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/svg/EAM/layer2/M3Method.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js",
+@@ -280,17 +287,10 @@
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/puml/EAM/layer2/M3Relationship.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/svg/EAM/layer2/M3Relationship.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish.js/EAM/layer2/M3Relationship.class.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish.ts/EAM/layer2/M3Relationship.class.ts",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish/EAM/layer2/M3Relationship.class.thing",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/js/EAM/layer2/M3Element.js",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/mmd/EAM/layer2/M3Element.mmd",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/puml/EAM/layer2/M3Element.puml",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/svg/EAM/layer2/M3Element.svg",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish.js/EAM/layer2/M3Element.class.js",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish.ts/EAM/layer2/M3Element.class.ts",
+-   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish/EAM/layer2/M3Element.class.thing",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/js/EAM/layer2/Namespace.js",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/mmd/EAM/layer2/Namespace.mmd",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/puml/EAM/layer2/Namespace.puml",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/svg/EAM/layer2/Namespace.svg",
+    "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js",
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:187:36
+    185|     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/lay…
+    186|     const skipped = generated.filter((f) => !classFiles.includes(f)); …
+    187|     expect([...classFiles].sort()).toEqual(expected);
+       |                                    ^
+    188|     const report = { CHECKED: classFiles.length, SKIPPED: skipped.leng…
+    189|     expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skippe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  |solo| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name
+AssertionError: DefaultFile: expected 'Namespace' to be 'DefaultFile' // Object.is equality
+
+Expected: "DefaultFile"
+Received: "Namespace"
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:228:47
+    226|       expect(parent, owner).toBeInstanceOf(UcpComponent);
+    227|       const folder = parent instanceof UcpComponent ? parent.children.…
+    228|       expect(folder?.constructor.name, owner).toBe(owner);
+       |                                               ^
+    229|     }
+    230|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts > spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) > the found set EQUALS the exact allowance — the guards only; every claim was fixed at its source
+Error: ENOENT: no such file or directory, open './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/model/M3ElementDefinition.ts'
+ ❯ GenClaims.isBinary EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:40:12
+     38|   /** A file is TEXT by its CONTENT: no NUL byte. */
+     39|   isBinary(path: string): boolean {
+     40|     return readFileSync(`${this.root}/${path}`).includes(0);
+       |            ^
+     41|   }
+     42|   /** CHECKED (text, scanned) / SKIPPED (binary) / TOTAL (tracked outs…
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:51:28
+ ❯ GenClaims.found EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:51:8
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:124:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts > spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) > the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); the SKIPPED set == the declared literal EXPECTED_SKIPPED; text beyond the old extension list IS checked
+Error: ENOENT: no such file or directory, open './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/model/M3ElementDefinition.ts'
+ ❯ GenClaims.isBinary EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:40:12
+     38|   /** A file is TEXT by its CONTENT: no NUL byte. */
+     39|   isBinary(path: string): boolean {
+     40|     return readFileSync(`${this.root}/${path}`).includes(0);
+       |            ^
+     41|   }
+     42|   /** CHECKED (text, scanned) / SKIPPED (binary) / TOTAL (tracked outs…
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:45:48
+ ❯ GenClaims.report EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:45:29
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:131:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelSource.test.ts > plan d729ecd I4 FOUNDATION — every model source is a PURE FUNCTION of its JSON state: render(load(D)) == D (oopPO C1+C2) > render(load(D)) is BYTE-IDENTICAL to D for every Definition (counted by git, not by the walk)
+AssertionError: git == the catalog walk, name for name: expected [ 'AttributeModel', …(105) ] to deeply equal [ 'AttributeModel', …(104) ]
+
+- Expected
++ Received
+
+@@ -45,10 +45,11 @@
+    "M2TypescriptAttribute",
+    "M2TypescriptClass",
+    "M3Attribute",
+    "M3Class",
+    "M3Element",
++   "M3Element",
+    "M3Method",
+    "M3Relationship",
+    "MethodModel",
+    "Model",
+    "ModelUnit",
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelSource.test.ts:39:63
+     37|     const tracked = DEFINITIONS.map((p) => (p.split('/').pop() ?? '').…
+     38|     expect(tracked.length, 'git sees the model sources').toBeGreaterTh…
+     39|     expect(tracked, 'git == the catalog walk, name for name').toEqual(…
+       |                                                               ^
+     40|     const drifted: string[] = [];
+     41|     for (const path of DEFINITIONS) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelSource.test.ts > plan d729ecd I4 FOUNDATION — every model source is a PURE FUNCTION of its JSON state: render(load(D)) == D (oopPO C1+C2) > C1: knowledge lives IN the model — no // comment inside any literal, and the moved notes ARE descriptions
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/model/M3ElementDefinition.ts'
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelSource.test.ts:62:67
+     60|
+     61|   it('C1: knowledge lives IN the model — no // comment inside any lite…
+     62|     const inLiteral = DEFINITIONS.filter((p) => /^\s+\/\/ /m.test(read…
+       |                                                                   ^
+     63|     expect(inLiteral).toEqual([]);
+     64|     let classNotes = 0;
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelSource.test.ts:62:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC5 — style enforced: no attribute-assignment construction anywhere in the components' src/ (the TypeScript they hold — never mirrored, spec 12 AC6) (seed → RED)
+AssertionError: the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count): expected 211 to be 213 // Object.is equality
+
+- Expected
++ Received
+
+- 213
++ 211
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:71:117
+     69|   it('AC5 — style enforced: no attribute-assignment construction anywh…
+     70|     const sources = new Sources().init('EAMD.ucp/Components').files.fi…
+     71|     expect(sources.length, 'the Components scan is non-empty AND compl…
+       |                                                                                                                     ^
+     72|     for (const f of sources) expect(rule.violations(readFileSync(f, 'u…
+     73|     expect(rule.violations("const c = new ClassModel();\nc.name = 'x';…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED
+AssertionError: the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count): expected 211 to be 213 // Object.is equality
+
+- Expected
++ Received
+
+- 213
++ 211
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:98:117
+     96|   it('AC6 — prettified: multi-line, one attribute per line, stable key…
+     97|     const scanned = new Sources().init('EAMD.ucp/Components').files.fi…
+     98|     expect(scanned.length, 'the Components scan is non-empty AND compl…
+       |                                                                                                                     ^
+     99|     for (const f of scanned) expect(rule.blobs(readFileSync(f, 'utf8')…
+    100|     expect(rule.blobs("new FileModel().init({ name: 'a', path: 'b' })"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC7 — one defaults site: no other src file defines a display default; a second site → RED
+AssertionError: the Components scan is non-empty AND complete (vs git ls-files, an INDEPENDENT count): expected 208 to be 210 // Object.is equality
+
+- Expected
++ Received
+
+- 210
++ 208
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelStyle.test.ts:133:116
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > B/C/F: the committed component tree holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else
+AssertionError: expected [ 'C: extra MOF/M3/M3Element', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "C: extra MOF/M3/M3Element",
++   "A: package unit M3Element missing at the package's latest/src/puml",
++ ]
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:466:81
+    464|
+    465|   it('B/C/F: the committed component tree holds EXACTLY the expected c…
+    466|     expect(new LayoutOnDisk().init('EAMD.ucp/Components').violations(e…
+       |                                                                                 ^
+    467|   });
+    468|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files
+AssertionError: M1Class placed: expected undefined to be defined
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:532:37
+    530|     for (const c of expected.components) {
+    531|       const p = byName.get(c.name);
+    532|       expect(p, `${c.name} placed`).toBeDefined();
+       |                                     ^
+    533|       expect(p?.rel, `${c.name} path`).toBe(`${c.folder}`);
+    534|       expect(p?.dotted, `${c.name} dotted name`).toBe(c.dotted);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model
+AssertionError: placed where the MODEL says, not where src/MOF/M1/M1Graph.ts sits: expected undefined to be 'MOF/M2/M1Graph' // Object.is equality
+
+- Expected:
+"MOF/M2/M1Graph"
+
++ Received:
+undefined
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:633:89
+    631|     expect(r.sourceReads).toEqual([]);
+    632|     const g = r.placed.find((p) => p.name === 'M1Graph');
+    633|     expect(g?.rel, 'placed where the MODEL says, not where src/MOF/M1/…
+       |                                                                                         ^
+    634|     expect(g?.dotted).toBe(`${DOT}.MOF.M2.M1Graph.latest`);
+    635|     expect(existsSync(new Source().init().of('M1Graph')), 'the source …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > M3Element KEEPS Web4MDA.MOF.M3 and its folder IS MOF/M3 (the old abstract-class-to-Package-root rule is gone); NameUuid stays Web4MDA at the root
+AssertionError: expected 'EAMD.ucp/Components/com/ceruleanCircl…' to match /\/Web4MDA\/MOF\/M3\/latest\/s…/Web4MDA\
+
+- Expected:
+/\/Web4MDA\/MOF\/M3\/latest\/src\/ts\/EAM\/layer2$/
+
++ Received:
+"EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Element/latest/src/ts/EAM/layer2"
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:93:56
+     91|     const ns = (n: string): string => catalog.classes().find((c) => c.…
+     92|     expect([ns('M3Element'), ns('NameUuid')]).toEqual(['Web4MDA.MOF.M3…
+     93|     expect(layout.classFolder('M3Element', 'ts').path).toMatch(/\/Web4…
+       |                                                        ^
+     94|     expect(layout.classFolder('NameUuid', 'ts').path).toMatch(/\/Web4M…
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts > I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement := namespace, segment by segment (eamd-ucp rules 2 + 6) > is failable: the OLD rule (every Package unit at the Package root) is RED for exactly the Package units with lower namespace segments — M3Element among them
+AssertionError: expected [] to include 'M3Element'
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/FolderNamespace.test.ts:102:18
+    100|     const layout = catalog.homeLayout('');
+    101|     const deep = catalog.classes().filter((c) => layout.heldBy(c) === …
+    102|     expect(deep).toContain('M3Element');
+       |                  ^
+    103|     expect(new FolderLaw().init(catalog, oldRule).folderMismatches).to…
+    104|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts > I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE from the MODEL; NameUuid lives with its ONLY user > NameUuid: M2OoshClass is its ONLY user, so it is held by M2OoshClass (rule 6); a seeded SECOND user must NOT relocate it there
+AssertionError: expected 'Web4MDA' to be 'M2OoshClass' // Object.is equality
+
+Expected: "M2OoshClass"
+Received: "Web4MDA"
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/NamespacePlacement.test.ts:187:59
+    185|     expect(catalog.dependants('NameUuid')).toEqual(['M2OoshClass']);
+    186|     const nameUuid = catalog.classNamed('NameUuid');
+    187|     expect(M1Layout.pathsOnly(catalog).ownerOf(nameUuid)).toBe('M2Oosh…
+       |                                                           ^
+    188|     const seeded = withSecondUser('Link');
+    189|     expect(seeded.dependants('NameUuid').sort(), 'seed took').toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH1 one file per type, DERIVED (plan 2026-10-03): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; every model its own .interface.thing
+AssertionError: expected { missing: [], …(1) } to deeply equal { missing: [], extra: [] }
+
+- Expected
++ Received
+
+  {
+-   "extra": [],
++   "extra": [
++     "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish/EAM/layer2/M3Element.class.thing",
++   ],
+    "missing": [],
+  }
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:424:15
+    422|     console.log(`TH1: CHECKED ${expected.length - v.missing.length} / …
+    423|     expect(expected.length, 'derived: one file per class (nothing inli…
+    424|     expect(v).toEqual({ missing: [], extra: [] });
+       |               ^
+    425|     expect(tracked().filter((p) => p.endsWith('.interface.thing')).len…
+    426|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH4 only GRAMMAR keywords: every keyword-position token in every .thing belongs to the set DERIVED from ThinglishGrammar — `entry` is not one
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish/EAM/layer2/M3Element.class.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:50:12
+     48|   }
+     49|   text(path: string): string {
+     50|     return readFileSync(path, 'utf8');
+       |            ^
+     51|   }
+     52| }
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:544:51
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/21]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts > PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files > TH6 member order: the grammar body order (DERIVED) == the plan (attribute → relationship → collection → property → method), and every .thing body follows it
+Error: ENOENT: no such file or directory, open 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/latest/src/thinglish/EAM/layer2/M3Element.class.thing'
+ ❯ ThingFiles.text EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:50:12
+     48|   }
+     49|   text(path: string): string {
+     50|     return readFileSync(path, 'utf8');
+       |            ^
+     51|   }
+     52| }
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:597:70
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts:597:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/21]⎯
+
+
+ Test Files  10 failed | 72 passed (82)
+      Tests  21 failed | 618 passed | 2 skipped (641)
+   Start at  20:46:24
+   Duration  173.92s (tests 74%, setup 13%, transform 12%, import 1%)
+

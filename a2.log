@@ -1,0 +1,49 @@
+(node:1558242) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1558255) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1558334) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1558335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ × Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts > Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 > BY CONSTRUCTION: no test file other than Child.ts references node:child_process (derived over every component test folder) 14ms
+   → expected [ …(2) ] to deeply equal [ Array(1) ]
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts > Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 > is failable: a test file that spawns directly — in ANY spelling — is SEEN; a mention outside a test folder is not (seed -> RED) 3ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts > Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 > every spawn shape carries TSX_DISABLE_CACHE=1 into the child — and keeps a caller-supplied env 198ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > the package graph, the whole MOF and the M2AbstractClass chain render with EVERY fs read API trapped — zero reads 771ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED) 728ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical 2128ms
+ ✓ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind 2046ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts > Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 > BY CONSTRUCTION: no test file other than Child.ts references node:child_process (derived over every component test folder)
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts:29:57
+     27| describe('Child — the ONE owner of test child processes (spec 12 inc 5…
+     28|   it('BY CONSTRUCTION: no test file other than Child.ts references nod…
+     29|     expect(new ChildProcessReferences().init().files()).toEqual(['Comp…
+       |                                                         ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:23:50
+   Duration  6.84s (tests 76%, transform 18%, setup 5%)
+

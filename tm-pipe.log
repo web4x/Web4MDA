@@ -1,0 +1,96 @@
+(node:191570) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:191624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:191836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts (7 tests | 4 failed) 135620ms
+   ❯ ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (7)
+     × is failable: a step removed from the `generate` chain — its artifacts are not produced → RED 18257ms
+     × is failable: a stale committed generated file — the real pipeline rewrites it, so the tree is not what was committed → RED 22590ms
+     × is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file 21704ms
+     × is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED) 15497ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step removed from the `generate` chain — its artifacts are not produced → RED
+Error: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:145:3
+    143|   }, 20000); // max 6.3s over 3 full-load runs; budget = 2.5x max roun…
+    144|
+    145|   it('is failable: a step removed from the `generate` chain — its arti…
+       |   ^
+    146|     const scratch = new Scratch().init();
+    147|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a stale committed generated file — the real pipeline rewrites it, so the tree is not what was committed → RED
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:158:3
+    156|   }, 15000); // max 4.9s over 3 full-load runs; budget = 2.5x max roun…
+    157|
+    158|   it('is failable: a stale committed generated file — the real pipelin…
+       |   ^
+    159|     const scratch = new Scratch().init();
+    160|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:172:3
+    170|   }, 20000); // max 6.4s over 3 full-load runs; budget = 2.5x max roun…
+    171|
+    172|   it('is failable: a script that writes to the WRONG path shows up as …
+       |   ^
+    173|     const scratch = new Scratch().init();
+    174|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — the committed generated files (every language, in its component) == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)
+Error: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:185:3
+    183|   }, 20000); // max 6.1s over 3 full-load runs; budget = 2.5x max roun…
+    184|
+    185|   it('is failable: a step that EXITS NON-ZERO mid-chain fails the whol…
+       |   ^
+    186|     const scratch = new Scratch().init();
+    187|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  11:05:02
+   Duration  141.66s (tests 96%, transform 3%, setup 1%)
+
+error during close Error: AC19c: git status changed during the suite:
+--- before
+ M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts
+ M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts
+ M vitest.config.ts
+?? .web4mda-ac3-src-a895ee7f-0730-47f9-bc46-9aeb3f1fa6f3/
+?? .web4mda-fileserver-c3d991c5-a124-4b8a-8561-fd3b36abda0e/
+?? EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/SoloGroup.test.ts
+?? node_modules
+--- after
+ M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts
+ M EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts
+ M vitest.config.ts
+?? .web4mda-fileserver-5e891fb0-c07b-4c46-97a9-dc5b961daee2/
+?? EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/SoloGroup.test.ts
+?? node_modules
+
+    at Object.teardown [90m(/root/oopExpert-wt/[39mEAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts:52:44[90m)[39m
+    at TestProject._teardownGlobalSetup (file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mvitest[24m/dist/chunks/index.B89dZ0-N.js:12128:100)
+    at file:///var/dev/Workspaces/web4x/Web4MDA/node_modules/[4mvitest[24m/dist/chunks/index.B89dZ0-N.js:21403:68

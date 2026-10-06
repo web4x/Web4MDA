@@ -1,0 +1,50 @@
+(node:2477543) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2477559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2477648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Type.test.ts (9 tests | 1 failed) 2546ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN 93ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN
+AssertionError: each seed is a violation, named by its method: expected [ 'runaliasFunction', …(9) ] to deeply equal [ 'runaliasFunction', …(10) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  [
+    "runaliasFunction",
+    "runarrowConstructor",
+    "runasyncFunction",
+    "runcallFunction",
+-   "runcomputedGlobal",
+    "rundataImport",
+    "runevalString",
+    "runglobalThisEval",
+    "runnewFunction",
+    "runreflectConstruct",
+
+ ❯ test/Type.test.ts:455:112
+    453|       );
+    454|       const found = new NoDynamicCode().init().violations([...Object.k…
+    455|       expect([...new Set(found.map((v) => v.method))].sort(), 'each se…
+       |                                                                                                                ^
+    456|       expect(found.filter((v) => v.method === 'walk'), 'every sanction…
+    457|       expect(found.filter((v) => v.method === 'runtimerString').length…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  18:22:19
+   Duration  3.51s (tests 75%, transform 20%, setup 3%, import 2%)
+

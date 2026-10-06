@@ -1,0 +1,40 @@
+(node:2528765) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2528777) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2528858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/PackagedIn.test.ts (5 tests | 1 failed) 702ms
+   ❯ I3 (plan d729ecd) — packagedIn: a component containing components IS a Package; generate realises placement (5)
+     × Thinglish renders packagedIn as a header clause; two containers are a named error 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/PackagedIn.test.ts > I3 (plan d729ecd) — packagedIn: a component containing components IS a Package; generate realises placement > Thinglish renders packagedIn as a header clause; two containers are a named error
+Error: M2ThingClass: no layout — qualified names are derived from it; within(layout) first
+ ❯ M2ThingClass.layoutOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:283:40
+    281|
+    282|   private layoutOf(): M1Layout {
+    283|     if (this.home === undefined) throw new Error('M2ThingClass: no lay…
+       |                                        ^
+    284|     return this.home;
+    285|   }
+ ❯ M2ThingClass.trail EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:277:24
+ ❯ M2ThingClass.packageName EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:262:24
+ ❯ M2ThingClass.namespaceOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:139:63
+ ❯ M2ThingClass.unitOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:77:38
+ ❯ M2ThingClass.sourceOf EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts:68:17
+ ❯ M1Class.toSource EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts:39:63
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/PackagedIn.test.ts:86:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:25:15
+   Duration  2.46s (transform 48%, tests 31%, setup 15%, import 5%)
+

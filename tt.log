@@ -1,0 +1,80 @@
+(node:1523837) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1523857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1523956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical
+TTCHILD 
+
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind
+TTCHILD 
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts (4 tests | 2 failed | 2 skipped) 342ms
+   ❯ AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering (4)
+     × invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical 178ms
+     × differential: a MODEL change moves the render — the invariance probe is live, not blind 163ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical
+Error: render probe produced no result: file:///root/oopExpert-wt/[eval1]:6
+      const root = process.argv[1]; const T0 = performance.now(); const TT = (l) => process.stderr.write('TT ' + l + ' ' + Math.round(performance.now() - T0) + '
+                                                                                                                                                                ^
+
+SyntaxError: Invalid or unexpected token
+[90m    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)[39m
+[90m    at ModuleLoader.createModuleWrap (node:internal/modules/esm/loader:266:12)[39m
+[90m    at ModuleLoader.eval (node:internal/modules/esm/loader:306:23)[39m
+[90m    at node:internal/process/execution:73:24[39m
+[90m    at asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:11)[39m
+
+Node.js v22.23.1
+
+ ❯ RenderReads.run Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts:72:28
+     70|     const t1 = Date.now(); console.log('TTCHILD', r.stderr.split('\n')…
+     71|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+     72|     if (line === '') throw new Error(`render probe produced no result:…
+       |                            ^
+     73|     return JSON.parse(line) as { seeded: Array<{ reads: string[]; erro…
+     74|   }
+ ❯ copy Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts:122:51
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts:132:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind
+Error: render probe produced no result: file:///root/oopExpert-wt/[eval1]:6
+      const root = process.argv[1]; const T0 = performance.now(); const TT = (l) => process.stderr.write('TT ' + l + ' ' + Math.round(performance.now() - T0) + '
+                                                                                                                                                                ^
+
+SyntaxError: Invalid or unexpected token
+[90m    at compileSourceTextModule (node:internal/modules/esm/utils:346:16)[39m
+[90m    at ModuleLoader.createModuleWrap (node:internal/modules/esm/loader:266:12)[39m
+[90m    at ModuleLoader.eval (node:internal/modules/esm/loader:306:23)[39m
+[90m    at node:internal/process/execution:73:24[39m
+[90m    at asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:11)[39m
+
+Node.js v22.23.1
+
+ ❯ RenderReads.run Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts:72:28
+     70|     const t1 = Date.now(); console.log('TTCHILD', r.stderr.split('\n')…
+     71|     const line = r.stdout.split('\n').filter((l) => l.startsWith('{'))…
+     72|     if (line === '') throw new Error(`render probe produced no result:…
+       |                            ^
+     73|     return JSON.parse(line) as { seeded: Array<{ reads: string[]; erro…
+     74|   }
+ ❯ copy Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts:122:51
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/M1GraphNoSourceRead.test.ts:144:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 skipped (4)
+   Start at  21:12:06
+   Duration  1.47s (transform 54%, tests 28%, setup 17%)
+

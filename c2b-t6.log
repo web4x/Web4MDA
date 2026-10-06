@@ -1,0 +1,188 @@
+(node:1852557) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1852569) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1852651) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts (15 tests | 1 failed) 1354ms
+   ❯ M3Class (15)
+     × AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts > M3Class > AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class
+AssertionError: expected [ …(149) ] to deeply equal [ …(189) ]
+
+- Expected
++ Received
+
+@@ -1,137 +1,98 @@
+  [
+    "Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/model/BrowserFileDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/BrowserFile/latest/src/ts/EAM/layer4/BrowserFile.ts",
+    "Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/model/BrowserFolderDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/BrowserFolder/latest/src/ts/EAM/layer4/BrowserFolder.ts",
+    "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/DefaultFileDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/FileDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts",
+    "Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer3/File.ts",
+    "Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/DefaultFolderDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts",
+    "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts",
+    "Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer3/FileServerModel.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/model/M1ClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/M1GraphDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/M1LayoutDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/model/M1SampleDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/M2AbstractAttributeDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/M2AbstractClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/M2AbstractCollectionDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/M2AbstractRelationshipDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/model/M2ES2020AttributeDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/M2ES2020ClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/model/M2MermaidAttributeDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/src/ts/EAM/layer2/M2MermaidAttribute.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/M2MermaidClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/M2OoshClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/model/M2PlantUmlAttributeDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlAttribute/latest/src/ts/EAM/layer2/M2PlantUmlAttribute.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/M2PlantUmlClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/model/M2ThinglishClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/model/M2ThinglishTypescriptClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/model/M2TypescriptAttributeDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/M2TypescriptClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/model/M3AttributeDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/M3ClassDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/model/M3MethodDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/M3RelationshipDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/NamespaceDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Namespace/latest/src/ts/EAM/layer2/Namespace.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/model/NodeJSFileDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NodeJSFile/latest/src/ts/EAM/layer2/NodeJSFile.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/model/NodeJSFolderDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NodeJSFolder/latest/src/ts/EAM/layer2/NodeJSFolder.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/NpmDependencyDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/NpmDependencyModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/src/ts/EAM/layer3/NpmDependencyModel.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/NpmPackageDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/NpmPackageModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts",
+    "Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/src/ts/EAM/layer3/NpmPackageModel.ts",
+    "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/OoshUnitDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/OoshUnitModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts",
+    "Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer3/OoshUnitModel.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Package/latest/model/PackageDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Package/latest/model/PackageModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Package/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer2/Package.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Package/latest/src/ts/EAM/layer3/PackageModel.ts",
+    "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/PlantUmlServerDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/PlantUmlServerModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.ts",
+    "Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/src/ts/EAM/layer3/PlantUmlServerModel.ts",
+    "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/RadicalOopGateDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/RadicalOopGateModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.ts",
+    "Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/src/ts/EAM/layer3/RadicalOopGateModel.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Version/latest/model/VersionDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/Version/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/Version/latest/src/ts/EAM/layer2/Version.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/AttributeModelDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/ClassModelDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/ComponentDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/DefaultsDefinition.ts",
+@@ -157,11 +118,10 @@
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/UcpUnitDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/UnitDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/ViewDefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDADefinition.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/model/Web4MDAModelDefinition.ts",
+-   "Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Defaults.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/M3Element.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.ts",
+    "Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.ts",
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts:161:33
+    159|       .sort();
+    160|     expect(onDisk.filter((f) => f.startsWith('Components/com/ceruleanC…
+    161|     expect(scan.files().sort()).toEqual(onDisk); // the walk reaches e…
+       |                                 ^
+    162|     const withClass = new Set((await scan.classes()).map((c) => c.file…
+    163|     expect(onDisk.filter((f) => !withClass.has(f))).toEqual([]); // no…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  22:47:53
+   Duration  2.77s (tests 53%, transform 35%, setup 12%)
+

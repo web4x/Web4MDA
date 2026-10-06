@@ -1,0 +1,8 @@
+(node:239578) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:239593) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+SuiteTreeTouchProbe @ 9850d5a: GREEN | runs=3 RED=0 | tracked=706
+  run 1: passed=447 failed=0 skipped=2 total=449 TOUCHED=0 {}
+  run 2: passed=447 failed=0 skipped=2 total=449 TOUCHED=0 {}
+  run 3: passed=447 failed=0 skipped=2 total=449 TOUCHED=0 {}

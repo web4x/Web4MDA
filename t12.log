@@ -1,0 +1,2872 @@
+(node:2275303) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2275451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2275622) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2275623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M3/M3Class.test.ts (12 tests | 1 failed) 331ms
+   ❯ M3Class (12)
+     × the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED) 10ms
+ ❯ test/MOF/M1/M1Catalog.test.ts (17 tests | 1 failed) 2343ms
+   ❯ M1Catalog (15)
+     × design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED)
+AssertionError: M1Class: expected 'import type { Init } from \'Model\';\…' not to be 'import type { Init } from \'Model\';\…' // Object.is equality
+ ❯ test/MOF/M3/M3Class.test.ts:230:93
+    228|       if (drifted === undefined) throw new Error('fixture');
+    229|       drifted.body = [...drifted.body.slice(0, -1), `// drift ${level}…
+    230|       expect(new Reproduced().init(ts.create(entry).toSource()).toStri…
+       |                                                                                             ^
+    231|     }
+    232|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/MOF/M1/M1Catalog.test.ts > M1Catalog > design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN
+AssertionError: expected 'import { Mof } from "../../../../../.…' to match /^export class M1Catalog extends UcpC…/m
+
+- Expected:
+/^export class M1Catalog extends UcpComponent \{$/m
+
++ Received:
+"import { Mof } from \"../../../../../../../../src/js/EAM/layer2/Mof.js\";
+import { Model } from \"../../../../../../../../src/js/EAM/layer3/Model.js\";
+import { AttributeModel } from \"../../../../../../../../src/js/EAM/layer3/AttributeModel.js\";
+import { ClassModel } from \"../../../../../../../../src/js/EAM/layer3/ClassModel.js\";
+import { M2ES2020Class } from \"../../../../../../../M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js\";
+import { M1Layout } from \"../../../../../../M1Layout/latest/src/js/EAM/layer2/M1Layout.js\";
+import { M2ThinglishClass } from \"../../../../../../../M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js\";
+import { M2ThinglishTypescriptClass } from \"../../../../../../../M2/M2ThinglishTypescriptClass/latest/src/js/EAM/layer2/M2ThinglishTypescriptClass.js\";
+import { ImportModel } from \"../../../../../../../../src/js/EAM/layer3/ImportModel.js\";
+import { M2MermaidClass } from \"../../../../../../../M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js\";
+import { M2PlantUmlClass } from \"../../../../../../../M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js\";
+import { M2TypescriptClass } from \"../../../../../../../M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js\";
+import { MethodModel } from \"../../../../../../../../src/js/EAM/layer3/MethodModel.js\";
+import { ParameterModel } from \"../../../../../../../../src/js/EAM/layer3/ParameterModel.js\";
+import { RelationshipModel } from \"../../../../../../../../src/js/EAM/layer3/RelationshipModel.js\";
+import { TypeAliasModel } from \"../../../../../../../../src/js/EAM/layer3/TypeAliasModel.js\";
+import { UcpComponent } from \"../../../../../../../../src/js/EAM/layer2/UcpComponent.js\";
+class M1Catalog extends UcpComponent {
+  constructor() {
+    super();
+  }
+  static get typeArguments() {
+    return { UcpComponent: [ClassModel] };
+  }
+  /**
+   * ATTACHES every catalogued `ClassModel` to the loaded class of that name (bootstrap.md rule 7): the models stop
+   * sitting unattached here and REACH the classes, which then answer `type()` without consulting this catalog.
+   * Answers the names that had no loaded class to receive them — a class whose code was never imported.
+   */
+  attach() {
+    const unattached = [];
+    for (const c of this.classes()) if (!Mof.attach(c.name, c)) unattached.push(c.name);
+    return unattached;
+  }
+  /** The languages every M1 class is generated in. */
+  languages() {
+    return [
+      new M2TypescriptClass().init(),
+      new M2ES2020Class().init(),
+      new M2ThinglishTypescriptClass().init(),
+      new M2ThinglishClass().init(),
+      new M2PlantUmlClass().init(),
+      new M2MermaidClass().init()
+    ];
+  }
+  /**
+   * Generates every existing M1 class in every language, each file written
+   * at its Folder in the EAMD.ucp layout (`…/<owner>/latest/src/<language>/EAM/<layer>/`, spec/eamd-ucp.md) plus each
+   * language's derived files (the `svg` from PlantUML). Returns the written paths.
+   */
+  async generate(root = \"gen\") {
+    const fs = await import(\"node:fs\");
+    await M1Layout.load(this);
+    const layout = this.layout(root);
+    const written = [];
+    for (const language of this.languages()) {
+      language.within(layout);
+      for (const m1 of language.createExisting(this)) {
+        const folder = layout.classFolder(m1.name, language.directory);
+        fs.mkdirSync(folder.path, { recursive: true });
+        const path = await m1.save(folder.path);
+        if (path !== \"\") written.push(path);
+        written.push(...await language.derived(m1, layout));
+      }
+      written.push(...await this.place(language, layout));
+    }
+    return written;
+  }
+  /**
+   * The model of the ONE uncatalogued MOF unit — this class itself (Tron d2cf919: it cannot catalogue itself). Held only
+   * so the layout derives its fixed location like any component's: `latest/MOF/M1/M1Catalog/latest/src/<dir>/EAM/layer2/`.
+   */
+  placedModel() {
+    return new ClassModel().init({
+      uuid: \"13681374-fc20-4cf2-983f-d1e1fcff9a53\",
+      name: \"M1Catalog\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"MOF.M1\",
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"4c486b8c-7579-4aa7-b5fc-e53d7fad38b5\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** The class of the placed unit — this class itself, so the layout can construct its component folder. */
+  get placedClass() {
+    return M1Catalog;
+  }
+  /**
+   * PLACES this unit at its fixed layout location for one language — only when that language's generated files IMPORT it
+   * (derived from the rendered sources, never a list). Design (a) 4e9ae61: see placedSource().
+   */
+  async place(language, layout) {
+    const placed = this.placedModel();
+    const own = new ImportModel().init({
+      name: placed.name,
+      declaredBy: placed.name
+    });
+    const importsIt = language.createExisting(this).some((m1) => m1.toSource().includes(` from '${language.specifier(m1.classModel, own)}';`));
+    if (!importsIt) return [];
+    const fs = await import(\"node:fs\");
+    const folder = layout.classFolder(placed.name, language.directory);
+    fs.mkdirSync(folder.path, { recursive: true });
+    const path = `${folder.path}/${placed.name}.${language.extensionOf(placed)}`;
+    fs.writeFileSync(path, await this.placedSource(language));
+    return [path];
+  }
+  /**
+   * The placed unit's text in one language: TS = the src text, JS = its deterministic compile (esbuild, type-stripping
+   * only); every import re-pointed EXACTLY as the language points a catalogued class's imports — by the layout when the
+   * language is within one, `./X.<ext>` beside it otherwise (a flat tree).
+   */
+  async placedSource(language) {
+    const placed = this.placedModel();
+    const fs = await import(\"node:fs\");
+    const source = fs.readFileSync(new URL(\"./M1Catalog.ts\", import.meta.url), \"utf8\");
+    const repointed = source.replace(/^(import (?:type )?\\{ (\\w+) \\} from ')[^']*(';)$/gm, (_line, head, name, tail) => {
+      const i = new ImportModel().init({
+        name,
+        declaredBy: name
+      });
+      return `${head}${language.specifier(placed, i)}${tail}`;
+    });
+    if (language.extensionOf(placed).endsWith(\"ts\")) return repointed;
+    const compiler = \"esbuild\";
+    const esbuild = await import(
+      /* @vite-ignore */
+      compiler
+    );
+    return esbuild.transformSync(repointed, { loader: \"ts\", format: \"esm\", target: \"esnext\", tsconfigRaw: { compilerOptions: { verbatimModuleSyntax: true } } }).code;
+  }
+  /** The EAMD.ucp layout of every catalogued class under `root` (spec/eamd-ucp.md): the only address a writer has. */
+  layout(root = \"gen\") {
+    return new M1Layout().init().layOut(this, root);
+  }
+  /** Constructor-of-the-process: `npm run generate` → writes gen/. No-op on import. */
+  static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
+    if (!super.start(argv, entry)) return false;
+    void new M1Catalog().init().generate().then((paths) => paths.forEach((p) => console.log(p)));
+    return true;
+  }
+  /** All existing M1 classes, in dependency order — each a PRETTIFIED typed JSON (spec/model-json.md AC5/AC6): the proto scenario units. */
+  classes() {
+    return [
+      this.interfaceClass(),
+      this.unitClass(),
+      this.treeClass(),
+      this.containerClass(),
+      this.modelClass(),
+      this.typedModelClass(),
+      this.itemModelClass(),
+      this.displayableClass(),
+      this.componentClass(),
+      this.viewClass(),
+      this.defaultsClass(),
+      this.mofClass(),
+      this.ucpUnitClass(),
+      this.fileClass(),
+      this.folderClass(),
+      this.ucpComponentClass(),
+      this.attributeModelClass(),
+      this.parameterModelClass(),
+      this.importModelClass(),
+      this.methodModelClass(),
+      this.relationshipModelClass(),
+      this.typeAliasModelClass(),
+      this.classModelClass(),
+      this.fileModelClass(),
+      this.defaultFileClass(),
+      this.defaultFolderClass(),
+      this.packageModelClass(),
+      this.packageClass(),
+      this.npmDependencyModelClass(),
+      this.npmDependencyClass(),
+      this.npmPackageModelClass(),
+      this.npmPackageClass(),
+      this.plantUmlServerModelClass(),
+      this.plantUmlServerClass(),
+      this.radicalOopGateModelClass(),
+      this.radicalOopGateClass(),
+      this.nodeShellClass(),
+      this.ooshUnitModelClass(),
+      this.ooshUnitClass(),
+      this.namespaceClass(),
+      this.versionClass(),
+      this.web4MDAModelClass(),
+      this.web4MDAClass(),
+      this.m3ElementClass(),
+      this.m3AttributeClass(),
+      this.m3MethodClass(),
+      this.m3RelationshipClass(),
+      this.m3ClassClass(),
+      this.m1ClassClass(),
+      this.m1GraphClass(),
+      this.m1LayoutClass(),
+      this.m1SampleClass(),
+      this.m2AbstractAttributeClass(),
+      this.m2AbstractClassClass(),
+      this.m2AbstractCollectionClass(),
+      this.m2AbstractRelationshipClass(),
+      this.m2ES2020AttributeClass(),
+      this.m2ES2020ClassClass(),
+      this.m2MermaidAttributeClass(),
+      this.m2MermaidClassClass(),
+      this.m2OoshClassClass(),
+      this.m2PlantUmlAttributeClass(),
+      this.m2PlantUmlClassClass(),
+      this.m2ThinglishClassClass(),
+      this.m2ThinglishTypescriptClassClass(),
+      this.m2TypescriptAttributeClass(),
+      this.m2TypescriptClassClass()
+    ];
+  }
+  abstractClasses() {
+    return this.classes().filter((c) => c.isAbstract);
+  }
+  concreteClasses() {
+    return this.classes().filter((c) => !c.isAbstract && !c.isInterface);
+  }
+  /** The Thinglish interfaces among the M1 classes: abstract classes extending `Interface`. */
+  interfaceClasses() {
+    return this.classes().filter((c) => c.isInterface);
+  }
+  /** `src/Interface.ts` */
+  interfaceClass() {
+    return new ClassModel().init({
+      uuid: \"15f9ac24-2e47-43f3-81be-b452a17a03ab\",
+      name: \"Interface\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"\",
+      isAbstract: true,
+      methods: [
+        new MethodModel().init({
+          uuid: \"6ad81dff-1aef-4bc2-be6c-5e03f5961a80\",
+          name: \"implements\",
+          returnType: \"Array<typeof Interface>\",
+          body: [
+            \"return [];\"
+          ],
+          visibility: \"public\",
+          isStatic: true,
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"b427d42b-b53f-4d61-9570-6357a0d6e24d\",
+          name: \"typeArguments\",
+          returnType: \"Record<string, Array<abstract new () => object>>\",
+          body: [
+            \"return {};\"
+          ],
+          visibility: \"public\",
+          isStatic: true,
+          isGetter: true
+        })
+      ]
+    });
+  }
+  /** `src/Unit.ts` */
+  unitClass() {
+    return new ClassModel().init({
+      uuid: \"ba6a5ee2-f99c-4079-a41c-d32b13b0577b\",
+      name: \"Unit\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"\",
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: \"441a4943-964c-43d7-8ace-d710b051a5c6\",
+          name: \"Interface\",
+          declaredBy: \"Interface\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"2243342b-29f8-495f-a550-627c0d1941a9\",
+          name: \"uuid\",
+          returnType: \"string\",
+          visibility: \"public\",
+          isAbstract: true,
+          isGetter: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"5a9c6382-5019-42ce-9d6c-2cbd82fa213e\",
+          name: \"extends Interface\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"Interface\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/Tree.ts` */
+  treeClass() {
+    return new ClassModel().init({
+      uuid: \"9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6\",
+      name: \"Tree\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"\",
+      isAbstract: true,
+      isInterface: true,
+      imports: [
+        new ImportModel().init({
+          uuid: \"d0d67a12-40c4-49b8-90e2-fcc76cc6107e\",
+          name: \"Interface\",
+          declaredBy: \"Interface\"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"84541e87-fc75-40b9-a37c-5779a2dd2812\",
+          name: \"extends Interface\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"Interface\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        }),
+        new RelationshipModel().init({
+          uuid: \"b8be8d46-1762-47c8-bc12-6c6ad553e8d2\",
+          name: \"parent\",
+          kind: \"containedBy\",
+          source: \"Tree\",
+          target: \"Tree\",
+          multiplicity: \"0..1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/Container.ts` */
+  containerClass() {
+    return new ClassModel().init({
+      uuid: \"0bed9d3a-ede7-44bd-8481-323d80b413dc\",
+      name: \"Container\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"\",
+      isAbstract: true,
+      isInterface: true,
+      typeParameters: [\"T\"],
+      imports: [
+        new ImportModel().init({
+          uuid: \"217de59b-afec-4418-8df5-a461d8d92d19\",
+          name: \"Tree\",
+          declaredBy: \"Tree\",
+          isInterface: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"a1bfdbde-a5c7-4cbf-9edc-82d15a4bc96d\",
+          name: \"extends Tree\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"Tree\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        }),
+        new RelationshipModel().init({
+          uuid: \"6a3ed478-5b33-4f5c-baba-e972e3e01c49\",
+          name: \"children\",
+          kind: \"contains\",
+          source: \"Container\",
+          target: \"T\",
+          multiplicity: \"0..n\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M3/M3Element.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3ElementClass() {
+    return new ClassModel().init({
+      uuid: \"71982e01-9595-4124-bf11-a766f724a71a\",
+      name: \"M3Element\",
+      level: \"M3\",
+      language: \"\",
+      namespace: \"MOF.M3\",
+      isAbstract: true,
+      isEntry: true,
+      typeParameters: [\"M extends Model = Model\"],
+      typeArguments: { UcpComponent: [\"M\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"af8630e7-503e-402b-83fb-53cea8066f2f\",
+          name: \"Model\",
+          declaredBy: \"Model\"
+        }),
+        new ImportModel().init({
+          uuid: \"e88f1b64-e997-4be7-8b8e-e7b32ced2665\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"536e6026-09cb-4749-bfde-25941d9cde5d\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M3/M3Attribute.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3AttributeClass() {
+    return new ClassModel().init({
+      uuid: \"11ae0e62-285f-4228-916e-eba4921eebbc\",
+      name: \"M3Attribute\",
+      level: \"M3\",
+      language: \"\",
+      namespace: \"MOF.M3\",
+      isEntry: true,
+      typeArguments: { M3Element: [\"AttributeModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"4fd31586-f250-4766-b58e-ee2ee8f06ab5\",
+          name: \"AttributeModel\",
+          declaredBy: \"AttributeModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"8b37d49b-ba28-4be1-b321-e0b06feb802e\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"1a9b3264-0f70-46be-943d-940fc53b918b\",
+          name: \"M3Element\",
+          declaredBy: \"M3Element\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"4ecbfcbd-9113-4a80-9835-5f4c0651dd90\",
+          name: \"defaults\",
+          returnType: \"Init<AttributeModel>\",
+          body: [
+            \"return {\",
+            \"  name: 'M3Attribute',\",
+            \"  type: '',\",
+            \"  visibility: 'public',\",
+            \"  initializer: '',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"f9efd9a5-74ea-44a9-803f-f8d6d35a0407\",
+          name: \"extends M3Element\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M3Element\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M3/M3Method.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3MethodClass() {
+    return new ClassModel().init({
+      uuid: \"a327baa8-578b-4277-aa7b-8f4af74f0acb\",
+      name: \"M3Method\",
+      level: \"M3\",
+      language: \"\",
+      namespace: \"MOF.M3\",
+      isEntry: true,
+      typeArguments: { M3Element: [\"MethodModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"ab86ad2e-1650-48aa-a2ec-8c7ab72e3f5a\",
+          name: \"MethodModel\",
+          declaredBy: \"MethodModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"d951238c-eab2-4275-a55a-aba64f47677c\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"8dca6bd4-0a51-4a1a-b2f3-928e241f87ca\",
+          name: \"M3Element\",
+          declaredBy: \"M3Element\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"08d8ef74-c1ae-48fd-8fc9-e7865792b353\",
+          name: \"defaults\",
+          returnType: \"Init<MethodModel>\",
+          body: [
+            \"return {\",
+            \"  name: 'M3Method',\",
+            \"  returnType: '',\",
+            \"  visibility: 'public',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"b375a569-989d-45a1-beef-8968b12a5c9b\",
+          name: \"extends M3Element\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M3Element\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M3/M3Relationship.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3RelationshipClass() {
+    return new ClassModel().init({
+      uuid: \"890d337b-2bcd-4d4f-a1de-7c096250818d\",
+      name: \"M3Relationship\",
+      level: \"M3\",
+      language: \"\",
+      namespace: \"MOF.M3\",
+      isEntry: true,
+      typeArguments: { M3Element: [\"RelationshipModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"fd9305dd-7a6c-444d-a594-7525d55a1c2b\",
+          name: \"RelationshipModel\",
+          declaredBy: \"RelationshipModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"27c0268f-96e3-435c-bcea-a972c90e8a7f\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"4825c7ab-0d58-4971-bd2e-0310601aaa46\",
+          name: \"M3Element\",
+          declaredBy: \"M3Element\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"2d7f9de4-8d13-48e3-aa91-b3d5fe81dc8c\",
+          name: \"kind\",
+          returnType: \"RelationshipModel['kind']\",
+          body: [
+            \"return this.model.kind ?? '';\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"7a8a0490-4333-4ec9-8f8e-5b6954452117\",
+          name: \"source\",
+          returnType: \"string\",
+          body: [
+            \"return this.model.source ?? '';\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"ebcb7a6e-59fb-4a6d-82d0-ba777ff99af9\",
+          name: \"target\",
+          returnType: \"string\",
+          body: [
+            \"return this.model.target ?? '';\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"e8794e0b-7919-4bbb-b749-308dcb7efd70\",
+          name: \"defaults\",
+          returnType: \"Init<RelationshipModel>\",
+          body: [
+            \"return {\",
+            \"  name: 'M3Relationship',\",
+            \"  kind: '',\",
+            \"  source: '',\",
+            \"  target: '',\",
+            \"  multiplicity: '',\",
+            \"  redefines: '',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"9fea2386-c146-4b91-9c31-d7fcddc7b327\",
+          name: \"extends M3Element\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M3Element\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M3/M3Class.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m3ClassClass() {
+    return new ClassModel().init({
+      uuid: \"bd610094-dbe2-486d-8682-063df0410e15\",
+      name: \"M3Class\",
+      level: \"M3\",
+      language: \"\",
+      namespace: \"MOF.M3\",
+      isEntry: true,
+      typeArguments: { M3Element: [\"ClassModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"ff0fbb5f-b70f-4d28-8eec-d9bd79d43296\",
+          name: \"ClassModel\",
+          declaredBy: \"ClassModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"7f1c5a47-52e7-4305-b0bf-84b7075fa364\",
+          name: \"M3Attribute\",
+          declaredBy: \"M3Attribute\"
+        }),
+        new ImportModel().init({
+          uuid: \"16e18f28-90ff-4239-8669-7a33e5e098ad\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"092b4daa-5de4-4d23-ac88-14f268dc9511\",
+          name: \"M3Element\",
+          declaredBy: \"M3Element\"
+        }),
+        new ImportModel().init({
+          uuid: \"f0498ecd-2b9c-4833-92a7-b7be88a50e07\",
+          name: \"M3Method\",
+          declaredBy: \"M3Method\"
+        }),
+        new ImportModel().init({
+          uuid: \"79bcd346-2fe8-4723-a1d4-a2f8a86a73d2\",
+          name: \"M3Relationship\",
+          declaredBy: \"M3Relationship\"
+        })
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: \"65b19c18-5335-4b2d-a123-cc543773963b\",
+          name: \"relationships\",
+          type: \"M3Relationship[]\",
+          visibility: \"private\",
+          initializer: \"[]\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"6b303151-ff59-462d-b138-9c1540a2f15b\",
+          name: \"init\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"7485dfe1-511c-4948-b34c-929dae41b72d\",
+              name: \"json\",
+              type: \"Init<ClassModel> | ClassModel\",
+              defaultValue: \"this.defaults()\"
+            })
+          ],
+          returnType: \"this\",
+          body: [
+            \"super.init(json);\",
+            \"this.relationships = [this.contains(new M3Attribute().init()), this.contains(new M3Method().init()), this.contains(new M3Relationship().init())];\",
+            \"return this;\"
+          ],
+          visibility: \"public\",
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"b58f9404-55e6-4dc7-939d-c7192b0787d7\",
+          name: \"contained\",
+          returnType: \"M3Relationship[]\",
+          body: [
+            \"return this.relationships;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"5dfb7d64-9b0b-4459-868a-c1b27740597c\",
+          name: \"contains\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"45ca1a4d-52f2-4434-8513-83c5a20c038e\",
+              name: \"target\",
+              type: \"M3Element\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"M3Relationship\",
+          body: [
+            \"return new M3Relationship().init({\",
+            \"  name: `${this.name} contains ${target.name}`,\",
+            \"  kind: 'contains',\",
+            \"  source: this.name,\",
+            \"  target: target.name,\",
+            \"  multiplicity: '0..n',\",
+            \"  redefines: '',\",
+            \"});\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"c7df6d3b-1fe5-417f-9f10-6d7803f4d829\",
+          name: \"defaults\",
+          returnType: \"Init<ClassModel>\",
+          body: [
+            \"return {\",
+            \"  name: 'M3Class',\",
+            \"  level: 'M3',\",
+            \"  language: '',\",
+            \"  namespace: '',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"9828fa9f-efef-47f2-aa1e-4993b3d0466f\",
+          name: \"extends M3Element\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M3Element\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M1/M1Class.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m1ClassClass() {
+    return new ClassModel().init({
+      uuid: \"a349cccf-d1f3-4443-bb36-3ef98b906dd9\",
+      name: \"M1Class\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"MOF.M1\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"ClassModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"17437c96-59ed-4627-af33-de27c3280bc4\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"c6863a1b-fe3d-43de-b855-1e87b8181296\",
+          name: \"ClassModel\",
+          declaredBy: \"ClassModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"cad2eea3-dacf-47db-b62c-da58b6e8f754\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        }),
+        new ImportModel().init({
+          uuid: \"ada0c3cf-8765-4fa9-86b3-5c650d207242\",
+          name: \"M2ES2020Class\",
+          declaredBy: \"M2ES2020Class\",
+          isTypeOnly: true
+        })
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: \"56419207-db1e-4d7c-be15-b1c84ff04bc6\",
+          name: \"metaclass\",
+          type: \"M2ES2020Class | undefined\",
+          visibility: \"private\",
+          initializer: \"undefined\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"96423436-66ba-4bd0-af7a-db4551b4f9db\",
+          name: \"init\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"ff4a30a2-3a11-4f45-b714-b8fee7c1951c\",
+              name: \"model\",
+              type: \"Init<ClassModel> | ClassModel\",
+              defaultValue: \"\",
+              isOptional: true
+            }),
+            new ParameterModel().init({
+              uuid: \"612e6447-ee94-4fbb-a4ce-c93cbb60c805\",
+              name: \"metaclass\",
+              type: \"M2ES2020Class\",
+              defaultValue: \"\",
+              isOptional: true
+            })
+          ],
+          returnType: \"this\",
+          body: [
+            \"super.init(model);\",
+            \"this.metaclass = metaclass;\",
+            \"return this;\"
+          ],
+          visibility: \"public\",
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"c0f1d9b3-8e0f-41a2-8248-540fab4ffc7c\",
+          name: \"classModel\",
+          returnType: \"ClassModel\",
+          body: [
+            \"return this.model instanceof ClassModel ? this.model : new ClassModel();\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"995017e9-b809-4d93-b368-90b2587aa24c\",
+          name: \"extension\",
+          returnType: \"string\",
+          body: [
+            \"return this.metaclass === undefined ? '' : this.metaclass.extensionOf(this.classModel);\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"538f5cd0-d3a8-44be-8c3b-870f93c5fa05\",
+          name: \"toSource\",
+          returnType: \"string\",
+          body: [
+            \"return this.metaclass === undefined ? '' : this.metaclass.sourceOf(this.classModel);\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"b2871a13-577a-4c80-b28e-39df1140bfe9\",
+          name: \"save\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"1d35e1da-c470-4961-b3f5-25e535aee228\",
+              name: \"dir\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"Promise<string>\",
+          body: [
+            \"const source = this.toSource();\",
+            \"if (source === '') return '';\",
+            \"const path = this.extension === '' ? `${dir}/${this.name}` : `${dir}/${this.name}.${this.extension}`;\",
+            \"const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)\",
+            \"fs.writeFileSync(path, source);\",
+            \"return path;\"
+          ],
+          visibility: \"public\",
+          isAsync: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"2f957291-7c2a-42b8-9c84-a2c8f2f6ec97\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M1/M1Graph.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m1GraphClass() {
+    return new ClassModel().init({
+      uuid: \"ba3f68a6-6531-4919-9774-726443aa72fb\",
+      name: \"M1Graph\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"MOF.M1\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"ClassModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"504370eb-6128-46a4-a466-faa387ff59e5\",
+          name: \"ClassModel\",
+          declaredBy: \"ClassModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"d6d63a9e-14e2-41fa-9ab2-0733c0d073fb\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"69ecfd72-ee13-4f45-93db-e7629a5348f5\",
+          name: \"PlantUmlServer\",
+          declaredBy: \"PlantUmlServer\"
+        }),
+        new ImportModel().init({
+          uuid: \"38da96de-f94c-4fcb-87c6-8af0d8229f55\",
+          name: \"RelationshipModel\",
+          declaredBy: \"RelationshipModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"03e5529a-699e-437a-9b30-a733ca613c71\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        }),
+        new ImportModel().init({
+          uuid: \"e5cfd1d6-b717-462f-ad20-5c1395d64a35\",
+          name: \"M1Catalog\",
+          declaredBy: \"M1Catalog\"
+        }),
+        new ImportModel().init({
+          uuid: \"a51e6864-f9bd-4003-91a8-85e9bbec3c29\",
+          name: \"M2PlantUmlClass\",
+          declaredBy: \"M2PlantUmlClass\"
+        }),
+        new ImportModel().init({
+          uuid: \"367adc8f-0133-4ae3-ad5a-d0af5b087202\",
+          name: \"M1Layout\",
+          declaredBy: \"M1Layout\"
+        })
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: \"d387c03c-e898-4113-bfd1-4eadd1df2a64\",
+          name: \"nodes\",
+          type: \"ClassModel[]\",
+          visibility: \"private\",
+          initializer: \"[]\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"cd5ff93b-5c04-4032-9030-d9d6c516bded\",
+          name: \"fromModel\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"def1d7df-5163-42bf-9eb4-462197163f60\",
+              name: \"catalog\",
+              type: \"M1Catalog\",
+              defaultValue: \"new M1Catalog().init()\"
+            })
+          ],
+          returnType: \"this\",
+          body: [
+            \"this.nodes = [...catalog.classes()].sort((a, b) => a.name.localeCompare(b.name));\",
+            \"return this;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"432f055e-9742-4b35-add3-01872414ca04\",
+          name: \"focus\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"b7640858-d63a-4804-94bc-b945d69b2123\",
+              name: \"centre\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"this\",
+          body: [
+            \"const keep = new Set(this.nodes.filter((n) => n.isInterface || n.name === 'Interface').map((n) => n.name));\",
+            \"this.visit(centre, keep);\",
+            \"this.nodes = this.nodes.filter((n) => keep.has(n.name));\",
+            \"return this;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"03c16330-3a5c-4608-915d-0c26a9254d8c\",
+          name: \"visit\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"acb3ee9a-ec5c-44b5-8e99-7fd4d7dfdd2e\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"5c7fcbc6-8523-4c5f-aef5-62aa72526c03\",
+              name: \"keep\",
+              type: \"Set<string>\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"void\",
+          body: [
+            \"const n = this.nodes.find((x) => x.name === name);\",
+            \"if (n === undefined || keep.has(n.name)) return;\",
+            \"keep.add(n.name);\",
+            \"if (n.superclass !== '') this.visit(this.bare(n.superclass), keep);\",
+            \"for (const i of n.interfaces) this.visit(this.bare(i), keep);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"480a866c-1f5c-47a8-8032-0b3407453687\",
+          name: \"classes\",
+          returnType: \"ClassModel[]\",
+          body: [
+            \"return this.nodes;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"f9a90b86-8b10-4dcb-bf1c-9da7b3e64032\",
+          name: \"edges\",
+          returnType: \"RelationshipModel[]\",
+          body: [
+            \"const edges = [];\",
+            \"for (const n of this.nodes) {\",
+            \"  for (const r of n.relationships) {\",
+            \"    if (r.kind !== 'generalization' && r.kind !== 'realization') continue;\",
+            \"    if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));\",
+            \"  }\",
+            \"}\",
+            \"return edges;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"7608126f-1d18-4393-98d1-70c3c7cc7b62\",
+          name: \"isPresent\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"a1724a9d-b87b-4d48-baa2-2da3c50109c7\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"return this.nodes.some((n) => n.name === this.bare(name));\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"d02b2822-d4df-4605-aa8f-f7c139d159ec\",
+          name: \"roots\",
+          returnType: \"ClassModel[]\",
+          body: [
+            \"return this.nodes.filter((n) => n.superclass === '');\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"85e88259-0b30-49dd-8ba8-6644faeebc93\",
+          name: \"toSource\",
+          returnType: \"string\",
+          body: [
+            \"return new M2PlantUmlClass().init().graphSource(this.name, this.classes, this.edges);\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"b10fc24a-aa77-4970-b19e-7bddbe37e73c\",
+          name: \"generate\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"af8bf80e-cec6-431b-93a2-63ae4d10ba7f\",
+              name: \"root\",
+              type: \"\",
+              defaultValue: \"'gen'\"
+            })
+          ],
+          returnType: \"Promise<string[]>\",
+          body: [
+            \"const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)\",
+            \"const catalog = new M1Catalog().init();\",
+            \"await M1Layout.load(catalog);\",
+            \"const layout = catalog.layout(root);\",
+            \"const pumlDir = layout.packageFolder('src', 'puml').path;\",
+            \"fs.mkdirSync(pumlDir, { recursive: true });\",
+            \"const puml = `${pumlDir}/${this.name}.puml`;\",
+            \"fs.writeFileSync(puml, this.toSource());\",
+            \"const server = new PlantUmlServer().init();\",
+            \"if (!(await server.isReachable())) {\",
+            \"  console.log(`M1Graph: no PlantUML server at ${server.url} \\u2014 ${this.name}.svg SKIPPED (visible skip)`);\",
+            \"  return [puml];\",
+            \"}\",
+            \"const svgDir = layout.packageFolder('src', 'svg').path;\",
+            \"fs.mkdirSync(svgDir, { recursive: true });\",
+            \"const svg = `${svgDir}/${this.name}.svg`;\",
+            \"fs.writeFileSync(svg, await server.svg(this.toSource()));\",
+            \"return [puml, svg];\"
+          ],
+          visibility: \"public\",
+          isAsync: true
+        }),
+        new MethodModel().init({
+          uuid: \"976a5a9e-d584-48e0-a213-fff85a0a3674\",
+          name: \"interfacesOfWeb4MDA\",
+          returnType: \"M1Graph\",
+          body: [
+            \"return new M1Graph()\",
+            \"  .init({\",
+            \"    name: 'Web4MDA-interfaces',\",
+            \"    level: '',\",
+            \"    language: '',\",
+            \"    namespace: '',\",
+            \"  })\",
+            \"  .fromModel()\",
+            \"  .focus('Web4MDA');\"
+          ],
+          visibility: \"public\",
+          isStatic: true
+        }),
+        new MethodModel().init({
+          uuid: \"b6932427-5d05-4a95-9025-61a2c163fe67\",
+          name: \"start\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"e696562c-6693-4a09-a099-770e0cf791d2\",
+              name: \"argv\",
+              type: \"readonly string[]\",
+              defaultValue: \"globalThis.process?.argv ?? []\"
+            }),
+            new ParameterModel().init({
+              uuid: \"93214895-4577-49d5-9b21-8dc911876883\",
+              name: \"entry\",
+              type: \"string\",
+              defaultValue: \"import.meta.url\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"if (!super.start(argv, entry)) return false;\",
+            \"void new M1Graph()\",
+            \"  .init()\",
+            \"  .fromModel()\",
+            \"  .generate()\",
+            \"  .then((paths) => paths.forEach((p) => console.log(p)))\",
+            \"  .then(() => M1Graph.interfacesOfWeb4MDA().generate())\",
+            \"  .then((paths) => paths.forEach((p) => console.log(p)));\",
+            \"return true;\"
+          ],
+          visibility: \"public\",
+          isStatic: true,
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"d32dd3b9-5231-4219-bb9f-c559adfbcf83\",
+          name: \"defaults\",
+          returnType: \"Init<ClassModel>\",
+          body: [
+            \"return {\",
+            \"  name: 'Web4MDA-graph',\",
+            \"  level: '',\",
+            \"  language: '',\",
+            \"  namespace: '',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"8c111913-3edf-434d-8397-4f530a2f65b1\",
+          name: \"bare\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"59d54352-5e1c-418e-9a0e-f2f5389e3c7f\",
+              name: \"type\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"return type.replace(/<.*>$/, '');\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"ced3f62f-e1ad-45cf-b897-b6680a0f40cd\",
+          name: \"edge\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"396b9bda-ed33-4a4c-95ce-612780fa68a8\",
+              name: \"source\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"4e8223ed-e855-4e42-b404-8ccabd582bcd\",
+              name: \"target\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"3f0b9d26-8f59-4e2d-9b80-8f8625a2acdd\",
+              name: \"kind\",
+              type: \"'generalization' | 'realization'\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"RelationshipModel\",
+          body: [
+            \"return new RelationshipModel().init({\",
+            \"  name: `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`,\",
+            \"  kind,\",
+            \"  source,\",
+            \"  target,\",
+            \"  multiplicity: '1',\",
+            \"  redefines: '',\",
+            \"});\"
+          ],
+          visibility: \"private\"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"60621f73-bd70-4ba3-8b60-920789eeb91c\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M1/M1Layout.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m1LayoutClass() {
+    return new ClassModel().init({
+      uuid: \"f0a299a1-88c6-49ca-ade8-662c277be968\",
+      name: \"M1Layout\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"MOF.M1\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"FileModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"a25303de-6c23-4808-be63-2dddaf7242ef\",
+          name: \"ClassModel\",
+          declaredBy: \"ClassModel\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"70f6fd00-b532-4b16-8dac-eb6f0ec5b84d\",
+          name: \"DefaultFolder\",
+          declaredBy: \"DefaultFolder\"
+        }),
+        new ImportModel().init({
+          uuid: \"e9b6aa40-3f7b-402f-b9b7-08133c9705c4\",
+          name: \"FileModel\",
+          declaredBy: \"FileModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"06d35b84-1103-4536-b1d3-df87c41cda1c\",
+          name: \"Namespace\",
+          declaredBy: \"Namespace\"
+        }),
+        new ImportModel().init({
+          uuid: \"8aad00d4-f7e9-4dfd-9f13-07aedd19c4fc\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        }),
+        new ImportModel().init({
+          uuid: \"ba57a2b3-95e4-4066-abef-a88b4d0ec215\",
+          name: \"Version\",
+          declaredBy: \"Version\"
+        }),
+        new ImportModel().init({
+          uuid: \"baf9f765-ee06-4a82-bdf4-9fea5524a495\",
+          name: \"Web4MDA\",
+          declaredBy: \"Web4MDA\"
+        }),
+        new ImportModel().init({
+          uuid: \"6897f3e3-b9b3-478e-b662-07846343995e\",
+          name: \"M1Catalog\",
+          declaredBy: \"M1Catalog\",
+          isTypeOnly: true
+        })
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: \"99accadd-5bab-4172-afe4-b51db2a3b797\",
+          name: \"components\",
+          type: \"Map<string, new () => UcpComponent>\",
+          visibility: \"private\",
+          initializer: \"new Map()\",
+          isStatic: true
+        }),
+        new AttributeModel().init({
+          uuid: \"e56c8d23-f655-475a-beaf-3136cc708bdf\",
+          name: \"root\",
+          type: \"DefaultFolder | undefined\",
+          visibility: \"private\",
+          initializer: \"undefined\"
+        }),
+        new AttributeModel().init({
+          uuid: \"ca1082df-7de1-45a9-9c60-331a4d634435\",
+          name: \"pkg\",
+          type: \"UcpComponent | undefined\",
+          visibility: \"private\",
+          initializer: \"undefined\"
+        }),
+        new AttributeModel().init({
+          uuid: \"bb137a87-9c27-4c59-b17c-aaa03389ef0f\",
+          name: \"latest\",
+          type: \"Version | undefined\",
+          visibility: \"private\",
+          initializer: \"undefined\"
+        }),
+        new AttributeModel().init({
+          uuid: \"96285a7d-57f5-47fb-992f-c901e7a23bb9\",
+          name: \"models\",
+          type: \"Map<string, ClassModel>\",
+          visibility: \"private\",
+          initializer: \"new Map()\"
+        }),
+        new AttributeModel().init({
+          uuid: \"5c366a02-99e4-4088-b909-a2395395800c\",
+          name: \"owners\",
+          type: \"Map<string, string>\",
+          visibility: \"private\",
+          initializer: \"new Map()\"
+        }),
+        new AttributeModel().init({
+          uuid: \"96ecac6b-21f4-4ca0-abea-9e444bfed7df\",
+          name: \"layers\",
+          type: \"Map<string, string>\",
+          visibility: \"private\",
+          initializer: \"new Map()\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"34040f40-fd55-4cf7-a0fe-d5f3289763e4\",
+          name: \"packageName\",
+          returnType: \"string\",
+          body: [
+            \"return 'Web4MDA';\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"c536ad3b-5d34-41b2-aa69-cf69a9db43e2\",
+          name: \"layOut\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"b62ac611-42eb-4990-86c0-6cd3ec5e5596\",
+              name: \"catalog\",
+              type: \"M1Catalog\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"faa6b888-591e-4b18-973c-9dcef08d2f7f\",
+              name: \"rootDirectory\",
+              type: \"\",
+              defaultValue: \"'gen'\"
+            })
+          ],
+          returnType: \"this\",
+          body: [
+            \"this.root = new DefaultFolder().init({\",
+            \"  name: rootDirectory,\",
+            \"});\",
+            \"const eamd = this.plain(this.root, 'EAMD.ucp');\",
+            \"const components = this.plain(eamd, 'Components');\",
+            \"this.plain(eamd, 'Scenarios');\",
+            \"this.pkg = new Web4MDA().init();\",
+            \"Namespace.declare('com.ceruleanCircle', components).add(this.pkg);\",
+            \"this.latest = Version.latest(this.pkg);\",
+            \"for (const c of catalog.classes()) this.models.set(c.name, c);\",
+            \"for (const c of catalog.classes()) this.layers.set(c.name, this.layerOf(c));\",
+            \"for (const c of catalog.classes()) this.owners.set(c.name, this.ownerOf(c));\",
+            \"const placed = catalog.placedModel(); // the ONE uncatalogued MOF unit (Tron d2cf919) \\u2014 PLACED at its fixed location (design (a))\",
+            \"this.models.set(placed.name, placed);\",
+            \"this.layers.set(placed.name, this.layerOf(placed));\",
+            \"this.owners.set(placed.name, this.ownerOf(placed));\",
+            \"M1Layout.components.set(placed.name, catalog.placedClass);\",
+            \"for (const owner of new Set(this.owners.values())) if (owner !== this.packageName) this.component(owner);\",
+            \"return this;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"479d35a6-7196-43a5-a6ad-28f47a49d1e2\",
+          name: \"load\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"a0e2398d-22da-4031-94b3-f038ac5b1d28\",
+              name: \"catalog\",
+              type: \"M1Catalog\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"Promise<void>\",
+          body: [
+            \"const probe = new M1Layout().init();\",
+            \"for (const c of catalog.classes()) probe.models.set(c.name, c);\",
+            \"for (const c of catalog.classes()) {\",
+            \"  if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;\",
+            \"  const specifier = `../../${c.sourceUnit}.js`; // computed: resolved by the runtime (tsx / vitest), never rewritten at build time\",
+            \"  const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature\",
+            \"  const ctor = module[c.name];\",
+            \"  if (ctor === undefined) throw new Error(`M1Layout.load: src/${c.sourceUnit}.ts does not export a class '${c.name}'`);\",
+            \"  M1Layout.components.set(c.name, ctor);\",
+            \"}\"
+          ],
+          visibility: \"public\",
+          isStatic: true,
+          isAsync: true
+        }),
+        new MethodModel().init({
+          uuid: \"0959e6e1-228b-4ac6-ade4-75a2f8a2fa73\",
+          name: \"layerOf\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"13915904-20a0-4af5-9d68-f44c39d1bfae\",
+              name: \"c\",
+              type: \"ClassModel\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';\",
+            \"if (this.realises(c.name, 'View')) return 'layer5';\",
+            \"return 'layer2';\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"44bdae21-d4cd-43f7-b5e3-cd645e6ccdfe\",
+          name: \"ownerOf\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"c832dc58-e784-4125-9a93-f3547d861e85\",
+              name: \"c\",
+              type: \"ClassModel\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"if (c.name === this.packageName) return this.packageName;\",
+            \"if (this.isComponent(c.name)) return c.name;\",
+            \"const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.boundModel(k.name) === c.name).map((k) => k.name);\",
+            \"if (binders.length === 1 && binders[0] !== undefined) return binders[0];\",
+            \"const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);\",
+            \"if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];\",
+            \"return this.packageName;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"d6212a9a-570f-4638-b2b2-81d3fc9fd8a3\",
+          name: \"classFolder\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"376fb2d4-88b3-4a4c-a9cc-7a0adfef018c\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"c9b1f7cf-97e0-466e-88b7-3f8581681989\",
+              name: \"directory\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"const owner = this.owners.get(name);\",
+            \"const layer = this.layers.get(name);\",
+            \"if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class \\u2014 no layout folder is guessed for it`);\",
+            \"return this.unitFolder(this.versionOf(owner), directory, layer);\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"400615d4-0f79-4a94-812d-0a76b54a921b\",
+          name: \"packageUnitFolder\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"8442a63b-176a-4ad5-97eb-f69b2a5c9e8e\",
+              name: \"model\",
+              type: \"ClassModel\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"708ef0cf-f142-461b-869c-2dc338f4a10e\",
+              name: \"directory\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"return this.unitFolder(this.version, directory, this.layerOf(model));\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"3ba8275f-ea3f-4ea6-a9ee-6ede2ffa2a29\",
+          name: \"packageFolder\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"fa43e35e-64cd-4508-882c-11785315f75b\",
+              name: \"segments\",
+              type: \"string[]\",
+              defaultValue: \"\",
+              isRest: true
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"return this.descend(this.version, segments);\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"51e2b225-2987-4d73-aee9-5c349ef1d896\",
+          name: \"descend\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"62b01de2-18e9-457c-b3bb-a997070a9bd4\",
+              name: \"folder\",
+              type: \"UcpComponent\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"fde39e3e-6257-4138-9883-9ceea2b2ff56\",
+              name: \"segments\",
+              type: \"string[]\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"const [first, ...rest] = segments;\",
+            \"return first === undefined ? folder : this.descend(this.plain(folder, first), rest);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"0dd9bf19-b348-4ace-aa2a-87c8fc8f0f94\",
+          name: \"folders\",
+          returnType: \"UcpComponent[]\",
+          body: [
+            \"return this.root === undefined ? [] : this.collect(this.root, []);\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"64d75bfd-bcab-4a3b-b6dc-ef171411ad2e\",
+          name: \"collect\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"7d0aa8f0-cf83-4161-9775-36f4083e47fd\",
+              name: \"f\",
+              type: \"UcpComponent\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"b21672e5-0b4b-4bdb-add7-38b75296c3e4\",
+              name: \"all\",
+              type: \"UcpComponent[]\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent[]\",
+          body: [
+            \"all.push(f);\",
+            \"for (const child of f.children) if (child instanceof UcpComponent) this.collect(child, all);\",
+            \"return all;\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"a945fa22-1078-4724-bad5-97615b9950cc\",
+          name: \"specifier\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"483c9345-ce7f-4fbe-9721-638199ffbd60\",
+              name: \"from\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"8ed60c0a-867f-4449-b53d-9813b9a46df7\",
+              name: \"to\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"2e4e9018-66c1-4219-8d90-db8fd64a34e7\",
+              name: \"directory\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"9b64df05-c26d-471c-aee1-9f5fa19306a7\",
+              name: \"file\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"const a = this.classFolder(from, directory).breadcrumb;\",
+            \"const b = this.classFolder(to, directory).breadcrumb;\",
+            \"let common = 0;\",
+            \"while (common < a.length && common < b.length && a[common] === b[common]) common += 1;\",
+            \"const up = a.length - common;\",
+            \"const down = b.slice(common).map((f) => `${f.name}/`).join('');\",
+            \"return `${up === 0 ? './' : '../'.repeat(up)}${down}${file}`;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"33e7fbe2-97f9-4f0c-89fe-83feea963034\",
+          name: \"version\",
+          returnType: \"Version\",
+          body: [
+            \"if (this.latest === undefined) throw new Error('M1Layout: not laid out \\u2014 call layOut(catalog) first');\",
+            \"return this.latest;\"
+          ],
+          visibility: \"private\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"c0e88ac5-5c74-49a9-986d-5febce8b13fb\",
+          name: \"versionOf\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"f4b98923-a677-447f-aec8-90b10e0a817a\",
+              name: \"owner\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"if (owner === this.packageName) return this.version;\",
+            \"const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);\",
+            \"if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder \\u2014 layOut() did not place it`);\",
+            \"return Version.latest(component);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"daa09d30-ff55-4b3e-a0ee-9e21bc3505b6\",
+          name: \"component\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"ce7c2a95-a798-4bc0-b170-320eaf201aa2\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"void\",
+          body: [
+            \"const ctor = M1Layout.components.get(name);\",
+            \"if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded \\u2014 await M1Layout.load(catalog) before layOut()`);\",
+            \"const folder = new ctor().init({\",
+            \"  name: name,\",
+            \"});\",
+            \"this.parentOf(name).add(folder);\",
+            \"Version.latest(folder);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"98800688-4059-40be-8c94-8604f9e274f1\",
+          name: \"unitFolder\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"0ddd4192-98b7-4b62-a092-e79a032c2097\",
+              name: \"version\",
+              type: \"UcpComponent\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"69790d72-64d7-4100-87c3-db72382fc670\",
+              name: \"directory\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"5c06bf97-e9cb-452a-a7bb-49565f6ce0cb\",
+              name: \"layer\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"return this.plain(this.plain(this.plain(this.plain(version, 'src'), directory), 'EAM'), layer);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"d1f540e6-3253-474b-a81e-d860fb6240e5\",
+          name: \"plain\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"40994e9f-1622-4393-8430-f02481018422\",
+              name: \"parent\",
+              type: \"UcpComponent\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"b861366c-5dbd-4d47-a8e8-36248fbae225\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"const existing = parent.children.find((f) => f instanceof UcpComponent && f.name === name);\",
+            \"if (existing instanceof UcpComponent) return existing;\",
+            \"const created = new DefaultFolder().init({\",
+            \"  name: name,\",
+            \"});\",
+            \"parent.add(created);\",
+            \"return created;\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"08edf08b-2ac7-4dbc-b69d-0dda6a52c256\",
+          name: \"isComponent\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"58f15566-52da-4b56-b578-ce7706953438\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent');\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"3fd45d0f-a5ab-47f8-bdd0-731bb6ed20f3\",
+          name: \"parentOf\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"0013c1d7-f809-4b34-a796-28e88417f0e9\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpComponent\",
+          body: [
+            \"const namespace = this.models.get(name)?.namespace ?? '';\",
+            \"return namespace === '' ? this.version : Namespace.declare(namespace, this.version);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"e32af9c2-4da0-4ad5-9858-976790048351\",
+          name: \"boundModel\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"4256d710-6960-402d-85ba-41b7cedc104e\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {\",
+            \"  const bound = c.typeArguments['UcpComponent']?.[0];\",
+            \"  if (bound !== undefined) return bound;\",
+            \"}\",
+            \"return '';\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"e0b79c6c-e658-4c23-8108-3bef8b8c0230\",
+          name: \"descends\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"bce8fef8-f9eb-48f7-a94d-2e929c83ac40\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"a790420e-ecd2-4f96-af24-4e672712d066\",
+              name: \"ancestor\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"const seen = new Set(['']); // typed by its element; '' is never a superclass (the loop stops on it)\",
+            \"for (let s = this.bare(this.models.get(name)?.superclass ?? ''); s !== '' && !seen.has(s); s = this.bare(this.models.get(s)?.superclass ?? '')) {\",
+            \"  if (s === ancestor) return true;\",
+            \"  seen.add(s);\",
+            \"}\",
+            \"return false;\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"8678fd4a-c926-4fc2-b374-afc722f3d4c1\",
+          name: \"realises\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"4ba9b0db-6933-4513-820f-6207d4fd4921\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"6f9309cb-4748-4c16-82ff-777e1d150790\",
+              name: \"iface\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {\",
+            \"  if (c.interfaces.map((i) => this.bare(i)).includes(iface)) return true;\",
+            \"}\",
+            \"return false;\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"07f6a2a9-b91e-41ad-81bd-a6bd86e9bda4\",
+          name: \"bare\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"a8f9761e-29dc-4244-aacf-4e0e2af5152c\",
+              name: \"type\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"return type.replace(/<.*$/, '');\"
+          ],
+          visibility: \"private\"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"f8054116-b0dc-44ff-9314-a93b86d5bff1\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M1/M1Sample.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m1SampleClass() {
+    return new ClassModel().init({
+      uuid: \"2fa628e3-33bd-4eec-b449-4e8400cc80b9\",
+      name: \"M1Sample\",
+      level: \"M1\",
+      language: \"\",
+      namespace: \"MOF.M1\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"ClassModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"93bcf2cb-a5c3-4ec9-ad8d-a417c4cdc2f2\",
+          name: \"ClassModel\",
+          declaredBy: \"ClassModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"fbdf1615-198c-403f-b282-c6ea46247c2f\",
+          name: \"File\",
+          declaredBy: \"File\",
+          isInterface: true
+        }),
+        new ImportModel().init({
+          uuid: \"c45de2e3-ddf4-4801-824b-30300dfc7d6e\",
+          name: \"Folder\",
+          declaredBy: \"Folder\",
+          isInterface: true
+        }),
+        new ImportModel().init({
+          uuid: \"43b3146f-0d45-4c5d-9a9a-b37266b2bc41\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"46ad8162-e484-455b-8a17-8f53be9781a8\",
+          name: \"PlantUmlServer\",
+          declaredBy: \"PlantUmlServer\"
+        }),
+        new ImportModel().init({
+          uuid: \"e2baba75-5654-4987-b77e-ac2cd07b7d32\",
+          name: \"RelationshipModel\",
+          declaredBy: \"RelationshipModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"2b71ec98-c056-4f1e-b4c2-9427028b7670\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        }),
+        new ImportModel().init({
+          uuid: \"bb0a540d-0aec-41db-85d1-d6ea10cf8401\",
+          name: \"UcpUnit\",
+          declaredBy: \"UcpUnit\"
+        }),
+        new ImportModel().init({
+          uuid: \"c1693b1c-334a-4c38-bc8c-14e6ff987c51\",
+          name: \"Web4MDA\",
+          declaredBy: \"Web4MDA\"
+        }),
+        new ImportModel().init({
+          uuid: \"79107714-2182-4f8d-99cb-9542648fb63f\",
+          name: \"M1Catalog\",
+          declaredBy: \"M1Catalog\"
+        }),
+        new ImportModel().init({
+          uuid: \"06afaf78-1f74-4631-9b66-e10e9915d629\",
+          name: \"M2PlantUmlClass\",
+          declaredBy: \"M2PlantUmlClass\"
+        }),
+        new ImportModel().init({
+          uuid: \"9e8808e2-9d72-4cb6-b846-1019f4743980\",
+          name: \"M1Layout\",
+          declaredBy: \"M1Layout\"
+        })
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: \"7b9ad9cc-0227-4507-9f37-4bfe40711c05\",
+          name: \"root\",
+          type: \"UcpComponent | undefined\",
+          visibility: \"private\",
+          initializer: \"undefined\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"c25210e8-7448-4467-b3d4-d4794408e6cc\",
+          name: \"fromModel\",
+          returnType: \"this\",
+          body: [
+            \"this.root = new Web4MDA().init().sample();\",
+            \"return this;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"605dc2cb-e3a0-43ce-85f2-a4b7c5570250\",
+          name: \"units\",
+          returnType: \"UcpUnit[]\",
+          body: [
+            \"return this.root === undefined ? [] : this.collect(this.root, []);\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"6f83c730-e2e2-4b54-b0aa-8c9df0cf22a7\",
+          name: \"collect\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"363e1b62-49cc-4faf-a192-794857a8ce85\",
+              name: \"u\",
+              type: \"UcpUnit\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"81585713-f2f8-43b3-b9c9-2a97167cd841\",
+              name: \"out\",
+              type: \"UcpUnit[]\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpUnit[]\",
+          body: [
+            \"out.push(u);\",
+            \"for (const end of this.containments(u)) for (const child of this.held(u, end.name)) this.collect(child, out);\",
+            \"return out;\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"a7a85391-8b6f-4749-8eeb-9a3b8cd6df78\",
+          name: \"links\",
+          returnType: \"RelationshipModel[]\",
+          body: [
+            \"const out = [];\",
+            \"for (const u of this.units) {\",
+            \"  for (const end of this.containments(u)) {\",
+            \"    for (const child of this.held(u, end.name)) {\",
+            \"      out.push(\",
+            \"        new RelationshipModel().init({\",
+            \"          name: end.name,\",
+            \"          kind: 'contains',\",
+            \"          source: u.uuid,\",
+            \"          target: child.uuid,\",
+            \"          multiplicity: end.multiplicity,\",
+            \"          redefines: '',\",
+            \"        }),\",
+            \"      );\",
+            \"    }\",
+            \"  }\",
+            \"}\",
+            \"return out;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"0d98d1a8-1a35-49aa-bf7e-25e740ae4283\",
+          name: \"toSource\",
+          returnType: \"string\",
+          body: [
+            \"return new M2PlantUmlClass().init().objectSource(this.name, this.units, this.links);\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"90d4166d-a57c-4ac4-8fca-14bdcb153efd\",
+          name: \"markdownOf\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"ce081b50-4770-4145-93bc-e383577d66bc\",
+              name: \"file\",
+              type: \"UcpComponent\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"string\",
+          body: [
+            \"const name = file.path.split('/').pop() ?? file.path;\",
+            \"return `# ${name}\\\\n\\\\nA sample file created by Web4MDA at M0.\\\\n\\\\n- uuid: ${file.uuid}\\\\n- path: ${file.path}\\\\n- class: ${file.constructor.name}\\\\n`;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"d6346f4a-8b08-48c7-86b3-61a3cf5937c4\",
+          name: \"generate\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"0499fdc2-7fb7-46f6-b2e0-e4c43240c7bc\",
+              name: \"root\",
+              type: \"\",
+              defaultValue: \"'gen'\"
+            })
+          ],
+          returnType: \"Promise<string[]>\",
+          body: [
+            \"const fs = await import('node:fs'); // dynamic: MOF stays browser-pure (spec/mof-self.md increment 2)\",
+            \"const catalog = new M1Catalog().init();\",
+            \"await M1Layout.load(catalog);\",
+            \"const layout = catalog.layout(root);\",
+            \"const written = [];\",
+            \"const pumlDir = layout.packageFolder('src', 'puml').path;\",
+            \"fs.mkdirSync(pumlDir, { recursive: true });\",
+            \"const puml = `${pumlDir}/${this.name}.puml`;\",
+            \"fs.writeFileSync(puml, this.toSource());\",
+            \"written.push(puml);\",
+            \"// the M0 sample is INSTANCES, not class units: it lives under the Package's own `latest/test` (AC5 \\u2014 derived)\",
+            \"const base = layout.packageFolder('test').path;\",
+            \"for (const u of this.units) {\",
+            \"  if (!(u instanceof UcpComponent)) continue;\",
+            \"  if (this.declaresFile(u)) {\",
+            \"    fs.writeFileSync(`${base}/${u.path}`, this.markdownOf(u));\",
+            \"    written.push(`${base}/${u.path}`);\",
+            \"  } else if (this.declaresFolder(u)) fs.mkdirSync(`${base}/${u.path}`, { recursive: true });\",
+            \"}\",
+            \"const server = new PlantUmlServer().init();\",
+            \"if (!(await server.isReachable())) {\",
+            \"  console.log(`M1Sample: no PlantUML server at ${server.url} \\u2014 ${this.name}.svg SKIPPED (visible skip)`);\",
+            \"  return written;\",
+            \"}\",
+            \"const svgDir = layout.packageFolder('src', 'svg').path;\",
+            \"fs.mkdirSync(svgDir, { recursive: true });\",
+            \"const svg = `${svgDir}/${this.name}.svg`;\",
+            \"fs.writeFileSync(svg, await server.svg(this.toSource()));\",
+            \"written.push(svg);\",
+            \"return written;\"
+          ],
+          visibility: \"public\",
+          isAsync: true
+        }),
+        new MethodModel().init({
+          uuid: \"5c98aae6-a600-496a-856c-14fbebe593fe\",
+          name: \"start\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"3ab4149a-83a6-4a31-8950-9cc4a5b5c07e\",
+              name: \"argv\",
+              type: \"readonly string[]\",
+              defaultValue: \"globalThis.process?.argv ?? []\"
+            }),
+            new ParameterModel().init({
+              uuid: \"f1139bda-6749-49f1-995b-865166862fad\",
+              name: \"entry\",
+              type: \"string\",
+              defaultValue: \"import.meta.url\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"if (!super.start(argv, entry)) return false;\",
+            \"void new M1Sample()\",
+            \"  .init()\",
+            \"  .fromModel()\",
+            \"  .generate()\",
+            \"  .then((paths) => paths.forEach((p) => console.log(p)));\",
+            \"return true;\"
+          ],
+          visibility: \"public\",
+          isStatic: true,
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"20e65dc9-b0a3-4222-a07b-8bdfd5cbe558\",
+          name: \"defaults\",
+          returnType: \"Init<ClassModel>\",
+          body: [
+            \"return {\",
+            \"  name: 'Web4MDA-sample',\",
+            \"  level: '',\",
+            \"  language: '',\",
+            \"  namespace: '',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"ad44786d-e955-4960-b534-d4b8e23017d6\",
+          name: \"implemented\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"a86ab7b8-c22b-4249-a5a0-2aade714de94\",
+              name: \"u\",
+              type: \"UcpUnit\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"unknown[]\",
+          body: [
+            \"const declared = Reflect.get(u.constructor, 'implements');\",
+            \"return Array.isArray(declared) ? declared : [];\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"afff4cef-7f83-40e9-8893-fcd4eac29583\",
+          name: \"declaresFile\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"9a9a91bc-e768-4220-9d87-1bf77c704a59\",
+              name: \"u\",
+              type: \"UcpUnit\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"return this.implemented(u).includes(File);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"bbb7e333-a6fa-46bc-8595-4d24e0334cbf\",
+          name: \"declaresFolder\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"21013f67-bdad-4e63-b31b-e96aa6c94975\",
+              name: \"u\",
+              type: \"UcpUnit\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"boolean\",
+          body: [
+            \"return this.implemented(u).includes(Folder);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"8157459e-f7ad-4dfc-a45e-fdd2f9dbf932\",
+          name: \"containments\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"abeb964f-ffbb-440c-bcc2-631921da582e\",
+              name: \"u\",
+              type: \"UcpUnit\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"RelationshipModel[]\",
+          body: [
+            \"const models = new M1Catalog().init().classes();\",
+            \"return this.ends(models, u.constructor.name, []);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"cf640a96-30da-4d4d-8a77-fd5e867b12bd\",
+          name: \"ends\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"372b0dc8-7dfc-4739-9693-f5918c66a988\",
+              name: \"models\",
+              type: \"ClassModel[]\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"37e33d9b-6e92-451a-a78e-72c3612afde6\",
+              name: \"name\",
+              type: \"string\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"fe14d6bf-6ddb-4f36-aa27-b2562d333ced\",
+              name: \"found\",
+              type: \"RelationshipModel[]\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"RelationshipModel[]\",
+          body: [
+            \"const c = models.find((m) => m.name === name);\",
+            \"if (name === '' || c === undefined) return found;\",
+            \"found.push(...c.relationships.filter((r) => r.kind === 'contains' && !found.some((e) => e.name === r.name)));\",
+            \"return this.ends(models, c.superclass.replace(/<.*>$/, ''), found);\"
+          ],
+          visibility: \"private\"
+        }),
+        new MethodModel().init({
+          uuid: \"7b29e40f-0937-4852-aebe-41a303e3dd5c\",
+          name: \"held\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"01989828-f4db-459a-9292-fc04d4e38dfa\",
+              name: \"u\",
+              type: \"UcpUnit\",
+              defaultValue: \"\"
+            }),
+            new ParameterModel().init({
+              uuid: \"dd34864b-6bb0-454d-8698-9700403adc7e\",
+              name: \"end\",
+              type: \"string\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"UcpUnit[]\",
+          body: [
+            \"const value = Reflect.get(u, end);\",
+            \"return Array.isArray(value) ? value.filter((v) => v instanceof UcpUnit) : [];\"
+          ],
+          visibility: \"private\"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"0632abfe-bb98-4ff9-829b-16a927e15bcc\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M2/M2AbstractAttribute.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m2AbstractAttributeClass() {
+    return new ClassModel().init({
+      uuid: \"8807eb28-8713-45c8-b21a-744bc083bc69\",
+      name: \"M2AbstractAttribute\",
+      level: \"M2\",
+      language: \"\",
+      namespace: \"MOF.M2\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"AttributeModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"2bbbba85-8413-48a7-b939-d7ef48569d59\",
+          name: \"Model\",
+          declaredBy: \"Model\"
+        }),
+        new ImportModel().init({
+          uuid: \"686e38cb-8eef-4bf0-8e15-81b829d78199\",
+          name: \"AttributeModel\",
+          declaredBy: \"AttributeModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"61cbc939-d784-43cc-8e1f-0c11976d9611\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        }),
+        new ImportModel().init({
+          uuid: \"b1aac9db-6622-4808-8d46-2545feb67381\",
+          name: \"M3Attribute\",
+          declaredBy: \"M3Attribute\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"8109ee0f-c589-4228-b568-6cd3a9ae86dd\",
+          name: \"attribute\",
+          returnType: \"AttributeModel\",
+          body: [
+            \"return this.model instanceof AttributeModel ? this.model : new AttributeModel();\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"d54f1384-0c17-40d3-bc09-34045c7a8baa\",
+          name: \"toSource\",
+          returnType: \"string\",
+          body: [
+            \"const a = this.attribute;\",
+            \"return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;\"
+          ],
+          visibility: \"public\"
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"81bafef4-589b-4aa2-9721-7e984857eb8d\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M2/M2AbstractClass.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m2AbstractClassClass() {
+    return new ClassModel().init({
+      uuid: \"31212803-a851-4945-9fb1-128b87e6d95c\",
+      name: \"M2AbstractClass\",
+      level: \"M2\",
+      language: \"\",
+      namespace: \"MOF.M2\",
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: \"cc08a789-94c3-4bc2-81e3-57db9fe6197a\",
+          name: \"ClassModel\",
+          declaredBy: \"ClassModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"5bc57915-034a-4113-8a88-e499ef46d10c\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"57fe17d0-ebee-4d51-af34-a6e2d7bfc1b3\",
+          name: \"M1Catalog\",
+          declaredBy: \"M1Catalog\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"82dd9b60-0693-4636-9006-f199b73671c6\",
+          name: \"M1Class\",
+          declaredBy: \"M1Class\"
+        }),
+        new ImportModel().init({
+          uuid: \"47e5be64-1a93-4ffb-82b8-fab0d6ff11e0\",
+          name: \"M2TypescriptClass\",
+          declaredBy: \"M2TypescriptClass\"
+        }),
+        new ImportModel().init({
+          uuid: \"59b8650e-f386-44d4-a760-95d1d0c644d6\",
+          name: \"M3Class\",
+          declaredBy: \"M3Class\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"70661867-1bb5-4480-98fa-088b6eb13c86\",
+          name: \"create\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"a72e1b98-981f-434b-9d5b-95e34153bc72\",
+              name: \"classModel\",
+              type: \"ClassModel\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"M1Class\",
+          body: [
+            \"const m1 = new ClassModel().init({\",
+            \"  ...classModel.toJSON(),\",
+            \"  isAbstract: true,\",
+            \"});\",
+            \"return super.create(m1);\"
+          ],
+          visibility: \"public\",
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"feb0f589-31c7-4005-9351-33cd7a486908\",
+          name: \"createExisting\",
+          parameters: [
+            new ParameterModel().init({
+              uuid: \"38595c3c-5541-46dd-b3d4-a8aaff491b3a\",
+              name: \"catalog\",
+              type: \"M1Catalog\",
+              defaultValue: \"\"
+            })
+          ],
+          returnType: \"M1Class[]\",
+          body: [
+            \"return catalog.abstractClasses().map((c) => this.create(c));\"
+          ],
+          visibility: \"public\",
+          isOverride: true
+        }),
+        new MethodModel().init({
+          uuid: \"dfc344d9-5b95-4932-9d60-46eb84350b73\",
+          name: \"defaults\",
+          returnType: \"Init<ClassModel>\",
+          body: [
+            \"return {\",
+            \"  ...super.defaults(),\",
+            \"  name: 'M2AbstractClass',\",
+            \"  isAbstract: true,\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"768de4d3-1e5f-4ad7-952e-2614b6ddccaf\",
+          name: \"extends M2TypescriptClass\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M2TypescriptClass\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M2/M2AbstractCollection.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m2AbstractCollectionClass() {
+    return new ClassModel().init({
+      uuid: \"96a914d8-a9d0-4708-87fd-1d11565a56aa\",
+      name: \"M2AbstractCollection\",
+      level: \"M2\",
+      language: \"\",
+      namespace: \"MOF.M2\",
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: \"5e3c2626-6db0-4281-b471-6a1f98487a12\",
+          name: \"Model\",
+          declaredBy: \"Model\"
+        }),
+        new ImportModel().init({
+          uuid: \"8562b523-b8f6-4733-bef5-e9a893089b18\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"af82b088-f22c-481d-83ea-2183757eca3b\",
+          name: \"RelationshipModel\",
+          declaredBy: \"RelationshipModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"14c8e1b5-5a6b-4e66-9a29-be413aa11877\",
+          name: \"M2AbstractRelationship\",
+          declaredBy: \"M2AbstractRelationship\"
+        }),
+        new ImportModel().init({
+          uuid: \"cb922714-d0f2-429d-8f9c-540bc1b64ac2\",
+          name: \"M3Relationship\",
+          declaredBy: \"M3Relationship\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"83c3c0f0-0036-4ed1-a3f2-4fdba39fb8a9\",
+          name: \"multiplicity\",
+          returnType: \"RelationshipModel['multiplicity']\",
+          body: [
+            \"return this.relationship.multiplicity === '' ? '0..n' : this.relationship.multiplicity;\"
+          ],
+          visibility: \"public\",
+          isOverride: true,
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"999aabd1-2a92-4498-a532-8d107add646f\",
+          name: \"defaults\",
+          returnType: \"Init<RelationshipModel>\",
+          body: [
+            \"return {\",
+            \"  ...super.defaults(),\",
+            \"  multiplicity: '0..n',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"c3d94340-fa72-43b0-8f53-842a17c561f6\",
+          name: \"extends M2AbstractRelationship\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M2AbstractRelationship\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M2/M2AbstractRelationship.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m2AbstractRelationshipClass() {
+    return new ClassModel().init({
+      uuid: \"0ed7ceed-d245-4e23-afd7-6f3105268c35\",
+      name: \"M2AbstractRelationship\",
+      level: \"M2\",
+      language: \"\",
+      namespace: \"MOF.M2\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"RelationshipModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"f7df238c-3728-4340-9ad9-a6e18cab7f33\",
+          name: \"Model\",
+          declaredBy: \"Model\"
+        }),
+        new ImportModel().init({
+          uuid: \"bf9d15d7-856d-48c4-ab3a-45446409cb1a\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"3bebc7ec-09b0-4317-a99d-6818054b6b4f\",
+          name: \"RelationshipModel\",
+          declaredBy: \"RelationshipModel\"
+        }),
+        new ImportModel().init({
+          uuid: \"a40db6c8-8f5b-43a5-b336-6e094058840e\",
+          name: \"UcpComponent\",
+          declaredBy: \"UcpComponent\"
+        }),
+        new ImportModel().init({
+          uuid: \"045dc6e8-5816-413e-b83c-65a7fb4f789d\",
+          name: \"M3Relationship\",
+          declaredBy: \"M3Relationship\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"8bba674d-4bdf-4894-ac91-6c531e3e9211\",
+          name: \"relationship\",
+          returnType: \"RelationshipModel\",
+          body: [
+            \"return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"40360e1a-3381-457d-8ec2-a7ca266a4c0c\",
+          name: \"kind\",
+          returnType: \"RelationshipModel['kind']\",
+          body: [
+            \"return this.relationship.kind;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"a91da931-13a7-40e0-9d75-50841e52aa0e\",
+          name: \"source\",
+          returnType: \"string\",
+          body: [
+            \"return this.relationship.source;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"ff200136-6251-4ac3-bd82-72a45000cb36\",
+          name: \"target\",
+          returnType: \"string\",
+          body: [
+            \"return this.relationship.target;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"9fca83b2-aa2f-4836-878e-7635fafa1837\",
+          name: \"redefines\",
+          returnType: \"string\",
+          body: [
+            \"return this.relationship.redefines;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"dcb32e5b-35a5-40f0-adab-c7c13e225a0a\",
+          name: \"multiplicity\",
+          returnType: \"RelationshipModel['multiplicity']\",
+          body: [
+            \"return this.relationship.multiplicity === '' ? '0..1' : this.relationship.multiplicity;\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"4d1b663c-8044-4155-9c21-75d17489ed38\",
+          name: \"isMany\",
+          returnType: \"boolean\",
+          body: [
+            \"return this.multiplicity.endsWith('n');\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"9ae51c97-5921-4370-9b2e-d06c2bacca24\",
+          name: \"isOptional\",
+          returnType: \"boolean\",
+          body: [
+            \"return this.multiplicity.startsWith('0');\"
+          ],
+          visibility: \"public\",
+          isGetter: true
+        }),
+        new MethodModel().init({
+          uuid: \"35691067-25a1-453a-a7fa-d80df2b5180b\",
+          name: \"toSource\",
+          returnType: \"string\",
+          body: [
+            \"return `${this.name}: ${this.target} ${this.multiplicity}`;\"
+          ],
+          visibility: \"public\"
+        }),
+        new MethodModel().init({
+          uuid: \"68efc28f-654d-468d-aa5c-c1f514c6fc9e\",
+          name: \"defaults\",
+          returnType: \"Init<RelationshipModel>\",
+          body: [
+            \"return {\",
+            \"  name: '',\",
+            \"  kind: '',\",
+            \"  source: '',\",
+            \"  target: '',\",
+            \"  multiplicity: '0..1',\",
+            \"  redefines: '',\",
+            \"};\"
+          ],
+          visibility: \"protected\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"428e9f0a-973b-46f9-acb1-7f237dc23bf7\",
+          name: \"extends UcpComponent\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"UcpComponent\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M2/M2ES2020Attribute.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m2ES2020AttributeClass() {
+    return new ClassModel().init({
+      uuid: \"20c8453f-1095-4831-ae0b-7e20922c0608\",
+      name: \"M2ES2020Attribute\",
+      level: \"M2\",
+      language: \"\",
+      namespace: \"MOF.M2\",
+      isEntry: true,
+      imports: [
+        new ImportModel().init({
+          uuid: \"c7dc5e5d-9f41-489d-b63d-a7a9d9353b15\",
+          name: \"Model\",
+          declaredBy: \"Model\"
+        }),
+        new ImportModel().init({
+          uuid: \"019f31ae-f488-4bd3-9718-66f1ebaaa175\",
+          name: \"M3Attribute\",
+          declaredBy: \"M3Attribute\"
+        }),
+        new ImportModel().init({
+          uuid: \"1ac441f3-abf6-431e-8031-bbba6f5b4444\",
+          name: \"M2AbstractAttribute\",
+          declaredBy: \"M2AbstractAttribute\"
+        })
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: \"f843979a-0e62-4c66-8b52-31fb44be57fe\",
+          name: \"toSource\",
+          returnType: \"string\",
+          body: [
+            \"const a = this.attribute;\",
+            \"return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;\"
+          ],
+          visibility: \"public\",
+          isOverride: true
+        })
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: \"8ebd0cb6-f431-4a65-be34-196bb5c2d6fa\",
+          name: \"extends M2AbstractAttribute\",
+          kind: \"generalization\",
+          source: \"\",
+          target: \"M2AbstractAttribute\",
+          multiplicity: \"1\",
+          redefines: \"\"
+        })
+      ]
+    });
+  }
+  /** `src/MOF/M2/M2ES2020Class.ts` — imported ONCE from src by the spec-11 inc-3 migration; the catalog is the source now. */
+  m2ES2020ClassClass() {
+    return new ClassModel().init({
+      uuid: \"e5e24baf-be22-4851-a576-7a2228137008\",
+      name: \"M2ES2020Class\",
+      level: \"M2\",
+      language: \"\",
+      namespace: \"MOF.M2\",
+      isEntry: true,
+      typeArguments: { UcpComponent: [\"ClassModel\"] },
+      imports: [
+        new ImportModel().init({
+          uuid: \"f02233f8-3a78-42b3-8184-f3de0987eaf0\",
+          name: \"Model\",
+          declaredBy: \"Model\"
+        }),
+        new ImportModel().init({
+          uuid: \"088e7260-5c70-49fc-aa8d-0f637f115bc3\",
+          name: \"Init\",
+          declaredBy: \"Model\",
+          isTypeOnly: true
+        }),
+        new ImportModel().init({
+          uuid: \"44ecc57e-7931-46f1-bd45-16a497bfe2fa\",
+          name: \"...
+
+ ❯ test/MOF/M1/M1Catalog.test.ts:249:16
+    247|     const js = readFileSync(`${where('M1Catalog', 'js')}/M1Catalog.js`…
+    248|     expect(() => transformSync(js, { loader: 'js', format: 'esm' })).n…
+    249|     expect(js).toMatch(/^export class M1Catalog extends UcpComponent \…
+       |                ^
+    250|     const drift = ts.replace('placedModel(): ClassModel {', 'placedMod…
+    251|     expect(drift).not.toBe(ts);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 27 passed (29)
+   Start at  17:24:39
+   Duration  3.43s (tests 64%, transform 26%, setup 7%, import 2%)
+

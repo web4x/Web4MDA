@@ -1,0 +1,88 @@
+(node:514236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:514248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:514328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:514327) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Type.test.ts (9 tests | 2 failed) 4310ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 1051ms
+     × NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof) 833ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site
+AssertionError: each of the 19 seeds is a site, named by its METHOD: expected [] to deeply equal [ 'bootalias', 'bootapply', …(17) ]
+
+- Expected
++ Received
+
+- [
+-   "bootalias",
+-   "bootapply",
+-   "bootbind",
+-   "bootcall",
+-   "bootcallCall",
+-   "bootcallback",
+-   "bootcomma",
+-   "bootconstKey",
+-   "bootdestructure",
+-   "bootelement",
+-   "bootforEach",
+-   "bootholder",
+-   "bootnamespaceImport",
+-   "bootoptional",
+-   "bootparen",
+-   "bootreflectApply",
+-   "bootregexBefore",
+-   "bootrenamedImport",
+-   "boottemplateKey",
+- ]
++ []
+
+ ❯ test/Type.test.ts:410:77
+    408|       const sites = rule.callSites([...new Sources().init('Components'…
+    409|       const seeded = sites.filter((site) => site.file.startsWith(scrat…
+    410|       expect(seeded, 'each of the 19 seeds is a site, named by its MET…
+       |                                                                             ^
+    411|       expect(sites.filter((site) => site.file === new Source().init().…
+    412|       expect(sites.some((site) => site.file === control), 'the control…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof)
+AssertionError: expected [ { …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "file": "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts",
++     "method": "load",
++     "name": "import",
++   },
++ ]
+
+ ❯ test/Type.test.ts:421:58
+    419|     const files = new Sources().init('Components').files;
+    420|     expect(files.length).toBeGreaterThan(40);
+    421|     expect(new NoDynamicCode().init().violations(files)).toEqual([]);
+       |                                                          ^
+    422|   }, 120000);
+    423|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  16:58:39
+   Duration  5.58s (tests 70%, transform 19%, setup 9%, import 1%)
+

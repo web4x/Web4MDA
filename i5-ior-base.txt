@@ -1,0 +1,48 @@
+* PLUS a typed instance `ior:instance://a/<ns>.<Name>.<version>/<uuid>` (rule 4) and a corbaloc address list `h1:p1,h2:p2`
+String.raw`^ior:(?:component://(${ADDRESS}(?:,${ADDRESS})*)/([\w.]+)\.([\w-]+)|instance://(${ADDRESS}(?:,${ADDRESS})*)/(?:([\w.]+)\.([\w-]+)/)?([0-9a-f-]{36}))$`,
+const isTypedInstance = (text: string): boolean => text.startsWith('ior:instance://') && (CANONICAL.exec(text) ?? [])[5] !== undefined;
+for (const m of body.matchAll(/ior:(?:component|instance):\/\/[^\s`"'()<>|*\]]+/g)) this.found.push({ file, text: m[0].replace(/[.,;:]+$/, '') });
+const m = /^ior:[a-z]+:\/\/([^/]*)\/?(.*)$/.exec(text);
+function structure(ior: Ior): unknown {
+component: sc4.find((t) => t.startsWith('ior:component://')) ?? '',
+instance: sc4.find((t) => t.startsWith('ior:instance://') && !isTypedInstance(t)) ?? '',
+return { ior: component, ...extra, model: { uuid: '276e4981-4415-4e31-af3f-c19217322725', name: 'name', links: [local, instance], copies: [instance] }, ownerIor: instance };
+const components = sc4.filter((s) => s.text.startsWith('ior:component://'));
+const instances = sc4.filter((s) => s.text.startsWith('ior:instance://') && !isTypedInstance(s.text));
+const instances = strings.canonical.filter((s) => s.text.startsWith('ior:instance://'));
+const typed = strings.canonical.filter((s) => s.text.startsWith('ior:component://') || isTypedInstance(s.text));
+expect([typed.some((s) => s.text.startsWith('ior:component://')), typed.some((s) => isTypedInstance(s.text))], 'IOR4: no component or no typed instance to check').toEqual([true, true]);
+['ior:component://h/a.B.latest', 'missing port'],
+['ior:component://h:1/B', 'missing version'],
+['ior:component://:1/a.B.latest', 'empty host'],
+['ior:corba://h:1/a.B.latest', 'unknown scheme'],
+['ior:component://h:01234/a.B.latest', 'port has leading zeros'], // spec 14 I2 port rule — each defect its OWN message (I3)
+['ior:component://h:65536/a.B.latest', 'port out of range 1-65535'],
+['ior:instance://h:0/276e4981-4415-4e31-af3f-c19217322725', 'port is zero'],
+['ior:component://h:12a/a.B.latest', 'port not decimal'],
+it('IOR6 at RUNTIME + JSON unchanged: a ScenarioUnit read from scenario JSON (built from the derived canonical + local strings) holds NO raw ior: string anywhere in its model, and toJSON() is byte-identical', () => {
+const json = { ior: component, model: { uuid: '276e4981-4415-4e31-af3f-c19217322725', name: 'name', links: [local, instance], copies: [instance] }, ownerIor: instance };
+if (v.startsWith('ior:')) raw.push(path);
+expect(raw, 'IOR6: a raw ior: STRING is held in the unit after from(json)').toEqual([]);
+const where = { ownerIor: (u: ScenarioUnit) => u.ownerIor, copy: (u: ScenarioUnit) => u.copies[0], 'remote link': (u: ScenarioUnit) => u.links.find((l) => l.ior !== undefined)?.ior };
+const COMPONENT = 'ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest';
+const INSTANCE = 'ior:instance://prod.wo-da.de:1234/276e4981-4415-4e31-af3f-c19217322725';
+it('SC4 — toString(): ior:component://<host>:<port>/<ns>.<Name>.<version> and ior:instance://<host>:<port>/<uuid>, rendered FROM THE PARTS', () => {
+const grammar = /^ior:(component:\/\/[\w.-]+:\d+\/[\w.]+\.(latest|prod|[\w-]+)|instance:\/\/[\w.-]+:\d+\/[0-9a-f-]{36})$/;
+const keyOf = (ior: Ior): ObjectKey | undefined => (ior.profiles[0] as InternetProfile | undefined)?.objectKey;
+['ior:component://h/a.B.latest', 'missing port'],
+['ior:component://h:1/B', 'missing version'],
+['ior:component://:1/a.B.latest', 'empty host'],
+['ior:corba://h:1/a.B.latest', 'unknown scheme'],
+['ior:component://h:01234/a.B.latest', 'leading zeros'], // spec 14 I2 port rule: the canonical form is exact
+['ior:component://h:65536/a.B.latest', 'port out of range 1-65535'],
+['ior:instance://h:0/276e4981-4415-4e31-af3f-c19217322725', 'port is zero'],
+const TYPED = 'ior:instance://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.ScenarioUnit.latest/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10';
+const LEGACY = 'ior:instance://prod.wo-da.de:1234/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10';
+const MULTI = 'ior:component://prod.wo-da.de:1234,test.wo-da.de:443/com.ceruleanCircle.Web4MDA.Ior.latest';
+expect(message('ior:component://h:0/a.B.v')).toMatch(/^IorParseError: .*port is zero/);
+expect(message('ior:component://h:01234/a.B.v')).toMatch(/^IorParseError: .*port has leading zeros/);
+expect(message('ior:component://h:65536/a.B.v')).toMatch(/^IorParseError: .*port out of range 1-65535/);
+expect(message('ior:component://h:12a/a.B.v')).toMatch(/^IorParseError: .*port not decimal/);
+expect(message('ior:component://h:65535/a.B.v')).toBe('no error'); // the bound itself is legal
+expect(message('ior:component://h:1,h2:01/a.B.v')).toMatch(/port has leading zeros/); // every address of the list is checked

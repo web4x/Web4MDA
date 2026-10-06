@@ -1,0 +1,108 @@
+(node:1943889) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1943901) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1943980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1943993) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1944005) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1943994) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1943987) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1943981) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts (12 tests | 1 failed) 840ms
+   ❯ eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle) (4)
+     × BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does 28ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts (3 tests | 2 failed) 1776ms
+   ❯ src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) (3)
+     × the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous) 631ms
+     × is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN 684ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous)
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(131,44): error TS2554: Expected 0 arguments, but got 1.",
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(332,160): error TS2554: Expected 0 arguments, but got 1.",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts:143:26
+    141|     const at = mkdtempSync(`${scratch}/whole-`);
+    142|     const check = new TypeCheck().init(new WholeTreeConfig().init(proc…
+    143|     expect(check.errors).toEqual([]);
+       |                          ^
+    144|     expect(check.status).toBe(0);
+    145|     const onDisk = new SourceFiles().init('Components', 'test').all;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN
+AssertionError: the copy compiles clean first — a RED below is the seed, never the harness: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "../../tmp/w4mda-tsc-zwvwUQ/mirror-O3ST6Q/Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(131,44): error TS2554: Expected 0 arguments, but got 1.",
++   "../../tmp/w4mda-tsc-zwvwUQ/mirror-O3ST6Q/Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts(332,160): error TS2554: Expected 0 arguments, but got 1.",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts:156:104
+    154|
+    155|     const clean = new TypeCheck().init(config);
+    156|     expect(clean.errors, 'the copy compiles clean first — a RED below …
+       |                                                                                                        ^
+    157|     expect(clean.compiled(root, 'Components', 'test')).toEqual(new Sou…
+    158|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle) > BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does
+AssertionError: expected [ 'BrowserFile/latest', …(38) ] to deeply equal [ 'BrowserFile/latest', …(37) ]
+
+- Expected
++ Received
+
+@@ -2,10 +2,11 @@
+    "BrowserFile/latest",
+    "BrowserFolder/latest",
+    "DefaultFile/latest",
+    "DefaultFolder/latest",
+    "FileServer/latest",
++   "MOF/M1/M1Catalog/latest",
+    "MOF/M1/M1Class/latest",
+    "MOF/M1/M1Graph/latest",
+    "MOF/M1/M1Layout/latest",
+    "MOF/M1/M1Sample/latest",
+    "MOF/M2/M2AbstractAttribute/latest",
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts:244:31
+    242|     const expected = PLACE.expected(new M1Catalog().init(), packageNam…
+    243|     expect(expected.length).toBeGreaterThan(0);
+    244|     expect(PLACE.measured(p)).toEqual(expected);
+       |                               ^
+    245|   });
+    246|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 41 passed (44)
+   Start at  23:17:37
+   Duration  10.69s (tests 73%, transform 19%, setup 6%, import 1%)
+

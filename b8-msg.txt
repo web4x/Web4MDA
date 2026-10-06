@@ -1,0 +1,26 @@
+b8269f9 (Tron 2026-09-30): sub-components BESIDE the Version; children NEVER a filtered view; ONE attach path
+
+(1) LAYOUT — eamd-ucp.md rule 4: M1Layout hangs a component (and its Namespace folders) on the PACKAGE, beside its
+    Version: Web4MDA/<ns>/<Component>/latest/ next to Web4MDA/latest/. gen/ regenerated from empty: 284 files MOVED
+    (every deletion is the same relative path re-added beside the Version — measured 0 diff lines), package units'
+    imports now reach components one ../ further. OOSH output (odocker, oo) is UNCHANGED vs b8269f9: the shared input
+    /root/oosh/odocker was rewritten mid-run (mtime 13:06) and a first regenerate caught a transient state — restored
+    to b8269f9 (== the gate's regenerate from the current input), measured byte-identical.
+(2) CHILDREN NEVER FILTERED — ucp.md T6: Package and NpmPackage no longer override children (it is everything held,
+    Version folders included). Named views: Package.components (held sub-components, not Versions/Namespaces);
+    NpmPackage.dependencies is its OWN relationship (private dependencyUnits + depend()), never in children — closes
+    the open finding (NpmPackage's narrowed children HID the layout's latest Version, so check-before-create could
+    not find it). Test fixture NpmPackage.test pushed onto a filtered getter (silently lost) -> depend().
+(3) ONE ATTACH PATH: the folder tree is written only in UcpComponent.add (Version attaches via Namespace.child ->
+    add); Package.add(child: UcpComponent) still refuses a leaf unit (tsc + throw, Tree.test seed).
+Gates (test/UcpComponent.test.ts): every concrete catalogued UcpComponent SHOWS a held Version + folder (runtime,
+derived, >20 checked) + seed: a filtering getter is REPORTED; ONE attach path by a tokenized scan of every src file
+(exactly UcpComponent.add) + seed: parent assignment / heldUnits write / push onto a children view SEEN, a string not;
+named views. Repointed: layout oracle (AC6), D1 folder walk, MofLayout + MofLayoutAC5 rooted at the Package (the old
+in-Version placement is now a RED seed), renderer own-accessor fixture UcpComponent (Package has no children end any
+more), Tree failable arm (base add accepts; children SHOW it), Thinglish Package expectation (components view).
+Catalog: Package/NpmPackage entries by structured edit, M1Layout by uuid-preserving refresh.
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+

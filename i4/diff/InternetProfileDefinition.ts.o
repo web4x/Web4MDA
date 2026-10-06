@@ -1,0 +1,63 @@
+    return new ClassModel().init({
+      uuid: '8dcd8388-4ab4-41da-8c9f-2cc472e81cdb',
+      name: 'InternetProfile',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { TaggedProfile: ['InternetProfileModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'b052d43c-18b2-4748-bf30-6d1b9d4a2dca',
+          name: 'InternetProfileModel',
+          declaredBy: 'InternetProfileModel',
+        }),
+        new ImportModel().init({
+          uuid: '10736d27-667b-4563-9c44-e88b0c72e8a9',
+          name: 'ObjectKey',
+          declaredBy: 'ObjectKey',
+        }),
+        new ImportModel().init({
+          uuid: '6350d634-657e-4fa7-98c3-f417ba6c2be3',
+          name: 'TaggedProfile',
+          declaredBy: 'TaggedProfile',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'e47b2992-abaa-4601-99dd-677fe1eeb5e8',
+          name: 'address',
+          parameters: [
+          ],
+          returnType: "string",
+          body: [
+            "return `${this.model.host ?? ''}:${this.model.port ?? 0}`;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: '05495b31-c15c-4124-a6bf-8b0a6308464b',
+          name: 'objectKey',
+          parameters: [
+          ],
+          returnType: "ObjectKey | undefined",
+          body: [
+            "return this.model.objectKey;",
+          ],
+          isGetter: true,
+          visibility: 'public',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '701679c6-b350-4811-82ac-112c6350bf9f',
+          name: 'extends TaggedProfile',
+          kind: 'generalization',
+          source: '',
+          target: 'TaggedProfile',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });

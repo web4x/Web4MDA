@@ -1,0 +1,16 @@
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/test/M2ThinglishClass.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Boilerplate.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapSeed.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc3.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/ModelJson.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Node22.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/SrcTypecheck.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitInc1.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts
+vitest.config.ts
+EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/SoloGroup.test.ts

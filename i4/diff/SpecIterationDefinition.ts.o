@@ -1,0 +1,64 @@
+    return new ClassModel().init({
+      uuid: '20ce8fa0-69e4-4239-8e50-4a0ecb09ebca',
+      name: 'SpecIteration',
+      level: 'M1',
+      language: '',
+      namespace: '',
+      isEntry: true,
+      typeArguments: { UcpUnit: ['SpecIterationModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '37520411-ea24-4f14-91de-408ad6bb72c9',
+          name: 'SpecIterationModel',
+          declaredBy: 'SpecIterationModel',
+        }),
+        new ImportModel().init({
+          uuid: '3b61e5a7-1fbd-4b38-a474-2bb4dae616a2',
+          name: 'UcpUnit',
+          declaredBy: 'UcpUnit',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'ac8679b0-57bc-4703-a055-dbc6a7fd49db',
+          name: 'defaultModel',
+          parameters: [
+          ],
+          returnType: 'SpecIterationModel',
+          body: [
+            'return new SpecIterationModel();',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '380faede-214e-4831-aac3-29d39b893e53',
+          name: 'fail',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '312e5ff3-cd05-46f6-8bc1-ee979e0d2021',
+              name: 'member',
+              type: "string",
+              defaultValue: "",
+            }),
+          ],
+          returnType: "never",
+          body: [
+            "const error = new Error(`${member}: implemented in the following spec iteration (spec/scenario.md)`);",
+            "error.name = 'SpecIteration';",
+            "throw error;",
+          ],
+          visibility: 'public',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'f4787df1-849b-4158-a59c-3f873d0985b0',
+          name: 'extends UcpUnit',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpUnit',
+          multiplicity: '1',
+          redefines: '',
+        }),
+      ],
+    });

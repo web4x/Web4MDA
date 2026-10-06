@@ -1,0 +1,12 @@
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.js/EAM/layer2/NpmPackage.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts
+package.json
+src/MOF/M1/M1Catalog.ts
+src/NpmPackage.ts
+test/NpmPackage.test.ts

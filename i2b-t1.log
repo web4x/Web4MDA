@@ -1,0 +1,51 @@
+(node:1619677) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1619689) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1619785) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/M2ThingClass.test.ts (11 tests | 2 failed) 3763ms
+   ❯ M2ThingClass — the model serialized in pure Thinglish (11)
+     × EVERY model is its OWN interface unit — nothing inlined, no empty unit (plan 4907913; derived from the catalog) 3099ms
+     × LOSSLESS: one dependency per declaring unit; every model a class binds stays BOUND in its header; no class implements a model 101ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/M2ThingClass.test.ts > M2ThingClass — the model serialized in pure Thinglish > EVERY model is its OWN interface unit — nothing inlined, no empty unit (plan 4907913; derived from the catalog)
+Error: Test timed out in 2500ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/M2ThingClass.test.ts:35:3
+     33|   });
+     34|
+     35|   it('EVERY model is its OWN interface unit — nothing inlined, no empt…
+       |   ^
+     36|     const m2 = thing();
+     37|     const units = m2.createExisting(catalog);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |pool| EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/M2ThingClass.test.ts > M2ThingClass — the model serialized in pure Thinglish > LOSSLESS: one dependency per declaring unit; every model a class binds stays BOUND in its header; no class implements a model
+AssertionError: BrowserFile must keep UcpComponent<FileModel>: expected 'class BrowserFile extends DefaultFile…' to contain 'UcpComponent<FileModel>'
+
+Expected: "UcpComponent<FileModel>"
+Received: "class BrowserFile extends DefaultFile implements Process containedBy DefaultFile {"
+
+ ❯ EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/test/M2ThingClass.test.ts:93:61
+     91|       for (const [base, args] of Object.entries(u.classModel.typeArgum…
+     92|         for (const m of args.filter((a) => isModel(a))) {
+     93|           expect(head, `${u.name} must keep ${base}<${m}>`).toContain(…
+       |                                                             ^
+     94|           bound += 1;
+     95|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 9 passed (11)
+   Start at  13:03:57
+   Duration  5.63s (tests 70%, transform 23%, setup 7%)
+

@@ -1,0 +1,980 @@
+
+> web4mda@0.1.0 test
+> node scripts/node22.mjs 'node scripts/bootstrap.mjs test'
+
+Web4MDA bootstrap: npm units already provisioned (node_modules present) — no install.
+(node:2225676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225689) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225715) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225734) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:2225815) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225822) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225847) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225849) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225885) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225892) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225886) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225893) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2225948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2226241) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/Type.test.ts (7 tests | 4 failed) 795ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (7)
+     × after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog 213ms
+     × AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named 22ms
+     × AC8 is failable: an arbitrarily-named second initialisation path REDs — what no denylist of names could catch 23ms
+     × the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start(); 272ms
+(node:2226602) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2226680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2226809) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2226844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2226346) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227085) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M2/M2ThinglishClass.test.ts (9 tests | 1 failed) 2138ms
+   ❯ Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts (8)
+     × thinglish.ts: the same files as .class.ts / .interface.ts, abstract members kept, implements typed and TYPE-CHECKED by tsc 453ms
+(node:2227169) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227209) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227362) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227483) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227485) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Container.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ItemModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/View.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Defaults.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/ts/EAM/layer3/File.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ParameterModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypeAliasModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/ts/EAM/layer3/PackageModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/ts/EAM/layer2/Package.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/ts/EAM/layer3/NpmDependencyModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/ts/EAM/layer3/NpmPackageModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/ts/EAM/layer3/PlantUmlServerModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/ts/EAM/layer3/RadicalOopGateModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/ts/EAM/layer3/OoshUnitModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/ts/EAM/layer2/Namespace.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/ts/EAM/layer2/Version.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Web4MDAModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/M3Element.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/ts/EAM/layer2/M2MermaidAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/ts/EAM/layer2/M2PlantUmlAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Unit.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Tree.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Container.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Model.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/TypedModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ItemModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Displayable.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Component.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/View.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Defaults.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Mof.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/UcpUnit.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/js/EAM/layer3/File.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Folder.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/UcpComponent.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/AttributeModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ParameterModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ImportModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/MethodModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/RelationshipModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/TypeAliasModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ClassModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/FileModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/js/EAM/layer3/PackageModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/js/EAM/layer2/Package.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/js/EAM/layer3/NpmDependencyModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/js/EAM/layer2/NpmDependency.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/js/EAM/layer3/NpmPackageModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/js/EAM/layer3/PlantUmlServerModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/js/EAM/layer2/PlantUmlServer.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/js/EAM/layer3/RadicalOopGateModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/js/EAM/layer2/RadicalOopGate.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/NodeShell.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/js/EAM/layer3/OoshUnitModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/js/EAM/layer2/OoshUnit.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/js/EAM/layer2/Namespace.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/js/EAM/layer2/Version.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Web4MDAModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Web4MDA.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/M3Element.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/js/EAM/layer2/M3Attribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/js/EAM/layer2/M3Relationship.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/js/EAM/layer2/M3Class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/js/EAM/layer2/M1Class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/js/EAM/layer2/M1Graph.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/js/EAM/layer2/M1Sample.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/js/EAM/layer2/M2AbstractAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/js/EAM/layer2/M2AbstractClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/js/EAM/layer2/M2AbstractCollection.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/js/EAM/layer2/M2ES2020Attribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/js/EAM/layer2/M2MermaidAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/js/EAM/layer2/M2PlantUmlAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/js/EAM/layer2/M2ThinglishTypescriptClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/js/EAM/layer2/M2TypescriptAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Interface.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Unit.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Tree.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Container.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Model.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/TypedModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ItemModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Displayable.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Component.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/View.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Defaults.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Mof.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/UcpUnit.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Folder.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/AttributeModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ImportModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/TypeAliasModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ClassModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/FileModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.ts/EAM/layer3/PackageModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.ts/EAM/layer2/Package.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.ts/EAM/layer3/NpmDependencyModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.ts/EAM/layer2/NpmDependency.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.ts/EAM/layer3/NpmPackageModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.ts/EAM/layer3/PlantUmlServerModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.ts/EAM/layer2/PlantUmlServer.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.ts/EAM/layer3/RadicalOopGateModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.ts/EAM/layer2/RadicalOopGate.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/NodeShell.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.ts/EAM/layer3/OoshUnitModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.ts/EAM/layer2/OoshUnit.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/thinglish.ts/EAM/layer2/Namespace.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/thinglish.ts/EAM/layer2/Version.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Web4MDAModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Web4MDA.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/M3Element.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/thinglish.ts/EAM/layer2/M3Attribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/thinglish.ts/EAM/layer2/M3Relationship.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.ts/EAM/layer2/M1Class.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/thinglish.ts/EAM/layer2/M1Graph.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/thinglish.ts/EAM/layer2/M1Sample.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/thinglish.ts/EAM/layer2/M2AbstractAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/thinglish.ts/EAM/layer2/M2AbstractClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/thinglish.ts/EAM/layer2/M2AbstractCollection.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/thinglish.ts/EAM/layer2/M2ES2020Attribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/thinglish.ts/EAM/layer2/M2MermaidAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishTypescriptClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.ts/EAM/layer2/M2TypescriptAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Interface.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Unit.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Tree.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Container.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Model.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/TypedModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ItemModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Displayable.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Component.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/View.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Defaults.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Mof.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/UcpUnit.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.js/EAM/layer3/File.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Folder.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ImportModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/TypeAliasModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ClassModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/FileModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.js/EAM/layer3/PackageModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.js/EAM/layer2/Package.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.js/EAM/layer3/NpmDependencyModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.js/EAM/layer2/NpmDependency.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.js/EAM/layer3/NpmPackageModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.js/EAM/layer2/NpmPackage.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.js/EAM/layer3/PlantUmlServerModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.js/EAM/layer2/PlantUmlServer.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.js/EAM/layer3/RadicalOopGateModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.js/EAM/layer2/RadicalOopGate.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/NodeShell.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.js/EAM/layer3/OoshUnitModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.js/EAM/layer2/OoshUnit.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/thinglish.js/EAM/layer2/Version.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Web4MDAModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Web4MDA.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/M3Element.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/thinglish.js/EAM/layer2/M3Attribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/thinglish.js/EAM/layer2/M3Relationship.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/thinglish.js/EAM/layer2/M1Graph.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/thinglish.js/EAM/layer2/M1Sample.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/thinglish.js/EAM/layer2/M2AbstractAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/thinglish.js/EAM/layer2/M2AbstractClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/thinglish.js/EAM/layer2/M2AbstractCollection.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/thinglish.js/EAM/layer2/M2AbstractRelationship.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/thinglish.js/EAM/layer2/M2ES2020Attribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/thinglish.js/EAM/layer2/M2MermaidAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.js/EAM/layer2/M2PlantUmlAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishTypescriptClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.js/EAM/layer2/M2TypescriptAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Unit.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Unit.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Tree.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Container.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Container.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Model.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Model.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypedModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypedModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ItemModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ItemModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Displayable.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Displayable.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Component.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Component.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/View.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/View.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Defaults.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Defaults.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Mof.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Mof.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpUnit.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpUnit.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/puml/EAM/layer3/File.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/svg/EAM/layer3/File.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Folder.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Folder.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpComponent.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpComponent.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/AttributeModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/AttributeModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ParameterModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ParameterModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ImportModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ImportModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/RelationshipModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/RelationshipModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypeAliasModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypeAliasModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ClassModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ClassModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/FileModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/FileModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/puml/EAM/layer2/DefaultFile.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/svg/EAM/layer2/DefaultFile.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/puml/EAM/layer2/DefaultFolder.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/svg/EAM/layer2/DefaultFolder.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/puml/EAM/layer3/PackageModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/svg/EAM/layer3/PackageModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/puml/EAM/layer2/Package.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/svg/EAM/layer2/Package.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/puml/EAM/layer3/NpmDependencyModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/svg/EAM/layer3/NpmDependencyModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/puml/EAM/layer2/NpmDependency.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/svg/EAM/layer2/NpmDependency.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/puml/EAM/layer3/NpmPackageModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/svg/EAM/layer3/NpmPackageModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/puml/EAM/layer2/NpmPackage.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/svg/EAM/layer2/NpmPackage.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/puml/EAM/layer3/PlantUmlServerModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/svg/EAM/layer3/PlantUmlServerModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/puml/EAM/layer2/PlantUmlServer.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/svg/EAM/layer2/PlantUmlServer.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/puml/EAM/layer3/RadicalOopGateModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/svg/EAM/layer3/RadicalOopGateModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/puml/EAM/layer2/RadicalOopGate.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/svg/EAM/layer2/RadicalOopGate.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/NodeShell.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/NodeShell.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/puml/EAM/layer3/OoshUnitModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/svg/EAM/layer3/OoshUnitModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/puml/EAM/layer2/OoshUnit.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/svg/EAM/layer2/OoshUnit.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/puml/EAM/layer2/Namespace.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/svg/EAM/layer2/Namespace.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/puml/EAM/layer2/Version.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/svg/EAM/layer2/Version.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Web4MDAModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Web4MDAModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Web4MDA.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Web4MDA.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/M3Element.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/M3Element.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/puml/EAM/layer2/M3Attribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/svg/EAM/layer2/M3Attribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/puml/EAM/layer2/M3Method.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/svg/EAM/layer2/M3Method.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/puml/EAM/layer2/M3Relationship.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/svg/EAM/layer2/M3Relationship.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/puml/EAM/layer2/M3Class.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/svg/EAM/layer2/M3Class.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/puml/EAM/layer2/M1Class.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/svg/EAM/layer2/M1Class.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/puml/EAM/layer2/M1Graph.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/svg/EAM/layer2/M1Graph.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/puml/EAM/layer2/M1Sample.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/svg/EAM/layer2/M1Sample.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/puml/EAM/layer2/M2AbstractAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/svg/EAM/layer2/M2AbstractAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/puml/EAM/layer2/M2AbstractClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/svg/EAM/layer2/M2AbstractClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/puml/EAM/layer2/M2AbstractCollection.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/svg/EAM/layer2/M2AbstractCollection.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/puml/EAM/layer2/M2AbstractRelationship.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/svg/EAM/layer2/M2AbstractRelationship.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/puml/EAM/layer2/M2ES2020Attribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/svg/EAM/layer2/M2ES2020Attribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/puml/EAM/layer2/M2ES2020Class.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/svg/EAM/layer2/M2ES2020Class.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/puml/EAM/layer2/M2MermaidAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/svg/EAM/layer2/M2MermaidAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/puml/EAM/layer2/M2MermaidClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/svg/EAM/layer2/M2MermaidClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/puml/EAM/layer2/M2OoshClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/svg/EAM/layer2/M2OoshClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/puml/EAM/layer2/M2PlantUmlAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/svg/EAM/layer2/M2PlantUmlAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/puml/EAM/layer2/M2PlantUmlClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/svg/EAM/layer2/M2PlantUmlClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/puml/EAM/layer2/M2ThinglishClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/svg/EAM/layer2/M2ThinglishClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/puml/EAM/layer2/M2ThinglishTypescriptClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/svg/EAM/layer2/M2ThinglishTypescriptClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/puml/EAM/layer2/M2TypescriptAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/svg/EAM/layer2/M2TypescriptAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/puml/EAM/layer2/M2TypescriptClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/svg/EAM/layer2/M2TypescriptClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Interface.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Unit.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Tree.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Container.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Model.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypedModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ItemModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Displayable.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Component.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/View.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Defaults.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Mof.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpUnit.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/mmd/EAM/layer3/File.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Folder.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpComponent.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/AttributeModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ParameterModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ImportModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/RelationshipModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypeAliasModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ClassModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/FileModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/mmd/EAM/layer2/DefaultFile.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/mmd/EAM/layer2/DefaultFolder.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/mmd/EAM/layer3/PackageModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/mmd/EAM/layer2/Package.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/mmd/EAM/layer3/NpmDependencyModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/mmd/EAM/layer2/NpmDependency.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/mmd/EAM/layer3/NpmPackageModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/mmd/EAM/layer2/NpmPackage.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/mmd/EAM/layer3/PlantUmlServerModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/mmd/EAM/layer2/PlantUmlServer.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/mmd/EAM/layer3/RadicalOopGateModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/mmd/EAM/layer2/RadicalOopGate.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/NodeShell.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/mmd/EAM/layer3/OoshUnitModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/mmd/EAM/layer2/OoshUnit.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/mmd/EAM/layer2/Namespace.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/mmd/EAM/layer2/Version.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Web4MDAModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Web4MDA.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/M3Element.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/mmd/EAM/layer2/M3Attribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/mmd/EAM/layer2/M3Method.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/mmd/EAM/layer2/M3Relationship.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/mmd/EAM/layer2/M3Class.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/mmd/EAM/layer2/M1Graph.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/mmd/EAM/layer2/M1Sample.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/mmd/EAM/layer2/M2AbstractAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/mmd/EAM/layer2/M2AbstractClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/mmd/EAM/layer2/M2AbstractCollection.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/mmd/EAM/layer2/M2AbstractRelationship.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/mmd/EAM/layer2/M2ES2020Attribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/mmd/EAM/layer2/M2ES2020Class.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/mmd/EAM/layer2/M2MermaidAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/mmd/EAM/layer2/M2MermaidClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/mmd/EAM/layer2/M2OoshClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/mmd/EAM/layer2/M2PlantUmlAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/mmd/EAM/layer2/M2PlantUmlClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/mmd/EAM/layer2/M2ThinglishClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/mmd/EAM/layer2/M2ThinglishTypescriptClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/mmd/EAM/layer2/M2TypescriptAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/mmd/EAM/layer2/M2TypescriptClass.mmd
+ ❯ test/MOF/M2/M2ES2020Class.test.ts (4 tests | 1 failed) 112ms
+   ❯ M2ES2020Class (2)
+     × creates the existing M1 classes as ES2020: no types, no visibility, no abstract 80ms
+(node:2227561) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227575) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227609) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227626) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227658) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227671) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227697) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227706) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/odocker
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/oo
+(node:2227686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227762) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227823) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M1/M1Layout.test.ts (11 tests | 1 failed) 4795ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (11)
+     × AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 309ms
+(node:2227834) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-graph.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-graph.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-interfaces.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-interfaces.svg
+(node:2227931) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227977) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2227999) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/sample/readme.md
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-sample.svg
+ ❯ test/Pipeline.test.ts (6 tests | 1 failed) 35356ms
+   ❯ ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (6)
+     × the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty 7062ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty
+AssertionError: produced by the pipeline but not committed: expected [ …(137) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/js/EAM/layer2/M1Class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/puml/EAM/layer2/M1Class.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/svg/EAM/layer2/M1Class.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.ts/EAM/layer2/M1Class.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/js/EAM/layer2/M1Graph.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/mmd/EAM/layer2/M1Graph.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/puml/EAM/layer2/M1Graph.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/svg/EAM/layer2/M1Graph.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/thinglish.js/EAM/layer2/M1Graph.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/thinglish.ts/EAM/layer2/M1Graph.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/js/EAM/layer2/M1Sample.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/mmd/EAM/layer2/M1Sample.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/puml/EAM/layer2/M1Sample.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/svg/EAM/layer2/M1Sample.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/thinglish.js/EAM/layer2/M1Sample.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/thinglish.ts/EAM/layer2/M1Sample.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/js/EAM/layer2/M2AbstractAttribute.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/mmd/EAM/layer2/M2AbstractAttribute.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/puml/EAM/layer2/M2AbstractAttribute.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/svg/EAM/layer2/M2AbstractAttribute.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/thinglish.js/EAM/layer2/M2AbstractAttribute.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/thinglish.ts/EAM/layer2/M2AbstractAttribute.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/js/EAM/layer2/M2AbstractClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/mmd/EAM/layer2/M2AbstractClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/puml/EAM/layer2/M2AbstractClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/svg/EAM/layer2/M2AbstractClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/thinglish.js/EAM/layer2/M2AbstractClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/thinglish.ts/EAM/layer2/M2AbstractClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/js/EAM/layer2/M2AbstractCollection.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/mmd/EAM/layer2/M2AbstractCollection.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/puml/EAM/layer2/M2AbstractCollection.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/svg/EAM/layer2/M2AbstractCollection.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/thinglish.js/EAM/layer2/M2AbstractCollection.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/thinglish.ts/EAM/layer2/M2AbstractCollection.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/mmd/EAM/layer2/M2AbstractRelationship.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/puml/EAM/layer2/M2AbstractRelationship.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/svg/EAM/layer2/M2AbstractRelationship.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/thinglish.js/EAM/layer2/M2AbstractRelationship.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/js/EAM/layer2/M2ES2020Attribute.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/mmd/EAM/layer2/M2ES2020Attribute.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/puml/EAM/layer2/M2ES2020Attribute.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/svg/EAM/layer2/M2ES2020Attribute.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/thinglish.js/EAM/layer2/M2ES2020Attribute.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/thinglish.ts/EAM/layer2/M2ES2020Attribute.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/mmd/EAM/layer2/M2ES2020Class.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/puml/EAM/layer2/M2ES2020Class.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/svg/EAM/layer2/M2ES2020Class.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/js/EAM/layer2/M2MermaidAttribute.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/mmd/EAM/layer2/M2MermaidAttribute.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/puml/EAM/layer2/M2MermaidAttribute.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/svg/EAM/layer2/M2MermaidAttribute.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/thinglish.js/EAM/layer2/M2MermaidAttribute.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/thinglish.ts/EAM/layer2/M2MermaidAttribute.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/ts/EAM/layer2/M2MermaidAttribute.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/mmd/EAM/layer2/M2MermaidClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/puml/EAM/layer2/M2MermaidClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/svg/EAM/layer2/M2MermaidClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/mmd/EAM/layer2/M2OoshClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/puml/EAM/layer2/M2OoshClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/svg/EAM/layer2/M2OoshClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/js/EAM/layer2/M2PlantUmlAttribute.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/mmd/EAM/layer2/M2PlantUmlAttribute.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/puml/EAM/layer2/M2PlantUmlAttribute.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/svg/EAM/layer2/M2PlantUmlAttribute.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.js/EAM/layer2/M2PlantUmlAttribute.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlAttribute.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/ts/EAM/layer2/M2PlantUmlAttribute.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/mmd/EAM/layer2/M2PlantUmlClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/puml/EAM/layer2/M2PlantUmlClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/svg/EAM/layer2/M2PlantUmlClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/mmd/EAM/layer2/M2ThinglishClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/puml/EAM/layer2/M2ThinglishClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/svg/EAM/layer2/M2ThinglishClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/js/EAM/layer2/M2ThinglishTypescriptClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/mmd/EAM/layer2/M2ThinglishTypescriptClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/puml/EAM/layer2/M2ThinglishTypescriptClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/svg/EAM/layer2/M2ThinglishTypescriptClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishTypescriptClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishTypescriptClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/js/EAM/layer2/M2TypescriptAttribute.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/mmd/EAM/layer2/M2TypescriptAttribute.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/puml/EAM/layer2/M2TypescriptAttribute.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/svg/EAM/layer2/M2TypescriptAttribute.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.js/EAM/layer2/M2TypescriptAttribute.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.ts/EAM/layer2/M2TypescriptAttribute.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/mmd/EAM/layer2/M2TypescriptClass.mmd",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/puml/EAM/layer2/M2TypescriptClass.puml",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/svg/EAM/layer2/M2TypescriptClass.svg",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts",
++ ]
+
+ ❯ test/Pipeline.test.ts:85:72
+     83|     expect(notProduced, 'committed under gen/ but produced by no scrip…
+     84|     const notCommitted = printed.filter((f) => !committed.includes(f));
+     85|     expect(notCommitted, 'produced by the pipeline but not committed')…
+       |                                                                        ^
+     86|     const dirty = execFileSync('git', ['status', '--porcelain', '--', …
+     87|     expect(dirty, 'the real pipeline changed committed gen/ — commit t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog
+AssertionError: M1Class: expected undefined to be defined
+ ❯ test/Type.test.ts:130:41
+    128|       const instance = loaded.instance(model.name);
+    129|       if (instance === undefined) continue; // abstract or interface: …
+    130|       expect(instance.type, model.name).toBeDefined();
+       |                                         ^
+    131|       expect(instance.type?.name, model.name).toBe(model.name);
+    132|       expect(instance.type?.uuid, model.name).toBe(model.uuid);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named
+AssertionError: expected [ 'src/MOF/M1/M1Catalog.ts', …(1) ] to deeply equal [ 'src/UcpUnit.ts' ]
+
+- Expected
++ Received
+
+  [
++   "src/MOF/M1/M1Catalog.ts",
+    "src/UcpUnit.ts",
+  ]
+
+ ❯ test/Type.test.ts:153:44
+    151|     // DERIVED, not a denylist: every `Mof.register(...)` in the whole…
+    152|     // catalogued body-string of UcpUnit.start() is not miscounted. A …
+    153|     expect(sites.map((site) => site.file)).toEqual(['src/UcpUnit.ts']);
+       |                                            ^
+    154|     expect(sites, 'registration happens in exactly one place').toHaveL…
+    155|     expect(rule.insideSingleStart('src/UcpUnit.ts'), 'and that place i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: an arbitrarily-named second initialisation path REDs — what no denylist of names could catch
+AssertionError: expected [ { …(2) }, …(2) ] to have a length of 2 but got 3
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ test/Type.test.ts:165:21
+    163|       writeFileSync(`${scratch}/Sneaky.ts`, 'export class Sneaky exten…
+    164|       const sites = rule.callSites([...new Sources().init('src').files…
+    165|       expect(sites).toHaveLength(2);
+       |                     ^
+    166|       expect(sites.map((site) => site.file)).not.toEqual(['src/UcpUnit…
+    167|       expect(sites.some((site) => site.method === 'boot'), 'the arm mu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start();
+AssertionError: a loaded component must always receive its model: expected [ 'M1Class', 'M1Layout', …(14) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "M1Class",
++   "M1Layout",
++   "M2AbstractAttribute",
++   "M2AbstractClass",
++   "M2AbstractCollection",
++   "M2AbstractRelationship",
++   "M2ES2020Attribute",
++   "M2ES2020Class",
++   "M2MermaidAttribute",
++   "M2MermaidClass",
++   "M2PlantUmlAttribute",
++   "M2PlantUmlClass",
++   "M2ThinglishClass",
++   "M2ThinglishTypescriptClass",
++   "M2TypescriptAttribute",
++   "M2TypescriptClass",
++ ]
+
+ ❯ test/Type.test.ts:203:121
+    201|     const loaded = await new Loaded().init();
+    202|     const unattached = new M1Catalog().init().attach();
+    203|     expect(loaded.components.filter((n) => unattached.includes(n)), 'a…
+       |                                                                                                                         ^
+    204|     for (const name of loaded.components) {
+    205|       const source = readFileSync(`src/${new M1Catalog().init().classe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class > creates the existing M1 classes as ES2020: no types, no visibility, no abstract
+AssertionError: expected 'import { ClassModel } from \'\';\nimp…' not to match /\b(private|abstract|readonly)\b/
+
+- Expected:
+/\b(private|abstract|readonly)\b/
+
++ Received:
+"import { ClassModel } from '';
+import { Defaults } from '';
+import { ImportModel } from '';
+import { MethodModel } from '';
+import { ParameterModel } from '';
+import { M2ES2020Class } from '';
+import { M3Class } from '';
+import { M1Catalog } from '';
+import { M1Layout } from '';
+
+export class M2OoshClass extends M2ES2020Class {
+  constructor() {
+    super();
+  }
+
+  get extension() {
+    return '';
+  }
+
+  get directory() {
+    return '';
+  }
+
+  sourceOf(c) {
+    const lines = ['', `# ${c.name} — OOSH class ${c.uuid}`];
+    if (c.description !== '' && c.description !== Defaults.description) lines.push(`# ${c.description}`); // a script says what IT is; the central default is not a script''''''''\\n''\\n''private'' ''''{''}''''M1''OOSH''''\\n''''''''''node:fs''/''utf8''odocker''oo''gen''node:fs''''generate:oosh — no source directory given; OOSH lives outside this repository, so its location must be NAMED (OOSH_DIR), never guessed''private.''private.''{''{''''''private''public''#''''''#''''#''''?'':''''''''''#''''{''}''''''''0''''8''M2OoshClass''OOSH''''OOSH_DIR''''''generate:oosh — SKIPPED: OOSH_DIR is not set, so gen/oosh is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)''odocker''oo''gen', true).then((paths) => paths.forEach((p) => console.log(p)));
+    });
+    return true;
+  }
+}
+
+M2OoshClass.start();
+"
+
+ ❯ test/MOF/M2/M2ES2020Class.test.ts:41:24
+     39|       const code = s.replace(/'[^']*'/g, "''"); // TS keywords/types a…
+     40|       expect(code).not.toMatch(/: (Model|string|boolean|this)\b(?!\.)/…
+     41|       expect(code).not.toMatch(/\b(private|abstract|readonly)\b/);
+       |                        ^
+     42|     }
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.ts: the same files as .class.ts / .interface.ts, abstract members kept, implements typed and TYPE-CHECKED by tsc
+AssertionError: expected [Function] to not throw an error but 'Error: Command failed: node_modules/.…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: Command failed: node_modules/.bin/tsc -p /tmp/web4mda-thinglish-4tLneU/tsconfig.json"
+
+ ❯ test/MOF/M2/M2ThinglishClass.test.ts:146:116
+    144|       }),
+    145|     );
+    146|     expect(() => execFileSync('node_modules/.bin/tsc', ['-p', `${gen.d…
+       |                                                                                                                    ^
+    147|   });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+AssertionError: expected [ …(473) ] to deeply equal [ …(469) ]
+
+- Expected
++ Received
+
+@@ -18,10 +18,14 @@
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/puml/EAM/layer2/DefaultFolder.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/svg/EAM/layer2/DefaultFolder.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts",
++   "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/js/EAM/layer2/M1Class.js",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/puml/EAM/layer2/M1Class.puml",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/svg/EAM/layer2/M1Class.svg",
+    "gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js",
+
+ ❯ test/MOF/M1/M1Layout.test.ts:117:24
+    115|     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/lay…
+    116|     const skipped = generated.filter((f) => !classFiles.includes(f)); …
+    117|     expect(classFiles).toEqual(expected);
+       |                        ^
+    118|     const report = { CHECKED: classFiles.length, SKIPPED: skipped.leng…
+    119|     expect(report).toEqual({ CHECKED: classes.length * 7, SKIPPED: ski…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  5 failed | 36 passed (41)
+      Tests  8 failed | 282 passed (290)
+   Start at  17:15:44
+   Duration  36.93s (tests 81%, transform 12%, setup 5%, import 1%)
+
+(node:2225700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

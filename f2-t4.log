@@ -1,0 +1,988 @@
+(node:3351989) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:3352081) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352082) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352094) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352107) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352113) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352127) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352135) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352153) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352151) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3352165) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+11:45:07 AM [vite] (ssr) warning: invalid import "../../${file.replace(/\.ts$/, ".js")}". A file extension must be included in the static part of the import. For example: import(`./foo/${bar}.js`).
+  Plugin: vite:dynamic-import-vars
+  File: /root/oopExpert-wt/test/MOF/MofLayoutAC5.test.ts
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > File and Folder are interfaces: File extends Tree (a LEAF, NOT a Unit — Tron 2026-09-30); Folder extends File and adds nothing but narrowed children + add 89ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > the Interface marker declares that it implements nothing and binds nothing (a root declaration, not super inspection) 1ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > EVERY UcpComponent is a Folder (Tron: "all ucpComponents are folders holding their unit class and model files"): parent, children: File[], path 8ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T1: Tree is a TreeNode template — Tree<C = Tree>, an Interface, typeParameters [C] 8ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T1: Container is RETIRED — no src file, no catalog class, no reference in any interfaces/superclass/typeArguments, not in the graph (derived scan) 64ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T2: File is NOT a Unit — Unit is not in its chain nor its implements, and nothing in its chain defines uuid (T7: raw files carry none) 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T2: a File LEAF — children empty, FROZEN, one shared value, no add; a push is refused 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T2: path and breadcrumb are DERIVED by walking parent (move the leaf -> its path moves) 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T3: Folder is a File that contains — Folder extends File; concrete folders add and hold children 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T4: UcpUnit extends File and realises Unit — a unit is a file that is ALSO unique 1ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T5.1: a unit WITH a model is unique — a v4 uuid, a different one per instance 1ms
+ ↓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T5.2-T5.5: ONE central place, ln-link references, references tracked in UnitModel, copies in sync — HELD (the Unit/scenario store) / references = increment 2
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T6: UcpComponent extends UcpUnit, implements Displayable + Component + Folder, holds UcpUnits ONLY (runtime guard) 2ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T7: Model extends Unit — every object with a model is a unit 0ms
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T8: DefaultFile is a UcpComponent — therefore a unit (uuid) and a folder (add) 1ms
+ ↓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > T8: DefaultFile as the layer-2 async Node fs wrapper, and a layer-4 BrowserFile executed server-side — NOT BUILT (spec'd LATER)
+ ✓ test/TreeFileUnitInc1.test.ts > T1-T8 · increment 1 · production classes (oopTester) > the model draws the new chain — Tree <|-- File, File <|-- Folder, File <|-- UcpUnit, Unit <|.. UcpUnit, UcpUnit <|-- UcpComponent 19ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > M1Layout has the radical-OOP shape 21ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > DefaultFile implements File and DefaultFolder implements Folder — both UcpComponents with a FileModel; implements is a SET (no duplicate Folder) 2ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > a Package is a Folder: its children are components (a component IS a UcpUnit) — the redefinition of children 1ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > the filesystem tree: a DefaultFolder holds DefaultFiles and sub-folders in ONE children collection 1ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > the catalog gate for cumulative implements/typeArguments: every declaring class with a superclass has an ancestor that declares (root Interface — UcpUnit reaches it through File → Tree) 16ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > the package graph, the whole MOF and the M2AbstractClass chain render with EVERY fs read API trapped — zero reads 397ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > both dialects have the §3 shape, create themselves through M3, and file one type per file by kind 11ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build 62ms
+(node:3352232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous) 539ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog 468ms
+(node:3352441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 444ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.js: interface members throw, Interface is an empty marker, imports name the kind 93ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > is failable: a source read inside the render window is SEEN whatever its spelling or import path (seed -> RED) 439ms
+ ✓ test/TreeFileUnitInc1.test.ts > T2/T4/T6 · increment 1 · the GENERATED JS executes the same rules (oopTester) > generated: File is not a Unit; the leaf is frozen, shared, add-less; UcpComponent refuses a non-UcpUnit 662ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail 281ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder 874ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — the layout component folders ARE the real component kind (no stand-in): each is an instance of its own class, carrying its name 74ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED 347ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC1 — typed init: an exact literal type-checks; an unknown key, a wrong type, a missing attribute are tsc RED (real compiler run) 1259ms
+ ✓ test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous) 882ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 — replaced, not doubled: gen/ holds ONLY EAMD.ucp; no flat ts/js/thinglish/puml/svg/mmd/oosh/sample remains 3ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 — every generated import RESOLVES to an existing layout file 36ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 is failable: a seeded WRONG specifier is reported unresolved — RED 1ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.js: implements is a static getter of Interface classes, inherited; imports are values by kind 919ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > A: the expected set comes from the MODEL — MOF classes + the placed M1Catalog; abstract classes are Package units 5ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > B/C/F: the committed gen/ holds EXACTLY the expected components at MOF/<Mx>/<Name>/latest, nothing else 16ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (B/C/F/A): each seeded layout defect is caught by its NAMED arm, on a copy of the committed gen/ 1443ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND 148ms
+(node:3352501) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction 225ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > thinglish.ts: the same files as .class.ts / .interface.ts, abstract members kept, implements typed and TYPE-CHECKED by tsc 423ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC2 — toJSON() == attributes: exactly the model's data keys, no methods; adding an attribute adds a key 3ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC3 — round trip: init(m.toJSON()) reconstructs m on every attribute, nested models included 1ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > AC4 — generated from the model: the mechanism is ONE base method pair on Model, carried by every catalogued XModel; the base is reproduced by the generator 25ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md — toJSON() + typed init() on every Model (Tron; spec owned by oopPO) > is failable: a lossy toJSON (dropping a key) breaks the round trip; a JSON with a foreign key is rejected by tsc (AC1 above) not by the runtime 1ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md · re-gate FAILABILITY arms (oopTester) > AC1 is failable (independent tsc): MUTATING an XModel (add an attribute) makes the OLD literal RED; the updated literal GREEN 445ms
+ ✓ test/ModelJson.test.ts > spec/model-json.md · re-gate FAILABILITY arms (oopTester) > AC4 is failable/derived (catalog): every *Model descends Model and NONE declares its own toJSON/init — except ItemModel's init, the ONE central-defaults hook (AC7) (drift-proof) 26ms
+ ✓ test/TreeFileUnitInc1.test.ts > T2/T3/T4/T6 · increment 1 · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways) > tsc: a valid program compiles; each seed (add on a leaf, File as a Unit, a plain File into a UcpComponent) is a type error 1146ms
+ ✓ test/Folder.test.ts > File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as components; every UcpComponent is a Folder (Tron, design A) > is failable: dropping the Folder realization from UcpComponent removes Folder from the rendered implements; a seeded extra realization appears 4ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > is failable: File is a Thinglish INTERFACE — seeding its model to a concrete class flips its file kind (seed -> RED) 1ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > is failable: DefaultFile implements File / DefaultFolder implements Folder — dropping the realization changes the rendering (seed -> RED) 2ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization 1008ms
+ ✓ test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > is failable: Package is a Folder THROUGH UcpComponent — dropping its generalization changes the rendering (seed -> RED) 1ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > convention 5 — templates: typeParameters on the template (Tree<C>), typeArguments on the binder (Package), in both dialects, at runtime 225ms
+(node:3353122) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3353153) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3353163) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them 1ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > Thinglish — JavaScript extended by convention (spec/thinglish.md): thinglish.js and thinglish.ts > is failable: a seeded interface shows up in implements (both dialects) and in the diagram 1ms
+ ✓ test/MOF/M2/M2ThinglishClass.test.ts > thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects a type error > is failable: tsc (the gate instrument) FAILS on a .ts referencing an unknown type 246ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > the accessor consults NOTHING: type() reads the attached model, and the catalog is not imported by UcpComponent 1ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 — ONE entry point proved BEHAVIOURALLY: the initialisation primitives have exactly one call site in all of src/, whatever it is named 1778ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > D + G1: the producer places every expected component with the EXACT dotted name, reading ZERO source files 587ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > has the radical-OOP shape (spec §3) 13ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > every generation step ends with its process constructor — a silent no-op pipeline is RED (mof.md §6, as amended: the chain is Web4MDA.steps, not package.json) 4ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > lists exactly the M1 classes that exist as files in src/, RECURSIVELY, exempting only src/MOF/M1/M1Catalog.ts (measured on disk; eamd-ucp AC1, Tron d2cf919) 5ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > every catalogued class has a distinct, once-minted uuid (D1) 10ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > splits abstract and concrete classes — the PARTITION LAW against the flags of every model, never a pinned list (INC-1b) 41ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > INC-1b: the partition law is FAILABLE — a split that drops a concrete class, or files a concrete class as abstract, is RED 91ms
+(node:3353263) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > has the radical-OOP shape (spec §3) 3ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > M3 MUST NOT depend on M2 (Tron): no file in src/MOF/M3 imports from M2 1ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > is failable: the import gate SEES an /M2/ import where one genuinely exists (M1 imports M2) 3ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generate() writes every class in every language: ts, js, thinglish.ts, thinglish.js, puml (+ derived svg), mmd 43ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated puml + mmd carry each class by name and uuid 45ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated svg is a rendered class diagram per class (skipped when no PlantUML server is reachable) 17ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated TS is identical to src/ (modulo comments/blank lines) 302ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate 438ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (G1): a source read inside the placement window is SEEN whatever its spelling (seed -> RED) 545ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > AC1 is failable by the HAZARD: REAL TypeScript source files with each factory spelling are SEEN (seed -> RED) 129ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is browser-ready ES module syntax: no types, no TS keywords, no node: imports, no bare process 248ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop) 198ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > the browser JS gate is failable: a JS parser REDs every TS residue the M1/M2 bodies carried, and stays GREEN on the same words as data (seed -> RED) 13ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > design (a): the PLACED M1Catalog is the src file re-pointed — TS equals src/MOF/M1/M1Catalog.ts except import specifiers, JS is real JS; a drift is SEEN 49ms
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Unit.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Tree.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Model.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypedModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ItemModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Displayable.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Component.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/View.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Defaults.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Mof.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/ts/EAM/layer3/File.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Folder.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpComponent.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/AttributeModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ParameterModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/MethodModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/RelationshipModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/TypeAliasModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ClassModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/FileModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/ts/EAM/layer3/PackageModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/ts/EAM/layer2/Package.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/ts/EAM/layer3/NpmDependencyModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/ts/EAM/layer3/NpmPackageModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/ts/EAM/layer3/PlantUmlServerModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/ts/EAM/layer3/RadicalOopGateModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/NodeShellModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/ts/EAM/layer3/OoshUnitModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/ts/EAM/layer2/Namespace.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/ts/EAM/layer2/Version.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/Web4MDAModel.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/M3Element.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/ts/EAM/layer2/M3Method.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/ts/EAM/layer2/M3Relationship.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/ts/EAM/layer2/M1Sample.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/ts/EAM/layer2/M2AbstractAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/ts/EAM/layer2/M2AbstractClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/ts/EAM/layer2/M2MermaidAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/ts/EAM/layer2/M2MermaidClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/ts/EAM/layer2/M2PlantUmlAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/ts/EAM/layer2/M2ThinglishTypescriptClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/ts/EAM/layer2/M2TypescriptAttribute.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Unit.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Tree.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Model.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/TypedModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ItemModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Displayable.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Component.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/View.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Defaults.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Mof.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/UcpUnit.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/js/EAM/layer3/File.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Folder.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/UcpComponent.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/AttributeModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ParameterModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ImportModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/MethodModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/RelationshipModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/TypeAliasModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/ClassModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/FileModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/js/EAM/layer3/PackageModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/js/EAM/layer2/Package.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/js/EAM/layer3/NpmDependencyModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/js/EAM/layer2/NpmDependency.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/js/EAM/layer3/NpmPackageModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/js/EAM/layer2/NpmPackage.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/js/EAM/layer3/PlantUmlServerModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/js/EAM/layer2/PlantUmlServer.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/js/EAM/layer3/RadicalOopGateModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/js/EAM/layer2/RadicalOopGate.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/NodeShellModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/NodeShell.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/js/EAM/layer3/OoshUnitModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/js/EAM/layer2/OoshUnit.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/js/EAM/layer2/Namespace.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/js/EAM/layer2/Version.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer3/Web4MDAModel.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/Web4MDA.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/js/EAM/layer2/M3Element.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/js/EAM/layer2/M3Attribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/js/EAM/layer2/M3Method.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/js/EAM/layer2/M3Relationship.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/js/EAM/layer2/M3Class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/js/EAM/layer2/M1Class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/js/EAM/layer2/M1Graph.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/js/EAM/layer2/M1Layout.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/js/EAM/layer2/M1Sample.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/js/EAM/layer2/M2AbstractAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/js/EAM/layer2/M2AbstractClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/js/EAM/layer2/M2AbstractCollection.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/js/EAM/layer2/M2ES2020Attribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/js/EAM/layer2/M2ES2020Class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/js/EAM/layer2/M2MermaidAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/js/EAM/layer2/M2MermaidClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/js/EAM/layer2/M2OoshClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/js/EAM/layer2/M2PlantUmlAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/js/EAM/layer2/M2ThinglishClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/js/EAM/layer2/M2ThinglishTypescriptClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/js/EAM/layer2/M2TypescriptAttribute.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/js/EAM/layer2/M2TypescriptClass.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Interface.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Unit.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Tree.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Model.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/TypedModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ItemModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Displayable.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Component.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/View.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Defaults.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Mof.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/UcpUnit.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.ts/EAM/layer3/File.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Folder.interface.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/AttributeModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ImportModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/MethodModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/TypeAliasModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/ClassModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/FileModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.ts/EAM/layer3/PackageModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.ts/EAM/layer2/Package.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.ts/EAM/layer3/NpmDependencyModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.ts/EAM/layer2/NpmDependency.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.ts/EAM/layer3/NpmPackageModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.ts/EAM/layer3/PlantUmlServerModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.ts/EAM/layer2/PlantUmlServer.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.ts/EAM/layer3/RadicalOopGateModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.ts/EAM/layer2/RadicalOopGate.class.ts
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED) 117ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > c2-discovery: real oosh c2.get.functions lists the generated odocker object.verbs 192ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > AC1 coverage (oopTester) — the production scan reaches EVERY src file, derived by an independent `find` (not a count), and each file contributes its class 115ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED) 5ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > AC1 secondary — the file scan also catches the four spellings (generic, async, arrow property, generic call) 6ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED) 9ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > spec/mof-self.md inc 2 (bootstrap AC4 WIDENED): NO src file — MOF included — has a STATIC import of a node builtin (node:x OR bare, from module.builtinModules); node capability is a dynamic import 24ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > every M2 class is constructed like any class — new M2X().init() — with no factory in between (AC1) 1ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN) 5ms
+ ✓ test/MOF/M3/M3Class.test.ts > M3Class > spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919) 200ms
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/NodeShellModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/NodeShell.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.ts/EAM/layer3/OoshUnitModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.ts/EAM/layer2/OoshUnit.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/thinglish.ts/EAM/layer2/Namespace.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/thinglish.ts/EAM/layer2/Version.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer3/Web4MDAModel.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/Web4MDA.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.ts/EAM/layer2/M3Element.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/thinglish.ts/EAM/layer2/M3Attribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/thinglish.ts/EAM/layer2/M3Method.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/thinglish.ts/EAM/layer2/M3Relationship.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/thinglish.ts/EAM/layer2/M3Class.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.ts/EAM/layer2/M1Class.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/thinglish.ts/EAM/layer2/M1Graph.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/thinglish.ts/EAM/layer2/M1Sample.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/thinglish.ts/EAM/layer2/M2AbstractAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/thinglish.ts/EAM/layer2/M2AbstractClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/thinglish.ts/EAM/layer2/M2AbstractCollection.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/thinglish.ts/EAM/layer2/M2AbstractRelationship.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/thinglish.ts/EAM/layer2/M2ES2020Attribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/thinglish.ts/EAM/layer2/M2ES2020Class.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/thinglish.ts/EAM/layer2/M2MermaidAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/thinglish.ts/EAM/layer2/M2MermaidClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/thinglish.ts/EAM/layer2/M2OoshClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.ts/EAM/layer2/M2PlantUmlClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2ThinglishTypescriptClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.ts/EAM/layer2/M2TypescriptAttribute.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.ts/EAM/layer2/M2TypescriptClass.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.ts
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Interface.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Unit.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Tree.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Model.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/TypedModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ItemModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Displayable.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Component.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/View.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Defaults.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Mof.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/UcpUnit.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.js/EAM/layer3/File.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Folder.interface.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ImportModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/MethodModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/TypeAliasModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/ClassModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/FileModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.js/EAM/layer3/PackageModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/thinglish.js/EAM/layer2/Package.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.js/EAM/layer3/NpmDependencyModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/thinglish.js/EAM/layer2/NpmDependency.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.js/EAM/layer3/NpmPackageModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/thinglish.js/EAM/layer2/NpmPackage.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.js/EAM/layer3/PlantUmlServerModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/thinglish.js/EAM/layer2/PlantUmlServer.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.js/EAM/layer3/RadicalOopGateModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/thinglish.js/EAM/layer2/RadicalOopGate.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/NodeShellModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/NodeShell.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.js/EAM/layer3/OoshUnitModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/thinglish.js/EAM/layer2/OoshUnit.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/thinglish.js/EAM/layer2/Version.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer3/Web4MDAModel.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/Web4MDA.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/thinglish.js/EAM/layer2/M3Element.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/thinglish.js/EAM/layer2/M3Attribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/thinglish.js/EAM/layer2/M3Method.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/thinglish.js/EAM/layer2/M3Relationship.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/thinglish.js/EAM/layer2/M3Class.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/thinglish.js/EAM/layer2/M1Graph.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/thinglish.js/EAM/layer2/M1Sample.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/thinglish.js/EAM/layer2/M2AbstractAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/thinglish.js/EAM/layer2/M2AbstractClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/thinglish.js/EAM/layer2/M2AbstractCollection.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/thinglish.js/EAM/layer2/M2AbstractRelationship.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/thinglish.js/EAM/layer2/M2ES2020Attribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/thinglish.js/EAM/layer2/M2MermaidAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/thinglish.js/EAM/layer2/M2MermaidClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/thinglish.js/EAM/layer2/M2OoshClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/thinglish.js/EAM/layer2/M2PlantUmlAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/thinglish.js/EAM/layer2/M2PlantUmlClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishTypescriptClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/thinglish.js/EAM/layer2/M2TypescriptAttribute.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/thinglish.js/EAM/layer2/M2TypescriptClass.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Interface.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Interface.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Unit.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Unit.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Tree.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Tree.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Model.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Model.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypedModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypedModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ItemModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ItemModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Displayable.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Displayable.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Component.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Component.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/View.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/View.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Defaults.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Defaults.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Mof.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Mof.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpUnit.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpUnit.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/puml/EAM/layer3/File.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/svg/EAM/layer3/File.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Folder.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Folder.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/UcpComponent.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/UcpComponent.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/AttributeModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/AttributeModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ParameterModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ParameterModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ImportModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ImportModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/MethodModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/MethodModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/RelationshipModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/RelationshipModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/TypeAliasModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/TypeAliasModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/ClassModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/ClassModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/FileModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/FileModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/puml/EAM/layer2/DefaultFile.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/svg/EAM/layer2/DefaultFile.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/puml/EAM/layer2/DefaultFolder.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/svg/EAM/layer2/DefaultFolder.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/puml/EAM/layer3/PackageModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/svg/EAM/layer3/PackageModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/puml/EAM/layer2/Package.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/svg/EAM/layer2/Package.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/puml/EAM/layer3/NpmDependencyModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/svg/EAM/layer3/NpmDependencyModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/puml/EAM/layer2/NpmDependency.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/svg/EAM/layer2/NpmDependency.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/puml/EAM/layer3/NpmPackageModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/svg/EAM/layer3/NpmPackageModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/puml/EAM/layer2/NpmPackage.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/svg/EAM/layer2/NpmPackage.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/puml/EAM/layer3/PlantUmlServerModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/svg/EAM/layer3/PlantUmlServerModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/puml/EAM/layer2/PlantUmlServer.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/svg/EAM/layer2/PlantUmlServer.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/puml/EAM/layer3/RadicalOopGateModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/svg/EAM/layer3/RadicalOopGateModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/puml/EAM/layer2/RadicalOopGate.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/svg/EAM/layer2/RadicalOopGate.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/NodeShellModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/NodeShellModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/NodeShell.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/NodeShell.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/puml/EAM/layer3/OoshUnitModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/svg/EAM/layer3/OoshUnitModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/puml/EAM/layer2/OoshUnit.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/svg/EAM/layer2/OoshUnit.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/puml/EAM/layer2/Namespace.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/svg/EAM/layer2/Namespace.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/puml/EAM/layer2/Version.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/svg/EAM/layer2/Version.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer3/Web4MDAModel.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer3/Web4MDAModel.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/Web4MDA.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/Web4MDA.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/EAM/layer2/M3Element.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/EAM/layer2/M3Element.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/puml/EAM/layer2/M3Attribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/svg/EAM/layer2/M3Attribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/puml/EAM/layer2/M3Method.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/svg/EAM/layer2/M3Method.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/puml/EAM/layer2/M3Relationship.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/svg/EAM/layer2/M3Relationship.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/puml/EAM/layer2/M3Class.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/svg/EAM/layer2/M3Class.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/puml/EAM/layer2/M1Class.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/svg/EAM/layer2/M1Class.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/puml/EAM/layer2/M1Graph.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/svg/EAM/layer2/M1Graph.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/puml/EAM/layer2/M1Layout.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/svg/EAM/layer2/M1Layout.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/puml/EAM/layer2/M1Sample.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/svg/EAM/layer2/M1Sample.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/puml/EAM/layer2/M2AbstractAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/svg/EAM/layer2/M2AbstractAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/puml/EAM/layer2/M2AbstractClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/svg/EAM/layer2/M2AbstractClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/puml/EAM/layer2/M2AbstractCollection.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/svg/EAM/layer2/M2AbstractCollection.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/puml/EAM/layer2/M2AbstractRelationship.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/svg/EAM/layer2/M2AbstractRelationship.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/puml/EAM/layer2/M2ES2020Attribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/svg/EAM/layer2/M2ES2020Attribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/puml/EAM/layer2/M2ES2020Class.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/svg/EAM/layer2/M2ES2020Class.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/puml/EAM/layer2/M2MermaidAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/svg/EAM/layer2/M2MermaidAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/puml/EAM/layer2/M2MermaidClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/svg/EAM/layer2/M2MermaidClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/puml/EAM/layer2/M2OoshClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/svg/EAM/layer2/M2OoshClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/puml/EAM/layer2/M2PlantUmlAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/svg/EAM/layer2/M2PlantUmlAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/puml/EAM/layer2/M2PlantUmlClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/svg/EAM/layer2/M2PlantUmlClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/puml/EAM/layer2/M2ThinglishClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/svg/EAM/layer2/M2ThinglishClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/puml/EAM/layer2/M2ThinglishTypescriptClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/svg/EAM/layer2/M2ThinglishTypescriptClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/puml/EAM/layer2/M2TypescriptAttribute.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/svg/EAM/layer2/M2TypescriptAttribute.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/puml/EAM/layer2/M2TypescriptClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/svg/EAM/layer2/M2TypescriptClass.svg
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Interface.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Unit.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Tree.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Model.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypedModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ItemModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Displayable.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Component.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/View.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Defaults.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Mof.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpUnit.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/mmd/EAM/layer3/File.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Folder.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/UcpComponent.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/AttributeModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ParameterModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ImportModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/MethodModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/RelationshipModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/TypeAliasModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/ClassModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/FileModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFile/latest/src/mmd/EAM/layer2/DefaultFile.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/DefaultFolder/latest/src/mmd/EAM/layer2/DefaultFolder.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/mmd/EAM/layer3/PackageModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Package/latest/src/mmd/EAM/layer2/Package.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/mmd/EAM/layer3/NpmDependencyModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmDependency/latest/src/mmd/EAM/layer2/NpmDependency.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/mmd/EAM/layer3/NpmPackageModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/NpmPackage/latest/src/mmd/EAM/layer2/NpmPackage.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/mmd/EAM/layer3/PlantUmlServerModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/PlantUmlServer/latest/src/mmd/EAM/layer2/PlantUmlServer.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/mmd/EAM/layer3/RadicalOopGateModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/RadicalOopGate/latest/src/mmd/EAM/layer2/RadicalOopGate.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/NodeShellModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/NodeShell.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/mmd/EAM/layer3/OoshUnitModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/OoshUnit/latest/src/mmd/EAM/layer2/OoshUnit.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Namespace/latest/src/mmd/EAM/layer2/Namespace.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/Version/latest/src/mmd/EAM/layer2/Version.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer3/Web4MDAModel.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/Web4MDA.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/mmd/EAM/layer2/M3Element.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Attribute/latest/src/mmd/EAM/layer2/M3Attribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Method/latest/src/mmd/EAM/layer2/M3Method.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Relationship/latest/src/mmd/EAM/layer2/M3Relationship.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M3/M3Class/latest/src/mmd/EAM/layer2/M3Class.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Class/latest/src/mmd/EAM/layer2/M1Class.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Graph/latest/src/mmd/EAM/layer2/M1Graph.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Layout/latest/src/mmd/EAM/layer2/M1Layout.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M1/M1Sample/latest/src/mmd/EAM/layer2/M1Sample.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractAttribute/latest/src/mmd/EAM/layer2/M2AbstractAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractClass/latest/src/mmd/EAM/layer2/M2AbstractClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractCollection/latest/src/mmd/EAM/layer2/M2AbstractCollection.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2AbstractRelationship/latest/src/mmd/EAM/layer2/M2AbstractRelationship.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Attribute/latest/src/mmd/EAM/layer2/M2ES2020Attribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ES2020Class/latest/src/mmd/EAM/layer2/M2ES2020Class.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidAttribute/latest/src/mmd/EAM/layer2/M2MermaidAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2MermaidClass/latest/src/mmd/EAM/layer2/M2MermaidClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2OoshClass/latest/src/mmd/EAM/layer2/M2OoshClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlAttribute/latest/src/mmd/EAM/layer2/M2PlantUmlAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2PlantUmlClass/latest/src/mmd/EAM/layer2/M2PlantUmlClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishClass/latest/src/mmd/EAM/layer2/M2ThinglishClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2ThinglishTypescriptClass/latest/src/mmd/EAM/layer2/M2ThinglishTypescriptClass.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptAttribute/latest/src/mmd/EAM/layer2/M2TypescriptAttribute.mmd
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/MOF/M2/M2TypescriptClass/latest/src/mmd/EAM/layer2/M2TypescriptClass.mmd
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > has the radical-OOP shape (spec §3) 5ms
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > renders every existing M1 class as a PlantUML class diagram carrying its uuid 920ms
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > carries abstract, extends, visibility, static and getters in PlantUML syntax 1ms
+ ✓ test/MOF/M2/M2PlantUmlClass.test.ts > M2PlantUmlClass > INC-1b: the catalog oracle is FAILABLE — a M2PlantUmlClass that drops one class is RED (output vs catalog, never output vs itself) 27ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC8 — component-level typed init: new DefaultFolder().init({ … }) yields a FileModel, populated; the JSON is tsc-checked against FileModel 1076ms
+(node:3353738) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 1409ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC8 — the call site is user-centric (R1): the sample and every src site pass a JSON, never a constructed model; seed the two-step call → RED 11ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC9 — no boilerplate in the leaf: every default component (the classes realizing File or Folder directly, derived from the catalog) declares its model class and what it adds, nothing else 59ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member 15ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC11 — start() initialized the MOF model; init reads it to pick the model class; a class without a declared model does not guess 2ms
+ ✓ test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > is failable: a leaf whose runtime binding names the WRONG model class builds the wrong model — the declaration IS the truth the framework reads 1ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED) 375ms
+(node:3353805) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > create.result under REAL oosh: a GENERATED greeter returns via OOSH create.result (no shim) 29ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > create.result RUN is FAILABLE: a generated method that does NOT create.result yields empty $RESULT (seed -> RED) 40ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > round-trip: parse(generate(parse(x))) == parse(x) WITH uuids (deterministic, option C) for real odocker + oo 41ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2a: placement is INVARIANT under relocation — another cwd + an absolute gen root yield the identical MOF placement 1009ms
+(node:3353874) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > round-trip is FAILABLE: a dropped method in the text yields a different model (seed -> RED) 6ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > determinism sub-gate (option C): member uuids derive from owner+name, stable across parses 12ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > determinism is FAILABLE: a perturbed name / owner yields a different derived uuid (seed -> RED) 1ms
+ ✓ test/MOF/M2/M2OoshGate.test.ts > OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh > import-uuid determinism on the PROD surface: every OOSH unit that HAS imports gets a derived (deterministic) uuid — the REAL scripts plus the checked-in greeter as a guaranteed-non-empty guard (never hollow; a real script gaining imports is auto-covered) 7ms
+(node:3353818) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354049) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/SrcTypecheck.test.ts > src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/) > is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN 3110ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > has the radical-OOP shape (spec §3) 4ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > renders every existing M1 class as a Mermaid classDiagram carrying its uuid 431ms
+ ✓ test/MOF/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process 259ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > carries abstract, inheritance, visibility, static and getters in Mermaid syntax 1ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > derives nothing (no Mermaid renderer on the host; GitHub renders .mmd natively) 29ms
+ ✓ test/MOF/M2/M2MermaidClass.test.ts > M2MermaidClass > INC-1b: the catalog oracle is FAILABLE — a M2MermaidClass that drops one class is RED (output vs catalog, never output vs itself) 15ms
+ ✓ test/MOF/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model 685ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > generated JS is semantically identical: it executes as ES modules with the same behaviour 1478ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > invariance: a SOURCE-only change (an edited MOF class declaration + a stray MOF file) leaves all three renders byte-identical 3870ms
+(node:3354112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class > has the radical-OOP shape (spec §3) 4ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class > creates the existing M1 classes as ES2020: no types, no visibility, no abstract 452ms
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/odocker
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/oosh/EAM/layer2/oo
+(node:3354072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog > a node: import is UNREPRESENTABLE (rule 8): an import names its declaring CLASS, so the specifier is always derived relative — never a bare module 1ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs 3ms
+ ✓ test/MOF/M1/M1Catalog.test.ts > M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan > is failable: the exact-match gate catches an uncatalogued src class AND a dropped catalog entry 5ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types > is failable: the no-types check catches a TypeScript type annotation, passes clean ES2020 1ms
+ ✓ test/MOF/M2/M2ES2020Class.test.ts > M2ES2020Class · FAILABILITY (oopTester RANK-1): ES2020-no-types > INC-1b: the catalog oracle is FAILABLE — a M2ES2020Class that drops one class is RED (output vs catalog, never output vs itself) 24ms
+ ✓ test/MOF/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > is failable: a MOF module that throws under plain node is SEEN and named (seed -> RED) 79ms
+ ✓ test/MOF/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > RUNTIME BACKSTOP is failable: string-to-code in an executed MOF module THROWS under the plain-node gate, whatever the spelling (seed -> RED); plain code runs 92ms
+(node:3354128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > Web4MDA.sample() creates a Folder with a readme.md File among its children (a Folder narrows children to Files); uuids minted once 6ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > M1Sample walks the sample along the MODEL's containment ends: 2 units, 1 link named by the end 99ms
+(node:3354142) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE in src: no eval, no code built by Function — derived over every src file by the checker (they defeat any static proof) 1153ms
+(node:3354177) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > the object diagram carries both objects with their unit fields and the containment link 0ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > the committed artifacts ARE what the sample renders: puml, the md file on disk, and a real svg (visible skip) 77ms
+ ✓ test/MOF/M1/M1Sample.test.ts > M1Sample — Web4MDA creates a sample md file in a folder (Tron); rendered as an M0 object diagram from the units > is failable: a second file and a subfolder appear as more objects and links; an emptied folder renders none 158ms
+(node:3354194) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354181) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN 222ms
+(node:3354279) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 at RUNTIME: a class is NOT registered until its start() runs — start() IS the initialisation path, by behaviour 1ms
+(node:3354224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > has the radical-OOP shape, is named Web4MDA, and reads NO source: no fs reading, no parsing in the producer 4ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less 25ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > ground truth (2026-09-30, model): root Interface — UcpUnit extends File extends Tree; Unit <|-- Model; UcpUnit implements Unit, UcpComponent adds Displayable, Component, Folder; Container retired; 7 interfaces 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not) 10ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the PlantUML carries every node with its kind and generics, and every edge 11ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the committed layout puml Web4MDA-graph.puml IS what the model renders (reproduce, model-generated) 1ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC5 — style enforced: no attribute-assignment construction anywhere in src/ or the generated TypeScript of the EAMD.ucp layout (seed → RED) 49ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC5 — the catalog IS init literals: every entry returns new ClassModel().init({ and nested units are init({ too; no helper assignments 43ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — prettified: multi-line, one attribute per line, stable key order (uuid, name, then the class's declared order); a one-line blob → RED 18ms
+(node:3354311) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the committed svg is a real rendering of it (skipped visibly without a PlantUML server) 89ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a dropped node or edge is missing from the rendering 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a MISSING implements edge no longer renders + drifts from truth (seed -> RED) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a wrong KIND (class rendered as interface) is caught (seed -> RED) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: committed-vs-regenerated DRIFT is detected (seed -> RED) 0ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: a dropped EXTENDS edge with the node KEPT no longer renders + drifts (seed -> RED) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: ADDING a realization to a model produces a new <|.. edge in the graph (seed -> RED) 18ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > is failable: dropping a generalization empties the superclass getter AND the TS rendering loses extends (seed -> RED) 2ms
+ ✓ test/MOF/M1/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > INC-1b: the node oracle is FAILABLE — a graph produced from a catalog that loses one class is RED against the REAL catalog 15ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > Web4MDA-MOF: nodes == the WHOLE MOF on DISK (independent oracle) == the catalogued MOF classes + the PLACED unit (from its model) 4ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the PLACED unit is ONE node marked <<placed>>, drawn from catalog.placedModel() — never from its source (a renamed placed MODEL renames the node) 6ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > Web4MDA-MOF: edges == every generalization / realization / instanceOf relationship the catalog models between MOF nodes (derived), each rendered 8ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC7 — central defaults: ItemModel carries no empty placeholder; Defaults is the one place; changing it changes every model relying on it 1ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC7 — one defaults site: no other src file defines a display default; a second site → RED 19ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC5–AC7 — the generator enforces the init({ … }) style, prettified; defaults are central > AC6 — the generator reproduces the prettified style: the TS rendering of a catalog entry equals src (init literals survive the round trip) 64ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation > is failable: uuid/name NOT first is caught (seed -> RED) 1ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation > is failable: attributes after methods (declared-order violation) is caught (seed -> RED) 0ms
+ ✓ test/ModelStyle.test.ts > spec/model-json.md AC6 · key-order FAILABILITY (oopTester): the order-check catches a violation > the real catalog obeys both (positive, ground truth) 6ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > is failable: a class whose model was never attached answers type() undefined, and the catalog REPORTS it 251ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is the closure of Web4MDA plus the interface family: exactly 11 nodes, 14 edges, from the model (Tree = TreeNode, Container retired; File a Tree leaf; UcpUnit extends File) 122ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — no model stores a path under ANY name: the catalog attribute scan (/path/i, anywhere in the name) is empty 30ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 name scan is failable: a seeded `filePath` attribute is RED, named 15ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > has the radical-OOP shape (spec §3) 6ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > encodes PlantUML source the way plantuml.com does (deflate + PlantUML's alphabet) 45ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > uses the url of its model 2ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > reports an unreachable server as not reachable and throws on svg() 14ms
+ ✓ test/MOF/M2/M2OoshSha1.test.ts > M2OoshClass pure SHA-1 == node:crypto SHA-1 (spec 11 inc 2 replaced node:crypto; the OOSH uuids depend on it) > the pure SHA-1 equals node:crypto on every input — empty, every length 0..200 across the padding boundaries, unicode, surrogates, random 93ms
+ ✓ test/MOF/M2/M2OoshSha1.test.ts > M2OoshClass pure SHA-1 == node:crypto SHA-1 (spec 11 inc 2 replaced node:crypto; the OOSH uuids depend on it) > is failable through the SAME comparator: a digest that is wrong only past the 55-byte padding boundary is caught 25ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the focused M2AbstractClass diagram is its superclass CHAIN to UcpComponent<ClassModel> — derived from the model, the binding shown 22ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the committed puml of BOTH diagrams IS what the model renders (reproduce), and each svg is a real rendering (skipped visibly without a server) 10ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > INC 4b — every M2 class is modelled instanceOf EXACTLY ONE M3 element (spec rule 2): 15 edges, each target agreeing with an INDEPENDENT oracle (the model type both bind) 19ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > INC 4b is failable: a WRONG instanceOf target in the model is RED against the oracle (seed -> RED) 24ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > is failable: a MOF class DROPPED from the model, an EXTRA MOF edge, and a modelled instanceOf each change the diagram (seed -> RED) 32ms
+ ✓ test/MOF/M1/M1Graph.test.ts > AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog ClassModels, never from src/ > the MOF diagram is produced from the MODEL: a MOF class present only in a catalog (not on disk) IS a node — the producer never looks at src/ 18ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer > renders a class diagram to SVG on the configured server (skipped when no server is reachable) 49ms
+ ✓ test/PlantUmlServer.test.ts > PlantUmlServer · FAILABILITY (oopTester RANK-1): Welcome-page confound guard > is failable: the guard catches a server Welcome page, passes a real svg (server-independent) 5ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > draws it: interfaces stereotyped, generics kept, the two implements/extends families, no machinery, no models 2ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > the committed layout puml Web4MDA-interfaces.puml IS what the model renders; the full graph is untouched and separate 7ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > the committed svg is a real rendering (skipped visibly without a PlantUML server) 102ms
+stdout | test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances)
+AC2 value scan: CHECKED 10199 / ALLOWED 97 / TOTAL 10296 — PlantUmlServerModel.url = http://localhost:8089 [url] | NpmPackage.of().main = dist/Web4MDA.js [npm manifest] | NpmPackage.of().types = dist/Web4MDA.d.ts [npm manifest] | NpmPackage.of().startCommand = node scripts/node22.mjs 'node scripts/bootstrap.mjs' [npm manifest] | NpmPackage.of().testCommand = node scripts/node22.mjs 'node scripts/bootstrap.mjs test' [npm manifest] | catalog:ItemModel.methods[0].body[1] [method body] | catalog:Defaults.methods[1].body[0] [method body] | catalog:Mof.methods[4].body[13] [method body] | catalog:UcpUnit.methods[2].body[3] [method body] | catalog:UcpUnit.methods[9].body[0] [method body] | catalog:ClassModel.methods[2].body[0] [method body] | catalog:NpmPackage.methods[6].body[5] [method body] | catalog:NpmPackage.methods[7].body[6] [method body] | catalog:NpmPackage.methods[7].body[7] [method body] | catalog:NpmPackage.methods[7].body[9] [method body] | catalog:NpmPackage.methods[7].body[10] [method body] | catalog:NpmPackage.methods[7].body[15] [method body] | catalog:PlantUmlServerModel.attributes[0].initializer = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089' [url] | catalog:PlantUmlServer.methods[2].body[0] [method body] | catalog:NodeShell.methods[4].body[2] [method body] | catalog:NodeShell.methods[4].body[6] [method body] | catalog:NodeShell.methods[5].body[0] [method body] | catalog:NodeShell.methods[8].body[2] [method body] | catalog:OoshUnit.methods[1].body[0] [method body] | catalog:OoshUnit.methods[1].body[4] [method body] | catalog:OoshUnit.methods[1].body[5] [method body] | catalog:Namespace.methods[1].body[0] [method body] | catalog:Namespace.methods[2].body[2] [method body] | catalog:Web4MDA.methods[5].body[7] [method body] | catalog:Web4MDA.methods[6].body[0] [method body] | catalog:M1Class.methods[4].body[2] [method body] | catalog:M1Class.methods[4].body[3] [method body] | catalog:M1Graph.methods[10].body[0] [method body] | catalog:M1Graph.methods[10].body[6] [method body] | catalog:M1Graph.methods[10].body[15] [method body] | catalog:M1Graph.methods[16].body[0] [method body] | catalog:M1Layout.methods[1].body[12] [method body] | catalog:M1Layout.methods[2].body[4] [method body] | catalog:M1Layout.methods[2].body[5] [method body] | catalog:M1Layout.methods[2].body[7] [method body] | catalog:M1Layout.methods[11].body[5] [method body] | catalog:M1Layout.methods[11].body[6] [method body] | catalog:M1Layout.methods[20].body[0] [method body] | catalog:M1Layout.methods[22].body[0] [method body] | catalog:M1Sample.methods[5].body[0] [method body] | catalog:M1Sample.methods[6].body[0] [method body] | catalog:M1Sample.methods[6].body[7] [method body] | catalog:M1Sample.methods[6].body[10] [method body] | catalog:M1Sample.methods[6].body[15] [method body] | catalog:M1Sample.methods[6].body[16] [method body] | catalog:M1Sample.methods[6].body[17] [method body] | catalog:M1Sample.methods[6].body[26] [method body] | catalog:M1Sample.methods[13].body[3] [method body] | catalog:M2ES2020Class.methods[6].body[1] [method body] | catalog:M2ES2020Class.methods[25].body[0] [method body] | catalog:M2ES2020Class.methods[26].body[2] [method body] | catalog:M2ES2020Class.methods[26].body[3] [method body] | catalog:M2ES2020Class.methods[26].body[4] [method body] | catalog:M2ES2020Class.methods[26].body[8] [method body] | catalog:M2ES2020Class.methods[32].body[0] [method body] | catalog:M2MermaidAttribute.methods[0].body[1] [method body] | catalog:M2OoshClass.methods[2].body[0] [method body] | catalog:M2OoshClass.methods[2].body[1] [method body] | catalog:M2OoshClass.methods[2].body[5] [method body] | catalog:M2OoshClass.methods[5].body[1] [method body] | catalog:M2OoshClass.methods[5].body[12] [method body] | catalog:M2OoshClass.methods[5].body[18] [method body] | catalog:M2OoshClass.methods[6].body[0] [method body] | catalog:M2OoshClass.methods[6].body[1] [method body] | catalog:M2OoshClass.methods[7].body[0] [method body] | catalog:M2OoshClass.methods[7].body[5] [method body] | catalog:M2OoshClass.methods[7].body[9] [method body] | catalog:M2OoshClass.methods[7].body[13] [method body] | catalog:M2OoshClass.methods[7].body[14] [method body] | catalog:M2OoshClass.methods[7].body[16] [method body] | catalog:M2OoshClass.methods[8].body[1] [method body] | catalog:M2OoshClass.methods[9].body[4] [method body] | catalog:M2OoshClass.methods[9].body[9] [method body] | catalog:M2OoshClass.methods[10].body[2] [method body] | catalog:M2OoshClass.methods[10].body[5] [method body] | catalog:M2OoshClass.methods[12].body[4] [method body] | catalog:M2OoshClass.methods[12].body[5] [method body] | catalog:M2OoshClass.methods[13].body[4] [method body] | catalog:M2OoshClass.methods[15].body[0] [method body] | catalog:M2OoshClass.methods[19].body[1] [method body] | catalog:M2OoshClass.methods[19].body[2] [method body] | catalog:M2OoshClass.methods[19].body[3] [method body] | catalog:M2OoshClass.methods[19].body[4] [method body] | catalog:M2OoshClass.methods[19].body[7] [method body] | catalog:M2PlantUmlClass.methods[2].body[1] [method body] | catalog:M2PlantUmlClass.methods[6].body[0] [method body] | catalog:M2PlantUmlClass.methods[6].body[3] [method body] | catalog:M2ThinglishTypescriptClass.methods[1].body[0] [method body] | catalog:M2TypescriptClass.methods[1].body[0] [method body] | catalog:M2TypescriptClass.methods[1].body[14] [method body] | catalog:M2TypescriptClass.methods[1].body[26] [method body] | catalog:M2TypescriptClass.methods[5].body[0] [method body]
+
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — no field CARRIES a path value: every catalogued concrete model, the real sample tree and NpmPackage.of() (URL + npm manifest fields = named, counted allowances) 145ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 value scan is failable: a path smuggled into `description` is RED, named 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > path and breadcrumb are derived from the parent chain; a root is its own name 0ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 — re-parenting changes path and breadcrumb of EVERY descendant, observed BEFORE and AFTER the move 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2) > AC2 re-parenting is failable against the REAL class: memoizing UcpUnit.prototype.path (where path lives since UcpUnit extends File) makes the check RED 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > a path in an npm field NOT on the named list is RED; the same value on a listed field is ALLOWED and counted 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > the scan walks NESTED data: a stored path inside an array of objects is SEEN (the 91 ImportModel.from hole) — RED 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > an attribute INITIALIZER is allowed only when every path-like literal in it is a host URL — a smuggled path literal is RED 1ms
+ ✓ test/UcpComponent.test.ts > UcpComponent — the value-scan ALLOWANCES are named and failable (oopPO ruling 2026-09-29) > the URL allowance is http/https WITH A HOST ONLY: a file: URL or a host-less https:///x is a filesystem path — RED (oopTester finding A, oopPO inc-3) 0ms
+(node:3354339) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: focusing elsewhere or dropping an implements changes the closure 14ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: a dropped NODE removes it and its edge from the focused rendering (seed -> RED) 12ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: a dropped EXTENDS edge with the node KEPT no longer renders (seed -> RED) 6ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: committed-vs-model DRIFT is detected (seed -> RED) 1ms
+ ✓ test/MOF/M1/M1GraphFocus.test.ts > M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml > is failable: the focus FILTER is real — machinery/models in the full model are EXCLUDED from the focus (not vacuous) 11ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > has the radical-OOP shape (spec §3) 5ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > creates the existing M1 classes of this repository 41ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > renders each created M1 class to the source that exists on disk (modulo comments/blank lines) 23ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > is failable: a changed attribute no longer matches disk 3ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > MethodModel.typeParameters (eamd-ucp AC1 / OoshUnit): TypeScript + PlantUML render <…>, the JS family drops it — and it is failable 2ms
+ ✓ test/MOF/M2/M2TypescriptClass.test.ts > M2TypescriptClass > INC-1b: the catalog oracle is FAILABLE — a M2TypescriptClass that drops one class is RED (output vs catalog, never output vs itself) 24ms
+(node:3354367) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354377) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354395) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354326) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-graph.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-graph.svg
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > has the §3 shape, creates itself through M3Class, is the OOSH language 6ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > WRITES a ClassModel as an OOSH script: nouns=objects/verbs=methods, uuid header, source=import, no --flag 3ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > READS an OOSH script into a ClassModel: methods, params (<req>/<?opt>), private., source=import 6ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > ROUND-TRIP: render(parse(x)) is a fixed point — parsing generated OOSH regenerates it identically 4ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > is failable: a seeded --flag variant in generated OOSH breaks the no-flag assertion 1ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > RUNS under bash: the generated object.verb is callable and returns via the RESULT system (create.result) 6ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > synthetic unit is present (checked in — not hostage to /root/oosh) 0ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC round-trip (any box): parse(generate(parse(x))) == parse(x) WITH uuids on the synthetic unit 3ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC round-trip is FAILABLE (any box): a dropped method in the text yields a different model (seed -> RED) 2ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC determinism (any box): member uuids derive from owner+name, stable across parses on the synthetic unit 4ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > LOGIC generate is idempotent (any box): render(parse(x)) is a fixed point on the synthetic unit 2ms
+ ✓ test/MOF/M2/M2OoshClass.test.ts > M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md) > parses the REAL odocker + oo faithfully (skipped if /root/oosh is absent) 69ms
+ ✓ test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start(); 555ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > Tree is the TreeNode: parent + children of kind C (default Tree); a tree IS a container 4ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > LEAF: a File (a plain UcpUnit and a raw file alike) holds no children, by VALUE, and has no add() 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > LEAF is failable: a seeded File that HOLDS a pushed child, that silently LOSES it (a fresh [] per read), or that has add(), is reported (seed -> RED) 1ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > NOT A UNIT: File reaches Unit neither by extends nor by implements; UcpUnit IS a File and realises Unit 2ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > NOT A UNIT is failable: a seeded "File extends Unit" is reported (seed -> RED) 0ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINERS: Folder (UcpComponent) and Package add and NARROW children; a raw File as a UcpComponent child is refused — by type and at runtime 2ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > typeArguments catalog vs runtime (the plan's stale spot): the runtime getter == the catalog binding minus FORWARDED type parameters (header-only: `extends UcpUnit<M>`) 23ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > UNIT = uuid, UNREPRESENTABLE otherwise (oopPO ruling on oopTester finding 1): a concrete UcpUnit without a model does not COMPILE; NodeShell has its model and a uuid 10ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > PACKAGE REFUSES a non-component (oopPO ruling on oopTester finding 2): held-then-hidden was a silent loss — tsc rejects, runtime throws, nothing is held 2ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > PACKAGE REFUSES is failable: the base UcpComponent.add (the pre-fix path) ACCEPTS the NodeShell and the narrowed children HIDE it (seed -> the loss is real) 9ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINER RETIRED: no src/Container.ts, no catalog entry, no Container in any extends/implements/typeArguments/import/relationship 9ms
+ ✓ test/Tree.test.ts > spec/ucp.md T1–T6 — Tree = TreeNode, File a non-unit leaf, UcpUnit extends File (Tron 2026-09-30) > CONTAINER RETIRED is failable: a seeded realization of Container in one entry is SEEN (seed -> RED) 10ms
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-interfaces.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-interfaces.svg
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 — the layout JS EXECUTES: every generated ES module (js + thinglish.js) imports cleanly and exports its class 4673ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC5 — the tree is the only address: no writer in src/ concatenates a flat layout string (derived scan over every src file) 4ms
+ ✓ test/MOF/M1/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > rule 8 — ImportModel carries a CLASS reference, never a stored path: no catalogued import has a path-like declaredBy 1ms
+stdout | test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 (WIDENED to all docs): every npm-script named in README + every spec EXISTS in package.json, unless blockquoted or struck
+doc-rot ARM3 allowances (7) — every marked phantom, printed so no allowance hides:
+spec/bootstrap.md:11 build [blockquote]
+spec/bootstrap.md:19 generate:graph [struck]
+spec/bootstrap.md:19 generate:oosh [struck]
+spec/bootstrap.md:19 generate:sample [struck]
+spec/bootstrap.md:27 build [struck]
+spec/bootstrap.md:95 build [struck]
+spec/index.md:14 build [struck]
+
+(node:3354446) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM1: every spec/ file except index.md is referenced by spec/index.md 3ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM1 is failable: a spec the index never names is REPORTED (derived, not a hard list) 0ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM2: README points at spec/index.md, so it never duplicates a list that rots 0ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM2 is failable: a README that never links the index is REPORTED 0ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 (WIDENED to all docs): every npm-script named in README + every spec EXISTS in package.json, unless blockquoted or struck 15ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 GREEN direction on REAL disk: the allowance set is EXACT — an ADDED or a REMOVED allowance REDs (a marker is a disclosed exemption, never a silent one) 10ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 exact allowance set is failable BOTH ways: added, removed and duplicated allowances all differ from the asserted multiset 1ms
+ ✓ test/Spec.test.ts > spec + README stay TRUE by construction (doc-rot gate — derived from disk, never a hard list) > ARM3 RED direction is failable: a plain current-tense phantom instruction is a VIOLATION, a marked one is ALLOWED 1ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 11ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (1): a BUILT row naming a class that does not exist is RED with that reason 2ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (2): a SPECIFIED-ONLY row whose artifact already exists is RED (built but still marked specified) 1ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 (4): a SPECIFIED-ONLY row citing its ABSENT future path is GREEN (the spec-fixed name, not yet built) 3ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified) 0ms
+ ✓ test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated) 1ms
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-MOF.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-MOF.svg
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > both have the §3 shape and create themselves through M3Relationship; a collection IS a relationship 9ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > a relationship is 0..1 by default (one other thing, or none); a collection is 0..n (many) 1ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > the tree: parent is a relationship 0..1, children a collection 0..n — same uuid as their models, language-independent facts 1ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > src/Tree.ts is the TreeNode (Tron 2026-09-30): parent 0..1 AND children C 0..n (C = Tree), extends Interface; Container retired — reproduced from the model 31ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > every language renders a relationship end its own way; the same two ends, five renderings 26ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > in a CLASS (not an interface) an end is a field: parent = undefined, children = []; an end the class implements by its OWN accessor is that accessor 10ms
+ ✓ test/MOF/M2/M2AbstractRelationship.test.ts > M2AbstractRelationship ← M2AbstractCollection — a relationship end with multiplicity (Tron) > is failable: a seeded 1..n end renders as many and required 0ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > U: every model is a Unit and a unit enforces its uuid — every catalogued model class carries one at birth 39ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > C: a component is a TREE NODE, a unit — and a FOLDER (Tron, design A): Component extends Tree; UcpComponent implements Folder, holding its unit class + model files 2ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > C: the tree: Tree extends Interface; File extends Tree; Folder extends File; a component has a parent (its Package) — the Package holds it 2ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > C: before init() a component holds the empty model {} — a model with nothing yet — never a half unit 1ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > P: a package is the COMPONENT container — a component whose children are components (it narrows children: UcpComponent[]) 1ms
+ ✓ test/Package.test.ts > UCP — Unit · Component · Package (spec/ucp.md) > P: a package has a PackageModel whose name is the package path 0ms
+ ✓ test/Package.test.ts > UCP · FAILABILITY (oopTester RANK-1): every-unit-has-a-uuid > is failable: the v4-uuid gate rejects a unit stripped of its uuid, accepts a real one 12ms
+(node:3354452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > has the radical-OOP shape (spec §3) 6ms
+ ✓ test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > creates the existing abstract M1 classes: the model bases, the Thinglish interfaces, UcpComponent 37ms
+ ✓ test/MOF/M2/M2AbstractClass.test.ts > M2AbstractClass > forces every class it creates to be abstract 3ms
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-M2AbstractClass.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-M2AbstractClass.svg
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > every MOF component sits at Web4MDA/latest/MOF/<Mx>/<Component>/latest/src/… and its dotted name is EXACT 30ms
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > the committed gen/ holds exactly the derived MOF components per <Mx> folder, and gen/ holds only EAMD.ucp 30ms
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > rule 5 is failable: the NAMESPACE in the model moves the folder — a seeded MOF.M9 relocates the component, the src path does not 31ms
+ ✓ test/MOF/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > rule 5 — the namespace is a MODEL field: an empty namespace places the class in the package, never under MOF 9ms
+(node:3354478) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354486) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354515) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > has the radical-OOP shape; its dependencies are UNITS with uuids, not strings 7ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC2 by CONSTRUCTION: the model has no `scripts` field, only the two verb fields, so a THIRD verb is UNREPRESENTABLE — the gate is the proof, not the defence 17ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC5: the COMMITTED package.json is byte-identical to what the model renders 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC5 is failable: a changed model value no longer matches the committed file 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC6: the SEED is a SUBSET of the full render, checked by CONTENT not by key — which is what makes AC5 and AC6 cohere 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC16 is failable at CONTENT depth: a present-but-empty scripts.start or engines.node is MISSING, not satisfied 1ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC17: the rendered file carries ONLY npm keys — no uuid, displayName, icon or badge (npm would carry our metadata) 2ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > AC16: write() REFUSES a broken render and touches NO file — proven in a SCRATCH root, never against the real manifest 5ms
+ ✓ test/NpmPackage.test.ts > NpmPackage — package.json under unit management (spec/bootstrap.md rule 5, increment 2) > the ORDERING is a contract rule: main() regenerates package.json BEFORE install, so the dependency UNITS are what gets installed 2ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > M3Method and M3Relationship have the radical-OOP shape (spec §3) and name themselves 10ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > M3Class contains M3Attribute, M3Method and M3Relationship — as relationships, each an M3 element with a uuid 2ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > the targets are the M3 elements themselves, not literals: their names come from the elements 0ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > is failable: a relationship built from a foreign model is not a containment 2ms
+ ✓ test/MOF/M3/M3Relationship.test.ts > M3Relationship — minimal M3: a class CONTAINS attributes and methods (Tron) > an uninitialised M3Class contains nothing; init() is what establishes the M3 relationships 0ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R2 — read returns a rehydrated MODEL instance (the sh twin of init(json)) 4ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R1 — the input is a UNIT not a script: an executable (non-assignment) line is a LOUD, named error 2ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R3 — the mapping is DERIVED from the model, undeclared key is a LOUD, named error (never guessed) 1ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R4 — round-trip BOTH directions, and TYPED (bool survives, not stringified) 2ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R4 — a value containing a single quote (apostrophe) round-trips (sh escape) 1ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R5 — no machine defaults: the unit path is a required parameter; absent → loud error 4ms
+ ✓ test/OoshUnit.test.ts > OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, AC-R1..R6) > AC-R6 — FAILABLE: seed each violation and observe it caught (a gate that cannot fail is not a gate) 1ms
+ ✓ test/RadicalOopGate.test.ts > RadicalOopGate > passes a class with the spec §3 shape 3ms
+ ✓ test/RadicalOopGate.test.ts > RadicalOopGate > is failable: names every violation of a bad class 2ms
+ ✓ test/RadicalOopGate.test.ts > RadicalOopGate > gates itself 0ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > has the radical-OOP shape and IS a Folder (a DefaultFolder) 3ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > AC3 — declare is idempotent and nested: twice → one com → one ceruleanCircle; the same leaf both times 2ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > AC3 is failable: the "exactly one" count SEES a duplicate segment when one exists 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > the dotted namespace is DERIVED from the breadcrumb, never stored: re-parenting under another Namespace changes it 0ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > names are unique per parent REGARDLESS of kind: a same-named non-Namespace sibling is a NAMED error, never a 2nd sibling 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > a missing `under` is a NAMED error, never a raw TypeError 1ms
+ ✓ test/Namespace.test.ts > Namespace — a Folder per dotted segment (spec/eamd-ucp.md rule 2, AC3) > a plain folder is identified by EXACT class: a component that builds on DefaultFolder IS a namespace segment (oopTester finding C) 1ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > has the radical-OOP shape (spec §3) and names itself 4ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > instantiates an M2 attribute with its model (generic construction, no ctor args) 1ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > every M2 attribute class has the §3 shape and creates itself through M3Attribute 2ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > the SAME attribute model renders differently in every language (same uuid, different syntax) 1ms
+ ✓ test/MOF/M3/M3Attribute.test.ts > M3Attribute > TypeScript is the only language that renders override; Mermaid maps generics to ~ 0ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > Web4MDA.sample() is a DefaultFolder named sample with ONE child: a plain readme.md DefaultFile (not a subfolder) 3ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > renders the folder, the md DefaultFile, and the children containment link 1ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > the committed layout puml Web4MDA-sample.puml IS what the model renders (reproduce) 0ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > is failable: a sample folder with the readme.md child dropped renders WITHOUT it (seed -> RED) 10ms
+ ✓ test/M1Sample.test.ts > M1Sample — the M0 sample (Web4MDA.sample): a readme.md DefaultFile in a DefaultFolder, rendered from the model > is failable: committed-vs-rendered DRIFT is detected (seed -> RED) 0ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > has the radical-OOP shape and IS a Namespace (so a Folder) 3ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > AC4 — a component folder holds exactly ONE `latest` Version, however often it is asked for 1ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > AC4 is failable: the "exactly one latest" check SEES a second Version when one exists 0ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > the model admits named siblings (a semver tag) beside latest 1ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > Version.latest over an existing NON-Version child named latest is a NAMED error — one latest per component 1ms
+ ✓ test/Version.test.ts > Version — a Namespace inside a UcpComponent folder (spec/eamd-ucp.md rule 3, AC4) > AC3 — a component version namespace is com.ceruleanCircle.Web4MDA.latest: Namespaces, the component and its Version; plain folders are not segments 1ms
+(node:3354586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/TestBudget.test.ts > test budget — a test over 2.5s WITHOUT an explicit timeout is RED, named (the DERIVED rule, vitest.config.ts) > the rule lives in the REAL config: the default testTimeout is 2500 ms 3ms
+ ✓ test/TestBudget.test.ts > test budget — a test over 2.5s WITHOUT an explicit timeout is RED, named (the DERIVED rule, vitest.config.ts) > is failable: under the real config an unbudgeted 2.8s test times out, named; a budgeted one passes 6277ms
+ ✓ test/MOF/M1/M1Class.test.ts > M1Class > has the radical-OOP shape (spec §3) 3ms
+ ✓ test/MOF/M1/M1Class.test.ts > M1Class > answers honestly without a metaclass 0ms
+(node:3354546) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3354617) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/Model.test.ts > Model > is abstract with a parameterless constructor; {} is the empty model before init(), typed Partial<Model> (spec §3) 3ms
+ ✓ test/Model.test.ts > Model > is a Unit (spec/ucp.md): Model extends Unit extends Interface, and a unit enforces its uuid 0ms
+(node:3354640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/sample/readme.md
+gen/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-sample.svg
+ ✓ test/Web4MDA.test.ts > Web4MDA > has an empty, parameterless constructor (spec §3) 3ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > is not initialized after construction; its model is the empty JSON {} (spec §3) 2ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > init() sets the model, marks initialized, and returns this (spec §3) 3ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > describes itself from its model 0ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > start() does nothing when imported (not the entry point) 2ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > start() runs when this module is the entry point, and exposes the whole chain as Web4MDA.running (AC3: every step awaited) 7313ms
+ ✓ test/Web4MDA.test.ts > Web4MDA > start() sets no chain running when this module is NOT the entry point (the guard is the only path) 0ms
+ ✓ test/MOF/M1/M1GraphNoSourceRead.test.ts > AC4 behavioural — the diagrams are rendered from the MODEL: NO file is read while rendering > differential: a MODEL change moves the render — the invariance probe is live, not blind 2945ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and leaves git status gen empty 7937ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error 8120ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json 13614ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC6 cold-half is failable: an incomplete regeneration (a lost dependency unit) does not match the full manifest -> RED 1ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC5 at the ROOT (outside gen/): the atomic WRITE path produces bytes byte-identical to the committed root package.json 11ms
+ ✓ test/BootstrapSeed.test.ts > bootstrap AC6 cold-half + AC5 root (oopTester) > AC5 root is failable: a drifted written manifest no longer matches the committed root file -> RED 1ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > AC2 — TWO verbs (amended 2026-09-28), both through the launcher: package.json declares exactly `start` and `test`, wrapped (bootstrap.md rule 1/4) 2ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > AC2 is failable both ways: a THIRD script is seen, and a removed `test` is seen 2ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > under node 22 the launcher is a pass-through: the same artifacts, no re-exec message 5653ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > NODE-INDEPENDENT: resolution is pure — the first candidate probing >= 22 wins, in the declared order; none → undefined (the last resort) 1ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > NODE-INDEPENDENT: the last resort is a message with the requirement and the install hint — only when nothing resolves 0ms
+ ✓ test/Node22.test.ts > node22 launcher — npm run <anything> simply WORKS from a plain shell, whatever the ambient node (Tron: "I want it to WORK") > is failable: with the resolution seeded to find nothing, the launcher prints the last resort and exits 1 (proven on the current node) 55ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED 6150ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step removed from the `generate` chain — its artifacts are not produced → RED 5413ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a stale committed gen file — the real pipeline rewrites it, so gen/ is not what was committed → RED 6316ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file 6204ms
+ ✓ test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED) 5043ms
+
+ Test Files  47 passed (47)
+      Tests  350 passed | 2 skipped (352)
+   Start at  11:45:06
+   Duration  38.57s (tests 83%, transform 11%, setup 5%, import 2%)
+

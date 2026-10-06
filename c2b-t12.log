@@ -1,0 +1,90 @@
+(node:1855995) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1856007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:1856087) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1856086) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofPlainNode.test.ts (3 tests | 1 failed) 287ms
+   ❯ AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) (3)
+     × every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process 157ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofPlainNode.test.ts > AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md) > every src/MOF class has committed JS under gen/, and ALL of it imports, constructs and init()s under a plain-node child process
+AssertionError: expected [ 'M1Catalog', 'M1Class', …(22) ] to deeply equal [ 'M1Catalog', …(47) ]
+
+- Expected
++ Received
+
+  [
+    "M1Catalog",
+-   "M1Catalog.class",
+    "M1Class",
+-   "M1Class.class",
+    "M1Graph",
+-   "M1Graph.class",
+    "M1Layout",
+-   "M1Layout.class",
+    "M1Sample",
+-   "M1Sample.class",
+    "M2AbstractAttribute",
+-   "M2AbstractAttribute.class",
+    "M2AbstractClass",
+-   "M2AbstractClass.class",
+    "M2AbstractCollection",
+-   "M2AbstractCollection.class",
+    "M2AbstractRelationship",
+-   "M2AbstractRelationship.class",
+    "M2ES2020Attribute",
+-   "M2ES2020Attribute.class",
+    "M2ES2020Class",
+-   "M2ES2020Class.class",
+    "M2MermaidAttribute",
+-   "M2MermaidAttribute.class",
+    "M2MermaidClass",
+-   "M2MermaidClass.class",
+    "M2OoshClass",
+-   "M2OoshClass.class",
+    "M2PlantUmlAttribute",
+-   "M2PlantUmlAttribute.class",
+    "M2PlantUmlClass",
+-   "M2PlantUmlClass.class",
+    "M2ThinglishClass",
+-   "M2ThinglishClass.class",
+    "M2ThinglishTypescriptClass",
+-   "M2ThinglishTypescriptClass.class",
+    "M2TypescriptAttribute",
+-   "M2TypescriptAttribute.class",
+    "M2TypescriptClass",
+-   "M2TypescriptClass.class",
+    "M3Attribute",
+-   "M3Attribute.class",
+    "M3Class",
+-   "M3Class.class",
+    "M3Method",
+-   "M3Method.class",
+    "M3Relationship",
+-   "M3Relationship.class",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofPlainNode.test.ts:77:33
+     75|     expect(abstracts).toContain('M3Element');
+     76|     const result = new PlainNodeMof().init(process.cwd()).run(expected…
+     77|     expect(result.files.sort()).toEqual(expected); // coverage: every …
+       |                                 ^
+     78|     expect(result.fail).toEqual([]);
+     79|     expect(result.ok.sort()).toEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 26 passed (27)
+   Start at  22:51:37
+   Duration  2.18s (transform 49%, tests 29%, setup 18%, import 4%)
+

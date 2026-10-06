@@ -1,0 +1,95 @@
+(node:518768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:518806) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /root/oopExpert-wt
+
+(node:518971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:518972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/MOF/M3/M3Class.test.ts (13 tests | 1 failed) 514ms
+   ❯ M3Class (13)
+     × spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919) 57ms
+ ❯ test/Type.test.ts (9 tests | 1 failed) 4109ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site 1094ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site
+AssertionError: each of the 19 seeds is a site, named by its METHOD: expected [] to deeply equal [ 'bootalias', 'bootapply', …(17) ]
+
+- Expected
++ Received
+
+- [
+-   "bootalias",
+-   "bootapply",
+-   "bootbind",
+-   "bootcall",
+-   "bootcallCall",
+-   "bootcallback",
+-   "bootcomma",
+-   "bootconstKey",
+-   "bootdestructure",
+-   "bootelement",
+-   "bootforEach",
+-   "bootholder",
+-   "bootnamespaceImport",
+-   "bootoptional",
+-   "bootparen",
+-   "bootreflectApply",
+-   "bootregexBefore",
+-   "bootrenamedImport",
+-   "boottemplateKey",
+- ]
++ []
+
+ ❯ test/Type.test.ts:410:77
+    408|       const sites = rule.callSites([...new Sources().init('Components'…
+    409|       const seeded = sites.filter((site) => site.file.startsWith(scrat…
+    410|       expect(seeded, 'each of the 19 seeds is a site, named by its MET…
+       |                                                                             ^
+    411|       expect(sites.filter((site) => site.file === new Source().init().…
+    412|       expect(sites.some((site) => site.file === control), 'the control…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/MOF/M3/M3Class.test.ts > M3Class > spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)
+AssertionError: M1/M1Layout: expected 'import type { ClassModel } from \'Cla…' to be 'import type { ClassModel } from \'Cla…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -49,11 +49,11 @@
+      const probe = new M1Layout().init();
+      probe.standIn = true; // a PATH-ONLY layout: component folders are stood in by DefaultFolder — their classes are what this loads
+      probe.layOut(catalog);
+      for (const c of catalog.classes()) {
+        if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;
+-       const specifier = `./${probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`)}` as const; // the repo MIRRORS the layout (rule 6): the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)
++       const specifier = probe.specifier('M1Layout', c.name, 'ts', `${c.name}.js`); // the repo MIRRORS the layout (spec/component-model.md rule 6): the layout's own relative walk
+        const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature
+        const ctor = module[c.name];
+        if (ctor === undefined) throw new Error(`M1Layout.load: ${specifier} does not export a class '${c.name}'`);
+        M1Layout.components.set(c.name, ctor);
+      }
+
+ ❯ test/MOF/M3/M3Class.test.ts:231:99
+    229|         expect(entry, `${level}/${name} has no MOF.${level} catalog en…
+    230|         if (entry === undefined) continue;
+    231|         expect(new Reproduced().init(ts.create(entry).toSource()).toSt…
+       |                                                                                                   ^
+    232|         reproduced++;
+    233|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  16:59:22
+   Duration  5.50s (tests 66%, transform 26%, setup 7%, import 1%)
+
