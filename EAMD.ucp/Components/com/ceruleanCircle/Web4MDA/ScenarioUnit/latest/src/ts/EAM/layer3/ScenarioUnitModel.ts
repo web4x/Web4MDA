@@ -11,4 +11,8 @@ export class ScenarioUnitModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static override get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+    return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
+  }
 }

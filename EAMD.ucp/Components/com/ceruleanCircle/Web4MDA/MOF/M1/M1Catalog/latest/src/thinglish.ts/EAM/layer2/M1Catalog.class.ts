@@ -55,7 +55,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * never writes it; the reproduce gate proves catalog -> TypeScript == the components' src.
    */
   get heldLanguage(): M2ES2020Class {
-    return new M2TypescriptClass().init();
+    return new M2TypescriptClass().init().resolving(this);
   }
 
   /** The languages every M1 class is generated in. */
@@ -665,6 +665,41 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   /** The Thinglish interfaces among the M1 classes: abstract classes extending `Interface`. */
   interfaceClasses(): ClassModel[] {
     return this.classes().filter((c) => c.isInterface);
+  }
+
+  /**
+   * How every reference end of every MODEL class rehydrates (spec/model-json.md "Typed references", AC12 + the 2026-10-06
+   * polymorphism amendment) — RESOLVED HERE, at generation time, from the catalog (ruling 75c82049; never a hand table, and
+   * `Model` never imports the catalog). Per model: end name → the class to rebuild it as — the declared target when it is
+   * concrete (exact, or the declared class when it has concrete subclasses: a disclosed lossy residual), the UNIQUE concrete
+   * subclass of an abstract target — or a refusal sentence when an abstract target has several concrete subclasses (the
+   * by-value JSON carries no type discriminator). An abstract target with NO concrete subclass fails generation by name.
+   * One pass: `classes()` builds fresh models, so the renderers ask once per generation.
+   */
+  referenceEnds(): Map<string, Record<string, string>> {
+    const all = this.classes();
+    const parent = new Map(all.map((c) => [c.name, c.superclass.replace(/<.*>$/, '')]));
+    const concrete = all.filter((k) => !k.isAbstract && !k.isInterface);
+    const found = new Map<string, Record<string, string>>();
+    for (const c of all.filter((k) => this.extendsClass(parent, k.name, Model.name))) {
+      const ends: Record<string, string> = {};
+      for (const r of c.relationships.filter((e) => e.kind === 'contains' && e.name !== '')) {
+        const target = all.find((k) => k.name === r.target);
+        const subclasses = concrete.filter((k) => this.extendsClass(parent, k.name, r.target)).map((k) => k.name);
+        if (target === undefined || !target.isAbstract) ends[r.name] = r.target;
+        else if (subclasses.length === 1) ends[r.name] = subclasses[0] ?? r.target;
+        else if (subclasses.length === 0) throw new Error(`M1Catalog.referenceEnds: ${c.name}.${r.name} targets the abstract ${r.target}, which has NO concrete subclass in the catalog - nothing to rehydrate as; generation refused (spec/model-json.md AC12)`);
+        else ends[r.name] = `${c.name}.${r.name}: ${r.target} is abstract with several concrete subclasses (${subclasses.join(', ')}) - the by-value JSON carries no type discriminator, so init refuses rather than guess (spec/model-json.md AC12)`;
+      }
+      if (Object.keys(ends).length > 0) found.set(c.name, ends);
+    }
+    return found;
+  }
+
+  /** Does the class `name` extend `ancestor` (transitively, generics stripped), per the `parent` map of the catalog? */
+  private extendsClass(parent: Map<string, string>, name: string, ancestor: string): boolean {
+    for (let s = parent.get(name) ?? ''; s !== ''; s = parent.get(s) ?? '') if (s === ancestor) return true;
+    return false;
   }
 
   /** `src/Web4MDA.ts` */

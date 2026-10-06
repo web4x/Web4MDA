@@ -8,4 +8,8 @@ export class LinkModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get references() {
+    return { folder: DefaultFolder, ior: Ior };
+  }
 }

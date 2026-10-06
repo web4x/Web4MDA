@@ -17,6 +17,8 @@ import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/sr
 
 export class M2ES2020Class extends UcpComponent<ClassModel> {
   private layout: M1Layout | undefined = undefined;
+  private catalog: M1Catalog | undefined = undefined;
+  private referenceEnds: Map<string, Record<string, string>> | undefined = undefined;
   constructor() {
     super();
   }
@@ -46,6 +48,12 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this;
   }
 
+  resolving(catalog: M1Catalog): this {
+    this.catalog = catalog;
+    this.referenceEnds = undefined;
+    return this;
+  }
+
   importFileOf(i: ImportModel): string {
     return `${i.declaredBy}.js`;
   }
@@ -62,8 +70,18 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   create(classModel: ClassModel): M1Class {
     const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);
     if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);
+    const derived = Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\w*$/.test(n) && !classModel.imports.some((i) => i.name === n));
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
+      imports: [
+        ...classModel.imports,
+        ...derived.map((n) =>
+          new ImportModel().init({
+            name: n,
+            declaredBy: n,
+          }),
+        ),
+      ],
       level: 'M1',
       language: this.language,
     });
@@ -71,6 +89,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   createExisting(catalog: M1Catalog): M1Class[] {
+    this.resolving(catalog);
     return catalog.classes().map((c) => this.create(c));
   }
 
@@ -191,13 +210,29 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return '';
   }
 
+  protected referencesLines(c: ClassModel): string[] {
+    const ends = Object.entries(this.endsOf(c.name));
+    if (ends.length === 0) return [];
+    const record = ends.map(([end, to]) => `${end}: ${/^[A-Za-z_]\w*$/.test(to) ? to : `'${to}'`}`).join(', ');
+    return ['', `  static ${this.overrideKeyword(c)}get references()${this.referencesReturnType()} {`, `    return { ${record} };`, '  }'];
+  }
+
+  protected referencesReturnType(): string {
+    return '';
+  }
+
+  private endsOf(name: string): Record<string, string> {
+    if (this.referenceEnds === undefined) this.referenceEnds = this.catalog === undefined ? new Map() : this.catalog.referenceEnds();
+    return this.referenceEnds.get(name) ?? {};
+  }
+
   protected attributeLine(a: AttributeModel): string {
     return `  ${new M2ES2020Attribute().init(a).toSource()}`;
   }
 
   protected constructorLines(c: ClassModel): string[] {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.implementsLines(c), ...this.templateLines(c)];
+    return [...ctor, ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
   }
 
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {

@@ -5,5 +5,8 @@ classDiagram
     +constructor()
     +toJSON() Json<this>
     +init(json) this
+    +references$ Record<string, Reference>
+    -rehydrated(json) object
+    -rehydrate(key, target, stored) unknown
   }
   Unit <|-- Model

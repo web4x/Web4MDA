@@ -410,6 +410,16 @@ export class M2TypescriptClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
+          uuid: '72e6658f-0fa2-41f3-a615-361113f0b5bb',
+          name: 'referencesReturnType',
+          returnType: 'string',
+          body: [
+            "return ': Record<string, (new () => { init(json?: unknown): unknown }) | string>';",
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+        new MethodModel().init({
           uuid: '02cacf99-4638-4e44-861c-1d690e4a9b44',
           name: 'attributeLine',
           parameters: [

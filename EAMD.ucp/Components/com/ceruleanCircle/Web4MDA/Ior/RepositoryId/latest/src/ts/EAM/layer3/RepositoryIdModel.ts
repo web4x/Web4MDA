@@ -8,4 +8,8 @@ export class RepositoryIdModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static override get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+    return { namespace: Namespace, version: Version };
+  }
 }

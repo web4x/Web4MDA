@@ -7,4 +7,8 @@ export class ObjectKeyModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static override get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+    return { repositoryId: RepositoryId };
+  }
 }

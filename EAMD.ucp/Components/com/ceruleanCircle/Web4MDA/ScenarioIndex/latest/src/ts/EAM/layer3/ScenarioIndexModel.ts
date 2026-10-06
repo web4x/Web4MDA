@@ -6,4 +6,8 @@ export class ScenarioIndexModel extends FileModel {
   constructor() {
     super();
   }
+
+  static override get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+    return { profile: InternetProfile };
+  }
 }

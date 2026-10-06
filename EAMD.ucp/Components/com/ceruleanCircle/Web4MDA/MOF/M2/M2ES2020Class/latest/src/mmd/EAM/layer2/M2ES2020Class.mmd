@@ -2,12 +2,15 @@ classDiagram
   %% M2ES2020Class — M1 class bcfb1c93-fe8e-496a-a9ba-602554d1f936
   class M2ES2020Class {
     -M1Layout | undefined layout
+    -M1Catalog | undefined catalog
+    -Map~string, Record~string, string~~ | undefined referenceEnds
     +constructor()
     +language string
     +extension string
     +extensionOf(_c) string
     +directory string
     +within(layout) this
+    +resolving(catalog) this
     +importFileOf(i) string
     +specifier(c, i) string
     +rendersDefaultChains boolean
@@ -33,6 +36,9 @@ classDiagram
     #templateLines(c) string[]
     #typeParametersReturnType() string
     #typeArgumentsReturnType() string
+    #referencesLines(c) string[]
+    #referencesReturnType() string
+    -endsOf(name) Record<string, string>
     #attributeLine(a) string
     #constructorLines(c) string[]
     #methodLines(m, _c) string[]

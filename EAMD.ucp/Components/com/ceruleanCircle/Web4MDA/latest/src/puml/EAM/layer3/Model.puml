@@ -4,5 +4,8 @@ abstract class Model extends Unit {
   +constructor()
   +toJSON(): Json<this>
   +init(json: Init<this>): this
+  +{static} references: Record<string, Reference>
+  -rehydrated(json: object): object
+  -rehydrate(key: string, target: new () => { init(json?: unknown): unknown }, stored: unknown): unknown
 }
 @enduml

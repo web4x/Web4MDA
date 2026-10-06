@@ -2,12 +2,15 @@
 ' M2ES2020Class — M1 class bcfb1c93-fe8e-496a-a9ba-602554d1f936
 class M2ES2020Class extends UcpComponent {
   -layout: M1Layout | undefined = undefined
+  -catalog: M1Catalog | undefined = undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
   +constructor()
   +language: string
   +extension: string
   +extensionOf(_c: ClassModel): string
   +directory: string
   +within(layout: M1Layout): this
+  +resolving(catalog: M1Catalog): this
   +importFileOf(i: ImportModel): string
   +specifier(c: ClassModel, i: ImportModel): string
   +rendersDefaultChains: boolean
@@ -33,6 +36,9 @@ class M2ES2020Class extends UcpComponent {
   #templateLines(c: ClassModel): string[]
   #typeParametersReturnType(): string
   #typeArgumentsReturnType(): string
+  #referencesLines(c: ClassModel): string[]
+  #referencesReturnType(): string
+  -endsOf(name: string): Record<string, string>
   #attributeLine(a: AttributeModel): string
   #constructorLines(c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
