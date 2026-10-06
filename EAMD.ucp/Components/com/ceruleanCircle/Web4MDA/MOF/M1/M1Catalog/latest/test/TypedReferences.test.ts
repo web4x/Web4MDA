@@ -1,11 +1,12 @@
+// test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { FileModel } from '../src/ts/EAM/layer3/FileModel.js';
-import { Model } from '../src/ts/EAM/layer3/Model.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { OoshUnit } from '../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
-import { Generated } from './Generated.js';
+import { FileModel } from '../../../../../latest/src/ts/EAM/layer3/FileModel.js';
+import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
+import { Generated } from '../../../../../latest/test/Generated.js';
 
 /**
  * D2 / Spec 7 AC12 (oopTester I6, red first on 3a2288e) — every concrete MODEL class round-trips through BOTH paths a
