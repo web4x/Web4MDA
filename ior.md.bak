@@ -1,0 +1,65 @@
+# IOR — a typed UcpComponent with CORBA IOR extensions
+
+*Spec 14 — **owned by oopPO**. Status: **I1 built (not ruled DONE); I2–I3 specified — not built.** Plan of record: [plans/2026-10-01-typed-ior.md](plans/2026-10-01-typed-ior.md) (approved by Tron in plan mode, as-is).*
+
+## Tron's directive (verbatim, 2026-10-01)
+
+> "plan IOR as a typed UcpComponent not a string wrapping URL in radical oop with corba ior extensions"
+
+Approved in plan mode **as-is** — so the plan's recommended defaults are the ruling: **F1 = YES**, **F2 = corbaloc-style comma list**, **F3 = SecureTransport only** (rules 4–6 below).
+
+## Why — measured at Web4MDA `950a241`
+
+[scenario.md](scenario.md) §3 already states the law: *an IOR is a class, never a bare string in code; the JSON carries its string form.* The code does not yet obey it:
+- `Ior` is a class, but `IorModel` is **flat untyped strings** (`scheme`, `host`, `port`, `namespace` as a dotted string, `version` as a string); `parse` is a stub.
+- **Every user holds IORs as bare strings** — `ScenarioUnitModel.ior` / `ownerIor` / `links` / `copies`, and `ScenarioUnit.typePath` takes the string apart with `split('/')`. `ScenarioIndexModel` keeps its own `host` / `port`.
+
+## Rules
+
+1. **An IOR is a graph of typed units, CORBA-shaped.** CORBA: `IOR = type_id + sequence<TaggedProfile>`; an IIOP profile = host, port, object_key, `sequence<TaggedComponent>`. Each concept is its own UcpComponent (own Model, one type per file, catalogued, generated to every target), held through **relationship ends, never strings**:
+
+   | Class | CORBA concept | Holds |
+   |---|---|---|
+   | `Ior` | IOR | `typeId: RepositoryId` (~~1~~ **0..1 in I1–I2** — the current instance form carries no type; **1 from I3**, rule 4), `profiles: TaggedProfile` (collection **1..n**) |
+   | `RepositoryId` | type_id | `namespace: Namespace` (an instance of the existing component), `name`, `version: Version` (an instance) → renders `ns.Name.version` |
+   | `TaggedProfile` (abstract) | TaggedProfile `{tag, data}` | `tag`; `components: TaggedComponent` (0..n) |
+   | `InternetProfile` extends `TaggedProfile` | TAG_INTERNET_IOP | `host`, `port`, `objectKey: ObjectKey` |
+   | `ObjectKey` | object_key | the component key (the type itself) **or** an instance `uuid` |
+   | `TaggedComponent` (abstract) | TaggedComponent `{tag, data}` | `tag` — the extension slot |
+   | `SecureTransport` extends `TaggedComponent` | TAG_SSL_SEC_TRANS | TLS required (+ port) |
+
+2. **Component vs instance is what the `ObjectKey` keys** — the type itself, or an instance uuid — never a `scheme` string.
+3. **The string form exists only at the transport boundary** (the scenario-unit JSON): produced by `toString()`, consumed by `parse()`. Single profile, no tagged components ⇒ **byte-identical** to the SC4 strings of [scenario.md](scenario.md).
+4. **F1 — every instance IOR carries its type** (CORBA: every IOR has a type_id): `ior:instance://<host>:<port>/<ns>.<Name>.<version>/<uuid>`. `parse` also accepts the old untyped instance form once, and `toString` emits the new one.
+5. **F2 — multiple profiles = the same object reachable at several endpoints** (CORBA fail-over), string form borrows corbaloc's address list: `ior:component://h1:p1,h2:p2/<ns>.<Name>.<version>`.
+6. **F3 — first tagged component: `SecureTransport` only.** Tagged components render in the scenario unit's JSON next to the IOR string, never inside a hand-parsed suffix. An **unknown tag is preserved** as a generic `TaggedComponent`, never dropped (CORBA rule).
+7. **`parse()` is side-effect-free:** it builds `Namespace` / `Version` instances by name and never calls `Namespace.declare` (no folder writes).
+
+## Canonical examples (the IOR2 derived scan reads these — each must round-trip byte-identical)
+
+A version **tag never contains `.`** in the string form: the `.` separates namespace, name and version, so `…Name.0.1.0` would be ambiguous. `latest` and `prod` are Version instances (thinglish.md); a tag uses `[A-Za-z0-9_-]`.
+
+- `ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.Ior.latest`
+- `ior:component://localhost:8080/com.ceruleanCircle.Web4MDA.ScenarioUnit.prod`
+- `ior:component://test.wo-da.de:443/com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.v0-1-0`
+- `ior:instance://prod.wo-da.de:1234/276e4981-0b8a-4c1e-9f3a-2d7c5b6e8a10`
+- `ior:instance://localhost:8080/0f1e2d3c-4b5a-4968-8776-655443322110`
+
+## Increments (oopPO ranks; oopExpert builds; oopTester gates; Tron rules DONE)
+
+- **I0 — specs (oopPO):** this file, plan of record, index, [scenario.md](scenario.md) §3 Ior row amended in place, README status row.
+- **I1 — typed parts + parse:** `RepositoryId`, `ObjectKey`, `TaggedProfile`, `InternetProfile`, `TaggedComponent` (+ Models); `IorModel` flat fields → relationship ends; `toString()` renders from the parts; `parse()` implemented.
+- **I2 — no bare IOR string in code:** `ScenarioUnit` `ior` / `ownerIor` / `links` / `copies` become `Ior` / `Ior[]` in code; JSON unchanged; `typePath` derived from the `RepositoryId`; `ScenarioIndex` host/port expressed as an `InternetProfile`.
+- **I3 — CORBA extensions:** multi-profile (rule 5), `SecureTransport` (rule 6), typed instance IOR (rule 4). ⚠ The I1 IOR2 scan's matcher stops at `,` — I3 extends it to the corbaloc address list, or multi-profile examples are silently truncated.
+
+## Acceptance criteria (each failable: seed → RED by its named guard → revert → GREEN)
+
+- **IOR1 typed:** `IorModel` has no string attribute for host / port / namespace / version — derived from the **catalog ClassModels**, never a source grep; seed a string `namespace` attribute → RED.
+- **IOR2 round-trip both ways:** `parse(i.toString())` ~~deep-equals `i`~~ is **STRUCTURALLY equal** to `i` (same parts, same values — each unit's own identity uuid excluded, since every unit mints one at birth; amended on oopTester's I1 finding), and `parse(s).toString() === s` for **every IOR string in the repo's scenario JSON and spec examples that is in the CANONICAL form of the current increment** — a derived scan reporting CHECKED / SKIPPED / TOTAL with SKIPPED == 0.
+- **IOR3 backward compatible:** ~~every existing SC4 string round-trips byte-identical~~ every SC4 **component** string round-trips byte-identical in every increment, and every SC4 **instance** string does so **until I3**; `npm start` zero diff.
+- **IOR3b one-way instance migration (I3, rule 4):** the legacy untyped instance form `ior:instance://h:p/<uuid>` is accepted by `parse` and re-emitted TYPED — `parse(old).toString()` equals the typed form — asserted as its own arm, so IOR2/IOR3 never have to tolerate a non-identical round-trip. *(Amended 2026-10-01 by oopPO before I1 dispatch: the original IOR2/IOR3 contradicted rule 4 for instance strings.)*
+- **IOR4 the typed parts are the real classes:** `RepositoryId.namespace` is EXACTLY a `Namespace` and `.version` EXACTLY a `Version` — exact class, because `Version extends Namespace` makes `instanceof` vacuous.
+- **IOR5 parse rejects malformed text** (missing port, missing version, empty host, unknown scheme) with a named error, and writes nothing to disk.
+- **IOR6 no bare IOR string in code (I2):** no catalogued ClassModel holds an IOR as a string attribute — IOR-valued members are relationship ends to `Ior`; seed `ownerIor = ''` back → RED.
+- **IOR7 CORBA extensions (I3):** a 2-profile IOR round-trips; a `SecureTransport` survives the JSON round-trip; an unknown tag is preserved.
+- **Per increment:** isolated clone of the pushed sha; cold `npm test` on the default PATH, rc = 0 with count > 0; AC3 46/46 by name; `npm start` zero diff.
