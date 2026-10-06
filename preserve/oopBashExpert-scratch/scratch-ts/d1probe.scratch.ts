@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { M2OoshClass } from './EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
+const src = readFileSync('/root/oosh/oo', 'utf8');
+const topLevelCalls = src.split('\n').filter((l) => /^oo\.start\s+"\$@"/.test(l));
+const c = new M2OoshClass().init().parse('oo', src) as unknown as { isEntry?: boolean; methods: { name: string; body: string[] }[] };
+const inModel = JSON.stringify(c).split('oo.start \\"$@\\"').length - 1;
+const inBodies = c.methods.flatMap((m) => m.body).filter((l) => /^oo\.start\s+"\$@"/.test(l.trim())).length;
+console.log(`real oo: top-level 'oo.start "$@"' lines = ${topLevelCalls.length}`);
+console.log(`parsed model: occurrences of that call anywhere = ${inModel}, inside method bodies = ${inBodies}, isEntry = ${c.isEntry}`);
+console.log(`ClassModel has isEntry field: ${'isEntry' in c}`);

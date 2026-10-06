@@ -1,0 +1,15 @@
+import { M2OoshClass } from '/var/dev/Workspaces/web4x/Web4MDA/src/MOF/M2/M2OoshClass.js';
+import { readFileSync } from 'node:fs';
+const lang = M2OoshClass.create();
+const src = readFileSync(process.argv[2]!, 'utf8');
+const m1 = lang.parse('greeter', src);
+const regen = lang.create(m1).toSource();
+const m2 = lang.parse('greeter', regen);
+console.log('methods:', m1.methods.map(m => m.name).join(', '));
+console.log('round-trip full-identity (parse(generate(parse(x)))==parse(x)):', JSON.stringify(m2) === JSON.stringify(m1));
+const hello = m1.methods.find(m => m.name === 'hello')!;
+console.log('params:', hello.parameters.map(p => `${p.name}${p.isOptional?'?':''}${p.defaultValue?('='+p.defaultValue):''}`).join(' '));
+console.log('determinism method uuid==derive:', hello.uuid === lang.memberUuid(m1.uuid, 'hello'));
+console.log('determinism param uuid==derive:', hello.parameters[0]!.uuid === lang.memberUuid(hello.uuid, 'name'));
+const again = lang.parse('greeter', src);
+console.log('stable across parses:', again.methods.map(m=>m.uuid).join() === m1.methods.map(m=>m.uuid).join());
