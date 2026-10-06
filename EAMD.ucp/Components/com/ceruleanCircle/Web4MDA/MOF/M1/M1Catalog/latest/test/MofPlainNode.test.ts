@@ -1,8 +1,9 @@
-import { Child } from './Child.js';
+// test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
+import { Child } from '../../../../../latest/test/Child.js';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { Scratch } from './Scratch.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * spec/mof-self.md AC2 — "the generated MOF JS executes under PLAIN node" (oopTester, spec-11 inc-3 dispatch 2).
