@@ -120,20 +120,20 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 - **AC-R5 — no machine defaults.** The unit path is a **parameter** with no default and no fallback to a machine-specific location; absent → loud error or **visible** skip (the `M2OoshClass.ts` 118/266 pattern — a machine default is a positional guess in an env-var costume).
 - **AC-R6 — every arm FAILABLE.** Each arm is proven by seeding a violation and observing **RED**, then reverting GREEN: an executable line in the unit, an undeclared key, a broken round-trip in each direction, a machine default. A gate that cannot be made to fail is not a gate (§6, R2).
 
-**Out of scope — HELD:** the one-store (iii). No `scenario/index`, no name→uuid, no `src/` generated from units. The reader reads a unit **into** a model; it does not become the store.
+**Out of scope — HELD:** the one-store (iii). No `scenario/index`, no name→uuid, no component source generated from units. The reader reads a unit **into** a model; it does not become the store.
 
 ## 5. `M2OoshClass` — the target ~~(to build; absent at HEAD `97871ee`)~~ **BUILT + PROVEN (`461ef51`, 190/190 green)**
 
-`M2OoshClass` (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts`) is the OOSH M2 language, created through `M3Class` (`M2OoshClass.create()`). It **reads and writes OOSH itself**: `parse(name, source)` reads a hand-written OOSH script into a `ClassModel`, `sourceOf(c)` renders a `ClassModel` back to an OOSH script (`gen/oosh/`, extensionless), and `generate(sourceDir, names, root, allowMissing)` drives the round trip top-down M3 → M2 → M1. Proven on the real `odocker` (65 methods) + `oo` (59) **and** a checked-in synthetic unit (`test/fixtures/oosh/greeter`). ~~*(originally specified as future work)*~~
+`M2OoshClass` (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.ts`) is the OOSH M2 language, created through `M3Class` (`M2OoshClass.create()`). It **reads and writes OOSH itself**: `parse(name, source)` reads a hand-written OOSH script into a `ClassModel`, `sourceOf(c)` renders a `ClassModel` back to an OOSH script (`<Name>/latest/src/oosh/`, extensionless), and `generate(sourceDir, names, root, allowMissing)` drives the round trip top-down M3 → M2 → M1. Proven on the real `odocker` (65 methods) + `oo` (59) **and** a checked-in synthetic unit (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter`). ~~*(originally specified as future work)*~~
 
 **DELIVERED — the import ⇄ regenerate direction:**
 - **File / extension.** Extensionless (`directory = 'oosh'`); `M1Class.save` writes `<name>` with no dotted extension.
-- **Header** — `c.name` + `c.uuid` in a `#` comment; the class uuid is `stableUuid(name)` (deterministic, so `gen/oosh` does not churn).
+- **Header** — `c.name` + `c.uuid` in a `#` comment; the class uuid is `stableUuid(name)` (deterministic, so each component's `latest/src/oosh/` does not churn).
 - **`source`** — `c.superclass` and each `ImportModel` in `c.imports` → `source <target>` (extends + import, §4).
 - **Methods** — each `MethodModel` → `c.name.verb() # <params> # description { body }`, body **verbatim** from the model; `private.` prefix for a private method; a **variant** (`verb.variant`) is a nested method, **never a `--flag`**.
 - **Parameters** — `<param>` / `<?param>` / `<param:default>` from each `ParameterModel` (optional, default).
 - **Deterministic uuids (option C).** class, method, param **and import** uuids all derive from owner + name (`memberUuid(ownerUuid, name)`), so `parse(generate(parse(x)))==parse(x)` holds WITH identity and nothing churns. Member uuids never reach the output text (only the class uuid is in the header).
-- **Pipeline.** The OOSH step of `Web4MDA.generate()` (idempotent; **visible-skip** on a missing source, never silent); generation chains it, so removing `gen/` and re-running `npm start` reproduces `gen/oosh` (verified empty-diff on a box with `/root/oosh`).
+- **Pipeline.** The OOSH step of `Web4MDA.generate()` (idempotent; **visible-skip** on a missing source, never silent); generation chains it, so removing a component's generated `latest/src/oosh/` and re-running `npm start` reproduces it (verified empty-diff on a box with `/root/oosh`).
 - **Gates** — `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts` (env-independent LOGIC on the synthetic unit: round-trip, determinism incl. imports, idempotent-generate) + `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts` (real-oosh fidelity: reproduce-consistency, c2-discovery, create.result under real oosh) — every arm proven failable (§6).
 
 **NOT YET — the forward MODEL → idiomatic-OOSH direction (planned, not built):** ~~each `ParameterModel` → a `local x="$n"` binding~~ · ~~each enumerable `ParameterModel` → an auto-synthesized `c.name.verb.completion.<param>()`~~ · ~~each `AttributeModel` → `config`-backed state (`config.get`/`config.set`)~~ · ~~the constructor → `c.name.start()`~~. In the DELIVERED import direction these already exist in the parsed body/methods and round-trip verbatim; **synthesizing** them from an abstract model is future work, opened with the forward direction.
@@ -145,7 +145,7 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 **IMPLEMENTED** (`461ef51`, every arm proven failable — seed a real drop/perturbation → RED):
 
 *Real-oosh fidelity — `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts` (visible `ctx.skip` when `/root/oosh` is absent; physics limit):*
-1. **reproduce-consistency:** committed `gen/oosh/*` == freshly regenerated **[`gen/` RETIRED at 8bbf43c — this criterion now reads on the component-home paths <Owner>/latest/src/<language>]** (closes the e822a9f drop).
+1. **reproduce-consistency:** committed ~~`gen/oosh/*`~~ **[now: each component's generated `<Owner>/latest/src/oosh/*`; `gen` retired 2026-09-30, `8bbf43c`]** == freshly regenerated (closes the e822a9f drop).
 2. **c2-discovery:** real-oosh `c2.get.functions` lists the generated `odocker` object.verbs (≥ 30 public verbs).
 3. **create.result under real oosh:** a generated greeter, sourced under `$OOSH_DIR/this`, returns via the REAL `create.result` (no shim).
 4. **import-uuid determinism on the prod surface:** `imp.uuid === memberUuid(classUuid, imp.name)` across every unit with imports (real + the greeter as a non-hollow guard).

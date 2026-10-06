@@ -10,7 +10,7 @@ Rulings (AskUserQuestion, 2026-10-01): **a real `EAMD.ucp/` folder** (Components
 
 ## 1. Layout — EAMD.ucp restored
 
-Measured: `EAMD.ucp` only ever existed as `gen/EAMD.ucp/` (deleted with gen/ in `8bbf43c`); `Scenario` was never on disk. `M1Layout` still models `<root>/EAMD.ucp/Components`. Target:
+Measured: `EAMD.ucp` only ever existed as ~~`gen/EAMD.ucp/`~~ **[the top-level `gen` tree, deleted with it in `8bbf43c`]**; `Scenario` was never on disk. `M1Layout` still models `<root>/EAMD.ucp/Components`. Target:
 
 ```
 <repo>/EAMD.ucp/
