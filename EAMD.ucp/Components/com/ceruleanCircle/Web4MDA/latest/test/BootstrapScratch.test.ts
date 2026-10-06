@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir as osTemp } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -211,5 +211,47 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     scratch.copy(`${from}/C`, to);
     expect(existsSync(`${to}/latest/test/Kept.test.ts`)).toBe(true);
     expect(existsSync(`${to}/latest/test/gen`)).toBe(false);
+  });
+});
+
+/**
+ * b2 (oopTester H5n verdict fc215f98): `Scratch.at(url)` TRUSTS its caller's URL — a test passing another file's URL would
+ * write into a FOREIGN component's gen. Static gate: every `new <Scratch alias>().at(…)` in the repository passes exactly
+ * `import.meta.url`. Aliases are DERIVED from each file's own import of Scratch (`import { Scratch as X }`). STRUCTURAL
+ * EXCEPTION, by path: this file — Scratch's own test, which must address other components to prove at() derives theirs.
+ */
+class ScratchAtScan {
+  static readonly OWN_TEST = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/BootstrapScratch.test.ts';
+  constructor() {}
+
+  /** The foreign at(…) calls of one file (`path: argument`). */
+  foreign(path: string, text: string): string[] {
+    if (path === ScratchAtScan.OWN_TEST) return [];
+    const aliases = [...text.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'[^']*\/Scratch\.js';/gm)].flatMap((m) =>
+      (m[1] ?? '').split(',').map((n) => n.trim()).filter((n) => /^Scratch\b/.test(n)).map((n) => n.split(' as ').pop()?.trim() ?? 'Scratch'),
+    );
+    return aliases.flatMap((a) => [...text.matchAll(new RegExp(`new\\s+${a}\\(\\)\\s*\\.at\\(([^)]*\\)?)\\)`, 'g'))].map((m) => (m[1] ?? '').trim()).filter((arg) => arg !== 'import.meta.url').map((arg) => `${path}: ${arg}`));
+  }
+}
+
+describe('b2 — Scratch.at() receives ONLY the caller\'s own import.meta.url (static gate, oopTester verdict fc215f98)', () => {
+  const scan = new ScratchAtScan();
+
+  it('every Scratch.at(…) in the repository passes import.meta.url — the one exception is Scratch\'s own test, by path', () => {
+    const files = new Scratch().list('EAMD.ucp/Components').filter((f) => f.endsWith('.ts')).map((f) => `EAMD.ucp/Components/${f}`).filter((f) => statSync(f).isFile()); // thinglish.ts/ is a FOLDER
+    expect(files.length).toBeGreaterThan(200); // the walk SAW the tree
+    const callers = files.filter((f) => /\.at\(import\.meta\.url\)/.test(readFileSync(f, 'utf8')));
+    expect(callers.length).toBeGreaterThan(40); // non-vacuous: the sanctioned form is everywhere
+    expect(files.flatMap((f) => scan.foreign(f, readFileSync(f, 'utf8')))).toEqual([]);
+  });
+
+  it('failable: a FOREIGN URL — another file\'s, under the plain name or an alias — is RED; import.meta.url is GREEN', () => {
+    const at = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/test/Seed.test.ts';
+    const plain = "import { Scratch } from '../../../latest/test/Scratch.js';\nconst d = new Scratch().at(new URL('../../M1Catalog/x.ts', import.meta.url).href).fixture('x');\n";
+    const alias = "import { Scratch as Root } from '../../../latest/test/Scratch.js';\nconst d = new Root().at(pathToFileURL('/elsewhere/latest/test/X.test.ts').href).fixture('x');\n";
+    expect(scan.foreign(at, plain)).toHaveLength(1); // seed -> RED
+    expect(scan.foreign(at, alias)).toHaveLength(1); // the alias is derived, not a denylist
+    expect(scan.foreign(at, plain.replace(/new URL\([^)]*\)\.href/, 'import.meta.url'))).toEqual([]); // reverted -> GREEN
+    expect(scan.foreign(ScratchAtScan.OWN_TEST, plain)).toEqual([]); // the structural exception, by path only
   });
 });
