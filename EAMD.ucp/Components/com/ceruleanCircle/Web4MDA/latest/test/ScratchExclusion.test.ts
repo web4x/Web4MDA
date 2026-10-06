@@ -11,7 +11,7 @@ import { Scratch } from './Scratch.js';
  * RUN: the REAL vitest config's file list (`vitest list --filesOnly`) never names the planted test; failable — the SAME
  * planted file IS listed by a config with no scratch exclusion (it is a valid test, only the exclusion hides it).
  * CATALOGUED: a FRESH process runs M1Catalog.load() over a scratch COPY of the repo holding two plants — one in a folder
- * load() walks (`<Component>/latest/model/`, must be FOUND: failable), one under `latest/test/gen/…/model/` (must be
+ * load() walks (`<Component>/latest/model/`, must be FOUND: failable), one under `<Component>/latest/test/gen/…/model/` (must be
  * ABSENT: the gate). A fresh process is the point: load() is cached once per process, so an in-process check after
  * planting would read the set loaded BEFORE the plant (a change-gate must observe the state after the trigger).
  */
