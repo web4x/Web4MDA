@@ -7,4 +7,8 @@ export class ObjectKeyModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get references() {
+    return { repositoryId: RepositoryId };
+  }
 }

@@ -114,6 +114,27 @@ export class M2ES2020ClassDefinition {
           visibility: 'private',
           initializer: 'undefined',
         }),
+        new AttributeModel().init({
+          uuid: '935abf46-c3cb-4270-8445-e90c6105f97a',
+          name: 'catalog',
+          type: 'M1Catalog | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
+        new AttributeModel().init({
+          uuid: 'a88e4da4-de27-44d6-af2b-18d6267a7650',
+          name: 'referenceEnds',
+          type: 'Map<string, Record<string, string>> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
+        new AttributeModel().init({
+          uuid: 'ff507c66-1a3f-4613-b3a0-eec778c31c8c',
+          name: 'referenceHeirs',
+          type: 'Set<string> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -177,6 +198,26 @@ export class M2ES2020ClassDefinition {
           returnType: 'this',
           body: [
             'this.layout = layout;',
+            'return this;',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
+          uuid: 'ff3a7b9e-7427-4261-b398-fd8935e4a7f0',
+          name: 'resolving',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '0edb931c-f968-4651-abcb-5d076cbf2500',
+              name: 'catalog',
+              type: 'M1Catalog',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'this.catalog = catalog;',
+            'this.referenceEnds = undefined;',
+            'this.referenceHeirs = undefined;',
             'return this;',
           ],
           visibility: 'public',
@@ -247,8 +288,18 @@ export class M2ES2020ClassDefinition {
           body: [
             'const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);',
             "if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);",
+            'const derived = Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\\w*$/.test(n) && !classModel.imports.some((i) => i.name === n));',
             'const m1 = new ClassModel().init({',
             '  ...classModel.toJSON(),',
+            '  imports: [',
+            '    ...classModel.imports,',
+            '    ...derived.map((n) =>',
+            '      new ImportModel().init({',
+            '        name: n,',
+            '        declaredBy: n,',
+            '      }),',
+            '    ),',
+            '  ],',
             "  level: 'M1',",
             '  language: this.language,',
             '});',
@@ -269,6 +320,7 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'M1Class[]',
           body: [
+            'this.resolving(catalog);',
             'return catalog.classes().map((c) => this.create(c));',
           ],
           visibility: 'public',
@@ -639,6 +691,71 @@ export class M2ES2020ClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
+          uuid: '7366ce0a-4abc-47ed-b2b4-bd870ffdd734',
+          name: 'referencesLines',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '3ef2da04-cc9a-4e6b-a785-9d8e80aaf3f5',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const ends = Object.entries(this.endsOf(c.name));',
+            'if (ends.length === 0) return [];',
+            "const record = ends.map(([end, to]) => `${end}: ${/^[A-Za-z_]\\w*$/.test(to) ? to : `'${to}'`}`).join(', ');",
+            "return ['', `  static ${this.inheritsReferences(c.name) ? this.overrideKeyword(c) : ''}get references()${this.referencesReturnType()} {`, `    return { ${record} };`, '  }'];",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'b0cd2008-47f9-49bb-a71d-c73e2719e0eb',
+          name: 'referencesReturnType',
+          returnType: 'string',
+          body: [
+            "return '';",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '3d2fd09e-9fc7-4743-8ced-ae2e79cad516',
+          name: 'endsOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e16770d9-c5cd-4483-b240-2e940ee671d0',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Record<string, string>',
+          body: [
+            'if (this.referenceEnds === undefined) this.referenceEnds = this.catalog === undefined ? new Map() : this.catalog.referenceEnds();',
+            'return this.referenceEnds.get(name) ?? {};',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '0c19368b-55e5-4a9d-915c-8206ff08c3de',
+          name: 'inheritsReferences',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'db62a490-349a-4836-bd75-9bdb27c340df',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'if (this.referenceHeirs === undefined) this.referenceHeirs = this.catalog === undefined ? new Set() : this.catalog.referenceHeirs();',
+            'return this.referenceHeirs.has(name);',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
           uuid: '8b68c6f3-d001-4970-85cb-787edbf6b4e6',
           name: 'attributeLine',
           parameters: [
@@ -669,7 +786,7 @@ export class M2ES2020ClassDefinition {
           returnType: 'string[]',
           body: [
             "const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];",
-            'return [...ctor, ...this.implementsLines(c), ...this.templateLines(c)];',
+            'return [...ctor, ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];',
           ],
           visibility: 'protected',
         }),

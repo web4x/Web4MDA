@@ -8,4 +8,8 @@ export class LinkModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+    return { folder: DefaultFolder, ior: Ior };
+  }
 }

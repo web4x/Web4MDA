@@ -243,7 +243,7 @@ describe('M3Class', () => {
 
   it('spec 12 AC5 (inc 5b B2): for EVERY catalogued class of EVERY component (derived from the loaded catalog), the committed src equals the TypeScript its model source generates, modulo imports', () => {
     const catalog = new M1Catalog().init();
-    const ts = new M2TypescriptClass().init();
+    const ts = new M2TypescriptClass().init().resolving(catalog); // a model's references are resolved by the catalog at generation time (I6.5, AC12)
     const classes = catalog.classes();
     expect(classes.length).toBeGreaterThan(60);
     const drifted = classes.filter((c) => new Reproduced().init(ts.create(c).toSource()).toString() !== new Reproduced().init(readFileSync(new Source().init().of(c.name), 'utf8')).toString()).map((c) => c.name);

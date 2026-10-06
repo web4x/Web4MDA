@@ -7,4 +7,8 @@ export class TaggedProfileModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get references() {
+    return { components: 'TaggedProfileModel.components: TaggedComponent is abstract with several concrete subclasses (SecureTransport, UnknownTaggedComponent) - the by-value JSON carries no type discriminator, so init refuses rather than guess (spec/model-json.md AC12)' };
+  }
 }

@@ -8,4 +8,8 @@ export class RepositoryIdModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get references() {
+    return { namespace: Namespace, version: Version };
+  }
 }

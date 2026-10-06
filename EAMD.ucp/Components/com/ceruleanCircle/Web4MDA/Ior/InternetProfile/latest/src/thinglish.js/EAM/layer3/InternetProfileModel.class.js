@@ -8,4 +8,8 @@ export class InternetProfileModel extends TaggedProfileModel {
   constructor() {
     super();
   }
+
+  static get references() {
+    return { objectKey: ObjectKey };
+  }
 }

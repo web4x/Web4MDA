@@ -30,6 +30,7 @@ export type Init<M> = { [K in keyof Json<M> as K extends Optional<M, K> ? never 
 /** The keys `Defaults` owns a default for (kept in step with `Defaults.defaulted` by the model-json gate). */
 export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description';
 
+
 /**
  * Model — the abstract base of every class's model (spec/radical-oop.md §3), and a Unit (spec/ucp.md):
  * every model has a uuid. The model IS the scenario-unit data of an object. Before `init()` an object holds
@@ -50,9 +51,39 @@ export abstract class Model extends Unit {
     return Object.fromEntries(Object.entries(this)) as Json<this>;
   }
 
-  /** Assigns a plain JSON typed against the attributes of this model class (defaulted ones optional); returns the model. */
+  /**
+   * Assigns a plain JSON typed against the attributes of this model class (defaulted ones optional); returns the model.
+   * A SET reference end is first rebuilt as a typed instance (spec/model-json.md "Typed references", AC12 + the 2026-10-06
+   * polymorphism amendment). Each XModel declares its OWN ends as a generated `static get references()` (end → the class
+   * to rebuild as, or a refusal sentence), RESOLVED AT GENERATION TIME by the catalog — so `Model` never imports the
+   * catalog (ruling 75c82049); `init` walks the class chain (R4: declarative, the nearest declaration of an end wins).
+   * A by-value component `{model, initialized, heldUnits}` becomes `new Target().init(model)` (it builds its OWN model
+   * class); a live instance is kept; a set refusal end, or a stored component holding units, throws BY NAME.
+   */
   init(json: Init<this>): this {
-    Object.assign(this, json);
+    const plain = { ...json };
+    const seen = new Set();
+    for (let k = this.constructor; k !== Model && k !== null; k = Object.getPrototypeOf(k)) {
+      const own = Object.getOwnPropertyDescriptor(k, 'references');
+      const ends = own === undefined || own.get === undefined ? {} : own.get.call(k);
+      for (const key of Object.keys(ends)) {
+        const target = Reflect.get(ends, key);
+        const value = Reflect.get(plain, key);
+        const unset = seen.has(key) || value === undefined || (Array.isArray(value) && value.length === 0);
+        seen.add(key);
+        if (unset) continue;
+        if (typeof target === 'string') throw new Error(target);
+        const rebuilt = (Array.isArray(value) ? value : [value]).map((stored) => {
+          if (stored instanceof target) return stored;
+          const held = Reflect.get(Object(stored), 'heldUnits');
+          if (Array.isArray(held) && held.length > 0) throw new Error(`${this.constructor.name}.${key}: the stored ${target.name} holds ${held.length} unit(s) - rehydrating it by value would drop them, refused (spec/model-json.md AC12)`);
+          if (Reflect.get(Object(stored), 'initialized') === false) return new target();
+          return new target().init(Reflect.get(Object(stored), 'model'));
+        });
+        Reflect.set(plain, key, Array.isArray(value) ? rebuilt : rebuilt[0]);
+      }
+    }
+    Object.assign(this, plain);
     return this;
   }
 }

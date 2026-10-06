@@ -11,4 +11,8 @@ export class ScenarioUnitModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get references() {
+    return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
+  }
 }
