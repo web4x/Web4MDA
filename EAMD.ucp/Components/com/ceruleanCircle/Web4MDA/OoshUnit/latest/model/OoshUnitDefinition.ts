@@ -64,6 +64,7 @@ export class OoshUnitDefinition {
           body: [
             'const json = model.toJSON();',
             'return Object.entries(json)',
+            '  .filter(([, value]) => value !== undefined) // an UNSET reference is OMITTED: the form JSON.stringify already writes (I6.4, model-json AC12)',
             '  .map(([key, value]) => `${key}=${this.quote(JSON.stringify(value))}`)',
             "  .join('\\n')",
             "  .concat('\\n');",
