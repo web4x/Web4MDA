@@ -1,10 +1,11 @@
+// test-subject: M1Catalog — the CONTENT subject is LAYOUT placement of every MOF component (spec/mof-self.md AC5); M1Catalog is the subject by the rule (imported AND used most), oopPO W5a ruling 1
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import type { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
-import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
-import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import type { M1Layout } from '../../../M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+import { UcpComponent } from '../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
 
 /**
  * spec/mof-self.md AC5 + rule 5 — MOF in the layout. Every MOF component sits at
