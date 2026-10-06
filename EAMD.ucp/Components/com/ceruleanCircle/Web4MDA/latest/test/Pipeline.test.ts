@@ -1,3 +1,4 @@
+// test-support: the real generation PROCESS, bare `npm start` (H5m-3: declared, <=2 src assertions)
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
 import { createHash } from 'node:crypto';

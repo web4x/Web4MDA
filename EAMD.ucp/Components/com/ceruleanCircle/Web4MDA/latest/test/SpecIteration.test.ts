@@ -1,3 +1,4 @@
+// test-subject: SpecIteration — H5m-3: declared (describe names it; Web4MDA's own src class)
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';

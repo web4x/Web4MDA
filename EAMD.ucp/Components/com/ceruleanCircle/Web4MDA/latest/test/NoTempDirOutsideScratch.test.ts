@@ -1,3 +1,4 @@
+// test-support: the H4 (b) scratch-rule gate over every source file (H5m-3: declared, <=2 src assertions)
 import { readdirSync, readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { fileURLToPath } from 'node:url';

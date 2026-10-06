@@ -1,3 +1,4 @@
+// test-support: the vitest solo GROUPING of contention-sensitive tests (H5m-3: declared, <=2 src assertions)
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Scratch } from './Scratch.js';
 import { readdirSync, readFileSync } from 'node:fs';

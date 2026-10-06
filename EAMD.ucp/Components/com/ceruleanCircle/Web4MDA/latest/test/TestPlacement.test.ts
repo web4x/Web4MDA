@@ -9,8 +9,16 @@ const PACKAGE = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA';
  * H5m (plan 2026-10-06, Tron: "tests are not central but per component"): WHERE a test belongs, DERIVED from the unit —
  * never a hand list. Its SUBJECT is the class it declares (`// test-subject: X`) or else the class its file is named for
  * (file = class, the longest class-name prefix of the stem). It belongs in the component whose `src/` holds that class —
- * when declared, or when its imports resolve into that `src/` (a name alone never moves a file). Everything else is a
- * whole-tree test and belongs to the package, Web4MDA (rule 2).
+ * when declared, or when its imports resolve into that `src/` (a name alone never moves a file).
+ *
+ * H5m-3 CORRECTED RULE (Tron, oopPO 2026-10-06 — replaces the former rule 2 "everything else belongs to Web4MDA", the
+ * default that kept 46 tests central): a test's subject is the component whose behaviour its ASSERTIONS check
+ * (AssertionSubject below) — tie or ambiguous → the MORE SPECIFIC component, never the root. A test may stay in
+ * Web4MDA/latest/test ONLY as (A) its strongest assertion subject is Web4MDA's own src (or it declares a Web4MDA class), or
+ * (test-support) no component carries more than 2 attributed assertions — or a test-support helper it is NAMED after
+ * (Scratch, TestFolder, …) is its strongest subject. A `// test-support:` marker NEVER exempts: the derived check wins.
+ * TEST-SUPPORT (derived, gated == below): BootstrapScratch, Child, GarbageSweep, GenClaims, GenReaders, NoTempDirOutsideScratch, Node22, OoshExecute, Pipeline, ScratchExclusion, SlowReport, SoloGroup, Spec, SrcTypecheck, TestBudget, TestFolder, TestPlacement, TestTypecheck, TrackedTree, WriteRecorder
+ * RESIDUAL (named, oopPO): the threshold is `> 2` — a test with EXACTLY 2 assertions on another component can still stay.
  *
  * RESIDUAL (named, oopPO ruling C-plus 2026-10-06): a declared subject is verified by TEXT analysis — value import or a
  * real load, plus a use in code. Text analysis can always be fooled one step further (three loopholes were closed in
@@ -110,8 +118,11 @@ class TestPlacement {
    * (`import(…)` / `require(…)` of its module path): that literal is a child script, code another process runs.
    */
   private uses(file: string, name: string): boolean {
+    // ONE left-to-right alternation; a REGEX LITERAL is a token too (H5m-3: FileUnitsMigration's /`(\w+)/ holds ONE backtick —
+    // read as a template it swallowed the code up to the next backtick, the class use included = a false RED). RESIDUAL: a
+    // division written `a / b / c` after whitespace reads as a regex literal and is dropped — never a false GREEN.
     const code = this.withoutImports(this.read(file)).replace(
-      /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
+      /\/\/[^\n]*|\/\*[\s\S]*?\*\/|(?<=[(,=:[!&|?{};\s])\/(?![*/])(?:[^/\\\n[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
       (t) => (t.startsWith('/') ? '' : this.load(name).test(t) ? t : '""'),
     );
     return new RegExp(`\\b${name}\\b`).test(code);
@@ -156,7 +167,6 @@ class TestPlacement {
 const UNTESTED_BASELINE = [
   'Ior/InternetProfile',
   'Ior/ObjectKey',
-  'Ior/RepositoryId',
   'MOF/M2/M2AbstractAttribute',
   'MOF/M2/M2AbstractCollection',
   'MOF/M2/M2ES2020Attribute',
@@ -256,5 +266,109 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
       .init()
       .seed(`${PACKAGE}/NpmDependency/latest/test/NpmDependency.test.ts`, "import { NpmDependency } from '../src/ts/EAM/layer2/NpmDependency.js';\nnew NpmDependency();\n").untested;
     expect(closed).toEqual(UNTESTED_BASELINE.filter((c) => c !== 'NpmDependency'));
+  });
+});
+
+/**
+ * H5m-3: the component whose behaviour a test's ASSERTIONS check. Each `expect(…)` argument is credited to every component
+ * it reads: an imported name → its component's `src/`, a local built from such names inherits it (fixpoint). Pure TOOL
+ * helpers — Scratch (fixture paths), Child (process runner), Generated and Source (file readers) — are no subject unless
+ * the test is NAMED after them; other test helpers count as test-support subjects ('test-support:<Helper>').
+ */
+class AssertionSubject {
+  static readonly TOOLS = ['Scratch', 'Child', 'Generated', 'Source'];
+  private counts = new Map<string, number>();
+  private name = '';
+  constructor() {}
+
+  /** `path` = repo-relative test path (real or as-if, for a seed); `text` defaults to the file on disk. */
+  init(path: string, text: string = readFileSync(path, 'utf8')): this {
+    this.name = path.split('/').pop()?.replace(/\.test\.ts$/, '') ?? '';
+    const imports = /^import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+'(\.[^']+)';/gm;
+    const body = text.replace(imports, '');
+    const names = new Map<string, string>();
+    for (const m of text.matchAll(imports)) {
+      const target = normalize(`${dirname(path)}/${m[2] ?? ''}`);
+      const owner = target.includes('/latest/src/')
+        ? relative(PACKAGE, target.split('/latest/src/')[0] ?? '') || 'Web4MDA'
+        : target.includes('/latest/test/')
+          ? `test-support:${(target.split('/').pop() ?? '').replace(/\.js$/, '')}`
+          : ''; // outside every component (a script): no subject
+      for (const n of (m[1] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '')) names.set(n.replace(/^type\s+/, '').split(' as ').pop()?.trim() ?? n, owner);
+    }
+    for (let round = 0; round < 4; round++) {
+      for (const m of body.matchAll(/(?:const|let|this\.)\s*(\w+)\s*(?::[^=]+)?=\s*([^;\n]+)/g)) {
+        const v = m[1] ?? '';
+        if (names.has(v)) continue;
+        const hits = [...(m[2] ?? '').matchAll(/[A-Za-z_$][\w$]*/g)].map((t) => names.get(t[0])).filter((o): o is string => o !== undefined);
+        if (hits.length > 0) names.set(v, hits.sort((x, y) => hits.filter((h) => h === y).length - hits.filter((h) => h === x).length)[0] ?? '');
+      }
+    }
+    for (const arg of this.expectArgs(body)) {
+      const seen = new Set([...arg.matchAll(/[A-Za-z_$][\w$]*/g)].map((t) => names.get(t[0])).filter((o): o is string => o !== undefined));
+      for (const o of seen) if (o !== '' && !this.isTool(o)) this.counts.set(o, (this.counts.get(o) ?? 0) + 1);
+    }
+    return this;
+  }
+
+  private isTool(owner: string): boolean {
+    const helper = owner.startsWith('test-support:') ? owner.slice('test-support:'.length) : '';
+    return AssertionSubject.TOOLS.includes(helper) && !this.name.includes(helper);
+  }
+
+  private expectArgs(body: string): string[] {
+    const out: string[] = [];
+    for (let i = body.indexOf('expect('); i >= 0; i = body.indexOf('expect(', i + 1)) {
+      let depth = 1;
+      let k = i + 7;
+      for (; k < body.length && depth > 0; k++) depth += body[k] === '(' ? 1 : body[k] === ')' ? -1 : 0;
+      out.push(body.slice(i + 7, k - 1));
+    }
+    return out;
+  }
+
+  /** Attributed assertions per subject. */
+  get attribution(): Map<string, number> {
+    return this.counts;
+  }
+
+  /** The verdict for a test sitting in Web4MDA/latest/test: 'A', 'test-support', or 'FOREIGN <component>' (RED). */
+  get verdict(): string {
+    const own = this.counts.get('Web4MDA') ?? 0;
+    const entries = [...this.counts.entries()];
+    const helper = entries.filter(([k]) => k.startsWith('test-support:') && this.name.includes(k.split(':')[1] ?? '')).reduce((m, [, v]) => Math.max(m, v), 0);
+    const foreign = entries.filter(([k]) => k !== 'Web4MDA' && !k.startsWith('test-support:')).sort((x, y) => y[1] - x[1])[0];
+    if (foreign !== undefined && foreign[1] > 2 && foreign[1] >= own && foreign[1] >= helper) return `FOREIGN ${foreign[0]}`;
+    const strongest = Math.max(0, ...entries.map(([, v]) => v));
+    if (strongest <= 2 || helper >= strongest) return 'test-support';
+    return 'A';
+  }
+}
+
+describe('H5m-3 — a test stays in Web4MDA/latest/test ONLY as A or derived test-support (subject by ASSERTIONS)', () => {
+  const tests = readdirSync(`${PACKAGE}/latest/test`).filter((f) => f.endsWith('.test.ts')).sort();
+  const header = (/^ \* TEST-SUPPORT \(derived, gated == below\): (.*)$/m.exec(readFileSync(`${PACKAGE}/latest/test/TestPlacement.test.ts`, 'utf8'))?.[1] ?? '').split(', ');
+  const declares = (f: string): boolean => /^\/\/ test-subject: \w+/m.test(readFileSync(`${PACKAGE}/latest/test/${f}`, 'utf8'));
+
+  it('no central test asserts ANOTHER component strongly (>2); the derived test-support set EQUALS the header list', () => {
+    expect(tests.length).toBeGreaterThan(20); // the scan saw the folder
+    const verdicts = tests.map((f) => [f.replace(/\.test\.ts$/, ''), declares(f) ? 'A' : new AssertionSubject().init(`${PACKAGE}/latest/test/${f}`).verdict] as const);
+    expect(verdicts.filter(([, v]) => v.startsWith('FOREIGN'))).toEqual([]);
+    expect(verdicts.filter(([, v]) => v === 'test-support').map(([n]) => n)).toEqual([...header].sort());
+    expect(verdicts.filter(([, v]) => v === 'A').length).toBeGreaterThan(0);
+  });
+
+  it('failable, seed 1: a test in Web4MDA/latest/test that asserts M1Catalog behaviour is RED (FOREIGN); without it GREEN', () => {
+    const as = `${PACKAGE}/latest/test/SeedForeign.test.ts`;
+    const text = "import { expect, it } from 'vitest';\nimport { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';\nit('x', () => {\n  const catalog = new M1Catalog().init();\n  expect(catalog.classes().length).toBeGreaterThan(0);\n  expect(catalog.scratchFolder).toBe('test/gen');\n  expect(catalog.isScratch('a/latest/test/gen')).toBe(true);\n});\n";
+    expect(new AssertionSubject().init(as, text).verdict).toBe('FOREIGN MOF/M1/M1Catalog'); // seed -> RED
+    expect(new AssertionSubject().init(as, text.replace(/\n {2}expect\(catalog\.(scratchFolder|isScratch)[^\n]*/g, '')).verdict).toBe('test-support'); // reverted to 1 assertion -> GREEN
+  });
+
+  it('failable, seed 2: a test MARKED // test-support: that strongly asserts another component is still RED — the marker never exempts', () => {
+    const as = `${PACKAGE}/latest/test/SeedMarked.test.ts`;
+    const text = "// test-support: a self-declared exemption\nimport { expect, it } from 'vitest';\nimport { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';\nit('x', () => {\n  const catalog = new M1Catalog().init();\n  expect(catalog.classes().length).toBeGreaterThan(0);\n  expect(catalog.scratchFolder).toBe('test/gen');\n  expect(catalog.isScratch('a/latest/test/gen')).toBe(true);\n});\n";
+    expect(new AssertionSubject().init(as, text).verdict).toBe('FOREIGN MOF/M1/M1Catalog'); // marker present, still RED
+    expect(new AssertionSubject().init(as, text.replace(/\n {2}expect\(catalog\.(scratchFolder|isScratch)[^\n]*/g, '')).verdict).toBe('test-support'); // the assertions, not the marker, decide
   });
 });
