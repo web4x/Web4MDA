@@ -1,14 +1,15 @@
-import { Child } from './Child.js';
+// test-subject: RepositoryId — H5m-3 rev 3: subject by ASSERTIONS
+import { Child } from '../../../../latest/test/Child.js';
 import { readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
-import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
-import { TaggedComponent } from '../../Ior/latest/src/ts/EAM/layer2/TaggedComponent.js';
-import { TaggedProfile } from '../../Ior/latest/src/ts/EAM/layer2/TaggedProfile.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { RepositoryId } from '../../Ior/RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
-import { Scratch as ScratchRoot } from './Scratch.js'; // aliased: this file declares its own local Scratch
+import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { TaggedComponent } from '../../../latest/src/ts/EAM/layer2/TaggedComponent.js';
+import { TaggedProfile } from '../../../latest/src/ts/EAM/layer2/TaggedProfile.js';
+import { M1Catalog } from '../../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { RepositoryId } from '../src/ts/EAM/layer2/RepositoryId.js';
+import { Scratch as ScratchRoot } from '../../../../latest/test/Scratch.js'; // aliased: this file declares its own local Scratch
 
 const MOVED = 'RepositoryId';
 const DEFINITION = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/RepositoryIdDefinition.ts'; // post-I5: X sits IN Ior
