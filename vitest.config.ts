@@ -30,10 +30,12 @@ export default defineConfig({
   test: {
     globalSetup: ['EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts'], // AC2b (b): no test rewrites a tracked file — inode+mtime of EVERY tracked file, before vs after the run
     setupFiles: ['EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts'], // the ONE explicit load of the real component classes (M1Layout.load)
-    // The DERIVED budget rule (oopPO 2026-09-29, after the 2nd 5s-default flake): every run IS the timing run under full
-    // load - a test over 2.5s WITHOUT an explicit timeout fails, named by vitest. A slow test must carry its own budget,
-    // sized to its measured cost. Proven failable by test/TestBudget.test.ts.
-    testTimeout: 2500,
+    // The DERIVED default (oopPO ruling 2026-10-06, oopTester item 3): default = max over tests WITHOUT an explicit budget of
+    // their OWN observed IN-SUITE time x 1.5, rounded UP to 500ms, taken at the FIXED POINT (budgets <= default are stripped,
+    // so those tests join the max). Measured over 6 full-suite runs (76661a2, 01eb157, 72925dc): max = 5459ms
+    // (M1GraphNoSourceRead "differential"), x 1.5 = 8189 -> 8500. Explicit budgets ONLY for named heavy tests above it.
+    // Every run is still the timing run: a test over the default WITHOUT a budget fails, named. Proven by test/TestBudget.test.ts.
+    testTimeout: 8500,
     // include lives PER PROJECT: with extends:true a root include would be MERGED into each project's (every file twice)
     projects: [
       // group 0 runs to completion BEFORE group 1 starts (vitest sequence.groupOrder): the solo files never share the CPU with the pool

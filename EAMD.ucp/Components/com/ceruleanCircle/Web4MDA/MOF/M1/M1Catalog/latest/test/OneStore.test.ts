@@ -53,5 +53,5 @@ describe('ONE STORE (spec: one store, no second store) — an in-hand model edit
     const mine = written.filter((p) => p.endsWith(`/${SUBJECT}.class.ts`));
     expect(mine.length, `non-vacuous: ${SUBJECT}.class.ts is rendered`).toBe(1);
     expect(mine.filter((p) => p.includes('/Ior/')), 'the in-hand edit must NOT be rendered').toEqual([]);
-  }, 11000); // budget = 3289ms solo x 3.3 max suite/solo inflation (item-3 timing-76661a2), rounded up
+  }, 11500); // budget = own max IN-SUITE 7586ms x 1.5, rounded up to 500 (oopPO rule 2026-10-06)
 });
