@@ -27,6 +27,10 @@ class M2ThingClass extends M2ES2020Class instanceOf M3Class {
     return 'thinglish';
   }
 
+  override property rendersReferenceEnds: boolean get {
+    return false;
+  }
+
   override extensionOf(c: ClassModel): string {
     return this.isInterfaceLike(c) ? 'interface.thing' : 'class.thing';
   }

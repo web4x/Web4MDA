@@ -15,6 +15,7 @@ class M2ES2020Class extends UcpComponent {
   +importFileOf(i: ImportModel): string
   +specifier(c: ClassModel, i: ImportModel): string
   +rendersDefaultChains: boolean
+  +rendersReferenceEnds: boolean
   +create(classModel: ClassModel): M1Class
   +createExisting(catalog: M1Catalog): M1Class[]
   +derived(_m1: M1Class, _layout: M1Layout): Promise<string[]>

@@ -66,12 +66,16 @@ export class M2ES2020Class extends UcpComponent {
     return false;
   }
 
+  get rendersReferenceEnds() {
+    return true;
+  }
+
   create(classModel) {
     const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);
     if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);
     const named = this.ends(classModel).filter((r) => r.kind === 'contains').map((r) => r.name);
-    if (this.catalog === undefined && !classModel.isInterface && !classModel.isAbstract && named.length > 0) throw new Error(`${this.directory}: ${classModel.name} has reference ends (${named.join(', ')}) and was not given the catalog - its static get referenceEnds() is resolved by the catalog at generation time; refused, never silently omitted (spec/model-json.md AC12)`);
-    const derived = Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\w*$/.test(n) && !classModel.imports.some((i) => i.name === n));
+    if (this.rendersReferenceEnds && this.catalog === undefined && !classModel.isInterface && !classModel.isAbstract && named.length > 0) throw new Error(`${this.directory}: ${classModel.name} has reference ends (${named.join(', ')}) and was not given the catalog - its static get referenceEnds() is resolved by the catalog at generation time; refused, never silently omitted (spec/model-json.md AC12)`);
+    const derived = this.rendersReferenceEnds ? Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\w*$/.test(n) && !classModel.imports.some((i) => i.name === n)) : [];
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
       imports: [

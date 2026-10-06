@@ -32,6 +32,10 @@ export class M2ThingClass extends M2ES2020Class {
     return 'thinglish';
   }
 
+  override get rendersReferenceEnds(): boolean {
+    return false;
+  }
+
   override within(layout: M1Layout): this {
     this.home = layout;
     this.trails = new Map(); // a new layout invalidates every remembered trail

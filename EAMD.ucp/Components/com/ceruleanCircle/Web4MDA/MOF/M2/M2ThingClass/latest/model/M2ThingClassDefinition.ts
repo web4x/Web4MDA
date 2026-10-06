@@ -157,6 +157,17 @@ export class M2ThingClassDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: 'cc2ca388-213d-492b-8f61-e03610df87e0',
+          name: 'rendersReferenceEnds',
+          returnType: 'boolean',
+          body: [
+            'return false;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '73735962-da36-4636-b069-5f71e169feb8',
           name: 'within',
           parameters: [

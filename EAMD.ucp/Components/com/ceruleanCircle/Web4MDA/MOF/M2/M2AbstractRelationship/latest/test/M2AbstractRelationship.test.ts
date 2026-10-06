@@ -127,8 +127,10 @@ describe('M2AbstractRelationship ← M2AbstractCollection — a relationship end
     c.relationships = c.relationships.filter((r) => r.kind !== 'generalization');
     c.imports = [];
     c.typeArguments = {};
-    expect(new M2TypescriptClass().init().create(c).toSource()).toContain('  parent: Tree | undefined = undefined;\n  children: C[] = [];');
-    expect(new M2ES2020Class().init().create(c).toSource()).toContain('  parent = undefined;\n  children = [];');
+    // a concrete class with a `contains` end renders RESOLVING the catalog (oopPO ruling 2026-10-06: the bare render
+    // refuses — without the catalog "has reference ends" is undecidable; over-refusal is loud, omission would be silent)
+    expect(new M2TypescriptClass().init().resolving(catalog).create(c).toSource()).toContain('  parent: Tree | undefined = undefined;\n  children: C[] = [];');
+    expect(new M2ES2020Class().init().resolving(catalog).create(c).toSource()).toContain('  parent = undefined;\n  children = [];');
     // fixture: UcpComponent — its `children` end is implemented by its OWN accessor (Package no longer redefines children:
     // a container's children is NEVER a filtered view, ucp.md T6 as ruled 2026-09-30)
     const component = catalog.classNamed('UcpComponent');

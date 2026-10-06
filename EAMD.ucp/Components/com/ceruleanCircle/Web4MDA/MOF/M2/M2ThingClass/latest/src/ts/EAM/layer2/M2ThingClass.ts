@@ -40,6 +40,11 @@ export class M2ThingClass extends M2ES2020Class {
     return 'thinglish';
   }
 
+  /** `.thing` renders no `static get referenceEnds()`: no catalog refusal and no derived import, which would be an unused dependency (TH5, I6.5b). */
+  override get rendersReferenceEnds(): boolean {
+    return false;
+  }
+
   /** Keeps the layout: qualified names are DERIVED from its folders (no package root is stored anywhere). */
   override within(layout: M1Layout): this {
     this.home = layout;

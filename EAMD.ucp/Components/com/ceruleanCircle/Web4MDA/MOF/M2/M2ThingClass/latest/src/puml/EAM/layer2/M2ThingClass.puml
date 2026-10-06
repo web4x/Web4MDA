@@ -9,6 +9,7 @@ class M2ThingClass extends M2ES2020Class {
   +extension: string
   +extensionOf(c: ClassModel): string
   +directory: string
+  +rendersReferenceEnds: boolean
   +within(layout: M1Layout): this
   +createExisting(catalog: M1Catalog): M1Class[]
   +sourceOf(c: ClassModel): string
