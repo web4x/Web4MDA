@@ -1,0 +1,57 @@
+(node:2021275) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021294) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2021374) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021387) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021373) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021398) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2021380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts [ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts ]
+Error: M1Catalog.load: two model sources define 'M1Layout'
+ ❯ Function.load Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts:225:51
+    223|       if (ctor === undefined) throw new Error(`M1Catalog.load: ${path}…
+    224|       const definition = new ctor();
+    225|       if (found.has(definition.model.name)) throw new Error(`M1Catalog…
+       |                                                   ^
+    226|       found.set(definition.model.name, definition);
+    227|     }
+ ❯ Function.start Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts:12:5
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts:17:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+
+ Test Files  7 failed (7)
+      Tests  no tests
+   Start at  23:38:02
+   Duration  1.11s (worker 96%, environment 4%)
+

@@ -1,0 +1,20 @@
+Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:189:    expect(existsSync('gen'), 'gen/ is retired: no generator targets it').toBe(false);
+Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts:73:    expect(existsSync('gen'), 'no TypeScript mirror anywhere outside the components: gen/ is retired (spec 12 AC6, inc 6 C4)').toBe(false);
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:22:const gen = nodePath.resolve(process.cwd(), 'gen');
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:133:    expect(produced, 'gen/ is retired: no step writes anything under it (spec 12 inc 6 C4)').toEqual([]);
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:142:    const js = 'gen/ac6-read-seed.puml';
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:146:      'fs.promises.readdir': `const p = await import('node:fs/promises'); await p.readdir('gen');`,
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:148:      'import()': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-import-seed.mjs', 'export const x = 1;'); await import(new URL('gen/ac6-import-seed.mjs', 'file://' + process.cwd() + '/').href);`, // no JS lives in gen/ any more: the seed writes one (writes pass), then LOADS it
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:149:      'write (passes)': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-write-seed.txt', 'x');`,
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:150:      'probe (passes)': `import fs from 'node:fs'; fs.existsSync('gen/ac6-read-seed.puml');`,
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:164:    expect(out['import()']?.loads).toContain('gen/ac6-import-seed.mjs');
+Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts:175:      init(_root = 'gen'): this {
+Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts:12: * version's dotted name is exact; `gen/` is retired (spec 12 inc 6 C4). Every expectation is DERIVED from the catalog.
+Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts:54:    expect(existsSync('gen')).toBe(false);
+Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:17:    const tracked = Child.execFileSync('git', ['ls-files', 'gen', 'Components'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:18:    return tracked.filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort();
+Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:21:    const lines = Child.execFileSync('git', ['status', '--porcelain', '--untracked-files=all', '--', 'gen', 'Components'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:22:    return lines.filter((l) => l.slice(3).startsWith('gen/') || GENERATOR.isGenerated(l.slice(3))).join('\n');
+Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:45:    return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // gen/ + the HOME languages written into Components/ (spec 12 rule 6 a)
+Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:105:      expect(Child.spawnSync('test', ['-e', `${scratch.root}/gen`]).status, 'gen/ is retired: the real pipeline creates no gen/ (spec 12 inc 6 C4)').not.toBe(0);
+Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts:225:    const smuggled = "env['X'] ?? 'gen/ts/X.js'";

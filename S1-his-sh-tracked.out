@@ -1,0 +1,46 @@
+(node:2244111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2244123) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2244249) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts (4 tests | 1 failed) 154ms
+   ❯ spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) (4)
+     × the found set EQUALS the exact allowance — the guards only; every claim was fixed at its source 47ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts > spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) > the found set EQUALS the exact allowance — the guards only; every claim was fixed at its source
+AssertionError: expected [ …(31) ] to deeply equal [ …(30) ]
+
+- Expected
++ Received
+
+@@ -27,6 +27,7 @@
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts :: return lines.filter((l) => l.slice(3).startsWith('gen/') || GENERATOR.isGenerated(l.slice(3))).join('\\n');",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts :: return out.split('\\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // every language written into Components/ (spec 12 rule 6 a); a gen/ path is kept so a regression to it is SEEN as uncommitted output",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts :: return tracked.filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort();",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts :: expect([...PATH_ALLOWANCES, 'spec/mof.md gen/x.puml [struck]'].sort()).not.toEqual(PATH_ALLOWANCES);",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts :: const smuggled = \"env['X'] ?? 'gen/ts/X.js'\";",
++   "deploy.sh :: cp -r gen/js /srv/www",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:120:19
+    118|     const found = new GenClaims().init('.').found();
+    119|     expect(found.length, 'non-vacuous: the guards themselves are found…
+    120|     expect(found).toEqual(ALLOWANCE);
+       |                   ^
+    121|   }, 20000);
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:16:43
+   Duration  1.89s (transform 70%, setup 19%, tests 9%)
+

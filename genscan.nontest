@@ -1,0 +1,3 @@
+Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.ts:48:  /** The directory the language generates into (`gen/<directory>/`); the extension unless a dialect says otherwise. */
+Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/NodeShell.ts:35:   * there, and `gen/` belongs to the package. Answers the root AND the marker it was found by, so a gate can assert
+Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer3/ImportModel.ts:8: * same model imports correctly from a flat `src/` and from `gen/EAMD.ucp`. `isTypeOnly` marks `import type` — a

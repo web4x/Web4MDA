@@ -1,0 +1,31 @@
+'import()': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-import-seed.mjs', 'export const x = 1;'); await import(new URL('gen/ac6-import-seed.mjs', 'file://' + process.cwd() + '/').href);`, // no JS lives in gen/ any more: the seed writes one (writes pass), then LOADS it
+'probe (passes)': `import fs from 'node:fs'; fs.existsSync('gen/ac6-read-seed.puml');`,
+'write (passes)': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-write-seed.txt', 'x');`,
+* The trap every pipeline step runs under (spec 12 AC6: "nothing reads gen/ for what the components hold"). Judged at
+* `<cwd>/gen` is recorded, whatever its spelling (URL, file:, ./, ../); every MODULE LOAD of a gen/ file is recorded by a
+/** Every file below a directory (the scratch's produced gen/ — the test's own tree, not the repo's). */
+/** One trapped run of a module (a pipeline step or a seed) in a scratch tree: its exit status and what it read of gen/. */
+/** The committed GENERATED surface, read from git: the generated files in Components/ (a path under the retired gen/ stays listed, so one reappearing is SEEN). */
+// a scratch WITHOUT gen/: the steps must build everything from the components alone
+// gen/ is retired (spec 12 inc 6 C4): nothing lives there, so the seed PUTS the file its reads target (a write passes the trap)
+console.log(`AC6 G-A disclosure: metadata probes under gen/ per step (not content reads): ${results.map((r) => `${r.step.split('/').pop()}=${r.probes}`).join(', ')}`);
+const js = 'gen/ac6-read-seed.puml';
+const smuggled = "env['X'] ?? 'gen/ts/X.js'";
+describe('spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it', () => {
+expect(Child.spawnSync('test', ['-e', `${scratch.root}/gen`]).status, 'gen/ is retired: the real pipeline creates no gen/ (spec 12 inc 6 C4)').not.toBe(0);
+expect([...PATH_ALLOWANCES, 'spec/mof.md gen/x.puml [struck]'].sort()).not.toEqual(PATH_ALLOWANCES);
+expect(existsSync('gen'), 'gen/ is retired: no generator targets it').toBe(false);
+expect(existsSync('gen'), 'no TypeScript mirror anywhere outside the components: gen/ is retired (spec 12 AC6, inc 6 C4)').toBe(false);
+expect(out['import()']?.loads).toContain('gen/ac6-import-seed.mjs');
+expect(produced, 'gen/ is retired: no step writes anything under it (spec 12 inc 6 C4)').toEqual([]);
+expect(r.loads, `${r.step}: module loads under gen/`).toEqual([]);
+expect(r.reads, `${r.step}: fs reads under gen/`).toEqual([]);
+it('AC7 — retired, not doubled: gen/ does NOT exist (spec 12 inc 6 C4); every generated language lives in its component', () => {
+it('G-A is failable: a seeded READ of gen/ (every read shape) and a seeded IMPORT from gen/ are REPORTED; a write and a metadata probe are not; the control is clean (seed -> RED)', () => {
+it('G-A: EVERY pipeline step runs green reading NOTHING under gen/ — no fs read or listing, no module load (writes pass; metadata probes counted, disclosed)', () => {
+it('the component tree holds exactly the derived MOF components per <Mx> folder, and gen/ is retired (spec 12 inc 6 C4)', () => {
+return lines.filter((l) => l.slice(3).startsWith('gen/') || GENERATOR.isGenerated(l.slice(3))).join('\n');
+return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // every language written into Components/ (spec 12 rule 6 a); a gen/ path is kept so a regression to it is SEEN as uncommitted output
+return tracked.filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort();
+writeFileSync(`${root}/Components/x/latest/src/Clean.ts`, 'const regenerate = 1; // "regen/" is not the token\n'.replace('regen/', 'xgen_/'));
+writeFileSync(`${root}/gen/ac6-read-seed.puml`, '@startuml\n@enduml\n');

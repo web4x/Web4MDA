@@ -1,0 +1,15 @@
+ FAIL  MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts
+ FAIL  MOF/M1/M1Graph/latest/test/M1Graph.test.ts
+ FAIL  MOF/M1/M1Layout/latest/test/M1Layout.test.ts
+ FAIL  MOF/M2/M2TypescriptClass/latest/test/M2TypescriptClass.test.ts
+ FAIL  MOF/M3/M3Class/latest/test/M3Class.test.ts
+ FAIL  latest/test/Boilerplate.test.ts
+ FAIL  latest/test/Folder.test.ts
+ FAIL  latest/test/MofLayoutAC5.test.ts
+ FAIL  latest/test/Pipeline.test.ts
+ FAIL  latest/test/Spec.test.ts
+ FAIL  latest/test/TestFolder.test.ts
+ FAIL  latest/test/Type.test.ts
+ FAIL  latest/test/UcpComponent.test.ts
+ FAIL  latest/test/Unit.test.ts
+ FAIL  latest/test/UnitReferencesInc2.test.ts

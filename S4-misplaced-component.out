@@ -1,0 +1,52 @@
+(node:2010320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2010426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010439) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010433) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010427) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010445) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts (0 test)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts ]
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts [ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts ]
+Error: Cannot find module '../../../../../../M1Layout/latest/src/ts/EAM/layer2/M1Layout.js' imported from /tmp/oopTester-c3c4/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts:9:1
+      7| import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/…
+      8| import { M2ES2020Class } from '../../../../../../../M2/M2ES2020Class/l…
+      9| import { M1Layout } from '../../../../../../M1Layout/latest/src/ts/EAM…
+       | ^
+     10| import { M2ThinglishClass } from '../../../../../../../M2/M2ThinglishC…
+     11| import { M2ThinglishTypescriptClass } from '../../../../../../../M2/M2…
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts:1:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+
+ Test Files  6 failed (6)
+      Tests  no tests
+   Start at  23:33:56
+   Duration  455ms (worker 96%, environment 4%)
+

@@ -1,0 +1,46 @@
+(node:2244351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2244377) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2244462) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts (4 tests | 1 failed) 185ms
+   ❯ spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) (4)
+     × the found set EQUALS the exact allowance — the guards only; every claim was fixed at its source 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts > spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) > the found set EQUALS the exact allowance — the guards only; every claim was fixed at its source
+AssertionError: expected [ '.env :: OUTPUT_DIR=gen/', …(30) ] to deeply equal [ …(30) ]
+
+- Expected
++ Received
+
+@@ -1,6 +1,7 @@
+  [
++   ".env :: OUTPUT_DIR=gen/",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts :: expect(existsSync('gen'), 'gen/ is retired: no generator targets it').toBe(false);",
+    "Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts :: it('AC7 — retired, not doubled: gen/ does NOT exist (spec 12 inc 6 C4); every generated language lives in its component', () => {",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/ComponentModelInc2.test.ts :: expect(existsSync('gen'), 'no TypeScript mirror anywhere outside the components: gen/ is retired (spec 12 AC6, inc 6 C4)').toBe(false);",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts :: 'import()': `import fs from 'node:fs'; fs.writeFileSync('gen/ac6-import-seed.mjs', 'export const x = 1;'); await import(new URL('gen/ac6-import-seed.mjs', 'file://' + process.cwd() + '/').href);`, // no JS lives in gen/ any more: the seed writes one (writes pass), then LOADS it",
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/GenReaders.test.ts :: 'probe (passes)': `import fs from 'node:fs'; fs.existsSync('gen/ac6-read-seed.puml');`,",
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:120:19
+    118|     const found = new GenClaims().init('.').found();
+    119|     expect(found.length, 'non-vacuous: the guards themselves are found…
+    120|     expect(found).toEqual(ALLOWANCE);
+       |                   ^
+    121|   }, 20000);
+    122|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:16:46
+   Duration  1.59s (transform 66%, setup 19%, tests 13%, import 1%)
+

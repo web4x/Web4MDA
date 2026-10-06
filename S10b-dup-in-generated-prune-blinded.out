@@ -1,0 +1,580 @@
+(node:2041679) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2041814) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2042012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042013) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042025) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042031) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042059) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042041) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042067) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042019) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042074) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042077) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042097) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042105) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042095) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042286) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+ARM4 status table: CHECKED 7 / SKIPPED 0 / TOTAL 7
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts (18 tests | 1 failed) 235ms
+   ❯ ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) (6)
+     × ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL 85ms
+(node:2042400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042105) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+(node:2042808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2042105) MaxListenersExceededWarning: Possible EventEmitter memory leak detected. 11 close listeners added to [ClientRequest]. MaxListeners is 10. Use emitter.setMaxListeners() to increase limit
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts (15 tests | 2 failed) 2321ms
+   ❯ M3Class (15)
+     × spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919) 40ms
+     × spec 12 AC5 (inc 5b B2): for EVERY catalogued class of EVERY component (derived from the loaded catalog), the committed src equals the TypeScript its model source generates, modulo imports 678ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts (7 tests | 2 failed) 1293ms
+   ❯ spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) (7)
+     × every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind 523ms
+     × every concrete catalogued MODEL class tracks references: [] by default, as a data attribute in its JSON (derived) 491ms
+(node:2043042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2043101) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2043120) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2043158) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts (13 tests | 1 failed) 1981ms
+   ❯ T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) (7)
+     × every concrete catalogued UNIT (derived, the placed M1Catalog included) exposes a FROZEN, NON-LIVE view; a push throws and changes nothing 288ms
+(node:2043790) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Folder.test.ts (13 tests | 1 failed) 2197ms
+   ❯ File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) (4)
+     × EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization 1056ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Boilerplate.test.ts (6 tests | 1 failed) 2170ms
+   ❯ spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) (6)
+     × AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member 809ms
+(node:2043903) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2043933) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044069) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts (12 tests | 4 failed) 6616ms
+   ❯ EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) (12)
+     × AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported 1038ms
+     × D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail 569ms
+     × AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED 1000ms
+     × AC7 / rule 8 — every generated import RESOLVES to an existing layout file 5ms
+(node:2044268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044267) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044502) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044319) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044717) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044770) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts (20 tests | 1 failed) 7934ms
+   ❯ M1Catalog (15)
+     × the TypeScript rendering is the components' own src (modulo comments/blank lines) — rendered in memory, never read back from gen/ (spec 12 AC6) 1025ms
+(node:2044858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044875) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts (24 tests | 1 failed) 927ms
+   ❯ M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) (15)
+     × the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not) 490ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts (17 tests | 1 failed) 1131ms
+   ❯ ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views (6)
+     × every concrete catalogued UcpComponent SHOWS everything it holds — its Version included (derived from the catalog, loaded at runtime) 505ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/test/M2TypescriptClass.test.ts (6 tests | 1 failed) 929ms
+   ❯ M2TypescriptClass (6)
+     × renders each created M1 class to the source that exists on disk (modulo comments/blank lines) 763ms
+(node:2044945) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2044964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TestFolder: 59 tests, 14 machinery (declared 14):
+  Components/com/ceruleanCircle/Web4MDA/latest/test/CatalogOracle.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Generated.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/Slow.fixture.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/budget/vitest.budget.config.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/GenAtomicityProbe.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/ScratchClone.ts
+  Components/com/ceruleanCircle/Web4MDA/latest/test/gates/SuiteTreeTouchProbe.ts
+(node:2044973) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts (4 tests | 2 failed) 317ms
+   ❯ AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage) (4)
+     × GREEN on the real tree: the machinery present EQUALS the declared set, byte-exact — nothing undeclared, missing or drifted; printed 132ms
+     × CONTENT ARM — S5 (oopTester 73c7e15): a source class APPENDED to a DECLARED file is RED — in a helper, a probe, a fixture, and in TestFolder.ts itself 12ms
+(node:2045029) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts (9 tests | 3 failed) 9555ms
+   ❯ AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter (9)
+     × after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog 1133ms
+     × is failable: a class whose model was never attached answers type() undefined, and the catalog REPORTS it 1198ms
+     × the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start(); 1014ms
+(node:2045045) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045059) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045069) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045129) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045166) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045267) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045359) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045369) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045471) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045521) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045565) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045555) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045595) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2045601) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts (12 tests | 2 failed) 16329ms
+   ❯ AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) (12)
+     × E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND 122ms
+     × is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction 109ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts (7 tests | 1 failed) 50367ms
+   ❯ ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) (7)
+     × the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b) 193ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Boilerplate.test.ts > spec/model-json.md R1–R5 — the framework carries the boilerplate (Tron, 2026-09-21) > AC10 — declarative implements/typeArguments: no getter in src/ references super.; the framework unions; removing an addition loses exactly that member
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Boilerplate.test.ts:128:85
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Boilerplate.test.ts:128:54
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Folder.test.ts > File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, design A) > EVERY component is a Folder — DERIVED from the catalog (drift-proof, not a hand list): all descend from UcpComponent, which carries the Folder realization
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ url Components/com/ceruleanCircle/Web4MDA/latest/test/Folder.test.ts:56:77
+ ❯ RuntimeComponents.names Components/com/ceruleanCircle/Web4MDA/latest/test/Folder.test.ts:60:35
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Folder.test.ts:238:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > E: every MOF class's model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ RuntimeLineage.fileOf Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:210:32
+ ❯ RuntimeLineage.init Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:134:25
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:460:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts > AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5) > is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ RuntimeLineage.fileOf Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:210:32
+ ❯ RuntimeLineage.init Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:134:25
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts:470:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts > ROOT GATE — committed gen/ == what the REAL pipeline produces (bare `npm start`, child process; spec/mof.md §6 as amended by bootstrap.md) > the real pipeline runs green, PRINTS every committed gen/ file (every artifact is produced), and reproduces the committed gen/ byte for byte — in a SCRATCH copy, never the repo root (AC2b b)
+AssertionError: the working gen/ must BE the committed gen/ for the comparison below to mean "committed": expected '?? Components/com/ceruleanCircle/Web4…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ ?? Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/thinglish.ts/EAM/layer2/M1Layout.ts
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts:94:111
+     92|     const committed = SURFACE.committed();
+     93|     const clean = SURFACE.status();
+     94|     expect(clean, 'the working gen/ must BE the committed gen/ for the…
+       |                                                                                                               ^
+     95|     const scratch = new Scratch().init();
+     96|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts > ARM4 — the README State table is derivable from disk (built = class + linked gate exists; specified = artifact absent) > ARM4: every State row checks out against src/, gen/, spec/ and test/ — report CHECKED/SKIPPED/TOTAL
+AssertionError: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "[EAMD.ucp layout — generation writes Comp] class M1Layout resolves to 2 src files",
++   "[EAMD.ucp layout — generation writes Comp] test Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts imports no cited class",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts:334:26
+    332|     const r = new StatusTable().init().check();
+    333|     console.log(`ARM4 status table: CHECKED ${r.checked} / SKIPPED ${r…
+    334|     expect(r.violations).toEqual([]);
+       |                          ^
+    335|     expect(r.checked, 'never vacuous').toBeGreaterThan(0);
+    336|     expect(r.checked + r.skipped.length).toBe(r.total);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts > AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage) > GREEN on the real tree: the machinery present EQUALS the declared set, byte-exact — nothing undeclared, missing or drifted; printed
+AssertionError: DRIFTED guard — smuggled CONTENT in a declared file: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts:19:83
+     17|     expect(folder.undeclared, 'UNDECLARED guard — a smuggled FILE').to…
+     18|     expect(folder.missing, 'MISSING guard — a stale declaration').toEq…
+     19|     expect(folder.drifted, 'DRIFTED guard — smuggled CONTENT in a decl…
+       |                                                                                   ^
+     20|     expect(folder.machinery).toEqual([...folder.declared].sort());
+     21|     expect(folder.tests.length).toBeGreaterThan(50); // the walk found…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts > AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery DECLARED by PATH and CONTENT (never inferred from usage) > CONTENT ARM — S5 (oopTester 73c7e15): a source class APPENDED to a DECLARED file is RED — in a helper, a probe, a fixture, and in TestFolder.ts itself
+AssertionError: Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts",
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TestFolder.test.ts:39:36
+     37|     for (const file of [`${t}/Scratch.ts`, `${t}/gates/ScratchClone.ts…
+     38|       const folder = new TestFolder().init().seed(file, `${readFileSyn…
+     39|       expect(folder.drifted, file).toEqual([file]);
+       |                                    ^
+     40|       expect(folder.undeclared, file).toEqual([]); // the PATH is decl…
+     41|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > after load and start, EVERY catalogued class answers type() with its own model — name AND uuid, asserted over the catalog
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Loaded.init Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:290:73
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:338:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > is failable: a class whose model was never attached answers type() undefined, and the catalog REPORTS it
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Loaded.init Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:290:73
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:487:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts > AC7 — every class holds a reference to its OWN ClassModel, reached through the UcpComponent.type() getter > the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start();
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Loaded.init Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:290:73
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Type.test.ts:502:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts > ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach path · named views > every concrete catalogued UcpComponent SHOWS everything it holds — its Version included (derived from the catalog, loaded at runtime)
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts:314:69
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > every concrete catalogued UNIT class (derived, runtime, the placed M1Catalog included): tracks what it is born with, read-only at every depth, and REFUSES a wrong kind
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ UnitClasses.all Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts:78:69
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts:151:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts > spec/ucp.md T5.4 — a unit TRACKS its references in its MODEL; Unit exposes references (properties only: no store, no ln, no sync) > every concrete catalogued MODEL class tracks references: [] by default, as a data attribute in its JSON (derived)
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Unit.test.ts:173:69
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts > T5.4 · ed15542 · a unit tracks its references in its MODEL (oopTester) > every concrete catalogued UNIT (derived, the placed M1Catalog included) exposes a FROZEN, NON-LIVE view; a push throws and changes nothing
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Derived.load Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts:47:71
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/UnitReferencesInc2.test.ts:103:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts > M1Catalog > the TypeScript rendering is the components' own src (modulo comments/blank lines) — rendered in memory, never read back from gen/ (spec 12 AC6)
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts:219:80
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts > M1Graph — the class graph of the MODEL, generated top-down into the Package src/puml/Web4MDA-graph.puml (EAMD.ucp layout) (never from a source scan) > the model is faithful to its OUTPUT: each modelled class declaration on disk says what the model says (a gate may read the prod surface; the producer may not)
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts:56:75
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ LayoutOracle.init Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:29:69
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:130:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:150:69
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ LayoutOracle.init Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:29:69
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:180:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts > EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8) > AC7 / rule 8 — every generated import RESOLVES to an existing layout file
+AssertionError: expected 226 to be 225 // Object.is equality
+
+- Expected
++ Received
+
+- 225
++ 226
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/test/M1Layout.test.ts:194:28
+    192|
+    193|   it('AC7 / rule 8 — every generated import RESOLVES to an existing la…
+    194|     expect(modules.length).toBe(units * 3); // js, thinglish.ts, thing…
+       |                            ^
+    195|     const broken = modules.flatMap((f) => new Imports().unresolved(f, …
+    196|     expect(broken).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/test/M2TypescriptClass.test.ts > M2TypescriptClass > renders each created M1 class to the source that exists on disk (modulo comments/blank lines)
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/test/M2TypescriptClass.test.ts:41:83
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts > M3Class > spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)
+AssertionError: M1/M1Catalog.class has no MOF.M1 catalog entry: expected undefined to be defined
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts:234:77
+    232|         if (exempt.includes(`MOF/${level}/${name}`)) continue;
+    233|         const entry = catalog.classes().find((c) => c.name === name &&…
+    234|         expect(entry, `${level}/${name} has no MOF.${level} catalog en…
+       |                                                                             ^
+    235|         if (entry === undefined) continue;
+    236|         expect(new Reproduced().init(ts.create(entry).toSource()).toSt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts > M3Class > spec 12 AC5 (inc 5b B2): for EVERY catalogued class of EVERY component (derived from the loaded catalog), the committed src equals the TypeScript its model source generates, modulo imports
+Error: Source: 2 source files for class 'M1Layout' under Components/
+ ❯ Source.of Components/com/ceruleanCircle/Web4MDA/latest/test/Source.ts:52:55
+     50|     const hits = this.files.filter((f) => this.nameOf(f) === name);
+     51|     const hit = hits[0];
+     52|     if (hits.length !== 1 || hit === undefined) throw new Error(`Sourc…
+       |                                                       ^
+     53|     return hit;
+     54|   }
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts:249:160
+ ❯ Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/test/M3Class.test.ts:249:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
+
+
+ Test Files  15 failed | 44 passed (59)
+      Tests  24 failed | 447 passed | 2 skipped (473)
+   Start at  23:42:59
+   Duration  52.78s (tests 77%, transform 12%, setup 10%, import 1%)
+

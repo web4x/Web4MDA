@@ -1,0 +1,46 @@
+(node:2260287) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2260456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2260725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts (3 tests | 1 failed) 374ms
+   ❯ Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 (3)
+     × BY CONSTRUCTION: no test file other than Child.ts references node:child_process (derived over every component test folder) 77ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts > Child — the ONE owner of test child processes (spec 12 inc 5b chunk A2): every child runs with TSX_DISABLE_CACHE=1 > BY CONSTRUCTION: no test file other than Child.ts references node:child_process (derived over every component test folder)
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    "Components/com/ceruleanCircle/Web4MDA/latest/test/Child.ts",
++   "Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/Child.test.ts:29:57
+     27| describe('Child — the ONE owner of test child processes (spec 12 inc 5…
+     28|   it('BY CONSTRUCTION: no test file other than Child.ts references nod…
+     29|     expect(new ChildProcessReferences().init().files()).toEqual(['Comp…
+       |                                                         ^
+     30|   });
+     31|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  02:18:49
+   Duration  3.54s (transform 73%, setup 15%, tests 12%)
+
+  Transform  transforming modules took 2.31s · 73% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

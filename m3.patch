@@ -1,0 +1,337 @@
+From 22d3e67bdd0be488819156bad2dbadd76bdb7842 Mon Sep 17 00:00:00 2001
+From: freemium user <freemiumuser@example.com>
+Date: Thu, 1 Oct 2026 14:36:57 +0200
+Subject: [PATCH] =?UTF-8?q?plan=202026-10-01=20M3:=20FileServer=20+=20File?=
+ =?UTF-8?q?ServerModel=20are=20UNITS=20of=20DefaultFolder=20(interim,=20un?=
+ =?UTF-8?q?til=20the=20HTTPS=20server=20+=20Router=20components)=20?=
+ =?UTF-8?q?=E2=80=94=20role-less=20containedBy=20on=20BOTH=20(FileServerMo?=
+ =?UTF-8?q?del=20was=20placed=20only=20by=20FileServer's=20binding;=20a=20?=
+ =?UTF-8?q?unit=20binds=20nothing,=20so=20it=20needs=20its=20own);=20class?=
+ =?UTF-8?q?es=20KEPT=20(FileServer=20extends=20UcpComponent<FileServerMode?=
+ =?UTF-8?q?l>;=20layers=20unchanged=202=20/=203);=20Definitions=20+=20held?=
+ =?UTF-8?q?=20ts=20+=20test=20moved;=2010=20generated=20files=20regenerate?=
+ =?UTF-8?q?d=20at=20DefaultFolder/latest;=20FileServer/=20removed;=2010=20?=
+ =?UTF-8?q?path=20segments=20rewritten=20(whole-segment=20match).=20MA6=20?=
+ =?UTF-8?q?0=20non-import=20diffs,=20MA7=20sample=20unchanged.?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Opus 5.5 (1M context) <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_0174qbmvPzb8nnXd6kAbw46e
+---
+ .../DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js  | 2 +-
+ .../src/thinglish.js/EAM/layer4/BrowserFile.class.js     | 2 +-
+ .../src/thinglish.ts/EAM/layer4/BrowserFile.class.ts     | 2 +-
+ .../DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.ts  | 2 +-
+ .../latest/model/FileServerDefinition.ts                 | 9 +++++++++
+ .../latest/model/FileServerModelDefinition.ts            | 9 +++++++++
+ .../latest/src/js/EAM/layer2/FileServer.js               | 2 +-
+ .../latest/src/js/EAM/layer3/FileServerModel.js          | 0
+ .../latest/src/js/EAM/layer4/BrowserFolder.js            | 2 +-
+ .../latest/src/mmd/EAM/layer2/FileServer.mmd             | 0
+ .../latest/src/mmd/EAM/layer3/FileServerModel.mmd        | 0
+ .../latest/src/puml/EAM/layer2/FileServer.puml           | 0
+ .../latest/src/puml/EAM/layer3/FileServerModel.puml      | 0
+ .../latest/src/svg/EAM/layer2/FileServer.svg             | 0
+ .../latest/src/svg/EAM/layer3/FileServerModel.svg        | 0
+ .../src/thinglish.js/EAM/layer2/FileServer.class.js      | 2 +-
+ .../src/thinglish.js/EAM/layer3/FileServerModel.class.js | 0
+ .../src/thinglish.js/EAM/layer4/BrowserFolder.class.js   | 2 +-
+ .../src/thinglish.ts/EAM/layer2/FileServer.class.ts      | 4 ++--
+ .../src/thinglish.ts/EAM/layer3/FileServerModel.class.ts | 0
+ .../src/thinglish.ts/EAM/layer4/BrowserFolder.class.ts   | 2 +-
+ .../latest/src/ts/EAM/layer2/FileServer.ts               | 0
+ .../latest/src/ts/EAM/layer3/FileServerModel.ts          | 0
+ .../latest/src/ts/EAM/layer4/BrowserFolder.ts            | 2 +-
+ .../latest/test/FileServer.test.ts                       | 2 +-
+ .../Web4MDA/latest/test/MofLayoutAC5.test.ts             | 2 +-
+ 26 files changed, 32 insertions(+), 14 deletions(-)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/model/FileServerDefinition.ts (98%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/model/FileServerModelDefinition.ts (84%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/js/EAM/layer2/FileServer.js (98%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/js/EAM/layer3/FileServerModel.js (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/mmd/EAM/layer2/FileServer.mmd (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/mmd/EAM/layer3/FileServerModel.mmd (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/puml/EAM/layer2/FileServer.puml (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/puml/EAM/layer3/FileServerModel.puml (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/svg/EAM/layer2/FileServer.svg (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/svg/EAM/layer3/FileServerModel.svg (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/thinglish.js/EAM/layer2/FileServer.class.js (98%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/thinglish.js/EAM/layer3/FileServerModel.class.js (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts (96%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/thinglish.ts/EAM/layer3/FileServerModel.class.ts (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/ts/EAM/layer2/FileServer.ts (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/src/ts/EAM/layer3/FileServerModel.ts (100%)
+ rename Components/com/ceruleanCircle/Web4MDA/{FileServer => DefaultFolder}/latest/test/FileServer.test.ts (99%)
+
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js
+index 8b826b5..108f51d 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/js/EAM/layer4/BrowserFile.js
+@@ -1,6 +1,6 @@
+ import { DefaultFile } from '../layer2/DefaultFile.js';
+ import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/js/EAM/layer2/FileServer.js';
++import { FileServer } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/FileServer.js';
+ import { Interface } from '../../../../../../latest/src/js/EAM/layer2/Interface.js';
+ import { Process } from '../../../../../../latest/src/js/EAM/layer3/Process.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js
+index b0bddfc..e84e328 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.js/EAM/layer4/BrowserFile.class.js
+@@ -1,6 +1,6 @@
+ import { DefaultFile } from '../layer2/DefaultFile.class.js';
+ import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js';
++import { FileServer } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/FileServer.class.js';
+ import { Interface } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Interface.class.js';
+ import { Process } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Process.interface.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.ts/EAM/layer4/BrowserFile.class.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.ts/EAM/layer4/BrowserFile.class.ts
+index 21911de..4741f42 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.ts/EAM/layer4/BrowserFile.class.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/thinglish.ts/EAM/layer4/BrowserFile.class.ts
+@@ -1,6 +1,6 @@
+ import { DefaultFile } from '../layer2/DefaultFile.class.js';
+ import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.ts/EAM/layer2/FileServer.class.js';
++import { FileServer } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/FileServer.class.js';
+ import { Interface } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/Interface.class.js';
+ import { Process } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Process.interface.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.ts
+index 0eb2724..be1b536 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer4/BrowserFile.ts
+@@ -1,6 +1,6 @@
+ import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+ import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/ts/EAM/layer2/FileServer.js';
++import { FileServer } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/FileServer.js';
+ import { Interface } from '../../../../../../latest/src/ts/EAM/layer2/Interface.js';
+ import { Process } from '../../../../../../latest/src/ts/EAM/layer3/Process.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerDefinition.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts
+similarity index 98%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerDefinition.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts
+index bb72494..a0434ac 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerDefinition.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerDefinition.ts
+@@ -508,6 +508,15 @@ export class FileServerDefinition {
+           multiplicity: '1',
+           redefines: '',
+         }),
++        new RelationshipModel().init({
++          uuid: '0a4bbb81-d310-44e0-9913-df7261e6fbbc',
++          name: '',
++          kind: 'containedBy',
++          source: 'FileServer',
++          target: 'DefaultFolder',
++          multiplicity: '1',
++          redefines: '',
++        }),
+       ],
+     });
+   }
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerModelDefinition.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerModelDefinition.ts
+similarity index 84%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerModelDefinition.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerModelDefinition.ts
+index bbeb17f..747d5d0 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/model/FileServerModelDefinition.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/FileServerModelDefinition.ts
+@@ -43,6 +43,15 @@ export class FileServerModelDefinition {
+           multiplicity: '1',
+           redefines: '',
+         }),
++        new RelationshipModel().init({
++          uuid: '14ca2c32-29ec-4dcc-82e5-4905ee324036',
++          name: '',
++          kind: 'containedBy',
++          source: 'FileServerModel',
++          target: 'DefaultFolder',
++          multiplicity: '1',
++          redefines: '',
++        }),
+       ],
+     });
+   }
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/js/EAM/layer2/FileServer.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer2/FileServer.js
+similarity index 98%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/js/EAM/layer2/FileServer.js
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer2/FileServer.js
+index 0b85221..6429fb1 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/js/EAM/layer2/FileServer.js
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer2/FileServer.js
+@@ -1,6 +1,6 @@
+ import { FileServerModel } from '../layer3/FileServerModel.js';
+ import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
+-import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
++import { NodeJSFolder } from './NodeJSFolder.js';
+ import { NodeShell } from '../../../../../../latest/src/js/EAM/layer2/NodeShell.js';
+ import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/js/EAM/layer3/FileServerModel.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer3/FileServerModel.js
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/js/EAM/layer3/FileServerModel.js
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer3/FileServerModel.js
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer4/BrowserFolder.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer4/BrowserFolder.js
+index edb3c71..03421e9 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer4/BrowserFolder.js
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/js/EAM/layer4/BrowserFolder.js
+@@ -2,7 +2,7 @@ import { BrowserFile } from '../../../../../../DefaultFile/latest/src/js/EAM/lay
+ import { DefaultFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/DefaultFile.js';
+ import { DefaultFolder } from '../layer2/DefaultFolder.js';
+ import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/js/EAM/layer2/FileServer.js';
++import { FileServer } from '../layer2/FileServer.js';
+ import { Interface } from '../../../../../../latest/src/js/EAM/layer2/Interface.js';
+ import { Process } from '../../../../../../latest/src/js/EAM/layer3/Process.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer2/FileServer.mmd b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/mmd/EAM/layer2/FileServer.mmd
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer2/FileServer.mmd
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/mmd/EAM/layer2/FileServer.mmd
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer3/FileServerModel.mmd b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/mmd/EAM/layer3/FileServerModel.mmd
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/mmd/EAM/layer3/FileServerModel.mmd
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/mmd/EAM/layer3/FileServerModel.mmd
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer2/FileServer.puml b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/puml/EAM/layer2/FileServer.puml
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer2/FileServer.puml
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/puml/EAM/layer2/FileServer.puml
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer3/FileServerModel.puml b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/puml/EAM/layer3/FileServerModel.puml
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/puml/EAM/layer3/FileServerModel.puml
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/puml/EAM/layer3/FileServerModel.puml
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer2/FileServer.svg b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/svg/EAM/layer2/FileServer.svg
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer2/FileServer.svg
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/svg/EAM/layer2/FileServer.svg
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer3/FileServerModel.svg b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/svg/EAM/layer3/FileServerModel.svg
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/svg/EAM/layer3/FileServerModel.svg
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/svg/EAM/layer3/FileServerModel.svg
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer2/FileServer.class.js
+similarity index 98%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer2/FileServer.class.js
+index 4d22528..8137fea 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer2/FileServer.class.js
+@@ -1,6 +1,6 @@
+ import { FileServerModel } from '../layer3/FileServerModel.class.js';
+ import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
+-import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
++import { NodeJSFolder } from './NodeJSFolder.class.js';
+ import { NodeShell } from '../../../../../../latest/src/thinglish.js/EAM/layer2/NodeShell.class.js';
+ import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.js/EAM/layer3/FileServerModel.class.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer3/FileServerModel.class.js
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.js/EAM/layer3/FileServerModel.class.js
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer3/FileServerModel.class.js
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer4/BrowserFolder.class.js b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer4/BrowserFolder.class.js
+index 8e16239..12cb32c 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer4/BrowserFolder.class.js
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.js/EAM/layer4/BrowserFolder.class.js
+@@ -2,7 +2,7 @@ import { BrowserFile } from '../../../../../../DefaultFile/latest/src/thinglish.
+ import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/DefaultFile.class.js';
+ import { DefaultFolder } from '../layer2/DefaultFolder.class.js';
+ import { FileModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/FileModel.class.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.js/EAM/layer2/FileServer.class.js';
++import { FileServer } from '../layer2/FileServer.class.js';
+ import { Interface } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Interface.class.js';
+ import { Process } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Process.interface.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts
+similarity index 96%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts
+index 58905f8..4765f45 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer2/FileServer.class.ts
+@@ -1,8 +1,8 @@
+ import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
+-import type { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
++import type { DefaultFolder } from './DefaultFolder.class.js';
+ import { FileServerModel } from '../layer3/FileServerModel.class.js';
+ import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
+-import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/NodeJSFolder.class.js';
++import { NodeJSFolder } from './NodeJSFolder.class.js';
+ import { NodeShell } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/NodeShell.class.js';
+ import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.ts/EAM/layer3/FileServerModel.class.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer3/FileServerModel.class.ts
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/thinglish.ts/EAM/layer3/FileServerModel.class.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer3/FileServerModel.class.ts
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer4/BrowserFolder.class.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer4/BrowserFolder.class.ts
+index 96eecee..1770571 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer4/BrowserFolder.class.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/thinglish.ts/EAM/layer4/BrowserFolder.class.ts
+@@ -2,7 +2,7 @@ import { BrowserFile } from '../../../../../../DefaultFile/latest/src/thinglish.
+ import { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
+ import { DefaultFolder } from '../layer2/DefaultFolder.class.js';
+ import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/thinglish.ts/EAM/layer2/FileServer.class.js';
++import { FileServer } from '../layer2/FileServer.class.js';
+ import { Interface } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/Interface.class.js';
+ import { Process } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Process.interface.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/FileServer.ts
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/FileServer.ts
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer3/FileServerModel.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer3/FileServerModel.ts
+similarity index 100%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer3/FileServerModel.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer3/FileServerModel.ts
+diff --git a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.ts
+index aa20301..10b52d7 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.ts
+@@ -2,7 +2,7 @@ import { BrowserFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/lay
+ import { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+ import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+ import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
+-import { FileServer } from '../../../../../../FileServer/latest/src/ts/EAM/layer2/FileServer.js';
++import { FileServer } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/FileServer.js';
+ import { Interface } from '../../../../../../latest/src/ts/EAM/layer2/Interface.js';
+ import { Process } from '../../../../../../latest/src/ts/EAM/layer3/Process.js';
+ 
+diff --git a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/test/FileServer.test.ts b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts
+similarity index 99%
+rename from Components/com/ceruleanCircle/Web4MDA/FileServer/latest/test/FileServer.test.ts
+rename to Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts
+index b61b291..a4bbc49 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/test/FileServer.test.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/FileServer.test.ts
+@@ -51,7 +51,7 @@ class ServerProcess {
+     const script = `${scratch}/serve.mts`;
+     writeFileSync(
+       script,
+-      `import { FileServer } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/FileServer/latest/src/ts/EAM/layer2/FileServer.ts';\n` +
++      `import { FileServer } from '${process.cwd()}/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/FileServer.ts';\n` +
+         'const server = await new FileServer().init().listen();\n' +
+         'console.log(JSON.stringify({ port: server.port, address: server.address }));\n' +
+         "process.on('SIGTERM', () => { void server.close().then(() => process.exit(0)); });\n",
+diff --git a/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts b/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts
+index ef04765..f1df57c 100644
+--- a/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts
++++ b/Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayoutAC5.test.ts
+@@ -542,7 +542,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
+       // the spec's PRIMARY case (spec 12 AC5: "a non-sanctioned import() of a source file -> SEEN"): View.ts is OUTSIDE the derived
+       // closure (not a component class, imported by none) — the other seeds are all closure files and prove only the call-site scope
+       'import() of a NON-SANCTIONED source file (outside the derived closure)': `await import('file://' + ${W}/latest/src/ts/EAM/layer3/View.ts')`,
+-      'import() of a SANCTIONED component file (FileServer, in the closure) outside its call site, not yet loaded': `await import('file://' + ${W}/FileServer/latest/src/ts/EAM/layer2/FileServer.ts')`,
++      'import() of a SANCTIONED component file (FileServer, in the closure) outside its call site, not yet loaded': `await import('file://' + ${W}/DefaultFolder/latest/src/ts/EAM/layer2/FileServer.ts')`,
+       'import() of a SANCTIONED component file, outside M1Layout.load (cache-busted: it is already loaded via Web4MDA)': `await import('file://' + ${W}/NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.ts?seed=' + Date.now())`,
+       'import() of an already-loaded source file, cache-busted': `await import('file://' + ${W}/latest/src/ts/EAM/layer3/ClassModel.ts?seed=' + Date.now())`,
+     };
+-- 
+2.25.1
+

@@ -1,0 +1,42 @@
+(node:2281930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2281942) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2282021) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts (5 tests | 1 failed) 181ms
+   ❯ spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) (5)
+     × the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); every SKIPPED file is binary by content; text beyond the old extension list IS checked 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts > spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan) > the scanned set is DERIVED from ground truth: CHECKED + SKIPPED == TOTAL tracked (outside spec/); every SKIPPED file is binary by content; text beyond the old extension list IS checked
+AssertionError: the skipped set is the declared literal — an unexpected skip leaves a file unscanned: expected [ 'NOTES.md' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "NOTES.md",
++ ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/GenClaims.test.ts:134:111
+    132|     expect(r.CHECKED + r.SKIPPED).toBe(r.TOTAL);
+    133|     expect(r.TOTAL, 'non-vacuous').toBeGreaterThan(400);
+    134|     expect(r.skipped, 'the skipped set is the declared literal — an un…
+       |                                                                                                               ^
+    135|     const beyond = claims.tracked().filter((p) => !/\.(ts|md|json|mjs|…
+    136|     expect(beyond.length, 'tracked TEXT files the old hand list never …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  02:23:27
+   Duration  1.47s (transform 64%, setup 21%, tests 14%, import 1%)
+

@@ -1,0 +1,9 @@
+(node:2756026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2756050) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2756066) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Components/com/ceruleanCircle/Web4MDA/latest/src/puml/Web4MDA-sample.puml
+Components/com/ceruleanCircle/Web4MDA/latest/src/sample/readme.md
+Components/com/ceruleanCircle/Web4MDA/latest/src/svg/Web4MDA-sample.svg

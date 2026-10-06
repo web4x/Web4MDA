@@ -1,0 +1,90 @@
+(node:2010750) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010769) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v5.0.0 /tmp/oopTester-c3c4
+
+(node:2010848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010849) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010863) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010873) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010855) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2010861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts (4 tests | 1 failed) 52ms
+   ❯ spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) (4)
+     × the component tree holds exactly the derived MOF components per <Mx> folder, and gen/ is retired (spec 12 inc 6 C4) 16ms
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts (12 tests | 1 failed) 835ms
+   ❯ eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle) (4)
+     × BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts > spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namespace (rule 5) > the component tree holds exactly the derived MOF components per <Mx> folder, and gen/ is retired (spec 12 inc 6 C4)
+AssertionError: MOF.M1: expected [ 'M1Catalog', 'M1Class', …(4) ] to deeply equal [ 'M1Catalog', 'M1Class', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "M1Catalog",
+    "M1Class",
++   "M1Ghost",
+    "M1Graph",
+    "M1Layout",
+    "M1Sample",
+  ]
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/MofLayout.test.ts:63:29
+     61|     for (const level of levels) {
+     62|       const onDisk = readdirSync(`${pkg}/${level.replace('.', '/')}`).…
+     63|       expect(onDisk, level).toEqual(models.filter((c) => c.namespace =…
+       |                             ^
+     64|     }
+     65|     expect(existsSync(`${pkg}/latest/src/ts/EAM/layer2/M2AbstractClass…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts > eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle) > BOTH WAYS: every model-derived component sits at <ns>/<C>/latest beside the Version, and nothing else does
+AssertionError: expected [ 'BrowserFile/latest', …(39) ] to deeply equal [ 'BrowserFile/latest', …(38) ]
+
+- Expected
++ Received
+
+@@ -4,10 +4,11 @@
+    "DefaultFile/latest",
+    "DefaultFolder/latest",
+    "FileServer/latest",
+    "MOF/M1/M1Catalog/latest",
+    "MOF/M1/M1Class/latest",
++   "MOF/M1/M1Ghost/latest",
+    "MOF/M1/M1Graph/latest",
+    "MOF/M1/M1Layout/latest",
+    "MOF/M1/M1Sample/latest",
+    "MOF/M2/M2AbstractAttribute/latest",
+    "MOF/M2/M2AbstractClass/latest",
+
+ ❯ Components/com/ceruleanCircle/Web4MDA/latest/test/TreeFileUnitRulings.test.ts:243:31
+    241|     const expected = PLACE.expected(new M1Catalog().init(), packageNam…
+    242|     expect(expected.length).toBeGreaterThan(0);
+    243|     expect(PLACE.measured(p)).toEqual(expected);
+       |                               ^
+    244|   });
+    245|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 53 passed (55)
+   Start at  23:34:41
+   Duration  57.30s (tests 90%, transform 7%, setup 3%)
+

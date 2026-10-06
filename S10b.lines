@@ -1,0 +1,2 @@
+      if (e.isDirectory()) return this.walk(path); // a GENERATED folder (src/<language>/) holds no source: pruned, never descended (every language is home since spec 12 inc 6 C3)
+      /* prune blinded */ // generated home-language output (thinglish.ts…) is never a source

@@ -1,0 +1,1 @@
+writeFileSync(`${root}/Components/x/latest/src/Clean.ts`, 'const regenerate = 1; // "regen/" is not the token\n'.replace('regen/', 'xgen_/')
