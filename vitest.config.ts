@@ -37,7 +37,7 @@ const solo = new SoloTests().init().paths;
 
 export default defineConfig({
   test: {
-    globalSetup: ['EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts'], // AC2b (b): no test rewrites a tracked file — inode+mtime of EVERY tracked file, before vs after the run
+    globalSetup: ['EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TrackedTree.ts', 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Scratch.ts'], // AC2b (b): no test rewrites a tracked file — inode+mtime of EVERY tracked file, before vs after the run
     setupFiles: ['EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/LayoutSetup.ts'], // the ONE explicit load of the real component classes (M1Layout.load)
     // The DERIVED default (oopPO ruling 2026-10-06, oopTester item 3): default = max over tests WITHOUT an explicit budget of
     // their OWN observed IN-SUITE time x 1.5, rounded UP to 500ms, taken at the FIXED POINT (budgets <= default are stripped,

@@ -37,6 +37,38 @@ export class Scratch {
     return alias;
   }
 
+  /**
+   * vitest globalSetup — the GROWTH GUARD (oopPO: garbage regrowing inside the cleanup plan needs a guard, not a sweep):
+   * every run gets its OWN folder `<tmp>/run-<pid>` as TMPDIR (forked workers and every child inherit it), first sweeping
+   * the `run-<pid>` folders whose process is gone (a crashed or killed run); teardown removes the run's own folder. So a
+   * run leaves nothing behind by construction, and concurrent runs (other agents) never touch each other's live folder.
+   */
+  static run(): () => void {
+    const scratch = new Scratch();
+    const base = scratch.tmp;
+    scratch.sweep(base);
+    const own = `${base}/run-${process.pid}`;
+    mkdirSync(own, { recursive: true });
+    process.env.TMPDIR = own;
+    return () => rmSync(own, { recursive: true, force: true });
+  }
+
+  /** Removes every `run-<pid>` folder under `base` whose process no longer exists; answers the names it removed. */
+  sweep(base: string): string[] {
+    const gone = readdirSync(base).filter((n) => /^run-\d+$/.test(n) && !this.isAlive(Number(n.slice(4))));
+    for (const n of gone) rmSync(`${base}/${n}`, { recursive: true, force: true });
+    return gone;
+  }
+
+  private isAlive(pid: number): boolean {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch (error) {
+      return (error as { code?: string }).code === 'EPERM'; // alive, owned by someone else
+    }
+  }
+
   private isLink(path: string): boolean {
     try {
       return lstatSync(path).isSymbolicLink();
@@ -77,10 +109,36 @@ export class Scratch {
     });
   }
 
-  /** Copies a tree WITHOUT its scratch folders (plan H2: "the copy skips test/gen") — a copy never carries scratch into scratch. */
+  /**
+   * Copies a tree WITHOUT its scratch folders (plan H2: "the copy skips test/gen") — a copy never carries scratch into
+   * scratch. Every subtree that holds no scratch folder goes through ONE native recursive cpSync (a filter forces node's
+   * per-entry JS path: measured ~250 ms vs a fraction for the tree); only the ancestors of a scratch folder are walked.
+   */
   copy(from: string, to: string): void {
     const catalog = new M1Catalog();
-    cpSync(from, to, { recursive: true, filter: (path) => !catalog.isScratch(path) });
+    const scratchDirs = this.scratchDirs(from, catalog);
+    const walk = (src: string, dst: string): void => {
+      if (!scratchDirs.some((d) => d.startsWith(`${src}/`))) {
+        cpSync(src, dst, { recursive: true });
+        return;
+      }
+      mkdirSync(dst, { recursive: true });
+      for (const e of readdirSync(src, { withFileTypes: true })) {
+        const path = `${src}/${e.name}`;
+        if (e.isDirectory() && catalog.isScratch(path)) continue;
+        walk(path, `${dst}/${e.name}`);
+      }
+    };
+    walk(from, to);
+  }
+
+  /** The scratch folders below `root` (directories only, never descending into one). */
+  private scratchDirs(root: string, catalog: M1Catalog): string[] {
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => {
+      if (!e.isDirectory()) return [];
+      const path = `${root}/${e.name}`;
+      return catalog.isScratch(path) ? [path] : this.scratchDirs(path, catalog);
+    });
   }
 
   get root(): string {
@@ -97,3 +155,5 @@ export class Scratch {
     rmSync(this.dir, { recursive: true, force: true });
   }
 }
+
+export default Scratch.run;
