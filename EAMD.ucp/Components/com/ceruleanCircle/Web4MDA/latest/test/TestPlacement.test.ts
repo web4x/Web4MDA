@@ -11,6 +11,13 @@ const PACKAGE = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA';
  * (file = class, the longest class-name prefix of the stem). It belongs in the component whose `src/` holds that class —
  * when declared, or when its imports resolve into that `src/` (a name alone never moves a file). Everything else is a
  * whole-tree test and belongs to the package, Web4MDA (rule 2).
+ *
+ * RESIDUAL (named, oopPO ruling C-plus 2026-10-06): a declared subject is verified by TEXT analysis — value import or a
+ * real load, plus a use in code. Text analysis can always be fooled one step further (three loopholes were closed in
+ * three re-gates: type import, string title, readFileSync-as-text), and even a true runtime check proves only that the
+ * subject's code EXECUTED, not that the test is ABOUT it. The build path, if a real case ever appears: V8 coverage
+ * counts beyond an empty-test baseline, one file per process — measured to separate all three false-greens (0) from
+ * every real declaration (3–69): AI/Claude session/agents/oopExpert@WODA.prod/reports/H5m-coverage-measure-d9a2ca2c.md.
  */
 class TestPlacement {
   private seeds: Map<string, string> = new Map();
@@ -79,9 +86,9 @@ class TestPlacement {
   }
 
   /**
-   * Does the test REACH the class's `src/` at runtime — a VALUE import resolving into it, or the class's module path
-   * (.js / .ts) a child script loads? A type-only import (`import type`, or `type X` inline) is erased at runtime and is
-   * NO reach (oopTester H5m re-gate); import statements never count as a module-path load.
+   * Does the test REACH the class's `src/` at runtime — a VALUE import resolving into it, or a real LOAD of the class's
+   * module path: the path is the ARGUMENT of `import(…)` / `require(…)` (in code, or in a child script's literal). A
+   * type-only import is erased at runtime; a path handed to `readFileSync` is TEXT, never a load (H5m re-gates 1–3).
    */
   private reaches(file: string, name: string, owner: string): boolean {
     const text = this.read(file);
@@ -90,25 +97,25 @@ class TestPlacement {
       .map((m) => m[3] ?? '');
     const dynamics = [...text.matchAll(/import\(\s*'(\.[^']+)'\s*\)/g)].map((m) => m[1] ?? '');
     const resolved = [...statics, ...dynamics].map((s) => relative('.', normalize(`${dirname(file)}/${s}`)));
-    return resolved.some((p) => p.startsWith(`${owner}/latest/src/`)) || this.modulePath(name).test(this.withoutImports(text));
+    return resolved.some((p) => p.startsWith(`${owner}/latest/src/`)) || this.load(name).test(this.withoutImports(text));
   }
 
   /**
-   * Is the class USED in code? Import statements and comments are removed; a string / template literal is blanked —
-   * a name in a describe TITLE is no use — UNLESS that same literal loads the class's src module path (the child-script
-   * form: the literal IS code another process runs).
+   * Is the class USED in code? Import statements and comments are removed and every string / template literal is
+   * blanked (a describe TITLE, a path given to readFileSync: no use) — EXCEPT a literal that itself LOADS the class
+   * (`import(…)` / `require(…)` of its module path): that literal is a child script, code another process runs.
    */
   private uses(file: string, name: string): boolean {
     const code = this.withoutImports(this.read(file)).replace(
       /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
-      (t) => (t.startsWith('/') ? '' : this.modulePath(name).test(t) ? t : '""'),
+      (t) => (t.startsWith('/') ? '' : this.load(name).test(t) ? t : '""'),
     );
     return new RegExp(`\\b${name}\\b`).test(code);
   }
 
-  /** The class's own module path in its component's `src/` (file = class), as a child script would load it. */
-  private modulePath(name: string): RegExp {
-    return new RegExp(`/latest/src/ts/[^'"\`\\s]*/${name}\\.(js|ts)\\b`);
+  /** A real LOAD of the class's own module path (file = class): the path inside the argument of import(…) / require(…). */
+  private load(name: string): RegExp {
+    return new RegExp(`(?:\\bimport|\\brequire)\\(\\s*[^)]*?/latest/src/ts/[^'"\`\\s]*/${name}\\.(js|ts)\\b`);
   }
 
   private withoutImports(text: string): string {
@@ -187,7 +194,7 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
     expect(nameOnly.homeOf(`${PACKAGE}/latest/test/M1LayoutNameOnly.test.ts`)).toBe(PACKAGE);
   });
 
-  it('a DECLARED subject is verified, never trusted: a VALUE import (or a child-script module load) AND a use in code — type-only imports, comments and string titles are RED (M2OoshSha1 defect, re-gate S2)', () => {
+  it('a DECLARED subject is verified, never trusted: a VALUE import (or a child-script module load) AND a use in code — type-only imports, comments, string titles and readFileSync-as-text are RED (M2OoshSha1 defect, re-gates 2+3)', () => {
     const layout = `${PACKAGE}/MOF/M1/M1Layout`;
     const src = "import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';\n";
     const placement = new TestPlacement()
@@ -207,6 +214,20 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
       .seed(`${layout}/latest/test/DeclaredValueTitleOnly.test.ts`, `// test-subject: M1Layout\n${src}describe('M1Layout title', () => {});\n`);
     for (const f of ['DeclaredTitleOnly', 'DeclaredTypeOnly', 'DeclaredValueTitleOnly'])
       expect(falseGreens.homeOf(`${layout}/latest/test/${f}.test.ts`), f).toBe("<declared subject 'M1Layout' is not imported AND used>");
+    // re-gate 3: a path handed to readFileSync is TEXT, never a load — with the name in the literal, or even in code
+    const readNamed = "// test-subject: M1Layout\nreadFileSync('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts', 'utf8');\nconst M1Layout = 'not the class';\n";
+    const asText = new TestPlacement()
+      .init()
+      .seed(`${layout}/latest/test/DeclaredReadAsText.test.ts`, "// test-subject: M1Layout\nconst text = readFileSync('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts', 'utf8');\nexpect(text).toContain('class M1Layout');\n")
+      .seed(`${layout}/latest/test/DeclaredReadAsTextNamed.test.ts`, readNamed)
+      .seed(`${layout}/latest/test/DeclaredPathLiteralOnly.test.ts`, "// test-subject: M1Layout\nconst script = `const path = '/r/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts'; M1Layout;`;\n");
+    for (const f of ['DeclaredReadAsText', 'DeclaredReadAsTextNamed', 'DeclaredPathLiteralOnly'])
+      expect(asText.homeOf(`${layout}/latest/test/${f}.test.ts`), f).toBe("<declared subject 'M1Layout' is not imported AND used>");
+    // GREEN twin, minimal diff: the SAME seed with the path handed to a real LOAD instead of readFileSync passes —
+    // so the RED above is the load rule, not an incidental property of the seed
+    const named = `${layout}/latest/test/DeclaredReadAsTextNamed.test.ts`;
+    const twin = new TestPlacement().init().seed(named.replace('Named', 'Loaded'), readNamed.replace('readFileSync(', 'await import('));
+    expect(twin.homeOf(named.replace('Named', 'Loaded'))).toBe(layout);
     // GREEN: the child-script form (MirrorDisk, M1GraphNoSourceRead) — the class is loaded AND used inside the SAME literal
     const script = new TestPlacement()
       .init()
