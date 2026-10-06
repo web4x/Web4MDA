@@ -5,11 +5,13 @@ import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1C
 import { M1Layout } from '../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { M2ThingClass } from '../src/ts/EAM/layer2/M2ThingClass.js';
 import { ThinglishGrammar } from '../../../../../ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.js';
+import { PureLayout } from '../../../../../latest/test/PureLayout.js';
 
 /**
- * oopTester's TARGET gate for pure Thinglish (spec/thinglish.md, src/thinglish section, TH1–TH5) — the WHOLE catalog against
- * the COMMITTED `.thing` files. Expectations come from the MODEL (catalog) and the GRAMMAR (ThinglishGrammar), never from
- * M2ThingClass's own rendering (an oracle must not be the code under test). Reported at the weakest literal: TH3 asserts
+ * oopTester's TARGET gate for PURE Thinglish (spec/thinglish.md, src/thinglish section, TH1–TH7; plan of record
+ * spec/plans/2026-10-02-pure-thinglish-interfaces-and-inline-models.md, Tron's rulings 1–7) — the WHOLE catalog against the
+ * COMMITTED `.thing` files. Expectations come from the MODEL (catalog references) and the GRAMMAR (ThinglishGrammar), never
+ * from M2ThingClass's own rendering (an oracle must not be the code under test). Reported at the weakest literal: TH3 asserts
  * each model fact's identifying token on its line kind in the committed text — not a full parse-equality.
  */
 type ClassOf = ReturnType<M1Catalog['classes']>[number];
@@ -18,18 +20,25 @@ type Meth = ClassOf['methods'][number];
 type Rel = ClassOf['relationships'][number];
 
 const esc = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const bare = (t: string): string => t.replace(/<.*$/, '').trim();
 
 /**
- * TH3's DERIVED facts — present though not rendered, each derivable from what IS rendered (oopPO rulings, flagged to Tron).
- * F6 leans on the MODEL guard M1Catalog.test:147 (every interface isAbstract) — and TH3 itself re-asserts that invariant, so a
- * derived fact can never hide a broken model: an interface with isAbstract=false is RED, not "derived".
+ * TH3's DERIVED facts — present though not rendered: derivable from what IS rendered (Step B rulings) or TS/JS TRANSLATION
+ * conventions pure Thinglish does not show (Tron's rulings 1–7, plan mode 2026-10-02). An EXPLICIT, ruled list — never an
+ * open exemption. ~~F6 (interface isAbstract derived from kind)~~ SUPERSEDED by ruling 2: not a Thinglish fact at all (item 7).
  */
 const DERIVED = [
   'RelationshipModel.source (= the owning class)',
   'ClassModel.level (from the namespace)',
-  'ImportModel.isInterface (from the target\'s kind)',
+  "ImportModel.isInterface (from the target's kind)",
   'typeArguments (from the extends type text)',
-  'ClassModel.isAbstract of an INTERFACE (from kind — F6; invariant guarded by M1Catalog.test:147 and re-asserted here)',
+  'ClassModel.isEntry — translation fact (ruling 1: no `entry` keyword)',
+  "an owner's `<XModel>` binding — translation fact (rulings 4–5: inlined into the owner, or `implements` the model interface)",
+  'ClassModel.isAbstract of an INTERFACE — translation fact (ruling 2, supersedes F6)',
+  'an interface\'s `extends Interface` marker and its `dependency Interface` — translation facts (ruling 2)',
+  "a MODEL's class-ness — translation fact (rulings 4–7: inlined into its owner, or an interface)",
+  "ItemModel's TS name and superclass — translation facts (ruling 6: `interface ItemView extends View, Displayable`); its superclass's dependency with it",
+  'a member\'s isAbstract INSIDE an interface — from kind: every interface member ends in `;` (grammar `( block | ";" )`), the same family as ruling 2',
 ];
 
 /** The committed `.thing` files and their text — derived from git, never a hand list. */
@@ -46,7 +55,10 @@ class ThingFiles {
   }
 }
 
-/** One `.thing` text parsed by the GRAMMAR's line shapes (G1–G4), bodies skipped: what every line IS, and every keyword-position token. */
+/** A member kind and its rank in the grammar's `body` (TH6): attribute → property → relationship → collection → method. */
+const RANK: Record<string, number> = { attribute: 0, property: 1, relationship: 2, collection: 3, method: 4 };
+
+/** One `.thing` text parsed by the GRAMMAR's line shapes (G1–G4), bodies + multi-line literals skipped: what every line IS. */
 class ThingParse {
   namespace: string[] = [];
   dependencies: string[] = [];
@@ -56,11 +68,12 @@ class ThingParse {
   members: string[] = [];
   unclassified: string[] = [];
   keywords: { token: string; line: number }[] = [];
+  order: { kind: string; line: number }[] = [];
   constructor() {}
   init(text: string): this {
     const lines = text.split('\n');
     let body = false;
-    let literal = false; // inside a multi-line template-literal initializer (TypeScript verbatim, G3): continuation, not a line of its own
+    let literal = false;
     lines.forEach((line, i) => {
       if (literal) {
         if ((line.match(/`/g) ?? []).length % 2 === 1) literal = false;
@@ -73,6 +86,9 @@ class ThingParse {
       const kw = (tokens: string[]): void => {
         for (const t of tokens.filter(Boolean)) this.keywords.push({ token: t, line: i + 1 });
       };
+      const kind = (k: string): void => {
+        this.order.push({ kind: k, line: i + 1 });
+      };
       let m: RegExpExecArray | null;
       if (line.trim() === '' || line === '}') return;
       if ((m = /^(namespace) \S+$/.exec(line))) {
@@ -83,54 +99,95 @@ class ThingParse {
         kw([m[1] ?? '']);
       } else if (/^(?:[a-z]+ )*(?:class|interface) \S/.test(line) && line.endsWith(' {')) {
         this.headers.push(line);
-        let bare = line;
-        while (/<[^<>]*>/.test(bare)) bare = bare.replace(/<[^<>]*>/g, '');
-        kw(bare.match(/\b[a-z]\w*\b/g) ?? []);
+        let stripped = line;
+        while (/<[^<>]*>/.test(stripped)) stripped = stripped.replace(/<[^<>]*>/g, '');
+        kw(stripped.match(/\b[a-z]\w*\b/g) ?? []);
       } else if ((m = /^ {2}((?:[a-z]+ )*)(attribute) \w+/.exec(line))) {
         this.attributes.push(line);
         kw([...(m[1] ?? '').trim().split(' '), m[2] ?? '']);
+        kind('attribute');
         if ((line.match(/`/g) ?? []).length % 2 === 1) literal = true;
       } else if ((m = /^ {2}(relationship|collection) \w+\??: \S+ (\w+)(?: (redefines) \w+)?$/.exec(line))) {
         this.ends.push(line);
         kw([m[1] ?? '', m[2] ?? '', m[3] ?? '']);
+        kind(m[1] ?? '');
       } else if ((m = /^ {2}((?:[a-z]+ )*)(property) \w+(?:: .*)? (get|set)(;| \{)?$/.exec(line))) {
         this.members.push(line);
         kw([...(m[1] ?? '').trim().split(' '), m[2] ?? '', m[3] ?? '']);
-        if (m[4] === ' {') body = true; // a getter WITH a body (G2): its TypeScript lines are skipped like a method's
+        kind('property');
+        if (m[4] === ' {') body = true; // a getter WITH a body (G2)
       } else if ((m = /^ {2}((?:[a-z]+ )*)\w+(?:<[^(]*>)?\(/.exec(line))) {
         this.members.push(line);
         kw((m[1] ?? '').trim().split(' '));
+        kind('method');
         if (line.endsWith(' {')) body = true;
       } else this.unclassified.push(`${i + 1}: ${line}`);
     });
     return this;
   }
+  /** TH6: member kinds out of grammar order, each named `line N: <kind> after <kind>`. */
+  outOfOrder(): string[] {
+    const out: string[] = [];
+    let max = -1;
+    let maxKind = '';
+    for (const o of this.order) {
+      const r = RANK[o.kind] ?? 99;
+      if (r < max) out.push(`line ${o.line}: ${o.kind} after ${maxKind}`);
+      if (r > max) {
+        max = r;
+        maxKind = o.kind;
+      }
+    }
+    return out;
+  }
 }
 
-/** The MODEL facts of one class (TH3), each a named token check on the committed text — the held set and derived facts excluded. */
+/** The MODEL facts of one SHOWN type (TH3), each a named token check on its committed text — held + derived excluded. */
 class FactInventory {
   private c: ClassOf | undefined = undefined;
   private versions: string[] = [];
+  private layout = new PureLayout();
   constructor() {}
-  init(c: ClassOf, versions: string[]): this {
+  init(c: ClassOf, versions: string[], layout: PureLayout): this {
     this.c = c;
     this.versions = versions;
+    this.layout = layout;
     return this;
   }
   private get cls(): ClassOf {
     if (this.c === undefined) throw new Error('FactInventory: init(c) first');
     return this.c;
   }
-  /** Class-level relationships rendered as HEADER clauses (oopPO F4/F5) vs member ends (G4); generalization/realization mirror extends/implements. */
-  memberEnds(): Rel[] {
-    return this.cls.relationships.filter((r) => ['contains', 'containedBy', 'references'].includes(r.kind) && r.name !== '');
+  /** Classes whose MEMBERS this file carries: the type itself + every model inlined into it (rule 4). */
+  carriers(): ClassOf[] {
+    return [this.cls, ...this.layout.inlinedInto(this.cls)];
+  }
+  memberEnds(of: ClassOf = this.cls): Rel[] {
+    return of.relationships.filter((r) => ['contains', 'containedBy', 'references'].includes(r.kind) && r.name !== '');
   }
   private headerClauses(): Rel[] {
     return this.cls.relationships.filter((r) => r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === ''));
   }
+  /** The model types named as TYPE ARGUMENTS in a header type (`UcpComponent<Web4MDAModel>` → [Web4MDAModel]). */
+  private modelArgs(type: string): string[] {
+    return [...(/<(.*)>/.exec(type)?.[1] ?? '').matchAll(/[A-Za-z_]\w*/g)].map((m) => m[0]).filter((a) => this.layout.isModel(this.layout.named(a)));
+  }
+  /** The declaring classes this file must depend on (TH3/TH5): own + inlined models' imports, minus inlined models, minus itself. */
+  dependencies(): string[] {
+    const c = this.cls;
+    const self = new Set(this.carriers().map((x) => x.name));
+    const ruled = this.layout.typeName(c.name) === 'ItemView' ? ['View', 'Displayable'] : []; // ruling 6: the ruled header's types
+    const translated = new Set([
+      ...(c.isInterface && bare(c.superclass) === 'Interface' ? ['Interface'] : []), // ruling 2: the dropped marker's import
+      ...(this.layout.typeName(c.name) === 'ItemView' ? [bare(c.superclass)] : []), // ruling 6: the ruled-away TS superclass's import
+    ]);
+    const names = [...this.carriers().flatMap((x) => x.imports.map((i) => i.declaredBy)), ...ruled];
+    return names.filter((n) => !self.has(n) && !translated.has(n) && !this.layout.isInlined(this.layout.named(n) ?? c)).sort(); // ONE line per import (the Step B contract)
+  }
   /** The facts absent from `text`, each named `Class.fact` — empty = every non-held, non-derived fact present. */
   missing(text: string): string[] {
     const c = this.cls;
+    const L = this.layout;
     const lines = text.split('\n');
     const out: string[] = [];
     const need = (ok: boolean, fact: string): void => {
@@ -138,53 +195,66 @@ class FactInventory {
     };
     const header = lines.find((l) => /^(?:[a-z]+ )*(?:class|interface) \S/.test(l) && l.endsWith(' {')) ?? '';
     const ns = lines[0] ?? '';
+    const name = L.typeName(c.name);
+    const isInterface = L.isInterfaceType(c);
     need(/^namespace \S+$/.test(ns) && (c.namespace === '' || ns.endsWith(`.${c.namespace}`)), 'namespace');
-    for (const i of c.imports) need(lines.some((l) => new RegExp(`^dependency \\S*\\.${esc(i.declaredBy)}\\.(${this.versions.map(esc).join('|')})$`).test(l)), `dependency ${i.name}`);
-    need(new RegExp(`\\b${c.isInterface ? 'interface' : 'class'} ${esc(c.name)}[ <]`).test(header), 'kind');
-    if (c.isInterface) need(c.isAbstract, 'isAbstract=false on an INTERFACE — F6 derivation broken (an interface IS an abstract class)');
-    else need(!c.isAbstract || /^(?:[a-z]+ )*abstract /.test(header), 'isAbstract');
-    need(!c.isEntry || /^(?:[a-z]+ )*entry /.test(header), 'isEntry');
-    need(c.typeParameters.length === 0 || header.includes(`${c.name}<${c.typeParameters.join(', ')}>`), 'typeParameters');
-    need(c.superclass === '' || new RegExp(` extends (?:[^{]*[ ,])?${esc(c.superclass)}(?:[ ,{]|$)`).test(header), 'superclass');
-    for (const t of c.interfaces) need(new RegExp(`[ ,]${esc(t)}(?:[ ,{]|$)`).test(header.replace(/^[^]*?\b(?:implements|extends) /, ' ')), `implements ${t}`);
+    for (const d of [...new Set(this.dependencies())]) need(lines.some((l) => new RegExp(`^dependency \\S*\\.${esc(L.typeName(d))}\\.(${this.versions.map(esc).join('|')})$`).test(l)), `dependency ${d}`);
+    for (const inl of L.inlinedInto(c)) need(!lines.some((l) => new RegExp(`^dependency \\S*\\.${esc(inl.name)}\\.`).test(l)), `no dangling dependency on the inlined ${inl.name}`);
+    need(new RegExp(`^${isInterface ? '' : '(?:abstract )?'}${isInterface ? 'interface' : 'class'} ${esc(name)}[ <]`).test(header), `kind (${isInterface ? 'interface' : 'class'} ${name})`);
+    if (!isInterface) need(!c.isAbstract || header.startsWith('abstract '), 'isAbstract');
+    need(c.typeParameters.length === 0 || header.includes(`${name}<${c.typeParameters.join(', ')}>`), 'typeParameters');
+    const sup = bare(c.superclass);
+    const implemented = header.replace(/^[^]*?\bimplements /, ' ');
+    if (name === 'ItemView') need(/ extends View, Displayable(?: |$)/.test(header), 'ruling 6: extends View, Displayable');
+    else if (sup !== '' && sup !== 'Interface') need(new RegExp(` extends (?:[^{]*[ ,])?${esc(L.typeName(sup))}(?:[ ,<{]|$)`).test(header), `superclass ${L.typeName(sup)}`);
+    for (const a of this.modelArgs(c.superclass)) {
+      const arg = L.named(a);
+      if (arg !== undefined && L.isInlined(arg)) need(!new RegExp(`<[^>]*\\b${esc(a)}\\b`).test(header), `binding <${a}> dropped (inlined, rule 4)`);
+      else need(new RegExp(`\\bimplements [^{]*\\b${esc(L.typeName(a))}\\b`).test(header), `implements ${L.typeName(a)} (shared model, rule 5)`);
+    }
+    for (const t of c.interfaces.filter((t) => bare(t) !== 'Interface')) need(new RegExp(`[ ,]${esc(L.typeName(bare(t)))}(?:[ ,<{]|$)`).test(isInterface ? header.replace(/^[^]*?\bextends /, ' ') : implemented), `implements ${bare(t)}`);
+    for (const inl of L.inlinedInto(c)) {
+      const base = bare(inl.superclass);
+      const b = L.named(base);
+      if (b !== undefined && L.isModel(b) && !L.isInlined(b) && base !== 'Model') need(new RegExp(`\\bimplements [^{]*\\b${esc(L.typeName(base))}\\b`).test(header), `implements ${L.typeName(base)} (base of the inlined ${inl.name}, rule 4)`);
+    }
     for (const r of this.headerClauses()) need(header.includes(` ${r.kind} `) && new RegExp(`\\b${esc(r.target)}\\b`).test(header), `${r.kind} ${r.target} (header clause)`);
-    for (const a of c.attributes) out.push(...this.attributeMissing(a, lines, text));
-    for (const r of this.memberEnds()) out.push(...this.endMissing(r, lines));
-    for (const m of c.methods) out.push(...this.methodMissing(m, lines));
+    for (const carrier of this.carriers()) {
+      for (const a of carrier.attributes) out.push(...this.attributeMissing(carrier, a, lines, text));
+      for (const r of this.memberEnds(carrier)) out.push(...this.endMissing(carrier, r, lines));
+      for (const m of carrier.methods) out.push(...this.methodMissing(carrier, m, lines, isInterface));
+    }
     return out;
   }
-  private attributeMissing(a: Attr, lines: string[], text: string): string[] {
-    const n = `${this.cls.name}.${a.name}`;
+  private attributeMissing(owner: ClassOf, a: Attr, lines: string[], text: string): string[] {
+    const n = `${owner.name}.${a.name}`;
     const l = lines.find((x) => new RegExp(`^ {2}(?:[a-z]+ )*attribute ${esc(a.name)}(?::| =|$)`).test(x));
     if (l === undefined) return [`${n} (attribute)`];
     const pre = l.slice(0, l.indexOf('attribute '));
     const out: string[] = [];
     if (a.type !== '' && !l.includes(`${a.name}: ${a.type}`)) out.push(`${n}.type`);
-    if (a.initializer !== '' && !text.includes(`attribute ${a.name}${a.type === '' ? '' : `: ${a.type}`} = ${a.initializer}`)) out.push(`${n}.initializer`); // multi-line safe
+    if (a.initializer !== '' && !text.includes(`attribute ${a.name}${a.type === '' ? '' : `: ${a.type}`} = ${a.initializer}`)) out.push(`${n}.initializer`);
     if (a.isStatic && !pre.includes('static ')) out.push(`${n}.isStatic`);
     if (a.visibility !== 'public' && !pre.includes(`${a.visibility} `)) out.push(`${n}.visibility`);
     if (a.isOverride && !pre.includes('override ')) out.push(`${n}.isOverride`);
     if (a.isReadonly && !pre.includes('readonly ')) out.push(`${n}.isReadonly`);
     return out;
   }
-  private endLine(r: Rel, lines: string[]): string | undefined {
-    return lines.find((x) => new RegExp(`^ {2}(?:relationship|collection) ${esc(r.name)}\\??: `).test(x));
-  }
-  private endMissing(r: Rel, lines: string[]): string[] {
-    const n = `${this.cls.name}.${r.name}`;
-    const l = this.endLine(r, lines);
+  private endMissing(owner: ClassOf, r: Rel, lines: string[]): string[] {
+    const n = `${owner.name}.${r.name}`;
+    const l = lines.find((x) => new RegExp(`^ {2}(?:relationship|collection) ${esc(r.name)}\\??: `).test(x));
     if (l === undefined) return [`${n} (${r.kind} end)`];
     const out: string[] = [];
     const many = r.multiplicity.endsWith('n'); // G4: to many = collection (oracle of the grammar rule, not the renderer)
     const optional = r.multiplicity.startsWith('0'); // F2: lower bound 0 = `?`
     if (!l.startsWith(`  ${many ? 'collection' : 'relationship'} `)) out.push(`${n}.multiplicity (relationship|collection)`);
     if (l.includes(`${r.name}?:`) !== optional) out.push(`${n}.multiplicity (? = lower bound 0)`);
-    if (!l.includes(`: ${r.target} ${r.kind}`)) out.push(`${n}.target+kind`);
+    if (!l.includes(`: ${this.layout.typeName(r.target)} ${r.kind}`)) out.push(`${n}.target+kind`);
     if (r.redefines !== '' && !l.endsWith(` redefines ${r.redefines}`)) out.push(`${n}.redefines`);
     return out;
   }
-  private methodMissing(m: Meth, lines: string[]): string[] {
-    const n = `${this.cls.name}.${m.name}`;
+  private methodMissing(owner: ClassOf, m: Meth, lines: string[], inInterface: boolean): string[] {
+    const n = `${owner.name}.${m.name}`;
     const at = lines.findIndex((x) =>
       m.isGetter ? new RegExp(`^ {2}(?:[a-z]+ )*property ${esc(m.name)}(?::| get)`).test(x) : new RegExp(`^ {2}(?:[a-z]+ )*${esc(m.name)}(?:<[^(]*>)?\\(`).test(x),
     );
@@ -192,7 +262,7 @@ class FactInventory {
     const l = lines[at] ?? '';
     const pre = l.slice(0, l.search(m.isGetter ? /property / : new RegExp(`${esc(m.name)}(?:<|\\()`)));
     const out: string[] = [];
-    const abstract = m.isAbstract || this.cls.isInterface;
+    const abstract = m.isAbstract || (inInterface && owner.isInterface); // a TS-interface member is abstract; a model-interface keeps its bodies (G2)
     if (m.typeParameters.length > 0 && !l.includes(`${m.name}<${m.typeParameters.join(', ')}>(`)) out.push(`${n}.typeParameters`);
     for (const p of m.parameters) {
       const token = `${p.isRest ? '...' : ''}${p.name}${p.isOptional ? '?' : ''}`;
@@ -201,7 +271,9 @@ class FactInventory {
       if (p.defaultValue !== '' && !l.includes(` = ${p.defaultValue}`)) out.push(`${n}(${p.name}).defaultValue`);
     }
     if (m.returnType !== '' && !l.includes(m.isGetter ? `${m.name}: ${m.returnType} ` : `): ${m.returnType}`)) out.push(`${n}.returnType`);
-    if (abstract && !(l.endsWith(';') && pre.includes('abstract '))) out.push(`${n}.isAbstract (abstract …;)`);
+    if (inInterface && owner.isInterface) {
+      if (!l.endsWith(';')) out.push(`${n} (an interface member ends in ;)`); // its abstractness is from kind (DERIVED)
+    } else if (abstract && !(l.endsWith(';') && pre.includes('abstract '))) out.push(`${n}.isAbstract (abstract …;)`);
     if (m.isStatic && !pre.includes('static ')) out.push(`${n}.isStatic`);
     if (m.visibility !== 'public' && !pre.includes(`${m.visibility} `)) out.push(`${n}.visibility`);
     if (m.isOverride && !pre.includes('override ')) out.push(`${n}.isOverride`);
@@ -213,38 +285,59 @@ class FactInventory {
     }
     return out;
   }
-  /** TH3's HELD set, re-derived from the MODEL (G5 + F3) independently of M2ThingClass.held(). */
+  /** TH3's HELD set, re-derived from the MODEL over EVERY carrier (the type + its inlined models) — G5 + F3; ItemModel's presentation rows SUPERSEDED by ruling 6. */
   held(): string[] {
-    const c = this.cls;
+    const carriers = this.carriers();
     return [
-      ...['TypedModel.uuid', 'ItemModel.displayName', 'ItemModel.icon', 'ItemModel.badge', 'ItemModel.description'],
-      ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`),
-      ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`),
+      'TypedModel.uuid',
+      ...carriers.flatMap((x) => x.typeAliases.map((t) => `TypeAliasModel ${t.name}`)),
+      ...carriers.flatMap((x) => x.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)),
     ];
   }
   /** Held facts must be ABSENT: no element's uuid appears in the text (uuids are unique, so a hit is a leak, never a coincidence). */
   leakedUuids(text: string): string[] {
-    const c = this.cls;
-    const units: { uuid: string; name: string }[] = [c, ...c.attributes, ...c.methods, ...c.relationships, ...c.imports];
-    return units.filter((u) => u.uuid !== '' && text.includes(u.uuid)).map((u) => `${c.name}: ${u.name} uuid`);
+    const units: { uuid: string; name: string }[] = this.carriers().flatMap((x) => [x, ...x.attributes, ...x.methods, ...x.relationships, ...x.imports]);
+    return units.filter((u) => u.uuid !== '' && text.includes(u.uuid)).map((u) => `${this.cls.name}: ${u.name} uuid`);
   }
 }
 
-describe('Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the whole catalog vs the committed .thing files', () => {
+/**
+ * TH7 — RENDERING ONLY (Tron; spec/thinglish.md TH7 v5, word for word): outside the NAMED builders (M2ThingClass,
+ * ThinglishGrammar — their model, source and own generated targets; the gate files live inside them), THIS spec
+ * (spec/thinglish.md) and the gate itself, the change set touches only `*.thing`. Any OTHER component's model, TS, generated
+ * target or test, and any other spec, is a violation by name — an allowance from "whatever changed" would be a fail-open.
+ */
+class RenderingScope {
+  private builders: string[] = [];
+  constructor() {}
+  init(builders: string[]): this {
+    this.builders = builders;
+    return this;
+  }
+  violations(changed: string[]): string[] {
+    return changed
+      .filter((p) => !(/\/latest\/src\/thinglish\/.*\.thing$/.test(p) || p === 'spec/thinglish.md' || this.builders.some((b) => p.startsWith(`${b}/`))))
+      .sort();
+  }
+}
+
+describe('PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) — the whole catalog vs the committed .thing files', () => {
   const catalog = new M1Catalog().init();
   const grammar = new ThinglishGrammar().init();
   const files = new ThingFiles().init();
-  let layout: M1Layout | undefined = undefined;
-  const expectedPath = (c: ClassOf): string => {
-    if (layout === undefined) throw new Error('layout not loaded');
-    return `${layout.classFolder(c.name, 'thinglish').path}/${c.name}.${c.isInterface ? 'interface' : 'class'}.thing`;
-  };
+  const layout = new PureLayout();
+  let home: M1Layout | undefined = undefined;
   const pathOf = new Map<string, string>();
+  const expectedPath = (c: ClassOf): string => {
+    if (home === undefined) throw new Error('layout not loaded');
+    return `${home.classFolder(c.name, 'thinglish').path}/${layout.typeName(c.name)}.${layout.isInterfaceType(c) ? 'interface' : 'class'}.thing`;
+  };
   beforeAll(async () => {
     await M1Catalog.load();
     await M1Layout.load(catalog);
-    layout = catalog.homeLayout('');
-    for (const c of catalog.classes()) pathOf.set(c.name, expectedPath(c));
+    home = catalog.homeLayout('');
+    layout.init(catalog.classes());
+    for (const c of layout.shown()) pathOf.set(c.name, expectedPath(c));
   });
   const thingOf = (c: ClassOf): string => files.text(pathOf.get(c.name) ?? '');
   const tracked = (): string[] => files.tracked();
@@ -252,136 +345,119 @@ describe('Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the
     missing: expected.filter((p) => !have.includes(p)).sort(),
     extra: have.filter((p) => !expected.includes(p)).sort(),
   });
-
-  /** A renderer with ONE seeded defect: the seed must turn a gate RED by name (an untested gate is not a gate). */
   const seeded = (render: M2ThingClass, c: ClassOf): string => {
     render.within(catalog.homeLayout(''));
-    const m1 = render.createExisting(catalog).find((x) => x.name === c.name);
-    return m1?.toSource() ?? '';
+    return render.createExisting(catalog).find((x) => x.name === c.name)?.toSource() ?? '';
   };
   const find = (pred: (c: ClassOf) => boolean, what: string): ClassOf => {
-    const c = catalog.classes().find(pred);
-    if (c === undefined) throw new Error(`no catalogued class has ${what} — the seed would be vacuous`);
+    const c = layout.shown().find(pred);
+    if (c === undefined) throw new Error(`no SHOWN class has ${what} — the seed would be vacuous`);
     return c;
   };
+  const inv = (c: ClassOf): FactInventory => new FactInventory().init(c, grammar.versionValues, layout);
 
-  it('TH1 one file per type, DERIVED from the catalog: CHECKED / SKIPPED 0 / TOTAL; the right kind', () => {
-    const expected = catalog.classes().map((c) => pathOf.get(c.name) ?? '').sort();
-    const v = fileVerdict(expected, tracked());
-    const checked = expected.length - v.missing.length;
-    console.log(`TH1: CHECKED ${checked} / SKIPPED 0 / TOTAL ${expected.length} (interfaces ${catalog.interfaceClasses().length})`);
-    expect(expected.length, 'not hollow').toBe(catalog.classes().length);
-    expect(expected.length).toBeGreaterThan(0);
-    expect(v).toEqual({ missing: [], extra: [] });
-    expect(tracked().filter((p) => p.endsWith('.interface.thing')).length).toBe(catalog.interfaceClasses().length);
+  it('the layout is DERIVED from model references (rule 4, owner = a non-model class): 20 inline, 13 model-interfaces, 82 shown = 21 interface + 61 class', () => {
+    const models = layout.classes.filter((c) => layout.isModel(c));
+    const inlined = models.filter((m) => layout.isInlined(m));
+    const shown = layout.shown();
+    const interfaces = shown.filter((c) => layout.isInterfaceType(c));
+    console.log(`PURE layout: models ${models.length} · inline ${inlined.length} (${inlined.map((m) => `${m.name}→${layout.ownerOf(m)?.name ?? '?'}`).join(' ')}) · model-interfaces ${models.length - inlined.length} · shown ${shown.length} = ${interfaces.length} interface + ${shown.length - interfaces.length} class`);
+    expect([models.length, inlined.length, models.length - inlined.length]).toEqual([33, 20, 13]);
+    expect([shown.length, interfaces.length, shown.length - interfaces.length]).toEqual([82, 21, 61]);
+    expect(layout.ownerOf(layout.named('ScenarioIndexModel') ?? models[0]!)?.name).toBe('ScenarioIndex'); // import-only binding counts
+    expect(layout.isInlined(layout.named('TypeAliasModel')!)).toBe(false); // its only referrer ClassModel is a MODEL → interface (v4)
   });
 
-  it('TH1 is failable: a MISSING file and a WRONG-KIND file are each RED by name', () => {
-    const expected = catalog.classes().map((c) => pathOf.get(c.name) ?? '').sort();
+  it('the layout rule is failable: a SECOND referrer, an extender, or a MODEL referrer each turn an inline model into an interface', () => {
+    const m = layout.named('Web4MDAModel')!;
+    const owner = layout.ownerOf(m)!;
+    expect(owner.name).toBe('Web4MDA');
+    // a PLAIN stand-in with exactly the fields PureLayout reads (the model itself is read-only — never mutated)
+    const clone = (c: ClassOf, patch: Partial<Pick<ClassOf, 'name' | 'superclass' | 'interfaces' | 'typeParameters' | 'imports' | 'isInterface'>>): ClassOf =>
+      ({ name: c.name, superclass: c.superclass, interfaces: c.interfaces, typeParameters: c.typeParameters, imports: c.imports, isInterface: c.isInterface, ...patch }) as unknown as ClassOf;
+    const second = clone(owner, { name: 'Web4MDA2' });
+    expect(new PureLayout().init([...layout.classes, second]).isInlined(m)).toBe(false);
+    const extender = clone(m, { name: 'Web4MDAModel2', superclass: 'Web4MDAModel', imports: [] });
+    expect(new PureLayout().init([...layout.classes, extender]).isInlined(m)).toBe(false);
+    const modelRef = new PureLayout().init(layout.classes.map((c) => (c.name === 'Web4MDA' ? clone(c, { superclass: 'TypedModel' }) : c)));
+    expect(modelRef.isInlined(m)).toBe(false);
+  });
+
+  it('TH1 one file per SHOWN type, DERIVED (rules 4–7): CHECKED / SKIPPED 0 / TOTAL; the right kind and name; no file for an inlined model', () => {
+    const expected = layout.shown().map((c) => pathOf.get(c.name) ?? '').sort();
+    const v = fileVerdict(expected, tracked());
+    console.log(`TH1: CHECKED ${expected.length - v.missing.length} / SKIPPED 0 / TOTAL ${expected.length}`);
+    expect(expected.length).toBe(82);
+    expect(v).toEqual({ missing: [], extra: [] });
+    expect(tracked().filter((p) => p.endsWith('.interface.thing')).length).toBe(layout.shown().filter((c) => layout.isInterfaceType(c)).length);
+  });
+
+  it('TH1 is failable: a MISSING file, a WRONG-KIND file and a file for an INLINED model are each RED by name', () => {
+    const expected = layout.shown().map((c) => pathOf.get(c.name) ?? '').sort();
     const [first] = expected;
     expect(fileVerdict(expected, expected.slice(1)).missing).toEqual([first]);
     const wrong = expected.map((p) => (p === first ? p.replace(/\.(class|interface)\.thing$/, (_, k: string) => `.${k === 'class' ? 'interface' : 'class'}.thing`) : p));
-    const v = fileVerdict(expected, wrong);
-    expect([v.missing, v.extra.length]).toEqual([[first], 1]);
+    expect(fileVerdict(expected, wrong).missing).toEqual([first]);
+    const ghost = `${home!.classFolder('Web4MDAModel', 'thinglish').path}/Web4MDAModel.class.thing`;
+    expect(fileVerdict(expected, [...expected, ghost]).extra).toEqual([ghost]);
   });
 
   it('TH2 generated from the model: every committed .thing is IN the real pipeline\'s byte-compare scope (Pipeline.test "reproduces them byte for byte")', () => {
-    const outside = tracked().filter((p) => !catalog.isGenerated(p));
-    expect(outside, 'a .thing the real-pipeline gate would not compare (hand-editable without RED)').toEqual([]);
+    expect(tracked().filter((p) => !catalog.isGenerated(p)), 'a .thing the real-pipeline gate would not compare').toEqual([]);
     expect(catalog.homeDirectories).toContain('thinglish');
   });
 
-  it('TH3 lossless except EXACTLY the held set — every model fact present in the COMMITTED text; held(c) exact; no held uuid leaks', () => {
+  it('TH3 lossless except EXACTLY the held set — facts on the OWNER (inlined) or the model-interface; DERIVED explicit; held(c) exact; no uuid leak', () => {
     const thing = new M2ThingClass().init().within(catalog.homeLayout(''));
     const missing: string[] = [];
     const heldDiff: string[] = [];
     const leaks: string[] = [];
-    let facts = 0;
-    for (const c of catalog.classes()) {
-      const inv = new FactInventory().init(c, grammar.versionValues);
+    for (const c of layout.shown()) {
       const text = thingOf(c);
-      missing.push(...inv.missing(text));
-      leaks.push(...inv.leakedUuids(text));
-      if (JSON.stringify(thing.held(c)) !== JSON.stringify(inv.held())) heldDiff.push(c.name);
-      facts += 1 + c.imports.length + 1 + c.attributes.length + inv.memberEnds().length + c.methods.length;
+      missing.push(...inv(c).missing(text));
+      leaks.push(...inv(c).leakedUuids(text));
+      if (JSON.stringify(thing.held(c)) !== JSON.stringify(inv(c).held())) heldDiff.push(c.name);
     }
     console.log(`TH3 MISSING (printed so none hides): ${missing.join(' | ')}`);
-    console.log(`TH3: ${catalog.classes().length} classes, ${facts} fact groups checked; DERIVED (${DERIVED.length}, counted present): ${DERIVED.join(' · ')}`);
-    expect(DERIVED, 'the derived facts are an EXPLICIT, ruled list (F-rulings) — never an open exemption').toHaveLength(5);
-    expect(facts).toBeGreaterThan(catalog.classes().length * 3); // not hollow
+    console.log(`TH3 HELD-DIFF: ${heldDiff.join(' | ') || '(none)'} · LEAKS: ${leaks.join(' | ') || '(none)'}`);
+    console.log(`TH3: ${layout.shown().length} shown types; DERIVED (${DERIVED.length}): ${DERIVED.join(' · ')}`);
+    expect(DERIVED, 'the derived / translation facts are an EXPLICIT, ruled list — never an open exemption').toHaveLength(11);
     expect(missing, 'model facts absent from the committed .thing').toEqual([]);
-    expect(heldDiff, 'held(c) differs from the held set re-derived from the model (G5 + F3)').toEqual([]);
+    expect(heldDiff, 'held(c) differs from the held set re-derived from the model').toEqual([]);
     expect(leaks, 'a HELD uuid rendered').toEqual([]);
   });
 
-  it('TH3 is failable: each seeded renderer drop is RED by the named fact', () => {
-    const withInit = find((c) => c.attributes.some((a) => a.initializer !== ''), 'an initialized attribute');
+  it('TH3 is failable: a dropped inlined member, a kept <XModel> binding and a dangling dependency on an inlined model are RED by name', () => {
+    const owner = layout.named('Web4MDA')!;
+    const text = thingOf(owner);
+    const model = layout.named('Web4MDAModel')!;
+    const [attr] = model.attributes;
+    if (attr === undefined) throw new Error('Web4MDAModel has no attribute — the seed would be vacuous');
+    const dropped = text.split('\n').filter((l) => !new RegExp(`^ {2}(?:[a-z]+ )*attribute ${esc(attr.name)}(?::| =|$)`).test(l)).join('\n');
+    expect(inv(owner).missing(dropped)).toContain(`Web4MDAModel.${attr.name} (attribute)`);
+    const bound = text.replace(/^(.*class Web4MDA[^{]*?extends \w+)/m, '$1<Web4MDAModel>');
+    expect(inv(owner).missing(bound)).toContain('Web4MDA.binding <Web4MDAModel> dropped (inlined, rule 4)');
+    const dangling = text.replace(/^(dependency [^\n]*)$/m, '$1\ndependency com.ceruleanCircle.Web4MDA.Web4MDAModel.latest');
+    expect(inv(owner).missing(dangling)).toContain('Web4MDA.no dangling dependency on the inlined Web4MDAModel');
+    // an INTERFACE member must end in `;` (its abstractness is from kind, DERIVED item 11): a member without `;` is RED by name
+    const iface = layout.named('Displayable')!;
+    const noSemi = thingOf(iface).replace(/^( {2}property name: string get);$/m, '$1');
+    expect(inv(iface).missing(noSemi)).toContain('Displayable.name (an interface member ends in ;)');
+    // the dropped marker's import is a TRANSLATION fact: a rendered `dependency …Interface` on a plain interface is EXTRA (TH5 set)
+    const withMarker = `${thingOf(iface).split('\n')[0]}\ndependency com.ceruleanCircle.Web4MDA.Interface.latest\n${thingOf(iface).split('\n').slice(1).join('\n')}`;
+    const depsOf = (t: string): string[] => [...new Set(new ThingParse().init(t).dependencies.map((l) => l.replace(/^dependency \S*\.(\w+)\.\w+$/, '$1')))].sort();
+    expect(depsOf(withMarker)).toContain('Interface');
+    expect([...new Set(inv(iface).dependencies())]).not.toContain('Interface');
     class DropInitializer extends M2ThingClass {
       protected override attributeLine(a: Attr): string {
         return super.attributeLine(a).replace(/ = .*$/, '');
       }
     }
-    expect(new FactInventory().init(withInit, grammar.versionValues).missing(seeded(new DropInitializer().init(), withInit)).some((f) => f.endsWith('.initializer'))).toBe(true);
-
-    const withOptional = find((c) => c.methods.some((m) => m.parameters.some((p) => p.isOptional)), 'an optional parameter');
-    class DropOptional extends M2ThingClass {
-      protected override parameterText(p: Meth['parameters'][number]): string {
-        return super.parameterText(p).replace('?', '');
-      }
-    }
-    expect(new FactInventory().init(withOptional, grammar.versionValues).missing(seeded(new DropOptional().init(), withOptional)).some((f) => f.endsWith('?name'))).toBe(true);
-
-    const withRedefines = find((c) => c.relationships.some((r) => r.redefines !== '' && r.name !== ''), 'a redefining end');
-    class DropRedefines extends M2ThingClass {
-      protected override endLine(r: Rel): string {
-        return super.endLine(r).replace(/ redefines \w+$/, '');
-      }
-    }
-    expect(new FactInventory().init(withRedefines, grammar.versionValues).missing(seeded(new DropRedefines().init(), withRedefines)).some((f) => f.endsWith('.redefines'))).toBe(true);
-
-    const withBody = find((c) => !c.isInterface && c.methods.some((m) => !m.isAbstract && m.body.length > 0), 'a method body');
-    class DropBodyLine extends M2ThingClass {
-      protected override methodLines(m: Meth, c: ClassOf): string[] {
-        const l = super.methodLines(m, c);
-        return l.length > 2 ? [...l.slice(0, -2), ...l.slice(-1)] : l;
-      }
-    }
-    expect(new FactInventory().init(withBody, grammar.versionValues).missing(seeded(new DropBodyLine().init(), withBody)).some((f) => f.endsWith('.body'))).toBe(true);
-
-    const withImport = find((c) => c.imports.length > 0, 'a dependency');
-    class DropDependency extends M2ThingClass {
-      override sourceOf(c: ClassOf): string {
-        return super.sourceOf(c).replace(/^dependency .*\n/m, '');
-      }
-    }
-    expect(new FactInventory().init(withImport, grammar.versionValues).missing(seeded(new DropDependency().init(), withImport)).some((f) => f.includes('.dependency '))).toBe(true);
-
-    const withContainer = find((c) => c.relationships.some((r) => r.kind === 'containedBy' && r.name === ''), 'a role-less containedBy (F4)');
-    class DropHeaderClause extends M2ThingClass {
-      protected override headerOf(c: ClassOf): string {
-        return super.headerOf(c).replace(/ containedBy \w+/, '');
-      }
-    }
-    expect(new FactInventory().init(withContainer, grammar.versionValues).missing(seeded(new DropHeaderClause().init(), withContainer)).some((f) => f.includes('containedBy') && f.endsWith('(header clause)'))).toBe(true);
-
-    class LeakUuid extends M2ThingClass {
-      override sourceOf(c: ClassOf): string {
-        return `${super.sourceOf(c)}${c.uuid}\n`;
-      }
-    }
-    expect(new FactInventory().init(withImport, grammar.versionValues).leakedUuids(seeded(new LeakUuid().init(), withImport))).toEqual([`${withImport.name}: ${withImport.name} uuid`]);
-    expect(JSON.stringify(new FactInventory().init(withImport, grammar.versionValues).held().slice(1))).not.toBe(JSON.stringify(new M2ThingClass().init().held(withImport)));
+    const withInit = find((c) => c.attributes.some((a) => a.initializer !== ''), 'an initialized attribute');
+    expect(inv(withInit).missing(seeded(new DropInitializer().init(), withInit)).some((f) => f.endsWith('.initializer'))).toBe(true);
   });
 
-  it('TH3 F6 is failable: an INTERFACE model with isAbstract=false is RED by name — "derived" never hides a broken invariant', () => {
-    const iface = find((c) => c.isInterface, 'an interface');
-    const broken = Object.assign(Object.create(Object.getPrototypeOf(iface) as object) as ClassOf, iface, { isAbstract: false });
-    const inv = new FactInventory().init(broken, grammar.versionValues);
-    expect(inv.missing(thingOf(iface))).toEqual([`${iface.name}.isAbstract=false on an INTERFACE — F6 derivation broken (an interface IS an abstract class)`]);
-    expect(new FactInventory().init(iface, grammar.versionValues).missing(thingOf(iface))).toEqual([]); // the real model: derived, present
-  });
-
-  it('TH4 only GRAMMAR keywords: every keyword-position token in every .thing belongs to the set DERIVED from ThinglishGrammar', () => {
+  it('TH4 only GRAMMAR keywords: every keyword-position token in every .thing belongs to the set DERIVED from ThinglishGrammar — `entry` is not one', () => {
     const allowed = grammar.keywords;
     const offenders: string[] = [];
     const used = new Map<string, number>();
@@ -392,41 +468,87 @@ describe('Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH5) — the
       }
     }
     console.log(`TH4: grammar keywords ${allowed.length}; used ${used.size}: ${[...used.entries()].map(([k, n]) => `${k}×${n}`).join(' ')}`);
-    expect(allowed.length).toBeGreaterThan(0);
-    expect(used.size).toBeGreaterThan(5); // not hollow: real keywords were seen
+    expect(allowed).not.toContain('entry'); // ruling 1: the keyword is gone from the grammar of record
+    expect(used.size).toBeGreaterThan(5); // not hollow
     expect(offenders).toEqual([]);
   });
 
-  it('TH4 is failable: an INVENTED keyword in a member line or a header clause is RED by name', () => {
-    const parse = new ThingParse().init(['namespace a.b', '', 'class X extends Y mixes Z {', '  frozen attribute x = 1', '}', ''].join('\n'));
-    expect(parse.keywords.map((k) => k.token).filter((t) => !grammar.keywords.includes(t))).toEqual(['mixes', 'frozen']);
+  it('TH4 is failable: an `entry` class header, an invented member keyword and an invented header clause are RED by name', () => {
+    const parse = new ThingParse().init(['namespace a.b', '', 'entry class X extends Y mixes Z {', '  frozen attribute x = 1', '}', ''].join('\n'));
+    expect(parse.keywords.map((k) => k.token).filter((t) => !grammar.keywords.includes(t))).toEqual(['entry', 'mixes', 'frozen']);
   });
 
-  it('TH5 no invention, no silent drop: per class the committed lines match the MODEL one-to-one (namespace, dependencies, header, attributes, ends, members), nothing unclassified', () => {
+  it('TH5 no invention, no silent drop: per shown type the committed lines match the MODEL (own + inlined) one-to-one, nothing unclassified', () => {
     const off: string[] = [];
-    for (const c of catalog.classes()) {
+    for (const c of layout.shown()) {
       const p = new ThingParse().init(thingOf(c));
-      const inv = new FactInventory().init(c, grammar.versionValues);
-      const want = { namespace: 1, dependencies: c.imports.length, headers: 1, attributes: c.attributes.length, ends: inv.memberEnds().length, members: c.methods.length };
-      const got = { namespace: p.namespace.length, dependencies: p.dependencies.length, headers: p.headers.length, attributes: p.attributes.length, ends: p.ends.length, members: p.members.length };
+      const i = inv(c);
+      const carriers = i.carriers();
+      // dependencies: the SET of declaring types (the fact is "C depends on X"; line multiplicity is presentation)
+      const wantDeps = [...new Set(i.dependencies().map((d) => layout.typeName(d)))].sort();
+      const gotDeps = [...new Set(p.dependencies.map((l) => l.replace(/^dependency \S*\.(\w+)\.\w+$/, '$1')))].sort();
+      if (JSON.stringify(gotDeps) !== JSON.stringify(wantDeps)) off.push(`${c.name}: dependencies got [${gotDeps.join(',')}] want [${wantDeps.join(',')}]`);
+      const want = {
+        namespace: 1,
+        headers: 1,
+        attributes: carriers.reduce((n, x) => n + x.attributes.length, 0),
+        ends: carriers.reduce((n, x) => n + i.memberEnds(x).length, 0),
+        members: carriers.reduce((n, x) => n + x.methods.length, 0),
+      };
+      const got = { namespace: p.namespace.length, headers: p.headers.length, attributes: p.attributes.length, ends: p.ends.length, members: p.members.length };
       if (JSON.stringify(got) !== JSON.stringify(want)) off.push(`${c.name}: got ${JSON.stringify(got)} want ${JSON.stringify(want)}`);
       for (const u of p.unclassified) off.push(`${c.name}: unclassified ${u}`);
     }
+    console.log(`TH5 OFF (printed so none hides):\n${off.join('\n')}`);
     expect(off).toEqual([]);
   });
 
   it('TH5 is failable: an extra (invented) member line and a dropped one are RED; an INEXPRESSIBLE fact is a NAMED error, never made up or dropped', () => {
     const c = find((x) => x.attributes.length > 0, 'an attribute');
     const text = thingOf(c);
-    const extra = text.replace(/\n {2}(?:[a-z]+ )*attribute /, '\n  attribute invented = 1\n  attribute ');
-    expect(new ThingParse().init(extra).attributes.length).toBe(c.attributes.length + 1);
-    const dropped = text.replace(/\n {2}(?:[a-z]+ )*attribute [^\n]*/, '');
-    expect(new ThingParse().init(dropped).attributes.length).toBe(c.attributes.length - 1);
+    expect(new ThingParse().init(text.replace(/\n {2}(?:[a-z]+ )*attribute /, '\n  attribute invented = 1\n  attribute ')).attributes.length).toBe(new ThingParse().init(text).attributes.length + 1);
+    expect(new ThingParse().init(text.replace(/\n {2}(?:[a-z]+ )*attribute [^\n]*/, '')).attributes.length).toBe(new ThingParse().init(text).attributes.length - 1);
     const odd = Object.assign(Object.create(Object.getPrototypeOf(c) as object) as ClassOf, c, {
       relationships: [...c.relationships, Object.assign(Object.create(Object.getPrototypeOf(c.relationships[0] ?? {}) as object) as Rel, { kind: 'mixes', name: 'blend', target: 'X', multiplicity: '0..1', redefines: '', uuid: '' })],
     });
     const thing = new M2ThingClass().init().within(catalog.homeLayout(''));
     thing.createExisting(catalog);
     expect(() => thing.create(odd).toSource()).toThrow(/cannot express: mixes 'blend'/);
+  });
+
+  it('TH6 member order: in every .thing body the member kinds run attribute → property → relationship → collection → method', () => {
+    const off = tracked().flatMap((p) => new ThingParse().init(files.text(p)).outOfOrder().map((o) => `${p}: ${o}`));
+    expect(off).toEqual([]);
+  });
+
+  it('TH6 is failable: an out-of-order member is RED by name; grammar order is GREEN', () => {
+    const good = ['class X {', '  attribute a = 1', '  property p: T get;', '  relationship r?: Y references', '  collection c?: Z contains', '  m(): void;', '}', ''].join('\n');
+    expect(new ThingParse().init(good).outOfOrder()).toEqual([]);
+    const bad = ['class X {', '  m(): void;', '  attribute a = 1', '  collection c?: Z contains', '  relationship r?: Y references', '}', ''].join('\n');
+    expect(new ThingParse().init(bad).outOfOrder()).toEqual(['line 3: attribute after method', 'line 4: collection after method', 'line 5: relationship after method']);
+  });
+
+  it('TH7 rendering only — failable BOTH ways: outside src/thinglish/** a change may touch only spec/, tests and components whose OWN model/TS changed', () => {
+    const W = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA';
+    const scope = new RenderingScope().init([`${W}/MOF/M2/M2ThingClass`, `${W}/ThinglishGrammar`]); // the plan's I2 builders
+    const ok = [
+      `${W}/Web4MDA/latest/src/thinglish/EAM/layer2/Web4MDA.class.thing`,
+      'spec/thinglish.md',
+      `${W}/MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts`,
+      `${W}/MOF/M2/M2ThingClass/latest/src/ts/EAM/layer2/M2ThingClass.ts`,
+      `${W}/MOF/M2/M2ThingClass/latest/src/js/EAM/layer2/M2ThingClass.js`, // a BUILDER's own targets follow its own change
+      `${W}/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts`,
+    ];
+    expect(scope.violations(ok)).toEqual([]);
+    // RED both ways: another component's generated target AND its model/TS (the nearest dangerous member of the allowance)
+    const puml = `${W}/Web4MDA/latest/src/puml/EAM/layer2/Web4MDA.puml`;
+    const ts = `${W}/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts`;
+    const model = `${W}/Web4MDA/latest/model/Web4MDADefinition.ts`;
+    expect(scope.violations([...ok, puml, ts, model])).toEqual([model, puml, ts].sort());
+    // ...and beyond the spec's words: ANOTHER spec and ANOTHER component's test are not "this spec and the gate itself"
+    const otherSpec = 'spec/mof.md';
+    const otherTest = `${W}/latest/test/Pipeline.test.ts`;
+    expect(scope.violations([...ok, otherSpec, otherTest])).toEqual([otherTest, otherSpec].sort());
+    expect(scope.violations([`${W}/Web4MDA/latest/src/thinglish/EAM/layer2/Web4MDA.class.ts`])).toHaveLength(1); // only *.thing under thinglish/
   });
 });

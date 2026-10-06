@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { PureLayout } from '../../../../../latest/test/PureLayout.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
@@ -189,19 +190,21 @@ describe('M1Catalog', () => {
       'thinglish.js': (n) => `${n}.${kind(n)}.js`,
       puml: (n) => `${n}.puml`,
       mmd: (n) => `${n}.mmd`,
-      thinglish: (n) => `${n}.${kind(n)}.thing`,
+      thinglish: (n) => `${pure.typeName(n)}.${pure.isInterfaceType(pure.named(n) ?? catalog.classes()[0]!) ? 'interface' : 'class'}.thing`, // pure Thinglish: rulings 4–7 (the SHARED derived rule)
     };
     const fileOf = (d: string, n: string): string => (naming[d] ?? (() => `<no naming oracle for ${d}>`))(n);
+    const pure = new PureLayout().init(catalog.classes());
+    const shown = new Set(pure.shown().map((c) => c.name)); // pure Thinglish shows no INLINED model (rule 4) — gated independently by TH1
     const held = catalog.heldLanguage.directory;
     const order = catalog.languages().map((l) => l.directory).filter((d) => d !== held);
     expect(order.filter((d) => naming[d] === undefined), 'a generated language with NO naming oracle — the gate owner must add it').toEqual([]);
     expect(Object.keys(naming).filter((d) => !order.includes(d)), 'a naming entry for a language the generator does not write').toEqual([]);
     const codeLanguages = ['js', 'thinglish.ts', 'thinglish.js']; // the placed unit is placed in the CODE languages only (measured d4ba49b: no .thing for M1Catalog)
     const expected = order.flatMap((d) => [
-      ...names.flatMap((n) => (d === 'puml' && svgReachable ? [at(n, 'puml', fileOf('puml', n)), at(n, 'svg', `${n}.svg`)] : [at(n, d, fileOf(d, n))])),
+      ...names.filter((n) => d !== 'thinglish' || shown.has(n)).flatMap((n) => (d === 'puml' && svgReachable ? [at(n, 'puml', fileOf('puml', n)), at(n, 'svg', `${n}.svg`)] : [at(n, d, fileOf(d, n))])),
       ...(codeLanguages.includes(d) ? [at(placed, d, fileOf(d, placed))] : []),
     ]);
-    expect(written).toEqual(expected);
+    expect([...written].sort()).toEqual([...expected].sort()); // the SET written; write ORDER is incidental (thinglish writes by type name)
   });
 
   it('generated puml + mmd carry each class by name and uuid', () => {

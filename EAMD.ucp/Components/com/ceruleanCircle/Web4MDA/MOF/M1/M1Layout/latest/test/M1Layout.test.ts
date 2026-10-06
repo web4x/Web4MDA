@@ -7,6 +7,7 @@ import { Interface } from '../../../../../latest/src/ts/EAM/layer2/Interface.js'
 import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
+import { PureLayout } from '../../../../../latest/test/PureLayout.js';
 import { UcpComponent } from '../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { View } from '../../../../../latest/src/ts/EAM/layer3/View.js';
@@ -151,7 +152,11 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const notHeld = (f: string): boolean => !f.includes(`/src/${held}/`); // the held language is the components' own src, never a generated file
     const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f)).filter(notHeld);
     expect(placed).toHaveLength(3);
-    const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).sort();
+    // pure Thinglish (rulings 4–7, the SHARED derived rule): an INLINED model has no .thing; a model-interface / ItemView is named by its type
+    const pure = new PureLayout().init(catalog.classes());
+    const pureThing = (c: (typeof classes)[number], files: string[]): string[] =>
+      files.flatMap((f) => (!f.includes('/src/thinglish/') ? [f] : pure.isInlined(c) ? [] : [f.replace(/[^/]+$/, `${pure.typeName(c.name)}.${pure.isInterfaceType(c) ? 'interface' : 'class'}.thing`)]));
+    const expected = [...classes.flatMap((c) => pureThing(c, oracle.files(c.name, c.isInterface))), ...placed].filter(notHeld).sort();
     expect(generated.filter((f) => !notHeld(f)), `the held ${held} is never GENERATED`).toEqual([]);
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
     const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
@@ -163,7 +168,9 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     // language added to one side only is RED (two sources, never a hand ×N).
     const perClass = catalog.homeDirectories.filter((d) => !['oosh', 'sample'].includes(d)).length;
     expect(oracle.files('M1Catalog', false).filter(notHeld), 'the independent oracle names one file per generated class-unit home').toHaveLength(perClass);
-    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * perClass + placed.length);
+    const inlined = classes.filter((c) => pure.isInlined(c)).length; // derived: no .thing for an inlined model
+    expect(inlined, 'the shared rule inlines models (not vacuous)').toBeGreaterThan(0);
+    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit − inlined .thing').toBe(classes.length * perClass + placed.length - inlined);
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/src\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 

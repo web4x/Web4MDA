@@ -54,22 +54,29 @@ describe('ThinglishGrammar — the grammar of record (spec/thinglish.md, spec 13
  * Struck text (~~…~~) is history and ignored.
  */
 class KeywordTable {
-  private rows: Array<{ keywords: string[]; ruling: string; model: string }> = [];
+  private rows: Array<{ keywords: string[]; struck: string[]; ruling: string; model: string }> = [];
   constructor() {}
   init(spec: string): this {
     const table = /^\| Keyword \| M3 element \|[^\n]*\n\|[-| ]+\|\n((?:\|[^\n]*\n)+)/m.exec(spec)?.[1] ?? '';
+    const names = (cell: string): string[] => [...cell.matchAll(/`([A-Za-z]+)`/g)].map((k) => k[1] ?? ''); // camelCase keywords too (`containedBy`, `instanceOf`)
     this.rows = table
       .split('\n')
       .filter((l) => l.startsWith('|'))
       .map((l) => {
         const cells = l.split('|');
+        const cell = cells[1] ?? '';
         return {
-          keywords: [...(cells[1] ?? '').matchAll(/`([A-Za-z]+)`/g)].map((k) => k[1] ?? ''), // camelCase keywords too (`containedBy`, `instanceOf`)
+          keywords: names(cell.replace(/~~[\s\S]*?~~/g, '')), // LIVE keywords only — a struck keyword is never read as live (oopPO SC8 gap, 2026-10-02)
+          struck: [...cell.matchAll(/~~([\s\S]*?)~~/g)].flatMap((m) => names(m[1] ?? '')),
           ruling: (cells[2] ?? '').replace(/~~[\s\S]*?~~/g, ''),
           model: /`(\w+Model)`/.exec(cells[3] ?? '')?.[1] ?? '',
         };
       });
     return this;
+  }
+  /** Keywords STRUCK inside a keyword cell, by name — must be EMPTY: struck history belongs in the ruling cell, never in the cell SC8 reads keywords from. */
+  get struckInKeywordCells(): string[] {
+    return this.rows.flatMap((r) => r.struck).sort();
   }
   private kind(ruling: string): 'open' | 'version' | 'instance' | 'attribute' | 'element' {
     if (/\bOPEN\b/.test(ruling)) return 'open';
@@ -203,6 +210,14 @@ describe('ThinglishGrammar — SC8 clause 2: every keyword maps to an M3 element
 
   it('SC8 clause 2: held == EXACTLY the spec table\'s OPEN rows — no keyword is parked as held without Tron\'s open row', () => {
     expect(Object.keys(grammar.held).sort(), 'SC8 clause 2: held differs from the OPEN rows of spec/thinglish.md').toEqual(table.open);
+  });
+
+  it('SC8 clause 2: NO struck span inside a keyword cell (struck history belongs in the ruling cell) — a struck keyword is RED by name, never read as live', () => {
+    expect(table.struckInKeywordCells, 'SC8: a keyword cell carries a struck keyword — move the history into the ruling cell').toEqual([]);
+    const seeded = new KeywordTable().init(['| Keyword | M3 element | Model |', '|---|---|---|', '| `abstract` ~~/ `entry`~~ (class) | an ATTRIBUTE of **M3Class** | `ClassModel` |', ''].join('\n'));
+    expect(seeded.struckInKeywordCells, 'seed: the struck keyword is named').toEqual(['entry']);
+    expect(seeded.attributes, 'seed: the struck keyword is NOT read as live').not.toHaveProperty('entry');
+    expect(seeded.attributes).toHaveProperty('abstract');
   });
 
   it('SC8 clause 2: every derived keyword is DOCUMENTED in the spec keyword table (mapped or OPEN) — an undocumented keyword is RED', () => {
