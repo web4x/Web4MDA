@@ -25,6 +25,15 @@ class ScratchMirrors {
     const lines = text.split('\n');
     return lines.includes(`**/latest/${this.catalog.scratchFolder}/`) && lines.includes(`/${this.catalog.scratchAlias}`);
   }
+  /** A key of the repo-root `.npmrc` (`key=value`, `;`/`#` comments ignored); '' when absent. */
+  npmrc(key: string, text: string = readFileSync('.npmrc', 'utf8')): string {
+    return new RegExp(`^${key}=(.*)$`, 'm').exec(text)?.[1]?.trim() ?? '';
+  }
+  /** Does the bootstrap hand every spawned npm the cache (npmCache, absolute) and the notifier switch through its env? */
+  bootstrapNpmEnv(text: string = readFileSync('scripts/bootstrap.mjs', 'utf8')): boolean {
+    const env = /^const env = \{(.*)\};$/m.exec(text)?.[1] ?? '';
+    return /\bnpm_config_cache: npmCache\.pathname\b/.test(env) && /\bnpm_config_update_notifier: 'false'/.test(env);
+  }
   typecheckExcluded(text: string = readFileSync('tsconfig.test.json', 'utf8')): boolean {
     return (JSON.parse(text) as { exclude: string[] }).exclude.includes(`EAMD.ucp/Components/**/latest/${this.catalog.scratchFolder}/**`);
   }
@@ -63,6 +72,28 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     expect(mirrors.bootstrapNamed('scratchAlias')).toBe(`${process.cwd()}/${catalog.scratchAlias}`);
     expect(mirrors.gitignored()).toBe(true);
     expect(mirrors.typecheckExcluded()).toBe(true);
+  });
+
+  it('npm stays INSIDE (plan H4(a)): the bootstrap npmCache AND the repo-root .npmrc cache= equal M1Catalog.scratchNpmCache; both switch the update-notifier off', () => {
+    const npmHome = `${process.cwd()}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/${catalog.scratchNpmCache}`;
+    expect(mirrors.bootstrapNamed('npmCache')).toBe(npmHome);
+    expect(mirrors.bootstrapNpmEnv()).toBe(true); // every SPAWNED npm: absolute, whatever its cwd
+    expect(`${process.cwd()}/${mirrors.npmrc('cache')}`).toBe(npmHome); // the customer's OUTER npm: repo-relative, from the project root
+    expect(mirrors.npmrc('update-notifier')).toBe('false');
+    expect(catalog.isScratch(npmHome.replace(/\/npm$/, ''))).toBe(true); // …and it lies in THE scratch folder
+  });
+
+  it('the npm mirror gate is failable: a drifted bootstrap npmCache, an env that drops it, a drifted or missing .npmrc cache=, a notifier left on are each SEEN (seed -> RED)', () => {
+    const npmHome = `${process.cwd()}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/${catalog.scratchNpmCache}`;
+    const boot = readFileSync('scripts/bootstrap.mjs', 'utf8');
+    expect(mirrors.bootstrapNamed('npmCache', boot.replace('/latest/test/gen/npm/', '/latest/test/npm/'))).not.toBe(npmHome);
+    expect(mirrors.bootstrapNamed('npmCache', boot.replace(/const npmCache = .*\n/, ''))).toBe('');
+    expect(mirrors.bootstrapNpmEnv(boot.replace(/, npm_config_cache: npmCache\.pathname[^,}]*/, ''))).toBe(false);
+    expect(mirrors.bootstrapNpmEnv(boot.replace("npm_config_update_notifier: 'false'", "npm_config_update_notifier: 'true'"))).toBe(false);
+    const rc = readFileSync('.npmrc', 'utf8');
+    expect(`${process.cwd()}/${mirrors.npmrc('cache', rc.replace('/latest/test/gen/npm', '/latest/npm'))}`).not.toBe(npmHome);
+    expect(mirrors.npmrc('cache', rc.replace(/^cache=.*\n/m, ''))).toBe('');
+    expect(mirrors.npmrc('update-notifier', rc.replace('update-notifier=false', 'update-notifier=true'))).not.toBe('false');
   });
 
   it('the mirror gate is failable: a drifted bootstrap target or alias, a missing .gitignore line, a missing tsconfig exclude are each SEEN (seed -> RED)', () => {

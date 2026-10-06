@@ -24,6 +24,9 @@ const root = new URL('../', import.meta.url);
 // An inherited TMPDIR that already resolves into a scratch tmp is KEPT (a run inside a scratch copy reuses the outer one).
 const scratchTmp = new URL('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/tmp/', root);
 const scratchAlias = new URL('.tmp', root);
+// npm's cache + debug logs (<cache>/_logs) for every npm this bootstrap spawns: ABSOLUTE, so a spawned npm lands in the
+// scratch folder whatever its cwd (M1Catalog.scratchNpmCache; the repo-root .npmrc mirrors it for the customer's outer npm).
+const npmCache = new URL('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/npm/', root);
 const isLink = (url) => { try { return lstatSync(url).isSymbolicLink(); } catch { return false; } };
 const inherited = process.env.TMPDIR;
 const keep = inherited !== undefined && existsSync(inherited) && `${realpathSync(inherited)}/`.includes('/latest/test/gen/tmp/');
@@ -31,7 +34,7 @@ if (!keep) {
   mkdirSync(scratchTmp, { recursive: true });
   if (!isLink(scratchAlias)) symlinkSync(scratchTmp.pathname, scratchAlias.pathname);
 }
-const env = { ...process.env, TMPDIR: keep ? inherited : scratchAlias.pathname };
+const env = { ...process.env, TMPDIR: keep ? inherited : scratchAlias.pathname, npm_config_cache: npmCache.pathname.replace(/\/$/, ''), npm_config_update_notifier: 'false' };
 const run = (command, args) => spawnSync(command, args, { stdio: 'inherit', cwd: root.pathname, env }).status ?? 1;
 
 if (!existsSync(new URL('node_modules', root))) {

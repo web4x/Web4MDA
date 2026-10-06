@@ -52,6 +52,14 @@ class M1Catalog extends UcpComponent {
     return `${this.scratchFolder}/tmp`;
   }
   /**
+   * npm's cache — and with it npm's debug logs (`<cache>/_logs`, the one place BOTH npm 8 and npm 10 honour) — inside
+   * the scratch folder: `…/latest/test/gen/npm`, never `~/.npm` (plan H4(a)). Mirrored by the project `.npmrc` (the
+   * customer's outer npm, repo-relative) and by the bootstrap env `npm_config_cache` (every spawned npm, absolute).
+   */
+  get scratchNpmCache() {
+    return `${this.scratchFolder}/npm`;
+  }
+  /**
    * The SHORT repo-root alias of scratchTmp (`.tmp` -> `…/latest/test/gen/tmp`, oopPO ruling option 1): TMPDIR is set to
    * the alias because a unix socket path (tsx's IPC pipe in TMPDIR) is capped at 108 bytes and the real path is ~131.
    * Every byte still lands in the scratch folder; the alias is a symlink, gitignored, and a scratch folder for walkers.

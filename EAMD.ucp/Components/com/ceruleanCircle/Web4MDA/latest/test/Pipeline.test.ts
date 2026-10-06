@@ -98,6 +98,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
     // the working generated files were just proven to BE the committed ones (SURFACE.status above).
     const pristine = new Scratch().temp('pipeline-pristine-');
     new Scratch().copy('EAMD.ucp/Components', `${pristine}/EAMD.ucp/Components`);
+    const produced = new Scratch().temp('pipeline-produced-'); // the run's tree, scratch-free (filled below)
     try {
       const stamps = new InodeStamps().init(scratch.root, committed);
       const printed = new Pipeline().init(scratch.root).run();
@@ -109,13 +110,17 @@ describe('ROOT GATE — the committed generated files (every language, in its co
       expect(notCommitted, 'produced by the pipeline but not committed').toEqual([]);
       expect(Child.spawnSync('test', ['-e', `${scratch.root}/gen`]).status, 'gen/ is retired: the real pipeline creates no gen/ (spec 12 inc 6 C4)').not.toBe(0);
       for (const dir of ['EAMD.ucp/Components']) { // every language is generated there; its held sources are copied, so any drift is generated drift
-        const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', `${pristine}/${dir}`, `${scratch.root}/${dir}`], { encoding: 'utf8' });
+        // BOTH sides through the SAME scratch-skipping copy (H3 "one exclusion everywhere"): the run's own scratch folder
+        // (since H4(a) it holds npm's cache + debug logs) is not product — comparing it would be a missed walker.
+        new Scratch().copy(`${scratch.root}/${dir}`, `${produced}/${dir}`);
+        const drift = Child.spawnSync('git', ['diff', '--no-index', '--stat', '--', `${pristine}/${dir}`, `${produced}/${dir}`], { encoding: 'utf8' });
         expect(drift.stdout, `the real pipeline produced a ${dir}/ that differs from the committed one — commit the regenerate, or the model and the generated files drifted`).toBe('');
         expect(drift.status, dir).toBe(0);
       }
       expect(printed.length).toBeGreaterThan(200);
     } finally {
       rmSync(pristine, { recursive: true, force: true });
+      rmSync(produced, { recursive: true, force: true });
       scratch.drop();
     }
   }, 30000); // max 5.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
