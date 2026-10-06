@@ -15,17 +15,23 @@ import { Scratch } from '../Scratch.js';
  * BEFORE it hands over to the entry point — outside the window of the in-run net — and one trivial test file runs
  * (`npm test -- <it>`). RED = the porcelain gains `?? h4d-stray.txt` (while the in-run net, blind to the bootstrap
  * stage, lets the run exit 0: the reason this outer gate exists). The seed lives only in the clone.
- * Run: `node_modules/.bin/tsx <this file> [repo root] [--seed]` — exit 0 GREEN, 1 RED.
+ * `--here`: the FULL run happens in the repository itself (its porcelain is the one compared), not a clone — a full
+ * suite in a clone under latest/test/gen is a CONFOUNDED instrument (measured 2026-10-06, e2318e9: EADDRINUSE flood,
+ * tsx's IPC socket path in the clone exceeds the 108-byte sun_path). --here cannot be seeded (a seed edits files).
+ * Run: `node_modules/.bin/tsx <this file> [repo root] [--seed | --here]` — exit 0 GREEN, 1 RED.
  */
 export class NpmTestPorcelainProbe {
   private origin = '';
   private seeded = false;
+  private here = false;
 
   constructor() {}
 
-  init(origin: string, seeded = false): this {
+  init(origin: string, seeded = false, here = false): this {
+    if (seeded && here) throw new Error('NpmTestPorcelainProbe: --seed edits files — it runs in a clone, never --here');
     this.origin = realpathSync(origin); // a RELATIVE origin made ScratchClone link node_modules -> ./node_modules (a self-loop): measured, fixed here
     this.seeded = seeded;
+    this.here = here;
     return this;
   }
 
@@ -49,7 +55,7 @@ export class NpmTestPorcelainProbe {
 
   async run(): Promise<{ sha: string; seeded: boolean; exit: number; before: string; after: string; tail: string[]; green: boolean }> {
     const clone = new ScratchClone().init(this.origin);
-    const root = clone.create('npm-test-porcelain');
+    const root = this.here ? this.origin : clone.create('npm-test-porcelain');
     try {
       const only = this.seeded ? this.seed(root) : '';
       // npm's own debug log + update-notifier stamp go to /root/.npm on EVERY npm/npx call (H4 a finding): redirected for
@@ -70,9 +76,10 @@ export class NpmTestPorcelainProbe {
       rmSync(npmLogs, { recursive: true, force: true }); // this run's own folder, made above
       const clean = text.split('\n').map((l) => l.replace(/\x1b\[[0-9;]*m/g, '').trim()).filter((l) => l !== '');
       const tail = exit === 0 ? clean.filter((l) => /Test Files|Tests |AC19c|Error|failed/.test(l)).slice(-6) : clean.slice(-12); // a non-zero exit shows its own last lines
-      return { sha: clone.sha, seeded: this.seeded, exit, before, after, tail, green: exit === 0 && before === after };
+      const sha = this.here ? Child.execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim() : clone.sha;
+      return { sha, seeded: this.seeded, exit, before, after, tail, green: exit === 0 && before === after };
     } finally {
-      if ((process.env['WEB4MDA_PROBE_KEEP'] ?? '') === '') clone.drop();
+      if (this.here || (process.env['WEB4MDA_PROBE_KEEP'] ?? '') === '') clone.drop(); // a no-op for --here (nothing cloned)
       else console.log(`  KEPT clone ${root}`); // optional, for diagnosis: the clone stays (inside the repo's scratch)
     }
   }
@@ -82,7 +89,7 @@ export class NpmTestPorcelainProbe {
     const main = argv[1];
     if (main === undefined || pathToFileURL(main).href !== import.meta.url) return;
     const args = argv.slice(2);
-    const r = await new NpmTestPorcelainProbe().init(args.find((a) => !a.startsWith('--')) ?? process.cwd(), args.includes('--seed')).run();
+    const r = await new NpmTestPorcelainProbe().init(args.find((a) => !a.startsWith('--')) ?? process.cwd(), args.includes('--seed'), args.includes('--here')).run();
     const lines = (s: string): string[] => s.split('\n').filter((l) => l !== '');
     const gained = lines(r.after).filter((l) => !lines(r.before).includes(l));
     const lost = lines(r.before).filter((l) => !lines(r.after).includes(l));

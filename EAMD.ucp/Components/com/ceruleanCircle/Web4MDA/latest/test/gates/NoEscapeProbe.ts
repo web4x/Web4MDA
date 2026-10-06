@@ -19,19 +19,26 @@ import { Scratch } from '../Scratch.js';
  * ESCAPE. The fence keeps every write aimed inside the repository; the "outside the root" rule itself is proven in
  * test/WriteRecorder.test.ts.
  *
+ * `--here`: the FULL run happens in the repository itself, not a clone (measured 2026-10-06, e2318e9: a full suite in
+ * a clone under latest/test/gen floods with EADDRINUSE — tsx's IPC socket <clone>/.tmp/tsx-0/<pid>.pipe exceeds the
+ * 108-byte sun_path, so a clone run is a CONFOUNDED instrument). The recorder still refuses every write outside the
+ * repo, so a --here run leaves nothing outside either. --here cannot be seeded (a seed plants a file).
  * KNOWN BLIND SPOTS (disclosed): writes by non-node binaries (git, sh, esbuild); node children started with an
  * environment that drops NODE_OPTIONS; tsx's disk cache (Child sets TSX_DISABLE_CACHE=1 for the whole run).
- * Run: `node_modules/.bin/tsx <this file> [repo root] [--seed]` — exit 0 GREEN, 1 RED.
+ * Run: `node_modules/.bin/tsx <this file> [repo root] [--seed | --here]` — exit 0 GREEN, 1 RED.
  */
 export class NoEscapeProbe {
   private origin = '';
   private seeded = false;
+  private here = false;
 
   constructor() {}
 
-  init(origin: string, seeded = false): this {
+  init(origin: string, seeded = false, here = false): this {
+    if (seeded && here) throw new Error('NoEscapeProbe: --seed plants a file — it runs in a clone, never --here');
     this.origin = realpathSync(origin);
     this.seeded = seeded;
+    this.here = here;
     return this;
   }
 
@@ -55,7 +62,7 @@ export class NoEscapeProbe {
 
   async run(): Promise<{ sha: string; seeded: boolean; exit: number; boots: number; inside: number; escapes: string[]; fence: string; tail: string[]; green: boolean }> {
     const clone = new ScratchClone().init(this.origin);
-    const root = clone.create('no-escape');
+    const root = this.here ? this.origin : clone.create('no-escape');
     const logDir = new Scratch().temp('web4mda-no-escape-log-');
     const log = `${logDir}/write.log`;
     const fence = `${realpathSync(logDir)}/fence`;
@@ -82,9 +89,10 @@ export class NoEscapeProbe {
       const boots = lines.filter((l) => l.startsWith('BOOT\t')).length;
       const inside = lines.filter((l) => l.startsWith('INSIDE\t')).reduce((n, l) => n + Number(l.split('\t')[2] ?? '0'), 0);
       const tail = text.split('\n').map((l) => l.replace(/\x1b\[[0-9;]*m/g, '').trim()).filter((l) => /Test Files|Tests |Error|failed/.test(l)).slice(-6);
-      return { sha: clone.sha, seeded: this.seeded, exit, boots, inside, escapes, fence, tail, green: exit === 0 && boots > 0 && escapes.length === 0 };
+      const sha = this.here ? Child.execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim() : clone.sha;
+      return { sha, seeded: this.seeded, exit, boots, inside, escapes, fence, tail, green: exit === 0 && boots > 0 && escapes.length === 0 };
     } finally {
-      clone.drop();
+      clone.drop(); // a no-op for --here (nothing was cloned)
       rmSync(logDir, { recursive: true, force: true });
     }
   }
@@ -94,9 +102,9 @@ export class NoEscapeProbe {
     const main = argv[1];
     if (main === undefined || pathToFileURL(main).href !== import.meta.url) return;
     const args = argv.slice(2);
-    const r = await new NoEscapeProbe().init(args.find((a) => !a.startsWith('--')) ?? process.cwd(), args.includes('--seed')).run();
+    const r = await new NoEscapeProbe().init(args.find((a) => !a.startsWith('--')) ?? process.cwd(), args.includes('--seed'), args.includes('--here')).run();
     const seedHit = r.escapes.some((e) => e.includes(`${r.fence}/h4a-seed-`));
-    console.log(`NoEscapeProbe @ ${r.sha}${r.seeded ? ' [SEED]' : ''}: ${r.green ? 'GREEN' : 'RED'} | exit=${r.exit} boots=${r.boots} inside-writes=${r.inside} ESCAPES=${r.escapes.length}${r.seeded ? ` seed-caught=${seedHit}` : ''}`);
+    console.log(`NoEscapeProbe @ ${r.sha}${r.seeded ? ' [SEED]' : ''}${args.includes('--here') ? ' [HERE]' : ''}: ${r.green ? 'GREEN' : 'RED'} | exit=${r.exit} boots=${r.boots} inside-writes=${r.inside} ESCAPES=${r.escapes.length}${r.seeded ? ` seed-caught=${seedHit}` : ''}`);
     for (const e of r.escapes.slice(0, 40)) console.log(`  ESCAPE ${e}`);
     for (const t of r.tail) console.log(`  OUT ${t}`);
     process.exitCode = r.green ? 0 : 1;
