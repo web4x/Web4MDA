@@ -1,16 +1,17 @@
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+// test-subject: BrowserFolder — every assertion is FileServer / BrowserFolder behaviour (jail, loopback bind, CORS, Host) — oopPO W5a ruling 5
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
-import { Child } from './Child.js';
-import type { ChildProcess } from './Child.js';
+import { Child } from '../../../latest/test/Child.js';
+import type { ChildProcess } from '../../../latest/test/Child.js';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
 import { request } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { dirname, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { BrowserFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer4/BrowserFolder.js';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { BrowserFolder } from '../src/ts/EAM/layer4/BrowserFolder.js';
+import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /**
  * oopTester — the independent AC3 gate of spec/component-model.md (spec 12 inc 3) at 82eb001: the FileServer over
