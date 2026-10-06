@@ -1,27 +1,28 @@
+// test-subject: DefaultFolder — H5m-3 rev 3: subject by ASSERTIONS
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
-import { Child } from './Child.js';
+import { Child } from '../../../latest/test/Child.js';
 import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Component } from '../src/ts/EAM/layer3/Component.js';
-import { DefaultFile } from '../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
-import { DefaultFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
-import { Displayable } from '../src/ts/EAM/layer3/Displayable.js';
-import { File } from '../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
-import { FileModel } from '../src/ts/EAM/layer3/FileModel.js';
-import { Folder } from '../src/ts/EAM/layer3/Folder.js';
-import { Interface } from '../src/ts/EAM/layer2/Interface.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { M2ThinglishClass } from '../../MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
-import { M3Class } from '../../MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
-import { Mof } from '../src/ts/EAM/layer2/Mof.js';
-import { Package } from '../../Package/latest/src/ts/EAM/layer2/Package.js';
-import { PackageModel } from '../../Package/latest/src/ts/EAM/layer3/PackageModel.js';
-import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
-import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
-import { Unit } from '../src/ts/EAM/layer3/Unit.js';
-import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { Component } from '../../../latest/src/ts/EAM/layer3/Component.js';
+import { DefaultFile } from '../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../src/ts/EAM/layer2/DefaultFolder.js';
+import { Displayable } from '../../../latest/src/ts/EAM/layer3/Displayable.js';
+import { File } from '../../../DefaultFile/latest/src/ts/EAM/layer3/File.js';
+import { FileModel } from '../../../latest/src/ts/EAM/layer3/FileModel.js';
+import { Folder } from '../../../latest/src/ts/EAM/layer3/Folder.js';
+import { Interface } from '../../../latest/src/ts/EAM/layer2/Interface.js';
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2ThinglishClass } from '../../../MOF/M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
+import { M3Class } from '../../../MOF/M3/M3Class/latest/src/ts/EAM/layer2/M3Class.js';
+import { Mof } from '../../../latest/src/ts/EAM/layer2/Mof.js';
+import { Package } from '../../../Package/latest/src/ts/EAM/layer2/Package.js';
+import { PackageModel } from '../../../Package/latest/src/ts/EAM/layer3/PackageModel.js';
+import { UcpComponent } from '../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../../../latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Unit } from '../../../latest/src/ts/EAM/layer3/Unit.js';
+import { Web4MDA } from '../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /** The repository's strict tsc over one seeded file — the compiler's verdict, never a runtime shim. */
 class Tsc {
