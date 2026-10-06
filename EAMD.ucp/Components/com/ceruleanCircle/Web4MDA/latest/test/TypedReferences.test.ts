@@ -22,10 +22,14 @@ import { Generated } from './Generated.js';
 type Built = { init(): unknown };
 type Ctor = new () => Built;
 type ModelCtor = new () => Model;
-type End = { model: string; name: string; target: string; many: boolean };
+type Kind = 'exact' | 'derived' | 'refuse' | 'residual';
+type End = { model: string; name: string; target: string; many: boolean; kind: Kind; subclasses: string[] };
 
 const KNOWN_THROWERS = ['InternetProfileModel', 'IorModel', 'ObjectKeyModel', 'RepositoryIdModel', 'LinkModel', 'ScenarioIndexModel', 'ScenarioUnitModel'];
 const KNOWN_REFERRERS = [...KNOWN_THROWERS, 'TaggedProfileModel']; // wider than the throwers: a collection defaulting to [] never throws, it still decays
+// The ends the AC12 amendment (a64bf146 + 5c63ce0f) NAMES — the DERIVED classification must contain them (non-vacuous coverage).
+const KNOWN_REFUSING = ['TaggedProfileModel.components'];
+const KNOWN_RESIDUALS = ['LinkModel.folder', 'RepositoryIdModel.namespace'];
 
 const catalog = new M1Catalog().init();
 const gen = new Generated().init('');
@@ -79,6 +83,14 @@ const unsetFailures = (types: Map<string, ModelCtor>): string[] => {
 
 /** Is `value` a typed rehydration of `type` — for a 0..n end, its (single) element. The AC12 predicate. */
 const typed = (value: unknown, type: Function, many: boolean): boolean => (many ? Array.isArray(value) && value[0] instanceof type : value instanceof type);
+const element = (value: unknown, many: boolean): unknown => (many && Array.isArray(value) ? value[0] : value);
+
+/** AC12 refusal BY NAME: the message names the end (`Model.end`), its abstract target, and EVERY concrete subclass. */
+const refusesByName = (message: string, end: End): boolean =>
+  message.includes(`${end.model}.${end.name}`) && message.includes(end.target) && end.subclasses.every((s) => message.includes(s));
+
+/** AC12 inverted canary: a stored SUBCLASS instance comes back as the DECLARED class and NOT as the subclass (the disclosed decay). */
+const decaysToDeclared = (got: unknown, declared: Function, stored: Function): boolean => got instanceof declared && !(got instanceof stored);
 
 beforeAll(async () => {
   for (const c of catalog.concreteClasses()) {
@@ -89,7 +101,13 @@ beforeAll(async () => {
   for (const [name, M] of models) {
     const keys = new Set(Object.keys(new M().toJSON()));
     for (const r of catalog.classNamed(name).relationships) {
-      if (keys.has(r.name)) ends.push({ model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n') });
+      if (!keys.has(r.name)) continue;
+      const target = (await live(r.target)) as Function;
+      const subclasses: string[] = [];
+      for (const [n, k] of concrete) if (k.prototype instanceof target) subclasses.push(n);
+      const abstract = catalog.classNamed(r.target).isAbstract;
+      const kind: Kind = abstract ? (subclasses.length > 1 ? 'refuse' : 'derived') : subclasses.length > 0 ? 'residual' : 'exact';
+      ends.push({ model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n'), kind, subclasses: subclasses.sort() });
     }
   }
 });
@@ -101,6 +119,10 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(ends.length).toBeGreaterThan(0);
     for (const name of KNOWN_REFERRERS) expect(ends.map((e) => e.model), `derived reference ends must include one of ${name}`).toContain(name);
     expect(ends.map((e) => `${e.model}.${e.name}`)).toContain('LinkModel.ior');
+    const of = (kind: Kind): string[] => ends.filter((e) => e.kind === kind).map((e) => `${e.model}.${e.name}`);
+    for (const n of KNOWN_REFUSING) expect(of('refuse'), `derived REFUSING ends must contain ${n}`).toContain(n);
+    for (const n of KNOWN_RESIDUALS) expect(of('residual'), `derived DECLARED-CLASS residual ends must contain ${n}`).toContain(n);
+    expect(of('derived').length, 'at least one abstract end with exactly one concrete subclass (IorModel.profiles)').toBeGreaterThan(0);
   });
 
   it('UNSET references: every model round-trips on BOTH paths without a throw (failures named)', () => {
@@ -108,7 +130,7 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(failures, failures.join(' | ')).toEqual([]);
   });
 
-  it('SET references: every reference end rehydrates as an instance of its DECLARED class, on the JSON TEXT path AND the OOSH reader', async () => {
+  it('SET references (AC12 amended): exact / derived-unique ends rehydrate TYPED, an end with SEVERAL concrete subclasses REFUSES BY NAME — on the JSON TEXT path AND the OOSH reader', async () => {
     const failures: string[] = [];
     for (const [name, M] of models) {
       const own = ends.filter((e) => e.model === name);
@@ -120,6 +142,7 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
         fields(m)[end.name] = end.many ? [b.value] : b.value; // ALL ends set at once: an unset neighbour would throw and MASK this check
         declared.push({ end, type: b.type });
       }
+      const refusing = own.filter((e) => e.kind === 'refuse');
       const paths: Array<[string, () => Model]> = [
         ['json', () => new M().init(JSON.parse(JSON.stringify(m)))],
         ['oosh', () => new OoshUnit().parse(new OoshUnit().render(m), new M())],
@@ -129,19 +152,81 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
         try {
           back = roundTrip();
         } catch (e) {
-          failures.push(`${name} [${path}]: ${(e as Error).constructor.name}: ${(e as Error).message}`);
+          const message = (e as Error).message;
+          if (refusing.length > 0 && refusing.some((end) => refusesByName(message, end))) continue; // the AMENDED behaviour: refused BY NAME
+          failures.push(`${name} [${path}]: ${(e as Error).constructor.name}: ${message}`);
           continue;
         }
+        if (refusing.length > 0) failures.push(`${name} [${path}]: did NOT refuse ${refusing.map((e) => `${e.name} -> ${e.target} (${e.subclasses.join(', ')})`).join('; ')} — init guessed`);
         for (const { end, type } of declared) {
+          if (end.kind === 'refuse') continue;
           const got = fields(back)[end.name];
           if (!typed(got, type, end.many)) {
-            const sample = end.many && Array.isArray(got) ? got[0] : got;
-            failures.push(`${name}.${end.name}${end.many ? '[]' : ''} [${path}]: ${Object.getPrototypeOf(sample ?? {})?.constructor?.name ?? 'null'} not ${end.target}`);
+            failures.push(`${name}.${end.name}${end.many ? '[]' : ''} [${path}]: ${Object.getPrototypeOf(element(got, end.many) ?? {})?.constructor?.name ?? 'null'} not ${end.target}`);
+            continue;
+          }
+          if (end.kind === 'derived') {
+            const only = (await live(end.subclasses[0] ?? '')) as Function;
+            if (!(element(got, end.many) instanceof only)) failures.push(`${name}.${end.name} [${path}]: not DERIVED as the unique subclass ${end.subclasses[0]}`);
           }
         }
       }
     }
     expect(failures, failures.join(' | ')).toEqual([]);
+  });
+
+  it('AC12 INVERTED CANARIES (disclosed residual): a stored SUBCLASS instance comes back as the DECLARED class — GREEN while the decay exists, RED the day a discriminator lands', async () => {
+    const residual = ends.filter((e) => e.kind === 'residual');
+    const checked: string[] = [];
+    const failures: string[] = [];
+    for (const end of residual) {
+      const M = models.get(end.model);
+      if (M === undefined) continue;
+      const declared = (await live(end.target)) as Function;
+      for (const subName of end.subclasses) {
+        const Sub = concrete.get(subName);
+        if (Sub === undefined) continue;
+        let stored: unknown;
+        try {
+          stored = new Sub().init();
+        } catch {
+          continue; // not self-initialising — not storable as a value
+        }
+        const m = new M();
+        for (const other of ends.filter((e) => e.model === end.model)) {
+          const b = await build(other.target);
+          fields(m)[other.name] = other.many ? [b.value] : b.value;
+        }
+        fields(m)[end.name] = end.many ? [stored] : stored;
+        const paths: Array<[string, () => Model]> = [
+          ['json', () => new M().init(JSON.parse(JSON.stringify(m)))],
+          ['oosh', () => new OoshUnit().parse(new OoshUnit().render(m), new M())],
+        ];
+        for (const [path, roundTrip] of paths) {
+          const got = element(fields(roundTrip())[end.name], end.many);
+          checked.push(`${end.model}.${end.name} <- ${subName} [${path}]`);
+          if (!decaysToDeclared(got, declared, Sub)) failures.push(`${end.model}.${end.name} <- ${subName} [${path}]: came back ${Object.getPrototypeOf(got ?? {})?.constructor?.name} — the declared-class residual CHANGED: retire this canary + its disclosure (spec/model-json.md AC12)`);
+        }
+      }
+    }
+    for (const named of ['LinkModel.folder <- NodeJSFolder', 'RepositoryIdModel.namespace <- Version']) {
+      expect(checked.some((c) => c.startsWith(named)), `canary must exercise the amendment's named residual ${named}`).toBe(true);
+    }
+    expect(failures, failures.join(' | ')).toEqual([]);
+  });
+
+  it('AC12 seeds by INJECTION (failability of the refusal + canary predicates): fabricated wrong inputs are REJECTED, the right ones accepted', () => {
+    const end: End = { model: 'TaggedProfileModel', name: 'components', target: 'TaggedComponent', many: true, kind: 'refuse', subclasses: ['SecureTransport', 'UnknownTaggedComponent'] };
+    const right = 'TaggedProfileModel.components: TaggedComponent is abstract with several concrete subclasses (SecureTransport, UnknownTaggedComponent)';
+    expect(refusesByName(right, end)).toBe(true);
+    expect(refusesByName('init refused', end), 'SEED: a refusal that names nothing').toBe(false);
+    expect(refusesByName(right.replace('UnknownTaggedComponent', ''), end), 'SEED: a subclass left unnamed').toBe(false);
+    expect(refusesByName(right.replace('TaggedProfileModel.components', 'components'), end), 'SEED: the end not qualified by its model').toBe(false);
+    class Declared {}
+    class Stored extends Declared {}
+    expect(decaysToDeclared(new Declared(), Declared, Stored)).toBe(true);
+    expect(decaysToDeclared(new Stored(), Declared, Stored), 'SEED: a discriminator landed — the subclass survives').toBe(false);
+    expect(decaysToDeclared({}, Declared, Stored), 'SEED: a plain object').toBe(false);
   });
 
   it('AC12 seed "a reader that returns a plain object" → RED: the typed predicate rejects a plain object and accepts a real instance', async () => {
@@ -152,16 +237,22 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(typed([JSON.parse(JSON.stringify(b.value))], b.type, true)).toBe(false);
   });
 
-  it('AC12 seed "JSON.stringify(undefined).replaceAll" → RED BY NAME: an unset reference on a seeded model is reported with the model\'s name; the unseeded base is clean', () => {
-    class SeededUnsetReferenceModel extends FileModel {
-      seededReference: object | undefined = undefined; // an object-valued attribute left unset — the D2 crash shape
+  it('AC12 seed by INJECTION → RED BY NAME: a stub model whose serialization THROWS is reported with the model\'s name; the unseeded base is clean', () => {
+    // The seed INJECTS its own fault into a stub (oopPO rule, I6) — it never relies on the product still crashing on an unset reference.
+    class SeededThrowingModel extends FileModel {
       constructor() {
         super();
       }
+
+      override toJSON(): never {
+        throw new TypeError('SEEDED: injected serialization fault');
+      }
     }
     expect(unsetFailures(new Map([['FileModel', FileModel as ModelCtor]]))).toEqual([]);
-    const seeded = unsetFailures(new Map([['SeededUnsetReferenceModel', SeededUnsetReferenceModel as ModelCtor]]));
-    expect(seeded.join(' | ')).toMatch(/^SeededUnsetReferenceModel \[oosh\]: TypeError: .*replaceAll/);
+    const seeded = unsetFailures(new Map([['SeededThrowingModel', SeededThrowingModel as ModelCtor]]));
+    expect(seeded.length, 'the injected fault must surface').toBeGreaterThan(0);
+    for (const f of seeded) expect(f, 'every failure is reported BY NAME').toMatch(/^SeededThrowingModel \[(oosh|json)\]: /);
+    expect(seeded, 'the JSON TEXT path reports the injected fault').toContain('SeededThrowingModel [json]: TypeError: SEEDED: injected serialization fault');
   });
 
   it('the literal init(m.toJSON()) is NOT an oracle: it hands back the SAME live instance (no serialization boundary crossed)', async () => {

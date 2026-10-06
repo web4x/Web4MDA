@@ -61,19 +61,22 @@ describe('G1 (oopTester I6) — the generated OOSH EXECUTES like the real script
     expect(differ, differ.join(' | ')).toEqual([]);
   });
 
-  it('(A) is SATISFIABLE and FAILABLE: a generated copy with ONLY the entry call added equals the real run; without it, it does not', (ctx) => {
+  it('(A) is SATISFIABLE and FAILABLE: a COPY of the generated script equals the real run; the copy with its entry call REMOVED does not', (ctx) => {
     if (ooshMissing()) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+    // The seed INJECTS its own fault into a copy (oopPO rule, I6): it never depends on the product still lacking the entry call.
     const tmp = mkdtempSync(`${tmpdir()}/oosh-g1-`);
     for (const name of names) {
-      const body = readFileSync(gen.oosh(name), 'utf8').replace(/\n*$/, '\n');
-      const withEntry = `${tmp}/${name}`;
-      writeFileSync(withEntry, `${body}${name}.start "$@"\n`);
-      const fixed = run(withEntry);
+      const entry = `${name}.start "$@"`;
+      const body = readFileSync(gen.oosh(name), 'utf8');
+      expect(body.split('\n').filter((l) => l.trim() === entry), `${name}: the generated copy carries its entry call exactly once (the seed has something to remove)`).toHaveLength(1);
       const real = run(`${OOSH_DIR}/${name}`);
-      expect(fixed.output, `${name}: seeded entry call`).toBe(real.output);
-      expect(fixed.status, `${name}: seeded entry call rc`).toBe(real.status);
-      writeFileSync(withEntry, body); // the seed removed again: the arm's own oracle must now see a difference
-      expect(run(withEntry).output, `${name}: without the entry call`).not.toBe(real.output);
+      const copy = `${tmp}/${name}`;
+      writeFileSync(copy, body);
+      const unseeded = run(copy);
+      expect(unseeded.output, `${name}: unseeded copy`).toBe(real.output);
+      expect(unseeded.status, `${name}: unseeded copy rc`).toBe(real.status);
+      writeFileSync(copy, body.split('\n').filter((l) => l.trim() !== entry).join('\n')); // SEED: the entry call removed
+      expect(run(copy).output, `${name}: copy with the entry call removed`).not.toBe(real.output);
     }
     rmSync(tmp, { recursive: true, force: true });
   });

@@ -126,8 +126,15 @@ describe('M3Class', () => {
     }
   });
 
-  it('is failable: the import gate SEES an /M2/ import where one genuinely exists (M1 imports M2)', () => {
-    expect(new Imports().init(new Source().init().of('M1Catalog')).referencing('/M2/').length).toBeGreaterThan(0);
+  it('is failable by INJECTION: the import gate SEES a seeded /M2/ import in a scratch source, and nothing in the same source without it', () => {
+    // The seed INJECTS its own fault (oopPO rule, I6): it never relies on a product file happening to import M2.
+    const dir = mkdtempSync(`${tmpdir()}/m3-imports-`);
+    const clean = "import { Model } from '../../layer3/Model.js';\nexport class X {}\n";
+    writeFileSync(`${dir}/Clean.ts`, clean);
+    writeFileSync(`${dir}/Seeded.ts`, `import { M2Leak } from '../../../M2/M2Leak/latest/src/ts/EAM/layer2/M2Leak.js';\n${clean}`); // SEED
+    expect(new Imports().init(`${dir}/Clean.ts`).referencing('/M2/'), 'GREEN control').toEqual([]);
+    expect(new Imports().init(`${dir}/Seeded.ts`).referencing('/M2/'), 'the seeded M2 import is SEEN').toHaveLength(1);
+    rmSync(dir, { recursive: true, force: true });
   });
 
   it('spec/mof-self.md AC1 — no factories, by the HAZARD: every src class loaded at runtime has NO own static create/instantiate and no prototype instantiate', async () => {
@@ -258,6 +265,68 @@ describe('M3Class', () => {
     const handEdited = src.replace(/^(export class FileServer\b[^\n]*\n)/m, '$1  handEdit = 1;\n'); // the seed: a hand-written attribute in src
     expect(handEdited).not.toBe(src);
     expect(rendered).not.toBe(new Reproduced().init(handEdited).toString());
+  });
+
+  it('spec 12 AC5 .resolving(catalog) is NOT a weakening (oopTester I6, independent): a class WITHOUT reference ends renders byte-identical bare vs resolving; for EVERY model WITH resolved ends the resolving render reproduces its src and a hand-edit OR a removed getter seeded into a COPY of that src is RED', () => {
+    const catalog = new M1Catalog().init();
+    const bare = new M2TypescriptClass().init();
+    const resolving = new M2TypescriptClass().init().resolving(catalog);
+    const hasContains = (name: string): boolean => catalog.classNamed(name).relationships.some((r) => r.kind === 'contains' && r.name !== '');
+    // (a) resolving ADDS NOTHING where there is nothing to resolve — so it cannot mask a drift there.
+    const plain = catalog.classes().filter((c) => !hasContains(c.name));
+    expect(plain.length, 'non-vacuous: most classes carry no reference end').toBeGreaterThan(40);
+    const changed = plain.filter((c) => bare.create(c).toSource() !== resolving.create(c).toSource()).map((c) => c.name);
+    expect(changed, changed.join(', ')).toEqual([]);
+    // (b) every model the catalog resolves: reproduced, and both injected seeds go RED (derived, never a hand list).
+    const resolved = [...catalog.referenceEnds().keys()];
+    for (const n of ['LinkModel', 'TaggedProfileModel', 'IorModel']) expect(resolved, `resolved models must include ${n}`).toContain(n);
+    for (const name of resolved) {
+      const src = readFileSync(new Source().init().of(name), 'utf8');
+      const rendered = new Reproduced().init(resolving.create(catalog.classNamed(name)).toSource()).toString();
+      expect(rendered, `${name}: the resolving render carries its referenceEnds getter`).toMatch(/get referenceEnds\(\)/);
+      expect(rendered, `${name}: reproduces its committed src`).toBe(new Reproduced().init(src).toString());
+      const handEdited = src.replace(new RegExp(`^(export (?:abstract )?class ${name}\\b[^\\n]*\\n)`, 'm'), '$1  handEdit = 1;\n'); // SEED 1
+      expect(handEdited, `${name}: seed 1 applied`).not.toBe(src);
+      expect(rendered, `${name}: hand-edit -> RED`).not.toBe(new Reproduced().init(handEdited).toString());
+      const getterGone = src.replace(/\n  static (?:override )?get referenceEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/, '\n'); // SEED 2: the getter silently omitted
+      expect(getterGone, `${name}: seed 2 applied`).not.toBe(src);
+      expect(rendered, `${name}: removed getter -> RED`).not.toBe(new Reproduced().init(getterGone).toString());
+    }
+  });
+
+  it('I6.5b BARE RENDER REFUSES LOUDLY (oopTester I6): every concrete class WITH reference ends, rendered WITHOUT the catalog, throws BY NAME (class + every end) — refused, never silently omitted; failable by INJECTION into a model copy', () => {
+    const catalog = new M1Catalog().init();
+    const ends = (c: { relationships: Array<{ kind: string; name: string }> }): string[] => c.relationships.filter((r) => r.kind === 'contains' && r.name !== '').map((r) => r.name);
+    const holders = catalog.classes().filter((c) => !c.isInterface && !c.isAbstract && ends(c).length > 0);
+    for (const n of ['LinkModel', 'TaggedProfileModel', 'IorModel']) expect(holders.map((c) => c.name), `derived holders must include ${n}`).toContain(n);
+    const refusal = (render: () => unknown): string => {
+      try {
+        render();
+        return '';
+      } catch (e) {
+        return (e as Error).message;
+      }
+    };
+    const silent: string[] = [];
+    for (const language of [new M2TypescriptClass().init(), new M2ES2020Class().init()]) {
+      for (const c of holders) {
+        const message = refusal(() => language.create(c));
+        const named = message.includes(c.name) && ends(c).every((e) => message.includes(e)) && message.includes('never silently omitted');
+        if (!named) silent.push(`${language.constructor.name} ${c.name}: ${message === '' ? 'RENDERED (silent omission)' : `refused WITHOUT naming it: ${message.slice(0, 120)}`}`);
+      }
+    }
+    expect(silent, silent.join(' | ')).toEqual([]);
+    // INJECTION: a plain concrete class copy renders bare; the SAME copy with one injected `contains` end refuses by name.
+    const seedCatalog = new M1Catalog().init();
+    const plain = seedCatalog.classes().find((c) => !c.isInterface && !c.isAbstract && ends(c).length === 0);
+    const donor = seedCatalog.classNamed('LinkModel').relationships.find((r) => r.kind === 'contains' && r.name !== '');
+    if (plain === undefined || donor === undefined) throw new Error('fixture: a plain concrete class and a donor contains end');
+    expect(refusal(() => new M2TypescriptClass().init().create(plain)), `GREEN control: ${plain.name} has no reference end`).toBe('');
+    plain.relationships.push(donor); // SEED: one reference end injected into the copy
+    const seeded = refusal(() => new M2TypescriptClass().init().create(plain));
+    expect(seeded, 'the injected end makes the bare render REFUSE').not.toBe('');
+    expect(seeded, 'refused BY NAME').toContain(plain.name);
+    expect(seeded).toContain(donor.name);
   });
 
   it('the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED)', () => {

@@ -210,11 +210,14 @@ describe('spec + README stay TRUE by construction (doc-rot gate — derived from
   it('ARM1 is failable: a spec the index never names is REPORTED (derived, not a hard list)', () => {
     expect(new Docs().init().unreferencedSpecs('references only mof.md and ucp.md', ['mof.md', 'ucp.md', 'PHANTOM.md', 'index.md'])).toEqual(['PHANTOM.md']);
   });
+  /** ARM2's ONE predicate — the gate and its failability arm share it, so the proof exercises the gate's own code. */
+  const linksIndex = (readme: string): boolean => readme.includes('spec/index.md');
   it('ARM2: README points at spec/index.md, so it never duplicates a list that rots', () => {
-    expect(readFileSync('README.md', 'utf8')).toContain('spec/index.md');
+    expect(linksIndex(readFileSync('README.md', 'utf8'))).toBe(true);
   });
-  it('ARM2 is failable: a README that never links the index is REPORTED', () => {
-    expect('a README that inlines the rules and never links the index').not.toContain('spec/index.md');
+  it('ARM2 is failable by INJECTION: the SAME predicate reports a fabricated README that never links the index, accepts one that does', () => {
+    expect(linksIndex('see [the index](spec/index.md)'), 'GREEN control').toBe(true);
+    expect(linksIndex('a README that inlines the rules and never links the index'), 'SEED -> RED').toBe(false);
   });
   it('ARM3 (WIDENED to all docs): every npm-script named in README + every spec EXISTS in package.json, unless blockquoted or struck', () => {
     const { violations, allowed } = new Docs().init().scan();
@@ -454,7 +457,7 @@ describe('ARM4 — the README State table is derivable from disk (built = class 
   });
   it('ARM4 failable (5): a SPECIFIED-ONLY row whose cited artifact PATH already exists is RED (built but still marked specified)', () => {
     const r = new StatusTable().init().check(table('| x | **specified only — not built** — `spec/once.md`; no `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts` yet |'));
-    expect(r.violations).toContain('[x] artifact path EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts EXISTS but the row says specified only');
+    expect(r.violations, r.violations.join(' | ')).toContain('[x] artifact path EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.ts EXISTS but the row says specified only');
   });
   it('ARM4 failable (3): a BUILT row whose cited test exists but does not import the class is RED (built is not gated)', () => {
     const r = new StatusTable().init().check(table('| x | **built and gated** — `OoshUnit`; gate `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/test/M1Graph.test.ts` |'));
