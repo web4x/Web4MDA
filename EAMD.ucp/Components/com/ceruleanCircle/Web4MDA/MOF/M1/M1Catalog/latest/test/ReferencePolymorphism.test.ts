@@ -1,11 +1,12 @@
+// test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { Model } from '../src/ts/EAM/layer3/Model.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { M2TypescriptClass } from '../../MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
-import { OoshUnit } from '../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
-import { Generated } from './Generated.js';
+import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { M2TypescriptClass } from '../../../../M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
+import { Generated } from '../../../../../latest/test/Generated.js';
 
 /**
  * I6.5 — Spec 7 AC12 POLYMORPHIC reference ends (amendment a64bf146; mechanism ruling 75c82049), built by oopBashExpert.
