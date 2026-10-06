@@ -1,0 +1,117 @@
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { GarbageSweep, SweepReport } from './gates/GarbageSweep.js';
+import { Scratch } from './Scratch.js';
+
+/**
+ * The H5b sweep gate (plan 2026-10-06), proven FAILABLE on FAKE roots inside the repo scratch — never on the real OS temp
+ * root: each pattern kind is planted and must be counted, a clean tree must count 0 over a non-empty TOTAL (no hollow
+ * green), and the harness-owned `claude-0` must come back SKIPPED with its reason — counted in TOTAL, never silently
+ * excluded — even when garbage sits inside it.
+ */
+class FakeRoots {
+  private dir = '';
+  constructor() {}
+
+  init(): this {
+    this.dir = new Scratch().temp('h5b-sweep-');
+    for (const d of ['tmp/other-team', 'home/someone', 'scratch/logs', 'scratch/npm', 'scratch/tmp/node-compile-cache', 'scratch/tmp/tsx-0']) {
+      mkdirSync(`${this.dir}/${d}`, { recursive: true });
+    }
+    return this;
+  }
+
+  plant(relative: string, text = ''): void {
+    const path = `${this.dir}/${relative}`;
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, text);
+  }
+
+  plantDir(relative: string): void {
+    mkdirSync(`${this.dir}/${relative}`, { recursive: true });
+  }
+
+  remove(relative: string): void {
+    rmSync(`${this.dir}/${relative}`, { recursive: true, force: true });
+  }
+
+  reports(): SweepReport[] {
+    return new GarbageSweep().init(`${this.dir}/tmp`, `${this.dir}/home`, `${this.dir}/scratch`).sweep();
+  }
+
+  report(prefix: string): SweepReport {
+    const r = this.reports().find((x) => x.pattern.endsWith(prefix));
+    if (r === undefined) throw new Error(`no pattern ending in ${prefix}`);
+    return r;
+  }
+
+  get root(): string {
+    return this.dir;
+  }
+
+  drop(): void {
+    rmSync(this.dir, { recursive: true, force: true });
+  }
+}
+
+describe('GarbageSweep — the H5b sweep (plan 2026-10-06), failable on fake roots', () => {
+  const fake = new FakeRoots();
+  beforeAll(() => fake.init());
+  afterAll(() => fake.drop());
+
+  it('a clean tree counts 0 in EVERY pattern over a non-empty TOTAL (not a hollow green); TOTAL = CHECKED + SKIPPED', () => {
+    const reports = fake.reports();
+    expect(reports).toHaveLength(GarbageSweep.TEMP_NAMES.length + 1 + GarbageSweep.HOME_NAMES.length + 1);
+    for (const r of reports) {
+      expect(r.found, r.pattern).toEqual([]);
+      expect(r.total, r.pattern).toBeGreaterThan(0);
+      expect(r.checked + r.skipped.length, r.pattern).toBe(r.total);
+    }
+  });
+
+  it('failable by NAME: every OS-temp and home pattern counts exactly its planted entry', () => {
+    for (const p of GarbageSweep.TEMP_NAMES) fake.plantDir(`tmp/${p}x`);
+    for (const p of GarbageSweep.HOME_NAMES) fake.plantDir(`home/${p}x`);
+    for (const p of GarbageSweep.TEMP_NAMES) expect(fake.report(`/tmp/${p}*`).found, p).toEqual([`${fake.root}/tmp/${p}x`]);
+    for (const p of GarbageSweep.HOME_NAMES) expect(fake.report(`/home/${p}*`).found, p).toEqual([`${fake.root}/home/${p}x`]);
+    for (const p of GarbageSweep.TEMP_NAMES) fake.remove(`tmp/${p}x`);
+    for (const p of GarbageSweep.HOME_NAMES) fake.remove(`home/${p}x`);
+    expect(fake.reports().flatMap((r) => r.found)).toEqual([]);
+  });
+
+  it('failable by CONTENT: an ssr cache referencing this repo (new or old layout) is counted; another team\'s is not', () => {
+    fake.plant('tmp/vite-ours/ssr/a.mjs', 'import x from "/var/x/EAMD.ucp/Components/com/y.js";');
+    fake.plant('tmp/vite-old/ssr/deep/b.mjs', 'from "/repo/src/MOF/M1/M1Class.ts"');
+    fake.plant('tmp/vite-theirs/ssr/c.mjs', 'import y from "/home/team/app/index.js";');
+    const r = fake.report('/src/MOF/');
+    expect(r.found.sort()).toEqual([`${fake.root}/tmp/vite-old/ssr`, `${fake.root}/tmp/vite-ours/ssr`]);
+    for (const d of ['vite-ours', 'vite-old', 'vite-theirs']) fake.remove(`tmp/${d}`);
+  });
+
+  it('claude-0 is SKIPPED with its reason in every OS-temp pattern — counted in TOTAL, garbage inside it never read', () => {
+    fake.plantDir('tmp/claude-0/session/web4mda-hidden/ssr');
+    fake.plant('tmp/claude-0/session/web4mda-hidden/ssr/z.mjs', '/EAMD.ucp/Components/');
+    const temp = fake.reports().filter((r) => r.pattern.startsWith(`${fake.root}/tmp/`));
+    expect(temp).toHaveLength(GarbageSweep.TEMP_NAMES.length + 1);
+    for (const r of temp) {
+      expect(r.skipped.map((s) => s.path), r.pattern).toEqual([`${fake.root}/tmp/claude-0`]);
+      expect(r.skipped[0]?.reason, r.pattern).toContain('harness-owned');
+      expect(r.found, r.pattern).toEqual([]);
+      expect(r.checked + r.skipped.length, r.pattern).toBe(r.total);
+    }
+    fake.remove('tmp/claude-0');
+  });
+
+  it('in-repo scratch: anything beyond the live caches is counted, a DEAD run-<pid> too; the live run-<pid> is not', () => {
+    fake.plantDir('scratch/stray');
+    fake.plantDir('scratch/tmp/web4mda-pipeline-leftover');
+    fake.plantDir('scratch/tmp/run-999999999');
+    fake.plantDir(`scratch/tmp/run-${process.pid}`);
+    expect(fake.report('beyond the live caches').found.sort()).toEqual(
+      [`${fake.root}/scratch/stray`, `${fake.root}/scratch/tmp/run-999999999`, `${fake.root}/scratch/tmp/web4mda-pipeline-leftover`].sort(),
+    );
+    for (const d of ['scratch/stray', 'scratch/tmp/web4mda-pipeline-leftover', 'scratch/tmp/run-999999999', `scratch/tmp/run-${process.pid}`]) fake.remove(d);
+    expect(fake.report('beyond the live caches').found).toEqual([]);
+  });
+});

@@ -1,0 +1,212 @@
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { Scratch } from '../Scratch.js';
+
+/**
+ * GarbageSweep — oopTester's gate for plan 2026-10-06 H5b: a RERUNNABLE sweep that COUNTS every garbage pattern of the
+ * cleanup plan; GREEN = every count is 0. Read-only everywhere (the only write is the `--seed` folder it removes again).
+ *
+ * Patterns (a declared literal, one report each — CHECKED / SKIPPED / TOTAL / FOUND):
+ *   - OS temp root, by NAME: web4mda-*, w4mda-*, oe-*, oosh-g1-*, oosh-regen-*, oosh-truth-*, oopTester-*;
+ *   - OS temp root, by CONTENT: `<entry>/ssr` Vite caches whose files reference this repo (`/EAMD.ucp/Components/` or the
+ *     old `/src/MOF/` layout) — other teams' ssr caches are not ours and are not counted;
+ *   - home root, by NAME: oopExpert-*, oopTester-*;
+ *   - the in-repo scratch root (Scratch.home) beyond its LIVE caches: logs, npm, tmp; inside tmp node-compile-cache,
+ *     tsx-0 and `run-<pid>` only while that pid is alive (Scratch.run removes its own folder at teardown).
+ * SKIPPED, never silently excluded: `claude-0` in the OS temp root is HARNESS-OWNED — Tron 2026-10-06: no agent work in
+ * /tmp, its reads are denied — so garbage INSIDE it cannot be counted; it is reported as SKIPPED with that reason in
+ * every OS-temp pattern. An entry that cannot be read is SKIPPED with its error code.
+ *
+ * SEED (`--seed`, failability): creates `<OS temp root>/web4mda-x`, sweeps (the web4mda-* count must rise by exactly 1,
+ * naming it), removes it, sweeps again (back to the count before). Exit 0 = caught and removed.
+ * Run (TMPDIR inside the repo, so tsx itself writes nothing to /tmp):
+ *   `TMPDIR=<repo>/.tmp node_modules/.bin/tsx <this file> [--seed]` — exit 0 GREEN (every FOUND 0), 1 RED.
+ */
+export class GarbageSweep {
+  private tempRoot = '';
+  private homeRoot = '';
+  private scratchRoot = '';
+
+  /** OS-temp-root entries never read, each with the reason it is reported under. */
+  static readonly SKIP: Readonly<Record<string, string>> = {
+    'claude-0': 'harness-owned (Tron 2026-10-06: no agent work in /tmp, reads denied) — garbage inside it cannot be counted',
+  };
+  static readonly TEMP_NAMES = ['web4mda-', 'w4mda-', 'oe-', 'oosh-g1-', 'oosh-regen-', 'oosh-truth-', 'oopTester-'];
+  static readonly HOME_NAMES = ['oopExpert-', 'oopTester-'];
+  static readonly SSR_MARKERS = ['/EAMD.ucp/Components/', '/src/MOF/'];
+  static readonly LIVE_SCRATCH = ['logs', 'npm', 'tmp'];
+  static readonly LIVE_SCRATCH_TMP = ['node-compile-cache', 'tsx-0'];
+
+  constructor() {}
+
+  init(tempRoot = '/tmp', homeRoot = '/root', scratchRoot = new Scratch().home): this {
+    this.tempRoot = tempRoot.replace(/\/$/, '');
+    this.homeRoot = homeRoot.replace(/\/$/, '');
+    this.scratchRoot = scratchRoot.replace(/\/$/, '');
+    return this;
+  }
+
+  /** One report per pattern, in the declared order. */
+  sweep(): SweepReport[] {
+    const temp = this.entries(this.tempRoot);
+    return [
+      ...GarbageSweep.TEMP_NAMES.map((p) => this.byName(`${this.tempRoot}/${p}*`, this.tempRoot, temp, p)),
+      this.ssr(temp),
+      ...GarbageSweep.HOME_NAMES.map((p) => this.byName(`${this.homeRoot}/${p}*`, this.homeRoot, this.entries(this.homeRoot), p)),
+      this.scratch(),
+    ];
+  }
+
+  found(reports: SweepReport[]): number {
+    return reports.reduce((n, r) => n + r.found.length, 0);
+  }
+
+  private entries(root: string): string[] {
+    return existsSync(root) ? readdirSync(root).sort() : [];
+  }
+
+  private skipReason(root: string, name: string): string {
+    return root === this.tempRoot ? (GarbageSweep.SKIP[name] ?? '') : '';
+  }
+
+  private byName(pattern: string, root: string, names: string[], prefix: string): SweepReport {
+    const r = new SweepReport().init(pattern, names.length);
+    for (const n of names) {
+      const why = this.skipReason(root, n);
+      if (why !== '') r.skip(`${root}/${n}`, why);
+      else if (n.startsWith(prefix)) r.find(`${root}/${n}`);
+    }
+    return r;
+  }
+
+  private ssr(names: string[]): SweepReport {
+    const r = new SweepReport().init(`${this.tempRoot}/*/ssr referencing ${GarbageSweep.SSR_MARKERS.join(' | ')}`, names.length);
+    for (const n of names) {
+      const why = this.skipReason(this.tempRoot, n);
+      if (why !== '') {
+        r.skip(`${this.tempRoot}/${n}`, why);
+        continue;
+      }
+      const dir = `${this.tempRoot}/${n}/ssr`;
+      try {
+        if (!lstatSync(dir).isDirectory()) continue;
+      } catch {
+        continue; // no ssr child: checked, nothing to read
+      }
+      try {
+        if (this.references(dir)) r.find(dir);
+      } catch (error) {
+        r.skip(dir, `unreadable (${(error as { code?: string }).code ?? 'error'})`);
+      }
+    }
+    return r;
+  }
+
+  private references(dir: string): boolean {
+    for (const f of readdirSync(dir, { recursive: true, withFileTypes: true })) {
+      if (!f.isFile()) continue;
+      const text = readFileSync(`${f.parentPath}/${f.name}`, 'utf8');
+      if (GarbageSweep.SSR_MARKERS.some((m) => text.includes(m))) return true;
+    }
+    return false;
+  }
+
+  private scratch(): SweepReport {
+    const top = this.entries(this.scratchRoot);
+    const tmp = this.entries(`${this.scratchRoot}/tmp`);
+    const r = new SweepReport().init(`${this.scratchRoot}/* beyond the live caches`, top.length + tmp.length);
+    for (const n of top) if (!GarbageSweep.LIVE_SCRATCH.includes(n)) r.find(`${this.scratchRoot}/${n}`);
+    for (const n of tmp) if (!GarbageSweep.LIVE_SCRATCH_TMP.includes(n) && !this.liveRun(n)) r.find(`${this.scratchRoot}/tmp/${n}`);
+    return r;
+  }
+
+  /** `run-<pid>` of a LIVE process (Scratch.run's own folder) — the same liveness rule Scratch.sweep applies. */
+  private liveRun(name: string): boolean {
+    if (!/^run-\d+$/.test(name)) return false;
+    try {
+      process.kill(Number(name.slice(4)), 0);
+      return true;
+    } catch (error) {
+      return (error as { code?: string }).code === 'EPERM';
+    }
+  }
+
+  /** Entry point: runs only when this file is executed, never on import. */
+  static start(argv: readonly string[] = process.argv): void {
+    const main = argv[1];
+    if (main === undefined || pathToFileURL(main).href !== import.meta.url) return;
+    const sweep = new GarbageSweep().init();
+    if (argv.includes('--seed')) {
+      process.exitCode = sweep.seed() ? 0 : 1;
+      return;
+    }
+    const reports = sweep.sweep();
+    for (const r of reports) r.print();
+    const found = sweep.found(reports);
+    console.log(`GarbageSweep: ${found === 0 ? 'GREEN' : 'RED'} | patterns=${reports.length} found=${found}`);
+    process.exitCode = found === 0 ? 0 : 1;
+  }
+
+  /** Failability on the REAL root: plant web4mda-x, it must be counted by name; remove it, the count returns. */
+  seed(): boolean {
+    const seed = `${this.tempRoot}/web4mda-x`;
+    if (existsSync(seed)) throw new Error(`GarbageSweep --seed: ${seed} already exists — refusing to plant over it`);
+    const count = (): SweepReport | undefined => this.sweep().find((r) => r.pattern === `${this.tempRoot}/web4mda-*`);
+    const before = count()?.found.length ?? -1;
+    mkdirSync(seed);
+    let planted: SweepReport | undefined;
+    try {
+      planted = count();
+    } finally {
+      rmSync(seed, { recursive: true, force: true });
+    }
+    const after = count()?.found.length ?? -1;
+    const caught = (planted?.found.length ?? -1) === before + 1 && (planted?.found.includes(seed) ?? false);
+    const removed = after === before && !existsSync(seed);
+    console.log(`GarbageSweep SEED: ${caught && removed ? 'CAUGHT + REMOVED' : 'FAILED'} | web4mda-* before=${before} planted=${planted?.found.length ?? -1} after=${after}`);
+    return caught && removed;
+  }
+}
+
+/** One pattern's count: TOTAL entries looked at = CHECKED + SKIPPED; FOUND are the garbage paths among the checked. */
+export class SweepReport {
+  readonly found: string[] = [];
+  readonly skipped: Array<{ path: string; reason: string }> = [];
+  pattern = '';
+  total = 0;
+
+  constructor() {}
+
+  init(pattern: string, total: number): this {
+    this.pattern = pattern;
+    this.total = total;
+    return this;
+  }
+
+  get checked(): number {
+    return this.total - this.skipped.length;
+  }
+
+  find(path: string): void {
+    this.found.push(path);
+  }
+
+  skip(path: string, reason: string): void {
+    this.skipped.push({ path, reason });
+  }
+
+  /** The newest mtime among the found paths (ISO, '' when none): old = leftovers, recent = garbage REGROWING. */
+  get newest(): string {
+    const times = this.found.map((f) => lstatSync(f).mtimeMs);
+    return times.length === 0 ? '' : new Date(Math.max(...times)).toISOString();
+  }
+
+  print(): void {
+    const newest = this.found.length === 0 ? '' : ` NEWEST ${this.newest}`;
+    console.log(`PATTERN ${this.pattern}: CHECKED ${this.checked} SKIPPED ${this.skipped.length} TOTAL ${this.total} FOUND ${this.found.length}${newest}`);
+    for (const s of this.skipped) console.log(`  SKIPPED ${s.path} — ${s.reason}`);
+    for (const f of this.found.slice(0, 20)) console.log(`  FOUND ${f}`);
+  }
+}
+
+GarbageSweep.start();
