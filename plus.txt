@@ -1,0 +1,370 @@
+              defaultValue: ""
+              defaultValue: ""
+              defaultValue: '',
+              defaultValue: '',
+              name: "dependency",
+              name: "dependency",
+              name: 'dependency',
+              name: 'dependency',
+              type: "NpmDependency",
+              type: "NpmDependency",
+              type: 'NpmDependency',
+              type: 'NpmDependency',
+              uuid: "53b3c3d9-c3e9-4037-b01c-0cfaca3b83b0",
+              uuid: "53b3c3d9-c3e9-4037-b01c-0cfaca3b83b0",
+              uuid: '53b3c3d9-c3e9-4037-b01c-0cfaca3b83b0',
+              uuid: '53b3c3d9-c3e9-4037-b01c-0cfaca3b83b0',
+            "  pkg.depend(dependency);",
+            "  pkg.depend(dependency);",
+            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            "if (this.pkg === undefined) throw new Error('M1Layout: not laid out \u2014 call layOut(catalog) first');",
+            "return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);"
+            "return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);"
+            "return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);",
+            "return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);",
+            "return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));"
+            "return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));"
+            "return this.dependencyUnits;"
+            "return this.dependencyUnits;"
+            "return this.pkg;"
+            "return this.pkg;"
+            "return this;"
+            "return this;"
+            "this.dependencyUnits.push(dependency);",
+            "this.dependencyUnits.push(dependency);",
+            '  pkg.depend(dependency);',
+            '  pkg.depend(dependency);',
+            'return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));',
+            'return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));',
+            'return this.dependencyUnits;',
+            'return this.dependencyUnits;',
+            'return this.pkg;',
+            'return this.pkg;',
+            'return this;',
+            'return this;',
+            'this.dependencyUnits.push(dependency);',
+            'this.dependencyUnits.push(dependency);',
+            new ParameterModel().init({
+            new ParameterModel().init({
+            new ParameterModel().init({
+            new ParameterModel().init({
+            })
+            })
+            }),
+            }),
+          ],
+          ],
+          ],
+          ],
+          ],
+          ],
+          ],
+          ],
+          body: [
+          body: [
+          body: [
+          body: [
+          declaredBy: "Namespace"
+          declaredBy: "Namespace"
+          declaredBy: 'Namespace',
+          declaredBy: 'Namespace',
+          initializer: "[]"
+          initializer: "[]"
+          initializer: '[]',
+          initializer: '[]',
+          isGetter: true
+          isGetter: true
+          isGetter: true
+          isGetter: true
+          isGetter: true
+          isGetter: true
+          isGetter: true,
+          isGetter: true,
+          name: "Namespace",
+          name: "Namespace",
+          name: "components",
+          name: "components",
+          name: "depend",
+          name: "depend",
+          name: "dependencies",
+          name: "dependencies",
+          name: "dependencyUnits",
+          name: "dependencyUnits",
+          name: "owningPackage",
+          name: "owningPackage",
+          name: 'Namespace',
+          name: 'Namespace',
+          name: 'components',
+          name: 'components',
+          name: 'depend',
+          name: 'depend',
+          name: 'dependencies',
+          name: 'dependencies',
+          name: 'dependencyUnits',
+          name: 'dependencyUnits',
+          name: 'owningPackage',
+          name: 'owningPackage',
+          parameters: [
+          parameters: [
+          parameters: [
+          parameters: [
+          returnType: "UcpComponent",
+          returnType: "UcpComponent",
+          returnType: "this",
+          returnType: "this",
+          returnType: 'UcpComponent',
+          returnType: 'UcpComponent',
+          returnType: 'this',
+          returnType: 'this',
+          type: "NpmDependency[]",
+          type: "NpmDependency[]",
+          type: 'NpmDependency[]',
+          type: 'NpmDependency[]',
+          uuid: "3033abbd-410e-4e38-8c93-4a592d09a4a7",
+          uuid: "3033abbd-410e-4e38-8c93-4a592d09a4a7",
+          uuid: "3699ed32-f943-40ce-9807-31cdc12d6f77",
+          uuid: "3699ed32-f943-40ce-9807-31cdc12d6f77",
+          uuid: "46a3a2e1-8ad2-4268-8751-2d90e56edc6c",
+          uuid: "46a3a2e1-8ad2-4268-8751-2d90e56edc6c",
+          uuid: "6a898b29-324f-42c4-9dbd-f64294012db4",
+          uuid: "6a898b29-324f-42c4-9dbd-f64294012db4",
+          uuid: "73dd011c-0cab-4c62-80c0-f8b3f21e55f2",
+          uuid: "73dd011c-0cab-4c62-80c0-f8b3f21e55f2",
+          uuid: "ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a",
+          uuid: "ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a",
+          uuid: '3033abbd-410e-4e38-8c93-4a592d09a4a7',
+          uuid: '3033abbd-410e-4e38-8c93-4a592d09a4a7',
+          uuid: '3699ed32-f943-40ce-9807-31cdc12d6f77',
+          uuid: '3699ed32-f943-40ce-9807-31cdc12d6f77',
+          uuid: '46a3a2e1-8ad2-4268-8751-2d90e56edc6c',
+          uuid: '46a3a2e1-8ad2-4268-8751-2d90e56edc6c',
+          uuid: '6a898b29-324f-42c4-9dbd-f64294012db4',
+          uuid: '6a898b29-324f-42c4-9dbd-f64294012db4',
+          uuid: '73dd011c-0cab-4c62-80c0-f8b3f21e55f2',
+          uuid: '73dd011c-0cab-4c62-80c0-f8b3f21e55f2',
+          uuid: 'ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a',
+          uuid: 'ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a',
+          visibility: "private",
+          visibility: "private",
+          visibility: "private",
+          visibility: "private",
+          visibility: "public"
+          visibility: "public"
+          visibility: 'private',
+          visibility: 'private',
+          visibility: 'private',
+          visibility: 'private',
+        new AttributeModel().init({
+        new AttributeModel().init({
+        new AttributeModel().init({
+        new AttributeModel().init({
+        new ImportModel().init({
+        new ImportModel().init({
+        new ImportModel().init({
+        new ImportModel().init({
+        new MethodModel().init({
+        new MethodModel().init({
+        new MethodModel().init({
+        new MethodModel().init({
+        })
+        })
+        }),
+        }),
+        }),
+        }),
+        }),
+        }),
+        }),
+        }),
+        }),
+        }),
+      ],
+      ],
+      ],
+      ],
+      attributes: [
+      attributes: [
+      attributes: [
+      attributes: [
+      pkg.depend(dependency);
+      pkg.depend(dependency);
+      pkg.depend(dependency);
+      pkg.depend(dependency);
+    +components UcpComponent[]
+    +depend(dependency) this
+    -NpmDependency~~ dependencyUnits
+    -owningPackage UcpComponent
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    if (this.pkg === undefined) throw new Error('M1Layout: not laid out — call layOut(catalog) first');
+    return [File];
+    return [Folder];
+    return [Folder];
+    return [Folder];
+    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+    return namespace === '' ? this.owningPackage : Namespace.declare(namespace, this.owningPackage);
+    return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));
+    return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));
+    return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));
+    return this.children.filter((c) => c instanceof UcpComponent).filter((c) => !(c instanceof Namespace));
+    return this.dependencyUnits;
+    return this.dependencyUnits;
+    return this.dependencyUnits;
+    return this.dependencyUnits;
+    return this.pkg;
+    return this.pkg;
+    return this.pkg;
+    return this.pkg;
+    return this;
+    return this;
+    return this;
+    return this;
+    return { UcpComponent: [FileModel] };
+    return { UcpComponent: [FileModel] };
+    return { UcpComponent: [FileModel] };
+    return { UcpComponent: [FileModel] };
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    super();
+    this.dependencyUnits.push(dependency);
+    this.dependencyUnits.push(dependency);
+    this.dependencyUnits.push(dependency);
+    this.dependencyUnits.push(dependency);
+  +components: UcpComponent[]
+  +depend(dependency: NpmDependency): this
+  -dependencyUnits: NpmDependency[] = []
+  -owningPackage: UcpComponent
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  constructor() {
+  depend(dependency) {
+  depend(dependency) {
+  depend(dependency: NpmDependency): this {
+  depend(dependency: NpmDependency): this {
+  dependencyUnits = [];
+  dependencyUnits = [];
+  get components() {
+  get components() {
+  get components(): UcpComponent[] {
+  get components(): UcpComponent[] {
+  get dependencies() {
+  get dependencies() {
+  get dependencies(): NpmDependency[] {
+  get dependencies(): NpmDependency[] {
+  get owningPackage() {
+  get owningPackage() {
+  private dependencyUnits: NpmDependency[] = [];
+  private dependencyUnits: NpmDependency[] = [];
+  private get owningPackage(): UcpComponent {
+  private get owningPackage(): UcpComponent {
+  static get implements() {
+  static get implements() {
+  static get implements() {
+  static get typeArguments() {
+  static get typeArguments() {
+  static get typeArguments() {
+  static override get implements(): Array<typeof Interface> {
+  static override get typeArguments(): Record<string, Array<abstract new () => object>> {
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+  }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="226px" preserveAspectRatio="none" style="width:270px;height:226px;background:#FFFFFF;" version="1.1" viewBox="0 0 270 226" width="270px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class Package--><g class="entity" data-qualified-name="Package" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="96.8906" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="248.5029" x="7" y="115"/><ellipse cx="97.5488" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M100.5176,136.6406 Q99.9395,136.9375 99.2988,137.0781 Q98.6582,137.2344 97.9551,137.2344 Q95.4551,137.2344 94.127,135.5938 Q92.8145,133.9375 92.8145,130.8125 Q92.8145,127.6875 94.127,126.0313 Q95.4551,124.375 97.9551,124.375 Q98.6582,124.375 99.2988,124.5313 Q99.9551,124.6875 100.5176,124.9844 L100.5176,127.7031 Q99.8926,127.125 99.2988,126.8594 Q98.7051,126.5781 98.0801,126.5781 Q96.7363,126.5781 96.0488,127.6563 Q95.3613,128.7188 95.3613,130.8125 Q95.3613,132.9063 96.0488,133.9844 Q96.7363,135.0469 98.0801,135.0469 Q98.7051,135.0469 99.2988,134.7813 Q99.8926,134.5 100.5176,133.9219 L100.5176,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="58.9053" x="118.0488" y="135.8467">Package</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="254.5029" y1="147" y2="147"/><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="160.6484" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="214.6963" x="27" y="163.9951">components: UcpComponent[]</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="254.5029" y1="171.2969" y2="171.2969"/><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="184.9453" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="188.292">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="201.2422" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="222.5029" x="27" y="204.5889">add(child: UcpComponent): this</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="61.2" y="7"/><ellipse cx="76.2" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M79.1688,28.6406 Q78.5906,28.9375 77.95,29.0781 Q77.3094,29.2344 76.6063,29.2344 Q74.1063,29.2344 72.7781,27.5938 Q71.4656,25.9375 71.4656,22.8125 Q71.4656,19.6875 72.7781,18.0313 Q74.1063,16.375 76.6063,16.375 Q77.3094,16.375 77.95,16.5313 Q78.6063,16.6875 79.1688,16.9844 L79.1688,19.7031 Q78.5438,19.125 77.95,18.8594 Q77.3563,18.5781 76.7313,18.5781 Q75.3875,18.5781 74.7,19.6563 Q74.0125,20.7188 74.0125,22.8125 Q74.0125,24.9063 74.7,25.9844 Q75.3875,27.0469 76.7313,27.0469 Q77.3563,27.0469 77.95,26.7813 Q78.5438,26.5 79.1688,25.9219 L79.1688,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="90.2" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="62.2" x2="200.3104" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="62.2" x2="200.3104" y1="47" y2="47"/></g><!--reverse link UcpComponent to Package--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M131.25,73.32 C131.25,89.81 131.25,94.49 131.25,114.74" fill="none" id="UcpComponent-backto-Package" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="131.25,55.32,125.25,73.32,137.25,73.32,131.25,55.32" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src KrS8I4pEJanFLNZKC4N1rr0XEIUnk5Z1m28jsSGusKJNqj34KjV4sDHGDz78mb0toT8qCT4qBIdDs3292w8KfZ-reYGrBwLO8JIvm3a_jo0_BpMlHA6QIq51Epa_hxYag3Iv9Bz8GnCaa9YIef6SaPcJOeMYMjDAeIGZinYY1IfMZAeaEfQh5W00?></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="373px" preserveAspectRatio="none" style="width:552px;height:373px;background:#FFFFFF;" version="1.1" viewBox="0 0 552 373" width="552px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class NpmPackage--><g class="entity" data-qualified-name="NpmPackage" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="243.5625" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="530.2393" x="7" y="115"/><ellipse cx="221.9185" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M224.8872,136.6406 Q224.3091,136.9375 223.6685,137.0781 Q223.0278,137.2344 222.3247,137.2344 Q219.8247,137.2344 218.4966,135.5938 Q217.1841,133.9375 217.1841,130.8125 Q217.1841,127.6875 218.4966,126.0313 Q219.8247,124.375 222.3247,124.375 Q223.0278,124.375 223.6685,124.5313 Q224.3247,124.6875 224.8872,124.9844 L224.8872,127.7031 Q224.2622,127.125 223.6685,126.8594 Q223.0747,126.5781 222.4497,126.5781 Q221.106,126.5781 220.4185,127.6563 Q219.731,128.7188 219.731,130.8125 Q219.731,132.9063 220.4185,133.9844 Q221.106,135.0469 222.4497,135.0469 Q223.0747,135.0469 223.6685,134.7813 Q224.2622,134.5 224.8872,133.9219 L224.8872,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="91.9023" x="242.4185" y="135.8467">NpmPackage</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="536.2393" y1="147" y2="147"/><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="157.6484"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="294.7861" x="27" y="163.9951">dependencyUnits: NpmDependency[] = []</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="176.9453" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="238.9502" x="27" y="180.292">dependencies: NpmDependency[]</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="193.2422" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="93.6865" x="27" y="196.5889">seed: string[]</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="536.2393" y1="203.8906" y2="203.8906"/><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="217.5391" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="220.8857">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="233.8359" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="314.9111" x="27" y="237.1826">depend(dependency: NpmDependency): this</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="250.1328" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="383.168" x="27" y="253.4795">missingSeed(json: Record&lt;string, unknown&gt;): string[]</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="266.4297" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="307.3232" x="27" y="269.7764">toPackageJson(): Record&lt;string, unknown&gt;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="282.7266" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="106.7773" x="27" y="286.0732">render(): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="299.0234" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="252.8682" x="27" y="302.3701">write(root: string): Promise&lt;string&gt;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="315.3203" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="125.4873" x="27" y="318.667">of(): NpmPackage</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="331.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="504.2393" x="27" y="334.9639">dependency(uuid: string, name: string, range: string): NpmDependency</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="347.9141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="361.6279" x="27" y="351.2607">start(argv: readonly string[], entry: string): boolean</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="202.06" y="7"/><ellipse cx="217.06" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M220.0288,28.6406 Q219.4506,28.9375 218.81,29.0781 Q218.1694,29.2344 217.4663,29.2344 Q214.9663,29.2344 213.6381,27.5938 Q212.3256,25.9375 212.3256,22.8125 Q212.3256,19.6875 213.6381,18.0313 Q214.9663,16.375 217.4663,16.375 Q218.1694,16.375 218.81,16.5313 Q219.4663,16.6875 220.0288,16.9844 L220.0288,19.7031 Q219.4038,19.125 218.81,18.8594 Q218.2163,18.5781 217.5913,18.5781 Q216.2475,18.5781 215.56,19.6563 Q214.8725,20.7188 214.8725,22.8125 Q214.8725,24.9063 215.56,25.9844 Q216.2475,27.0469 217.5913,27.0469 Q218.2163,27.0469 218.81,26.7813 Q219.4038,26.5 220.0288,25.9219 L220.0288,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="231.06" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="203.06" x2="341.1704" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="203.06" x2="341.1704" y1="47" y2="47"/></g><!--reverse link UcpComponent to NpmPackage--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M272.12,73.37 C272.12,88.74 272.12,92.16 272.12,114.88" fill="none" id="UcpComponent-backto-NpmPackage" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="272.12,55.37,266.12,73.37,278.12,73.37,272.12,55.37" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src TL7DJi904Bxp57Dp6-cX28YDUj6JYOPeE14Eo-wqhj2PPdSH2I7n8Nn2dyIjO4irdZOpty_CDti23sKnbceXSuJFzm-uJq0jfNE0-YnBHaaIorx_FEvZTX7FUvcAp_i3ELHIwz5mqDbJZopmpIDf1nDLtd1HCY5vs7O0OerbG93KPaB6kxHItTQzwGokO3eBn5F5vBnTASzMH5MZLXhyAsi8efdmYnMbu9-DgwWEKQSG_0tbUt5Xd0l5Km34YsDAuH4LMtsv9tLXHGlYDLr7RPtdG-Qx81BHlxAAQwj5hAWTgjxQ6e_2ClkVRe37biC-U33vrcwTbzwe7N1M6JItRe5DTh5QcJfY5qWMs5HMKev7yrfdQXc6rteXRVwQWaMfcPQREdyNmhVQpP7Hd7c9aZgxBm00?></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentStyleType="text/css" data-diagram-type="CLASS" height="699px" preserveAspectRatio="none" style="width:630px;height:699px;background:#FFFFFF;" version="1.1" viewBox="0 0 630 699" width="630px" zoomAndPan="magnify"><?plantuml 1.2026.6?><defs/><g><!--class M1Layout--><g class="entity" data-qualified-name="M1Layout" data-source-line="2" id="ent0001"><rect fill="#F1F1F1" height="569.5" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="608.2168" x="7" y="115"/><ellipse cx="272.5693" cy="131" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M275.5381,136.6406 Q274.96,136.9375 274.3193,137.0781 Q273.6787,137.2344 272.9756,137.2344 Q270.4756,137.2344 269.1475,135.5938 Q267.835,133.9375 267.835,130.8125 Q267.835,127.6875 269.1475,126.0313 Q270.4756,124.375 272.9756,124.375 Q273.6787,124.375 274.3193,124.5313 Q274.9756,124.6875 275.5381,124.9844 L275.5381,127.7031 Q274.9131,127.125 274.3193,126.8594 Q273.7256,126.5781 273.1006,126.5781 Q271.7568,126.5781 271.0693,127.6563 Q270.3818,128.7188 270.3818,130.8125 Q270.3818,132.9063 271.0693,133.9844 Q271.7568,135.0469 273.1006,135.0469 Q273.7256,135.0469 274.3193,134.7813 Q274.9131,134.5 275.5381,133.9219 L275.5381,136.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="68.5781" x="293.0693" y="135.8467">M1Layout</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="614.2168" y1="147" y2="147"/><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="157.6484"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="307.583" x="27" y="163.9951">root: DefaultFolder | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="173.9453"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="318.2813" x="27" y="180.292">pkg: UcpComponent | undefined = undefined</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="190.2422"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="276.2129" x="27" y="196.5889">latest: Version | undefined = undefined</text><g data-visibility-modifier="PUBLIC_FIELD"><ellipse cx="18" cy="209.5391" fill="none" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="150.0078" x="27" y="212.8857">packageName: string</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="222.8359"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="113.0117" x="27" y="229.1826">version: Version</text><g data-visibility-modifier="PRIVATE_FIELD"><rect fill="none" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="239.1328"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="226.7207" x="27" y="245.4795">owningPackage: UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="8" x2="614.2168" y1="252.7813" y2="252.7813"/><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="263.4297"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="477.0254" x="27" y="269.7764">components: Map&lt;string, new () =&gt; UcpComponent&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="279.7266"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="335.501" x="27" y="286.0732">models: Map&lt;string, ClassModel&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="296.0234"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="296.4883" x="27" y="302.3701">owners: Map&lt;string, string&gt; = new Map()</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="312.3203"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="288.3535" x="27" y="318.667">layers: Map&lt;string, string&gt; = new Map()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="331.6172" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="90.9795" x="27" y="334.9639">constructor()</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="347.9141" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="329.4854" x="27" y="351.2607">layOut(catalog: M1Catalog, rootDirectory): this</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="364.2109" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" text-decoration="underline" textLength="294.9023" x="27" y="367.5576">load(catalog: M1Catalog): Promise&lt;void&gt;</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="380.5078" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="207.0811" x="27" y="383.8545">layerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="396.8047" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="215.2158" x="27" y="400.1514">ownerOf(c: ClassModel): string</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="413.1016" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="416.9717" x="27" y="416.4482">classFolder(name: string, directory: string): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="429.3984" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="512.6338" x="27" y="432.7451">packageUnitFolder(model: ClassModel, directory: string): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="445.6953" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="360.2949" x="27" y="449.042">packageFolder(segments: string[]): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="458.9922"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="482.8633" x="27" y="465.3389">descend(folder: UcpComponent, segments: string[]): UcpComponent</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="478.2891" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="187.0586" x="27" y="481.6357">folders(): UcpComponent[]</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="491.5859"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="460.6328" x="27" y="497.9326">collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]</text><g data-visibility-modifier="PUBLIC_METHOD"><ellipse cx="18" cy="510.8828" fill="#84BE84" rx="3" ry="3" style="stroke:#038048;stroke-width:1;"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="475.1729" x="27" y="514.2295">specifier(from: string, to: string, directory: string, file: string): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="524.1797"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="288.0391" x="27" y="530.5264">versionOf(owner: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="540.4766"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="217.9775" x="27" y="546.8232">component(name: string): void</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="556.7734"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="582.2168" x="27" y="563.1201">unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="573.0703"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="423.7529" x="27" y="579.417">plain(parent: UcpComponent, name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="589.3672"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="257.585" x="27" y="595.7139">isComponent(name: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="605.6641"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="279.4053" x="27" y="612.0107">parentOf(name: string): UcpComponent</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="621.9609"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="235.457" x="27" y="628.3076">boundModel(name: string): string</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="638.2578"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="350.4033" x="27" y="644.6045">descends(name: string, ancestor: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="654.5547"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="311.0146" x="27" y="660.9014">realises(name: string, iface: string): boolean</text><g data-visibility-modifier="PRIVATE_METHOD"><rect fill="#F24D5C" height="6" style="stroke:#C82930;stroke-width:1;" width="6" x="15" y="670.8516"/></g><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="172.7441" x="27" y="677.1982">bare(type: string): string</text></g><!--class UcpComponent--><g class="entity" data-qualified-name="UcpComponent" data-source-line="3" id="ent0002"><rect fill="#F1F1F1" height="48" rx="2.5" ry="2.5" style="stroke:#181818;stroke-width:0.5;" width="140.1104" x="241.05" y="7"/><ellipse cx="256.05" cy="23" fill="#ADD1B2" rx="11" ry="11" style="stroke:#181818;stroke-width:1;"/><path d="M259.0188,28.6406 Q258.4406,28.9375 257.8,29.0781 Q257.1594,29.2344 256.4563,29.2344 Q253.9563,29.2344 252.6281,27.5938 Q251.3156,25.9375 251.3156,22.8125 Q251.3156,19.6875 252.6281,18.0313 Q253.9563,16.375 256.4563,16.375 Q257.1594,16.375 257.8,16.5313 Q258.4563,16.6875 259.0188,16.9844 L259.0188,19.7031 Q258.3938,19.125 257.8,18.8594 Q257.2063,18.5781 256.5813,18.5781 Q255.2375,18.5781 254.55,19.6563 Q253.8625,20.7188 253.8625,22.8125 Q253.8625,24.9063 254.55,25.9844 Q255.2375,27.0469 256.5813,27.0469 Q257.2063,27.0469 257.8,26.7813 Q258.3938,26.5 259.0188,25.9219 L259.0188,28.6406 Z " fill="#000000"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacing" textLength="108.1104" x="270.05" y="27.8467">UcpComponent</text><line style="stroke:#181818;stroke-width:0.5;" x1="242.05" x2="380.1604" y1="39" y2="39"/><line style="stroke:#181818;stroke-width:0.5;" x1="242.05" x2="380.1604" y1="47" y2="47"/></g><!--reverse link UcpComponent to M1Layout--><g class="link" data-entity-1="ent0002" data-entity-2="ent0001" data-link-type="extension" data-source-line="3" id="lnk3"><path d="M311.11,73.5 C311.11,88.12 311.11,90.67 311.11,114.51" fill="none" id="UcpComponent-backto-M1Layout" style="stroke:#181818;stroke-width:1;"/><polygon fill="none" points="311.11,55.5,305.11,73.5,317.11,73.5,311.11,55.5" style="stroke:#181818;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10;"/></g><?plantuml-src bLJBRjim4BpdAtWh3Lk03RXs8II-ECYfRd99Bq4E5BboYD2aG599ZJH0Fw9Vs2_fKfHbINuqFOdYpWvtPvRyH5QJhsnhIa_-_FgDFuGhvXoPVfwE9r_6yqI8gKYc-LmasIoR9NpEizbqCkRpR7OHeGq1_F2WXIFtl5YQJM4qQ4_UBWX9tfndNl9tmdVxBYKhLbmwRwLUZuY6Lq87v6hHILwGgog2I3e8FDOOdv9ho5cf_8rH0YpvIKej89SQ1CARTO0Np-kqMyqPi68U7B9_1-kaqUUW6oD0zJfO1YrM8N1GjNdLoDc5n-y1LB7j1w53RZH6IkwDZHi5uyzi3T_O1j8wAMmZvMtfAMUUAODwh2RBk1oH8EUrj10ujeEK-2VfGafZbp9C7Cb4w9qr6-dWyiL8iQYF0NkRKvwsf1Yq2wbaE8kevYdQIdMhZH4HkoftMuEkiQt-xxMiHuDMFhLF-o-YciJ1UXC7DYOyF1wc908SnzcdUPNJZQE37w0OnbH7Uw67ny3FZL9ODytxr4ofFluOmT0Lm6KkiPySdTiBwyqPaKSabmfQIZLM9I_nbZJNfRM75bTMdrOuQPw1Ziq83ECK0ENUnEQaRkD7Ygr6yCofXM9Iqu9P_E_JzUhefqgtF5LoPem2LWaGgR7_Vx2XF1YuYsDs6CuClZRLlFQ9zlhN0-TwzuHfZe-OiSVhiy0KNjf-aimPFz5HXXrHlosE5F7-5m00?></g></svg>
+DefaultFile.start();
+DefaultFolder.start();
+DefaultFolder.start();
+DefaultFolder.start();
+export class DefaultFile extends UcpComponent {
+export class DefaultFolder extends UcpComponent {
+export class DefaultFolder extends UcpComponent {
+export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
+export class File extends Tree {
+export class OoshUnitModel extends ItemModel {
+export class OoshUnitModel extends ItemModel {
+export class PackageModel extends ItemModel {
+export class PackageModel extends ItemModel {
+export class PackageModel extends ItemModel {
+export class PackageModel extends ItemModel {
+export class RadicalOopGateModel extends ItemModel {
+export class RadicalOopGateModel extends ItemModel {
+import { AttributeModel } from "../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js";
+import { AttributeModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js";
+import { ClassModel } from "../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js";
+import { ClassModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js";
+import { ImportModel } from "../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js";
+import { ImportModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js";
+import { MethodModel } from "../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js";
+import { MethodModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js";
+import { Model } from "../../../../../../../../latest/src/js/EAM/layer3/Model.js";
+import { Model } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/Model.class.js";
+import { Mof } from "../../../../../../../../latest/src/js/EAM/layer2/Mof.js";
+import { Mof } from "../../../../../../../../latest/src/thinglish.js/EAM/layer2/Mof.class.js";
+import { ParameterModel } from "../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js";
+import { ParameterModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js";
+import { RelationshipModel } from "../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js";
+import { RelationshipModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js";
+import { TypeAliasModel } from "../../../../../../../../latest/src/js/EAM/layer3/TypeAliasModel.js";
+import { TypeAliasModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/TypeAliasModel.class.js";
+import { UcpComponent } from "../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js";
+import { UcpComponent } from "../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js";
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
