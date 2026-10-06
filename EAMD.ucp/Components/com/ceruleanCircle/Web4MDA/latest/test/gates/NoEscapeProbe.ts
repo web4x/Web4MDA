@@ -7,11 +7,13 @@ import { Scratch } from '../Scratch.js';
 /**
  * NoEscapeProbe — oopTester's gate for plan 2026-10-06 H4 (a): over a FULL run of `npm test` (the real entry: bootstrap,
  * tsx, vitest, every worker and node child), every write lands under the repository — none in the OS temp dir, none
- * in /root, none anywhere else. It runs `npm test` in a ScratchClone of the committed HEAD with gates/WriteRecorder.mjs
- * loaded into every node process (NODE_OPTIONS=--import), TMPDIR REMOVED from the environment (a user's shell has
+ * in /root, none anywhere else. It runs `npm test` in a ScratchClone of the committed HEAD with gates/WriteRecorder.cjs
+ * loaded into every node process (NODE_OPTIONS=--require — accepted by EVERY node version, old ones included), TMPDIR REMOVED from the environment (a user's shell has
  * none: the bootstrap must route it by construction), and reads the recorder's log: BOOT lines (the channel is alive),
  * INSIDE counts, ESCAPE lines (each one logged, then refused — so a probe run never leaves anything outside the repo).
- * GREEN = exit 0, at least one BOOT, 0 ESCAPE.
+ * GREEN = at least one BOOT and 0 ESCAPE. The ESCAPE COUNT is the verdict (oopPO ruling 2026-10-06), never the run's exit
+ * code: a RED test inside the suite is that test's gate, not this one; the exit is reported, it decides nothing. BOOTs are
+ * reported PER NODE VERSION, so the run proves which node versions it actually recorded.
  *
  * SEED (`--seed`, failability, plan: "seed a write through the OS temp dir -> RED"): a planted test starts a node child
  * whose TMPDIR points at a FENCE — a folder inside this repo's scratch that the recorder treats as outside — and writes
@@ -60,7 +62,7 @@ export class NoEscapeProbe {
     ].join('\n');
   }
 
-  async run(): Promise<{ sha: string; seeded: boolean; exit: number; boots: number; inside: number; escapes: string[]; fence: string; tail: string[]; green: boolean }> {
+  async run(): Promise<{ sha: string; seeded: boolean; exit: number; boots: number; nodes: string; inside: number; escapes: string[]; fence: string; tail: string[]; green: boolean }> {
     const clone = new ScratchClone().init(this.origin);
     const root = this.here ? this.origin : clone.create('no-escape');
     const logDir = new Scratch().temp('web4mda-no-escape-log-');
@@ -73,7 +75,7 @@ export class NoEscapeProbe {
       const env: NodeJS.ProcessEnv = { ...process.env };
       delete env['TMPDIR'];
       env['PATH'] = `/opt/node22/bin:${process.env['PATH'] ?? ''}`;
-      env['NODE_OPTIONS'] = `${process.env['NODE_OPTIONS'] ?? ''} --import ${fileURLToPath(new URL('./WriteRecorder.mjs', import.meta.url))}`.trim();
+      env['NODE_OPTIONS'] = `${process.env['NODE_OPTIONS'] ?? ''} --require ${fileURLToPath(new URL('./WriteRecorder.cjs', import.meta.url))}`.trim();
       env['WEB4MDA_WRITE_LOG'] = log;
       env['WEB4MDA_WRITE_ROOT'] = this.origin;
       if (this.seeded) env['WEB4MDA_WRITE_FENCE'] = fence;
@@ -86,11 +88,18 @@ export class NoEscapeProbe {
       });
       const lines = readFileSync(log, 'utf8').split('\n').filter((l) => l !== '');
       const escapes = [...new Set(lines.filter((l) => l.startsWith('ESCAPE\t')).map((l) => `${l.split('\t')[2] ?? ''} ${l.split('\t')[3] ?? ''}`))].sort();
-      const boots = lines.filter((l) => l.startsWith('BOOT\t')).length;
+      const bootLines = lines.filter((l) => l.startsWith('BOOT\t'));
+      const boots = bootLines.length;
+      const perVersion = new Map<string, number>();
+      for (const l of bootLines) {
+        const v = l.split('\t')[3] ?? 'unknown';
+        perVersion.set(v, (perVersion.get(v) ?? 0) + 1);
+      }
+      const nodes = [...perVersion.entries()].sort().map(([v, n]) => `${v}:${n}`).join(',');
       const inside = lines.filter((l) => l.startsWith('INSIDE\t')).reduce((n, l) => n + Number(l.split('\t')[2] ?? '0'), 0);
       const tail = text.split('\n').map((l) => l.replace(/\x1b\[[0-9;]*m/g, '').trim()).filter((l) => /Test Files|Tests |Error|failed/.test(l)).slice(-6);
       const sha = this.here ? Child.execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim() : clone.sha;
-      return { sha, seeded: this.seeded, exit, boots, inside, escapes, fence, tail, green: exit === 0 && boots > 0 && escapes.length === 0 };
+      return { sha, seeded: this.seeded, exit, boots, nodes, inside, escapes, fence, tail, green: boots > 0 && escapes.length === 0 };
     } finally {
       clone.drop(); // a no-op for --here (nothing was cloned)
       rmSync(logDir, { recursive: true, force: true });
@@ -104,7 +113,7 @@ export class NoEscapeProbe {
     const args = argv.slice(2);
     const r = await new NoEscapeProbe().init(args.find((a) => !a.startsWith('--')) ?? process.cwd(), args.includes('--seed'), args.includes('--here')).run();
     const seedHit = r.escapes.some((e) => e.includes(`${r.fence}/h4a-seed-`));
-    console.log(`NoEscapeProbe @ ${r.sha}${r.seeded ? ' [SEED]' : ''}${args.includes('--here') ? ' [HERE]' : ''}: ${r.green ? 'GREEN' : 'RED'} | exit=${r.exit} boots=${r.boots} inside-writes=${r.inside} ESCAPES=${r.escapes.length}${r.seeded ? ` seed-caught=${seedHit}` : ''}`);
+    console.log(`NoEscapeProbe @ ${r.sha}${r.seeded ? ' [SEED]' : ''}${args.includes('--here') ? ' [HERE]' : ''}: ${r.green ? 'GREEN' : 'RED'} | exit=${r.exit} boots=${r.boots} nodes=${r.nodes} inside-writes=${r.inside} ESCAPES=${r.escapes.length}${r.seeded ? ` seed-caught=${seedHit}` : ''}`);
     for (const e of r.escapes.slice(0, 40)) console.log(`  ESCAPE ${e}`);
     for (const t of r.tail) console.log(`  OUT ${t}`);
     process.exitCode = r.green ? 0 : 1;

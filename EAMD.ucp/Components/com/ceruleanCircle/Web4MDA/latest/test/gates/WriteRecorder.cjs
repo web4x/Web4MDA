@@ -1,6 +1,9 @@
-// WriteRecorder — oopTester's instrument for plan 2026-10-06 H4 (a), the no-escape probe. Plain ES module (no tsx), so
-// `NODE_OPTIONS=--import <this file>` loads it into EVERY node process of a run: npm, the bootstrap, tsx, vitest, each
-// forked worker and every node child a test starts with the inherited environment.
+// WriteRecorder — oopTester's instrument for plan 2026-10-06 H4 (a), the no-escape probe. Plain COMMONJS (no tsx), so
+// `NODE_OPTIONS=--require <this file>` loads it into EVERY node process of a run: npm, the bootstrap, tsx, vitest, each
+// forked worker and every node child a test starts with the inherited environment — WHATEVER the node version.
+// CommonJS + --require, never ESM + --import (oopPO ruling 2026-10-06): node 16 rejects `--import` in NODE_OPTIONS with
+// exit 9 (an old node a test or a customer runs would crash instead of being recorded); every node from 12 on accepts
+// `--require`. NODE_OPTIONS is ONE string read by every child, so the flag must be one all of them accept.
 //
 // It wraps node's fs WRITE surface (create, write, append, mkdir, rename, copy, link, remove, truncate, chmod, utimes,
 // write streams — sync, callback and promise forms) and checks every target path against the repository root:
@@ -8,8 +11,8 @@
 //   - one of /dev/null, /dev/stdout, /dev/stderr, /dev/tty: allowed (no file is created);
 //   - anything else (the OS temp dir, /root, ...): an ESCAPE — logged FIRST, then REFUSED (thrown / rejected), so even
 //     a seeded escape leaves nothing outside the repo (H0) while the attempt is on record.
-// Every loaded process appends a BOOT line, so the run proves its own channel is alive (an instrument that cannot
-// capture its own output is blind).
+// Every loaded process appends a BOOT line WITH ITS NODE VERSION, so the run proves its own channel is alive (an
+// instrument that cannot capture its own output is blind) and how many processes of each node version it recorded.
 //
 // KNOWN BLIND SPOTS (disclosed, never hidden): writes made by NON-node binaries (git, sh, esbuild's native binary), and by
 // node children started with an environment that drops NODE_OPTIONS. Only node's fs surface is observed.
@@ -17,12 +20,13 @@
 // Inactive unless both WEB4MDA_WRITE_LOG (the log file, inside the repo) and WEB4MDA_WRITE_ROOT (the repo root) are set.
 // Optional WEB4MDA_WRITE_FENCE: a folder INSIDE the repo that counts as outside — the failability seed's target, so the
 // seed proves the whole chain (propagation, hook, log, refusal, verdict) without ever aiming a write outside the repo.
-import fs from 'node:fs';
-import { syncBuiltinESMExports } from 'node:module';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+'use strict';
+const fs = require('node:fs');
+const { syncBuiltinESMExports } = require('node:module');
+const path = require('node:path');
+const { fileURLToPath } = require('node:url');
 
-export class WriteRecorder {
+class WriteRecorder {
   constructor() {
     this.log = '';
     this.root = '';
@@ -53,7 +57,7 @@ export class WriteRecorder {
     this.root = this.realpath(root);
     this.fence = fence === '' ? '' : this.resolve(fence);
     this.fd = fs.openSync(log, 'a'); // O_APPEND: lines of concurrent processes never interleave mid-line
-    this.append(`BOOT\t${process.pid}\t${process.argv.slice(1, 3).join(' ').slice(0, 200)}\n`);
+    this.append(`BOOT\t${process.pid}\t${process.argv.slice(1, 3).join(' ').slice(0, 200)}\t${process.version}\n`);
     process.on('exit', () => this.append(`INSIDE\t${process.pid}\t${this.inside}\n`));
     return this;
   }
@@ -186,4 +190,5 @@ export class WriteRecorder {
   }
 }
 
+module.exports = { WriteRecorder };
 WriteRecorder.install();
