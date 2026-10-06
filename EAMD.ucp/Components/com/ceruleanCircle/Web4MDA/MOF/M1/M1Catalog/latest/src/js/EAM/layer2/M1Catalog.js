@@ -134,7 +134,9 @@ class M1Catalog extends UcpComponent {
     const held = await this.heldFiles(path, root);
     const moves = /* @__PURE__ */ new Map();
     for (const file of held) {
-      const target = this.derivedPlace(path, file, names, layout);
+      const isTest = /\/latest\/test$/.test(path.dirname(file)) && file.endsWith(".test.ts");
+      const declared = isTest ? this.declaredSubject(await this.fileAt(path, file).read()) : "";
+      const target = this.derivedPlace(path, file, names, layout, declared);
       if (target !== "" && target !== file) moves.set(file, target);
     }
     if (moves.size === 0) return [];
@@ -190,8 +192,15 @@ class M1Catalog extends UcpComponent {
     }
     return out;
   }
+  /**
+   * The subject a test DECLARES (`// test-subject: X`), '' if none — the same rule TestPlacement gates (H5m): a declared
+   * subject wins over the file name, so generate never undoes a placement decided by the test's assertions (H5m-3).
+   */
+  declaredSubject(text) {
+    return /^\/\/ test-subject: (\w+)/m.exec(text)?.[1] ?? "";
+  }
   /** Where a held file BELONGS by the model ('' = it follows no class: a helper, a non-class test, …). */
-  derivedPlace(path, file, names, layout) {
+  derivedPlace(path, file, names, layout, declared = "") {
     const base = path.basename(file);
     const dir = path.dirname(file);
     const owned = (name, ...rest) => names.has(name) ? path.join(this.versionPath(path, layout, name), ...rest) : "";
@@ -200,7 +209,7 @@ class M1Catalog extends UcpComponent {
       const name = base.replace(/\.ts$/, "");
       return names.has(name) ? path.join(layout.classFolder(name, "ts").path, base) : "";
     }
-    if (/\/latest\/test$/.test(dir) && base.endsWith(".test.ts")) return owned(base.replace(/\.test\.ts$/, ""), "test", base);
+    if (/\/latest\/test$/.test(dir) && base.endsWith(".test.ts")) return owned(declared !== "" ? declared : base.replace(/\.test\.ts$/, ""), "test", base);
     return "";
   }
   /** A class's version folder (`<owner>/latest`), derived from the layout: its TypeScript folder minus `src/ts/EAM/<layer>`. */

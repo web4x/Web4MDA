@@ -153,7 +153,9 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     const held = await this.heldFiles(path, root);
     const moves = new Map<string, string>();
     for (const file of held) {
-      const target = this.derivedPlace(path, file, names, layout);
+      const isTest = /\/latest\/test$/.test(path.dirname(file)) && file.endsWith('.test.ts');
+      const declared = isTest ? this.declaredSubject(await this.fileAt(path, file).read()) : '';
+      const target = this.derivedPlace(path, file, names, layout, declared);
       if (target !== '' && target !== file) moves.set(file, target);
     }
     if (moves.size === 0) return [];
@@ -215,8 +217,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return out;
   }
 
+  /**
+   * The subject a test DECLARES (`// test-subject: X`), '' if none — the same rule TestPlacement gates (H5m): a declared
+   * subject wins over the file name, so generate never undoes a placement decided by the test's assertions (H5m-3).
+   */
+  private declaredSubject(text: string): string {
+    return /^\/\/ test-subject: (\w+)/m.exec(text)?.[1] ?? '';
+  }
+
   /** Where a held file BELONGS by the model ('' = it follows no class: a helper, a non-class test, …). */
-  private derivedPlace(path: typeof import('node:path'), file: string, names: Set<string>, layout: M1Layout): string {
+  private derivedPlace(path: typeof import('node:path'), file: string, names: Set<string>, layout: M1Layout, declared: string = ''): string {
     const base = path.basename(file);
     const dir = path.dirname(file);
     const owned = (name: string, ...rest: string[]): string => (names.has(name) ? path.join(this.versionPath(path, layout, name), ...rest) : '');
@@ -225,7 +235,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       const name = base.replace(/\.ts$/, '');
       return names.has(name) ? path.join(layout.classFolder(name, 'ts').path, base) : '';
     }
-    if (/\/latest\/test$/.test(dir) && base.endsWith('.test.ts')) return owned(base.replace(/\.test\.ts$/, ''), 'test', base);
+    if (/\/latest\/test$/.test(dir) && base.endsWith('.test.ts')) return owned(declared !== '' ? declared : base.replace(/\.test\.ts$/, ''), 'test', base);
     return '';
   }
 
