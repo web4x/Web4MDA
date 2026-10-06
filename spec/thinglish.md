@@ -142,7 +142,7 @@ version           = "latest" | "prod" | tag ;
 | `relationship` | M3Relationship (`0..1` / `1`) | `RelationshipModel` | ONE IOR |
 | `collection` | M3Relationship (`0..n` / `1..n`) — *extends* relationship | `RelationshipModel` | an IOR ARRAY |
 | method | M3Method | `MethodModel` | — |
-| `abstract` (class) | an ATTRIBUTE of **M3Class**: `isAbstract`. ~~`entry` (class) → `isEntry`~~ — **`entry` REMOVED (Tron, 2026-10-02 plan mode): "remove the entry keyword entirely. its not needed at all."** `isEntry` is a TS/JS translation fact | `ClassModel` | — |
+| `abstract` (class) | an ATTRIBUTE of **M3Class**: `isAbstract`. ~~`entry` (class) → `isEntry`~~ — **`entry` REMOVED (Tron, 2026-10-02 plan mode): "remove the entry keyword entirely. its not needed at all."** `isEntry` is a TS/JS/OOSH translation fact — each language renders its own entry call (TS/JS `<Name>.start();`, OOSH `<name>.start "$@"`) | `ClassModel` | — |
 | `abstract` / `static` / `private` / `protected` / `override` / `async` (method, property) | an ATTRIBUTE of **M3Method**: `isAbstract` / `isStatic` / `visibility` / `isOverride` / `isAsync` | `MethodModel` | — |
 | `static` / `private` / `protected` / `override` / `readonly` (attribute) | an ATTRIBUTE of **M3Attribute**: `isStatic` / `visibility` / `isOverride` / `isReadonly` | `AttributeModel` | — |
 | `contains` / `containedBy` / `references` / `instanceOf` / `dependency` | an ATTRIBUTE of **M3Relationship**: `kind` (`generalization` / `realization` are `extends` / `implements`). ~~`packagedIn`~~ removed 2026-10-05 (Tron: DRY with `namespace` — rule 13) | `RelationshipModel` | — |

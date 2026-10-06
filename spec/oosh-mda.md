@@ -81,7 +81,7 @@ create.result <RETURN_VALUE:0> <RESULT:string> <option:$1>
 
 `result.save` writes `$CONFIG_PATH/result.env` with the value **and its provenance** — `RESULT_RETURN_VALUE`, `RESULT`, `RESULT_DATE`, `RESULT_CALLER`, `RESULT_CALL_STACK`, `RESULT_SOURCE_STACK`, `RESULT_NEXT_ARGS`. That `result.env` is a **transient result unit** (see §4: `.env` = the OOSH unit).
 
-**Mapping:** `MethodModel.returnType` → the pair `create.result <RETURN_VALUE> <RESULT>` at each return point — `RESULT` carries the typed value, `RETURN_VALUE` the status. A `void`/statusless method emits `RETURN_VALUE` only. A method whose result must cross a `started` (subprocess) boundary is generated with `create.result ... save`.
+**Mapping:** `MethodModel.returnType` → the pair `create.result <RETURN_VALUE> <RESULT>` at each return point — `RESULT` carries the typed value, `RETURN_VALUE` the status. A `void`/statusless method emits `RETURN_VALUE` only. A method whose result must cross a `started` (subprocess) boundary is generated with `create.result ... save`. *(PLANNED, I6.1 — [plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md): `ClassModel.isEntry` ⇄ the top-level `<name>.start "$@"` — the process constructor invoked when the script is run directly.)*
 
 ## 4. `init` + `config` = the OOSH MODEL layer (the store and the unit)
 
@@ -105,7 +105,7 @@ create.result <RETURN_VALUE:0> <RESULT:string> <option:$1>
 
 So `source` is the **single executable composition/loading operation** in OOSH — and per "NO code except source for input", the **only** one permitted to touch a unit. Behaviour is composed by sourcing classes; data is loaded by sourcing units; both go through the same operator, and nothing else executes against a unit.
 
-**Mapping:** `AttributeModel` → a `config`-persisted env var (`config.set`/`config.get`), or a `local` for transient state; `private` attrs are script-internal. An M1 object's **model data** (a `ClassModel` instance) → a **namespaced `.env` unit** (`config.save <name> <PREFIX>`). Scenario-unit-as-transport on Bash → the `.env` file. The MODEL is still the source of truth: the generated script reads/writes its attributes through `config`, it does not invent a second store (one-store law).
+**Mapping:** `AttributeModel` → a `config`-persisted env var (`config.set`/`config.get`), or a `local` for transient state; `private` attrs are script-internal. An M1 object's **model data** (a `ClassModel` instance) → a **namespaced `.env` unit** (`config.save <name> <PREFIX>`). Scenario-unit-as-transport on Bash → the `.env` file. The MODEL is still the source of truth: the generated script reads/writes its attributes through `config`, it does not invent a second store (one-store law). *(PLANNED, I6.2 — [plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md): the concrete idiom is a top-level `: ${VAR:=<initializer>}` ⇄ an `AttributeModel` with a config-backed initializer; the representation of a variable with several defaults is under oopPO review before I6.2 is built.)*
 
 ## 4a. The READER — a `.env` unit → a Model (endgame ii, "the bridge")
 
@@ -119,6 +119,8 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 - **AC-R4 — round-trip, BOTH directions.** `read(write(model))` reconstructs an equal model **and** `write(read(unit))` reproduces the unit byte-identically. Either alone is insufficient.
 - **AC-R5 — no machine defaults.** The unit path is a **parameter** with no default and no fallback to a machine-specific location; absent → loud error or **visible** skip (the `M2OoshClass.ts` 118/266 pattern — a machine default is a positional guess in an env-var costume).
 - **AC-R6 — every arm FAILABLE.** Each arm is proven by seeding a violation and observing **RED**, then reverting GREEN: an executable line in the unit, an undeclared key, a broken round-trip in each direction, a machine default. A gate that cannot be made to fail is not a gate (§6, R2).
+
+*PLANNED — I6.4/I6.5 ([plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md); model-json.md §"Typed references", AC12): an UNSET reference is written by OMITTING its key (the form `JSON.stringify` already produces) and reads back as the attribute default — never a throw; a SET reference is stored BY VALUE (its whole JSON model) and rehydrates as an instance of its declared class through the shared `init(json)`. By-value vs by-reference is OPEN with Tron.*
 
 **Out of scope — HELD:** the one-store (iii). No `scenario/index`, no name→uuid, no component source generated from units. The reader reads a unit **into** a model; it does not become the store.
 
@@ -136,7 +138,13 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 - **Pipeline.** The OOSH step of `Web4MDA.generate()` (idempotent; **visible-skip** on a missing source, never silent); generation chains it, so removing a component's generated `latest/src/oosh/` and re-running `npm start` reproduces it (verified empty-diff on a box with `/root/oosh`).
 - **Gates** — `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts` (env-independent LOGIC on the synthetic unit: round-trip, determinism incl. imports, idempotent-generate) + `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/M2OoshGate.test.ts` (real-oosh fidelity: reproduce-consistency, c2-discovery, create.result under real oosh) — every arm proven failable (§6).
 
-**NOT YET — the forward MODEL → idiomatic-OOSH direction (planned, not built):** ~~each `ParameterModel` → a `local x="$n"` binding~~ · ~~each enumerable `ParameterModel` → an auto-synthesized `c.name.verb.completion.<param>()`~~ · ~~each `AttributeModel` → `config`-backed state (`config.get`/`config.set`)~~ · ~~the constructor → `c.name.start()`~~. In the DELIVERED import direction these already exist in the parsed body/methods and round-trip verbatim; **synthesizing** them from an abstract model is future work, opened with the forward direction.
+**PLANNED — I6 ([plan 2026-10-06 I6](plans/2026-10-06-i6-oosh-lossless-typed-references.md), plan approved by oopPO 2026-10-06; each bullet flips to DELIVERED only in the increment commit that turns its gate GREEN):**
+- **Entry** (I6.1) — `parse()` sets `ClassModel.isEntry` from a top-level `<name>.start "$@"`; `sourceOf()` renders it as the last line when `isEntry` (the same field `M2ES2020Class` renders).
+- **Top-level attributes** (I6.2, held for oopPO review of the model shape) — a top-level `: ${VAR:=<initializer>}` ⇄ an `AttributeModel`, rendered in place after the `source` lines.
+- **Lossless parse** (I6.2) — any other top-level non-comment line is a loud, named error from `parse()`; nothing is dropped silently.
+- **`sources`** (I6.6) — the scripts the OOSH target imports are declared ONCE, as the `sources` attribute of `M2OoshClass`'s model; `generate()` defaults to it and `start()` passes no list.
+
+**NOT YET — the forward MODEL → idiomatic-OOSH direction (planned, not built):** ~~each `ParameterModel` → a `local x="$n"` binding~~ · ~~each enumerable `ParameterModel` → an auto-synthesized `c.name.verb.completion.<param>()`~~ · ~~each `AttributeModel` → `config`-backed state (`config.get`/`config.set`)~~ · ~~the constructor → `c.name.start()`~~. ~~In the DELIVERED import direction these already exist in the parsed body/methods and round-trip verbatim;~~ **[FALSE for the entry call and for top-level config defaults — struck 2026-10-06 (I6 D1, measured on `3a2288e`): `parse()` drops every top-level line that is neither a `source` nor a function, so `<name>.start "$@"` and `: ${VAR:=…}` never reach the model; parameter bindings and completions do live in the parsed bodies and round-trip verbatim.]** **synthesizing** them from an abstract model is future work, opened with the forward direction.
 
 - **Open questions — still OPEN** (not exercised by the delivered import direction; Tron/oopPO to rule when forward generation is opened): (a) name casing — M1 names are PascalCase, OOSH scripts lowercase; (b) how a Thinglish **interface** (abstract class) renders in OOSH (no `abstract` in Bash); (c) whether a contained sub-object becomes a nested noun in one file or its own script.
 
@@ -151,10 +159,16 @@ The reader is the `sh`-format counterpart of `JSON → Model`: it rehydrates a M
 4. **import-uuid determinism on the prod surface:** `imp.uuid === memberUuid(classUuid, imp.name)` across every unit with imports (real + the greeter as a non-hollow guard).
 
 *Env-independent LOGIC — `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/M2OoshClass.test.ts` (a CHECKED-IN synthetic unit, proven on ANY box):*
-5. **round-trip full identity:** `parse(generate(parse(x))) == parse(x)` WITH uuids (real odocker/oo + synthetic).
+5. **round-trip full identity:** `parse(generate(parse(x))) == parse(x)` WITH uuids (real odocker/oo + synthetic). *Note (2026-10-06): identity is only meaningful on a LOSSLESS parse — a parse that drops the same lines every time is identical to itself while losing source (I6 D1); the lossless-parse arm below is what makes this gate prove fidelity.*
 6. **determinism:** class/method/param/import uuids derive from owner + name, stable across parses.
 7. **generate is idempotent:** `render(parse(x))` is a fixed point (the reproduce-consistency LOGIC, env-independent).
 8. **No-flag / header traceability:** a `--flag` variant is a defect; the header carries `c.name` + `c.uuid`.
+
+**PLANNED — I6 gates, RED on `3a2288e` (oopTester ref `oopTester-I6-gate` = b9a003f); each moves to IMPLEMENTED in the commit that turns it GREEN:**
+- **G1 (A) behaviour** (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/OoshExecute.test.ts`) — each generated script, executed under the REAL `/root/oosh` (no shim), behaves like the real script (I6.1).
+- **G1 (B) lossless parse** — dropped top-level non-comment lines == 0 over every real source script (I6.2).
+- **D2 typed references** (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/TypedReferences.test.ts`, model-json AC12) — unset references round-trip without a throw (I6.4); set references are `instanceof` their declared class through the JSON text path and the `.env` path (I6.5).
+- **D3 one source** (I6.6) — the generated-folder-derived script list equals the declared `sources`, seeded both ways; behaviour arm: a declared third script is attempted by `generate()`.
 
 **PLANNED** (open with the forward MODEL → OOSH direction and the store-bridge; **not yet gated**):
 - ~~Each `ParameterModel` with an enum domain has a matching `c.name.verb.completion.<param>()`.~~
