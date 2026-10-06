@@ -1,19 +1,20 @@
+// test-subject: Package — H5m-3 rev 3: subject by ASSERTIONS
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
-import { Child } from './Child.js';
+import { Child } from '../../../latest/test/Child.js';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
-import type { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { Namespace } from '../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
-import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
-import { NpmPackage } from '../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
-import { Package } from '../../Package/latest/src/ts/EAM/layer2/Package.js';
-import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
-import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Layout } from '../../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
+import type { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { Namespace } from '../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
+import { NodeShell } from '../../../latest/src/ts/EAM/layer2/NodeShell.js';
+import { NpmPackage } from '../../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { Package } from '../src/ts/EAM/layer2/Package.js';
+import { UcpComponent } from '../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { Version } from '../../../Version/latest/src/ts/EAM/layer2/Version.js';
+import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /**
  * spec/ucp.md T4 + T6 and spec/eamd-ucp.md rule 4, as RULED by Tron 2026-09-30 and built at 7a7304c — oopTester gate.
