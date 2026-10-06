@@ -1,12 +1,13 @@
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+// test-subject: DefaultFile — H5m-3 rev 3: subject by ASSERTIONS
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { DefaultFile } from '../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
-import { DefaultFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
-import { NodeJSFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { DefaultFile } from '../src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
+import { NodeJSFolder } from '../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /**
  * spec/component-model.md (spec 12) AC1, increment 1 — oopTester gate at 51eb30b. File units do I/O through METHODS on
