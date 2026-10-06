@@ -93,7 +93,7 @@ class LayoutOracle {
     const ns = (this.declared.get(owner)?.namespace ?? '').split('.').filter((x) => x !== '').map((x) => `${x}/`).join('');
     const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? 'latest/' : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
-    return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`)];
+    return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`), at('thinglish', `${n}.${kind}.thing`)];
   }
 }
 
@@ -157,7 +157,12 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect([...classFiles].sort()).toEqual(expected);
     const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
     expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skipped.length, TOTAL: expected.length + skipped.length });
-    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * 6 + placed.length);
+    // oopTester Step B: the per-class count is DERIVED from the GENERATOR (its home directories minus the two that hold no
+    // class units — oosh, sample: the same two the SKIPPED rule below names) and must MATCH the independent oracle — a
+    // language added to one side only is RED (two sources, never a hand ×N).
+    const perClass = catalog.homeDirectories.filter((d) => !['oosh', 'sample'].includes(d)).length;
+    expect(oracle.files('M1Catalog', false).filter(notHeld), 'the independent oracle names one file per generated class-unit home').toHaveLength(perClass);
+    expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit').toBe(classes.length * perClass + placed.length);
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/src\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   });
 
@@ -205,7 +210,8 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
 
   it('AC7 — retired, not doubled: gen/ does NOT exist (spec 12 inc 6 C4); every generated language lives in its component', () => {
     expect(existsSync('gen'), 'gen/ is retired: no generator targets it').toBe(false);
-    for (const d of ['js', 'thinglish.ts', 'thinglish.js', 'puml', 'svg', 'mmd', 'oosh', 'sample']) expect(generated.some((f) => f.includes(`/latest/src/${d}/`)), d).toBe(true); // each target present at HOME — not vacuous
+    expect(catalog.homeDirectories, 'floor: no home directory of today may silently drop out').toEqual(expect.arrayContaining(['js', 'thinglish.ts', 'thinglish.js', 'puml', 'svg', 'mmd', 'thinglish', 'oosh', 'sample']));
+    for (const d of catalog.homeDirectories) expect(generated.some((f) => f.includes(`/latest/src/${d}/`)), d).toBe(true); // each target present at HOME — not vacuous
   });
 
   it('AC7 / rule 8 — every generated import RESOLVES to an existing layout file', () => {
