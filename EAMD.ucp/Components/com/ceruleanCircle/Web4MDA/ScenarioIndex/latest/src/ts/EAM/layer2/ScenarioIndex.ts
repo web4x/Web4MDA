@@ -1,4 +1,4 @@
-import { InternetProfile } from '../../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.js';
 import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';

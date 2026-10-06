@@ -1,9 +1,0 @@
-import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
-
-export class TaggedComponentModel extends ItemModel {
-  tag = 0;
-  data = '';
-  constructor() {
-    super();
-  }
-}

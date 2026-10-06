@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { RadicalOopGate } from '../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { Ior } from '../src/ts/EAM/layer2/Ior.js';
-import { RepositoryId } from '../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
-import { ObjectKey } from '../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
-import { InternetProfile } from '../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
-import { TaggedProfile } from '../src/ts/EAM/layer2/TaggedProfile.js';
-import { TaggedComponent } from '../src/ts/EAM/layer2/TaggedComponent.js';
+import { RepositoryId } from '../../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
+import { ObjectKey } from '../../../ObjectKey/latest/src/ts/EAM/layer2/ObjectKey.js';
+import { InternetProfile } from '../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { TaggedProfile } from '../../../latest/src/ts/EAM/layer2/TaggedProfile.js';
+import { TaggedComponent } from '../../../latest/src/ts/EAM/layer2/TaggedComponent.js';
 import { Namespace } from '../../../Namespace/latest/src/ts/EAM/layer2/Namespace.js';
 import { Version } from '../../../Version/latest/src/ts/EAM/layer2/Version.js';
 

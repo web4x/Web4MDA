@@ -1,15 +1,15 @@
 namespace com.ceruleanCircle.Web4MDA
 
-dependency com.ceruleanCircle.Web4MDA.Ior.InternetProfile.latest
+dependency com.ceruleanCircle.Web4MDA.InternetProfile.latest
 dependency com.ceruleanCircle.Web4MDA.IorModel.latest
 dependency com.ceruleanCircle.Web4MDA.Namespace.latest
-dependency com.ceruleanCircle.Web4MDA.Ior.ObjectKey.latest
-dependency com.ceruleanCircle.Web4MDA.Ior.RepositoryId.latest
-dependency com.ceruleanCircle.Web4MDA.Ior.SecureTransport.latest
-dependency com.ceruleanCircle.Web4MDA.Ior.TaggedComponent.latest
-dependency com.ceruleanCircle.Web4MDA.Ior.TaggedProfile.latest
+dependency com.ceruleanCircle.Web4MDA.ObjectKey.latest
+dependency com.ceruleanCircle.Web4MDA.RepositoryId.latest
+dependency com.ceruleanCircle.Web4MDA.SecureTransport.latest
+dependency com.ceruleanCircle.Web4MDA.TaggedComponent.latest
+dependency com.ceruleanCircle.Web4MDA.TaggedProfile.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
-dependency com.ceruleanCircle.Web4MDA.Ior.UnknownTaggedComponent.latest
+dependency com.ceruleanCircle.Web4MDA.UnknownTaggedComponent.latest
 dependency com.ceruleanCircle.Web4MDA.Version.latest
 
 class Ior extends UcpComponent<IorModel> {

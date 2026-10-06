@@ -1,13 +1,13 @@
-import { InternetProfile } from '../../../../../InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js';
+import { InternetProfile } from '../../../../../../InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js';
 import { IorModel } from '../layer3/IorModel.js';
 import { Namespace } from '../../../../../../Namespace/latest/src/js/EAM/layer2/Namespace.js';
-import { ObjectKey } from '../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
-import { RepositoryId } from '../../../../../RepositoryId/latest/src/js/EAM/layer2/RepositoryId.js';
-import { SecureTransport } from '../../../../../SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js';
-import { TaggedComponent } from './TaggedComponent.js';
-import { TaggedProfile } from './TaggedProfile.js';
+import { ObjectKey } from '../../../../../../ObjectKey/latest/src/js/EAM/layer2/ObjectKey.js';
+import { RepositoryId } from '../../../../../../RepositoryId/latest/src/js/EAM/layer2/RepositoryId.js';
+import { SecureTransport } from '../../../../../../SecureTransport/latest/src/js/EAM/layer2/SecureTransport.js';
+import { TaggedComponent } from '../../../../../../latest/src/js/EAM/layer2/TaggedComponent.js';
+import { TaggedProfile } from '../../../../../../latest/src/js/EAM/layer2/TaggedProfile.js';
 import { UcpComponent } from '../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
-import { UnknownTaggedComponent } from '../../../../../UnknownTaggedComponent/latest/src/js/EAM/layer2/UnknownTaggedComponent.js';
+import { UnknownTaggedComponent } from '../../../../../../UnknownTaggedComponent/latest/src/js/EAM/layer2/UnknownTaggedComponent.js';
 import { Version } from '../../../../../../Version/latest/src/js/EAM/layer2/Version.js';
 
 export class Ior extends UcpComponent {
