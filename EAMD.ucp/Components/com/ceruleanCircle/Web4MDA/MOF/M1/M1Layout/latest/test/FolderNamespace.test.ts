@@ -5,7 +5,7 @@ import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/la
 import type { UcpComponent } from '../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Version } from '../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
-import type { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
+import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
 
 /** A catalog whose classes carry IN-MEMORY namespace seeds — the real model sources are never edited. */
 class Seeded extends M1Catalog {
@@ -89,6 +89,7 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
   it('M3Element KEEPS Web4MDA.MOF.M3 and its folder IS MOF/M3 (the old abstract-class-to-Package-root rule is gone); NameUuid stays Web4MDA at the root', () => {
     const catalog = new M1Catalog().init();
     const layout = catalog.homeLayout('');
+    expect(layout).toBeInstanceOf(M1Layout); // the subject is REACHED, not only typed (H5m re-gate: a type-only import is no reach)
     const ns = (n: string): string => catalog.classes().find((c) => c.name === n)?.namespace ?? '';
     expect([ns('M3Element'), ns('NameUuid')]).toEqual(['Web4MDA.MOF.M3', 'Web4MDA']);
     expect(layout.classFolder('M3Element', 'ts').path).toMatch(/\/Web4MDA\/MOF\/M3\/latest\/src\/ts\/EAM\/layer2$/);

@@ -78,20 +78,41 @@ class TestPlacement {
     return [...components].filter((c) => !covered.has(c)).map((c) => (c === PACKAGE ? '.' : c.slice(PACKAGE.length + 1))).sort();
   }
 
-  /** Does the test reach the class's `src/` — a relative import resolving into it, or a module path (.js / .ts) to the class file a child script loads? */
+  /**
+   * Does the test REACH the class's `src/` at runtime — a VALUE import resolving into it, or the class's module path
+   * (.js / .ts) a child script loads? A type-only import (`import type`, or `type X` inline) is erased at runtime and is
+   * NO reach (oopTester H5m re-gate); import statements never count as a module-path load.
+   */
   private reaches(file: string, name: string, owner: string): boolean {
     const text = this.read(file);
-    const specifiers = [...text.matchAll(/(?:from|import\()\s*'(\.[^']+)'/g)].map((m) => relative('.', normalize(`${dirname(file)}/${m[1] ?? ''}`)));
-    return specifiers.some((p) => p.startsWith(`${owner}/latest/src/`)) || new RegExp(`/latest/src/ts/[^'"\`]*/${name}\\.(js|ts)\\b`).test(text);
+    const statics = [...text.matchAll(/^import\s+(type\s+)?([\s\S]*?)\s+from\s+'(\.[^']+)';/gm)]
+      .filter((m) => m[1] === undefined && !new RegExp(`\\btype\\s+${name}\\b`).test(m[2] ?? ''))
+      .map((m) => m[3] ?? '');
+    const dynamics = [...text.matchAll(/import\(\s*'(\.[^']+)'\s*\)/g)].map((m) => m[1] ?? '');
+    const resolved = [...statics, ...dynamics].map((s) => relative('.', normalize(`${dirname(file)}/${s}`)));
+    return resolved.some((p) => p.startsWith(`${owner}/latest/src/`)) || this.modulePath(name).test(this.withoutImports(text));
   }
 
-  /** Is the class USED in code — outside import lines and comments? */
+  /**
+   * Is the class USED in code? Import statements and comments are removed; a string / template literal is blanked —
+   * a name in a describe TITLE is no use — UNLESS that same literal loads the class's src module path (the child-script
+   * form: the literal IS code another process runs).
+   */
   private uses(file: string, name: string): boolean {
-    const code = this.read(file)
-      .split('\n')
-      .filter((l) => !/^\s*(import |\/\/|\/?\*)/.test(l))
-      .map((l) => l.replace(/\/\/.*$/, ''));
-    return code.some((l) => new RegExp(`\\b${name}\\b`).test(l));
+    const code = this.withoutImports(this.read(file)).replace(
+      /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
+      (t) => (t.startsWith('/') ? '' : this.modulePath(name).test(t) ? t : '""'),
+    );
+    return new RegExp(`\\b${name}\\b`).test(code);
+  }
+
+  /** The class's own module path in its component's `src/` (file = class), as a child script would load it. */
+  private modulePath(name: string): RegExp {
+    return new RegExp(`/latest/src/ts/[^'"\`\\s]*/${name}\\.(js|ts)\\b`);
+  }
+
+  private withoutImports(text: string): string {
+    return text.replace(/^import\s[\s\S]*?;$/gm, '');
   }
 
   /** Register a `src/` class file (file = class) under its component. */
@@ -166,7 +187,7 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
     expect(nameOnly.homeOf(`${PACKAGE}/latest/test/M1LayoutNameOnly.test.ts`)).toBe(PACKAGE);
   });
 
-  it('a DECLARED subject is verified, never trusted: it must be imported AND used in code — a false declaration is RED (the M2OoshSha1 defect)', () => {
+  it('a DECLARED subject is verified, never trusted: a VALUE import (or a child-script module load) AND a use in code — type-only imports, comments and string titles are RED (M2OoshSha1 defect, re-gate S2)', () => {
     const layout = `${PACKAGE}/MOF/M1/M1Layout`;
     const src = "import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';\n";
     const placement = new TestPlacement()
@@ -177,8 +198,19 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
     expect(placement.homeOf(`${layout}/latest/test/DeclaredNotImported.test.ts`)).toBe("<declared subject 'M1Layout' is not imported AND used>");
     expect(placement.homeOf(`${layout}/latest/test/DeclaredOnlyInAComment.test.ts`)).toBe("<declared subject 'M1Layout' is not imported AND used>");
     expect(placement.homeOf(`${layout}/latest/test/DeclaredTrue.test.ts`)).toBe(layout); // GREEN direction
-    // the module-path form a child-process script uses (MirrorDisk, M1GraphNoSourceRead) counts as reaching the src
-    const script = new TestPlacement().init().seed(`${layout}/latest/test/DeclaredByScript.test.ts`, "// test-subject: M1Layout\nconst child = `await import('../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js')`;\nconst use = 'M1Layout';\nM1Layout;\n");
+    // oopTester H5m re-gate S2: a TYPE-only import is no reach, a name inside a string (a describe TITLE) is no use
+    const typed = "import type { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';\n";
+    const falseGreens = new TestPlacement()
+      .init()
+      .seed(`${layout}/latest/test/DeclaredTitleOnly.test.ts`, `// test-subject: M1Layout\n${typed}describe('M1Layout is only named in this title', () => {});\n`)
+      .seed(`${layout}/latest/test/DeclaredTypeOnly.test.ts`, `// test-subject: M1Layout\n${typed}const layout: M1Layout | undefined = undefined;\n`)
+      .seed(`${layout}/latest/test/DeclaredValueTitleOnly.test.ts`, `// test-subject: M1Layout\n${src}describe('M1Layout title', () => {});\n`);
+    for (const f of ['DeclaredTitleOnly', 'DeclaredTypeOnly', 'DeclaredValueTitleOnly'])
+      expect(falseGreens.homeOf(`${layout}/latest/test/${f}.test.ts`), f).toBe("<declared subject 'M1Layout' is not imported AND used>");
+    // GREEN: the child-script form (MirrorDisk, M1GraphNoSourceRead) — the class is loaded AND used inside the SAME literal
+    const script = new TestPlacement()
+      .init()
+      .seed(`${layout}/latest/test/DeclaredByScript.test.ts`, "// test-subject: M1Layout\nconst child = `const { M1Layout } = await import('/r/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.ts'); new M1Layout();`;\n");
     expect(script.homeOf(`${layout}/latest/test/DeclaredByScript.test.ts`)).toBe(layout);
   });
 
