@@ -24,29 +24,29 @@ export class TestFolder {
     return this;
   }
 
-  /** The DECLARED test machinery: file (under Web4MDA/latest/test/) → SHA-256 of its content. The ONLY non-test files a test folder may hold. */
+  /** The DECLARED test machinery: file (relative to the Web4MDA package root, so machinery may live in ANY component's test folder — H5m: a fixture moves with its test) → SHA-256 of its content. The ONLY non-test files a test folder may hold. */
   get pins(): Record<string, string> {
     return {
-      'CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
-      'Child.ts': 'ad76fd9a5f8f5d3237f22781496ff74671c32ed84c2c0885009d113f0602d300',
-      'Generated.ts': 'e9959252c27caf497f77ef4ae856b112ecc99db4312ba892ec826b16e4041c30',
-      'LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
-      'PureLayout.ts': '1a6b9ef77eea72a87f13432e9c826b15ee0764c3b149d1e9c236b895220a554a',
-      'Scratch.ts': '676ff8fb090ba0c35f32fcad7fb3f05f0b553205e53383946f30afb18bb06ba0',
-      'Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
-      'SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
-      'TestFolder.ts': '19431a1b4c172905954944be505e25bb1939944b4ca44eb33beff432ce7d57c5',
-      'TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
-      'fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
-      'fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
-      'fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
-      'gates/GarbageSweep.ts': 'a37e8f6f62f38ba59828ffcc2fe89bdb09377ee2f2c2422af05a7f4d9e77e901',
-      'gates/GenAtomicityProbe.ts': 'd17edef29d983e0092efb40dfa14894ee5193e4032763960bc7751658696d28f',
-      'gates/NoEscapeProbe.ts': 'e726870e42125d403ac22c0bdad56397bdab6dac765748a443770949145188dc',
-      'gates/NpmTestPorcelainProbe.ts': '19aa0b73200f84a8038dce0fa69321b9082c0d027f28ebeaec9a0a738f6fddb0',
-      'gates/ScratchClone.ts': '63373fe0670792647db0f63eefd19425ecdbffdf492073e4bfb424863bacc417',
-      'gates/SuiteTreeTouchProbe.ts': '09710cd105688e6d5bc0f4399274d1091ca064cf54e0e8e3e91dc42d0fed704c',
-      'gates/WriteRecorder.cjs': 'fac9f86ff87da1dd0b80c20dce8cb206609298c98e3ca926ca5b3df7888fc659',
+      'latest/test/CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
+      'latest/test/Child.ts': 'ad76fd9a5f8f5d3237f22781496ff74671c32ed84c2c0885009d113f0602d300',
+      'latest/test/Generated.ts': 'e9959252c27caf497f77ef4ae856b112ecc99db4312ba892ec826b16e4041c30',
+      'latest/test/LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
+      'latest/test/PureLayout.ts': '1a6b9ef77eea72a87f13432e9c826b15ee0764c3b149d1e9c236b895220a554a',
+      'latest/test/Scratch.ts': '676ff8fb090ba0c35f32fcad7fb3f05f0b553205e53383946f30afb18bb06ba0',
+      'latest/test/Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
+      'latest/test/SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
+      'latest/test/TestFolder.ts': 'a43746f8dab1bde727d5398e51a5119443bf5fb6f2a8d0d3eef61588508ef23c',
+      'latest/test/TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
+      'latest/test/fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
+      'latest/test/fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
+      'MOF/M2/M2OoshClass/latest/test/fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
+      'latest/test/gates/GarbageSweep.ts': 'a37e8f6f62f38ba59828ffcc2fe89bdb09377ee2f2c2422af05a7f4d9e77e901',
+      'latest/test/gates/GenAtomicityProbe.ts': 'd17edef29d983e0092efb40dfa14894ee5193e4032763960bc7751658696d28f',
+      'latest/test/gates/NoEscapeProbe.ts': 'e726870e42125d403ac22c0bdad56397bdab6dac765748a443770949145188dc',
+      'latest/test/gates/NpmTestPorcelainProbe.ts': '19aa0b73200f84a8038dce0fa69321b9082c0d027f28ebeaec9a0a738f6fddb0',
+      'latest/test/gates/ScratchClone.ts': '63373fe0670792647db0f63eefd19425ecdbffdf492073e4bfb424863bacc417',
+      'latest/test/gates/SuiteTreeTouchProbe.ts': '09710cd105688e6d5bc0f4399274d1091ca064cf54e0e8e3e91dc42d0fed704c',
+      'latest/test/gates/WriteRecorder.cjs': 'fac9f86ff87da1dd0b80c20dce8cb206609298c98e3ca926ca5b3df7888fc659',
     };
   }
 
@@ -104,7 +104,7 @@ export class TestFolder {
   }
 
   private pathOf(file: string): string {
-    return `${this.rootDirectory}/com/ceruleanCircle/Web4MDA/latest/test/${file}`;
+    return `${this.rootDirectory}/com/ceruleanCircle/Web4MDA/${file}`;
   }
 
   private isInTestFolder(file: string): boolean {

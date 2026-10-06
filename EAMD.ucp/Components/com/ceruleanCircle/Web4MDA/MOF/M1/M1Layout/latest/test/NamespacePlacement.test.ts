@@ -1,3 +1,4 @@
+// test-subject: M1Layout — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 // vitest-solo: spawns tsx child processes (the bounded namespace-CYCLE probe) — a CPU contention source AND victim (oopTester S3)
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

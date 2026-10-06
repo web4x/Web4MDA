@@ -1,6 +1,7 @@
+// test-subject: M2OoshClass — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { NameUuid } from '../src/ts/EAM/layer2/NameUuid.js';
+import { NameUuid } from '../../../../../latest/src/ts/EAM/layer2/NameUuid.js';
 
 /**
  * The inputs a SHA-1 implementation gets wrong: empty, every length across the 55/56/64-byte padding boundaries and

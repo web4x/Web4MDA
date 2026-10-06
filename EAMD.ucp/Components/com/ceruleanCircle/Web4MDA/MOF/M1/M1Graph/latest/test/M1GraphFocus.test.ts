@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { M1Graph } from '../../MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.js';
-import { PlantUmlServer } from '../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
-import { Generated } from './Generated.js';
+import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M1Graph } from '../src/ts/EAM/layer2/M1Graph.js';
+import { PlantUmlServer } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
+import { Generated } from '../../../../../latest/test/Generated.js';
 
 describe('M1Graph.focus — the interfaces relevant for Web4MDA (Tron): a FILTER on the model, generated into the Package src/puml/Web4MDA-interfaces.puml', () => {
   const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout

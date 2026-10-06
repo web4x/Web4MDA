@@ -1,3 +1,4 @@
+// test-subject: M1Catalog — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 // vitest-solo: spawns git/tsx child processes — a CPU contention source AND victim (oopTester I5c gate)
 import { Child } from '../../../../../latest/test/Child.js';
 import { rmSync, symlinkSync, writeFileSync } from 'node:fs';

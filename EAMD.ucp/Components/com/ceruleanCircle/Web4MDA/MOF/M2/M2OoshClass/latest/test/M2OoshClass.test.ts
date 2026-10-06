@@ -130,7 +130,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
   // the parse/generate/round-trip/determinism LOGIC on ANY box; the real-oosh arms in M2OoshGate.test.ts
   // COMPLEMENT them with FIDELITY where the runtime exists — neither replaces the other (a synthetic-only
   // OOSH gate would be a gate that mocks the mechanism).
-  const SYNTH = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter';
+  const SYNTH = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/fixtures/oosh/greeter';
 
   it('synthetic unit is present (checked in — not hostage to /root/oosh)', () => {
     expect(existsSync(SYNTH)).toBe(true);

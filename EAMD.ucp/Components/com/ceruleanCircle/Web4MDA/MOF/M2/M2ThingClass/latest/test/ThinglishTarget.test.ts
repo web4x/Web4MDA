@@ -1,3 +1,4 @@
+// test-subject: M2ThingClass — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Child } from '../../../../../latest/test/Child.js';

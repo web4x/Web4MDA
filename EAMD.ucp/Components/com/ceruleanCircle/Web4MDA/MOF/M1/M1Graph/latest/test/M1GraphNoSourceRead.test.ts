@@ -1,8 +1,9 @@
-import { Child } from './Child.js';
+// test-subject: M1Graph — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
+import { Child } from '../../../../../latest/test/Child.js';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { Source } from '../../../../../latest/test/Source.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * spec/mof-self.md AC4 — "MOF diagrams are generated from the MODEL, never from source" — proved BEHAVIOURALLY

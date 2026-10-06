@@ -1,3 +1,4 @@
+// test-subject: M1Catalog — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 import { rmSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';

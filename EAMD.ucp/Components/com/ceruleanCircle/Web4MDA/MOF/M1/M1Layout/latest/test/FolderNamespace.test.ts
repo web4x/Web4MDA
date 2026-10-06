@@ -1,3 +1,4 @@
+// test-subject: M1Layout — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 import { describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';

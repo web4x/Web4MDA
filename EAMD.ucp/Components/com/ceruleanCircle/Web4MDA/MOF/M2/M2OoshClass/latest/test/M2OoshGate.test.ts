@@ -1,12 +1,13 @@
-import { Child } from './Child.js';
+// test-subject: M2OoshClass — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
+import { Child } from '../../../../../latest/test/Child.js';
 import { cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
-import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
-import { M2OoshClass } from '../../MOF/M2/M2OoshClass/latest/src/ts/EAM/layer2/M2OoshClass.js';
-import { Generated } from './Generated.js';
-import { Scratch } from './Scratch.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
+import { M2OoshClass } from '../src/ts/EAM/layer2/M2OoshClass.js';
+import { Generated } from '../../../../../latest/test/Generated.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 /**
  * The OOSH generation-target gate (oopTester RANK-2). OOSH is a GENERATE target, not a catalog re-renderer:
@@ -157,7 +158,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
 
   it('import-uuid determinism on the PROD surface: every OOSH unit that HAS imports gets a derived (deterministic) uuid — the REAL scripts plus the checked-in greeter as a guaranteed-non-empty guard (never hollow; a real script gaining imports is auto-covered)', () => {
     const lang = new M2OoshClass().init();
-    const units: Array<{ name: string; src: string }> = [{ name: 'greeter', src: readFileSync('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/fixtures/oosh/greeter', 'utf8') }];
+    const units: Array<{ name: string; src: string }> = [{ name: 'greeter', src: readFileSync('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/test/fixtures/oosh/greeter', 'utf8') }];
     if (existsSync(OOSH_DIR)) for (const n of NAMES) if (existsSync(`${OOSH_DIR}/${n}`)) units.push({ name: n, src: readFileSync(`${OOSH_DIR}/${n}`, 'utf8') });
     let imports = 0;
     for (const u of units) {
