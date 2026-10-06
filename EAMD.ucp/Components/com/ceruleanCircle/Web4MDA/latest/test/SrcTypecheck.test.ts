@@ -128,7 +128,7 @@ class Mirror {
 }
 
 describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO queue 2026-09-29 #1, widened to test/)', () => {
-  const scratch = new Scratch().temp('w4mda-tsc-');
+  const scratch = new Scratch().at(import.meta.url).fixture('w4mda-tsc');
   afterAll(() => rmSync(scratch, { recursive: true, force: true }));
 
   it('the real src/ compiles with ZERO type errors under the real tsconfig, and tsc compiled EVERY src/**/*.ts on disk (non-vacuous)', () => {
@@ -141,7 +141,7 @@ describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO que
   });
 
   it('the real test/ compiles with ZERO type errors too, and tsc compiled EVERY test/**/*.ts on disk (non-vacuous)', () => {
-    const at = mkdtempSync(`${scratch}/whole-`);
+    const at = new Scratch().at(import.meta.url).fixture('w4mda-tsc-whole');
     const check = new TypeCheck().init(new WholeTreeConfig().init(process.cwd(), at).file);
     expect(check.errors).toEqual([]);
     expect(check.status).toBe(0);
@@ -151,7 +151,7 @@ describe('src/ AND test/ are TYPE-CHECKED — tsc --noEmit (oopTester, oopPO que
   });
 
   it('is failable through the SAME guard: a type error seeded into a copy of real src/ OR real test/ is RED and NAMED; restored, GREEN', () => {
-    const root = mkdtempSync(`${scratch}/mirror-`);
+    const root = new Scratch().at(import.meta.url).fixture('w4mda-tsc-mirror');
     const mirror = new Mirror().init(root);
     const config = new WholeTreeConfig().init(root, root).file;
 

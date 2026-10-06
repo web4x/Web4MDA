@@ -1,28 +1,119 @@
-import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
- * Scratch — the ONE scratch root of the product (plan 2026-10-06 H2): every test and gate makes its temporary folders
- * HERE, under `…/Web4MDA/latest/test/gen/`, never in the OS tmpdir. The folder is DERIVED from the product's one
- * constant, `M1Catalog.scratchFolder` (oopPO ruling A: the walker that must skip it owns it; test depends on product).
- * An instance made with init() is also a scratch COPY of the repository to seed breakage into — the real scripts run
- * there, the real tree stays untouched; the copy never carries the scratch folder itself.
+ * Scratch — per-component test scratch with FIXED names (plan 2026-10-06 H5n, Tron: "each test … can always generate in
+ * its component test/gen … multiple directories with fixed names and not random number names"; supersedes H2's "ONE
+ * scratch root"). A test addresses its OWN component: `new Scratch().at(import.meta.url)` derives
+ * `<Component>/latest/<scratchFolder>/` from the test file's own path (the folder name from the product's one constant,
+ * `M1Catalog.scratchFolder`); `fixture(name)` answers the fixed folder `<that gen>/<TestFile>/<name>`, WIPED and
+ * recreated on every use (self-healing — a crashed run leaves nothing a later run trips over). There is no random name
+ * anywhere: no mkdtemp, no pid folder. Concurrency = a LOCK per component gen (`<gen>/lock`, owned by the RUN): only runs
+ * touching the SAME component serialize; the workers of one run share their run's lock. An instance made with init() is
+ * also a scratch COPY of the repository to seed breakage into; the copy never carries a scratch folder.
+ *
+ * CONSEQUENCE (oopPO ruling A, 2026-10-06): the TOOLS' tmpdir (Vite SSR cache, tsx, node's compile cache) belongs to the
+ * RUN — a full `npm test` is a run of Web4MDA, the component that owns the runner — so it is the fixed
+ * `Web4MDA/latest/test/gen/tmp`, wiped at run start under the WEB4MDA lock held for the whole run: concurrent FULL runs
+ * serialize on the tool tmp. "Different components do not collide" holds at FIXTURE level.
  */
 export class Scratch {
   private dir = '';
+  private gen = '';
+  private owner = '';
+  private static readonly released = new Set<string>();
   constructor() {}
 
-  /** The scratch root `<Web4MDA>/latest/<scratchFolder>/`, created on demand (absolute, trailing slash). */
+  /**
+   * Addresses the component of the test (or test helper) at `testUrl`: its `latest/<scratchFolder>/`. A file outside any
+   * component's `latest/test/` has no component to write into — refused, never defaulted.
+   */
+  at(testUrl: string): this {
+    const path = fileURLToPath(testUrl);
+    const i = path.lastIndexOf('/latest/test/');
+    if (i < 0) throw new Error(`Scratch.at: ${path} is not inside a component's latest/test/ — scratch belongs to the test's own component`);
+    this.gen = `${path.slice(0, i)}/latest/${new M1Catalog().scratchFolder}/`;
+    this.owner = basename(path).replace(/\.ts$/, '');
+    return this;
+  }
+
+  /** The component scratch root `<Component>/latest/<scratchFolder>/` (Web4MDA's when not addressed), created on demand. */
   get home(): string {
-    const home = fileURLToPath(new URL(`../${new M1Catalog().scratchFolder}/`, import.meta.url));
+    const home = this.gen !== '' ? this.gen : fileURLToPath(new URL(`../${new M1Catalog().scratchFolder}/`, import.meta.url));
     mkdirSync(home, { recursive: true });
     return home;
   }
 
   /**
-   * The TMPDIR of every process of a run, so tools that only know the OS tmpdir (Vite's SSR cache, tsx, node's compile
-   * cache) land inside too. It is `<home>tmp` ITSELF — no alias, no symlink (Tron); nothing creates a unix socket there
+   * The FIXED folder `<home><TestFile>/<name>` — wiped and recreated, never a random name. The test file's own name
+   * keeps two files of one component apart; within one file tests run in order, so reusing a name is a fresh folder.
+   */
+  fixture(name: string): string {
+    if (this.gen === '') throw new Error('Scratch.fixture: address the component first — new Scratch().at(import.meta.url)');
+    if (!/^[\w.-]+$/.test(name)) throw new Error(`Scratch.fixture: '${name}' is not a plain fixed name`);
+    const home = this.home;
+    this.lock(home);
+    const dir = `${home}${this.owner}/${name}`;
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    return dir;
+  }
+
+  /** The run this process belongs to: the outermost `npm test`/vitest process (inherited by workers and children), else this process. */
+  get runId(): number {
+    const inherited = Number(process.env.WEB4MDA_RUN);
+    return Number.isInteger(inherited) && inherited > 0 ? inherited : process.pid;
+  }
+
+  /**
+   * Holds `<home>lock` for this RUN: re-entrant within the run, WAITS while another live run holds it, takes over a lock
+   * whose owner is gone. Without a run (a standalone script) the lock is released when the process exits.
+   */
+  lock(home: string): void {
+    const file = `${home}lock`;
+    const run = this.runId;
+    for (;;) {
+      try {
+        writeFileSync(file, String(run), { flag: 'wx' });
+        if (run === process.pid && process.env.WEB4MDA_RUN === undefined && !Scratch.released.has(file)) {
+          Scratch.released.add(file);
+          process.once('exit', () => rmSync(file, { force: true }));
+        }
+        return;
+      } catch {
+        const owner = Number(this.read(file));
+        if (owner === run) return;
+        if (Number.isInteger(owner) && owner > 0 && !this.isAlive(owner)) rmSync(file, { force: true });
+        else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); // a live run of the SAME component: wait
+      }
+    }
+  }
+
+  /** Every component scratch folder (`…/latest/<scratchFolder>`) below `root` — derived from the tree, never a list. */
+  gens(root: string = 'EAMD.ucp/Components'): string[] {
+    return this.scratchDirs(root, new M1Catalog());
+  }
+
+  /** Releases every component lock below `root` held by this run (the run's teardown). Answers the gens it released. */
+  release(root: string = 'EAMD.ucp/Components'): string[] {
+    const held = this.gens(root).filter((d) => this.read(`${d}/lock`) === String(this.runId));
+    for (const d of held) rmSync(`${d}/lock`, { force: true });
+    return held;
+  }
+
+  private read(file: string): string {
+    try {
+      return readFileSync(file, 'utf8').trim();
+    } catch {
+      return '';
+    }
+  }
+
+  /**
+   * The TMPDIR of every process of a run — exactly what `os.tmpdir()` answers in a run — so tools that only know the OS
+   * tmpdir (Vite's SSR cache, tsx, node's compile cache) land inside too. It is `<home>tmp` ITSELF — no alias, no symlink (Tron); nothing creates a unix socket there
    * (TypeScript runs through the tsx loader, never the tsx CLI). An INHERITED TMPDIR that already resolves into a scratch tmp is kept, so a run inside a scratch COPY of
    * the repo reuses the outer short path instead of a deeper one.
    */
@@ -36,26 +127,23 @@ export class Scratch {
   }
 
   /**
-   * vitest globalSetup — the GROWTH GUARD (oopPO: garbage regrowing inside the cleanup plan needs a guard, not a sweep):
-   * every run gets its OWN folder `<tmp>/run-<pid>` as TMPDIR (forked workers and every child inherit it), first sweeping
-   * the `run-<pid>` folders whose process is gone (a crashed or killed run); teardown removes the run's own folder. So a
-   * run leaves nothing behind by construction, and concurrent runs (other agents) never touch each other's live folder.
+   * vitest globalSetup — the RUN (ruling A): the outermost run marks itself (`WEB4MDA_RUN`, inherited by every worker and
+   * child), takes the WEB4MDA lock for the whole run and WIPES the fixed tool tmp, so the run starts from nothing and its
+   * scratch is bounded by construction. A NESTED run (a real `npm test` inside a scratch copy) inherits the outer run: it
+   * neither wipes the outer tool tmp nor takes its lock. Teardown releases every component lock the run holds.
    */
   static run(): () => void {
     const scratch = new Scratch();
-    const base = scratch.tmp;
-    scratch.sweep(base);
-    const own = `${base}/run-${process.pid}`;
-    mkdirSync(own, { recursive: true });
-    process.env.TMPDIR = own;
-    return () => rmSync(own, { recursive: true, force: true });
-  }
-
-  /** Removes every `run-<pid>` folder under `base` whose process no longer exists; answers the names it removed. */
-  sweep(base: string): string[] {
-    const gone = readdirSync(base).filter((n) => /^run-\d+$/.test(n) && !this.isAlive(Number(n.slice(4))));
-    for (const n of gone) rmSync(`${base}/${n}`, { recursive: true, force: true });
-    return gone;
+    const nested = process.env.WEB4MDA_RUN !== undefined;
+    if (!nested) {
+      process.env.WEB4MDA_RUN = String(process.pid);
+      scratch.lock(scratch.home);
+      for (const entry of readdirSync(scratch.tmp)) rmSync(`${scratch.tmp}/${entry}`, { recursive: true, force: true });
+    }
+    process.env.TMPDIR = scratch.tmp;
+    return () => {
+      if (!nested) scratch.release();
+    };
   }
 
   private isAlive(pid: number): boolean {
@@ -67,26 +155,9 @@ export class Scratch {
     }
   }
 
-  private isLink(path: string): boolean {
-    try {
-      return lstatSync(path).isSymbolicLink();
-    } catch {
-      return false;
-    }
-  }
-
-  /**
-   * A fresh, unique folder under the scratch root — the in-repo mkdtemp every test and gate uses. Addressed through the
-   * SHORT alias (`<repo>/.tmp/<prefix>…`, physically `<home>tmp/<prefix>…`): exactly what `os.tmpdir()` answers in a run,
-   * short enough for unix sockets, and its path string never reads as a test folder of this repo.
-   */
-  temp(prefix: string): string {
-    return mkdtempSync(`${this.tmp}/${prefix}`);
-  }
-
-  /** A scratch copy of the repository (cwd = the repo root): package files, the components, scripts — never a scratch folder. */
-  init(): this {
-    this.dir = this.temp('web4mda-pipeline-');
+  /** A scratch copy of the repository (cwd = the repo root) in the fixed fixture `name`: package files, the components, scripts — never a scratch folder. */
+  init(name: string = 'repo'): this {
+    this.dir = this.fixture(name);
     for (const f of ['package.json', 'tsconfig.json']) cpSync(f, `${this.dir}/${f}`);
     for (const d of ['EAMD.ucp/Components', 'scripts']) this.copy(d, `${this.dir}/${d}`); // every generated language lives in EAMD.ucp/Components/ (spec 12 inc 6 C4)
     symlinkSync(`${process.cwd()}/node_modules`, `${this.dir}/node_modules`);

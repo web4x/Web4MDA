@@ -380,7 +380,7 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
   });
 
   it('ONE attach path is failable: a second path — a parent assignment, a heldUnits write, a push onto a children view — is SEEN (seed -> RED)', () => {
-    const dir = new Scratch().temp('web4mda-attach-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-attach');
     try {
       writeFileSync(
         `${dir}/Sneaky.ts`,

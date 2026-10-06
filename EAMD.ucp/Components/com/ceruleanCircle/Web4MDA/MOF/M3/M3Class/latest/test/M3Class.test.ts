@@ -128,7 +128,7 @@ describe('M3Class', () => {
 
   it('is failable by INJECTION: the import gate SEES a seeded /M2/ import in a scratch source, and nothing in the same source without it', () => {
     // The seed INJECTS its own fault (oopPO rule, I6): it never relies on a product file happening to import M2.
-    const dir = new Scratch().temp('m3-imports-');
+    const dir = new Scratch().at(import.meta.url).fixture('m3-imports');
     const clean = "import { Model } from '../../layer3/Model.js';\nexport class X {}\n";
     writeFileSync(`${dir}/Clean.ts`, clean);
     writeFileSync(`${dir}/Seeded.ts`, `import { M2Leak } from '../../../M2/M2Leak/latest/src/ts/EAM/layer2/M2Leak.js';\n${clean}`); // SEED
@@ -144,7 +144,7 @@ describe('M3Class', () => {
   });
 
   it('AC1 is failable by the HAZARD: REAL TypeScript source files with each factory spelling are SEEN (seed -> RED)', async () => {
-    const dir = new Scratch().temp('web4mda-ac1-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-ac1');
     try {
       writeFileSync(`${dir}/Generic.ts`, 'export class Generic {\n  constructor() {}\n  static create<T>(): T | undefined {\n    return undefined;\n  }\n}\n');
       writeFileSync(`${dir}/Async.ts`, 'export class Async {\n  constructor() {}\n  static async create(): Promise<Async> {\n    return new Async();\n  }\n}\n');
@@ -204,7 +204,7 @@ describe('M3Class', () => {
 
   it('inc 2 gate is failable: REAL seed files with each static builtin form (node: AND bare) are SEEN; a dynamic import is not (seed -> RED, revert -> GREEN)', () => {
     const staticNode = new StaticBuiltinImport().init();
-    const dir = new Scratch().temp('web4mda-inc2-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-inc2');
     try {
       const seeds: Record<string, string> = {
         'Named.ts': "import { writeFileSync } from 'node:fs';\nexport class Named {\n  constructor() {}\n}\n",

@@ -38,7 +38,7 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
   it('ENVIRONMENT proof: from a shell whose ambient node is < 22, bare `npm start` WORKS — exit 0, every artifact produced, no message, no loader error', (ctx) => {
     const shell = new Shell().init(AMBIENT);
     if (!(majorOf(shell.node) < REQUIRED_MAJOR)) ctx.skip(); // no old node on this box: the pure arms below still prove the resolution
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     let r = { status: -1, out: '' };
     try {
       r = shell.run('start', scratch.root);
@@ -77,7 +77,7 @@ describe('node22 launcher — npm run <anything> simply WORKS from a plain shell
   });
 
   it('under node 22 the launcher is a pass-through: the same artifacts, no re-exec message', () => {
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     let r = { status: -1, out: '' };
     try {
       r = new Shell().init(NODE22).run('start', scratch.root);

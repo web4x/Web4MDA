@@ -115,7 +115,7 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
    * producer that read source at load time would change; a MODEL change must move them (the probe is live).
    */
   const copy = (mutate: (root: string) => void): Record<string, string> => {
-    const root = new Scratch().temp('web4mda-render-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-render');
     try {
       new Scratch().copy('EAMD.ucp/Components', `${root}/EAMD.ucp/Components`);
       mutate(root);

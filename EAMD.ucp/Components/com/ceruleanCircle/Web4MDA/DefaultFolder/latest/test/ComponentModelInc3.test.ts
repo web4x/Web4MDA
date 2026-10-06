@@ -177,7 +177,7 @@ describe.each(['src', 'generated'] as const)('AC3 (oopTester) — FileServer ove
   // oopPO RULING (H2 option 1): OUTSIDE the jail (= this repo) is the repo's PARENT, derived, used READ-ONLY — every link
   // and fixture lives in the ONE scratch root; nothing is ever created in the parent, and its listing is proven unchanged.
   const outside = dirname(process.cwd());
-  const scratch = realpathSync(new Scratch().temp(`web4mda-ac3-${kind}-`)); // REAL path: the jail-relative path carries no symlink
+  const scratch = realpathSync(new Scratch().at(import.meta.url).fixture(`web4mda-ac3-${kind}`)); // REAL path: the jail-relative path carries no symlink
   const scratchName = relative(process.cwd(), scratch);
   const unique = `web4mda-ac3-dotdot-${crypto.randomUUID()}.txt`;
   let wire = new Wire();

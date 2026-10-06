@@ -61,7 +61,7 @@ export class NpmTestPorcelainProbe {
       // npm's own debug log + update-notifier stamp go to /root/.npm on EVERY npm/npx call (H4 a finding): redirected for
       // this probe's run so measuring never writes outside the repo (H0). logs-DIR, never logs-max=0: measured, logs-max=0
       // makes npm DELETE the existing logs. The folder is outside the clone, so the porcelain measured is untouched.
-      const npmLogs = new Scratch().temp('web4mda-npm-logs-');
+      const npmLogs = new Scratch().at(import.meta.url).fixture('web4mda-npm-logs');
       const env: NodeJS.ProcessEnv = { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}`, npm_config_logs_dir: npmLogs, npm_config_update_notifier: 'false' };
       delete env['TMPDIR'];
       const before = this.porcelain(root);

@@ -23,7 +23,7 @@ class CheckedProgram {
   }
   /** Type-check `files` (+ `extra` source texts, written beside them) as one program and hand `use` its program + checker. */
   with<T>(files: string[], extra: Record<string, string>, use: (program: Program, checker: Checker, absolute: string[], dir: string) => T): T {
-    const dir = new Scratch().temp('web4mda-checked-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-checked');
     const config = `${dir}/tsconfig.json`;
     const absolute = files.map((f) => (f.startsWith('/') ? f : `${process.cwd()}/${f}`));
     for (const [name, text] of Object.entries(extra)) writeFileSync(`${dir}/${name}`, text);
@@ -412,7 +412,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
 
   it('AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site', () => {
     const rule = new OneEntryPoint().init();
-    const scratch = realpathSync(new Scratch().temp('web4mda-ac8-')); // the TS program reports REAL paths (it resolves the .tmp alias)
+    const scratch = realpathSync(new Scratch().at(import.meta.url).fixture('web4mda-ac8')); // the TS program reports REAL paths (it resolves the .tmp alias)
     const js = (name: string): string => `${process.cwd()}/${new Source().init().of(name).replace(/\.ts$/, '.js')}`; // AC4: the source's mirrored layout path
     const header = `import { Mof } from '${js('Mof')}';\nimport { UcpComponent } from '${js('UcpComponent')}';\n`;
     try {
@@ -462,7 +462,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
   }, 120000);
 
   it('NO DYNAMIC CODE is failable: 11 string-to-code shapes RED (incl. oopTester round-3 escapes that never NAME eval/Function); an ALLOWLIST control of every sanctioned shape stays GREEN', () => {
-    const scratch = new Scratch().temp('web4mda-dyn-');
+    const scratch = new Scratch().at(import.meta.url).fixture('web4mda-dyn');
     try {
       const seeds: Record<string, string> = {
         evalString: "eval('1 + 1');",

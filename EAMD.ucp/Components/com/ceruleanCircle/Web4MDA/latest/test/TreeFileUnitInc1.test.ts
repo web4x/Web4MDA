@@ -225,7 +225,7 @@ describe('T2/T4/T6 · increment 1 · the GENERATED JS executes the same rules (o
 
 describe('T2/T3/T4/T6 · increment 1 · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways)', () => {
   it('tsc: a valid program compiles; each seed (add on a leaf, File as a Unit, a plain File into a UcpComponent) is a type error', () => {
-    const dir = new Scratch().temp('inc1-tsc-');
+    const dir = new Scratch().at(import.meta.url).fixture('inc1-tsc');
     const root = process.cwd();
     try {
       writeFileSync(`${dir}/package.json`, '{ "type": "module" }');

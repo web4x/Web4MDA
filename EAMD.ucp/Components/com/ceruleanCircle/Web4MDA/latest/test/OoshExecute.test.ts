@@ -64,7 +64,7 @@ describe('G1 (oopTester I6) — the generated OOSH EXECUTES like the real script
   it('(A) is SATISFIABLE and FAILABLE: a COPY of the generated script equals the real run; the copy with its entry call REMOVED does not', (ctx) => {
     if (ooshMissing()) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     // The seed INJECTS its own fault into a copy (oopPO rule, I6): it never depends on the product still lacking the entry call.
-    const tmp = new Scratch().temp('oosh-g1-');
+    const tmp = new Scratch().at(import.meta.url).fixture('oosh-g1');
     for (const name of names) {
       const entry = `${name}.start "$@"`;
       const body = readFileSync(gen.oosh(name), 'utf8');

@@ -17,7 +17,7 @@ class Tsc {
   private dir = '';
   constructor() {}
   init(): this {
-    this.dir = new Scratch().temp('web4mda-modeljson-');
+    this.dir = new Scratch().at(import.meta.url).fixture('web4mda-modeljson');
     writeFileSync(`${this.dir}/package.json`, '{ "type": "module" }');
     writeFileSync(
       `${this.dir}/tsconfig.json`,

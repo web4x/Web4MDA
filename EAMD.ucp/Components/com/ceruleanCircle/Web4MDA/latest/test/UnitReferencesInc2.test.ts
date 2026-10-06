@@ -299,7 +299,7 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
 
 describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds, failable both ways)', () => {
   it('tsc: model.references accepts an entry; unit.references.push is a type error', () => {
-    const dir = new Scratch().temp('inc2-tsc-');
+    const dir = new Scratch().at(import.meta.url).fixture('inc2-tsc');
     const root = process.cwd();
     try {
       writeFileSync(`${dir}/package.json`, '{ "type": "module" }');

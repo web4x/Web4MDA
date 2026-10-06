@@ -66,7 +66,7 @@ export class NoEscapeProbe {
   async run(): Promise<{ sha: string; seeded: boolean; exit: number; boots: number; nodes: string; inside: number; escapes: string[]; fence: string; tail: string[]; green: boolean }> {
     const clone = new ScratchClone().init(this.origin);
     const root = this.here ? this.origin : clone.create('no-escape');
-    const logDir = new Scratch().temp('web4mda-no-escape-log-');
+    const logDir = new Scratch().at(import.meta.url).fixture('web4mda-no-escape-log');
     const log = `${logDir}/write.log`;
     const fence = `${realpathSync(logDir)}/fence`;
     writeFileSync(log, '');

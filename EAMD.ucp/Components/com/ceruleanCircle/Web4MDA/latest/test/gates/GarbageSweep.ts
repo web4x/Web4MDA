@@ -15,8 +15,11 @@ import { Scratch } from '../Scratch.js';
  *     file referencing this repo — the M2OoshGate `CONFIG_PATH=$(mktemp -d)` leak Tron found (1868 dirs, 2026-10-06) while
  *     this sweep reported 0; an empty or foreign `tmp.*` is not counted (no evidence it is ours);
  *   - home root, by NAME: oopExpert-*, oopTester-*;
- *   - the in-repo scratch root (Scratch.home) beyond its LIVE caches: logs, npm, tmp; inside tmp node-compile-cache,
- *     tsx-0 and `run-<pid>` only while that pid is alive (Scratch.run removes its own folder at teardown).
+ *   - EVERY component scratch folder (`<Component>/latest/test/gen`, Scratch.gens — H5n: scratch is per component, FIXED
+ *     names) beyond its LIVE entries: the run's caches (logs, npm, tmp — inside tmp only node-compile-cache, tsx-0 and the
+ *     run's Vite SSR cache: ONE entry holding only `ssr/`, randomly named BY VITE and bounded by the run-start wipe), the
+ *     component `lock`, and one fixture folder per test file that EXISTS in that component (`<TestFile>`, derived from
+ *     its latest/test tree). Anything else is garbage — a `run-<pid>` folder (the pre-H5n random shape) included.
  * SKIPPED, never silently excluded: `claude-0` in the OS temp root is HARNESS-OWNED — Tron 2026-10-06: no agent work in
  * /tmp, its reads are denied — so garbage INSIDE it cannot be counted; it is reported as SKIPPED with that reason in
  * every OS-temp pattern. An entry that cannot be read is SKIPPED with its error code.
@@ -33,7 +36,7 @@ import { Scratch } from '../Scratch.js';
 export class GarbageSweep {
   private tempRoot = '';
   private homeRoot = '';
-  private scratchRoot = '';
+  private scratchRoots: string[] = [];
 
   /** OS-temp-root entries never read, each with the reason it is reported under. */
   static readonly SKIP: Readonly<Record<string, string>> = {
@@ -44,15 +47,15 @@ export class GarbageSweep {
   static readonly SSR_MARKERS = ['/EAMD.ucp/Components/', '/src/MOF/'];
   static readonly MKTEMP_PREFIX = 'tmp.';
   static readonly OOSH_COLOUR_ENV = ['color.env', 'color.names.env', 'bold.color.names.env', 'setup.color.env', 'lineFormat.env'];
-  static readonly LIVE_SCRATCH = ['logs', 'npm', 'tmp'];
+  static readonly LIVE_SCRATCH = ['lock', 'logs', 'npm', 'tmp'];
   static readonly LIVE_SCRATCH_TMP = ['node-compile-cache', 'tsx-0'];
 
   constructor() {}
 
-  init(tempRoot = '/tmp', homeRoot = '/root', scratchRoot = new Scratch().home): this {
+  init(tempRoot = '/tmp', homeRoot = '/root', scratchRoots: string[] = new Scratch().gens()): this {
     this.tempRoot = tempRoot.replace(/\/$/, '');
     this.homeRoot = homeRoot.replace(/\/$/, '');
-    this.scratchRoot = scratchRoot.replace(/\/$/, '');
+    this.scratchRoots = scratchRoots.map((r) => r.replace(/\/$/, ''));
     return this;
   }
 
@@ -147,23 +150,36 @@ export class GarbageSweep {
   }
 
   private scratch(): SweepReport {
-    const top = this.entries(this.scratchRoot);
-    const tmp = this.entries(`${this.scratchRoot}/tmp`);
-    const r = new SweepReport().init(`${this.scratchRoot}/* beyond the live caches`, top.length + tmp.length);
-    for (const n of top) if (!GarbageSweep.LIVE_SCRATCH.includes(n)) r.find(`${this.scratchRoot}/${n}`);
-    for (const n of tmp) if (!GarbageSweep.LIVE_SCRATCH_TMP.includes(n) && !this.liveRun(n)) r.find(`${this.scratchRoot}/tmp/${n}`);
+    const r = new SweepReport().init(`every <Component>/latest/test/gen beyond its live entries (${this.scratchRoots.length} gens)`, 0);
+    for (const gen of this.scratchRoots) {
+      const top = this.entries(gen);
+      const tmp = this.entries(`${gen}/tmp`);
+      const fixtures = this.testFiles(gen.replace(/\/gen$/, ''), gen);
+      r.add(top.length + tmp.length);
+      for (const n of top) if (!GarbageSweep.LIVE_SCRATCH.includes(n) && !fixtures.includes(n)) r.find(`${gen}/${n}`);
+      for (const n of tmp) if (!GarbageSweep.LIVE_SCRATCH_TMP.includes(n) && !this.viteCache(`${gen}/tmp/${n}`)) r.find(`${gen}/tmp/${n}`);
+    }
     return r;
   }
 
-  /** `run-<pid>` of a LIVE process (Scratch.run's own folder) — the same liveness rule Scratch.sweep applies. */
-  private liveRun(name: string): boolean {
-    if (!/^run-\d+$/.test(name)) return false;
+  /** Vite's SSR transform cache of the run: a folder holding exactly `ssr/` (Vite picks its name; the run-start wipe bounds it). */
+  private viteCache(dir: string): boolean {
     try {
-      process.kill(Number(name.slice(4)), 0);
-      return true;
-    } catch (error) {
-      return (error as { code?: string }).code === 'EPERM';
+      const inside = readdirSync(dir);
+      return inside.length === 1 && inside[0] === 'ssr';
+    } catch {
+      return false;
     }
+  }
+
+  /** The names of the `.ts` files of a component's latest/test tree (the gen itself never read) — each may own a fixture folder. */
+  private testFiles(dir: string, gen: string): string[] {
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const path = `${dir}/${e.name}`;
+      if (e.isDirectory()) return path === gen ? [] : this.testFiles(path, gen);
+      return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
+    });
   }
 
   /** Entry point: runs only when this file is executed, never on import. */
@@ -220,6 +236,11 @@ export class SweepReport {
 
   get checked(): number {
     return this.total - this.skipped.length;
+  }
+
+  /** Widens TOTAL by `n` entries checked (a pattern that spans several roots). */
+  add(n: number): void {
+    this.total += n;
   }
 
   find(path: string): void {

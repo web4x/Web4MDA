@@ -112,7 +112,7 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     hello.body = ['  create.result 0 "hi $1"'];
     c.methods = [hello];
     const script = new M2OoshClass().init().create(c).toSource();
-    const dir = new Scratch().temp('web4mda-oosh-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-oosh');
     try {
       const path = `${dir}/greeter`;
       writeFileSync(path, script);
@@ -206,7 +206,7 @@ describe('M2OoshClass — D3 BEHAVIOUR (I6.6): the script list is the model attr
   it('generate() with no list attempts EXACTLY the declared sources — a 3rd declared script IS attempted', async () => {
     const m2 = new M2OoshClass().init();
     m2.sources = [...m2.sources, 'ghostScript'];
-    const empty = new Scratch().temp('oosh-d3-');
+    const empty = new Scratch().at(import.meta.url).fixture('oosh-d3');
     const warned: string[] = [];
     const spy = vi.spyOn(console, 'warn').mockImplementation((message: unknown) => {
       warned.push(String(message));

@@ -16,7 +16,7 @@ class RecorderRun {
   constructor() {}
 
   init(): this {
-    this.dir = new Scratch().temp('h4a-recorder-');
+    this.dir = new Scratch().at(import.meta.url).fixture('h4a-recorder');
     for (const d of ['root', 'outside', 'root/fence']) mkdirSync(`${this.dir}/${d}`, { recursive: true });
     return this;
   }

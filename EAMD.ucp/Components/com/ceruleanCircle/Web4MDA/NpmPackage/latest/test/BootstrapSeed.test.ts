@@ -20,7 +20,7 @@ const seedOf = (fullText: string): string => {
 describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
   it('AC6 cold-half: from the minimal SEED on a real COLD tree (no node_modules, no symlink), npm start regenerates the full committed package.json', () => {
     const full = readFileSync('package.json', 'utf8');
-    const dir = new Scratch().temp('web4mda-seed-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-seed');
     for (const f of ['tsconfig.json', 'package-lock.json']) if (existsSync(f)) cpSync(f, `${dir}/${f}`);
     for (const d of ['EAMD.ucp/Components', 'scripts']) new Scratch().copy(d, `${dir}/${d}`); // the whole tree: every generated language lives in EAMD.ucp/Components/ (spec 12 inc 6 C4)
     writeFileSync(`${dir}/package.json`, seedOf(full)); // SEED ONLY — node_modules ABSENT, never symlinked (real cold shape)
@@ -37,14 +37,14 @@ describe('bootstrap AC6 cold-half + AC5 root (oopTester)', () => {
   });
 
   it('AC5 at the ROOT (outside the generated files): the atomic WRITE path produces bytes byte-identical to the committed root package.json', async () => {
-    const dir = new Scratch().temp('web4mda-write-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-write');
     await NpmPackage.of().write(dir); // real write path (temp + rename) to a scratch root, never the served repo
     expect(readFileSync(`${dir}/package.json`, 'utf8')).toBe(readFileSync('package.json', 'utf8'));
     rmSync(dir, { recursive: true, force: true });
   });
 
   it('AC5 root is failable: a drifted written manifest no longer matches the committed root file -> RED', async () => {
-    const dir = new Scratch().temp('web4mda-drift-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-drift');
     await NpmPackage.of().write(dir);
     const written = readFileSync(`${dir}/package.json`, 'utf8');
     const drifted = written.replace('"name": "web4mda"', '"name": "web4mda-DRIFT"');

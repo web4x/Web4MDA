@@ -84,7 +84,7 @@ class Propagates {
 }
 
 describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises', () => {
-  const tmp = new Scratch().temp('web4mda-nodejs-');
+  const tmp = new Scratch().at(import.meta.url).fixture('web4mda-nodejs');
   afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
   it('ROUND TRIP on a temp root: create/list/file/folder/write/read/exists/writeAtomic/remove — at the DERIVED path, units held in the tree', async () => {
@@ -262,7 +262,7 @@ describe('spec/component-model.md AC2 (inc 2) — every file I/O routes through 
   });
 
   it('is failable: a raw dynamic import, a static import and a bare fs import are SEEN; a modelled body string and a comment are not (seed -> RED)', () => {
-    const dir = new Scratch().temp('web4mda-ac2-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-ac2');
     try {
       writeFileSync(
         `${dir}/Raw.ts`,

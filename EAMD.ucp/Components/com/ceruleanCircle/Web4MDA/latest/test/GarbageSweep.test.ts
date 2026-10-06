@@ -11,14 +11,19 @@ import { Scratch } from './Scratch.js';
  * excluded — even when garbage sits inside it.
  */
 class FakeRoots {
+  static readonly C1 = 'comp/C1/latest/test/gen';
+  static readonly C2 = 'comp/C2/latest/test/gen';
   private dir = '';
   constructor() {}
 
   init(): this {
-    this.dir = new Scratch().temp('h5b-sweep-');
-    for (const d of ['tmp/other-team', 'home/someone', 'scratch/logs', 'scratch/npm', 'scratch/tmp/node-compile-cache', 'scratch/tmp/tsx-0']) {
+    this.dir = new Scratch().at(import.meta.url).fixture('h5b-sweep');
+    // two components, each with its OWN gen (H5n): C1 holds the run's caches, C2 a lock + the fixture folder of a test it HAS
+    for (const d of ['tmp/other-team', 'home/someone', `${FakeRoots.C1}/logs`, `${FakeRoots.C1}/npm`, `${FakeRoots.C1}/tmp/node-compile-cache`, `${FakeRoots.C1}/tmp/tsx-0`, `${FakeRoots.C2}/Other.test`]) {
       mkdirSync(`${this.dir}/${d}`, { recursive: true });
     }
+    writeFileSync(`${this.dir}/${FakeRoots.C2}/lock`, '1');
+    writeFileSync(`${this.dir}/${FakeRoots.C2.replace(/\/gen$/, '')}/Other.test.ts`, '');
     return this;
   }
 
@@ -37,7 +42,7 @@ class FakeRoots {
   }
 
   reports(): SweepReport[] {
-    return new GarbageSweep().init(`${this.dir}/tmp`, `${this.dir}/home`, `${this.dir}/scratch`).sweep();
+    return new GarbageSweep().init(`${this.dir}/tmp`, `${this.dir}/home`, [`${this.dir}/${FakeRoots.C1}`, `${this.dir}/${FakeRoots.C2}`]).sweep();
   }
 
   report(prefix: string): SweepReport {
@@ -118,15 +123,22 @@ describe('GarbageSweep — the H5b sweep (plan 2026-10-06), failable on fake roo
     fake.remove('tmp/claude-0');
   });
 
-  it('in-repo scratch: anything beyond the live caches is counted, a DEAD run-<pid> too; the live run-<pid> is not', () => {
-    fake.plantDir('scratch/stray');
-    fake.plantDir('scratch/tmp/web4mda-pipeline-leftover');
-    fake.plantDir('scratch/tmp/run-999999999');
-    fake.plantDir(`scratch/tmp/run-${process.pid}`);
-    expect(fake.report('beyond the live caches').found.sort()).toEqual(
-      [`${fake.root}/scratch/stray`, `${fake.root}/scratch/tmp/run-999999999`, `${fake.root}/scratch/tmp/web4mda-pipeline-leftover`].sort(),
+  it('in-repo scratch (H5n, EVERY component gen): beyond the live entries is counted — ANY run-<pid> (the pre-H5n random shape, live or dead), a fixture folder of a test the component does NOT have; the fixture of a test it HAS, the lock and the caches are not', () => {
+    const c1 = `${fake.root}/${FakeRoots.C1}`;
+    const c2 = `${fake.root}/${FakeRoots.C2}`;
+    fake.plantDir(`${FakeRoots.C1}/stray`);
+    fake.plantDir(`${FakeRoots.C1}/tmp/web4mda-pipeline-leftover`);
+    fake.plantDir(`${FakeRoots.C1}/tmp/run-999999999`);
+    fake.plantDir(`${FakeRoots.C1}/tmp/run-${process.pid}`); // even a LIVE pid: no run makes a run-<pid> folder any more
+    fake.plantDir(`${FakeRoots.C2}/Gone.test`); // a fixture of a test C2 does not have (moved or deleted)
+    fake.plantDir(`${FakeRoots.C1}/tmp/ViteNamedIt/ssr`); // the run's Vite SSR cache: LIVE
+    fake.plantDir(`${FakeRoots.C1}/tmp/ViteLike/ssr`);
+    fake.plantDir(`${FakeRoots.C1}/tmp/ViteLike/more`); // ssr AND something else: not the Vite shape, counted
+    expect(fake.report('gens)').found.sort()).toEqual(
+      [`${c1}/stray`, `${c1}/tmp/ViteLike`, `${c1}/tmp/run-999999999`, `${c1}/tmp/run-${process.pid}`, `${c1}/tmp/web4mda-pipeline-leftover`, `${c2}/Gone.test`].sort(),
     );
-    for (const d of ['scratch/stray', 'scratch/tmp/web4mda-pipeline-leftover', 'scratch/tmp/run-999999999', `scratch/tmp/run-${process.pid}`]) fake.remove(d);
-    expect(fake.report('beyond the live caches').found).toEqual([]);
+    for (const d of [`${FakeRoots.C1}/stray`, `${FakeRoots.C1}/tmp/web4mda-pipeline-leftover`, `${FakeRoots.C1}/tmp/run-999999999`, `${FakeRoots.C1}/tmp/run-${process.pid}`, `${FakeRoots.C2}/Gone.test`, `${FakeRoots.C1}/tmp/ViteNamedIt`, `${FakeRoots.C1}/tmp/ViteLike`]) fake.remove(d);
+    expect(fake.report('gens)').found).toEqual([]);
+    expect(fake.report('gens)').total).toBe(7); // C1: logs npm tmp + 2 caches; C2: lock + Other.test — every entry CHECKED, none skipped
   });
 });

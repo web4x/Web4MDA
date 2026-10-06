@@ -83,7 +83,7 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   });
 
   it('is failable: a MOF module that throws under plain node is SEEN and named (seed -> RED)', () => {
-    const root = new Scratch().temp('web4mda-mofnode-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-mofnode');
     try {
       const dir = `${root}/EAMD.ucp/Components/x/MOF/M9/Broken/latest/src/js/EAM/layer2`;
       mkdirSync(dir, { recursive: true });
@@ -99,7 +99,7 @@ describe('AC2 — generated MOF JS executes under PLAIN node (spec/mof-self.md)'
   });
 
   it('RUNTIME BACKSTOP is failable: string-to-code in an executed MOF module THROWS under the plain-node gate, whatever the spelling (seed -> RED); plain code runs', () => {
-    const root = new Scratch().temp('web4mda-mofnode-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-mofnode');
     try {
       const dir = `${root}/EAMD.ucp/Components/x/MOF/M9/Evil/latest/src/js/EAM/layer2`;
       mkdirSync(dir, { recursive: true });

@@ -92,13 +92,13 @@ describe('ROOT GATE — the committed generated files (every language, in its co
     const committed = SURFACE.committed();
     const clean = SURFACE.status();
     expect(clean, 'the working generated files must BE the committed ones for the comparison below to mean "committed"').toBe('');
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     // H3: the committed side of the comparison WITHOUT the scratch folder — the live tree holds test/gen, and during a run
     // that holds tsx's IPC sockets, which git diff cannot read (fatal 128, measured). A pristine copy is the committed state:
     // the working generated files were just proven to BE the committed ones (SURFACE.status above).
-    const pristine = new Scratch().temp('pipeline-pristine-');
+    const pristine = new Scratch().at(import.meta.url).fixture('pipeline-pristine');
     new Scratch().copy('EAMD.ucp/Components', `${pristine}/EAMD.ucp/Components`);
-    const produced = new Scratch().temp('pipeline-produced-'); // the run's tree, scratch-free (filled below)
+    const produced = new Scratch().at(import.meta.url).fixture('pipeline-produced'); // the run's tree, scratch-free (filled below)
     try {
       const stamps = new InodeStamps().init(scratch.root, committed);
       const printed = new Pipeline().init(scratch.root).run();
@@ -127,7 +127,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
 
   it('AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)', () => {
     const committed = SURFACE.committed();
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     try {
       scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Class/latest/src/ts/EAM/layer2/M1Class.ts', 'await file.writeAtomic(source);', 'await file.write(source);'); // the seed
       const stamps = new InodeStamps().init(scratch.root, committed);
@@ -145,7 +145,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   }, 30000);
 
   it('is failable: a dropped `M1Catalog.start()` makes step 1 a silent no-op — the printed list no longer covers the generated TypeScript → RED', () => {
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     try {
       scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', '\nM1Catalog.start();\n', '\n');
       const printed = new Pipeline().init(scratch.root).run();
@@ -157,7 +157,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   }, 20000); // max 6.3s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a step removed from the `generate` chain — its artifacts are not produced → RED', () => {
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     try {
       scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', "      'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts',\n", ''); // drop the graph step (its own line since Tron's steps formatting, absorbed into the model) from the class that owns the chain
       const pipeline = new Pipeline().init(scratch.root);
@@ -170,7 +170,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   }, 15000); // max 4.9s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a stale committed generated file — the real pipeline rewrites it, so the tree is not what was committed → RED', () => {
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     try {
       scratch.edit(gen.classFile('Web4MDA', 'js', 'Web4MDA.js'), /export class Web4MDA/, '// STALE\nexport class Web4MDA');
       const pipeline = new Pipeline().init(scratch.root);
@@ -184,7 +184,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   }, 20000); // max 6.4s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a script that writes to the WRONG path shows up as not-committed output and an orphaned committed file', () => {
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     try {
       scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts', 'const puml = pumlDir.file(`${this.name}.puml`);', 'const puml = pumlDir.file(`${this.name}.wrong.puml`);'); // the writer routes through the file units since spec 12 inc 2
       const pipeline = new Pipeline().init(scratch.root);
@@ -197,7 +197,7 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   }, 20000); // max 6.1s over 3 full-load runs; budget = 2.5x max rounded up to 5s
 
   it('is failable: a step that EXITS NON-ZERO mid-chain fails the whole pipeline (seed -> RED)', () => {
-    const scratch = new Scratch().init();
+    const scratch = new Scratch().at(import.meta.url).init();
     try {
       // a step that exits non-zero, injected into the chain the class owns
       scratch.edit('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/Web4MDA.ts', "'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'", "'EAMD.ucp/Components/Failing.ts', 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/src/ts/EAM/layer2/M1Graph.ts'");

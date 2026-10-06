@@ -18,7 +18,7 @@ class Generated {
   private root = '';
   constructor() {}
   async init(): Promise<this> {
-    this.root = new Scratch().temp('web4mda-thinglish-');
+    this.root = new Scratch().at(import.meta.url).fixture('web4mda-thinglish');
     const catalog = new M1Catalog().init();
     for (const language of [new M2ThinglishTypescriptClass().init(), new M2ThinglishClass().init()]) {
       mkdirSync(`${this.root}/${language.directory}`, { recursive: true });
@@ -205,7 +205,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
 describe('thinglish.ts · FAILABILITY (oopTester RANK-1): tsc genuinely rejects a type error', () => {
   it('is failable: tsc (the gate instrument) FAILS on a .ts referencing an unknown type', () => {
-    const dir = new Scratch().temp('w4mda-tsc-fail-');
+    const dir = new Scratch().at(import.meta.url).fixture('w4mda-tsc-fail');
     writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
     writeFileSync(
       `${dir}/tsconfig.json`,

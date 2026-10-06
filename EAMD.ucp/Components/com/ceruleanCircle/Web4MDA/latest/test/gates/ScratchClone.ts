@@ -21,7 +21,7 @@ export class ScratchClone {
 
   /** Clones HEAD of the origin, links its node_modules; returns the clone's root. */
   create(label: string): string {
-    this.dir = new Scratch().temp(`web4mda-${label}-`);
+    this.dir = new Scratch().at(import.meta.url).fixture(`web4mda-${label}`);
     Child.execFileSync('git', ['clone', '--quiet', '--local', '--no-hardlinks', this.origin, this.dir], { stdio: 'pipe' });
     symlinkSync(`${this.origin}/node_modules`, `${this.dir}/node_modules`);
     return this.dir;

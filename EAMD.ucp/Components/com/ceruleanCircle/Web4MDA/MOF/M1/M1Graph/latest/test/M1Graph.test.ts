@@ -80,7 +80,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   });
 
   it('the roots oracle is failable: a NEW Definition with no generalization fact is a new root; a subclass and a file under src/ are not (seed -> SEEN)', () => {
-    const dir = new Scratch().temp('web4mda-roots-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-roots');
     try {
       for (const d of ['A/latest/model', 'B/latest/model', 'C/latest/src/model']) mkdirSync(`${dir}/${d}`, { recursive: true });
       writeFileSync(`${dir}/A/latest/model/SeedRootDefinition.ts`, "name: 'SeedRoot',\n");

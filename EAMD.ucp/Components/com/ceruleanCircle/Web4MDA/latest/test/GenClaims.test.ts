@@ -67,7 +67,7 @@ class ScratchRepo {
   private root = '';
   constructor() {}
   init(): this {
-    this.root = new Scratch().temp('web4mda-genclaims-');
+    this.root = new Scratch().at(import.meta.url).fixture('web4mda-genclaims');
     Child.execFileSync('git', ['-C', this.root, 'init', '-q']);
     return this;
   }

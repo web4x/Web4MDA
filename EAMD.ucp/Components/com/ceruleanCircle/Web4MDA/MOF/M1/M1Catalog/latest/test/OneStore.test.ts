@@ -21,7 +21,7 @@ describe('ONE STORE (spec: one store, no second store) — an in-hand model edit
 
   beforeAll(async () => {
     await M1Catalog.load();
-    root = new Scratch().temp('web4mda-onestore-');
+    root = new Scratch().at(import.meta.url).fixture('web4mda-onestore');
   });
   afterAll(() => {
     rmSync(root, { recursive: true, force: true });

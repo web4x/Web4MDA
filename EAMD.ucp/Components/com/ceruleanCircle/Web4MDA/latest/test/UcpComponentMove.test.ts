@@ -23,7 +23,7 @@ class Scratch {
   private root = '';
   constructor() {}
   init(): this {
-    this.root = new ScratchRoot().temp('web4mda-move-');
+    this.root = new ScratchRoot().at(import.meta.url).fixture('web4mda-move');
     Child.execFileSync('git', ['clone', '-q', '--no-hardlinks', process.cwd(), this.root]);
     symlinkSync(`${process.cwd()}/node_modules`, `${this.root}/node_modules`);
     writeFileSync(`${this.root}/.git/info/exclude`, 'node_modules\n'); // the shared install is not part of the tree under test

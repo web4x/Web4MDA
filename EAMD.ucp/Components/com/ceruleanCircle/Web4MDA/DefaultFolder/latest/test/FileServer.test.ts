@@ -97,7 +97,7 @@ describe('FileServer + BrowserFile/BrowserFolder — spec/component-model.md rul
   beforeAll(async () => {
     root = await new NodeShell().init().root();
     outside = dirname(root);
-    scratch = realpathSync(new Scratch().temp('web4mda-fileserver-')); // REAL path: the jail-relative path carries no symlink
+    scratch = realpathSync(new Scratch().at(import.meta.url).fixture('web4mda-fileserver')); // REAL path: the jail-relative path carries no symlink
     scratchName = relative(root, scratch);
     await server.init(scratch);
     raw = new RawExchange().init(server.port);

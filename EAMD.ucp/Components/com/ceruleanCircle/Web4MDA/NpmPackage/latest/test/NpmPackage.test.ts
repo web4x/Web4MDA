@@ -105,7 +105,7 @@ describe('NpmPackage — package.json under unit management (spec/bootstrap.md r
 
   it('AC16: write() REFUSES a broken render and touches NO file — proven in a SCRATCH root, never against the real manifest', async () => {
     const before = readFileSync('package.json', 'utf8');
-    const scratch = new Scratch().temp('web4mda-npm-');
+    const scratch = new Scratch().at(import.meta.url).fixture('web4mda-npm');
     try {
       const broken = new Variant().init({ startCommand: '' }).pkg;
       await expect(broken.write(scratch)).rejects.toThrow(/REFUSED/);

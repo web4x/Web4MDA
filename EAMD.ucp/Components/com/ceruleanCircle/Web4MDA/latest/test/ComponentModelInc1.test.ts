@@ -72,7 +72,7 @@ const STATIC_NODE_IMPORT = /^\s*import\b[^(\n]*?['"]node:[^'"]+['"]/m;
 
 /** A fresh, empty temp root; `use` receives it and the root folder unit named by it. */
 async function onTempRoot(Folder: FolderKind, use: (dir: string, root: FolderUnit) => Promise<void>): Promise<void> {
-  const dir = new Scratch().temp('ac1-');
+  const dir = new Scratch().at(import.meta.url).fixture('ac1');
   try {
     await use(dir, new Folder().init({ name: dir }));
   } finally {
@@ -115,8 +115,8 @@ async function roundTrip(Folder: FolderKind): Promise<void> {
 }
 
 async function storedPath(Folder: FolderKind): Promise<void> {
-  const one = new Scratch().temp('ac1-one-');
-  const two = new Scratch().temp('ac1-two-');
+  const one = new Scratch().at(import.meta.url).fixture('ac1-one');
+  const two = new Scratch().at(import.meta.url).fixture('ac1-two');
   try {
     const root = new Folder().init({ name: one });
     const f = root.file('x.txt');

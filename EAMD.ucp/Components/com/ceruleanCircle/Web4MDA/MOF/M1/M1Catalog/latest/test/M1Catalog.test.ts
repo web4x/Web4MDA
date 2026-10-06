@@ -113,7 +113,7 @@ class CatalogSplit {
 }
 
 describe('M1Catalog', () => {
-  const root = new Scratch().temp('web4mda-gen-');
+  const root = new Scratch().at(import.meta.url).fixture('web4mda-gen');
   afterAll(() => rmSync(root, { recursive: true, force: true }));
   let generated: string[] = []; // produced ONCE before any arm: every test that reads the tree is self-sufficient (runs alone under -t)
   beforeAll(async () => {
@@ -375,7 +375,7 @@ describe('M1Catalog', () => {
 
 describe('M1Catalog · FAILABILITY (oopTester RANK-1): catalog-lists-EXACTLY the recursive src scan', () => {
   it('eamd-ucp AC1 is failable: a LOOSE src/MOF/Loose.ts (the OoshUnit hole) is SEEN; every meta-level file is SEEN except exactly src/MOF/M1/M1Catalog.ts — a 2nd uncatalogued MOF file REDs', () => {
-    const root = new Scratch().temp('web4mda-src-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-src');
     try {
       for (const d of ['MOF/M1', 'MOF/M2', 'MOF/M3']) mkdirSync(`${root}/${d}`, { recursive: true });
       writeFileSync(`${root}/Real.ts`, '');

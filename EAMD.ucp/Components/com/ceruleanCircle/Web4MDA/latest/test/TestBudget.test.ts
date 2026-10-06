@@ -18,7 +18,7 @@ class BudgetRun {
   private exit: { status: number | null; signal: string | null } = { status: null, signal: null };
   constructor() {}
   init(): this {
-    const dir = new Scratch().temp('w4mda-budget-');
+    const dir = new Scratch().at(import.meta.url).fixture('w4mda-budget');
     const out = `${dir}/results.json`;
     const child = Child.spawnSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', '--config', FIXTURE_CONFIG, '--reporter=json', `--outputFile=${out}`], {
       stdio: 'pipe',

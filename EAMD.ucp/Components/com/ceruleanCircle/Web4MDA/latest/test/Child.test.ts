@@ -31,7 +31,7 @@ describe('Child — the ONE owner of test child processes (spec 12 inc 5b chunk 
   });
 
   it('is failable: a test file that spawns directly — in ANY spelling — is SEEN; a mention outside a test folder is not (seed -> RED)', () => {
-    const root = new Scratch().temp('web4mda-child-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-child');
     try {
       mkdirSync(`${root}/Comp/latest/test`, { recursive: true });
       mkdirSync(`${root}/Comp/latest/src`, { recursive: true });

@@ -168,7 +168,7 @@ describe('T4 + T6 · 7a7304c · production classes (oopTester)', () => {
 
 describe('T4 + T6 · 7a7304c · the TYPES refuse what the runtime refuses (tsc seeds, failable both ways)', () => {
   it('tsc: a model-less concrete UcpUnit does not compile (F1); Package.add rejects a leaf, accepts a component (F2)', () => {
-    const dir = new Scratch().temp('rulings-tsc-');
+    const dir = new Scratch().at(import.meta.url).fixture('rulings-tsc');
     const root = process.cwd();
     try {
       writeFileSync(`${dir}/package.json`, '{ "type": "module" }');
@@ -261,7 +261,7 @@ describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Versio
   });
 
   it('is failable: the same predicates go RED on a seeded old in-Version placement and on a dropped component', () => {
-    const t = new Scratch().temp('rulings-layout-');
+    const t = new Scratch().at(import.meta.url).fixture('rulings-layout');
     try {
       mkdirSync(`${t}/latest/PlantUmlServer/latest`, { recursive: true });
       mkdirSync(`${t}/Namespace/latest`, { recursive: true });

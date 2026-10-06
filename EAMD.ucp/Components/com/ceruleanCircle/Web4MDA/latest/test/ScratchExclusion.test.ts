@@ -21,7 +21,7 @@ class Planted {
 
   /** A unique folder directly under the scratch root `…/latest/test/gen/`, holding a test that FAILS if it ever runs. */
   init(): this {
-    this.dir = mkdtempSync(`${new Scratch().home}h4c-planted-`);
+    this.dir = new Scratch().at(import.meta.url).fixture('h4c-planted');
     writeFileSync(`${this.dir}/H4cPlanted.test.ts`, "import { it } from 'vitest';\nit('H4C PLANTED — MUST NEVER RUN', () => {\n  throw new Error('a test under latest/test/gen RAN');\n});\n");
     return this;
   }
@@ -50,17 +50,17 @@ describe('H4 (c) — a planted test + Definition under latest/test/gen are neith
   it('RUN: the real config never lists the planted test — and does list this very file (the listing is not hollow)', () => {
     const listed = planted.list();
     expect(listed.some((l) => l.includes('ScratchExclusion.test.ts'))).toBe(true);
-    expect(listed.filter((l) => l.includes('h4c-planted-'))).toEqual([]);
+    expect(listed.filter((l) => l.includes('h4c-planted/'))).toEqual([]);
   });
 
   it('failable: with NO scratch exclusion the same planted test IS listed — it is a valid test, only the exclusion hides it', () => {
     const config = `${planted.root}/no-exclusion.config.mjs`;
     writeFileSync(config, `export default { root: ${JSON.stringify(process.cwd())}, test: { include: [${JSON.stringify(`${relative(process.cwd(), planted.root)}/**/*.test.ts`)}] } };\n`);
-    expect(planted.list(config).filter((l) => l.includes('h4c-planted-')).length).toBe(1);
+    expect(planted.list(config).filter((l) => l.includes('h4c-planted/')).length).toBe(1);
   });
 
   it('CATALOGUED: a fresh M1Catalog.load() over a scratch copy FINDS a walked plant, never the one under latest/test/gen', () => {
-    const copy = new Scratch().init();
+    const copy = new Scratch().at(import.meta.url).init();
     try {
       const web4mda = `${copy.root}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA`;
       const plant = (folder: string, name: string): void => {

@@ -160,7 +160,7 @@ describe('File + Folder as Thinglish INTERFACES; DefaultFile / DefaultFolder as 
   });
 
   it('generated Thinglish.js executes the same structure: interfaces, cumulative implements as a set, every component a Folder', async () => {
-    const root = new Scratch().temp('web4mda-folder-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-folder');
     mkdirSync(`${root}/thinglish.js`, { recursive: true });
     for (const m1 of new M2ThinglishClass().init().createExisting(new M1Catalog().init())) await m1.save(`${root}/thinglish.js`);
     const cls = async (name: string): Promise<Record<string, unknown>> => (await import(pathToFileURL(`${root}/thinglish.js/${name}.class.js`).href)) as Record<string, unknown>;

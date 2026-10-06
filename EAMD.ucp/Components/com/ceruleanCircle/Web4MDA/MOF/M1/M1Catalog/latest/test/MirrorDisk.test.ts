@@ -15,7 +15,7 @@ class Scratch {
   private root = '';
   constructor() {}
   init(): this {
-    this.root = new ScratchRoot().temp('web4mda-mirror-');
+    this.root = new ScratchRoot().at(import.meta.url).fixture('web4mda-mirror');
     Child.execFileSync('git', ['clone', '-q', '--no-hardlinks', process.cwd(), this.root]);
     symlinkSync(`${process.cwd()}/node_modules`, `${this.root}/node_modules`);
     writeFileSync(`${this.root}/.git/info/exclude`, 'node_modules\nmirror-driver.tmp.ts\nreread-driver.tmp.ts\n');

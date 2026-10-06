@@ -104,7 +104,7 @@ const EIGHT_SEEDS_MS = 11000;
 
 describe('spec 12 AC6 · nothing reads gen/ (runtime, per pipeline step) — and the held TypeScript is never mirrored into it', () => {
   // a scratch WITHOUT gen/: the steps must build everything from the components alone
-  const root = new Scratch().temp('web4mda-ac6-');
+  const root = new Scratch().at(import.meta.url).fixture('web4mda-ac6');
   const trap = `${root}/.trap.mjs`;
   const steps = new Web4MDA().init().steps; // DERIVED: exactly what `npm start` runs
   const results: Array<{ step: string; status: number | null; reads: string[]; loads: string[]; probes: number; stderr: string }> = [];

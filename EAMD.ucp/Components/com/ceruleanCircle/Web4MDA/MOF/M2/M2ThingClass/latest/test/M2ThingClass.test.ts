@@ -109,7 +109,7 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     expect(item.toSource()).toMatch(/\ninterface ItemModel extends ModelUnit \{\n/);
     expect(item.toSource()).toMatch(/\n {2}override init\(json: Init<this>\): this \{\n/); // rule 8: a default body
     expect(units.map((u) => u.toSource()).filter((t) => /\bItemView\b/.test(t))).toEqual([]);
-    const dir = new Scratch().temp('w4mda-thing-');
+    const dir = new Scratch().at(import.meta.url).fixture('w4mda-thing');
     try {
       expect(await m2.derived(item, catalog.homeLayout(dir))).toEqual([]);
     } finally {

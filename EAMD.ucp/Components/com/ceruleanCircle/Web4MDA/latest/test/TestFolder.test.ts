@@ -45,7 +45,7 @@ describe('AC4b R1 closed — a latest/test/ folder holds ONLY tests + machinery 
   });
 
   it('MISSING ARM — a declared file that is absent is RED (a stale declaration can never later cover a new file of that name unseen)', () => {
-    const root = new Scratch().temp('web4mda-testfolder-');
+    const root = new Scratch().at(import.meta.url).fixture('web4mda-testfolder');
     try {
       const t = `${root}/com/ceruleanCircle/Web4MDA/latest/test`;
       mkdirSync(t, { recursive: true });

@@ -55,7 +55,7 @@ describe('OoshUnit — the .env scenario unit ↔ Model (spec/oosh-mda.md §4a, 
     await expect(new OoshUnit().parseFile('/no/such/web4mda/unit.env', new FileModel())).rejects.toThrow(/no unit at/);
     await expect(new OoshUnit().writeFile(fileModel(), '')).rejects.toThrow(/no unit path given/);
     // and it loads a real file when the path IS given
-    const dir = new Scratch().temp('web4mda-oosh-unit-');
+    const dir = new Scratch().at(import.meta.url).fixture('web4mda-oosh-unit');
     try {
       const path = `${dir}/readme.env`;
       writeFileSync(path, new OoshUnit().render(fileModel()));

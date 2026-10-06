@@ -21,7 +21,7 @@ class CycleChild {
   private dir = '';
   constructor() {}
   init(): this {
-    this.dir = new Scratch().temp('w4mda-cycle-');
+    this.dir = new Scratch().at(import.meta.url).fixture('w4mda-cycle');
     return this;
   }
   place(namespaces: Record<string, string>): { hung: boolean; threw: boolean; message: string } {
@@ -161,7 +161,7 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
   });
 
   describe('generate REALISES placement (on a copy of the repository tree)', () => {
-    const base = new Scratch().temp('web4mda-i3-');
+    const base = new Scratch().at(import.meta.url).fixture('web4mda-i3');
     afterAll(() => rmSync(base, { recursive: true, force: true }));
     for (const top of ['EAMD.ucp', 'scripts', 'vitest.config.ts']) new Scratch().copy(top, join(base, top)); // H2: a copy never carries the scratch folder (it would copy into itself) // held tests import repo-root files too
     const pkg = join(base, 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA');

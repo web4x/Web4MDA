@@ -1,5 +1,6 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir as osTemp } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Child } from './Child.js';
@@ -41,7 +42,7 @@ class ScratchMirrors {
 }
 
 describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-10-06; owner M1Catalog.scratchFolder, oopPO rulings A + option 1)', () => {
-  const scratch = new Scratch();
+  const scratch = new Scratch().at(import.meta.url);
   const catalog = new M1Catalog();
   const mirrors = new ScratchMirrors().init();
   const target = `${process.cwd()}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/${catalog.scratchTmp}`;
@@ -51,17 +52,16 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     expect(catalog.scratchTmp).toBe(`${catalog.scratchFolder}/tmp`);
     expect(existsSync(`${process.cwd()}/.tmp`), 'Tron: NO repo-root alias / symlink').toBe(false);
     expect(scratch.home).toBe(`${process.cwd()}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/${catalog.scratchFolder}/`);
-    const t = scratch.temp('h2-probe-');
-    expect(t.startsWith(`${scratch.tmp}/h2-probe-`)).toBe(true); // inside this run's folder…
+    const t = scratch.fixture('h2-probe');
+    expect(t).toBe(`${scratch.home}BootstrapScratch.test/h2-probe`); // H5n: FIXED — <component gen>/<TestFile>/<name>, no random part…
     expect(realpathSync(t).startsWith(scratch.home)).toBe(true); // …physically inside the ONE scratch root
     expect(existsSync(t)).toBe(true);
   });
 
-  it('TMPDIR BY CONSTRUCTION: this worker has its RUN folder in the scratch tmp ITSELF as OS tmpdir — no alias, no symlink', () => {
+  it('TMPDIR BY CONSTRUCTION: this worker\'s OS tmpdir IS the run\'s FIXED tool tmp (ruling A) — no run-<pid>, no alias, no symlink', () => {
     expect(process.env.TMPDIR).toBe(scratch.tmp);
-    const runFolder = new RegExp(`^${target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/run-\\d+$`); // Scratch.run (globalSetup): the run's own folder
-    expect(osTemp()).toMatch(runFolder); // the REAL path…
-    expect(realpathSync(osTemp())).toMatch(runFolder); // …reached through NO symlink
+    expect(osTemp()).toBe(target); // the FIXED path…
+    expect(realpathSync(osTemp())).toBe(target); // …reached through NO symlink
     expect(existsSync(`${process.cwd()}/.tmp`)).toBe(false);
   });
 
@@ -79,7 +79,7 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
       const inodes = new Set(fds.map((fd) => { try { return /^socket:\[(\d+)\]$/.exec(readlinkSync(`/proc/${pid}/fd/${fd}`))?.[1] ?? ''; } catch { return ''; } }));
       return readFileSync('/proc/net/unix', 'utf8').split('\n').slice(1).map((l) => l.trim().split(/\s+/)).filter((c) => c.length >= 8 && inodes.has(c[6] ?? '')).map((c) => c[7] ?? '');
     };
-    const probe = `${scratch.temp('h2-socket-')}/Sleep.ts`;
+    const probe = `${scratch.fixture('h2-socket')}/Sleep.ts`;
     writeFileSync(probe, 'await new Promise((resolve) => setTimeout(resolve, 2500));\n');
     const created = async (args: string[]): Promise<{ sockets: string[]; code: number | null; stderr: string }> => {
       const child = Child.spawn(args[0] ?? '', [...args.slice(1), probe], { cwd: process.cwd(), env: process.env, stdio: ['ignore', 'ignore', 'pipe'] }); // Child owns every test child
@@ -151,7 +151,7 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
   });
 
   it('list(): a recursive listing that never DESCENDS into a scratch folder; a flat recursive readdir would (seed -> RED)', () => {
-    const root = scratch.temp('h3-list-');
+    const root = scratch.fixture('h3-list');
     mkdirSync(`${root}/C/latest/test/gen/x`, { recursive: true });
     writeFileSync(`${root}/C/latest/test/gen/x/Planted.test.ts`, '');
     writeFileSync(`${root}/C/latest/test/Kept.test.ts`, '');
@@ -159,21 +159,55 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     expect((readdirSync(root, { recursive: true, encoding: 'utf8' }) as string[]).some((f) => f.endsWith('Planted.test.ts'))).toBe(true); // the flat listing SEES it
   });
 
-  it('GROWTH GUARD: sweep() removes run folders of DEAD processes and keeps live ones (seed -> RED if it did not)', () => {
-    const base = scratch.temp('h2-sweep-');
-    let dead = 4194000;
-    while ((() => { try { process.kill(dead, 0); return true; } catch (e) { return (e as { code?: string }).code === 'EPERM'; } })()) dead -= 1; // a pid with no process
-    for (const n of [`run-${dead}`, `run-${process.pid}`, 'not-a-run']) mkdirSync(`${base}/${n}`);
-    expect(scratch.sweep(base)).toEqual([`run-${dead}`]);
-    expect(readdirSync(base).sort()).toEqual(['not-a-run', `run-${process.pid}`].sort()); // live run and foreign entries untouched
+  it('H5n FIXED NAMES: a fixture is <the TEST\'S OWN component gen>/<TestFile>/<name>, WIPED and recreated on reuse; no random-name API exists', () => {
+    const m1 = new Scratch().at(new URL('../../MOF/M1/M1Catalog/latest/test/M1Catalog.test.ts', import.meta.url).href);
+    expect(m1.home).toBe(`${process.cwd()}/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/${catalog.scratchFolder}/`); // ANOTHER component: ITS gen
+    const a = scratch.fixture('h5n-fixed');
+    expect(a).toBe(`${scratch.home}BootstrapScratch.test/h5n-fixed`);
+    writeFileSync(`${a}/stale`, 'x');
+    expect(scratch.fixture('h5n-fixed')).toBe(a); // the SAME fixed folder…
+    expect(readdirSync(a)).toEqual([]); // …WIPED: a later run never trips over an earlier one (self-healing)
+    expect('temp' in scratch).toBe(false); // the random-name API is gone — unrepresentable, not merely forbidden
+    expect(() => new Scratch().fixture('x')).toThrow(/address the component first/);
+    expect(() => scratch.fixture('../escape')).toThrow(/not a plain fixed name/);
+    expect(() => new Scratch().at(pathToFileURL(`${process.cwd()}/package.json`).href)).toThrow(/not inside a component/);
   });
 
+  it('H5n LOCK per component gen: re-entrant within the run, a DEAD owner is taken over, a LIVE foreign run BLOCKS until released (seed -> RED if it did not wait)', async () => {
+    const gen = `${scratch.fixture('h5n-lock')}/held/`; // a stand-in component scratch folder
+    mkdirSync(gen);
+    scratch.lock(gen);
+    scratch.lock(gen); // re-entrant: the same run never waits for itself
+    expect(readFileSync(`${gen}lock`, 'utf8')).toBe(String(scratch.runId));
+    let dead = 4194000;
+    while ((() => { try { process.kill(dead, 0); return true; } catch (e) { return (e as { code?: string }).code === 'EPERM'; } })()) dead -= 1; // a pid with no process
+    writeFileSync(`${gen}lock`, String(dead)); // a crashed run's lock
+    scratch.lock(gen);
+    expect(readFileSync(`${gen}lock`, 'utf8')).toBe(String(scratch.runId)); // taken over, not waited on forever
+    const locker = `${scratch.fixture('h5n-locker')}/Locker.ts`;
+    const module = fileURLToPath(new URL('./Scratch.ts', import.meta.url));
+    writeFileSync(locker, `import { Scratch } from ${JSON.stringify(module)};\nconsole.log('start');\nconst t = Date.now();\nnew Scratch().lock(${JSON.stringify(gen)});\nconsole.log(String(Date.now() - t));\n`);
+    const env = { ...process.env };
+    delete env.WEB4MDA_RUN; // the child is ANOTHER run (a concurrent agent's npm test)
+    const child = Child.spawn(process.execPath, ['--import', 'tsx', locker], { cwd: process.cwd(), env, stdio: ['ignore', 'pipe', 'pipe'] });
+    let out = '';
+    child.stdout?.on('data', (d: Buffer) => (out += d.toString()));
+    const exited = new Promise<number | null>((resolve) => child.on('exit', resolve));
+    while (!out.includes('start')) await new Promise((resolve) => setTimeout(resolve, 50)); // the child RUNS and is about to lock
+    await new Promise((resolve) => setTimeout(resolve, 1000)); // we hold the lock 1 s more
+    expect(out.trim(), 'the foreign run is still WAITING while we hold the lock').toBe('start');
+    rmSync(`${gen}lock`); // we release
+    expect(await exited).toBe(0);
+    expect(Number(out.trim().split('\n').pop())).toBeGreaterThanOrEqual(900); // it waited for us…
+    expect(existsSync(`${gen}lock`)).toBe(false); // …and a standalone run releases its own lock at exit
+  }, 20000);
+
   it('the copy skips the scratch folder; a plain recursive copy would carry it (seed -> RED)', () => {
-    const from = scratch.temp('h2-copy-from-');
+    const from = scratch.fixture('h2-copy-from');
     mkdirSync(`${from}/C/latest/test/gen/inner`, { recursive: true });
     writeFileSync(`${from}/C/latest/test/gen/inner/Planted.test.ts`, '');
     writeFileSync(`${from}/C/latest/test/Kept.test.ts`, '');
-    const to = `${scratch.temp('h2-copy-to-')}/C`;
+    const to = `${scratch.fixture('h2-copy-to')}/C`;
     scratch.copy(`${from}/C`, to);
     expect(existsSync(`${to}/latest/test/Kept.test.ts`)).toBe(true);
     expect(existsSync(`${to}/latest/test/gen`)).toBe(false);

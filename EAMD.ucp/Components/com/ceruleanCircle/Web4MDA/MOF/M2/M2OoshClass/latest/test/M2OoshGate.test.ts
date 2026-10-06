@@ -25,7 +25,7 @@ const bash = (script: string): string =>
  * per call in the repo scratch after it (Tron-found, 2026-10-06).
  */
 const c2Functions = (file: string): string => {
-  const config = new Scratch().temp('oosh-config-');
+  const config = new Scratch().at(import.meta.url).fixture('oosh-config');
   try {
     return bash(`export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=${config}; source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${file}`);
   } finally {
@@ -54,7 +54,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
 
   it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const tmp = new Scratch().temp('oosh-regen-');
+    const tmp = new Scratch().at(import.meta.url).fixture('oosh-regen');
     await regen(tmp);
     for (const name of NAMES) {
       expect(existsSync(gen.oosh(name)), `committed ${gen.oosh(name)}`).toBe(true);
@@ -65,10 +65,10 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
 
   it('reproduce-consistency is FAILABLE: a DROPPED or ALTERED committed file is detected (seed -> RED)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const truth = new Scratch().temp('oosh-truth-');
+    const truth = new Scratch().at(import.meta.url).fixture('oosh-truth');
     await regen(truth);
     const truthOosh = new Generated().init(truth).ooshFolder();
-    const seeded = new Scratch().temp('oosh-seeded-');
+    const seeded = new Scratch().at(import.meta.url).fixture('oosh-seeded');
     cpSync(gen.ooshFolder(), `${seeded}/oosh`, { recursive: true });
     rmSync(`${seeded}/oosh/odocker`); // seed the e822a9f shape: a dropped generated file
     expect(readdirSync(`${seeded}/oosh`).sort()).not.toEqual(readdirSync(truthOosh).sort()); // DROP detected
@@ -88,7 +88,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
 
   it('c2-discovery is FAILABLE: a generated odocker with a dropped method lists it no longer (seed -> RED)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
-    const tmp = new Scratch().temp('oosh-c2fail-');
+    const tmp = new Scratch().at(import.meta.url).fixture('oosh-c2fail');
     await regen(tmp, ['odocker']);
     const file = new Generated().init(tmp).oosh('odocker');
     const dropped = readFileSync(file, 'utf8').replace(/^odocker\.build\(\)[^\n]*\n\{\n[\s\S]*?\n\}\n/m, '');
@@ -110,7 +110,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     m.body = ['  create.result 0 "hi $1"'];
     c.methods = [m];
     const script = new M2OoshClass().init().create(c).toSource(); // generated OOSH, not hand-written
-    const tmp = new Scratch().temp('oosh-result-');
+    const tmp = new Scratch().at(import.meta.url).fixture('oosh-result');
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
     // source /root/oosh/this -> the REAL create.result; greeter is sourced so it sets $RESULT in-process.
@@ -128,7 +128,7 @@ describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour 
     m.body = ['  true # deliberately does not call create.result'];
     c.methods = [m];
     const script = new M2OoshClass().init().create(c).toSource();
-    const tmp = new Scratch().temp('oosh-result-fail-');
+    const tmp = new Scratch().at(import.meta.url).fixture('oosh-result-fail');
     const file = `${tmp}/greeter`;
     writeFileSync(file, script);
     const out = bash(`export OOSH_DIR=${OOSH_DIR}; source ${OOSH_DIR}/this; source ${file}; greeter.hello Tron; echo "$RESULT"`).trim();

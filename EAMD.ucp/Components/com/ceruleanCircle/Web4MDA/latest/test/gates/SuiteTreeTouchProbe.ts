@@ -45,7 +45,7 @@ export class SuiteTreeTouchProbe {
         );
       // the report lives OUTSIDE the measured tree: inside it, its first appearance tripped the AC19c second net
       // (git status '?? .suite-tree-touch.json') on run 1 of every batch — a self-inflicted RED (cf8df48)
-      const reportDir = new Scratch().temp('web4mda-suite-report-');
+      const reportDir = new Scratch().at(import.meta.url).fixture('web4mda-suite-report');
       const out = `${reportDir}/suite.json`;
       const results = [];
       for (let n = 0; n < this.runs; n += 1) {
