@@ -101,7 +101,7 @@ describe('ONE STORE (I5b): the persisted mirror never outlives the disk — load
     expect(persisted, 'non-vacuous: persist() wrote the foreign namespace to disk').toBe('Web4MDA.Ior');
     expect(disk, 'non-vacuous: the checkout restored the disk to the stored value').toBe(stored);
     expect(served, 'load() must answer the DISK, not the persisted mirror').toBe(disk);
-  }, 7000); // budget = 1930ms solo x 3.3 max suite/solo inflation (item-3 timing-76661a2), rounded up
+  });
 
   it('S2b INVERTED CANARY (oopPO ruling on 3b374004): load() re-reads a persisted model by EXECUTING its code module afresh — one never-evicted module per persist->load cycle (KNOWN, DISCLOSED residual)', () => {
     const { cycles, rereads } = scratch.rereadImports('NameUuid', 3);
@@ -110,5 +110,5 @@ describe('ONE STORE (I5b): the persisted mirror never outlives the disk — load
       rereads,
       `S2b leak changed: ${rereads} re-read module imports for ${cycles} persist->load cycles. If 0, models are read back as DATA now = the leak is FIXED: retire the S2b disclosure to Tron, then remove or invert this canary (oopPO).`,
     ).toBe(cycles);
-  }, 7000); // budget = 1922ms solo x 3.3 max suite/solo inflation (item-3 timing-76661a2), rounded up
+  });
 });

@@ -54,10 +54,9 @@ class RelativeNamespace {
  * Budgets for the arms that spawn the producer in a child process (2.5x the worst OBSERVED under full-suite load).
  * ONE child: re-measured 2026-09-30 as the suite grew — 449..801 ms typical over 5 full runs on 9850d5a, but a tail of
  * 4085 ms (9850d5a) and 4367 ms (f785c57) timed the old 4000 ms budget out: 2.5 x 4367 = 10918 -> 11000.
- * TWO children (G2a): 1068 ms typical, >2900 ms once on e5b8c8b, 1574 ms max on 9850d5a: 8000 still holds.
+ * TWO children (G2a): its 8000 ms budget was STRIPPED (oopPO 2026-10-06): 8000 <= the derived default 8500 — it runs on the default.
  */
 const ONE_CHILD_MS = 11000;
-const TWO_CHILDREN_MS = 8000;
 
 /** One MOF component the model says must exist: where, and under which dotted name. */
 class ExpectedComponent {
@@ -512,7 +511,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
         rmSync(dir, { recursive: true, force: true });
       }
     }
-  }, 7000); // measured 2.0-2.8s under full load: budget = 2.5x max, rounded up (vitest.config budget rule)
+  });
 
   it('E: every MOF class\'s model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND', async () => {
     const lineage = await new RuntimeLineage().init(expected);
@@ -645,7 +644,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     } finally {
       rmSync(away, { recursive: true, force: true });
     }
-  }, TWO_CHILDREN_MS);
+  });
 
   it('G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model', () => {
     const r = new PlacementRun().init().run({ renamespace: ['M1Graph', `${ROOT}.MOF.M2`] });

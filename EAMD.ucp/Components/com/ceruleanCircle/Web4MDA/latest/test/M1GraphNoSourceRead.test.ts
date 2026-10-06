@@ -150,5 +150,5 @@ describe('AC4 behavioural — the diagrams are rendered from the MODEL: NO file 
       writeFileSync(file, text.replace("target: 'M3Element'", "target: 'M3Method'"));
     });
     expect(after.mof).not.toBe(before.mof);
-  }, 7500); // budget: 2.5x the max measured under full load (2834 ms, 3 runs) - two child renders + a copy of src/
+  });
 });
