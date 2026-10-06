@@ -19,17 +19,39 @@ const OOSH_DIR = process.env['OOSH_DIR'] ?? ''; // no machine-specific default (
 const NAMES = readdirSync(new Generated().init('').ooshFolder()).sort();
 const bash = (script: string): string =>
   Child.execSync(script, { shell: '/bin/bash', encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-const c2Functions = (file: string): string =>
-  bash(
-    `export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=$(mktemp -d); ` +
-      `source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${file}`,
-  );
+/**
+ * oosh needs a CONFIG_PATH (it writes its 5 colour env files there). It is created THROUGH Scratch and removed in the same
+ * call, even when bash throws — the former `$(mktemp -d)` was never removed: 1868 leaked /tmp/tmp.* dirs before H2, one
+ * per call in the repo scratch after it (Tron-found, 2026-10-06).
+ */
+const c2Functions = (file: string): string => {
+  const config = new Scratch().temp('oosh-config-');
+  try {
+    return bash(`export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=${config}; source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${file}`);
+  } finally {
+    rmSync(config, { recursive: true, force: true });
+  }
+};
+/** Every CONFIG_PATH-shaped dir in the ONE scratch tmp: ours (`oosh-config-*`) and the old mktemp form (`tmp.*`). */
+const configDirs = (): string[] => readdirSync(new Scratch().tmp).filter((d) => /^(oosh-config-|tmp\.)/.test(d)).sort();
 const regen = async (root: string, names = NAMES): Promise<void> => {
   await new M2OoshClass().init().generate(OOSH_DIR, names, root);
 };
 
 describe('OOSH target gate (oopTester RANK-2) — generated surface + behaviour under real oosh', () => {
   const gen = new Generated().init(''); // eamd-ucp AC5: every generated path is ASKED of the layout
+  it('a c2 run leaves 0 CONFIG_PATH dirs behind; the former $(mktemp -d) form leaves one (seed -> RED)', (ctx) => {
+    if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
+    const before = configDirs();
+    c2Functions(`${process.cwd()}/${gen.oosh('odocker')}`);
+    expect(configDirs()).toEqual(before); // 0 left behind
+    bash(`export OOSH_DIR=${OOSH_DIR}; export CONFIG_PATH=$(mktemp -d); source $OOSH_DIR/this; source $OOSH_DIR/line; source $OOSH_DIR/c2; c2.get.functions ${process.cwd()}/${gen.oosh('odocker')}`); // the seed: the old form
+    const leaked = configDirs().filter((d) => !before.includes(d));
+    expect(leaked).toHaveLength(1); // SEEN — the gate is failable
+    for (const d of leaked) rmSync(`${new Scratch().tmp}/${d}`, { recursive: true, force: true }); // the seed cleans up after itself
+    expect(configDirs()).toEqual(before);
+  });
+
   it('reproduce-consistency: committed layout oosh == regenerated (closes the e822a9f drop)', async (ctx) => {
     if (OOSH_DIR === '' || !existsSync(OOSH_DIR)) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
     const tmp = new Scratch().temp('oosh-regen-');
