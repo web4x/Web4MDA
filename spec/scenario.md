@@ -70,7 +70,7 @@ Measured: `EAMD.ucp` only ever existed as ~~`gen/EAMD.ucp/`~~ **[the top-level `
 
 S0 specs (oopPO) → S1 restore `EAMD.ucp/` (pure move, all root-relative paths rewritten atomically) → S2 Thinglish grammar + parser stubs → S3 `Ior` + `ScenarioUnit` + `ScenarioIndex` + contract stubs. oopPO ranks + sizes on fresh panels; oopExpert builds; oopTester gates; Tron rules DONE.
 
-## 6. Acceptance criteria (each failable: seed → RED by its named reason → revert → GREEN; isolated clone; cold whole suite)
+## 6. Acceptance criteria (each failable: seed → RED by its named reason → revert → GREEN; on the named sha in the shared checkout, inside the repo, in an SM-coordinated window (~~isolated clone~~ — forbidden by the scratch-location law, H7 2026-10-06); cold whole suite)
 
 - **SC1 layout:** `EAMD.ucp/Components`, `EAMD.ucp/Scenario/Index`, `EAMD.ucp/Scenario/type` exist; no bare `Components/` at the repo root ~~(S1's mechanical path rewrite had turned this into "no `EAMD.ucp/Components/`", contradicting the first clause; restored by oopPO 2026-10-01 on oopTester's finding)~~; `M1Layout`'s root == disk.
 - **SC2 index path:** `pathOf(uuid)` = 5 single-hex-char directories + `<uuid>.scenario.json` (seed: 4 chars → RED).

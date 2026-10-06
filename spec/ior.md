@@ -65,4 +65,4 @@ A version **tag never contains `.`** in the string form: the `.` separates names
 - **IOR5 parse rejects malformed text** (missing port, missing version, empty host, unknown scheme) with a named error, and writes nothing to disk.
 - **IOR6 no bare IOR string in code (I2):** no catalogued ClassModel holds an IOR as a string attribute — IOR-valued members are relationship ends to `Ior`; seed `ownerIor = ''` back → RED.
 - **IOR7 CORBA extensions (I3):** a 2-profile IOR round-trips; a `SecureTransport` survives the JSON round-trip; an unknown tag is preserved.
-- **Per increment:** isolated clone of the pushed sha; cold `npm test` on the default PATH, rc = 0 with count > 0; AC3 46/46 by name; `npm start` zero diff.
+- **Per increment:** the pushed sha in the shared checkout, inside the repo, in an SM-coordinated window (~~isolated clone~~ — forbidden by the scratch-location law, H7 2026-10-06); cold `npm test` on the default PATH, rc = 0 with count > 0; AC3 46/46 by name; `npm start` zero diff.
