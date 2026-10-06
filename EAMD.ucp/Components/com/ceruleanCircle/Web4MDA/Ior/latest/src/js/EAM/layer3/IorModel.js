@@ -10,7 +10,7 @@ export class IorModel extends ItemModel {
     super();
   }
 
-  static get references() {
+  static get referenceEnds() {
     return { typeId: RepositoryId, profiles: InternetProfile };
   }
 }

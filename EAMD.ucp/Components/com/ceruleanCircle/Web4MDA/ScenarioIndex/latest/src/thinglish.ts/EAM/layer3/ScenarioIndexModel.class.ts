@@ -7,7 +7,7 @@ export class ScenarioIndexModel extends FileModel {
     super();
   }
 
-  static get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+  static get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
     return { profile: InternetProfile };
   }
 }

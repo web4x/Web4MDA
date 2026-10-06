@@ -9,7 +9,7 @@ export class RepositoryIdModel extends ItemModel {
     super();
   }
 
-  static get references() {
+  static get referenceEnds() {
     return { namespace: Namespace, version: Version };
   }
 }

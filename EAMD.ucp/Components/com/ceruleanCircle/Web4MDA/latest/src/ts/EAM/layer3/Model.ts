@@ -54,7 +54,7 @@ export abstract class Model extends Unit {
   /**
    * Assigns a plain JSON typed against the attributes of this model class (defaulted ones optional); returns the model.
    * A SET reference end is first rebuilt as a typed instance (spec/model-json.md "Typed references", AC12 + the 2026-10-06
-   * polymorphism amendment). Each XModel declares its OWN ends as a generated `static get references()` (end → the class
+   * polymorphism amendment). Each XModel declares its OWN ends as a generated `static get referenceEnds()` (end → the class
    * to rebuild as, or a refusal sentence), RESOLVED AT GENERATION TIME by the catalog — so `Model` never imports the
    * catalog (ruling 75c82049); `init` walks the class chain (R4: declarative, the nearest declaration of an end wins).
    * A by-value component `{model, initialized, heldUnits}` becomes `new Target().init(model)` (it builds its OWN model
@@ -64,7 +64,7 @@ export abstract class Model extends Unit {
     const plain = { ...json };
     const seen = new Set();
     for (let k = this.constructor; k !== Model && k !== null; k = Object.getPrototypeOf(k)) {
-      const own = Object.getOwnPropertyDescriptor(k, 'references');
+      const own = Object.getOwnPropertyDescriptor(k, 'referenceEnds');
       const ends = own === undefined || own.get === undefined ? {} : own.get.call(k);
       for (const key of Object.keys(ends)) {
         const target = Reflect.get(ends, key);

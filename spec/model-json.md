@@ -125,7 +125,7 @@ Tron postponed the `UcpUnit<M extends Model>` decision on 2026-09-20 *while nami
 ## Typed references (oopPO, 2026-10-06 — from I6 D2)
 
 A model attribute that refers to another component or unit is declared by a **relationship end** in the model's Definition (e.g. `LinkModel`: `ior → Ior 0..1`, `folder → DefaultFolder 0..1`). The shared `init(json)` is the ONE place that rehydrates it:
-- **set, 0..1** → an INSTANCE of the declared target class, resolved by NAME through the catalog **at GENERATION time** and rendered into the XModel as `static get references()` (e.g. `{ folder: DefaultFolder, ior: Ior }`, derived from the Definition's relationship ends, never a hand table); `Model.init(json)` reads that getter — **`Model` never imports the catalog at runtime** (layering + browser purity; ruled oopPO 2026-10-06, I6 plan option A);
+- **set, 0..1** → an INSTANCE of the declared target class, resolved by NAME through the catalog **at GENERATION time** and rendered into the XModel as `static get referenceEnds()` (e.g. `{ folder: DefaultFolder, ior: Ior }`, derived from the Definition's relationship ends, never a hand table); `Model.init(json)` reads that getter — **`Model` never imports the catalog at runtime** (layering + browser purity; ruled oopPO 2026-10-06, I6 plan option A); A render of a class WITH reference ends that is not given the catalog REFUSES LOUDLY by name — it never silently omits the getter.
 - **set, 0..n** → an array of such instances;
 - **unset** → the key is OMITTED on write (`JSON.stringify` already omits `undefined`) and the attribute takes its default on read — never a throw.
 
@@ -135,11 +135,11 @@ The storage FORM is unchanged (a referenced component is stored as its JSON, BY 
 
 **Polymorphic ends (amended 2026-10-06, oopPO, from the I6.5 measurement).** The by-value JSON of a referenced component carries no type discriminator, so the rehydrated class depends on the declared target:
 - **Concrete target without concrete subclasses** → an instance of the declared class (exact).
-- **Abstract target with EXACTLY ONE concrete subclass in the catalog** (today `IorModel.profiles` → `TaggedProfile` → `InternetProfile`) → that subclass, DERIVED at generation time; generation fails LOUDLY by name when the count is not exactly one.
+- **Abstract target with EXACTLY ONE concrete subclass in the catalog** (today `IorModel.profiles` → `TaggedProfile` → `InternetProfile`) → that subclass, DERIVED at generation time; generation fails LOUDLY by name when the count is ZERO (several is the next bullet: init refuses by name).
 - **Abstract target with SEVERAL concrete subclasses** (today `TaggedProfileModel.components` → `TaggedComponent` → `SecureTransport` | `UnknownTaggedComponent`) → `init` REFUSES LOUDLY by name; it never guesses (a guess passes an `instanceof`-declared check while substituting the type — a false green).
-- **Concrete target WITH concrete subclasses** (today `LinkModel.folder` → `DefaultFolder`, 5 subclasses) → an instance of the DECLARED class. **Disclosed residual: a stored subclass instance (e.g. `NodeJSFolder`) comes back as the declared class.**
+- **Concrete target WITH concrete subclasses** (today `LinkModel.folder` → `DefaultFolder`, 5 subclasses; `RepositoryIdModel.namespace` → `Namespace`, a stored `Version` comes back a `Namespace`) → an instance of the DECLARED class. **Disclosed residual: a stored subclass instance (e.g. `NodeJSFolder`) comes back as the declared class.**
 
-- **AC12 (amended)**: for each end the rule above holds — exact / derived-unique (generation RED when not unique) / refused BY NAME / declared-class. The declared-class residual is gated as an INVERTED CANARY: a stored `NodeJSFolder` asserts back as `DefaultFolder` (GREEN while the known decay exists, RED the day a discriminator lands — then retire this disclosure).
+- **AC12 (amended)**: for each end the rule above holds — exact / derived-unique (generation RED when not unique) / refused BY NAME / declared-class. The declared-class residual is gated as an INVERTED CANARY: a stored `NodeJSFolder` asserts back as `DefaultFolder` and a stored `Version` as `Namespace` (GREEN while the known decay exists, RED the day a discriminator lands — then retire this disclosure).
 
 **OPEN for Tron (with the by-value vs by-reference fork):** a typed POLYMORPHIC reference needs a type discriminator, which is a storage-form change. Storing references BY REFERENCE (IOR, which already carries a `typeId`) would resolve both the one-store question and polymorphism.
 

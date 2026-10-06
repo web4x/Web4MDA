@@ -13,7 +13,7 @@ export class Model extends Unit {
     const plain = { ...json };
     const seen = new Set();
     for (let k = this.constructor; k !== Model && k !== null; k = Object.getPrototypeOf(k)) {
-      const own = Object.getOwnPropertyDescriptor(k, 'references');
+      const own = Object.getOwnPropertyDescriptor(k, 'referenceEnds');
       const ends = own === undefined || own.get === undefined ? {} : own.get.call(k);
       for (const key of Object.keys(ends)) {
         const target = Reflect.get(ends, key);

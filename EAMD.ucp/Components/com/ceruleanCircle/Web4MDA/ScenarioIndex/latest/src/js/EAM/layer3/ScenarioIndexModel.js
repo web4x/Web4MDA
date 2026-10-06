@@ -7,7 +7,7 @@ export class ScenarioIndexModel extends FileModel {
     super();
   }
 
-  static get references() {
+  static get referenceEnds() {
     return { profile: InternetProfile };
   }
 }

@@ -89,6 +89,7 @@ export class M2AbstractClassDefinition {
           ],
           returnType: 'M1Class[]',
           body: [
+            'this.resolving(catalog);',
             'return catalog.abstractClasses().map((c) => this.create(c));',
           ],
           visibility: 'public',

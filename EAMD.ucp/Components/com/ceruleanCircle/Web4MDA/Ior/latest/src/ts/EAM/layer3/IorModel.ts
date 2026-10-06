@@ -10,7 +10,7 @@ export class IorModel extends ItemModel {
     super();
   }
 
-  static get references(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+  static get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
     return { typeId: RepositoryId, profiles: InternetProfile };
   }
 }

@@ -189,6 +189,7 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'M1Class[]',
           body: [
+            'this.resolving(catalog);',
             "if (this.home === undefined) this.within(catalog.homeLayout(''));",
             'const classes = catalog.classes();',
             'this.declared = new Map();',

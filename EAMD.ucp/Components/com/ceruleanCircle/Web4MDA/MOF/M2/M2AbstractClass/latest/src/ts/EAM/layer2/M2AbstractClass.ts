@@ -23,6 +23,7 @@ export class M2AbstractClass extends M2TypescriptClass {
   }
 
   override createExisting(catalog: M1Catalog): M1Class[] {
+    this.resolving(catalog);
     return catalog.abstractClasses().map((c) => this.create(c));
   }
 

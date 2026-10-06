@@ -9,7 +9,7 @@ export class LinkModel extends ItemModel {
     super();
   }
 
-  static get references() {
+  static get referenceEnds() {
     return { folder: DefaultFolder, ior: Ior };
   }
 }

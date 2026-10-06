@@ -9,7 +9,7 @@ export class InternetProfileModel extends TaggedProfileModel {
     super();
   }
 
-  static get references() {
+  static get referenceEnds() {
     return { objectKey: ObjectKey };
   }
 }

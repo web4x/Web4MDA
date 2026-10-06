@@ -12,7 +12,7 @@ export class ScenarioUnitModel extends ItemModel {
     super();
   }
 
-  static get references() {
+  static get referenceEnds() {
     return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
   }
 }

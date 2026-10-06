@@ -39,6 +39,7 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   override createExisting(catalog: M1Catalog): M1Class[] {
+    this.resolving(catalog);
     if (this.home === undefined) this.within(catalog.homeLayout(''));
     const classes = catalog.classes();
     this.declared = new Map();

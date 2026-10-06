@@ -3,13 +3,14 @@ import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Model } from '../src/ts/EAM/layer3/Model.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { M2TypescriptClass } from '../../MOF/M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
 import { OoshUnit } from '../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Generated } from './Generated.js';
 
 /**
  * I6.5 — Spec 7 AC12 POLYMORPHIC reference ends (amendment a64bf146; mechanism ruling 75c82049), built by oopBashExpert.
  * The by-value JSON of a referenced component carries no type discriminator, so the rehydrated class is RESOLVED AT
- * GENERATION TIME by the catalog (`M1Catalog.referenceEnds`) and rendered into each XModel as `static get references()`;
+ * GENERATION TIME by the catalog (`M1Catalog.referenceEnds`) and rendered into each XModel as `static get referenceEnds()`;
  * `Model.init` reads it. Every rule is gated on BOTH paths a model travels (JSON TEXT and the OOSH `.env` reader):
  *  - exact / derived-unique (`IorModel.profiles` → the ONLY concrete `TaggedProfile`, `InternetProfile`);
  *  - refused BY NAME (`TaggedProfileModel.components` → `TaggedComponent`, several concrete subclasses);
@@ -128,5 +129,12 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
       repositoryId.isAbstract = was;
     }
     expect(() => new M1Catalog().init().referenceEnds()).not.toThrow();
+  });
+
+  it('a render of a class WITH reference ends that is not given the catalog REFUSES BY NAME (I6.5b) — it never silently omits the getter', () => {
+    const ior = catalog.classNamed('IorModel');
+    expect(() => new M2TypescriptClass().init().create(ior)).toThrow(/IorModel has reference ends \(typeId, profiles\) and was not given the catalog/);
+    expect(new M2TypescriptClass().init().resolving(catalog).create(ior).toSource()).toContain('static get referenceEnds()');
+    expect(() => new M2TypescriptClass().init().create(catalog.classNamed('Model'))).not.toThrow();
   });
 });

@@ -697,7 +697,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   }
 
   /**
-   * The MODEL classes whose generated `static get references()` OVERRIDES an ancestor model's (I6.5) — TypeScript renders
+   * The MODEL classes whose generated `static get referenceEnds()` OVERRIDES an ancestor model's (I6.5) — TypeScript renders
    * it `override`, every other declaring model renders it plain (`Model` declares none: the JSON mechanism stays ONE base
    * method pair, model-json AC4). Today: `InternetProfileModel` under `TaggedProfileModel`. Derived, never a hand list.
    */

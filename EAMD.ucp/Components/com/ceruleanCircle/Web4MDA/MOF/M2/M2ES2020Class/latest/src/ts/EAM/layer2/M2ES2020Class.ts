@@ -90,6 +90,8 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   create(classModel: ClassModel): M1Class {
     const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);
     if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);
+    const named = this.ends(classModel).filter((r) => r.kind === 'contains').map((r) => r.name);
+    if (this.catalog === undefined && !classModel.isInterface && !classModel.isAbstract && named.length > 0) throw new Error(`${this.directory}: ${classModel.name} has reference ends (${named.join(', ')}) and was not given the catalog - its static get referenceEnds() is resolved by the catalog at generation time; refused, never silently omitted (spec/model-json.md AC12)`);
     const derived = Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\w*$/.test(n) && !classModel.imports.some((i) => i.name === n));
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
@@ -257,7 +259,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   /**
-   * Spec 7 AC12 (I6.5; rulings a64bf146 + 75c82049), rendered by the whole JS family: `static get references()` — how
+   * Spec 7 AC12 (I6.5; rulings a64bf146 + 75c82049), rendered by the whole JS family: `static get referenceEnds()` — how
    * this MODEL's reference ends rehydrate, RESOLVED at generation time by the catalog (`createExisting` → `M1Catalog.referenceEnds`)
    * and rendered into the class, so `Model.init` reads it and `Model` never imports the catalog. DECLARATIVE (R4): only this
    * class's OWN ends (`Model.init` walks the chain). A class name → rebuild as it; a sentence → `init` refuses BY NAME.
@@ -266,7 +268,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     const ends = Object.entries(this.endsOf(c.name));
     if (ends.length === 0) return [];
     const record = ends.map(([end, to]) => `${end}: ${/^[A-Za-z_]\w*$/.test(to) ? to : `'${to}'`}`).join(', ');
-    return ['', `  static ${this.inheritsReferences(c.name) ? this.overrideKeyword(c) : ''}get references()${this.referencesReturnType()} {`, `    return { ${record} };`, '  }'];
+    return ['', `  static ${this.inheritsReferences(c.name) ? this.overrideKeyword(c) : ''}get referenceEnds()${this.referencesReturnType()} {`, `    return { ${record} };`, '  }'];
   }
 
   protected referencesReturnType(): string {
