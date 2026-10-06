@@ -1,21 +1,22 @@
+// test-subject: DefaultFolder — H5m-3 rev 3: subject by ASSERTIONS
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { DefaultFile } from '../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
-import { DefaultFolder } from '../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
-import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
-import { NodeShell } from '../src/ts/EAM/layer2/NodeShell.js';
-import { NpmDependency } from '../../NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.js';
-import { NpmPackage } from '../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
-import { Package } from '../../Package/latest/src/ts/EAM/layer2/Package.js';
-import { UcpComponent } from '../src/ts/EAM/layer2/UcpComponent.js';
-import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
-import { Version } from '../../Version/latest/src/ts/EAM/layer2/Version.js';
-import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
-import { Source } from './Source.js';
-import { Scratch } from './Scratch.js';
+import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { DefaultFile } from '../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
+import { DefaultFolder } from '../src/ts/EAM/layer2/DefaultFolder.js';
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { NodeShell } from '../../../latest/src/ts/EAM/layer2/NodeShell.js';
+import { NpmDependency } from '../../../NpmDependency/latest/src/ts/EAM/layer2/NpmDependency.js';
+import { NpmPackage } from '../../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { Package } from '../../../Package/latest/src/ts/EAM/layer2/Package.js';
+import { UcpComponent } from '../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { UcpUnit } from '../../../latest/src/ts/EAM/layer2/UcpUnit.js';
+import { Version } from '../../../Version/latest/src/ts/EAM/layer2/Version.js';
+import { Web4MDA } from '../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+import { Source } from '../../../latest/test/Source.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 
 /** What the pipeline GENERATES (spec 12 rule 6 a) — output, never scanned as a hand-written source. */
 const GENERATOR = new M1Catalog().init();

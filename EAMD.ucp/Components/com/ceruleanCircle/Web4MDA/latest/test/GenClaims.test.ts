@@ -119,7 +119,7 @@ const ALLOWANCE = [
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts :: return out.split('\\n').filter((l) => l.startsWith('{G}') || GENERATOR.isGenerated(l)).sort(); // every language written into EAMD.ucp/Components/ (spec 12 rule 6 a); a {G} path is kept so a regression to it is SEEN as uncommitted output",
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Pipeline.test.ts :: return tracked.filter((l) => l.startsWith('{G}') || GENERATOR.isGenerated(l)).sort();",
   "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/Spec.test.ts :: expect([...PATH_ALLOWANCES, 'spec/mof.md {G}x.puml [struck]'].sort()).not.toEqual(PATH_ALLOWANCES);",
-  "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/UcpComponent.test.ts :: const smuggled = \"env['X'] ?? '{G}ts/X.js'\";"
+  "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/test/UcpComponent.test.ts :: const smuggled = \"env['X'] ?? '{G}ts/X.js'\";"
 ].map((e) => e.split('{G}').join(G)).sort();
 
 describe('spec 12 inc 6 · no text outside spec/ places output in the retired generated tree (exact allowance, derived scan)', () => {
