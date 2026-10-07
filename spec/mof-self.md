@@ -2,7 +2,7 @@
 
 **Plans that changed this spec** (git-tracked, recovered verbatim; the spec wins where they differ): [spec 11 plan (2026-09-29)](plans/2026-09-29-spec11-mof-self.md)
 
-*Spec 11 — releases [mof.md](mof.md) §B ("the self-describing MDA", build held for Tron's program-level word) **for the MOF classes**. The store (iii) stays held. Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
+*Spec 11 — releases [mof.md](mof.md) §B ("the self-describing MDA", build held for Tron's program-level word) **for the MOF classes**. The store (iii) stays held **except `ScenarioIndex.put`/`get`/`has` (released 2026-10-07 by the Tron-approved references-by-IOR plan)**. Owner: oopPO. oopExpert implements, oopTester gates, Tron rules DONE.*
 
 ## Tron's directive (verbatim, 2026-09-29)
 
@@ -86,5 +86,5 @@ Measured by oopExpert on `bb0656d`:
 
 ## Out of scope
 
-- The store (iii) — still held.
+- The store (iii) — still held **except `ScenarioIndex.put`/`get`/`has` (released 2026-10-07 by the Tron-approved references-by-IOR plan)**.
 - Any producer that reads the component tree.

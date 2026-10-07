@@ -55,12 +55,17 @@ Measured: `EAMD.ucp` only ever existed as ~~`gen/EAMD.ucp/`~~ **[the top-level `
 |---|---|---|---|
 | `Ior` (+ `IorModel`: ~~`scheme`, `host`, `port`, `namespace`, `name`, `version`, `uuid`~~ **→ typed parts per [ior.md](ior.md) spec 14: `RepositoryId` + `TaggedProfile` 1..n, flat strings retire in I1**) | UcpComponent | derived `toString()` | `static parse(text)` (**implemented in spec 14 I1**) |
 | `ScenarioUnitModel extends ItemModel` | model | `ior`, `ownerIor`, `model` (incl. `links: string[]`, `copies: string[]`) | — |
-| `ScenarioUnit extends UcpComponent<ScenarioUnitModel>` | UcpComponent | getters `ior`, `ownerIor`, `uuid`, `links`, `copies`, derived `indexPath`, `typePath` | `save`, `load`, `link`, `unlink`, `copyTo`, `sync`, `resolve` |
-| `ScenarioIndex extends DefaultFolder` (model: `host`, `port`) | UcpComponent over `EAMD.ucp/Scenario/Index` | derived `pathOf(uuid)` | `put`, `get`, `has`, `remove`, `list`, `link`, `unlink`, `copy`, `sync`, `unitFor(file)` |
+| `ScenarioUnit extends UcpComponent<ScenarioUnitModel>` | UcpComponent | getters `ior`, `ownerIor`, `uuid`, `links`, `copies`, derived `indexPath`, `typePath` | `save`, `load`, `link`, `unlink`, `copyTo`, `sync`, `resolve` (all still stubs — **`ScenarioUnit.resolve` stays a stub: the ONE resolver is `Ior.resolve()`, [ior.md](ior.md) rule 9**) |
+| `ScenarioIndex extends DefaultFolder` (model: `host`, `port`) | UcpComponent over `EAMD.ucp/Scenario/Index` | derived `pathOf(uuid)` | **`put`, `get`, `has` — BODIES RELEASED 2026-10-07 (below)**; still stubs: `remove`, `list`, `link`, `unlink`, `copy`, `sync`, `unitFor(file)` |
 | `DefaultFile` contract | existing | — | `link(target)` (relative `ln -s`), `copyTo(target)`: DefaultFile + BrowserFile refuse; **NodeJSFile stubs** (stays the only `node:fs` user) |
 | `UcpComponent` | existing | — | `get scenario(): ScenarioUnit`, `initFromScenario(unit): this` |
 
-- **Every stub throws ONE named error** (e.g. `"ScenarioIndex.put: implemented in the following spec iteration (spec/scenario.md)"`) and carries that comment — no silent half-implementation.
+- **RELEASED 2026-10-07 — `ScenarioIndex.put` / `get` / `has`** (Tron approved the references-by-IOR plan in plan mode: *"cleanup done, reference by ior plan to be started"*; that approval lifts the store hold for these three ONLY — [plans/2026-10-06-references-by-ior.md](plans/2026-10-06-references-by-ior.md) R4):
+  - `put(unit)` writes the unit's scenario JSON — its references **BY REFERENCE** as IOR strings ([model-json.md](model-json.md), "Storage form") — to `pathOf(uuid)` = `EAMD.ucp/Scenario/Index/<5 shards>/<uuid>.scenario.json`, through `DefaultFile` / `NodeJSFile` (never `node:fs` directly);
+  - `get(uuid)` reads it back and rehydrates an instance of the **EXACT class** its IOR names through the namespaced class registry ([ior.md](ior.md) rule 9); absent uuid → named error, never `undefined`, never a guessed class;
+  - `has(uuid)` answers whether `pathOf(uuid)` exists.
+  - Gates write scratch ONLY in a component's own `latest/test/gen` (never the live `EAMD.ucp/Scenario/Index`). The `UnitReferencesInc2` HELD gate is narrowed to the members still held — seed a `sync` body → RED.
+- **Every OTHER stub throws ONE named error** (e.g. `"ScenarioIndex.put: implemented in the following spec iteration (spec/scenario.md)"`) and carries that comment — no silent half-implementation.
 - **All storage, retrieval, linking and copying go through the DefaultFile/DefaultFolder units** (NodeJSFile/NodeJSFolder on Node).
 - **Later (named, not now):** ONCE decides whether a scenario's referenced component is already loaded or must be loaded; one unit per file is created by `ScenarioIndex.unitFor(file)`.
 
