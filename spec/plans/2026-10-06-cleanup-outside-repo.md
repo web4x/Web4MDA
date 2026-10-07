@@ -1,6 +1,8 @@
 # CURRENT PLAN — all product work inside Web4MDA; test scratch only under `latest/test/gen`; clean up ALL the garbage
 
-> **STATUS: CURRENT — ✅ APPROVED by Tron in plan mode, 2026-10-06.** Original plan-mode file: `/root/.claude/plans/toasty-knitting-token.md`. The QUEUED next plan: [references by IOR](2026-10-06-references-by-ior.md).
+> **STATUS: CURRENT — ✅ APPROVED by Tron in plan mode, 2026-10-06.**
+> **✅ PLAN-END VERIFICATION GREEN — 2026-10-07, oopTester `abb8205c` on Web4MDA `14804fd8` (literal Verification text):** CHECKED 9 / SKIPPED 1 (V4 = Tron's DONE) / TOTAL 10 — `npm test` ×2 96/96 files 726/0/2; porcelain 0 before/after, no `.tmp`; GarbageSweep 12 patterns found 0; no random-named scratch; TestPlacement GREEN; 0 tests lost. Closing work after the H-rows: stale pre-H5x `npm start` removed by the team (its `.tmp` was the cause of the last 2 reds); `/.tmp/` git-ignored + never-tracked gate `3f5acda1` (Tron 2026-10-07); orphan-fixture prune at run start `14804fd8` (a moved test no longer orphans its scratch; ONE rule in `Scratch`). **AWAITING TRON'S DONE.**
+ Original plan-mode file: `/root/.claude/plans/toasty-knitting-token.md`. The QUEUED next plan: [references by IOR](2026-10-06-references-by-ior.md).
 
 *Stored 2026-10-05 as the NEXT plan (oopPO, Tron's verbatim below) — it is CURRENT now: the move/IOR plan of record (`d729ecd`, I0–I6 + I4c/I4d/I5/I6) is finished and pushed (`59e6363`). Re-measured 2026-10-06 by oopPO. On approval this plan is committed to Web4MDA **`spec/plans/2026-10-06-cleanup-outside-repo.md`** and linked from `spec/index.md` — plans live IN THE SPEC, never in the agent folder.*
 
