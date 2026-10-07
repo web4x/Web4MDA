@@ -31,6 +31,27 @@ const PACKAGE = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA';
  * is matched by NAME, so the name-only const counts as a use. It has the shape of the gate's own GREEN twin; closing it
  * is the coverage path above, not one more text rule.
  */
+/**
+ * CodeText — a source text with every LITERAL blanked, the ONE rule both scanners use (uses() and AssertionSubject; oopPO, hole
+ * found in R2 s2: a variable `a` was credited for every letter a inside an assertion message). Comments and regex literals are
+ * removed; string and template literals become "" unless `keep` holds (uses(): a child-script module load is code another
+ * process runs). RESIDUAL: a division `a / b / c` after whitespace reads as a regex literal and is dropped — never a false GREEN.
+ */
+class CodeText {
+  private static readonly LITERALS = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|(?<=[(,=:[!&|?{};\s])\/(?![*/])(?:[^/\\\n[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g;
+  private text = '';
+  constructor() {}
+
+  init(text: string): this {
+    this.text = text;
+    return this;
+  }
+
+  stripped(keep: (literal: string) => boolean = () => false): string {
+    return this.text.replace(CodeText.LITERALS, (t) => (t.startsWith('/') ? '' : keep(t) ? t : '""'));
+  }
+}
+
 class TestPlacement {
   private seeds: Map<string, string> = new Map();
   private classes: Map<string, Set<string>> = new Map();
@@ -121,10 +142,7 @@ class TestPlacement {
     // ONE left-to-right alternation; a REGEX LITERAL is a token too (H5m-3: FileUnitsMigration's /`(\w+)/ holds ONE backtick —
     // read as a template it swallowed the code up to the next backtick, the class use included = a false RED). RESIDUAL: a
     // division written `a / b / c` after whitespace reads as a regex literal and is dropped — never a false GREEN.
-    const code = this.withoutImports(this.read(file)).replace(
-      /\/\/[^\n]*|\/\*[\s\S]*?\*\/|(?<=[(,=:[!&|?{};\s])\/(?![*/])(?:[^/\\\n[]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\/[a-z]*|'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g,
-      (t) => (t.startsWith('/') ? '' : this.load(name).test(t) ? t : '""'),
-    );
+    const code = new CodeText().init(this.withoutImports(this.read(file))).stripped((t) => this.load(name).test(t));
     return new RegExp(`\\b${name}\\b`).test(code);
   }
 
@@ -285,7 +303,7 @@ class AssertionSubject {
   init(path: string, text: string = readFileSync(path, 'utf8')): this {
     this.name = path.split('/').pop()?.replace(/\.test\.ts$/, '') ?? '';
     const imports = /^import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+'(\.[^']+)';/gm;
-    const body = text.replace(imports, '');
+    const body = new CodeText().init(text.replace(imports, '')).stripped(); // literals never credit (seeds a/b/c below)
     const names = new Map<string, string>();
     for (const m of text.matchAll(imports)) {
       const target = normalize(`${dirname(path)}/${m[2] ?? ''}`);
@@ -370,5 +388,27 @@ describe('H5m-3 — a test stays in Web4MDA/latest/test ONLY as A or derived tes
     const text = "// test-support: a self-declared exemption\nimport { expect, it } from 'vitest';\nimport { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';\nit('x', () => {\n  const catalog = new M1Catalog().init();\n  expect(catalog.classes().length).toBeGreaterThan(0);\n  expect(catalog.scratchFolder).toBe('test/gen');\n  expect(catalog.isScratch('a/latest/test/gen')).toBe(true);\n});\n";
     expect(new AssertionSubject().init(as, text).verdict).toBe('FOREIGN MOF/M1/M1Catalog'); // marker present, still RED
     expect(new AssertionSubject().init(as, text.replace(/\n {2}expect\(catalog\.(scratchFolder|isScratch)[^\n]*/g, '')).verdict).toBe('test-support'); // the assertions, not the marker, decide
+  });
+});
+
+describe('AssertionSubject credits CODE only — string, template and regex literals never credit a subject (oopPO, hole found in R2 s2)', () => {
+  const as = `${PACKAGE}/latest/test/SeedLiterals.test.ts`;
+  const imp = "import { expect, it } from 'vitest';\nimport { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';\n";
+  const credit = (text: string): number => new AssertionSubject().init(as, text).attribution.get('MOF/M1/M1Catalog') ?? 0;
+
+  it('seed (a): a subject variable named only inside assertion MESSAGES (string, double-quoted, template) is NOT credited', () => {
+    expect(credit(`${imp}it('x', () => {\n  const a = new M1Catalog().init();\n  void a;\n  expect(1, 'a a a').toBe(1);\n  expect(2, "a").toBe(2);\n  expect(3, \`a\`).toBe(3);\n});\n`)).toBe(0);
+  });
+
+  it('seed (b): a variable whose STRING VALUE holds an imported name is NOT typed by it', () => {
+    expect(credit(`${imp}it('x', () => {\n  const label = 'M1Catalog';\n  expect(label).toBe('x');\n});\n`)).toBe(0);
+  });
+
+  it('seed (c): a REGEX LITERAL inside an assertion does not credit a same-named variable', () => {
+    expect(credit(`${imp}it('x', () => {\n  const a = new M1Catalog().init();\n  void a;\n  expect(/a/.test('b')).toBe(false);\n});\n`)).toBe(0);
+  });
+
+  it('control: a REAL use in assertion code IS credited (stripping removes literals, never code)', () => {
+    expect(credit(`${imp}it('x', () => {\n  const a = new M1Catalog().init();\n  expect(a.classes().length, 'a real use').toBeGreaterThan(0);\n});\n`)).toBe(1);
   });
 });
