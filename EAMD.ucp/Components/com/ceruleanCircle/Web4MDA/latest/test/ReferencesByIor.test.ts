@@ -1,0 +1,160 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { Model } from '../src/ts/EAM/layer3/Model.js';
+import { Mof } from '../src/ts/EAM/layer2/Mof.js';
+import { InternetProfile } from '../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { ScenarioIndex } from '../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
+import { ScenarioIndexModel } from '../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
+import { Loaded } from './Loaded.js';
+
+/**
+ * R3 gate (plan references-by-IOR, AMENDED 09d2982c; spec/model-json.md "Storage form: BY REFERENCE", AC12) — written
+ * RED-FIRST in R3 s0: every arm that the build makes true is `it.fails` until the R3 step that lands it flips it to `it`
+ * (vitest REDs an `it.fails` the moment it passes). Everything is DERIVED, never a hand list:
+ *  - models = concrete catalog classes whose live class extends Model; ends = their relationship ends that are keys of
+ *    the live `toJSON()` (the rule TypedReferences and OoshUnit use);
+ *  - the Ior FAMILY (case A) = `Ior` plus every target reachable from `IorModel` through reference ends (the parts the
+ *    Ior owns, and every subclass of a member — InternetProfile IS a TaggedProfile); every other end is case B (a unit,
+ *    stored as its own typed IOR, READ back only through R4's resolve). Measured at s0: 14 ends = 12 case A + 2 case B
+ *    (LinkModel.folder, ScenarioUnitModel.links) — oopPO's count at 09d2982c, derived here independently.
+ * (d) OoshUnit: its existing gates (TypedReferences, OoshUnit tests) stay green — nothing new here; its IOR-string arm is R5.
+ */
+type Ctor = new () => { init(): unknown };
+type End = { model: string; name: string; target: string; many: boolean; family: boolean };
+
+const loaded = await new Loaded().init();
+const fields = (o: unknown): Record<string, unknown> => o as Record<string, unknown>;
+const isModel = (c: unknown): c is new () => Model => typeof c === 'function' && c.prototype instanceof Model;
+const models = new Map<string, new () => Model>();
+const concrete = new Map<string, Ctor>();
+const ends: End[] = [];
+
+/**
+ * An initialized instance of `target` — a STRICT concrete SUBCLASS first when the catalog has one (NodeJSFolder for
+ * DefaultFolder, Version for Namespace): storing the declared class itself would survive the by-value `init` trivially and
+ * prove nothing about the EXACT class (measured in s0: the case-B read arm passed on DefaultFolder). Else the target itself.
+ */
+const build = (target: string): unknown => {
+  const type = loaded.ctor(target) as Function;
+  for (const c of [...[...concrete.values()].filter((k) => k.prototype instanceof type), type as Ctor]) {
+    try {
+      return new c().init();
+    } catch {
+      // not buildable without arguments — try the next concrete subclass
+    }
+  }
+  throw new Error(`ReferencesByIor: no buildable instance of '${target}' in the catalog`);
+};
+const element = (value: unknown, many: boolean): unknown => (many && Array.isArray(value) ? value[0] : value);
+
+/** BY REFERENCE (AC12 a): an IOR string, or an array of them — and never another unit's fields. */
+const byReference = (stored: unknown): boolean =>
+  (typeof stored === 'string' || (Array.isArray(stored) && stored.length > 0 && stored.every((s) => typeof s === 'string'))) &&
+  !/"(model|initialized|heldUnits)"/.test(JSON.stringify(stored));
+
+/** One end, SET, serialized through JSON TEXT: the model, the value set on the end, and the parsed stored JSON. */
+const stored = (end: End): { model: Model; value: unknown; json: Record<string, unknown> } => {
+  const M = models.get(end.model);
+  if (M === undefined) throw new Error(`fixture: ${end.model}`);
+  const model = new M();
+  const value = build(end.target);
+  fields(model)[end.name] = end.many ? [value] : value;
+  return { model, value, json: JSON.parse(JSON.stringify(model)) as Record<string, unknown> };
+};
+
+/** The ONE store this gate opens (case B writes the target's own IOR from its profile — spec/ior.md rule 8). */
+const store = new ScenarioIndex().init(
+  new ScenarioIndexModel().init({
+    name: 'r3-store',
+    profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: undefined }),
+  }),
+);
+
+beforeAll(() => {
+  for (const c of loaded.models.filter((m) => !m.isAbstract && !m.isInterface)) {
+    const k = loaded.ctor(c.name);
+    if (typeof k === 'function') concrete.set(c.name, k as Ctor);
+    if (isModel(k)) models.set(c.name, k);
+  }
+  const all: Omit<End, 'family'>[] = [];
+  for (const [name, M] of models) {
+    const keys = new Set(Object.keys(new M().toJSON()));
+    for (const r of loaded.models.find((c) => c.name === name)?.relationships ?? []) {
+      if (keys.has(r.name)) all.push({ model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n') });
+    }
+  }
+  // the Ior family: Ior, every target its models reach, and every SUBCLASS of a member (InternetProfile is a TaggedProfile)
+  const family = new Set(['Ior']);
+  const subclassesOf = (name: string): string[] => {
+    const type = loaded.ctor(name);
+    return typeof type === 'function' ? [...concrete].filter(([, k]) => k.prototype instanceof type).map(([n]) => n) : [];
+  };
+  for (let grew = true; grew; ) {
+    const before = family.size;
+    for (const e of all) if (family.has(e.model.replace(/Model$/, ''))) family.add(e.target);
+    for (const member of [...family]) for (const sub of subclassesOf(member)) family.add(sub);
+    grew = family.size > before;
+  }
+  for (const e of all) ends.push({ ...e, family: family.has(e.target) });
+  Mof.open(store);
+});
+afterAll(() => Mof.close());
+
+describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 as amended at 09d2982c)', () => {
+  it('the DERIVED ends are non-vacuous and split into case A (Ior family) and case B (units)', () => {
+    expect(ends.length).toBeGreaterThan(10);
+    expect(ends.filter((e) => e.family).length).toBeGreaterThan(0);
+    expect(ends.filter((e) => !e.family).length).toBeGreaterThan(0);
+    expect(ends.filter((e) => e.target === 'Version' || e.target === 'Namespace').every((e) => e.family)).toBe(true); // Version/Namespace are Ior parts (case A)
+  });
+
+  it('the BY-REFERENCE predicate is failable: it rejects a by-value write and accepts IOR strings (seed by injection)', () => {
+    expect(byReference({ model: {}, initialized: true, heldUnits: [] })).toBe(false); // the by-value write → RED
+    expect(byReference([{ model: {} }])).toBe(false);
+    expect(byReference(['ior:instance://h:1/Web4MDA.DefaultFolder.latest/u', { model: {} }])).toBe(false);
+    expect(byReference('ior:instance://h:1/Web4MDA.DefaultFolder.latest/u')).toBe(true);
+    expect(byReference(['ior:instance://h:1/Web4MDA.Link.latest/u'])).toBe(true);
+  });
+
+  it.fails('(a) EVERY end is stored as IOR string(s), never {model, initialized, heldUnits} (R3 s1 flips this)', () => {
+    const byValue = ends.filter((e) => !byReference(stored(e).json[e.name])).map((e) => `${e.model}.${e.name}`);
+    expect(byValue).toEqual([]);
+  });
+
+  it.fails('(b) every case-A end round-trips through the JSON TEXT path as its EXACT class — Version and TaggedProfile.components included (R3 s2 flips this)', () => {
+    const decayed: string[] = [];
+    for (const e of ends.filter((k) => k.family)) {
+      try {
+        const { json, value } = stored(e);
+        const M = models.get(e.model);
+        if (M === undefined) throw new Error(`fixture: ${e.model}`);
+        const back = element(fields(new M().init(json as never))[e.name], e.many);
+        if (back === undefined || back === null || (back as object).constructor !== (element(value, e.many) as object).constructor) decayed.push(`${e.model}.${e.name}`);
+      } catch (error) {
+        decayed.push(`${e.model}.${e.name}: ${(error as Error).message.slice(0, 80)}`); // a refusal is listed BY NAME, never aborts the arm
+      }
+    }
+    expect(decayed).toEqual([]);
+  });
+
+  it.fails("(c) every case-B end stores the target's EXACT own IOR (write side; R3 s1 flips this)", () => {
+    const wrong: string[] = [];
+    for (const e of ends.filter((k) => !k.family)) {
+      const { json, value } = stored(e);
+      const own = String(Reflect.get(element(value, e.many) as object, 'ownIor'));
+      if (element(json[e.name], e.many) !== own) wrong.push(`${e.model}.${e.name}`);
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it.fails('(c) a case-B end READS back as its EXACT class — needs Ior.resolve + ScenarioIndex.get (R4 flips this)', () => {
+    const decayed: string[] = [];
+    for (const e of ends.filter((k) => !k.family)) {
+      const { json, value } = stored(e);
+      const M = models.get(e.model);
+      if (M === undefined) throw new Error(`fixture: ${e.model}`);
+      const back = element(fields(new M().init(json as never))[e.name], e.many);
+      if (back === undefined || back === null || (back as object).constructor !== (element(value, e.many) as object).constructor) decayed.push(`${e.model}.${e.name}`);
+    }
+    expect(decayed).toEqual([]);
+  });
+});
