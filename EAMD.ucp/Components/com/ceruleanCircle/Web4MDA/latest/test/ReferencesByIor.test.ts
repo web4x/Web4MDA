@@ -9,6 +9,7 @@ import { Loaded } from './Loaded.js';
 /**
  * R3 gate (plan references-by-IOR, AMENDED 09d2982c; spec/model-json.md "Storage form: BY REFERENCE", AC12) — written
  * RED-FIRST in R3 s0: every arm that the build makes true is `it.fails` until the R3 step that lands it flips it to `it`
+ * ((a) and (c-write) flipped in R3 s1: the generic by-reference Model.toJSON + UcpUnit/Ior.toReference)
  * (vitest REDs an `it.fails` the moment it passes). Everything is DERIVED, never a hand list:
  *  - models = concrete catalog classes whose live class extends Model; ends = their relationship ends that are keys of
  *    the live `toJSON()` (the rule TypedReferences and OoshUnit use);
@@ -46,10 +47,15 @@ const build = (target: string): unknown => {
 };
 const element = (value: unknown, many: boolean): unknown => (many && Array.isArray(value) ? value[0] : value);
 
-/** BY REFERENCE (AC12 a): an IOR string, or an array of them — and never another unit's fields. */
-const byReference = (stored: unknown): boolean =>
-  (typeof stored === 'string' || (Array.isArray(stored) && stored.length > 0 && stored.every((s) => typeof s === 'string'))) &&
-  !/"(model|initialized|heldUnits)"/.test(JSON.stringify(stored));
+/**
+ * BY REFERENCE (AC12 a, Tron ruling C at 58f9eaef): ONE stored value is an IOR string (A1 a whole Ior, B a unit) or the
+ * class-TAGGED JSON of an owned IOR part (A2: `{ class: '<ns>.<Name>', ...its model }`) — never a unit's
+ * `{model, initialized, heldUnits}`, never an untagged object. A 0..n end is a non-empty array of such values.
+ */
+const one = (v: unknown): boolean =>
+  typeof v === 'string' ||
+  (v !== null && typeof v === 'object' && !Array.isArray(v) && typeof Reflect.get(v, 'class') === 'string' && !/"(model|initialized|heldUnits)"/.test(JSON.stringify(v)));
+const byReference = (stored: unknown): boolean => (Array.isArray(stored) ? stored.length > 0 && stored.every(one) : one(stored));
 
 /** One end, SET, serialized through JSON TEXT: the model, the value set on the end, and the parsed stored JSON. */
 const stored = (end: End): { model: Model; value: unknown; json: Record<string, unknown> } => {
@@ -113,9 +119,14 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     expect(byReference(['ior:instance://h:1/Web4MDA.DefaultFolder.latest/u', { model: {} }])).toBe(false);
     expect(byReference('ior:instance://h:1/Web4MDA.DefaultFolder.latest/u')).toBe(true);
     expect(byReference(['ior:instance://h:1/Web4MDA.Link.latest/u'])).toBe(true);
+    expect(byReference({ name: 'latest' })).toBe(false); // a part WITHOUT its class tag → RED (the decay would return)
+    expect(byReference([{ class: 'Web4MDA.Ior.SecureTransport' }, { name: 'x' }])).toBe(false);
+    expect(byReference({ class: 'Web4MDA.Version', model: {}, initialized: true })).toBe(false); // a unit's fields under a tag → RED
+    expect(byReference({ class: 'Web4MDA.Version', name: 'latest' })).toBe(true); // A2: an owned part, tagged
+    expect(byReference([{ class: 'Web4MDA.Ior.SecureTransport', profile: 0 }])).toBe(true);
   });
 
-  it.fails('(a) EVERY end is stored as IOR string(s), never {model, initialized, heldUnits} (R3 s1 flips this)', () => {
+  it('(a) EVERY end is stored BY REFERENCE — IOR string(s), or the class-tagged JSON of an owned IOR part; never a unit by value (FLIPPED in R3 s1)', () => {
     const byValue = ends.filter((e) => !byReference(stored(e).json[e.name])).map((e) => `${e.model}.${e.name}`);
     expect(byValue).toEqual([]);
   });
@@ -136,7 +147,7 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     expect(decayed).toEqual([]);
   });
 
-  it.fails("(c) every case-B end stores the target's EXACT own IOR (write side; R3 s1 flips this)", () => {
+  it("(c) every case-B end stores the target's EXACT own IOR (write side; FLIPPED in R3 s1)", () => {
     const wrong: string[] = [];
     for (const e of ends.filter((k) => !k.family)) {
       const { json, value } = stored(e);

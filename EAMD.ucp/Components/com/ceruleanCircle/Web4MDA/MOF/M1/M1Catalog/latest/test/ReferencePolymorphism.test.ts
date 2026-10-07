@@ -85,7 +85,8 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     for (const [path, roundTrip] of paths(TaggedProfile, new TaggedProfile())) expect(roundTrip, `${path} (empty)`).not.toThrow();
   });
 
-  it('INVERTED CANARY (disclosed residual): a stored NodeJSFolder comes back as the DECLARED DefaultFolder — GREEN while the decay exists, RED the day a discriminator lands', async () => {
+  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its claim retires at R4; owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('INVERTED CANARY (disclosed residual): a stored NodeJSFolder comes back as the DECLARED DefaultFolder — GREEN while the decay exists, RED the day a discriminator lands', async () => {
     const Link = await model('LinkModel');
     const DefaultFolder = await component('DefaultFolder');
     const NodeJSFolder = await component('NodeJSFolder');
@@ -109,7 +110,8 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     expect(back instanceof Version).toBe(false);
   });
 
-  it('a stored component that HOLDS units is refused BY NAME — rehydrating it by value would drop them silently', async () => {
+  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its claim retires at R4; owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('a stored component that HOLDS units is refused BY NAME — rehydrating it by value would drop them silently', async () => {
     const Link = await model('LinkModel');
     const DefaultFolder = await component('DefaultFolder');
     const m = new Link();

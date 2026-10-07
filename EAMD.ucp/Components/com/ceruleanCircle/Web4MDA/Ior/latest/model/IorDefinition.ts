@@ -135,6 +135,27 @@ export class IorDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
+          uuid: '267458a9-a377-451f-9aa2-308f0440b804',
+          name: 'parts',
+          returnType: 'Array<Function>',
+          body: [
+            'return [TaggedProfile, TaggedComponent, RepositoryId, ObjectKey, Namespace]; // the parts an Ior OWNS (A2) — InternetProfile, Version and the concrete components by inheritance',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '6a657237-509a-4fc2-9f3b-5546ca13e2c5',
+          name: 'toReference',
+          returnType: 'unknown',
+          body: [
+            'return this.toString(); // A1: a whole Ior is stored as its IOR string',
+          ],
+          visibility: 'public',
+          isOverride: true,
+        }),
+        new MethodModel().init({
           uuid: '0da5bfaa-11b9-4f75-9f9f-1d4bff458569',
           name: 'componentsJSON',
           returnType: 'Array<Record<string, unknown>>',

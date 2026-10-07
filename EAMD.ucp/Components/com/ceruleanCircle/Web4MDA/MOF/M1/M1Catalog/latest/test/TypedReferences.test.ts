@@ -131,7 +131,8 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(failures, failures.join(' | ')).toEqual([]);
   });
 
-  it('SET references (AC12 amended): exact / derived-unique ends rehydrate TYPED, an end with SEVERAL concrete subclasses REFUSES BY NAME — on the JSON TEXT path AND the OOSH reader', async () => {
+  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its typed-rehydration claim retires at s2 (case A) + R4 (case B); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('SET references (AC12 amended): exact / derived-unique ends rehydrate TYPED, an end with SEVERAL concrete subclasses REFUSES BY NAME — on the JSON TEXT path AND the OOSH reader', async () => {
     const failures: string[] = [];
     for (const [name, M] of models) {
       const own = ends.filter((e) => e.model === name);
@@ -176,7 +177,8 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(failures, failures.join(' | ')).toEqual([]);
   });
 
-  it('AC12 INVERTED CANARIES (disclosed residual): a stored SUBCLASS instance comes back as the DECLARED class — GREEN while the decay exists, RED the day a discriminator lands', async () => {
+  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its decay claim retires at s2 (Version) + R4 (NodeJSFolder); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('AC12 INVERTED CANARIES (disclosed residual): a stored SUBCLASS instance comes back as the DECLARED class — GREEN while the decay exists, RED the day a discriminator lands', async () => {
     const residual = ends.filter((e) => e.kind === 'residual');
     const checked: string[] = [];
     const failures: string[] = [];
@@ -256,7 +258,8 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(seeded, 'the JSON TEXT path reports the injected fault').toContain('SeededThrowingModel [json]: TypeError: SEEDED: injected serialization fault');
   });
 
-  it('the literal init(m.toJSON()) is NOT an oracle: it hands back the SAME live instance (no serialization boundary crossed)', async () => {
+  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s1 (toJSON no longer hands back live instances — the premise is gone); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('the literal init(m.toJSON()) is NOT an oracle: it hands back the SAME live instance (no serialization boundary crossed)', async () => {
     const Link = models.get('LinkModel');
     expect(Link).toBeDefined();
     if (Link === undefined) return;

@@ -7,6 +7,8 @@ classDiagram
     +objectKey ObjectKey | undefined
     +isTyped boolean
     +toString() string
+    +parts$ Array<Function>
+    +toReference() unknown
     +componentsJSON Array<Record<string, unknown>>
     +withComponents(json) this
     +parse(text)$ Ior

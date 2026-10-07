@@ -52,8 +52,13 @@ export abstract class Model extends Unit {
 
   /** The model's attributes as plain JSON — exactly its data keys, no methods. (Body is plain ES2020: it is generated into JavaScript verbatim.) */
   toJSON(): Json<this> {
-    return Object.fromEntries(Object.entries(this)) as Json<this>;
+    return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => { // BY REFERENCE (spec/model-json.md Storage form): a referenced unit / Ior / IOR part answers for itself
+      const stored = Array.isArray(value) ? value.map((v) => v?.toReference?.() ?? v) : (value?.toReference?.() ?? value);
+      const components = Array.isArray(value) ? value.map((v) => v?.componentsJSON ?? []) : (value?.componentsJSON ?? []);
+      return components.flat().length > 0 ? [[key, stored], [`${key}Components`, components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped
+    })) as Json<this>;
   }
+
 
   /**
    * Assigns a plain JSON typed against the attributes of this model class (defaulted ones optional); returns the model.

@@ -84,6 +84,12 @@ export class UcpUnit extends File {
     return parse.call(Mof.loadedClass('Web4MDA.Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);
   }
 
+  toReference() {
+    const parts = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parts'); // the IOR PARTS are declared by the Ior itself — never a list held here
+    if (Array.isArray(parts) && parts.some((p) => this instanceof p)) return { class: Mof.key(String(Reflect.get(this.constructor, 'namespace') ?? ''), this.constructor.name), ...this.model.toJSON?.() }; // A2: an owned part, class-TAGGED JSON (Tron 2026-10-07: C)
+    return this.ownIor.toString(); // B: a unit is stored BY REFERENCE, never by value
+  }
+
   get references() {
     return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
   }

@@ -48,6 +48,14 @@ export class Ior extends UcpComponent<IorModel> {
     return `ior:${key?.isInstance === true ? 'instance' : 'component'}://${addresses === '' ? ':0' : addresses}/${type}${key?.toString() ?? ''}`;
   }
 
+  static get parts(): Array<Function> {
+    return [TaggedProfile, TaggedComponent, RepositoryId, ObjectKey, Namespace]; // the parts an Ior OWNS (A2) — InternetProfile, Version and the concrete components by inheritance
+  }
+
+  override toReference(): unknown {
+    return this.toString(); // A1: a whole Ior is stored as its IOR string
+  }
+
   get componentsJSON(): Array<Record<string, unknown>> {
     // rule 6: the tagged components, serialized NEXT TO the IOR string (never inside it), each naming its profile
     return this.profiles.flatMap((p, profile) => p.components.map((c) => ({ profile: profile, ...c.json })));

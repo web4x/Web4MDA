@@ -24,7 +24,7 @@ describe('M2ES2020Class', () => {
     expect(iface).toContain('  static get implements() {\n    return [];\n  }');
     expect(model).toContain("import { Unit } from './Unit.js';\n\nexport class Model extends Unit {\n  constructor() {\n    super();\n  }");
     expect(model).not.toContain('export type');
-    expect(model).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
+    expect(model).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => {'); // R3 s1: BY REFERENCE, the cast stripped in ES2020
     expect(model).not.toContain(' as Json');
     expect(ucp).toContain('  model = {};');
     expect(ucp).toContain('  init(json) {');

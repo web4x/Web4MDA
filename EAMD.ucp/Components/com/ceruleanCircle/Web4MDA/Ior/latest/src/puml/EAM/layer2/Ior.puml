@@ -7,6 +7,8 @@ class Ior extends UcpComponent {
   +objectKey: ObjectKey | undefined
   +isTyped: boolean
   +toString(): string
+  +{static} parts: Array<Function>
+  +toReference(): unknown
   +componentsJSON: Array<Record<string, unknown>>
   +withComponents(json: Array<Record<string, unknown>>): this
   +{static} parse(text: string): Ior

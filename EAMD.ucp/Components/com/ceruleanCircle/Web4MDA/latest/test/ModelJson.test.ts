@@ -115,7 +115,7 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     expect(ts).toContain('export type Json<M> = ');
     expect(ts).toContain('  toJSON(): Json<this> {');
     expect(ts).toContain('  init(json: Init<this>): this {');
-    expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this));\n  }');
+    expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).toContain('  toJSON() {\n    return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => {'); // R3 s1: BY REFERENCE (+ ior.md rule 6 components beside)
     expect(readFileSync(gen.classFile('Model', 'thinglish.js', 'Model.class.js'), 'utf8')).not.toMatch(/\bas\s+Json|export type/);
   });
 

@@ -124,6 +124,13 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return parse.call(Mof.loadedClass('Web4MDA.Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);
   }
 
+  /** How this unit is stored when another model references it (spec/model-json.md Storage form, Tron ruling C). */
+  toReference(): unknown {
+    const parts = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parts'); // the IOR PARTS are declared by the Ior itself — never a list held here
+    if (Array.isArray(parts) && parts.some((p) => this instanceof p)) return { class: Mof.key(String(Reflect.get(this.constructor, 'namespace') ?? ''), this.constructor.name), ...this.model.toJSON?.() }; // A2: an owned part, class-TAGGED JSON (Tron 2026-10-07: C)
+    return this.ownIor.toString(); // B: a unit is stored BY REFERENCE as its own typed IOR, never by value
+  }
+
   /** Where this unit is referenced from (spec/ucp.md T5.4) — its model's tracked FROZEN SNAPSHOTS: read-only at every depth. */
   get references(): readonly Readonly<RelationshipModel>[] {
     return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
