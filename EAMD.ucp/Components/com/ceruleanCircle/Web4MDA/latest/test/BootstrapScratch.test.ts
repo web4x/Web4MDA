@@ -25,7 +25,9 @@ class ScratchMirrors {
   }
   gitignored(text: string = readFileSync('.gitignore', 'utf8')): boolean {
     const lines = text.split('\n');
-    return lines.includes(`**/latest/${this.catalog.scratchFolder}/`) && !lines.some((l) => /^\/?\.tmp\/?$/.test(l)); // the folder, and NO alias line (Tron)
+    // the scratch folder, AND the repo-root .tmp — Tron 2026-10-07 "git ignored and never in the repo" (supersedes the H5x
+    // "no .tmp line" clause, which banned the line as evidence of an alias; .tmp is now a live tool dir that must stay out)
+    return lines.includes(`**/latest/${this.catalog.scratchFolder}/`) && lines.includes('/.tmp/');
   }
   /** A key of the repo-root `.npmrc` (`key=value`, `;`/`#` comments ignored); '' when absent. */
   npmrc(key: string, text: string = readFileSync('.npmrc', 'utf8')): string {
@@ -138,7 +140,7 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     expect(mirrors.bootstrapNamed('scratchTmp', boot.replace(/const scratchTmp = .*\n/, ''))).toBe(''); // naming NO path is RED too
     const ignore = readFileSync('.gitignore', 'utf8');
     expect(mirrors.gitignored(ignore.replace('**/latest/test/gen/\n', ''))).toBe(false);
-    expect(mirrors.gitignored(`${ignore}/.tmp\n`)).toBe(false); // an alias line coming back is RED
+    expect(mirrors.gitignored(ignore.replace('/.tmp/\n', ''))).toBe(false); // the .tmp line dropped is RED (Tron 2026-10-07)
     const ts = readFileSync('tsconfig.test.json', 'utf8');
     expect(mirrors.typecheckExcluded(ts.replace(',\n    "EAMD.ucp/Components/**/latest/test/gen/**"', ''))).toBe(false);
   });
@@ -256,5 +258,45 @@ describe('b2 — Scratch.at() accepts ONLY the calling module\'s own import.meta
 
   it('the structural exception is EXACTLY this file, by path: Scratch\'s own test may address another component (to prove derivation)', () => {
     expect(() => new Scratch().at(foreign)).not.toThrow(); // addressing only — nothing is written into the other component
+  });
+});
+
+/**
+ * Tron 2026-10-07 (verbatim via oopPO): "make sure /var/dev/Workspaces/web4x/Web4MDA/.tmp is git ignored and never in the
+ * repo". Judged by GIT itself, not by the spelling of .gitignore: `.tmp` is check-ignored AND `git ls-files .tmp` is empty.
+ */
+class TmpExclusion {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /** In the git repository at `cwd`: is `.tmp` ignored (probed with a path that need not exist) and is nothing under it tracked? */
+  holds(cwd: string = process.cwd()): boolean {
+    const ignored = Child.spawnSync('git', ['check-ignore', '-q', '.tmp/probe'], { cwd }).status === 0;
+    const tracked = String(Child.execFileSync('git', ['ls-files', '--', '.tmp'], { cwd, encoding: 'utf8' })).trim();
+    return ignored && tracked === '';
+  }
+}
+
+describe('.tmp is git-ignored and never in the repo (Tron 2026-10-07)', () => {
+  it('GREEN on the real repository: git check-ignores .tmp and tracks nothing under it', () => {
+    expect(new TmpExclusion().init().holds()).toBe(true);
+  });
+
+  it('failable, in a scratch git repo seeded from the REAL .gitignore: the ignore line dropped -> RED; a force-added .tmp file -> RED', () => {
+    const repo = new Scratch().at(import.meta.url).fixture('tmp-exclusion');
+    Child.execFileSync('git', ['init', '-q'], { cwd: repo });
+    const ignore = readFileSync('.gitignore', 'utf8');
+    writeFileSync(`${repo}/.gitignore`, ignore);
+    const gate = new TmpExclusion().init();
+    expect(gate.holds(repo), 'GREEN shape: the real .gitignore').toBe(true);
+    writeFileSync(`${repo}/.gitignore`, ignore.replace('/.tmp/\n', '')); // seed 1
+    expect(gate.holds(repo), 'ignore line dropped').toBe(false);
+    writeFileSync(`${repo}/.gitignore`, ignore); // reverted
+    expect(gate.holds(repo)).toBe(true);
+    mkdirSync(`${repo}/.tmp`, { recursive: true });
+    writeFileSync(`${repo}/.tmp/smuggled.txt`, 'x');
+    Child.execFileSync('git', ['add', '-f', '.tmp/smuggled.txt'], { cwd: repo }); // seed 2
+    expect(gate.holds(repo), 'force-added file under .tmp').toBe(false);
   });
 });
