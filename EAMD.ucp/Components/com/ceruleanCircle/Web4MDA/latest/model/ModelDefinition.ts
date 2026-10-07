@@ -118,7 +118,7 @@ export class ModelDefinition {
         new TypeAliasModel().init({
           uuid: '428416c5-b6c1-42e2-a6bf-00f8ffb096d2',
           name: 'DefaultedKey',
-          definition: "'uuid' | 'displayName' | 'icon' | 'badge' | 'description'",
+          definition: "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version'",
         }),
       ],
     });

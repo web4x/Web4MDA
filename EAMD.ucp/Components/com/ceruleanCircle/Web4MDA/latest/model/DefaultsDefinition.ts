@@ -20,9 +20,9 @@ export class DefaultsDefinition {
         new MethodModel().init({
           uuid: '2d45661d-4f66-4f4d-be44-e4d0ba2dccc3',
           name: 'defaulted',
-          returnType: "readonly ['uuid', 'displayName', 'icon', 'badge', 'description']",
+          returnType: "readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']",
           body: [
-            "return ['uuid', 'displayName', 'icon', 'badge', 'description'];",
+            "return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];",
           ],
           visibility: 'public',
           isStatic: true,
@@ -74,6 +74,17 @@ export class DefaultsDefinition {
           returnType: 'string',
           body: [
             "return 'a Web4MDA unit';",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5d77513a-baac-443c-aac9-379d1b27ae6e',
+          name: 'version',
+          returnType: 'string',
+          body: [
+            "return 'latest';",
           ],
           visibility: 'public',
           isStatic: true,

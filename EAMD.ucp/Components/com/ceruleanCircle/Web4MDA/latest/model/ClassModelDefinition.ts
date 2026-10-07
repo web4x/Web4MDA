@@ -21,6 +21,11 @@ export class ClassModelDefinition {
       namespace: 'Web4MDA',
       imports: [
         new ImportModel().init({
+          uuid: '84445119-8257-45a3-bfe7-eb9eba307a24',
+          name: 'Defaults',
+          declaredBy: 'Defaults',
+        }),
+        new ImportModel().init({
           uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
           name: 'ItemModel',
           declaredBy: 'ItemModel',
@@ -72,6 +77,13 @@ export class ClassModelDefinition {
           type: '',
           visibility: 'public',
           initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '9eb66782-07db-4c1a-838a-91e79a16503d',
+          name: 'version',
+          type: '',
+          visibility: 'public',
+          initializer: 'Defaults.version',
         }),
         new AttributeModel().init({
           uuid: 'dcfec166-af27-4bd4-a878-20084d069e26',

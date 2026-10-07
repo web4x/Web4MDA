@@ -1,5 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
+dependency com.ceruleanCircle.Web4MDA.Defaults.latest
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
 dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
@@ -11,6 +12,7 @@ interface ClassModel extends ItemModel {
   attribute level: 'M1' | 'M2' | 'M3' | '' = ''
   attribute language = ''
   attribute namespace = ''
+  attribute version = Defaults.version
   attribute isAbstract = false
   attribute isInterface = false
   attribute isEntry = false

@@ -152,6 +152,7 @@ export class DefinitionSourceDefinition {
             "if (key === 'icon') return value !== Defaults.icon;",
             "if (key === 'badge') return value !== Defaults.badge;",
             "if (key === 'description') return value !== Defaults.description;",
+            "if (key === 'version') return value !== Defaults.version;",
             'return this.isWritten(value);',
           ],
           visibility: 'private',

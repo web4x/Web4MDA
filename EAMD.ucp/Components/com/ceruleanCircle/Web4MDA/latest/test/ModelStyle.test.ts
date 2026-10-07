@@ -125,7 +125,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
     expect(new FileModel().icon).toBe('symbol-changed');
     Object.defineProperty(Defaults, 'icon', { get: () => before, configurable: true });
     expect(new FileModel().icon).toBe(before);
-    expect(Defaults.defaulted).toEqual(['uuid', 'displayName', 'icon', 'badge', 'description']);
+    expect(Defaults.defaulted).toEqual(['uuid', 'displayName', 'icon', 'badge', 'description', 'version']); // version: spec/ior.md rule 10 (R2 s1)
   });
 
   it('AC7 — one defaults site: no other src file defines a display default; a second site → RED', () => {

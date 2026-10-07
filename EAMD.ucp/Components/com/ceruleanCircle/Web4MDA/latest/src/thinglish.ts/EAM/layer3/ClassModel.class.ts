@@ -1,3 +1,4 @@
+import { Defaults } from '../layer2/Defaults.class.js';
 import { ItemModel } from './ItemModel.class.js';
 import { AttributeModel } from './AttributeModel.class.js';
 import { ImportModel } from './ImportModel.class.js';
@@ -9,6 +10,7 @@ export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
   language = '';
   namespace = '';
+  version = Defaults.version;
   isAbstract = false;
   isInterface = false;
   isEntry = false;

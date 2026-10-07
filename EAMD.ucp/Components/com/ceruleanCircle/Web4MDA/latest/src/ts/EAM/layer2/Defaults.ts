@@ -8,8 +8,8 @@ export class Defaults {
   constructor() {}
 
   /** The attributes a central default applies to — a JSON may omit them (they are optional in `Init<M>`). */
-  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description'] {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description'];
+  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
   }
 
   /** `Web4MDAModel` → `Web4 MDA Model`: the class name, words separated. */
@@ -27,5 +27,10 @@ export class Defaults {
 
   static get description(): string {
     return 'a Web4MDA unit';
+  }
+
+  /** A class's version — the `Version.latest` folder (spec/ior.md rule 10): what an own IOR names and resolve matches. */
+  static get version(): string {
+    return 'latest';
   }
 }

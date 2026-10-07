@@ -2,8 +2,8 @@ namespace com.ceruleanCircle.Web4MDA
 
 class Defaults {
 
-  static property defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description'] get {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description'];
+  static property defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] get {
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
   }
 
   static property icon: string get {
@@ -16,6 +16,10 @@ class Defaults {
 
   static property description: string get {
     return 'a Web4MDA unit';
+  }
+
+  static property version: string get {
+    return 'latest';
   }
 
   static displayNameOf(name: string): string {

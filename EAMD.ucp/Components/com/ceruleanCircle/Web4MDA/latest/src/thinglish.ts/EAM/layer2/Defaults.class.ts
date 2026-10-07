@@ -1,8 +1,8 @@
 export class Defaults {
   constructor() {}
 
-  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description'] {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description'];
+  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
   }
 
   static displayNameOf(name: string): string {
@@ -19,5 +19,9 @@ export class Defaults {
 
   static get description(): string {
     return 'a Web4MDA unit';
+  }
+
+  static get version(): string {
+    return 'latest';
   }
 }

@@ -8,7 +8,7 @@ export type Optional<M, K extends keyof M> = K extends DefaultedKey ? K : M[K] e
 
 export type Init<M> = { [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] };
 
-export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description';
+export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version';
 
 export abstract class Model extends Unit {
   constructor() {
