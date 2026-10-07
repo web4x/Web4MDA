@@ -45,9 +45,11 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
           continue;
         }
         const ior = unit.ownIor;
+        expect(ior, `${name}: an Ior object, never a bare string (rule 3, I2)`).toBeInstanceOf(Ior);
+        const text = ior.toString();
         // authority, type and uuid in ONE exact equality: the authority IS the opened profile, never a hardcoded host
-        expect(ior, name).toBe(`ior:instance://${host}:${port}/${qualified(model.namespace, name)}.${model.version}/${unit.uuid}`);
-        expect(Ior.parse(ior).toString(), `${name}: parse round-trips byte-identical`).toBe(ior);
+        expect(text, name).toBe(`ior:instance://${host}:${port}/${qualified(model.namespace, name)}.${model.version}/${unit.uuid}`);
+        expect(Ior.parse(text).toString(), `${name}: parse round-trips byte-identical`).toBe(text);
       }
       expect(uuidless, 'EXACT allowance: only a wrapper without a wrapped unit has no uuid of its own').toEqual(['ScenarioUnit']);
     } finally {
@@ -73,17 +75,17 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
     try {
       expect(() => Mof.open(store('b.example', 2))).toThrow('Mof.open: a store is already open — ONE store (rule 8)'); // never two
       Mof.open(first); // the SAME store again is a no-op (a throw here fails the test)
-      expect(unit.ownIor.startsWith('ior:instance://b.example:2/'), 'another profile is NOT the authority').toBe(false); // the authority is the OPEN store's
-      expect(unit.ownIor.startsWith('ior:instance://a.example:1/')).toBe(true);
+      expect(unit.ownIor.toString().startsWith('ior:instance://b.example:2/'), 'another profile is NOT the authority').toBe(false); // the authority is the OPEN store's
+      expect(unit.ownIor.toString().startsWith('ior:instance://a.example:1/')).toBe(true);
       const attached = Mof.of(unit.constructor).classModel;
       if (attached === undefined) throw new Error('fixture: no attached model');
       attached.version = '1'; // seed: a wrong version
       try {
-        expect(unit.ownIor.endsWith(`.latest/${unit.uuid}`), 'a wrong version is SEEN').toBe(false);
+        expect(unit.ownIor.toString().endsWith(`.latest/${unit.uuid}`), 'a wrong version is SEEN').toBe(false);
       } finally {
         attached.version = 'latest';
       }
-      expect(unit.ownIor.endsWith(`.latest/${unit.uuid}`)).toBe(true); // reverted -> GREEN
+      expect(unit.ownIor.toString().endsWith(`.latest/${unit.uuid}`)).toBe(true); // reverted -> GREEN
     } finally {
       Mof.close();
     }

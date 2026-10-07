@@ -73,7 +73,9 @@ export class UcpUnit extends File {
     if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);
     if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);
     const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;
-    return `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`;
+    const parse = Reflect.get(Mof.loadedClass('Ior') ?? {}, 'parse');
+    if (typeof parse !== 'function') throw new Error('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');
+    return parse.call(Mof.loadedClass('Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);
   }
 
   get references() {

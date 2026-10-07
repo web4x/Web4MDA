@@ -50,6 +50,12 @@ export class UcpUnitDefinition {
           declaredBy: 'Mof',
         }),
         new ImportModel().init({
+          uuid: '3798031a-5a99-49ad-adfa-1e322c75056b',
+          name: 'Ior',
+          declaredBy: 'Ior',
+          isTypeOnly: true,
+        }),
+        new ImportModel().init({
           uuid: '548aa172-7164-461f-a5e6-12e89b3f6f11',
           name: 'RelationshipModel',
           declaredBy: 'RelationshipModel',
@@ -221,7 +227,7 @@ export class UcpUnitDefinition {
         new MethodModel().init({
           uuid: '87f86984-a6a0-4394-bd15-506103da0dba',
           name: 'ownIor',
-          returnType: 'string',
+          returnType: 'Ior',
           body: [
             'const profile = Mof.store?.profile;',
             "if (profile === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');",
@@ -229,7 +235,9 @@ export class UcpUnitDefinition {
             'if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);',
             "if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);",
             "const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;",
-            'return `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`;',
+            "const parse = Reflect.get(Mof.loadedClass('Ior') ?? {}, 'parse');",
+            "if (typeof parse !== 'function') throw new Error('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');",
+            "return parse.call(Mof.loadedClass('Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);",
           ],
           visibility: 'public',
           isGetter: true,

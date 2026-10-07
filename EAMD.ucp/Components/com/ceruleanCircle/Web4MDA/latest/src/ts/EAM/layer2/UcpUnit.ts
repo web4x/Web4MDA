@@ -3,6 +3,7 @@ import { Model } from '../layer3/Model.js';
 import type { Init } from '../layer3/Model.js';
 import { Interface } from './Interface.js';
 import { Mof } from './Mof.js';
+import type { Ior } from '../../../../../Ior/latest/src/ts/EAM/layer2/Ior.js';
 import { RelationshipModel } from '../layer3/RelationshipModel.js';
 import { Tree } from '../layer3/Tree.js';
 import { ModelUnit } from '../layer3/ModelUnit.js';
@@ -102,16 +103,19 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   /**
    * This unit's OWN typed instance IOR (spec/ior.md rule 8) — DERIVED, never stored:
    * `ior:instance://<the open store's host:port>/<ns>.<Name>.<version>/<uuid>`. No open store or no profile → the named
-   * error; an authority is never invented.
+   * error; an authority is never invented. Returns an `Ior` (rule 3: the string form only at the transport boundary),
+   * reached through the Mof registry — Ior is a component built on UcpUnit, so a static import would be a cycle.
    */
-  get ownIor(): string {
+  get ownIor(): Ior {
     const profile = Mof.store?.profile;
     if (profile === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');
     const model = Mof.of(this.constructor).classModel;
     if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);
     if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);
     const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;
-    return `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`;
+    const parse = Reflect.get(Mof.loadedClass('Ior') ?? {}, 'parse');
+    if (typeof parse !== 'function') throw new Error('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');
+    return parse.call(Mof.loadedClass('Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);
   }
 
   /** Where this unit is referenced from (spec/ucp.md T5.4) — its model's tracked FROZEN SNAPSHOTS: read-only at every depth. */
