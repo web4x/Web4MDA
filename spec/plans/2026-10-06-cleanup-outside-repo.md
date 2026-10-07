@@ -53,3 +53,31 @@ The tests themselves write outside the repo (every `npm test` → `os.tmpdir()`)
 - `ls /root` shows none of the agent dirs; `/tmp` has no `web4mda-*` and no Web4MDA `ssr`; H5b reports 0.
 - Plans visible in GitHub `spec/plans/` + `spec/index.md`. Tron rules DONE.
 
+
+---
+
+## ✅ DONE — Tron 2026-10-07 (verbatim): *"cleanup done, reference by ior plan to be started"*
+
+## Sections that lived ONLY in the plan-mode file (`/root/.claude/plans/toasty-knitting-token.md`), preserved verbatim 2026-10-07 by oopPO (Tron: *"overwriting it WTF"*)
+
+**H5b-clean** | Remove oopTester's improvised worktrees at the repo root. Rule: no improvised roots; isolated full-suite runs of an exact sha = shared checkout while nobody edits, coordinated by the SM. | oopTester | ✅ `.h5bt` removed (`git worktree remove` + `prune`, no rm); earlier `.h5mb`/`.h5mc` disclosed and already removed; worktrees = 1; its 22-red run = location confound, no verdict
+
+### Rules for execution
+- Nothing outside the repo; /tmp only for cleanup (literal paths, one command). No scratchpad, no background watches, no improvised roots.
+- SM panels every assignee before heavy work (fit = panel + work + 5 ≤ 95); rewind BEFORE heavy work, never mid; WIP on a pushed branch.
+- Read a pane before sending; send.raw only; verify by composer line.
+- oopPO verifies every sha in the repo with `npm test`; Tron rules DONE.
+
+### Verification (plan end)
+- `npm test` twice green; porcelain identical; GarbageSweep 0 on every pattern (incl. `tmp.*`) with /tmp/claude-0 SKIPPED-with-reason.
+- No `run-<pid>` or random-named scratch anywhere; every component's scratch under its own `latest/test/gen` with fixed names.
+- `Web4MDA/latest/test` holds only group A + B tests; TestPlacement gate GREEN; 0 tests lost across H5m-2.
+- Spec plan file updated with every amendment; Tron rules DONE.
+- **Result:** GREEN — oopTester `abb8205c` on `14804fd8` (CHECKED 9 / SKIPPED 1 = V4 Tron's DONE, now given).
+
+### Open decisions for Tron (carried, still open)
+1. ~~DONE on the finished move/IOR plan (`59e6363`) and on each increment here.~~ cleanup DONE 2026-10-07; move/IOR plan `59e6363` still awaits DONE.
+2. Split Web4MDA's core classes (`Model`, `Tree`, `Unit`, `UcpComponent`, …) into their own components? (would move group A tests)
+3. The 13 untested components (ratcheted) — write tests for them?
+4. Relay other teams' /tmp lists to robbin-po / oosh-po?
+5. ~~Approve the QUEUED references-by-IOR plan after this one is DONE.~~ approved 2026-10-07 in plan mode.
