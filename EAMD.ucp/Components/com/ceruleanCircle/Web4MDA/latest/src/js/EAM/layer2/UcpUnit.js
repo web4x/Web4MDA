@@ -90,6 +90,24 @@ export class UcpUnit extends File {
     return this.ownIor.toString(); // B: a unit is stored BY REFERENCE, never by value
   }
 
+  static fromReference(stored, components) {
+    if (typeof stored === 'string') {
+      const ior = Mof.loadedClass('Web4MDA.Ior');
+      const parse = Reflect.get(ior ?? {}, 'parse');
+      if (this === ior && typeof parse === 'function') return parse.call(ior, stored).withComponents(Array.isArray(components) ? components : []); // A1: a whole Ior, its tagged components beside it
+      return stored; // B: a unit's own IOR — read back by Ior.resolve in R4, never guessed
+    }
+    const tag = stored !== null && typeof stored === 'object' ? Reflect.get(stored, 'class') : undefined;
+    if (typeof tag !== 'string') return undefined; // not stored by reference: the by-value reader decides
+    const exact = Mof.loadedClass(tag);
+    if (!UcpUnit.isUnitClass(exact)) throw new Error(`UcpUnit.fromReference: '${tag}' is not a loaded unit class (spec/ior.md rule 9) - never guessed`);
+    return new exact().init(Object.fromEntries(Object.entries(Object(stored)).filter(([k]) => k !== 'class'))); // A2: an owned IOR part comes back
+  }
+
+  static isUnitClass(c) {
+    return typeof c === 'function' && c.prototype instanceof UcpUnit;
+  }
+
   get references() {
     return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
   }

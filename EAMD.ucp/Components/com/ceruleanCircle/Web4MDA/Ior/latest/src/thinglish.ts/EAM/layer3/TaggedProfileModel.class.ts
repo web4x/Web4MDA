@@ -12,7 +12,7 @@ export class TaggedProfileModel extends ItemModel {
     return 'Web4MDA.Ior';
   }
 
-  static get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
-    return { components: 'TaggedProfileModel.components: TaggedComponent is abstract with several concrete subclasses (SecureTransport, UnknownTaggedComponent) - the by-value JSON carries no type discriminator, so init refuses rather than guess (spec/model-json.md AC12)' };
+  static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
+    return { components: TaggedComponent };
   }
 }

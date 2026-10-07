@@ -424,7 +424,7 @@ export class M2TypescriptClassDefinition {
           name: 'referencesReturnType',
           returnType: 'string',
           body: [
-            "return ': Record<string, (new () => { init(json?: unknown): unknown }) | string>';",
+            "return ': Record<string, (abstract new () => { init(json?: unknown): unknown }) | string>';",
           ],
           visibility: 'protected',
           isOverride: true,

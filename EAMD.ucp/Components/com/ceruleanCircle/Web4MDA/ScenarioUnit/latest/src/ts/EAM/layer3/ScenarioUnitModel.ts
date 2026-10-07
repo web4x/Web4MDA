@@ -16,7 +16,7 @@ export class ScenarioUnitModel extends ItemModel {
     return 'Web4MDA';
   }
 
-  static get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+  static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
     return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
   }
 }

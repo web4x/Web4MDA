@@ -138,7 +138,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   referencesReturnType() {
-    return ': Record<string, (new () => { init(json?: unknown): unknown }) | string>';
+    return ': Record<string, (abstract new () => { init(json?: unknown): unknown }) | string>';
   }
 
   attributeLine(a) {

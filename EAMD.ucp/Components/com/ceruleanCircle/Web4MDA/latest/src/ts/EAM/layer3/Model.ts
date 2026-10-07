@@ -82,8 +82,13 @@ export abstract class Model extends Unit {
         seen.add(key);
         if (unset) continue;
         if (typeof target === 'string') throw new Error(target);
-        const rebuilt = (Array.isArray(value) ? value : [value]).map((stored) => {
+        const read = Reflect.get(target, 'fromReference'); // BY REFERENCE (R3 s2): the referenced class reads its own stored form
+        const components = Reflect.get(plain, `${key}Components`); // ior.md rule 6: tagged components stored NEXT TO an IOR string
+        Reflect.deleteProperty(plain, `${key}Components`);
+        const rebuilt = (Array.isArray(value) ? value : [value]).map((stored, i) => {
           if (stored instanceof target) return stored;
+          const back = typeof read === 'function' ? read.call(target, stored, Array.isArray(value) && Array.isArray(components) ? components[i] : components) : undefined;
+          if (back !== undefined) return back;
           const held = Reflect.get(Object(stored), 'heldUnits');
           if (Array.isArray(held) && held.length > 0) throw new Error(`${this.constructor.name}.${key}: the stored ${target.name} holds ${held.length} unit(s) - rehydrating it by value would drop them, refused (spec/model-json.md AC12)`);
           if (Reflect.get(Object(stored), 'initialized') === false) return new target();

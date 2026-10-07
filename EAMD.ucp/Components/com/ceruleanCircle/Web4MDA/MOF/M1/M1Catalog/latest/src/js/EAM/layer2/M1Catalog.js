@@ -671,7 +671,7 @@ class M1Catalog extends UcpComponent {
         if (target === void 0 || !target.isAbstract) ends[r.name] = r.target;
         else if (subclasses.length === 1) ends[r.name] = subclasses[0] ?? r.target;
         else if (subclasses.length === 0) throw new Error(`M1Catalog.referenceEnds: ${c.name}.${r.name} targets the abstract ${r.target}, which has NO concrete subclass in the catalog - nothing to rehydrate as; generation refused (spec/model-json.md AC12)`);
-        else ends[r.name] = `${c.name}.${r.name}: ${r.target} is abstract with several concrete subclasses (${subclasses.join(", ")}) - the by-value JSON carries no type discriminator, so init refuses rather than guess (spec/model-json.md AC12)`;
+        else ends[r.name] = r.target;
       }
       if (Object.keys(ends).length > 0) found.set(c.name, ends);
     }

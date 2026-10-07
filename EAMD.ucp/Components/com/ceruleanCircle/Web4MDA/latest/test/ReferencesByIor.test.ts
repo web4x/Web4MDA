@@ -35,6 +35,8 @@ const ends: End[] = [];
  * prove nothing about the EXACT class (measured in s0: the case-B read arm passed on DefaultFolder). Else the target itself.
  */
 const build = (target: string): unknown => {
+  // a whole Ior (A1) is a REAL typed IOR — the empty default renders 'ior:component://:0/', which no IOR grammar parses (pre-existing, disclosed)
+  if (target === 'Ior') return Reflect.get(loaded.ctor('Ior') as object, 'parse').call(loaded.ctor('Ior'), 'ior:instance://r3.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001');
   const type = loaded.ctor(target) as Function;
   for (const c of [...[...concrete.values()].filter((k) => k.prototype instanceof type), type as Ctor]) {
     try {
@@ -131,7 +133,7 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     expect(byValue).toEqual([]);
   });
 
-  it.fails('(b) every case-A end round-trips through the JSON TEXT path as its EXACT class — Version and TaggedProfile.components included (R3 s2 flips this)', () => {
+  it('(b) every case-A end round-trips through the JSON TEXT path as its EXACT class — Version and TaggedProfile.components included (FLIPPED in R3 s2)', () => {
     const decayed: string[] = [];
     for (const e of ends.filter((k) => k.family)) {
       try {

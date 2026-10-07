@@ -256,6 +256,58 @@ export class UcpUnitDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: '7c4b9f7e-cd26-4d86-9e4c-cb5b92d42d2a',
+          name: 'fromReference',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'f25130f0-64cc-4f84-a0e8-a20aa5fb3446',
+              name: 'stored',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '349b9ba8-6367-4207-8f76-ac4d9d73c917',
+              name: 'components',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'unknown',
+          body: [
+            "if (typeof stored === 'string') {",
+            "  const ior = Mof.loadedClass('Web4MDA.Ior');",
+            "  const parse = Reflect.get(ior ?? {}, 'parse');",
+            "  if (this === ior && typeof parse === 'function') return parse.call(ior, stored).withComponents(Array.isArray(components) ? components : []); // A1: a whole Ior, its tagged components beside it",
+            "  return stored; // B: a unit's own IOR — read back by Ior.resolve in R4, never guessed",
+            '}',
+            "const tag = stored !== null && typeof stored === 'object' ? Reflect.get(stored, 'class') : undefined;",
+            "if (typeof tag !== 'string') return undefined; // not stored by reference: the by-value reader decides",
+            'const exact = Mof.loadedClass(tag);',
+            "if (!UcpUnit.isUnitClass(exact)) throw new Error(`UcpUnit.fromReference: '${tag}' is not a loaded unit class (spec/ior.md rule 9) - never guessed`);",
+            "return new exact().init(Object.fromEntries(Object.entries(Object(stored)).filter(([k]) => k !== 'class'))); // A2: an owned IOR part comes back as the EXACT class its tag names",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'bd2ee406-87fc-4fc2-a9f8-d48aac68edc9',
+          name: 'isUnitClass',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '84126a2c-43e3-4308-8be8-c81e854b8b27',
+              name: 'c',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'c is new () => UcpUnit',
+          body: [
+            "return typeof c === 'function' && c.prototype instanceof UcpUnit;",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
           uuid: '502c609b-dea3-4c0b-af18-856c4e3e62f6',
           name: 'references',
           returnType: 'readonly Readonly<RelationshipModel>[]',

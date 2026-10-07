@@ -16,6 +16,8 @@ classDiagram
     +uuid string
     +ownIor Ior
     +toReference() unknown
+    +fromReference(stored, components)$ unknown
+    +isUnitClass(c)$ c is new () => UcpUnit
     +references readonly Readonly<RelationshipModel>[]
     +children readonly Tree[]
     +name string

@@ -157,7 +157,7 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   /** The `Reference` type of `Model`, spelled structurally so an XModel needs no import of `Model` for it. */
   protected override referencesReturnType(): string {
-    return ': Record<string, (new () => { init(json?: unknown): unknown }) | string>';
+    return ': Record<string, (abstract new () => { init(json?: unknown): unknown }) | string>';
   }
 
   protected override attributeLine(a: AttributeModel): string {

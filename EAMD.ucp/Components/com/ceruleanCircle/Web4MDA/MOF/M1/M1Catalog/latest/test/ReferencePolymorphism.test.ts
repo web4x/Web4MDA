@@ -48,7 +48,8 @@ beforeAll(async () => {
 });
 
 describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENERATION time (75c82049)', () => {
-  it('every reference end is resolved by the catalog: 14 ends in 8 models, each a CONCRETE catalog class or a refusal naming its end', () => {
+  // R3 s2 (oopPO ruling Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s2 (the TaggedProfileModel.components refusal is retired: the stored class TAG names the exact subclass, Tron ruling C); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('every reference end is resolved by the catalog: 14 ends in 8 models, each a CONCRETE catalog class or a refusal naming its end', () => {
     const ends = catalog.referenceEnds();
     const concrete = new Set(catalog.concreteClasses().map((c) => c.name));
     const all = [...ends].flatMap(([m, e]) => Object.entries(e).map(([end, to]) => ({ m, end, to })));
@@ -74,7 +75,8 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     }
   });
 
-  it('abstract target with SEVERAL concrete subclasses → init REFUSES BY NAME on both paths (never a guess); unset/empty passes', async () => {
+  // R3 s2 (oopPO ruling Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s2 (no refusal: tagged parts come back as their exact class); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('abstract target with SEVERAL concrete subclasses → init REFUSES BY NAME on both paths (never a guess); unset/empty passes', async () => {
     const TaggedProfile = await model('TaggedProfileModel');
     const SecureTransport = await component('SecureTransport');
     const set = new TaggedProfile();
@@ -99,7 +101,8 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     }
   });
 
-  it('the same residual, second end (not named in the amendment, disclosed): a stored Version comes back as the declared Namespace', async () => {
+  // R3 s2 (oopPO ruling Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s2 (the Version -> Namespace decay is gone: the tag names Version); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
+  it.fails('the same residual, second end (not named in the amendment, disclosed): a stored Version comes back as the declared Namespace', async () => {
     const RepositoryId = await model('RepositoryIdModel');
     const Namespace = await component('Namespace');
     const Version = await component('Version');

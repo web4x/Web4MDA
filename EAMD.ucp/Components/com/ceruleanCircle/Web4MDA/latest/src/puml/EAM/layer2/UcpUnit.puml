@@ -15,6 +15,8 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   +uuid: string
   +ownIor: Ior
   +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
   +references: readonly Readonly<RelationshipModel>[]
   +children: readonly Tree[]
   +name: string

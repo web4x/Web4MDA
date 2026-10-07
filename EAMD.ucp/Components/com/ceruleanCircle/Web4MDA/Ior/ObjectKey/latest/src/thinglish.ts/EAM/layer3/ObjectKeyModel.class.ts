@@ -12,7 +12,7 @@ export class ObjectKeyModel extends ItemModel {
     return 'Web4MDA.Ior';
   }
 
-  static get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
+  static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
     return { repositoryId: RepositoryId };
   }
 }
