@@ -300,3 +300,46 @@ describe('.tmp is git-ignored and never in the repo (Tron 2026-10-07)', () => {
     expect(gate.holds(repo), 'force-added file under .tmp').toBe(false);
   });
 });
+
+/**
+ * Orphan fixture folders self-heal at a component's RUN START (oopPO, verdict f7f41149: 8 orphans left by the tests
+ * H5m-3 moved out). Scratch.lock() — this run's FIRST hold of a component — prunes every entry of that gen that is no
+ * LIVE entry and no fixture folder of a module that still exists in the component's latest/test tree.
+ */
+describe('orphan fixture folders are pruned at a component\'s run start, under its lock (self-healing by construction)', () => {
+  it('seed: a MOVED test\'s folder (and a stray file) is gone after the first lock; live fixture folders, nested-module folders and LIVE entries survive; a re-entrant hold prunes nothing', () => {
+    const root = new Scratch().at(import.meta.url).fixture('orphan-prune');
+    const test = `${root}/Component/latest/test`;
+    const home = `${root}/Component/latest/${new M1Catalog().scratchFolder}/`; // derived from the product constant, like every scratch path
+    mkdirSync(`${test}/gates`, { recursive: true });
+    writeFileSync(`${test}/Live.test.ts`, '');
+    writeFileSync(`${test}/gates/Probe.ts`, '');
+    for (const d of ['Live.test/a', 'Probe/b', 'Moved.test/c', ...Scratch.LIVE.filter((n) => n !== 'lock')]) mkdirSync(`${home}${d}`, { recursive: true });
+    writeFileSync(`${home}stray.txt`, 'x');
+    const scratch = new Scratch();
+    expect(scratch.orphans(home).sort(), 'the rule names exactly the orphans').toEqual(['Moved.test', 'stray.txt']);
+    scratch.lock(home); // the run start of this component
+    expect(readdirSync(home).sort()).toEqual(['Live.test', 'Probe', 'lock', 'logs', 'npm', 'tmp']);
+    expect(readdirSync(`${home}Live.test`)).toEqual(['a']); // a live folder is left as it is
+    mkdirSync(`${home}Later.test`); // planted mid-run
+    scratch.lock(home); // re-entrant: the run already holds it
+    expect(existsSync(`${home}Later.test`), 'pruning happens at the run START only').toBe(true);
+    expect(scratch.orphans(home)).toEqual(['Later.test']);
+  });
+
+  it('failable: with the prune taken out of lock(), the planted orphan SURVIVES the run start (seed -> RED)', () => {
+    const root = new Scratch().at(import.meta.url).fixture('orphan-prune-off');
+    const home = `${root}/Component/latest/${new M1Catalog().scratchFolder}/`;
+    mkdirSync(`${home}Moved.test`, { recursive: true });
+    class NoPrune extends Scratch {
+      override prune(): string[] {
+        return [];
+      }
+    }
+    new NoPrune().lock(home);
+    expect(existsSync(`${home}Moved.test`)).toBe(true); // the RED a missing prune produces
+    rmSync(`${home}lock`, { force: true });
+    new Scratch().lock(home);
+    expect(existsSync(`${home}Moved.test`)).toBe(false); // restored -> GREEN
+  });
+});

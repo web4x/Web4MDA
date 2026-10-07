@@ -24,6 +24,8 @@ export class Scratch {
   private gen = '';
   private owner = '';
   private static readonly released = new Set<string>();
+  /** The RUN's own named entries of a component gen — never a test's fixture folder, never pruned. */
+  static readonly LIVE = ['lock', 'logs', 'npm', 'tmp'];
   constructor() {}
 
   /**
@@ -100,6 +102,7 @@ export class Scratch {
     for (;;) {
       try {
         writeFileSync(file, String(run), { flag: 'wx' });
+        this.prune(home); // this run's FIRST hold of the component = its run start: self-heal the gen, under the lock
         if (run === process.pid && process.env.WEB4MDA_RUN === undefined && !Scratch.released.has(file)) {
           Scratch.released.add(file);
           process.once('exit', () => rmSync(file, { force: true }));
@@ -112,6 +115,36 @@ export class Scratch {
         else Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); // a live run of the SAME component: wait
       }
     }
+  }
+
+  /**
+   * The ORPHANS of a component gen `home` (`…/latest/test/gen/`): entries that are neither a LIVE entry nor the fixture
+   * folder of a module that still EXISTS in that component's latest/test tree (any depth, the gen itself never read).
+   * H5n re-creates only a test's OWN folders, so a test MOVED to another component leaves its old folder behind — this is
+   * the one rule that names it (oopPO, verdict f7f41149); the GarbageSweep gate asks it too.
+   */
+  orphans(home: string): string[] {
+    const gen = home.replace(/\/$/, '');
+    if (!existsSync(gen)) return [];
+    const owners = this.modules(gen.slice(0, gen.lastIndexOf('/')), gen);
+    return readdirSync(gen).filter((n) => !Scratch.LIVE.includes(n) && !owners.includes(n));
+  }
+
+  /** Removes the orphans of `home` — called at a component's RUN START (its first lock), so the gen self-heals by construction. */
+  prune(home: string): string[] {
+    const gone = this.orphans(home);
+    for (const n of gone) rmSync(`${home.replace(/\/$/, '')}/${n}`, { recursive: true, force: true });
+    return gone;
+  }
+
+  /** The names of the `.ts` files below `dir` (any depth, `gen` skipped) — each may own a fixture folder. */
+  private modules(dir: string, gen: string): string[] {
+    if (!existsSync(dir)) return [];
+    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+      const path = `${dir}/${e.name}`;
+      if (e.isDirectory()) return path === gen ? [] : this.modules(path, gen);
+      return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
+    });
   }
 
   /** Every component scratch folder (`…/latest/<scratchFolder>`) below `root` — derived from the tree, never a list. */

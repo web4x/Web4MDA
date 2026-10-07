@@ -47,7 +47,6 @@ export class GarbageSweep {
   static readonly SSR_MARKERS = ['/EAMD.ucp/Components/', '/src/MOF/'];
   static readonly MKTEMP_PREFIX = 'tmp.';
   static readonly OOSH_COLOUR_ENV = ['color.env', 'color.names.env', 'bold.color.names.env', 'setup.color.env', 'lineFormat.env'];
-  static readonly LIVE_SCRATCH = ['lock', 'logs', 'npm', 'tmp'];
   static readonly LIVE_SCRATCH_TMP = ['node-compile-cache', 'tsx-0'];
 
   constructor() {}
@@ -154,9 +153,8 @@ export class GarbageSweep {
     for (const gen of this.scratchRoots) {
       const top = this.entries(gen);
       const tmp = this.entries(`${gen}/tmp`);
-      const fixtures = this.testFiles(gen.replace(/\/gen$/, ''), gen);
       r.add(top.length + tmp.length);
-      for (const n of top) if (!GarbageSweep.LIVE_SCRATCH.includes(n) && !fixtures.includes(n)) r.find(`${gen}/${n}`);
+      for (const n of new Scratch().orphans(gen)) r.find(`${gen}/${n}`); // the ONE orphan rule, owned by Scratch (it also prunes them at a run start)
       for (const n of tmp) if (!GarbageSweep.LIVE_SCRATCH_TMP.includes(n) && !this.viteCache(`${gen}/tmp/${n}`)) r.find(`${gen}/tmp/${n}`);
     }
     return r;
@@ -172,15 +170,6 @@ export class GarbageSweep {
     }
   }
 
-  /** The names of the `.ts` files of a component's latest/test tree (the gen itself never read) — each may own a fixture folder. */
-  private testFiles(dir: string, gen: string): string[] {
-    if (!existsSync(dir)) return [];
-    return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-      const path = `${dir}/${e.name}`;
-      if (e.isDirectory()) return path === gen ? [] : this.testFiles(path, gen);
-      return e.name.endsWith('.ts') ? [e.name.replace(/\.ts$/, '')] : [];
-    });
-  }
 
   /** Entry point: runs only when this file is executed, never on import. */
   static start(argv: readonly string[] = process.argv): void {
