@@ -58,7 +58,7 @@ A mechanism nothing uses is not proven. Therefore:
 
 **(a) Required-ness — `Init<M>` vs `Json<M>`.** AC1 ("a missing *required* attribute is `tsc` RED") and AC7 ("central defaults") collide if *every* key is required: a literal that must restate every default makes the central default dead. Resolution:
 
-- `Init<M>` (the init-literal type) makes **optional**: the centrally-defaulted keys (`uuid`, `displayName`, `icon`, `badge`, `description`) and every **boolean / array / record** attribute — `false` / `[]` / `{}` are a meaningful "none".
+- `Init<M>` (the init-literal type) makes **optional**: the centrally-defaulted keys (`uuid`, `displayName`, `icon`, `badge`, `description`, **`version`** — `ClassModel.version`, default `'latest'`, [ior.md](ior.md) rule 10; added 2026-10-07 by R2 s1 `de02a396`, so `'latest'` lives in ONE place instead of 123 restated literals, and a Definition omits it when it equals the default) and every **boolean / array / record** attribute — `false` / `[]` / `{}` are a meaningful "none".
 - **String attributes stay REQUIRED** — a file without a `path`, a class without a `level`, is nonsense.
 - **AC1 (clarified, not weakened)**: an **unknown key** and a **wrong type** are RED for every attribute; a **missing REQUIRED (string) attribute** is RED. Omitting an optional/defaulted key is GREEN — that omission is exactly what lets the central default live, and is what makes the literals readable.
 
