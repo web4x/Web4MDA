@@ -99,6 +99,21 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return this.model.uuid ?? '';
   }
 
+  /**
+   * This unit's OWN typed instance IOR (spec/ior.md rule 8) — DERIVED, never stored:
+   * `ior:instance://<the open store's host:port>/<ns>.<Name>.<version>/<uuid>`. No open store or no profile → the named
+   * error; an authority is never invented.
+   */
+  get ownIor(): string {
+    const profile = Mof.store?.profile;
+    if (profile === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');
+    const model = Mof.of(this.constructor).classModel;
+    if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);
+    if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);
+    const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;
+    return `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`;
+  }
+
   /** Where this unit is referenced from (spec/ucp.md T5.4) — its model's tracked FROZEN SNAPSHOTS: read-only at every depth. */
   get references(): readonly Readonly<RelationshipModel>[] {
     return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries

@@ -66,7 +66,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
     const catalog = new M1Catalog().init();
     expect([js.extensionOf(catalog.classNamed('Displayable')), js.extensionOf(catalog.classNamed('Web4MDA'))]).toEqual(['interface.js', 'class.js']);
     expect([ts.extensionOf(catalog.classNamed('Displayable')), ts.extensionOf(catalog.classNamed('Web4MDA'))]).toEqual(['interface.ts', 'class.ts']);
-    expect(catalog.interfaceClasses().map((c) => c.name).sort()).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Process', 'Tree', 'Unit', 'View']); // a SET: classes() order is the tree's (spec 12 rule 5); // Container retired into Tree (2026-09-30); Process = the layer-4 marker (spec 12 inc 3)
+    expect(catalog.interfaceClasses().map((c) => c.name).sort()).toEqual(['Authority', 'Component', 'Displayable', 'File', 'Folder', 'Process', 'Tree', 'Unit', 'View']); // a SET: classes() order is the tree's (spec 12 rule 5); // Container retired into Tree (2026-09-30); Process = the layer-4 marker (spec 12 inc 3)
   });
 
   it('EVERY interface (derived from the catalog) is an abstract class extending Interface — in src/ (TypeScript), so it survives the build', () => {

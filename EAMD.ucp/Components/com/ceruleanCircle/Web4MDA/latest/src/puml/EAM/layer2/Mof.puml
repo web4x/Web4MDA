@@ -3,6 +3,7 @@
 class Mof {
   -{static} cache: WeakMap<object, Mof> = new WeakMap()
   -{static} loaded: Map<string, object> = new Map()
+  -{static} opened: Authority | undefined = undefined
   +implements: Interfaces = []
   +typeArguments: Bindings = {}
   +modelClass: ModelClass | undefined = undefined
@@ -11,6 +12,9 @@ class Mof {
   +{static} of(ctor: object): Mof
   +{static} register(ctor: object): void
   +{static} loadedClass(name: string): object | undefined
+  +{static} open(store: Authority): void
+  +{static} store: Authority | undefined
+  +{static} close(): void
   +{static} attach(name: string, classModel: ClassModel): boolean
   +initialize(ctor: object): this
   -own(c: object, key: string): unknown

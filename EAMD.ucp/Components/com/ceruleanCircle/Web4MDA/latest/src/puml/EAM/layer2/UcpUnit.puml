@@ -13,6 +13,7 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
   +isInitialized: boolean
   +uuid: string
+  +ownIor: string
   +references: readonly Readonly<RelationshipModel>[]
   +children: readonly Tree[]
   +name: string

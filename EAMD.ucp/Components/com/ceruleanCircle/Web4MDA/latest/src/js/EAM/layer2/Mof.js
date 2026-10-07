@@ -5,6 +5,7 @@ import { Model } from '../layer3/Model.js';
 export class Mof {
   static cache = new WeakMap();
   static loaded = new Map();
+  static opened = undefined;
   implements = [];
   typeArguments = {};
   modelClass = undefined;
@@ -25,6 +26,19 @@ export class Mof {
 
   static loadedClass(name) {
     return Mof.loaded.get(name);
+  }
+
+  static open(store) {
+    if (Mof.opened !== undefined && Mof.opened !== store) throw new Error('Mof.open: a store is already open — ONE store (rule 8)');
+    Mof.opened = store;
+  }
+
+  static get store() {
+    return Mof.opened;
+  }
+
+  static close() {
+    Mof.opened = undefined;
   }
 
   static attach(name, classModel) {

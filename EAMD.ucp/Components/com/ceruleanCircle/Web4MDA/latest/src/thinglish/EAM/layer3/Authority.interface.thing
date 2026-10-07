@@ -1,0 +1,7 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Ior.InternetProfile.latest
+
+interface Authority {
+  property profile: InternetProfile | undefined get;
+}

@@ -219,6 +219,22 @@ export class UcpUnitDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '87f86984-a6a0-4394-bd15-506103da0dba',
+          name: 'ownIor',
+          returnType: 'string',
+          body: [
+            'const profile = Mof.store?.profile;',
+            "if (profile === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');",
+            'const model = Mof.of(this.constructor).classModel;',
+            'if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);',
+            "if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);",
+            "const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;",
+            'return `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '502c609b-dea3-4c0b-af18-856c4e3e62f6',
           name: 'references',
           returnType: 'readonly Readonly<RelationshipModel>[]',

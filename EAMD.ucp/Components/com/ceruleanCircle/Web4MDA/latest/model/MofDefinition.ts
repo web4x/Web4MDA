@@ -35,6 +35,13 @@ export class MofDefinition {
           name: 'Model',
           declaredBy: 'Model',
         }),
+        new ImportModel().init({
+          uuid: 'b2922cdb-beeb-4bb2-8823-b971fcd09e6c',
+          name: 'Authority',
+          declaredBy: 'Authority',
+          isInterface: true,
+          isTypeOnly: true,
+        }),
       ],
       attributes: [
         new AttributeModel().init({
@@ -54,6 +61,14 @@ export class MofDefinition {
           initializer: 'new Map()',
           isStatic: true,
           isReadonly: true,
+        }),
+        new AttributeModel().init({
+          uuid: '2cc46a9e-bf6e-47ab-b493-d15f44daca62',
+          name: 'opened',
+          type: 'Authority | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          isStatic: true,
         }),
         new AttributeModel().init({
           uuid: '517f0a0e-40b1-41e1-a55d-2f9cd02a7317',
@@ -139,6 +154,46 @@ export class MofDefinition {
           returnType: 'object | undefined',
           body: [
             'return Mof.loaded.get(name);',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'c05e42df-bf04-4702-a295-7b04965f7b1a',
+          name: 'open',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6f0ef9ed-fb76-4bd1-938f-466a61efcb22',
+              name: 'store',
+              type: 'Authority',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'void',
+          body: [
+            "if (Mof.opened !== undefined && Mof.opened !== store) throw new Error('Mof.open: a store is already open — ONE store (rule 8)');",
+            'Mof.opened = store;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '80023d27-f28d-467b-ba4f-3cdec75e5441',
+          name: 'store',
+          returnType: 'Authority | undefined',
+          body: [
+            'return Mof.opened;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'b2085814-3b3d-43a4-b483-bc8c84b4a9fe',
+          name: 'close',
+          returnType: 'void',
+          body: [
+            'Mof.opened = undefined;',
           ],
           visibility: 'public',
           isStatic: true,

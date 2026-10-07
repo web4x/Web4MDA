@@ -3,14 +3,20 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.Authority.latest
 
 class Mof {
   static private readonly attribute cache: WeakMap<object, Mof> = new WeakMap()
   static private readonly attribute loaded: Map<string, object> = new Map()
+  static private attribute opened: Authority | undefined = undefined
   attribute implements: Interfaces = []
   attribute typeArguments: Bindings = {}
   attribute modelClass: ModelClass | undefined = undefined
   attribute classModel: ClassModel | undefined = undefined
+
+  static property store: Authority | undefined get {
+    return Mof.opened;
+  }
 
   static of(ctor: object): Mof {
     const cached = Mof.cache.get(ctor);
@@ -26,6 +32,15 @@ class Mof {
 
   static loadedClass(name: string): object | undefined {
     return Mof.loaded.get(name);
+  }
+
+  static open(store: Authority): void {
+    if (Mof.opened !== undefined && Mof.opened !== store) throw new Error('Mof.open: a store is already open — ONE store (rule 8)');
+    Mof.opened = store;
+  }
+
+  static close(): void {
+    Mof.opened = undefined;
   }
 
   static attach(name: string, classModel: ClassModel): boolean {

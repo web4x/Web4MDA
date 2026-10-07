@@ -3,6 +3,7 @@ classDiagram
   class Mof {
     -WeakMap~object, Mof~ cache$
     -Map~string, object~ loaded$
+    -Authority | undefined opened$
     +Interfaces implements
     +Bindings typeArguments
     +ModelClass | undefined modelClass
@@ -11,6 +12,9 @@ classDiagram
     +of(ctor)$ Mof
     +register(ctor)$ void
     +loadedClass(name)$ object | undefined
+    +open(store)$ void
+    +store$ Authority | undefined
+    +close()$ void
     +attach(name, classModel)$ boolean
     +initialize(ctor) this
     -own(c, key) unknown

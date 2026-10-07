@@ -108,7 +108,7 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
     expect(graph.classes.find((c) => c.name === 'Package')?.interfaces).toEqual([]);
     expect(graph.classes.find((c) => c.name === 'Model')?.superclass).toBe('Unit');
 
-    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Component', 'Displayable', 'File', 'Folder', 'Process', 'Tree', 'Unit', 'View']);
+    expect(graph.classes.filter((c) => c.isInterface).map((c) => c.name)).toEqual(['Authority', 'Component', 'Displayable', 'File', 'Folder', 'Process', 'Tree', 'Unit', 'View']);
     expect(graph.classes.find((c) => c.name === 'Model')?.isInterface).toBe(false);
     expect(graph.classes.find((c) => c.name === 'Tree')?.superclass).toBe('Interface');
     expect(graph.classes.find((c) => c.name === 'Container')).toBeUndefined(); // retired into Tree

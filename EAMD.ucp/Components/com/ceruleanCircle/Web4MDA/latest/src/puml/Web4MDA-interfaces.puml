@@ -1,6 +1,7 @@
 @startuml
 ' Web4MDA-interfaces — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-interfaces: 12 modelled classes, 15 edges
+title Web4MDA-interfaces: 13 modelled classes, 16 edges
+interface Authority
 interface Component
 interface Displayable
 interface File
@@ -13,6 +14,7 @@ abstract class UcpUnit<M>
 interface Unit
 interface View
 class Web4MDA
+Interface <|-- Authority
 Tree <|-- Component
 Interface <|-- Displayable
 Tree <|-- File

@@ -67,6 +67,16 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return this.model.uuid ?? '';
   }
 
+  get ownIor(): string {
+    const profile = Mof.store?.profile;
+    if (profile === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');
+    const model = Mof.of(this.constructor).classModel;
+    if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);
+    if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);
+    const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;
+    return `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`;
+  }
+
   get references(): readonly Readonly<RelationshipModel>[] {
     return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries
   }

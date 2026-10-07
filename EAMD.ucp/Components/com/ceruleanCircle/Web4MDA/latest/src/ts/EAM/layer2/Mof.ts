@@ -1,6 +1,7 @@
 import { Interface } from './Interface.js';
 import { ClassModel } from '../layer3/ClassModel.js';
 import { Model } from '../layer3/Model.js';
+import type { Authority } from '../layer3/Authority.js';
 
 /** A class's declared interfaces (`static get implements()`). */
 export type Interfaces = Array<typeof Interface>;
@@ -24,6 +25,7 @@ export type ModelClass = new () => Model;
 export class Mof {
   private static readonly cache: WeakMap<object, Mof> = new WeakMap();
   private static readonly loaded: Map<string, object> = new Map();
+  private static opened: Authority | undefined = undefined;
   implements: Interfaces = [];
   typeArguments: Bindings = {};
   modelClass: ModelClass | undefined = undefined;
@@ -52,6 +54,25 @@ export class Mof {
   /** The loaded class of that name, if its code has run. */
   static loadedClass(name: string): object | undefined {
     return Mof.loaded.get(name);
+  }
+
+  /**
+   * OPENS the ONE store (spec/ior.md rule 8): the store registers itself, as a class does. The SAME store again is a
+   * no-op; a DIFFERENT store while one is open is the named error — never two.
+   */
+  static open(store: Authority): void {
+    if (Mof.opened !== undefined && Mof.opened !== store) throw new Error('Mof.open: a store is already open — ONE store (rule 8)');
+    Mof.opened = store;
+  }
+
+  /** The open store, if any (spec/ior.md rule 8). */
+  static get store(): Authority | undefined {
+    return Mof.opened;
+  }
+
+  /** Closes the open store (test isolation, spec/ior.md rule 8). */
+  static close(): void {
+    Mof.opened = undefined;
   }
 
   /**

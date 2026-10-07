@@ -1,6 +1,7 @@
 import { Interface } from './Interface.class.js';
 import { ClassModel } from '../layer3/ClassModel.class.js';
 import { Model } from '../layer3/Model.class.js';
+import type { Authority } from '../layer3/Authority.interface.js';
 
 export type Interfaces = Array<typeof Interface>;
 
@@ -11,6 +12,7 @@ export type ModelClass = new () => Model;
 export class Mof {
   private static readonly cache: WeakMap<object, Mof> = new WeakMap();
   private static readonly loaded: Map<string, object> = new Map();
+  private static opened: Authority | undefined = undefined;
   implements: Interfaces = [];
   typeArguments: Bindings = {};
   modelClass: ModelClass | undefined = undefined;
@@ -31,6 +33,19 @@ export class Mof {
 
   static loadedClass(name: string): object | undefined {
     return Mof.loaded.get(name);
+  }
+
+  static open(store: Authority): void {
+    if (Mof.opened !== undefined && Mof.opened !== store) throw new Error('Mof.open: a store is already open — ONE store (rule 8)');
+    Mof.opened = store;
+  }
+
+  static get store(): Authority | undefined {
+    return Mof.opened;
+  }
+
+  static close(): void {
+    Mof.opened = undefined;
   }
 
   static attach(name: string, classModel: ClassModel): boolean {
