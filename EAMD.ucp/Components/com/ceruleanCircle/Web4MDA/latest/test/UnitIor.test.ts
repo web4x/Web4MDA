@@ -68,7 +68,7 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
     Mof.close();
     unit.init();
     Mof.open(new ScenarioIndex().init({ name: 'no-profile' }));
-    expect(() => unit.ownIor).toThrow('UcpUnit.ownIor: no store is open (rule 8)'); // a store without a profile: never an invented authority
+    expect(() => unit.ownIor).toThrow('UcpUnit.ownIor: the open store has no profile (rule 8)'); // a store IS open but has no profile: its own named error, never an invented authority (rule 8 at 8972bfa5)
     Mof.close();
     const first = store('a.example', 1);
     Mof.open(first);

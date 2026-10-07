@@ -229,8 +229,10 @@ export class UcpUnitDefinition {
           name: 'ownIor',
           returnType: 'Ior',
           body: [
-            'const profile = Mof.store?.profile;',
-            "if (profile === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');",
+            'const store = Mof.store;',
+            "if (store === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');",
+            'const profile = store.profile;',
+            "if (profile === undefined) throw new Error('UcpUnit.ownIor: the open store has no profile (rule 8)'); // two conditions, two named errors (rule 8 at 8972bfa5)",
             'const model = Mof.of(this.constructor).classModel;',
             'if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);',
             "if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);",
