@@ -11,4 +11,8 @@ export class AttributeModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

@@ -4,4 +4,8 @@ export class Displayable extends Interface {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

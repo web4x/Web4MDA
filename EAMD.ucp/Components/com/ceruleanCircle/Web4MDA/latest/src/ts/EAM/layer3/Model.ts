@@ -46,6 +46,10 @@ export abstract class Model extends Unit {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /** The model's attributes as plain JSON — exactly its data keys, no methods. (Body is plain ES2020: it is generated into JavaScript verbatim.) */
   toJSON(): Json<this> {
     return Object.fromEntries(Object.entries(this)) as Json<this>;

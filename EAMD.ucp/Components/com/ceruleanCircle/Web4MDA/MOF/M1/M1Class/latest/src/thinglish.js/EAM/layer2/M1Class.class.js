@@ -8,6 +8,10 @@ export class M1Class extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M1';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [ClassModel] };
   }

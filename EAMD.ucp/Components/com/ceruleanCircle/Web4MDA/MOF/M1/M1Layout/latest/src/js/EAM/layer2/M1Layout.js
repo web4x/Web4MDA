@@ -23,6 +23,10 @@ export class M1Layout extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M1';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [FileModel] };
   }

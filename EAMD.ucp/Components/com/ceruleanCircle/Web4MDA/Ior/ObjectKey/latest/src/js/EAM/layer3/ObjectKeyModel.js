@@ -8,6 +8,10 @@ export class ObjectKeyModel extends ItemModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
+
   static get referenceEnds() {
     return { repositoryId: RepositoryId };
   }

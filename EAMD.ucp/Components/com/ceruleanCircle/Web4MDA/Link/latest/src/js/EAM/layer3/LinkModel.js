@@ -9,6 +9,10 @@ export class LinkModel extends ItemModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get referenceEnds() {
     return { folder: DefaultFolder, ior: Ior };
   }

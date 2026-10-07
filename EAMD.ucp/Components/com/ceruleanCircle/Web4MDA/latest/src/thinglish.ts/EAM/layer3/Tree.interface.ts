@@ -5,6 +5,10 @@ export abstract class Tree<C extends Tree<any> = Tree<any>> extends Interface {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static get typeParameters(): string[] {
     return ['C'];
   }

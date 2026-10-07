@@ -9,6 +9,10 @@ export class RepositoryIdModel extends ItemModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
+
   static get referenceEnds() {
     return { namespace: Namespace, version: Version };
   }

@@ -9,6 +9,10 @@ export class InternetProfileModel extends TaggedProfileModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
+
   static get referenceEnds() {
     return { objectKey: ObjectKey };
   }

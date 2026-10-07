@@ -9,6 +9,10 @@ export abstract class Displayable extends Interface {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   abstract get name(): string;
 
   abstract get displayName(): string;

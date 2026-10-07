@@ -18,6 +18,10 @@ export class M2OoshClass extends M2ES2020Class {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   get extension() {
     return '';
   }

@@ -5,6 +5,10 @@ export abstract class Folder extends File {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   abstract override get children(): readonly File[];
 
   abstract add(child: File): this;

@@ -14,6 +14,10 @@ export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [RelationshipModel] };
   }

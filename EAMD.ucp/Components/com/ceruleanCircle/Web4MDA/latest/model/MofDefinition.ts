@@ -135,9 +135,52 @@ export class MofDefinition {
           ],
           returnType: 'void',
           body: [
-            "Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);",
+            "Mof.loaded.set(Mof.key(Mof.namespaceOf(ctor), String(Reflect.get(ctor, 'name') ?? '')), ctor); // <namespace>.<Name> (spec/ior.md rule 9): twins never collide",
           ],
           visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a3579dee-81a0-4a96-94ff-e589e017b454',
+          name: 'key',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '25efb00e-0a12-48f7-a5e4-36ffe11d86fe',
+              name: 'namespace',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '3311be2d-b5aa-4b73-9009-5ed1fc22ac67',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "return namespace === '' ? name : `${namespace}.${name}`;",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
+          uuid: '58f60be8-f9b8-4f2b-a5b2-907cfb3444e0',
+          name: 'namespaceOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '8ac313c4-4f94-4d24-984f-c37a14389c3b',
+              name: 'ctor',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "const own = Object.getOwnPropertyDescriptor(ctor, 'namespace')?.get; // the class's OWN generated getter: an inherited parent's namespace is never borrowed",
+            "return own === undefined ? '' : String(own.call(ctor));",
+          ],
+          visibility: 'private',
           isStatic: true,
         }),
         new MethodModel().init({
@@ -217,7 +260,7 @@ export class MofDefinition {
           ],
           returnType: 'boolean',
           body: [
-            'const ctor = Mof.loaded.get(name);',
+            'const ctor = Mof.loaded.get(Mof.key(classModel.namespace, name));',
             'if (ctor === undefined) return false;',
             'Mof.of(ctor).classModel = classModel;',
             'return true;',

@@ -9,6 +9,10 @@ export class InternetProfileModel extends TaggedProfileModel {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.Ior';
+  }
+
   static override get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
     return { objectKey: ObjectKey };
   }

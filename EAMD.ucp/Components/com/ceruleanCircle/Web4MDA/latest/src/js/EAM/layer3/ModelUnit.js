@@ -7,4 +7,8 @@ export class ModelUnit extends Model {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

@@ -15,6 +15,10 @@ export abstract class Model extends Unit {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   toJSON(): Json<this> {
     return Object.fromEntries(Object.entries(this)) as Json<this>;
   }

@@ -10,6 +10,10 @@ export class IorModel extends ItemModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get referenceEnds() {
     return { typeId: RepositoryId, profiles: InternetProfile };
   }

@@ -6,6 +6,10 @@ export class Namespace extends DefaultFolder {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   get namespace() {
     return this.breadcrumb.filter((f) => f.constructor !== DefaultFolder).map((f) => f.name).join('.');
   }

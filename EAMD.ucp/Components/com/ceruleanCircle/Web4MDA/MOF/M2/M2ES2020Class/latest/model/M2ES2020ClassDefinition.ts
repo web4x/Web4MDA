@@ -595,6 +595,32 @@ export class M2ES2020ClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
+          uuid: 'd56de205-7306-46e7-a48a-f46785fa0146',
+          name: 'namespaceLines',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '15676535-8c97-4090-9a16-2897085d4f15',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            "return ['', `  static ${this.overrideKeyword(c)}get namespace()${this.namespaceReturnType()} {`, `    return '${c.namespace}';`, '  }'];",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'e9fcc7cd-7255-4df3-bc4a-24c44a20b96e',
+          name: 'namespaceReturnType',
+          returnType: 'string',
+          body: [
+            "return '';",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
           uuid: 'a92845d7-ca5e-4539-97be-24c0243b6920',
           name: 'overrideKeyword',
           parameters: [
@@ -798,7 +824,7 @@ export class M2ES2020ClassDefinition {
           returnType: 'string[]',
           body: [
             "const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];",
-            'return [...ctor, ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];',
+            'return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];',
           ],
           visibility: 'protected',
         }),

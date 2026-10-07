@@ -13,6 +13,10 @@ export class M2TypescriptClass extends M2ES2020Class {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   get extension() {
     return 'ts';
   }
@@ -111,6 +115,10 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   bodyLine(line) {
     return line;
+  }
+
+  namespaceReturnType() {
+    return ': string';
   }
 
   implementsReturnType() {

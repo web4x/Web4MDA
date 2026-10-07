@@ -7,6 +7,10 @@ export class TaggedProfile extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
+
   static get typeParameters() {
     return ['M'];
   }

@@ -11,6 +11,8 @@ classDiagram
     +constructor()
     +of(ctor)$ Mof
     +register(ctor)$ void
+    +key(namespace, name)$ string
+    -namespaceOf(ctor)$ string
     +loadedClass(name)$ object | undefined
     +open(store)$ void
     +store$ Authority | undefined

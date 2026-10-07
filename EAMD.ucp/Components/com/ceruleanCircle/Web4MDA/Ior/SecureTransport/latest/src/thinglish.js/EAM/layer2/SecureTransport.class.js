@@ -6,6 +6,10 @@ export class SecureTransport extends TaggedComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
+
   static get typeArguments() {
     return { TaggedComponent: [SecureTransportModel] };
   }

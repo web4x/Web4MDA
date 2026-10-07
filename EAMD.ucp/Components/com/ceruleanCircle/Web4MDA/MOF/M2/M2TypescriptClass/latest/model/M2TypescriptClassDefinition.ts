@@ -362,6 +362,16 @@ export class M2TypescriptClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
+          uuid: '982b3834-5b23-4771-a47a-c9c643a7b6ca',
+          name: 'namespaceReturnType',
+          returnType: 'string',
+          body: [
+            "return ': string';",
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+        new MethodModel().init({
           uuid: '0e68be5a-3113-474e-aa27-c8edf7a212ce',
           name: 'implementsReturnType',
           returnType: 'string',

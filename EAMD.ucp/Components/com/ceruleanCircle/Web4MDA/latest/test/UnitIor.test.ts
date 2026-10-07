@@ -10,7 +10,7 @@ import { Loaded } from './Loaded.js';
  * IOR8 (spec/ior.md rules 8 + 10, plan references-by-ior R2) — written RED-FIRST, before `ClassModel.version`,
  * `UcpUnit.ior` and the `<namespace>.<Name>` registry exist. Each arm is `it.fails` while R2 is open: vitest REDs an
  * `it.fails` the moment it starts passing, so the R2 step that makes an arm true MUST flip it to `it` — the gate cannot
- * silently stay "expected red" after the feature lands. Arm (a) FLIPPED in R2 s2 (UcpUnit.ownIor); arm (b) flips in s3.
+ * silently stay "expected red" after the feature lands. Arm (a) FLIPPED in R2 s2 (UcpUnit.ownIor); arm (b) FLIPPED in R2 s3 (generated static namespace).
  */
 describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec/ior.md rule 8)', async () => {
   const loaded = await new Loaded().init();
@@ -91,9 +91,12 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
     }
   });
 
-  it.fails('the class registry is keyed <namespace>.<Name> (rule 9): every catalogued class is found under its qualified name', () => {
-    const namespaced = loaded.models.filter((c) => c.namespace !== '' && loaded.ctor(c.name) !== undefined);
+  it('the class registry is keyed <namespace>.<Name> (rule 9): every catalogued class is found under its qualified name — and NEVER under its bare simple name', () => {
+    // the classes that REGISTER: Mof.register runs in UcpUnit.start(), which every CONCRETE unit file calls at module load — interfaces,
+    // models (no start()) and abstract bases (declared isAbstract; never started) are never in the registry
+    const namespaced = loaded.models.filter((c) => c.namespace !== '' && !c.isAbstract && typeof Reflect.get(loaded.ctor(c.name) ?? {}, 'start') === 'function');
     expect(namespaced.length).toBeGreaterThan(5); // the MOF levels, Ior, ScenarioIndex, … — derived
     for (const c of namespaced) expect(Mof.loadedClass(qualified(c.namespace, c.name)), qualified(c.namespace, c.name)).toBe(loaded.ctor(c.name));
+    for (const c of namespaced) expect(Mof.loadedClass(c.name), `${c.name}: the simple-name key is the twin-collision defect (rule 9)`).toBeUndefined();
   });
 });

@@ -24,6 +24,10 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
   }
@@ -177,6 +181,14 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [${own}];`, '  }'];
   }
 
+  protected namespaceLines(c: ClassModel): string[] {
+    return ['', `  static ${this.overrideKeyword(c)}get namespace()${this.namespaceReturnType()} {`, `    return '${c.namespace}';`, '  }'];
+  }
+
+  protected namespaceReturnType(): string {
+    return '';
+  }
+
   protected overrideKeyword(_c: ClassModel): string {
     return '';
   }
@@ -245,7 +257,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   protected constructorLines(c: ClassModel): string[] {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
+    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
   }
 
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {

@@ -9,4 +9,8 @@ export abstract class View extends Interface {
   constructor() {
     super();
   }
+
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
 }

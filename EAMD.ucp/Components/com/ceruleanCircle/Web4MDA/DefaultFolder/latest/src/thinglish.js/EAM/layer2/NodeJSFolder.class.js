@@ -8,6 +8,10 @@ export class NodeJSFolder extends DefaultFolder {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [FileModel] };
   }

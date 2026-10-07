@@ -7,6 +7,10 @@ export class M2PlantUmlAttribute extends M2AbstractAttribute {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   toSource() {
     const a = this.attribute;
     const type = a.type === '' ? '' : `: ${a.type}`;

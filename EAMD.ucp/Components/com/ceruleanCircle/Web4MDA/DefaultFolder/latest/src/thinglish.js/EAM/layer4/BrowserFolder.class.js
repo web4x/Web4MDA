@@ -11,6 +11,10 @@ export class BrowserFolder extends DefaultFolder {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get implements() {
     return [Process];
   }

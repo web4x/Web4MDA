@@ -30,6 +30,10 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
   }
@@ -216,6 +220,15 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   /** ES2020 has no `override`; TypeScript renders it when the getter overrides an inherited one. */
+  /** Every class's OWN static namespace getter (spec/ior.md rule 9, option A): the registry keys <namespace>.<Name> at module load. */
+  protected namespaceLines(c: ClassModel): string[] {
+    return ['', `  static ${this.overrideKeyword(c)}get namespace()${this.namespaceReturnType()} {`, `    return '${c.namespace}';`, '  }'];
+  }
+
+  protected namespaceReturnType(): string {
+    return '';
+  }
+
   protected overrideKeyword(_c: ClassModel): string {
     return '';
   }
@@ -298,7 +311,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   protected constructorLines(c: ClassModel): string[] {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
+    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
   }
 
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {

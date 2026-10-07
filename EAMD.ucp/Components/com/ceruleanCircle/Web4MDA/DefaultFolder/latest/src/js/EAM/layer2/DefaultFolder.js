@@ -9,6 +9,10 @@ export class DefaultFolder extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get implements() {
     return [Folder];
   }

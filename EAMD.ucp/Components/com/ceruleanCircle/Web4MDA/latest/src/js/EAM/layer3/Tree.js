@@ -5,6 +5,10 @@ export class Tree extends Interface {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get typeParameters() {
     return ['C'];
   }

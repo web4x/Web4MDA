@@ -9,6 +9,10 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [Folder];
   }

@@ -113,6 +113,10 @@ class M2TypescriptClass extends M2ES2020Class instanceOf M3Class {
     return line;
   }
 
+  protected override namespaceReturnType(): string {
+    return ': string';
+  }
+
   protected override implementsReturnType(): string {
     return ': Array<typeof Interface>';
   }

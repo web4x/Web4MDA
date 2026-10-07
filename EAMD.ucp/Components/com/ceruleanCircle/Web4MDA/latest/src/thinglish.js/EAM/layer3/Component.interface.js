@@ -6,6 +6,10 @@ export class Component extends Tree {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   init(json) {
     throw new Error('Component.init: interface member');
   }

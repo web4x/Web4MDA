@@ -6,6 +6,10 @@ export class Version extends Namespace {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static latest(component: UcpComponent): Version {
     return Version.named('latest', component);
   }

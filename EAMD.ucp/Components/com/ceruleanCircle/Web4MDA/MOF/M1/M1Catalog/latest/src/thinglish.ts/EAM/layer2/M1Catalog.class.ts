@@ -34,6 +34,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     super();
   }
 
+  /** The placed unit declares its namespace like every generated class (spec/ior.md rule 9): it registers as Web4MDA.MOF.M1.M1Catalog. */
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M1';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
   }

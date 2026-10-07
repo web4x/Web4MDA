@@ -14,6 +14,10 @@ export class M2AbstractClass extends M2TypescriptClass {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   override create(classModel: ClassModel): M1Class {
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),

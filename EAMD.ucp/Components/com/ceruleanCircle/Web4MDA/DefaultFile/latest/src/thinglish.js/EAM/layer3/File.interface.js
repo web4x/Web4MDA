@@ -5,6 +5,10 @@ export class File extends Tree {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   get path() {
     throw new Error('File.path: interface member');
   }

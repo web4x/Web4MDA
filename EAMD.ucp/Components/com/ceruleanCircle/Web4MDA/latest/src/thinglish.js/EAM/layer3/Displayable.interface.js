@@ -5,6 +5,10 @@ export class Displayable extends Interface {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   get name() {
     throw new Error('Displayable.name: interface member');
   }

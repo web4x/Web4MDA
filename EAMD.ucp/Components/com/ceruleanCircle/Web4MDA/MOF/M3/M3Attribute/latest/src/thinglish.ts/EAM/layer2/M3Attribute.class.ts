@@ -7,6 +7,10 @@ export class M3Attribute extends M3Element<AttributeModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M3';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { M3Element: [AttributeModel] };
   }

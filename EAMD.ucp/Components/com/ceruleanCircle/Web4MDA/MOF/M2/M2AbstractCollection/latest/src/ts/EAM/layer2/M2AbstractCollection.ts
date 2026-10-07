@@ -14,6 +14,10 @@ export class M2AbstractCollection extends M2AbstractRelationship {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   override get multiplicity(): RelationshipModel['multiplicity'] {
     return this.relationship.multiplicity === '' ? '0..n' : this.relationship.multiplicity;
   }

@@ -17,6 +17,10 @@ export class M3Class extends M3Element<ClassModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M3';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { M3Element: [ClassModel] };
   }

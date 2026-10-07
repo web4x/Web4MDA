@@ -7,4 +7,8 @@ export class ImportModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

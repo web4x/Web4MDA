@@ -17,6 +17,10 @@ export class M2ThingClass extends M2ES2020Class {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   get extension() {
     return 'class.thing';
   }

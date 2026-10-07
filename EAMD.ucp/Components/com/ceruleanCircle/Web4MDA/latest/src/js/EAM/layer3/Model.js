@@ -5,6 +5,10 @@ export class Model extends Unit {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   toJSON() {
     return Object.fromEntries(Object.entries(this));
   }

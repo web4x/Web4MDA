@@ -12,6 +12,10 @@ export class Namespace extends DefaultFolder {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /**
    * The dotted name: the Namespaces (Versions included) AND the components of the breadcrumb, root → self, joined by
    * `.` — a PLAIN folder (exactly a DefaultFolder: `Components`, `src`) is not a segment; a component that merely builds on DefaultFolder is. A component's version: `com.ceruleanCircle.Web4MDA.latest`.

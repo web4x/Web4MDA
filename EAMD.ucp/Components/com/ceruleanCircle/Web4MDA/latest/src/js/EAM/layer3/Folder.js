@@ -4,4 +4,8 @@ export class Folder extends File {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

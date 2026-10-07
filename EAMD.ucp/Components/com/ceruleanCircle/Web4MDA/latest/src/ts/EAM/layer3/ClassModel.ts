@@ -32,6 +32,10 @@ export class ClassModel extends ItemModel {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /** The class this one extends — derived from its `generalization` relationship, bound (`Container<Unit>`); '' for a root. */
   get superclass(): string {
     const g = this.relationships.find((r) => r.kind === 'generalization');

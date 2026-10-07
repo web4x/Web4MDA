@@ -32,6 +32,10 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [Unit];
   }
@@ -113,9 +117,9 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);
     if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);
     const type = model.namespace === '' ? model.name : `${model.namespace}.${model.name}`;
-    const parse = Reflect.get(Mof.loadedClass('Ior') ?? {}, 'parse');
+    const parse = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse');
     if (typeof parse !== 'function') throw new Error('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');
-    return parse.call(Mof.loadedClass('Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);
+    return parse.call(Mof.loadedClass('Web4MDA.Ior'), `ior:instance://${profile.address}/${type}.${model.version}/${this.uuid}`);
   }
 
   /** Where this unit is referenced from (spec/ucp.md T5.4) — its model's tracked FROZEN SNAPSHOTS: read-only at every depth. */

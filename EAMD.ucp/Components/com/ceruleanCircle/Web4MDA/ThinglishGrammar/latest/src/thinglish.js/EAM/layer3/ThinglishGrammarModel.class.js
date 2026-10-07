@@ -26,4 +26,8 @@ version           = "latest" | "prod" | tag ;`;
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

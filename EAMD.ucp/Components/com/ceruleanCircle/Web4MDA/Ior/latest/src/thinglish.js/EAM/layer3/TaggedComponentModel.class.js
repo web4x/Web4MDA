@@ -6,4 +6,8 @@ export class TaggedComponentModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
 }

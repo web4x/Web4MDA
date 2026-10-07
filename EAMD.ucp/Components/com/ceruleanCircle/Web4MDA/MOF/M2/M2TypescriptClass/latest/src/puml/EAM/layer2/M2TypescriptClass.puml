@@ -15,6 +15,7 @@ class M2TypescriptClass extends M2ES2020Class {
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #bodyLine(line: string): string
+  #namespaceReturnType(): string
   #implementsReturnType(): string
   #overrideKeyword(c: ClassModel): string
   #typeParametersReturnType(): string

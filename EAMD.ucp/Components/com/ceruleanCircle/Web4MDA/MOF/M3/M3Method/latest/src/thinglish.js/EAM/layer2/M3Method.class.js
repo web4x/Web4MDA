@@ -6,6 +6,10 @@ export class M3Method extends M3Element {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M3';
+  }
+
   static get typeArguments() {
     return { M3Element: [MethodModel] };
   }

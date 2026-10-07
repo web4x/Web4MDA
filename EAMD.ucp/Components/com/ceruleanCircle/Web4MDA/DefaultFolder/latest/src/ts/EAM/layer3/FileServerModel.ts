@@ -10,4 +10,8 @@ export class FileServerModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
 }

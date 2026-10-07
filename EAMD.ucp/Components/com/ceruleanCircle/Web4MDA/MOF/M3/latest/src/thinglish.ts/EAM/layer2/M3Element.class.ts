@@ -6,6 +6,10 @@ export abstract class M3Element<M extends Model = Model> extends UcpComponent<M>
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M3';
+  }
+
   static override get typeParameters(): string[] {
     return ['M'];
   }

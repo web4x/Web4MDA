@@ -8,6 +8,10 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [AttributeModel] };
   }

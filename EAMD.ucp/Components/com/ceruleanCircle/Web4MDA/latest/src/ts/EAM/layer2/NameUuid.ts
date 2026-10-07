@@ -8,6 +8,10 @@
 export class NameUuid {
   constructor() {}
 
+  static get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /** The uuid derived from `seed` — stable across runs and processes. */
   of(seed: string): string {
     const h = this.sha1(seed); // pure (no node:crypto): identical digest, so the uuids are byte-identical

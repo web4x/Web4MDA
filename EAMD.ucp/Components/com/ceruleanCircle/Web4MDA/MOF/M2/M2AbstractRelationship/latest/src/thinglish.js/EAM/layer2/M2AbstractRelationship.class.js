@@ -8,6 +8,10 @@ export class M2AbstractRelationship extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [RelationshipModel] };
   }

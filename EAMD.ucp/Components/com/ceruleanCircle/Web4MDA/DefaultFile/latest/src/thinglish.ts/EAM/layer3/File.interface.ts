@@ -5,5 +5,9 @@ export abstract class File extends Tree {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   abstract get path(): string;
 }

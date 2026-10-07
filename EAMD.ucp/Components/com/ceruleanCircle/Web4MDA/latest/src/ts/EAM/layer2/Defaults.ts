@@ -7,6 +7,10 @@
 export class Defaults {
   constructor() {}
 
+  static get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /** The attributes a central default applies to — a JSON may omit them (they are optional in `Init<M>`). */
   static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
     return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];

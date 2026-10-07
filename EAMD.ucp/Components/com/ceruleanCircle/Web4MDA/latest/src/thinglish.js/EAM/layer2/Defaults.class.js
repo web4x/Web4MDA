@@ -1,6 +1,10 @@
 export class Defaults {
   constructor() {}
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get defaulted() {
     return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
   }

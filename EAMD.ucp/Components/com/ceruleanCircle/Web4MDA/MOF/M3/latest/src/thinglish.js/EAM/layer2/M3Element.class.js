@@ -6,6 +6,10 @@ export class M3Element extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M3';
+  }
+
   static get typeParameters() {
     return ['M'];
   }

@@ -33,6 +33,10 @@ export class Mof {
 
   constructor() {}
 
+  static get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /** The MOF model of a class — initialized on first ask, then the same object forever. */
   static of(ctor: object): Mof {
     const cached = Mof.cache.get(ctor);
@@ -48,10 +52,20 @@ export class Mof {
    * later consults no catalog, no store and no file (spec/bootstrap.md rule 7).
    */
   static register(ctor: object): void {
-    Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);
+    Mof.loaded.set(Mof.key(Mof.namespaceOf(ctor), String(Reflect.get(ctor, 'name') ?? '')), ctor); // <namespace>.<Name> (spec/ior.md rule 9): twins never collide
   }
 
-  /** The loaded class of that name, if its code has run. */
+  /** The registry key of a class: `<namespace>.<Name>`, the bare name only in the root namespace (spec/ior.md rule 9). */
+  static key(namespace: string, name: string): string {
+    return namespace === '' ? name : `${namespace}.${name}`;
+  }
+
+  private static namespaceOf(ctor: object): string {
+    const own = Object.getOwnPropertyDescriptor(ctor, 'namespace')?.get; // the class's OWN generated getter: an inherited parent's namespace is never borrowed
+    return own === undefined ? '' : String(own.call(ctor));
+  }
+
+  /** The loaded class under that registry key (`Mof.key(namespace, name)`), if its code has run. */
   static loadedClass(name: string): object | undefined {
     return Mof.loaded.get(name);
   }
@@ -80,7 +94,7 @@ export class Mof {
    * unattached in a catalog (rule 7). Answers whether a class of that name was loaded to receive it.
    */
   static attach(name: string, classModel: ClassModel): boolean {
-    const ctor = Mof.loaded.get(name);
+    const ctor = Mof.loaded.get(Mof.key(classModel.namespace, name));
     if (ctor === undefined) return false;
     Mof.of(ctor).classModel = classModel;
     return true;

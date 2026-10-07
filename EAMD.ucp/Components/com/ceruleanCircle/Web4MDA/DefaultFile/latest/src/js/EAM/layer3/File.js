@@ -4,4 +4,8 @@ export class File extends Tree {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

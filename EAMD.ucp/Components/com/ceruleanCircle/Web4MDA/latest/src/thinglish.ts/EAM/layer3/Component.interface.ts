@@ -6,6 +6,10 @@ export abstract class Component extends Tree {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   abstract init(json?: Model | object): this;
 
   abstract get isInitialized(): boolean;

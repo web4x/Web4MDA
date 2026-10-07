@@ -19,6 +19,10 @@ export class Mof {
   classModel: ClassModel | undefined = undefined;
   constructor() {}
 
+  static get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static of(ctor: object): Mof {
     const cached = Mof.cache.get(ctor);
     if (cached !== undefined) return cached;
@@ -28,7 +32,16 @@ export class Mof {
   }
 
   static register(ctor: object): void {
-    Mof.loaded.set(String(Reflect.get(ctor, 'name') ?? ''), ctor);
+    Mof.loaded.set(Mof.key(Mof.namespaceOf(ctor), String(Reflect.get(ctor, 'name') ?? '')), ctor); // <namespace>.<Name> (spec/ior.md rule 9): twins never collide
+  }
+
+  static key(namespace: string, name: string): string {
+    return namespace === '' ? name : `${namespace}.${name}`;
+  }
+
+  private static namespaceOf(ctor: object): string {
+    const own = Object.getOwnPropertyDescriptor(ctor, 'namespace')?.get; // the class's OWN generated getter: an inherited parent's namespace is never borrowed
+    return own === undefined ? '' : String(own.call(ctor));
   }
 
   static loadedClass(name: string): object | undefined {
@@ -49,7 +62,7 @@ export class Mof {
   }
 
   static attach(name: string, classModel: ClassModel): boolean {
-    const ctor = Mof.loaded.get(name);
+    const ctor = Mof.loaded.get(Mof.key(classModel.namespace, name));
     if (ctor === undefined) return false;
     Mof.of(ctor).classModel = classModel;
     return true;

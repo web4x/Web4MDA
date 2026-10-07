@@ -17,6 +17,10 @@ export abstract class ItemModel extends ModelUnit {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   override init(json: Init<this>): this {
     super.init(json);
     if (!('displayName' in json) && this.displayName === '') this.displayName = Defaults.displayNameOf(this.name); // the class's own value stays

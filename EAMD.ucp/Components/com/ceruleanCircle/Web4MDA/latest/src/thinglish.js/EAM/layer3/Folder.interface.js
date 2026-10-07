@@ -5,6 +5,10 @@ export class Folder extends File {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   get children() {
     throw new Error('Folder.children: interface member');
   }

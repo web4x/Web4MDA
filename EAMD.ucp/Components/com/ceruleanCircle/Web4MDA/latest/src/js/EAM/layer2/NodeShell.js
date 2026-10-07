@@ -7,6 +7,10 @@ export class NodeShell extends UcpUnit {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get typeArguments() {
     return { UcpUnit: [NodeShellModel] };
   }

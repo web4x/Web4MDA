@@ -9,6 +9,10 @@ export class BrowserFile extends DefaultFile {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get implements() {
     return [Process];
   }

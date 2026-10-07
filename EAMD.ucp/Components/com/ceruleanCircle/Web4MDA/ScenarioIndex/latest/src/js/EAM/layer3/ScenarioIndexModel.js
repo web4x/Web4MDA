@@ -7,6 +7,10 @@ export class ScenarioIndexModel extends FileModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get referenceEnds() {
     return { profile: InternetProfile };
   }

@@ -7,6 +7,10 @@ export class ScenarioIndexModel extends FileModel {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static get referenceEnds(): Record<string, (new () => { init(json?: unknown): unknown }) | string> {
     return { profile: InternetProfile };
   }

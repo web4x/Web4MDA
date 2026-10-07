@@ -5,4 +5,8 @@ export class PlantUmlServerModel extends ItemModel {
   constructor() {
     super();
   }
+
+  static get namespace() {
+    return 'Web4MDA';
+  }
 }

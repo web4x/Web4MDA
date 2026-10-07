@@ -5,6 +5,10 @@ export class Unit extends Interface {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   get uuid() {
     throw new Error('Unit.uuid: interface member');
   }

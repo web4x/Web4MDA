@@ -7,6 +7,10 @@ export class M2MermaidAttribute extends M2AbstractAttribute {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   override toSource(): string {
     const a = this.attribute;
     const type = a.type === '' ? '' : `${a.type.replace(/[<>[\]]/g, '~')} `;

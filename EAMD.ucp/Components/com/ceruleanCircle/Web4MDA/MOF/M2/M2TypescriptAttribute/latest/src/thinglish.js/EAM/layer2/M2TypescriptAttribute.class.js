@@ -7,6 +7,10 @@ export class M2TypescriptAttribute extends M2AbstractAttribute {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   toSource() {
     const a = this.attribute;
     const visibility = a.visibility === 'public' ? '' : `${a.visibility} `;

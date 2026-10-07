@@ -1,6 +1,10 @@
 export abstract class Interface {
   constructor() {}
 
+  static get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static get implements(): Array<typeof Interface> {
     return [];
   }

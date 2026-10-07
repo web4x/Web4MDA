@@ -8,4 +8,8 @@ export abstract class ModelUnit extends Model {
   constructor() {
     super();
   }
+
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
 }

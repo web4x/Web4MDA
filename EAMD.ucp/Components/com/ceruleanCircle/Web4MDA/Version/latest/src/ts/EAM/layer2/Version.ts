@@ -11,6 +11,10 @@ export class Version extends Namespace {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   /** The component's `latest` Version, declared idempotently: a component folder holds exactly ONE (AC4). */
   static latest(component: UcpComponent): Version {
     return Version.named('latest', component);

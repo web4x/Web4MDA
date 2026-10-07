@@ -31,7 +31,7 @@ describe('SpecIteration — the ONE named stub error (spec 13 S2)', () => {
     expect(stubs.length).toBeGreaterThan(10); // derived; this guard only stops a vacuous pass
     const unproven = [];
     for (const { owner, method } of stubs) {
-      const ctor = Mof.loadedClass(owner.name) as (new () => { init(): Record<string, unknown> }) & Record<string, unknown>;
+      const ctor = Mof.loadedClass(Mof.key(owner.namespace, owner.name)) as (new () => { init(): Record<string, unknown> }) & Record<string, unknown>;
       if (ctor === undefined || owner.isAbstract) {
         unproven.push(`${owner.name}.${method.name}`); // abstract owners are proven through a concrete subclass in their own test
         continue;

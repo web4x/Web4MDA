@@ -25,6 +25,10 @@ export class ClassModel extends ItemModel {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   get superclass(): string {
     const g = this.relationships.find((r) => r.kind === 'generalization');
     if (g === undefined) return '';

@@ -11,6 +11,10 @@ export class M2AbstractDependency extends M2AbstractCollection {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   over(catalog: M1Catalog): this {
     this.catalog = catalog;
     return this;

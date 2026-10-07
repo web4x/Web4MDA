@@ -7,6 +7,10 @@ export class InternetProfile extends TaggedProfile {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.Ior';
+  }
+
   static get typeArguments() {
     return { TaggedProfile: [InternetProfileModel] };
   }

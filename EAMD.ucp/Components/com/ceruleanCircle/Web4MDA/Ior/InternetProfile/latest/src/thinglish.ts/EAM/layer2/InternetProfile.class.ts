@@ -7,6 +7,10 @@ export class InternetProfile extends TaggedProfile<InternetProfileModel> {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.Ior';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { TaggedProfile: [InternetProfileModel] };
   }

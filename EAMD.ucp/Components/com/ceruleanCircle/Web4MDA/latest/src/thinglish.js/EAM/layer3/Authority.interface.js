@@ -5,6 +5,10 @@ export class Authority extends Interface {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   get profile() {
     throw new Error('Authority.profile: interface member');
   }

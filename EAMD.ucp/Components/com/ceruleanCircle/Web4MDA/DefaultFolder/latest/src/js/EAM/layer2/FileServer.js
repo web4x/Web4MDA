@@ -11,6 +11,10 @@ export class FileServer extends UcpComponent {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [FileServerModel] };
   }

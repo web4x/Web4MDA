@@ -6,6 +6,10 @@ export class M3Relationship extends M3Element {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M3';
+  }
+
   static get typeArguments() {
     return { M3Element: [RelationshipModel] };
   }

@@ -10,6 +10,10 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA.MOF.M2';
+  }
+
   get directory() {
     return 'thinglish.ts';
   }

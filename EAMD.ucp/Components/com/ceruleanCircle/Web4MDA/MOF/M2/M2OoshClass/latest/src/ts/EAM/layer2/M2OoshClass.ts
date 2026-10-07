@@ -29,6 +29,10 @@ export class M2OoshClass extends M2ES2020Class {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.MOF.M2';
+  }
+
   /** OOSH scripts are extensionless (`odocker`, `oo`, `this`). */
   override get extension(): string {
     return '';

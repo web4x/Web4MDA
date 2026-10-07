@@ -11,5 +11,9 @@ export abstract class Authority extends Interface {
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
   abstract get profile(): InternetProfile | undefined;
 }

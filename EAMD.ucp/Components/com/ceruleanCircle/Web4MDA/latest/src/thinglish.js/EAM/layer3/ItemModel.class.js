@@ -10,6 +10,10 @@ export class ItemModel extends ModelUnit {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   init(json) {
     super.init(json);
     if (!('displayName' in json) && this.displayName === '') this.displayName = Defaults.displayNameOf(this.name); // the class's own value stays

@@ -6,6 +6,10 @@ export abstract class TaggedComponent<M extends TaggedComponentModel = TaggedCom
     super();
   }
 
+  static override get namespace(): string {
+    return 'Web4MDA.Ior';
+  }
+
   static override get typeParameters(): string[] {
     return ['M'];
   }

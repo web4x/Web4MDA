@@ -4,6 +4,10 @@ import { Defaults } from './Defaults.class.js';
 export class DefinitionSource {
   constructor() {}
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   definition(c, prefix) {
     const types = this.modelTypes(c).filter((t) => t !== 'ClassModel').sort();
     return [

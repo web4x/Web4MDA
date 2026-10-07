@@ -1,6 +1,10 @@
 export class Defaults {
   constructor() {}
 
+  static get namespace(): string {
+    return 'Web4MDA';
+  }
+
   static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
     return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
   }

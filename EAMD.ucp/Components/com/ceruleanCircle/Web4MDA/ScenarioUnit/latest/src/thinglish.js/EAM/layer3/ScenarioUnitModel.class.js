@@ -12,6 +12,10 @@ export class ScenarioUnitModel extends ItemModel {
     super();
   }
 
+  static get namespace() {
+    return 'Web4MDA';
+  }
+
   static get referenceEnds() {
     return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
   }
