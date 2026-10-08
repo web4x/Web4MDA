@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/d2385ed5-366f-4b49-aa82-2d2f898207db",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d2385ed5-366f-4b49-aa82-2d2f898207db",
   "model": {
     "uuid": "d2385ed5-366f-4b49-aa82-2d2f898207db",
     "references": [],
@@ -8,91 +8,82 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "d2385ed5-366f-4b49-aa82-2d2f898207db",
-      "references": [],
-      "name": "NpmDependencyModel",
-      "displayName": "Npm Dependency Model",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": false,
-      "typeParameters": [],
-      "typeArguments": {},
-      "imports": [
-        {
-          "uuid": "b60c9d36-23d7-4b09-a4bd-76411233f78b",
-          "references": [],
-          "name": "ItemModel",
-          "displayName": "Item Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "ItemModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [
-        {
-          "uuid": "aa3ac754-04b2-4663-84d7-ec227858f8c3",
-          "references": [],
-          "name": "range",
-          "displayName": "range",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "type": "",
-          "visibility": "public",
-          "initializer": "''",
-          "fallbacks": [],
-          "isOverride": false,
-          "isStatic": false,
-          "isReadonly": false
-        },
-        {
-          "uuid": "d864336e-de07-452e-8548-879d85256857",
-          "references": [],
-          "name": "isDev",
-          "displayName": "is Dev",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "type": "",
-          "visibility": "public",
-          "initializer": "false",
-          "fallbacks": [],
-          "isOverride": false,
-          "isStatic": false,
-          "isReadonly": false
-        }
-      ],
-      "methods": [],
-      "relationships": [
-        {
-          "uuid": "6e9896f0-6c53-43de-97af-74275b8ae6f3",
-          "references": [],
-          "name": "extends ItemModel",
-          "displayName": "extends Item Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "ItemModel",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
-    },
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": false,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [
+      {
+        "uuid": "b60c9d36-23d7-4b09-a4bd-76411233f78b",
+        "references": [],
+        "name": "ItemModel",
+        "displayName": "Item Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "ItemModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [
+      {
+        "uuid": "aa3ac754-04b2-4663-84d7-ec227858f8c3",
+        "references": [],
+        "name": "range",
+        "displayName": "range",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "type": "",
+        "visibility": "public",
+        "initializer": "''",
+        "fallbacks": [],
+        "isOverride": false,
+        "isStatic": false,
+        "isReadonly": false
+      },
+      {
+        "uuid": "d864336e-de07-452e-8548-879d85256857",
+        "references": [],
+        "name": "isDev",
+        "displayName": "is Dev",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "type": "",
+        "visibility": "public",
+        "initializer": "false",
+        "fallbacks": [],
+        "isOverride": false,
+        "isStatic": false,
+        "isReadonly": false
+      }
+    ],
+    "methods": [],
+    "relationships": [
+      {
+        "uuid": "6e9896f0-6c53-43de-97af-74275b8ae6f3",
+        "references": [],
+        "name": "extends ItemModel",
+        "displayName": "extends Item Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "ItemModel",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/f32ea01b-e811-466b-a5f4-19264c628c2b",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f32ea01b-e811-466b-a5f4-19264c628c2b",
   "model": {
     "uuid": "f32ea01b-e811-466b-a5f4-19264c628c2b",
     "references": [],
@@ -8,424 +8,415 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "f32ea01b-e811-466b-a5f4-19264c628c2b",
-      "references": [],
-      "name": "NodeJSFile",
-      "displayName": "Node JS File",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": true,
-      "typeParameters": [],
-      "typeArguments": {
-        "UcpComponent": [
-          "FileModel"
-        ]
-      },
-      "imports": [
-        {
-          "uuid": "efae66ed-d736-47e5-9ee4-664ef11e1d39",
-          "references": [],
-          "name": "SpecIteration",
-          "displayName": "Spec Iteration",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "SpecIteration",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "3918b3b2-061c-4f2e-9a0a-fc02ebbcb2e7",
-          "references": [],
-          "name": "DefaultFile",
-          "displayName": "Default File",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "DefaultFile",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "90b9519a-3b9e-4763-9124-6d780b1eec0e",
-          "references": [],
-          "name": "DefaultFolder",
-          "displayName": "Default Folder",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "DefaultFolder",
-          "isInterface": false,
-          "isTypeOnly": true
-        },
-        {
-          "uuid": "0134bacf-7066-4a50-bd64-c79934d1012c",
-          "references": [],
-          "name": "FileModel",
-          "displayName": "File Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "FileModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "4578d4b6-b411-45e6-8e42-c53a6f9613c1",
-          "references": [],
-          "name": "isMissing",
-          "displayName": "is Missing",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "fefde932-67cf-48d8-b281-ad7d2ecc106f",
-              "references": [],
-              "name": "error",
-              "displayName": "error",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "unknown",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "boolean",
-          "body": [
-            "return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';"
-          ],
-          "visibility": "public",
-          "isStatic": true,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "c4d1dbbe-5c4e-4024-bf64-2545b39b8bcd",
-          "references": [],
-          "name": "whereIs",
-          "displayName": "where Is",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "a2f1b3b3-01cf-41b5-a02d-c3dd844aef7c",
-              "references": [],
-              "name": "unit",
-              "displayName": "unit",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "DefaultFile | DefaultFolder",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<string>",
-          "body": [
-            "const fs = await import('node:fs/promises');",
-            "try {",
-            "  return await fs.realpath(unit.path);",
-            "} catch (error) {",
-            "  if (!NodeJSFile.isMissing(error)) throw error;",
-            "}",
-            "try {",
-            "  await fs.lstat(unit.path);",
-            "} catch (error) {",
-            "  if (NodeJSFile.isMissing(error)) return '';",
-            "  throw error;",
-            "}",
-            "throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);"
-          ],
-          "visibility": "public",
-          "isStatic": true,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "0185414e-ec5f-45b4-ac8f-2baf699cc9a8",
-          "references": [],
-          "name": "read",
-          "displayName": "read",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Promise<string>",
-          "body": [
-            "const fs = await import('node:fs/promises');",
-            "return fs.readFile(this.path, 'utf8');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "6f9ad07b-b438-4afc-87df-b9a6cc385930",
-          "references": [],
-          "name": "write",
-          "displayName": "write",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "4a460c48-8b8e-4e98-b1cd-90900c9d483d",
-              "references": [],
-              "name": "text",
-              "displayName": "text",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "const fs = await import('node:fs/promises');",
-            "await fs.writeFile(this.path, text);",
-            "return this;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "fdf19f2c-0707-4143-ac45-abfdcd841426",
-          "references": [],
-          "name": "writeAtomic",
-          "displayName": "write Atomic",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "34fa5e4f-770f-4374-b423-63a51a69f862",
-              "references": [],
-              "name": "text",
-              "displayName": "text",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "const fs = await import('node:fs/promises');",
-            "const temp = `${this.path}.${crypto.randomUUID()}.tmp`;",
-            "await fs.writeFile(temp, text);",
-            "try {",
-            "  await fs.rename(temp, this.path);",
-            "} catch (error) {",
-            "  await fs.rm(temp, {",
-            "    force: true,",
-            "  });",
-            "  throw error;",
-            "}",
-            "return this;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "b6b563b9-c9dc-4b5d-a2dc-9264d90e64c5",
-          "references": [],
-          "name": "exists",
-          "displayName": "exists",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Promise<boolean>",
-          "body": [
-            "const fs = await import('node:fs/promises');",
-            "try {",
-            "  await fs.access(this.path);",
-            "  return true;",
-            "} catch (error) {",
-            "  if (NodeJSFile.isMissing(error)) return false;",
-            "  throw error;",
-            "}"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "e2d91c16-c7cb-4161-a8e6-a10cd1d364bc",
-          "references": [],
-          "name": "remove",
-          "displayName": "remove",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Promise<this>",
-          "body": [
-            "const fs = await import('node:fs/promises');",
-            "await fs.rm(this.path);",
-            "return this;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "8f51c669-6192-4b70-b7da-1ef0a5700c36",
-          "references": [],
-          "name": "link",
-          "displayName": "link",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "8f62b255-d6a4-41a9-aa3b-c55b34254847",
-              "references": [],
-              "name": "target",
-              "displayName": "target",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('NodeJSFile.link');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "6c6b52aa-d067-4874-bddd-c89e83248477",
-          "references": [],
-          "name": "copyTo",
-          "displayName": "copy To",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "721741fe-8e5f-4a10-8123-07378b3892f1",
-              "references": [],
-              "name": "target",
-              "displayName": "target",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('NodeJSFile.copyTo');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "6c2ffb11-0d61-452d-81a2-a437a11a5253",
-          "references": [],
-          "name": "extends DefaultFile",
-          "displayName": "extends Default File",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "DefaultFile",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        },
-        {
-          "uuid": "dab1a29d-ba5b-4811-b0bf-bc83e5792b44",
-          "references": [],
-          "name": "",
-          "displayName": "",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "containedBy",
-          "source": "NodeJSFile",
-          "target": "DefaultFile",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "UcpComponent": [
+        "FileModel"
+      ]
     },
+    "imports": [
+      {
+        "uuid": "efae66ed-d736-47e5-9ee4-664ef11e1d39",
+        "references": [],
+        "name": "SpecIteration",
+        "displayName": "Spec Iteration",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "SpecIteration",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "3918b3b2-061c-4f2e-9a0a-fc02ebbcb2e7",
+        "references": [],
+        "name": "DefaultFile",
+        "displayName": "Default File",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "DefaultFile",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "90b9519a-3b9e-4763-9124-6d780b1eec0e",
+        "references": [],
+        "name": "DefaultFolder",
+        "displayName": "Default Folder",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "DefaultFolder",
+        "isInterface": false,
+        "isTypeOnly": true
+      },
+      {
+        "uuid": "0134bacf-7066-4a50-bd64-c79934d1012c",
+        "references": [],
+        "name": "FileModel",
+        "displayName": "File Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "FileModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "4578d4b6-b411-45e6-8e42-c53a6f9613c1",
+        "references": [],
+        "name": "isMissing",
+        "displayName": "is Missing",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "fefde932-67cf-48d8-b281-ad7d2ecc106f",
+            "references": [],
+            "name": "error",
+            "displayName": "error",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "unknown",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "boolean",
+        "body": [
+          "return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';"
+        ],
+        "visibility": "public",
+        "isStatic": true,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "c4d1dbbe-5c4e-4024-bf64-2545b39b8bcd",
+        "references": [],
+        "name": "whereIs",
+        "displayName": "where Is",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "a2f1b3b3-01cf-41b5-a02d-c3dd844aef7c",
+            "references": [],
+            "name": "unit",
+            "displayName": "unit",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "DefaultFile | DefaultFolder",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<string>",
+        "body": [
+          "const fs = await import('node:fs/promises');",
+          "try {",
+          "  return await fs.realpath(unit.path);",
+          "} catch (error) {",
+          "  if (!NodeJSFile.isMissing(error)) throw error;",
+          "}",
+          "try {",
+          "  await fs.lstat(unit.path);",
+          "} catch (error) {",
+          "  if (NodeJSFile.isMissing(error)) return '';",
+          "  throw error;",
+          "}",
+          "throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);"
+        ],
+        "visibility": "public",
+        "isStatic": true,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "0185414e-ec5f-45b4-ac8f-2baf699cc9a8",
+        "references": [],
+        "name": "read",
+        "displayName": "read",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Promise<string>",
+        "body": [
+          "const fs = await import('node:fs/promises');",
+          "return fs.readFile(this.path, 'utf8');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "6f9ad07b-b438-4afc-87df-b9a6cc385930",
+        "references": [],
+        "name": "write",
+        "displayName": "write",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "4a460c48-8b8e-4e98-b1cd-90900c9d483d",
+            "references": [],
+            "name": "text",
+            "displayName": "text",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "const fs = await import('node:fs/promises');",
+          "await fs.writeFile(this.path, text);",
+          "return this;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "fdf19f2c-0707-4143-ac45-abfdcd841426",
+        "references": [],
+        "name": "writeAtomic",
+        "displayName": "write Atomic",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "34fa5e4f-770f-4374-b423-63a51a69f862",
+            "references": [],
+            "name": "text",
+            "displayName": "text",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "const fs = await import('node:fs/promises');",
+          "const temp = `${this.path}.${crypto.randomUUID()}.tmp`;",
+          "await fs.writeFile(temp, text);",
+          "try {",
+          "  await fs.rename(temp, this.path);",
+          "} catch (error) {",
+          "  await fs.rm(temp, {",
+          "    force: true,",
+          "  });",
+          "  throw error;",
+          "}",
+          "return this;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "b6b563b9-c9dc-4b5d-a2dc-9264d90e64c5",
+        "references": [],
+        "name": "exists",
+        "displayName": "exists",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Promise<boolean>",
+        "body": [
+          "const fs = await import('node:fs/promises');",
+          "try {",
+          "  await fs.access(this.path);",
+          "  return true;",
+          "} catch (error) {",
+          "  if (NodeJSFile.isMissing(error)) return false;",
+          "  throw error;",
+          "}"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "e2d91c16-c7cb-4161-a8e6-a10cd1d364bc",
+        "references": [],
+        "name": "remove",
+        "displayName": "remove",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Promise<this>",
+        "body": [
+          "const fs = await import('node:fs/promises');",
+          "await fs.rm(this.path);",
+          "return this;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "8f51c669-6192-4b70-b7da-1ef0a5700c36",
+        "references": [],
+        "name": "link",
+        "displayName": "link",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "8f62b255-d6a4-41a9-aa3b-c55b34254847",
+            "references": [],
+            "name": "target",
+            "displayName": "target",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('NodeJSFile.link');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "6c6b52aa-d067-4874-bddd-c89e83248477",
+        "references": [],
+        "name": "copyTo",
+        "displayName": "copy To",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "721741fe-8e5f-4a10-8123-07378b3892f1",
+            "references": [],
+            "name": "target",
+            "displayName": "target",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('NodeJSFile.copyTo');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "6c2ffb11-0d61-452d-81a2-a437a11a5253",
+        "references": [],
+        "name": "extends DefaultFile",
+        "displayName": "extends Default File",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "DefaultFile",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      },
+      {
+        "uuid": "dab1a29d-ba5b-4811-b0bf-bc83e5792b44",
+        "references": [],
+        "name": "",
+        "displayName": "",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "containedBy",
+        "source": "NodeJSFile",
+        "target": "DefaultFile",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

@@ -6,6 +6,8 @@ import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
@@ -579,15 +581,8 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     await M1Catalog.load();
     const home = `${new Scratch().at(import.meta.url).fixture('r7a-remint')}/`;
     class Reminting extends M1Catalog {
-      override scenarioOf(c: ClassModel): ScenarioUnit {
-        const id = crypto.randomUUID(); // the seed: the scenario's identity (its CARRIED model's uuid) minted afresh per run
-        return new ScenarioUnit().init({
-          uuid: id,
-          name: c.name,
-          model: { ...JSON.parse(JSON.stringify(c)), uuid: id },
-          ior: undefined,
-          ownerIor: undefined,
-        });
+      override classes(): ClassModel[] {
+        return super.classes().map((c) => new ClassModel().init({ ...JSON.parse(JSON.stringify(c)), uuid: crypto.randomUUID() })); // the seed: each stored model's identity minted afresh per run
       }
     }
     const audit = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
@@ -596,6 +591,53 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     await new Reminting().init().store(home);
     expect(audit.files().length, 'a re-mint doubles the store').toBe(first * 2);
     expect(audit.missing(new M1Catalog().init()).length, 'and no class is findable by its own uuid').toBe(first);
+  });
+
+  it('ruling D — every committed Index file IS its ClassModel as itself: ior names Web4MDA.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const files = live().files();
+    expect(files.length).toBe(catalog.classes().length); // non-vacuous: every catalogued class
+    const wrong = files.flatMap((f) => {
+      const uuid = (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '');
+      const stored = JSON.parse(readFileSync(f, 'utf8'));
+      const problems = [];
+      if (stored.ior !== `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`);
+      if ('model' in stored.model) problems.push('model.model nesting');
+      if (stored.model.uuid !== uuid) problems.push(`model.uuid ${stored.model.uuid}`);
+      if (!Array.isArray(stored.model.links) || !Array.isArray(stored.model.copies)) problems.push('links/copies');
+      return problems.map((p) => `${uuid}: ${p}`);
+    });
+    expect(wrong).toEqual([]);
+    expect(Object.keys(JSON.parse(readFileSync(files[0] ?? '', 'utf8')).model)).toContain('level'); // the ClassModel's OWN fields sit at the top of model
+  });
+
+  it('seed IOR-TYPE != MODEL CLASS -> RED by name: a stored ClassModel whose IOR names another Model class comes back as THAT class and storedClass refuses it, naming it', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-d-iortype')}/`;
+    await catalog.store(home);
+    const victim = catalog.classes()[0];
+    const other = catalog.classes().find((c) => c.name === 'AttributeModel');
+    const self = catalog.classes().find((c) => c.name === 'ClassModel');
+    if (victim === undefined || other === undefined || self === undefined || other.namespace !== self.namespace) throw new Error('fixture: AttributeModel and ClassModel share a namespace');
+    const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
+    expect(await catalog.storedClass(victim.uuid, home)).toBeInstanceOf(ClassModel); // GREEN before the seed
+    UcpUnit.start.call(AttributeModel, [], ''); // a LOADED Model class other than the stored model's (through the ONE entry point)
+    writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.AttributeModel.latest/')); // the seed
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`M1Catalog.storedClass: '${victim.uuid}' is a AttributeModel, not a ClassModel`);
+  });
+
+  it('seed UNLOADED Model-class IOR -> RED by name: an IOR naming a class nobody loaded is a named error, never a guessed class', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-d-unloaded')}/`;
+    await catalog.store(home);
+    const victim = catalog.classes()[0];
+    if (victim === undefined) throw new Error('fixture: empty catalog');
+    const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
+    writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.GhostModel.latest/')); // the seed
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow("ScenarioIndex.get: 'Web4MDA.GhostModel' is not a loaded unit class (ior.md rule 9)");
   });
 });
 

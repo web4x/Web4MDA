@@ -6,7 +6,9 @@ classDiagram
     +profile InternetProfile | undefined
     +pathOf(uuid) string
     +put(unit) Promise<this>
-    +get(uuid) Promise<UcpUnit>
+    +get(uuid) Promise<UcpUnit | Model>
+    -iorOf(model) string
+    -modelOf(type, stored) Model
     +has(uuid) Promise<boolean>
     -shardOf(uuid) DefaultFolder
     -descend(folder, segments) DefaultFolder

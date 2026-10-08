@@ -6,5 +6,6 @@ classDiagram
     +companionKeyOf(end)$ string
     +toJSON() Json<this>
     +init(json) this
+    +isModelClass(c)$ c is new () => Model
   }
   Unit <|-- Model

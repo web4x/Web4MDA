@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/20ce8fa0-69e4-4239-8e50-4a0ecb09ebca",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/20ce8fa0-69e4-4239-8e50-4a0ecb09ebca",
   "model": {
     "uuid": "20ce8fa0-69e4-4239-8e50-4a0ecb09ebca",
     "references": [],
@@ -7,134 +7,125 @@
     "displayName": "Spec Iteration",
     "icon": "symbol-misc",
     "badge": "M1",
-    "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "20ce8fa0-69e4-4239-8e50-4a0ecb09ebca",
-      "references": [],
-      "name": "SpecIteration",
-      "displayName": "Spec Iteration",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "The model generates the `SpecIteration` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": true,
-      "typeParameters": [],
-      "typeArguments": {
-        "UcpUnit": [
-          "SpecIterationModel"
-        ]
-      },
-      "imports": [
-        {
-          "uuid": "37520411-ea24-4f14-91de-408ad6bb72c9",
-          "references": [],
-          "name": "SpecIterationModel",
-          "displayName": "Spec Iteration Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "SpecIterationModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "3b61e5a7-1fbd-4b38-a474-2bb4dae616a2",
-          "references": [],
-          "name": "UcpUnit",
-          "displayName": "Ucp Unit",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "UcpUnit",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "ac8679b0-57bc-4703-a055-dbc6a7fd49db",
-          "references": [],
-          "name": "defaultModel",
-          "displayName": "default Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "SpecIterationModel",
-          "body": [
-            "return new SpecIterationModel();"
-          ],
-          "visibility": "protected",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "380faede-214e-4831-aac3-29d39b893e53",
-          "references": [],
-          "name": "fail",
-          "displayName": "fail",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "312e5ff3-cd05-46f6-8bc1-ee979e0d2021",
-              "references": [],
-              "name": "member",
-              "displayName": "member",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "never",
-          "body": [
-            "const error = new Error(`${member}: implemented in the following spec iteration (spec/scenario.md)`);",
-            "error.name = 'SpecIteration';",
-            "throw error;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "f4787df1-849b-4158-a59c-3f873d0985b0",
-          "references": [],
-          "name": "extends UcpUnit",
-          "displayName": "extends Ucp Unit",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "UcpUnit",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
+    "description": "The model generates the `SpecIteration` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "UcpUnit": [
+        "SpecIterationModel"
+      ]
     },
+    "imports": [
+      {
+        "uuid": "37520411-ea24-4f14-91de-408ad6bb72c9",
+        "references": [],
+        "name": "SpecIterationModel",
+        "displayName": "Spec Iteration Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "SpecIterationModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "3b61e5a7-1fbd-4b38-a474-2bb4dae616a2",
+        "references": [],
+        "name": "UcpUnit",
+        "displayName": "Ucp Unit",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "UcpUnit",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "ac8679b0-57bc-4703-a055-dbc6a7fd49db",
+        "references": [],
+        "name": "defaultModel",
+        "displayName": "default Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "SpecIterationModel",
+        "body": [
+          "return new SpecIterationModel();"
+        ],
+        "visibility": "protected",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "380faede-214e-4831-aac3-29d39b893e53",
+        "references": [],
+        "name": "fail",
+        "displayName": "fail",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "312e5ff3-cd05-46f6-8bc1-ee979e0d2021",
+            "references": [],
+            "name": "member",
+            "displayName": "member",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "never",
+        "body": [
+          "const error = new Error(`${member}: implemented in the following spec iteration (spec/scenario.md)`);",
+          "error.name = 'SpecIteration';",
+          "throw error;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "f4787df1-849b-4158-a59c-3f873d0985b0",
+        "references": [],
+        "name": "extends UcpUnit",
+        "displayName": "extends Ucp Unit",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "UcpUnit",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

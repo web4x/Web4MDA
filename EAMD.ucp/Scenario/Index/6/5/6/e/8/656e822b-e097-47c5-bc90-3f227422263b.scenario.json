@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/656e822b-e097-47c5-bc90-3f227422263b",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/656e822b-e097-47c5-bc90-3f227422263b",
   "model": {
     "uuid": "656e822b-e097-47c5-bc90-3f227422263b",
     "references": [],
@@ -8,120 +8,111 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "656e822b-e097-47c5-bc90-3f227422263b",
-      "references": [],
-      "name": "M2ES2020Attribute",
-      "displayName": "M2 ES2020 Attribute",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M2",
-      "language": "",
-      "namespace": "Web4MDA.MOF.M2",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": true,
-      "typeParameters": [],
-      "typeArguments": {},
-      "imports": [
-        {
-          "uuid": "1fbc5b5f-2dd5-411c-b62c-bbbcd91c29d9",
-          "references": [],
-          "name": "Model",
-          "displayName": "Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Model",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "cb970952-f625-4e28-8e9e-0ae4b721b870",
-          "references": [],
-          "name": "M3Attribute",
-          "displayName": "M3 Attribute",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "M3Attribute",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "0b583b05-9df5-4945-889f-012f06f73155",
-          "references": [],
-          "name": "M2AbstractAttribute",
-          "displayName": "M2 Abstract Attribute",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "M2AbstractAttribute",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "aa295e0c-526f-4a11-ae5a-53712456900f",
-          "references": [],
-          "name": "toSource",
-          "displayName": "to Source",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "string",
-          "body": [
-            "const a = this.attribute;",
-            "return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "518814b0-a644-43f3-8357-cd354074578a",
-          "references": [],
-          "name": "extends M2AbstractAttribute",
-          "displayName": "extends M2 Abstract Attribute",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "M2AbstractAttribute",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        },
-        {
-          "uuid": "1e6b8dff-68a6-41cb-a429-89b57deddb2d",
-          "references": [],
-          "name": "instanceOf M3Attribute",
-          "displayName": "instance Of M3 Attribute",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ES2020Attribute called new M3Attribute()) — spec/mof-self.md rule 2",
-          "kind": "instanceOf",
-          "source": "",
-          "target": "M3Attribute",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
-    },
+    "level": "M2",
+    "language": "",
+    "namespace": "Web4MDA.MOF.M2",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [
+      {
+        "uuid": "1fbc5b5f-2dd5-411c-b62c-bbbcd91c29d9",
+        "references": [],
+        "name": "Model",
+        "displayName": "Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Model",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "cb970952-f625-4e28-8e9e-0ae4b721b870",
+        "references": [],
+        "name": "M3Attribute",
+        "displayName": "M3 Attribute",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "M3Attribute",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "0b583b05-9df5-4945-889f-012f06f73155",
+        "references": [],
+        "name": "M2AbstractAttribute",
+        "displayName": "M2 Abstract Attribute",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "M2AbstractAttribute",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "aa295e0c-526f-4a11-ae5a-53712456900f",
+        "references": [],
+        "name": "toSource",
+        "displayName": "to Source",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "const a = this.attribute;",
+          "return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "518814b0-a644-43f3-8357-cd354074578a",
+        "references": [],
+        "name": "extends M2AbstractAttribute",
+        "displayName": "extends M2 Abstract Attribute",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "M2AbstractAttribute",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      },
+      {
+        "uuid": "1e6b8dff-68a6-41cb-a429-89b57deddb2d",
+        "references": [],
+        "name": "instanceOf M3Attribute",
+        "displayName": "instance Of M3 Attribute",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ES2020Attribute called new M3Attribute()) — spec/mof-self.md rule 2",
+        "kind": "instanceOf",
+        "source": "",
+        "target": "M3Attribute",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

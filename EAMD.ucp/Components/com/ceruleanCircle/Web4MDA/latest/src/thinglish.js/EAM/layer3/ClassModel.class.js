@@ -48,4 +48,9 @@ export class ClassModel extends ItemModel {
     if (args === undefined) return target;
     return `${target}<${args.join(', ')}>`;
   }
+
+  instanceIor(address, uuid) {
+    const type = this.namespace === '' ? this.name : `${this.namespace}.${this.name}`;
+    return `ior:instance://${address}/${type}.${this.version}/${uuid}`;
+  }
 }

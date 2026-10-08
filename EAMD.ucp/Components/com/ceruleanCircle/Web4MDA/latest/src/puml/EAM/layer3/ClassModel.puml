@@ -20,5 +20,6 @@ class ClassModel extends ItemModel {
   +interfaces: string[]
   +sourceUnit: string
   -bound(target: string): string
+  +instanceIor(address: string, uuid: string): string
 }
 @enduml

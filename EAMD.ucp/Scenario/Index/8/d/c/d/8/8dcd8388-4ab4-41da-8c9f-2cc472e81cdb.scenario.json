@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/8dcd8388-4ab4-41da-8c9f-2cc472e81cdb",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/8dcd8388-4ab4-41da-8c9f-2cc472e81cdb",
   "model": {
     "uuid": "8dcd8388-4ab4-41da-8c9f-2cc472e81cdb",
     "references": [],
@@ -7,130 +7,121 @@
     "displayName": "Internet Profile",
     "icon": "symbol-misc",
     "badge": "M1",
-    "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "8dcd8388-4ab4-41da-8c9f-2cc472e81cdb",
-      "references": [],
-      "name": "InternetProfile",
-      "displayName": "Internet Profile",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "TAG_INTERNET_IOP: the IIOP profile — `<host>:<port>` and the object key. Spec 14 I1.",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA.Ior",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": true,
-      "typeParameters": [],
-      "typeArguments": {
-        "TaggedProfile": [
-          "InternetProfileModel"
-        ]
-      },
-      "imports": [
-        {
-          "uuid": "b052d43c-18b2-4748-bf30-6d1b9d4a2dca",
-          "references": [],
-          "name": "InternetProfileModel",
-          "displayName": "Internet Profile Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "InternetProfileModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "10736d27-667b-4563-9c44-e88b0c72e8a9",
-          "references": [],
-          "name": "ObjectKey",
-          "displayName": "Object Key",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "ObjectKey",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "6350d634-657e-4fa7-98c3-f417ba6c2be3",
-          "references": [],
-          "name": "TaggedProfile",
-          "displayName": "Tagged Profile",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "TaggedProfile",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "e47b2992-abaa-4601-99dd-677fe1eeb5e8",
-          "references": [],
-          "name": "address",
-          "displayName": "address",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "string",
-          "body": [
-            "return `${this.model.host ?? ''}:${this.model.port ?? 0}`;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "05495b31-c15c-4124-a6bf-8b0a6308464b",
-          "references": [],
-          "name": "objectKey",
-          "displayName": "object Key",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "ObjectKey | undefined",
-          "body": [
-            "return this.model.objectKey;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "701679c6-b350-4811-82ac-112c6350bf9f",
-          "references": [],
-          "name": "extends TaggedProfile",
-          "displayName": "extends Tagged Profile",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "TaggedProfile",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
+    "description": "TAG_INTERNET_IOP: the IIOP profile — `<host>:<port>` and the object key. Spec 14 I1.",
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA.Ior",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "TaggedProfile": [
+        "InternetProfileModel"
+      ]
     },
+    "imports": [
+      {
+        "uuid": "b052d43c-18b2-4748-bf30-6d1b9d4a2dca",
+        "references": [],
+        "name": "InternetProfileModel",
+        "displayName": "Internet Profile Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "InternetProfileModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "10736d27-667b-4563-9c44-e88b0c72e8a9",
+        "references": [],
+        "name": "ObjectKey",
+        "displayName": "Object Key",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "ObjectKey",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "6350d634-657e-4fa7-98c3-f417ba6c2be3",
+        "references": [],
+        "name": "TaggedProfile",
+        "displayName": "Tagged Profile",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "TaggedProfile",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "e47b2992-abaa-4601-99dd-677fe1eeb5e8",
+        "references": [],
+        "name": "address",
+        "displayName": "address",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "return `${this.model.host ?? ''}:${this.model.port ?? 0}`;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "05495b31-c15c-4124-a6bf-8b0a6308464b",
+        "references": [],
+        "name": "objectKey",
+        "displayName": "object Key",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "ObjectKey | undefined",
+        "body": [
+          "return this.model.objectKey;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "701679c6-b350-4811-82ac-112c6350bf9f",
+        "references": [],
+        "name": "extends TaggedProfile",
+        "displayName": "extends Tagged Profile",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "TaggedProfile",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

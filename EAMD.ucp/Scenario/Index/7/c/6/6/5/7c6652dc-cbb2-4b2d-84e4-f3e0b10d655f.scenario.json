@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f",
   "model": {
     "uuid": "7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f",
     "references": [],
@@ -8,78 +8,69 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f",
-      "references": [],
-      "name": "File",
-      "displayName": "File",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": true,
-      "isInterface": true,
-      "isEntry": false,
-      "typeParameters": [],
-      "typeArguments": {},
-      "imports": [
-        {
-          "uuid": "05797d49-9e76-407e-a295-a42968368d5d",
-          "references": [],
-          "name": "Tree",
-          "displayName": "Tree",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Tree",
-          "isInterface": true,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "081d7f93-575d-4c1f-ae09-dd83654cd36a",
-          "references": [],
-          "name": "path",
-          "displayName": "path",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "string",
-          "body": [],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": true,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "c7bf8134-405d-4bf8-8889-dfe8862463d8",
-          "references": [],
-          "name": "extends Tree",
-          "displayName": "extends Tree",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "Tree",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
-    },
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": true,
+    "isInterface": true,
+    "isEntry": false,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [
+      {
+        "uuid": "05797d49-9e76-407e-a295-a42968368d5d",
+        "references": [],
+        "name": "Tree",
+        "displayName": "Tree",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Tree",
+        "isInterface": true,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "081d7f93-575d-4c1f-ae09-dd83654cd36a",
+        "references": [],
+        "name": "path",
+        "displayName": "path",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": true,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "c7bf8134-405d-4bf8-8889-dfe8862463d8",
+        "references": [],
+        "name": "extends Tree",
+        "displayName": "extends Tree",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "Tree",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

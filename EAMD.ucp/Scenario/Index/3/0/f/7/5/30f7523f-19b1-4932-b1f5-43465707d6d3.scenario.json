@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/30f7523f-19b1-4932-b1f5-43465707d6d3",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/30f7523f-19b1-4932-b1f5-43465707d6d3",
   "model": {
     "uuid": "30f7523f-19b1-4932-b1f5-43465707d6d3",
     "references": [],
@@ -8,248 +8,274 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "30f7523f-19b1-4932-b1f5-43465707d6d3",
-      "references": [],
-      "name": "Model",
-      "displayName": "Model",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": true,
-      "isInterface": false,
-      "isEntry": false,
-      "typeParameters": [],
-      "typeArguments": {},
-      "imports": [
-        {
-          "uuid": "12bc8fbc-2f76-4685-8b0b-823d93bc0833",
-          "references": [],
-          "name": "Unit",
-          "displayName": "Unit",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Unit",
-          "isInterface": true,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "191c4028-db44-4759-a955-81280109ebcd",
-          "references": [],
-          "name": "companionKeyOf",
-          "displayName": "companion Key Of",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "e1eb0f85-90ed-4ad6-a956-013bd378eb57",
-              "references": [],
-              "name": "end",
-              "displayName": "end",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "string",
-          "body": [
-            "return `${end}Components`;"
-          ],
-          "visibility": "public",
-          "isStatic": true,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "d045d897-ec52-4261-8405-e9710aaaffcb",
-          "references": [],
-          "name": "toJSON",
-          "displayName": "to JSON",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Json<this>",
-          "body": [
-            "return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => { // BY REFERENCE (spec/model-json.md Storage form): a referenced unit / Ior / IOR part answers for itself",
-            "  const stored = Array.isArray(value) ? value.map((v) => v?.toReference?.() ?? v) : (value?.toReference?.() ?? value);",
-            "  const components = Array.isArray(value) ? value.map((v) => v?.componentsJSON ?? []) : (value?.componentsJSON ?? []);",
-            "  return components.flat().length > 0 ? [[key, stored], [Model.companionKeyOf(key), components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped",
-            "})) as Json<this>;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "5700364a-178a-4a3c-a945-fc093a3a3ec1",
-          "references": [],
-          "name": "init",
-          "displayName": "init",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "96e67690-be85-4cc9-a837-d8686c134dbd",
-              "references": [],
-              "name": "json",
-              "displayName": "json",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "Init<this>",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "this",
-          "body": [
-            "const plain = { ...json };",
-            "const seen = new Set();",
-            "for (let k = this.constructor; k !== Model && k !== null; k = Object.getPrototypeOf(k)) {",
-            "  const own = Object.getOwnPropertyDescriptor(k, 'referenceEnds');",
-            "  const ends = own === undefined || own.get === undefined ? {} : own.get.call(k);",
-            "  for (const key of Object.keys(ends)) {",
-            "    const target = Reflect.get(ends, key);",
-            "    const value = Reflect.get(plain, key);",
-            "    const unset = seen.has(key) || value === undefined || (Array.isArray(value) && value.length === 0);",
-            "    seen.add(key);",
-            "    if (unset) continue;",
-            "    if (typeof target === 'string') throw new Error(target);",
-            "    const read = Reflect.get(target, 'fromReference'); // BY REFERENCE (R3 s2): the referenced class reads its own stored form",
-            "    const components = Reflect.get(plain, Model.companionKeyOf(key)); // ior.md rule 6: tagged components stored NEXT TO an IOR string",
-            "    Reflect.deleteProperty(plain, Model.companionKeyOf(key));",
-            "    const rebuilt = (Array.isArray(value) ? value : [value]).map((stored, i) => {",
-            "      if (stored instanceof target) return stored;",
-            "      const back = typeof read === 'function' ? read.call(target, stored, Array.isArray(value) && Array.isArray(components) ? components[i] : components) : undefined;",
-            "      if (back !== undefined) return back;",
-            "      const held = Reflect.get(Object(stored), 'heldUnits');",
-            "      if (Array.isArray(held) && held.length > 0) throw new Error(`${this.constructor.name}.${key}: the stored ${target.name} holds ${held.length} unit(s) - rehydrating it by value would drop them, refused (spec/model-json.md AC12)`);",
-            "      if (Reflect.get(Object(stored), 'initialized') === false) return new target();",
-            "      return new target().init(Reflect.get(Object(stored), 'model'));",
-            "    });",
-            "    Reflect.set(plain, key, Array.isArray(value) ? rebuilt : rebuilt[0]);",
-            "  }",
-            "}",
-            "Object.assign(this, plain);",
-            "return this;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "be78f747-40c7-4beb-bf50-834f4b234502",
-          "references": [],
-          "name": "extends Unit",
-          "displayName": "extends Unit",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "Unit",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": [
-        {
-          "uuid": "b350cb65-7ba2-4f16-abd5-6f4c381b25a6",
-          "references": [],
-          "name": "Writable",
-          "displayName": "Writable",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "typeParameters": [
-            "M",
-            "K extends keyof M"
-          ],
-          "definition": "(<T>() => T extends { [Q in K]: M[K] } ? 1 : 2) extends <T>() => T extends { -readonly [Q in K]: M[K] } ? 1 : 2 ? K : never"
-        },
-        {
-          "uuid": "150a00e2-b292-4c1f-bbce-cdb2678723ff",
-          "references": [],
-          "name": "Json",
-          "displayName": "Json",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "typeParameters": [
-            "M"
-          ],
-          "definition": "{ [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : Writable<M, K>]: M[K] }"
-        },
-        {
-          "uuid": "2fb00fe6-5a2e-4292-9c75-35ad4b9736e9",
-          "references": [],
-          "name": "Optional",
-          "displayName": "Optional",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "typeParameters": [
-            "M",
-            "K extends keyof M"
-          ],
-          "definition": "K extends DefaultedKey ? K : M[K] extends boolean | readonly unknown[] | Record<string, readonly unknown[]> ? K : never"
-        },
-        {
-          "uuid": "01ea6253-37d7-4a53-9d38-27628ddf8fd8",
-          "references": [],
-          "name": "Init",
-          "displayName": "Init",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "typeParameters": [
-            "M"
-          ],
-          "definition": "{ [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] }"
-        },
-        {
-          "uuid": "428416c5-b6c1-42e2-a6bf-00f8ffb096d2",
-          "references": [],
-          "name": "DefaultedKey",
-          "displayName": "Defaulted Key",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "typeParameters": [],
-          "definition": "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version'"
-        }
-      ]
-    },
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": true,
+    "isInterface": false,
+    "isEntry": false,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [
+      {
+        "uuid": "12bc8fbc-2f76-4685-8b0b-823d93bc0833",
+        "references": [],
+        "name": "Unit",
+        "displayName": "Unit",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Unit",
+        "isInterface": true,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "191c4028-db44-4759-a955-81280109ebcd",
+        "references": [],
+        "name": "companionKeyOf",
+        "displayName": "companion Key Of",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "e1eb0f85-90ed-4ad6-a956-013bd378eb57",
+            "references": [],
+            "name": "end",
+            "displayName": "end",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "string",
+        "body": [
+          "return `${end}Components`;"
+        ],
+        "visibility": "public",
+        "isStatic": true,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "d045d897-ec52-4261-8405-e9710aaaffcb",
+        "references": [],
+        "name": "toJSON",
+        "displayName": "to JSON",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Json<this>",
+        "body": [
+          "return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => { // BY REFERENCE (spec/model-json.md Storage form): a referenced unit / Ior / IOR part answers for itself",
+          "  const stored = Array.isArray(value) ? value.map((v) => v?.toReference?.() ?? v) : (value?.toReference?.() ?? value);",
+          "  const components = Array.isArray(value) ? value.map((v) => v?.componentsJSON ?? []) : (value?.componentsJSON ?? []);",
+          "  return components.flat().length > 0 ? [[key, stored], [Model.companionKeyOf(key), components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped",
+          "})) as Json<this>;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "5700364a-178a-4a3c-a945-fc093a3a3ec1",
+        "references": [],
+        "name": "init",
+        "displayName": "init",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "96e67690-be85-4cc9-a837-d8686c134dbd",
+            "references": [],
+            "name": "json",
+            "displayName": "json",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "Init<this>",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "this",
+        "body": [
+          "const plain = { ...json };",
+          "const seen = new Set();",
+          "for (let k = this.constructor; k !== Model && k !== null; k = Object.getPrototypeOf(k)) {",
+          "  const own = Object.getOwnPropertyDescriptor(k, 'referenceEnds');",
+          "  const ends = own === undefined || own.get === undefined ? {} : own.get.call(k);",
+          "  for (const key of Object.keys(ends)) {",
+          "    const target = Reflect.get(ends, key);",
+          "    const value = Reflect.get(plain, key);",
+          "    const unset = seen.has(key) || value === undefined || (Array.isArray(value) && value.length === 0);",
+          "    seen.add(key);",
+          "    if (unset) continue;",
+          "    if (typeof target === 'string') throw new Error(target);",
+          "    const read = Reflect.get(target, 'fromReference'); // BY REFERENCE (R3 s2): the referenced class reads its own stored form",
+          "    const components = Reflect.get(plain, Model.companionKeyOf(key)); // ior.md rule 6: tagged components stored NEXT TO an IOR string",
+          "    Reflect.deleteProperty(plain, Model.companionKeyOf(key));",
+          "    const rebuilt = (Array.isArray(value) ? value : [value]).map((stored, i) => {",
+          "      if (stored instanceof target) return stored;",
+          "      const back = typeof read === 'function' ? read.call(target, stored, Array.isArray(value) && Array.isArray(components) ? components[i] : components) : undefined;",
+          "      if (back !== undefined) return back;",
+          "      const held = Reflect.get(Object(stored), 'heldUnits');",
+          "      if (Array.isArray(held) && held.length > 0) throw new Error(`${this.constructor.name}.${key}: the stored ${target.name} holds ${held.length} unit(s) - rehydrating it by value would drop them, refused (spec/model-json.md AC12)`);",
+          "      if (Reflect.get(Object(stored), 'initialized') === false) return new target();",
+          "      return new target().init(Reflect.get(Object(stored), 'model'));",
+          "    });",
+          "    Reflect.set(plain, key, Array.isArray(value) ? rebuilt : rebuilt[0]);",
+          "  }",
+          "}",
+          "Object.assign(this, plain);",
+          "return this;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "22ff1c72-537f-4eec-9687-314341ec760a",
+        "references": [],
+        "name": "isModelClass",
+        "displayName": "is Model Class",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "7d917478-1773-40b6-b135-d03192beff1e",
+            "references": [],
+            "name": "c",
+            "displayName": "c",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "unknown",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "c is new () => Model",
+        "body": [
+          "return typeof c === 'function' && c.prototype instanceof Model;"
+        ],
+        "visibility": "public",
+        "isStatic": true,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "be78f747-40c7-4beb-bf50-834f4b234502",
+        "references": [],
+        "name": "extends Unit",
+        "displayName": "extends Unit",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "Unit",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [
+      {
+        "uuid": "b350cb65-7ba2-4f16-abd5-6f4c381b25a6",
+        "references": [],
+        "name": "Writable",
+        "displayName": "Writable",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "typeParameters": [
+          "M",
+          "K extends keyof M"
+        ],
+        "definition": "(<T>() => T extends { [Q in K]: M[K] } ? 1 : 2) extends <T>() => T extends { -readonly [Q in K]: M[K] } ? 1 : 2 ? K : never"
+      },
+      {
+        "uuid": "150a00e2-b292-4c1f-bbce-cdb2678723ff",
+        "references": [],
+        "name": "Json",
+        "displayName": "Json",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "typeParameters": [
+          "M"
+        ],
+        "definition": "{ [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : Writable<M, K>]: M[K] }"
+      },
+      {
+        "uuid": "2fb00fe6-5a2e-4292-9c75-35ad4b9736e9",
+        "references": [],
+        "name": "Optional",
+        "displayName": "Optional",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "typeParameters": [
+          "M",
+          "K extends keyof M"
+        ],
+        "definition": "K extends DefaultedKey ? K : M[K] extends boolean | readonly unknown[] | Record<string, readonly unknown[]> ? K : never"
+      },
+      {
+        "uuid": "01ea6253-37d7-4a53-9d38-27628ddf8fd8",
+        "references": [],
+        "name": "Init",
+        "displayName": "Init",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "typeParameters": [
+          "M"
+        ],
+        "definition": "{ [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] }"
+      },
+      {
+        "uuid": "428416c5-b6c1-42e2-a6bf-00f8ffb096d2",
+        "references": [],
+        "name": "DefaultedKey",
+        "displayName": "Defaulted Key",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "typeParameters": [],
+        "definition": "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version'"
+      }
+    ],
     "links": [],
     "copies": []
   },

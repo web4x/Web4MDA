@@ -99,7 +99,7 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
   it('AC4 — generated from the model: the mechanism is ONE base method pair on Model, carried by every catalogued XModel; the base is reproduced by the generator', () => {
     const catalog = new M1Catalog().init();
     const model = catalog.classes().find((c) => c.name === 'Model');
-    expect(model?.methods.map((m) => `${m.isStatic ? 'static ' : ''}${m.name}`)).toEqual(['static companionKeyOf', 'toJSON', 'init']); // the instance pair + the ONE static: the companion-key owner (spec/model-json.md A1-owner, f73cb653)
+    expect(model?.methods.map((m) => `${m.isStatic ? 'static ' : ''}${m.name}`)).toEqual(['static companionKeyOf', 'toJSON', 'init', 'static isModelClass']); // the instance pair + the ONE static: the companion-key owner (spec/model-json.md A1-owner, f73cb653)
     expect(catalog.classes().find((c) => c.name === 'ItemModel')?.methods.map((m) => m.name)).toEqual(['init']); // the ONE sanctioned override: the central-defaults hook (AC7), not a per-class rewrite
     expect(model?.typeAliases.map((t) => t.name)).toEqual(['Writable', 'Json', 'Optional', 'Init', 'DefaultedKey']);
     const xModels = catalog.classes().filter((c) => c.name.endsWith('Model') && c.name !== 'Model');

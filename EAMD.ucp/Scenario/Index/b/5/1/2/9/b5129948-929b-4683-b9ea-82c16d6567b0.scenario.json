@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/b5129948-929b-4683-b9ea-82c16d6567b0",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b5129948-929b-4683-b9ea-82c16d6567b0",
   "model": {
     "uuid": "b5129948-929b-4683-b9ea-82c16d6567b0",
     "references": [],
@@ -7,553 +7,544 @@
     "displayName": "Scenario Unit",
     "icon": "symbol-misc",
     "badge": "M1",
-    "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "b5129948-929b-4683-b9ea-82c16d6567b0",
-      "references": [],
-      "name": "ScenarioUnit",
-      "displayName": "Scenario Unit",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "The model generates the `ScenarioUnit` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": true,
-      "typeParameters": [],
-      "typeArguments": {
-        "UcpComponent": [
-          "ScenarioUnitModel"
-        ]
-      },
-      "imports": [
-        {
-          "uuid": "1560eee7-40ae-4f74-af4a-ae40d517996d",
-          "references": [],
-          "name": "Link",
-          "displayName": "Link",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Link",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "10184b2d-bc2c-47f3-b418-97c76de25891",
-          "references": [],
-          "name": "Ior",
-          "displayName": "Ior",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Ior",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "e7fb63a8-52c1-46ea-8733-36be4098cfd1",
-          "references": [],
-          "name": "ScenarioUnitModel",
-          "displayName": "Scenario Unit Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "ScenarioUnitModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "c29ffffa-2e14-45ef-a604-4e6de2b4363e",
-          "references": [],
-          "name": "ScenarioIndex",
-          "displayName": "Scenario Index",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "ScenarioIndex",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "02ce5b9d-fa5c-4706-99c1-6b4d4cf61a5a",
-          "references": [],
-          "name": "SpecIteration",
-          "displayName": "Spec Iteration",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "SpecIteration",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "96d08ca9-b3d3-4cb2-8786-be14585ce388",
-          "references": [],
-          "name": "UcpComponent",
-          "displayName": "Ucp Component",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "UcpComponent",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "af0a01be-bd2a-413e-9ede-403c4b1f6879",
-          "references": [],
-          "name": "ior",
-          "displayName": "ior",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Ior | undefined",
-          "body": [
-            "return this.model.ior;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "2e4df642-0a87-4205-a273-d45a03c3d2b1",
-          "references": [],
-          "name": "ownerIor",
-          "displayName": "owner Ior",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Ior | undefined",
-          "body": [
-            "return this.model.ownerIor;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "ce1b9193-9aa1-4342-ae9e-4d2f90aea848",
-          "references": [],
-          "name": "uuid",
-          "displayName": "uuid",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "string",
-          "body": [
-            "return this.model.model?.uuid ?? '';"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "d33eca8e-2775-4937-80c8-db09772e550f",
-          "references": [],
-          "name": "links",
-          "displayName": "links",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Link[]",
-          "body": [
-            "return this.model.links ?? [];"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "e60e1db6-4389-45e5-a21e-af09ec14264e",
-          "references": [],
-          "name": "copies",
-          "displayName": "copies",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Ior[]",
-          "body": [
-            "return this.model.copies ?? [];"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "1a6fc1d6-d9ce-4370-95fe-86727a8b6bf9",
-          "references": [],
-          "name": "indexPath",
-          "displayName": "index Path",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "string",
-          "body": [
-            "return `EAMD.ucp/Scenario/Index/${new ScenarioIndex().init().pathOf(this.uuid)}`;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "17f87405-62a7-41e3-bc40-29279a0d443e",
-          "references": [],
-          "name": "typePath",
-          "displayName": "type Path",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "string",
-          "body": [
-            "const speakable = this.model.model?.name || this.uuid;",
-            "const key = this.ior?.typeId?.toString() ?? this.ior?.objectKey?.toString() ?? ''; // from the TYPED parts, never a split of the string",
-            "return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        },
-        {
-          "uuid": "df142cdf-bb00-4407-90a7-8d1be0760c09",
-          "references": [],
-          "name": "toJSON",
-          "displayName": "to JSON",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "{ ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }",
-          "body": [
-            "// never-drop (spec 14 rule 6): the JSON carries tagged components ONLY for the unit's own ior — on any OTHER Ior they are",
-            "// unrepresentable, so the unit REFUSES rather than silently dropping them (oopPO ruling; a JSON shape for them is Tron's call)",
-            "const foreign = [this.ownerIor, ...this.copies, ...this.links.map((l) => l.ior)].filter((i) => i !== undefined && i.componentsJSON.length > 0);",
-            "if (foreign.length > 0) {",
-            "  const error = new Error(`ScenarioUnit.toJSON: tagged components on an IOR other than the unit's own are unrepresentable in the unit JSON — ${foreign.map((i) => i?.toString()).join(', ')}`);",
-            "  error.name = 'UnrepresentableIorError';",
-            "  throw error;",
-            "}",
-            "const stored = this.model.toJSON?.() ?? {}; // the ONE generic by-reference form (spec/model-json.md Storage form): an Ior is its IOR string, a Link its canonical string (A3), tagged components NEXT TO the ior",
-            "const components = Reflect.get(stored, 'iorComponents');",
-            "return { ior: String(Reflect.get(stored, 'ior') ?? ''), ...(components === undefined ? {} : { iorComponents: components }), model: { ...Reflect.get(stored, 'model'), links: Reflect.get(stored, 'links'), copies: Reflect.get(stored, 'copies') }, ownerIor: String(Reflect.get(stored, 'ownerIor') ?? '') };"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "add574d4-94b3-4818-a0f0-f9b2e2dbb4b5",
-          "references": [],
-          "name": "save",
-          "displayName": "save",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.save');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "dd3437bf-1ea4-41ff-bd32-db1425ef86ef",
-          "references": [],
-          "name": "load",
-          "displayName": "load",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.load');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "0a5b05f1-bc4e-4347-a99a-9b48de949106",
-          "references": [],
-          "name": "link",
-          "displayName": "link",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "53a2c606-0ad7-4e94-9357-18136e1a6387",
-              "references": [],
-              "name": "path",
-              "displayName": "path",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.link');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "52dd516c-b7ec-465d-b3fa-5a0217af9a3c",
-          "references": [],
-          "name": "unlink",
-          "displayName": "unlink",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "64469780-9f5f-47d1-bb0d-d7fe54ef0735",
-              "references": [],
-              "name": "path",
-              "displayName": "path",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.unlink');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "e508ed14-4569-4520-8f5f-65af4e34a086",
-          "references": [],
-          "name": "copyTo",
-          "displayName": "copy To",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "84c0189a-be78-4e96-8542-044cbcf34528",
-              "references": [],
-              "name": "target",
-              "displayName": "target",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "string",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.copyTo');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "dbf73b43-423b-4402-bede-5598d3980131",
-          "references": [],
-          "name": "sync",
-          "displayName": "sync",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Promise<this>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.sync');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "7fd35a45-ff59-434b-9ad7-bd8e16525449",
-          "references": [],
-          "name": "resolve",
-          "displayName": "resolve",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "f005eef6-d805-478b-afb6-c5e31ae9ba8a",
-              "references": [],
-              "name": "ior",
-              "displayName": "ior",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "Ior",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "Promise<ScenarioUnit>",
-          "body": [
-            "// implemented in the following spec iteration (spec/scenario.md)",
-            "return new SpecIteration().init().fail('ScenarioUnit.resolve');"
-          ],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": true,
-          "isGetter": false,
-          "typeParameters": []
-        },
-        {
-          "uuid": "ddde78dd-b6fb-40a9-8cb3-cb99593671d6",
-          "references": [],
-          "name": "from",
-          "displayName": "from",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [
-            {
-              "uuid": "238ffc90-6d82-4141-8a83-e4d755ead296",
-              "references": [],
-              "name": "json",
-              "displayName": "json",
-              "icon": "symbol-misc",
-              "badge": "M1",
-              "description": "a Web4MDA unit",
-              "type": "{ ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }",
-              "defaultValue": "",
-              "isOptional": false,
-              "isRest": false
-            }
-          ],
-          "returnType": "ScenarioUnit",
-          "body": [
-            "// reading back through the ONE generic reader (Model.init asks each end's class: Ior.fromReference, Link.fromReference - A3); the unit JSON",
-            "// IS the stored form, handed over exactly as a disk read gives it (JSON text), never a second reader",
-            "const { links = [], copies = [], ...rest } = json.model;",
-            "const stored = { name: '', ior: json.ior === '' ? undefined : json.ior, iorComponents: json.iorComponents, ownerIor: json.ownerIor === '' ? undefined : json.ownerIor, links: links, copies: copies, model: rest };",
-            "return new ScenarioUnit().init(JSON.parse(JSON.stringify(stored)));"
-          ],
-          "visibility": "public",
-          "isStatic": true,
-          "isOverride": false,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "ea398445-0f48-4df3-8b96-4b38c18f425c",
-          "references": [],
-          "name": "extends UcpComponent",
-          "displayName": "extends Ucp Component",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "UcpComponent",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
+    "description": "The model generates the `ScenarioUnit` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "UcpComponent": [
+        "ScenarioUnitModel"
+      ]
     },
+    "imports": [
+      {
+        "uuid": "1560eee7-40ae-4f74-af4a-ae40d517996d",
+        "references": [],
+        "name": "Link",
+        "displayName": "Link",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Link",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "10184b2d-bc2c-47f3-b418-97c76de25891",
+        "references": [],
+        "name": "Ior",
+        "displayName": "Ior",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Ior",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "e7fb63a8-52c1-46ea-8733-36be4098cfd1",
+        "references": [],
+        "name": "ScenarioUnitModel",
+        "displayName": "Scenario Unit Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "ScenarioUnitModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "c29ffffa-2e14-45ef-a604-4e6de2b4363e",
+        "references": [],
+        "name": "ScenarioIndex",
+        "displayName": "Scenario Index",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "ScenarioIndex",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "02ce5b9d-fa5c-4706-99c1-6b4d4cf61a5a",
+        "references": [],
+        "name": "SpecIteration",
+        "displayName": "Spec Iteration",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "SpecIteration",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "96d08ca9-b3d3-4cb2-8786-be14585ce388",
+        "references": [],
+        "name": "UcpComponent",
+        "displayName": "Ucp Component",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "UcpComponent",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "af0a01be-bd2a-413e-9ede-403c4b1f6879",
+        "references": [],
+        "name": "ior",
+        "displayName": "ior",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Ior | undefined",
+        "body": [
+          "return this.model.ior;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "2e4df642-0a87-4205-a273-d45a03c3d2b1",
+        "references": [],
+        "name": "ownerIor",
+        "displayName": "owner Ior",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Ior | undefined",
+        "body": [
+          "return this.model.ownerIor;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "ce1b9193-9aa1-4342-ae9e-4d2f90aea848",
+        "references": [],
+        "name": "uuid",
+        "displayName": "uuid",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "return this.model.model?.uuid ?? '';"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "d33eca8e-2775-4937-80c8-db09772e550f",
+        "references": [],
+        "name": "links",
+        "displayName": "links",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Link[]",
+        "body": [
+          "return this.model.links ?? [];"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "e60e1db6-4389-45e5-a21e-af09ec14264e",
+        "references": [],
+        "name": "copies",
+        "displayName": "copies",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Ior[]",
+        "body": [
+          "return this.model.copies ?? [];"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "1a6fc1d6-d9ce-4370-95fe-86727a8b6bf9",
+        "references": [],
+        "name": "indexPath",
+        "displayName": "index Path",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "return `EAMD.ucp/Scenario/Index/${new ScenarioIndex().init().pathOf(this.uuid)}`;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "17f87405-62a7-41e3-bc40-29279a0d443e",
+        "references": [],
+        "name": "typePath",
+        "displayName": "type Path",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "const speakable = this.model.model?.name || this.uuid;",
+          "const key = this.ior?.typeId?.toString() ?? this.ior?.objectKey?.toString() ?? ''; // from the TYPED parts, never a split of the string",
+          "return `EAMD.ucp/Scenario/type/${key}/${speakable}.scenario.json`;"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      },
+      {
+        "uuid": "df142cdf-bb00-4407-90a7-8d1be0760c09",
+        "references": [],
+        "name": "toJSON",
+        "displayName": "to JSON",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "{ ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }",
+        "body": [
+          "// never-drop (spec 14 rule 6): the JSON carries tagged components ONLY for the unit's own ior — on any OTHER Ior they are",
+          "// unrepresentable, so the unit REFUSES rather than silently dropping them (oopPO ruling; a JSON shape for them is Tron's call)",
+          "const foreign = [this.ownerIor, ...this.copies, ...this.links.map((l) => l.ior)].filter((i) => i !== undefined && i.componentsJSON.length > 0);",
+          "if (foreign.length > 0) {",
+          "  const error = new Error(`ScenarioUnit.toJSON: tagged components on an IOR other than the unit's own are unrepresentable in the unit JSON — ${foreign.map((i) => i?.toString()).join(', ')}`);",
+          "  error.name = 'UnrepresentableIorError';",
+          "  throw error;",
+          "}",
+          "const stored = this.model.toJSON?.() ?? {}; // the ONE generic by-reference form (spec/model-json.md Storage form): an Ior is its IOR string, a Link its canonical string (A3), tagged components NEXT TO the ior",
+          "const components = Reflect.get(stored, 'iorComponents');",
+          "return { ior: String(Reflect.get(stored, 'ior') ?? ''), ...(components === undefined ? {} : { iorComponents: components }), model: { ...Reflect.get(stored, 'model'), links: Reflect.get(stored, 'links'), copies: Reflect.get(stored, 'copies') }, ownerIor: String(Reflect.get(stored, 'ownerIor') ?? '') };"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "add574d4-94b3-4818-a0f0-f9b2e2dbb4b5",
+        "references": [],
+        "name": "save",
+        "displayName": "save",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.save');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "dd3437bf-1ea4-41ff-bd32-db1425ef86ef",
+        "references": [],
+        "name": "load",
+        "displayName": "load",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.load');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "0a5b05f1-bc4e-4347-a99a-9b48de949106",
+        "references": [],
+        "name": "link",
+        "displayName": "link",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "53a2c606-0ad7-4e94-9357-18136e1a6387",
+            "references": [],
+            "name": "path",
+            "displayName": "path",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.link');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "52dd516c-b7ec-465d-b3fa-5a0217af9a3c",
+        "references": [],
+        "name": "unlink",
+        "displayName": "unlink",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "64469780-9f5f-47d1-bb0d-d7fe54ef0735",
+            "references": [],
+            "name": "path",
+            "displayName": "path",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.unlink');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "e508ed14-4569-4520-8f5f-65af4e34a086",
+        "references": [],
+        "name": "copyTo",
+        "displayName": "copy To",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "84c0189a-be78-4e96-8542-044cbcf34528",
+            "references": [],
+            "name": "target",
+            "displayName": "target",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.copyTo');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "dbf73b43-423b-4402-bede-5598d3980131",
+        "references": [],
+        "name": "sync",
+        "displayName": "sync",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Promise<this>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.sync');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "7fd35a45-ff59-434b-9ad7-bd8e16525449",
+        "references": [],
+        "name": "resolve",
+        "displayName": "resolve",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "f005eef6-d805-478b-afb6-c5e31ae9ba8a",
+            "references": [],
+            "name": "ior",
+            "displayName": "ior",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "Ior",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<ScenarioUnit>",
+        "body": [
+          "// implemented in the following spec iteration (spec/scenario.md)",
+          "return new SpecIteration().init().fail('ScenarioUnit.resolve');"
+        ],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "ddde78dd-b6fb-40a9-8cb3-cb99593671d6",
+        "references": [],
+        "name": "from",
+        "displayName": "from",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "238ffc90-6d82-4141-8a83-e4d755ead296",
+            "references": [],
+            "name": "json",
+            "displayName": "json",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "{ ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "ScenarioUnit",
+        "body": [
+          "// reading back through the ONE generic reader (Model.init asks each end's class: Ior.fromReference, Link.fromReference - A3); the unit JSON",
+          "// IS the stored form, handed over exactly as a disk read gives it (JSON text), never a second reader",
+          "const { links = [], copies = [], ...rest } = json.model;",
+          "const stored = { name: '', ior: json.ior === '' ? undefined : json.ior, iorComponents: json.iorComponents, ownerIor: json.ownerIor === '' ? undefined : json.ownerIor, links: links, copies: copies, model: rest };",
+          "return new ScenarioUnit().init(JSON.parse(JSON.stringify(stored)));"
+        ],
+        "visibility": "public",
+        "isStatic": true,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "ea398445-0f48-4df3-8b96-4b38c18f425c",
+        "references": [],
+        "name": "extends UcpComponent",
+        "displayName": "extends Ucp Component",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "UcpComponent",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

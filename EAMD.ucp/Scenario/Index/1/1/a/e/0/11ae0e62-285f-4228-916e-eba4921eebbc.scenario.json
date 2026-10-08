@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/11ae0e62-285f-4228-916e-eba4921eebbc",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/11ae0e62-285f-4228-916e-eba4921eebbc",
   "model": {
     "uuid": "11ae0e62-285f-4228-916e-eba4921eebbc",
     "references": [],
@@ -8,113 +8,104 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "11ae0e62-285f-4228-916e-eba4921eebbc",
-      "references": [],
-      "name": "M3Attribute",
-      "displayName": "M3 Attribute",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M3",
-      "language": "",
-      "namespace": "Web4MDA.MOF.M3",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": true,
-      "typeParameters": [],
-      "typeArguments": {
-        "M3Element": [
-          "AttributeModel"
-        ]
-      },
-      "imports": [
-        {
-          "uuid": "4fd31586-f250-4766-b58e-ee2ee8f06ab5",
-          "references": [],
-          "name": "AttributeModel",
-          "displayName": "Attribute Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "AttributeModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "8b37d49b-ba28-4be1-b321-e0b06feb802e",
-          "references": [],
-          "name": "Init",
-          "displayName": "Init",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Model",
-          "isInterface": false,
-          "isTypeOnly": true
-        },
-        {
-          "uuid": "1a9b3264-0f70-46be-943d-940fc53b918b",
-          "references": [],
-          "name": "M3Element",
-          "displayName": "M3 Element",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "M3Element",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "4ecbfcbd-9113-4a80-9835-5f4c0651dd90",
-          "references": [],
-          "name": "defaults",
-          "displayName": "defaults",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "Init<AttributeModel>",
-          "body": [
-            "return {",
-            "  name: 'M3Attribute',",
-            "  type: '',",
-            "  visibility: 'public',",
-            "  initializer: '',",
-            "};"
-          ],
-          "visibility": "protected",
-          "isStatic": false,
-          "isOverride": true,
-          "isAbstract": false,
-          "isAsync": false,
-          "isGetter": false,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "f9efd9a5-74ea-44a9-803f-f8d6d35a0407",
-          "references": [],
-          "name": "extends M3Element",
-          "displayName": "extends M3 Element",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "M3Element",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
+    "level": "M3",
+    "language": "",
+    "namespace": "Web4MDA.MOF.M3",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "M3Element": [
+        "AttributeModel"
+      ]
     },
+    "imports": [
+      {
+        "uuid": "4fd31586-f250-4766-b58e-ee2ee8f06ab5",
+        "references": [],
+        "name": "AttributeModel",
+        "displayName": "Attribute Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "AttributeModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "8b37d49b-ba28-4be1-b321-e0b06feb802e",
+        "references": [],
+        "name": "Init",
+        "displayName": "Init",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Model",
+        "isInterface": false,
+        "isTypeOnly": true
+      },
+      {
+        "uuid": "1a9b3264-0f70-46be-943d-940fc53b918b",
+        "references": [],
+        "name": "M3Element",
+        "displayName": "M3 Element",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "M3Element",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "4ecbfcbd-9113-4a80-9835-5f4c0651dd90",
+        "references": [],
+        "name": "defaults",
+        "displayName": "defaults",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "Init<AttributeModel>",
+        "body": [
+          "return {",
+          "  name: 'M3Attribute',",
+          "  type: '',",
+          "  visibility: 'public',",
+          "  initializer: '',",
+          "};"
+        ],
+        "visibility": "protected",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "f9efd9a5-74ea-44a9-803f-f8d6d35a0407",
+        "references": [],
+        "name": "extends M3Element",
+        "displayName": "extends M3 Element",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "M3Element",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

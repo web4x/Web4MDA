@@ -105,6 +105,24 @@ export class ModelDefinition {
           ],
           visibility: 'public',
         }),
+        new MethodModel().init({
+          uuid: '22ff1c72-537f-4eec-9687-314341ec760a',
+          name: 'isModelClass',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '7d917478-1773-40b6-b135-d03192beff1e',
+              name: 'c',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'c is new () => Model',
+          body: [
+            "return typeof c === 'function' && c.prototype instanceof Model;",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

@@ -108,4 +108,9 @@ export abstract class Model extends Unit {
     Object.assign(this, plain);
     return this;
   }
+
+  /** Is `c` a loaded class whose instances are models (ruling D: Model extends Unit) — the typed guard that makes `new` legal. */
+  static isModelClass(c: unknown): c is new () => Model {
+    return typeof c === 'function' && c.prototype instanceof Model;
+  }
 }

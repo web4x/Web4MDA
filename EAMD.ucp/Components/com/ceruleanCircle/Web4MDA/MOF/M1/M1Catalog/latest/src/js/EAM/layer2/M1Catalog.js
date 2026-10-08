@@ -5,6 +5,7 @@ import { NodeJSFolder } from "../../../../../../../../DefaultFolder/latest/src/j
 import { DefaultFolder } from "../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js";
 import { AttributeModel } from "../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js";
 import { ClassModel } from "../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js";
+import { UcpUnit } from "../../../../../../../../latest/src/js/EAM/layer2/UcpUnit.js";
 import { InternetProfile } from "../../../../../../../../Ior/InternetProfile/latest/src/js/EAM/layer2/InternetProfile.js";
 import { ScenarioIndex } from "../../../../../../../../ScenarioIndex/latest/src/js/EAM/layer2/ScenarioIndex.js";
 import { ScenarioIndexModel } from "../../../../../../../../ScenarioIndex/latest/src/js/EAM/layer3/ScenarioIndexModel.js";
@@ -42,6 +43,7 @@ class M1Catalog extends UcpComponent {
    * Answers the names that had no loaded class to receive them — a class whose code was never imported.
    */
   attach() {
+    UcpUnit.start.call(ClassModel, [], "");
     const unattached = [];
     for (const c of this.classes()) if (!Mof.attach(c.name, c)) unattached.push(c.name);
     return unattached;
@@ -137,20 +139,6 @@ class M1Catalog extends UcpComponent {
     });
   }
   /**
-   * The scenario of a catalogued class (Tron, R7a ruling A): a ScenarioUnit carrying its ClassModel AS DATA. Its identity IS the
-   * carried model's uuid (ScenarioUnit.uuid) = the ClassModel's stable catalog uuid; the wrapper's own item uuid is set to the
-   * same value so the stored bytes are stable too (a minted wrapper uuid would rewrite every file on every run).
-   */
-  scenarioOf(c) {
-    return new ScenarioUnit().init({
-      uuid: c.uuid,
-      name: c.name,
-      model: JSON.parse(JSON.stringify(c)),
-      ior: void 0,
-      ownerIor: void 0
-    });
-  }
-  /**
    * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
    * class's stable uuid: a second run rewrites the same bytes). Answers the written Index paths.
    */
@@ -160,23 +148,22 @@ class M1Catalog extends UcpComponent {
     const own = Mof.store === void 0;
     if (own) Mof.open(index);
     try {
-      for (const c of this.classes()) await index.put(this.scenarioOf(c));
+      for (const c of this.classes()) await index.put(c);
     } finally {
       if (own) Mof.close();
     }
     return this.classes().map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
   }
-  /** The TYPED ClassModel stored under `uuid`: get(uuid) -> its ScenarioUnit -> the carried model as a ClassModel. */
+  /** The TYPED ClassModel stored under `uuid` (ruling D): get(uuid) answers the class its stored IOR names — here a ClassModel. */
   async storedClass(uuid, home = "") {
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === void 0;
     if (own) Mof.open(index);
     try {
-      const unit = await index.get(uuid);
-      if (!(unit instanceof ScenarioUnit)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${unit.constructor.name}, not a class scenario`);
-      const { links: _links, copies: _copies, ...carried } = unit.toJSON().model;
-      return new ClassModel().init(JSON.parse(JSON.stringify(carried)));
+      const stored = await index.get(uuid);
+      if (!(stored instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name}, not a ClassModel (its IOR names the class \u2014 ior.md rule 9)`);
+      return stored;
     } finally {
       if (own) Mof.close();
     }

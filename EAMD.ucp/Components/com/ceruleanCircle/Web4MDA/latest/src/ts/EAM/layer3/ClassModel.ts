@@ -59,4 +59,10 @@ export class ClassModel extends ItemModel {
     if (args === undefined) return target;
     return `${target}<${args.join(', ')}>`;
   }
+
+  /** The instance IOR of a unit of THIS class (spec/ior.md rule 8): the ONE place the form is spelled — UcpUnit.ownIor and a Model stored as itself (ruling D) both ask here. */
+  instanceIor(address: string, uuid: string): string {
+    const type = this.namespace === '' ? this.name : `${this.namespace}.${this.name}`;
+    return `ior:instance://${address}/${type}.${this.version}/${uuid}`;
+  }
 }

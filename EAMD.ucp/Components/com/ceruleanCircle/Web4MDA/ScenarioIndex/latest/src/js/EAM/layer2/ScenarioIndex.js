@@ -6,6 +6,7 @@ import { UcpUnit } from '../../../../../../latest/src/js/EAM/layer2/UcpUnit.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
 import { SpecIteration } from '../../../../../../latest/src/js/EAM/layer2/SpecIteration.js';
+import { Model } from '../../../../../../latest/src/js/EAM/layer3/Model.js';
 
 export class ScenarioIndex extends DefaultFolder {
   constructor() {
@@ -37,7 +38,8 @@ export class ScenarioIndex extends DefaultFolder {
     if (unit.uuid === '') throw new Error(`ScenarioIndex.put: ${unit.constructor.name} has no uuid — not initialized`);
     const shard = this.shardOf(unit.uuid);
     await shard.create();
-    await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify({ ior: String(unit.ownIor), model: unit.unit, ownerIor: '' }, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)
+    const stored = unit instanceof UcpUnit ? { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' } : { ior: this.iorOf(unit), model: { ...unit.toJSON(), links: [], copies: [] }, ownerIor: '' }; // ruling D: a Model is stored AS ITSELF — its own model, its own IOR, no wrapper
+    await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify(stored, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)
     return this;
   }
 
@@ -49,8 +51,22 @@ export class ScenarioIndex extends DefaultFolder {
     if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);
     const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');
     const type = Mof.loadedClass(key);
+    if (Model.isModelClass(type)) return this.modelOf(type, stored.model); // ruling D: a Model class named by the IOR (rule 9 admits it)
     if (!UcpUnit.isUnitClass(type)) throw new Error(`ScenarioIndex.get: '${key}' is not a loaded unit class (ior.md rule 9) — never a fallback to a declared class`);
     return new type().init(stored.model);
+  }
+
+  iorOf(model) {
+    const profile = this.profile;
+    if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
+    const type = Mof.of(model.constructor).classModel;
+    if (type === undefined) throw new Error(`ScenarioIndex.put: ${model.constructor.name} has no ClassModel attached (rule 8)`);
+    return type.instanceIor(profile.address, model.uuid);
+  }
+
+  modelOf(type, stored) {
+    const { links: _links, copies: _copies, ...model } = Object(stored);
+    return new type().init(model);
   }
 
   async has(uuid) {

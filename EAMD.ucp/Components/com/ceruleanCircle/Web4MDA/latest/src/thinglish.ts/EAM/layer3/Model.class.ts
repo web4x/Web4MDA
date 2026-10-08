@@ -62,4 +62,8 @@ export abstract class Model extends Unit {
     Object.assign(this, plain);
     return this;
   }
+
+  static isModelClass(c: unknown): c is new () => Model {
+    return typeof c === 'function' && c.prototype instanceof Model;
+  }
 }

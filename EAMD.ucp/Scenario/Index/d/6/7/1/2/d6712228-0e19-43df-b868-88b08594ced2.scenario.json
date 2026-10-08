@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/d6712228-0e19-43df-b868-88b08594ced2",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d6712228-0e19-43df-b868-88b08594ced2",
   "model": {
     "uuid": "d6712228-0e19-43df-b868-88b08594ced2",
     "references": [],
@@ -8,75 +8,66 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "d6712228-0e19-43df-b868-88b08594ced2",
-      "references": [],
-      "name": "PlantUmlServerModel",
-      "displayName": "Plant Uml Server Model",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": false,
-      "isInterface": false,
-      "isEntry": false,
-      "typeParameters": [],
-      "typeArguments": {},
-      "imports": [
-        {
-          "uuid": "02509a37-81d1-4053-bdd2-ed5a61bbad77",
-          "references": [],
-          "name": "ItemModel",
-          "displayName": "Item Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "ItemModel",
-          "isInterface": false,
-          "isTypeOnly": false
-        }
-      ],
-      "attributes": [
-        {
-          "uuid": "330377f2-75a7-4153-939f-22a41845a3f1",
-          "references": [],
-          "name": "url",
-          "displayName": "url",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "type": "",
-          "visibility": "public",
-          "initializer": "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'",
-          "fallbacks": [],
-          "isOverride": false,
-          "isStatic": false,
-          "isReadonly": false
-        }
-      ],
-      "methods": [],
-      "relationships": [
-        {
-          "uuid": "6dca16a5-fbc6-4eda-816b-4be3073ae97a",
-          "references": [],
-          "name": "extends ItemModel",
-          "displayName": "extends Item Model",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "ItemModel",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
-    },
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": false,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [
+      {
+        "uuid": "02509a37-81d1-4053-bdd2-ed5a61bbad77",
+        "references": [],
+        "name": "ItemModel",
+        "displayName": "Item Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "ItemModel",
+        "isInterface": false,
+        "isTypeOnly": false
+      }
+    ],
+    "attributes": [
+      {
+        "uuid": "330377f2-75a7-4153-939f-22a41845a3f1",
+        "references": [],
+        "name": "url",
+        "displayName": "url",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "type": "",
+        "visibility": "public",
+        "initializer": "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'",
+        "fallbacks": [],
+        "isOverride": false,
+        "isStatic": false,
+        "isReadonly": false
+      }
+    ],
+    "methods": [],
+    "relationships": [
+      {
+        "uuid": "6dca16a5-fbc6-4eda-816b-4be3073ae97a",
+        "references": [],
+        "name": "extends ItemModel",
+        "displayName": "extends Item Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "ItemModel",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/cd1641c9-5093-4f2c-ae03-b7e5e7615c48",
+  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/cd1641c9-5093-4f2c-ae03-b7e5e7615c48",
   "model": {
     "uuid": "cd1641c9-5093-4f2c-ae03-b7e5e7615c48",
     "references": [],
@@ -8,90 +8,81 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "model": {
-      "uuid": "cd1641c9-5093-4f2c-ae03-b7e5e7615c48",
-      "references": [],
-      "name": "Authority",
-      "displayName": "Authority",
-      "icon": "symbol-misc",
-      "badge": "M1",
-      "description": "a Web4MDA unit",
-      "level": "M1",
-      "language": "",
-      "namespace": "Web4MDA",
-      "version": "latest",
-      "isAbstract": true,
-      "isInterface": true,
-      "isEntry": false,
-      "typeParameters": [],
-      "typeArguments": {},
-      "imports": [
-        {
-          "uuid": "ced1fe88-d936-4130-8110-f7c070224d9c",
-          "references": [],
-          "name": "Interface",
-          "displayName": "Interface",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "Interface",
-          "isInterface": false,
-          "isTypeOnly": false
-        },
-        {
-          "uuid": "1fc908c9-0995-400a-b04e-53d63f41dfaa",
-          "references": [],
-          "name": "InternetProfile",
-          "displayName": "Internet Profile",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "declaredBy": "InternetProfile",
-          "isInterface": false,
-          "isTypeOnly": true
-        }
-      ],
-      "attributes": [],
-      "methods": [
-        {
-          "uuid": "355434f8-8818-438a-a0d2-7842e44a19de",
-          "references": [],
-          "name": "profile",
-          "displayName": "profile",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "parameters": [],
-          "returnType": "InternetProfile | undefined",
-          "body": [],
-          "visibility": "public",
-          "isStatic": false,
-          "isOverride": false,
-          "isAbstract": true,
-          "isAsync": false,
-          "isGetter": true,
-          "typeParameters": []
-        }
-      ],
-      "relationships": [
-        {
-          "uuid": "10da1f84-bee3-45aa-a61a-ec6fed6ce3d2",
-          "references": [],
-          "name": "extends Interface",
-          "displayName": "extends Interface",
-          "icon": "symbol-misc",
-          "badge": "M1",
-          "description": "a Web4MDA unit",
-          "kind": "generalization",
-          "source": "",
-          "target": "Interface",
-          "multiplicity": "1",
-          "redefines": "",
-          "initializer": ""
-        }
-      ],
-      "typeAliases": []
-    },
+    "level": "M1",
+    "language": "",
+    "namespace": "Web4MDA",
+    "version": "latest",
+    "isAbstract": true,
+    "isInterface": true,
+    "isEntry": false,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [
+      {
+        "uuid": "ced1fe88-d936-4130-8110-f7c070224d9c",
+        "references": [],
+        "name": "Interface",
+        "displayName": "Interface",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "Interface",
+        "isInterface": false,
+        "isTypeOnly": false
+      },
+      {
+        "uuid": "1fc908c9-0995-400a-b04e-53d63f41dfaa",
+        "references": [],
+        "name": "InternetProfile",
+        "displayName": "Internet Profile",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "declaredBy": "InternetProfile",
+        "isInterface": false,
+        "isTypeOnly": true
+      }
+    ],
+    "attributes": [],
+    "methods": [
+      {
+        "uuid": "355434f8-8818-438a-a0d2-7842e44a19de",
+        "references": [],
+        "name": "profile",
+        "displayName": "profile",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "InternetProfile | undefined",
+        "body": [],
+        "visibility": "public",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": true,
+        "isAsync": false,
+        "isGetter": true,
+        "typeParameters": []
+      }
+    ],
+    "relationships": [
+      {
+        "uuid": "10da1f84-bee3-45aa-a61a-ec6fed6ce3d2",
+        "references": [],
+        "name": "extends Interface",
+        "displayName": "extends Interface",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "kind": "generalization",
+        "source": "",
+        "target": "Interface",
+        "multiplicity": "1",
+        "redefines": "",
+        "initializer": ""
+      }
+    ],
+    "typeAliases": [],
     "links": [],
     "copies": []
   },

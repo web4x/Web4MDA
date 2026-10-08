@@ -5,8 +5,10 @@ class ScenarioIndex extends DefaultFolder {
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
   +profile: InternetProfile | undefined
   +pathOf(uuid: string): string
-  +put(unit: UcpUnit): Promise<this>
-  +get(uuid: string): Promise<UcpUnit>
+  +put(unit: UcpUnit | Model): Promise<this>
+  +get(uuid: string): Promise<UcpUnit | Model>
+  -iorOf(model: Model): string
+  -modelOf(type: new () => Model, stored: unknown): Model
   +has(uuid: string): Promise<boolean>
   -shardOf(uuid: string): DefaultFolder
   -descend(folder: DefaultFolder, segments: string[]): DefaultFolder

@@ -52,4 +52,8 @@ export class Model extends Unit {
     Object.assign(this, plain);
     return this;
   }
+
+  static isModelClass(c) {
+    return typeof c === 'function' && c.prototype instanceof Model;
+  }
 }

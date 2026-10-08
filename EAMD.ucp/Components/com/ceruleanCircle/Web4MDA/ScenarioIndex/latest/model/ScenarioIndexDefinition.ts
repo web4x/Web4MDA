@@ -80,6 +80,11 @@ export class ScenarioIndexDefinition {
           declaredBy: 'Model',
           isTypeOnly: true,
         }),
+        new ImportModel().init({
+          uuid: 'a93e607a-78db-45d4-ae42-b475cba8db1c',
+          name: 'Model',
+          declaredBy: 'Model',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -136,7 +141,7 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '71620dcd-6030-4e30-ae68-ee2835901c8e',
               name: 'unit',
-              type: 'UcpUnit',
+              type: 'UcpUnit | Model',
               defaultValue: '',
             }),
           ],
@@ -145,7 +150,8 @@ export class ScenarioIndexDefinition {
             "if (unit.uuid === '') throw new Error(`ScenarioIndex.put: ${unit.constructor.name} has no uuid — not initialized`);",
             'const shard = this.shardOf(unit.uuid);',
             'await shard.create();',
-            "await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify({ ior: String(unit.ownIor), model: unit.unit, ownerIor: '' }, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)",
+            "const stored = unit instanceof UcpUnit ? { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' } : { ior: this.iorOf(unit), model: { ...unit.toJSON(), links: [], copies: [] }, ownerIor: '' }; // ruling D: a Model is stored AS ITSELF — its own model, its own IOR, no wrapper",
+            'await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify(stored, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)',
             'return this;',
           ],
           visibility: 'public',
@@ -162,7 +168,7 @@ export class ScenarioIndexDefinition {
               defaultValue: '',
             }),
           ],
-          returnType: 'Promise<UcpUnit>',
+          returnType: 'Promise<UcpUnit | Model>',
           body: [
             'const file = this.fileOf(uuid);',
             "if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);",
@@ -171,11 +177,57 @@ export class ScenarioIndexDefinition {
             "if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);",
             "const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');",
             'const type = Mof.loadedClass(key);',
+            'if (Model.isModelClass(type)) return this.modelOf(type, stored.model); // ruling D: a Model class named by the IOR (rule 9 admits it)',
             "if (!UcpUnit.isUnitClass(type)) throw new Error(`ScenarioIndex.get: '${key}' is not a loaded unit class (ior.md rule 9) — never a fallback to a declared class`);",
             'return new type().init(stored.model);',
           ],
           visibility: 'public',
           isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '3e6a5b06-0ab0-412a-b681-b182cb2b7864',
+          name: 'iorOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '615b3570-0daa-4770-b350-bf39e13d6160',
+              name: 'model',
+              type: 'Model',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const profile = this.profile;',
+            "if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');",
+            'const type = Mof.of(model.constructor).classModel;',
+            'if (type === undefined) throw new Error(`ScenarioIndex.put: ${model.constructor.name} has no ClassModel attached (rule 8)`);',
+            'return type.instanceIor(profile.address, model.uuid);',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '44142222-c94a-4980-87de-d2c7b56d0293',
+          name: 'modelOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '49cbc254-5709-472a-96f7-c4a483ab5b2a',
+              name: 'type',
+              type: 'new () => Model',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '86bd1180-1879-49a9-b052-ca7d6cff9bd7',
+              name: 'stored',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Model',
+          body: [
+            'const { links: _links, copies: _copies, ...model } = Object(stored);',
+            'return new type().init(model);',
+          ],
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: 'a6aa92b1-be3b-4d4d-b16f-7cbe8fac4dd3',

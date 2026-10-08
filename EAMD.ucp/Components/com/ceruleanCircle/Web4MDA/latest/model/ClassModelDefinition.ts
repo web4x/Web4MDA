@@ -208,6 +208,30 @@ export class ClassModelDefinition {
           ],
           visibility: 'private',
         }),
+        new MethodModel().init({
+          uuid: '0f7c9ad2-4893-4247-a3c5-28ec30f60795',
+          name: 'instanceIor',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'd7d349bd-0ce7-4891-bbb6-bb69bc21cf08',
+              name: 'address',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '8912deab-7f36-49e7-859a-ecede87dc350',
+              name: 'uuid',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            "const type = this.namespace === '' ? this.name : `${this.namespace}.${this.name}`;",
+            'return `ior:instance://${address}/${type}.${this.version}/${uuid}`;',
+          ],
+          visibility: 'public',
+        }),
       ],
       relationships: [
         new RelationshipModel().init({
