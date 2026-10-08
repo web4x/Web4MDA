@@ -65,3 +65,16 @@ Revert-GREEN for every physical seed = the unseeded b31d5a93 (rows 20/21): each 
 ## Commits
 
 b31d5a93 (my GenClaims fix, pushed after its gate). This verdict: path-limited, pushed only after a whole-suite run on a real clone of its own commit.
+
+## ADDENDUM 2026-10-08 — delta verify of 7322c715 (oopExpert's fix for findings 12 + 22; oopPO DELTA GO)
+
+Delta measured, not assumed: `git diff --stat be776701 7322c715` = `Ior/latest/test/Ior.test.ts | 12 ++++++++++++` (1 file, +12).
+**CHECKED 3 / SKIPPED 0 / TOTAL 3 — 3 GREEN. Both R6 findings CLOSED.**
+
+| # | Delta gate | Result |
+|---|---|---|
+| D1 | the new arm REDs by its NAME on a PHYSICAL seed (the `no store with get() is open` refusal disabled in all 6 copies, md5-checked, real clone of 7322c715), revert GREEN | **GREEN** — exactly 1 RED of 20 in Ior.test.ts: `NO store with get() open throws a NAMED error (oopPO ruling 8972bfa5, R6 finding 12)`; without the refusal the code dies on an unnamed `Cannot read properties of undefined…`, which the arm rejects (it demands `/^Ior\.resolve: no store with get\(\) is open \(ior\.md rule 9\)/`). Unseeded = D3 GREEN. Finding 12 CLOSED. |
+| D2 | GarbageSweep on the real root | **GREEN** — 12 patterns, FOUND 0 (in-repo scratch: CHECKED 54, FOUND 0; `oopExpert-probes` gone). Finding 22 CLOSED. |
+| D3 | whole suite, real clone of 7322c715 | **GREEN** — **98 files, 760 passed / 0 failed / 2 skipped (762)** = b31d5a93's 761 + the new arm; clone porcelain after = my runner's `node_modules` symlink only; my clones removed before D2. |
+
+Instrument note: my first D1 run refused itself (`SEED DID NOT APPLY (verdicts/R6-audit-b31d5a93.md)`) — the locator phrase now also lives in this verdict, where the code-only sed changes nothing; the md5 guard caught it. The runner now never seeds docs (verdicts/, *.md, spec/, tests); rerun as D1.
