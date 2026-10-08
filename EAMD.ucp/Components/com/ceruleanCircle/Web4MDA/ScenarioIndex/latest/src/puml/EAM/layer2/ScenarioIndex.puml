@@ -4,9 +4,14 @@ class ScenarioIndex extends DefaultFolder {
   +constructor()
   +profile: InternetProfile | undefined
   +pathOf(uuid: string): string
-  +put(unit: ScenarioUnit): Promise<this>
-  +get(uuid: string): Promise<ScenarioUnit>
+  +put(unit: UcpUnit): Promise<this>
+  +get(uuid: string): Promise<UcpUnit>
   +has(uuid: string): Promise<boolean>
+  -shardOf(uuid: string): DefaultFolder
+  -descend(folder: DefaultFolder, segments: string[]): DefaultFolder
+  -fileOf(uuid: string): DefaultFile
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
   +remove(uuid: string): Promise<this>
   +list(): Promise<Array<DefaultFile | DefaultFolder>>
   +link(unit: ScenarioUnit, path: string): Promise<this>

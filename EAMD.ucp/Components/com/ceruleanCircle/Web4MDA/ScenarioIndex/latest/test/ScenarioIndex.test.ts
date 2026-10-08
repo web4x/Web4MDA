@@ -31,11 +31,11 @@ describe('ScenarioIndex — EAMD.ucp/Scenario/Index (spec/scenario.md §4, spec 
 
 /**
  * R4 s0 (plan 2026-10-06-references-by-ior R4; spec/scenario.md "RELEASED 2026-10-07 — put / get / has"): the store
- * round-trip, written RED-FIRST as it.fails — s1 gives put/get/has their bodies and flips it. The store lives ONLY in this
+ * round-trip, written RED-FIRST as it.fails in s0 (0c6a22b4) and FLIPPED in s1, when put/get/has got their bodies. The store lives ONLY in this
  * component's own `latest/test/gen` (a fixed, wiped fixture — never the live `EAMD.ucp/Scenario/Index`). The subject is a
  * NodeJSFolder, a STRICT subclass of DefaultFolder: reading back the declared class would pass trivially and prove nothing.
  */
-describe('R4 s0 — ScenarioIndex put / get / has (RED-first; s1 flips)', () => {
+describe('R4 — ScenarioIndex put / get / has (RED-first in s0, FLIPPED in s1)', () => {
   let loaded: Loaded;
   let root = '';
   let index: ScenarioIndex;
@@ -62,7 +62,7 @@ describe('R4 s0 — ScenarioIndex put / get / has (RED-first; s1 flips)', () => 
     expect(root).not.toMatch(/EAMD\.ucp\/Scenario\/Index/);
   });
 
-  it.fails('put(unit) → has(uuid) is true → get(uuid) answers an instance of the EXACT class, same uuid and name', async () => {
+  it('put(unit) → has(uuid) is true → get(uuid) answers an instance of the EXACT class, same uuid and name', async () => {
     const unit = subject();
     expect(await index.has(unit.uuid)).toBe(false); // absent before the put
     await index.put(unit as never);
@@ -72,14 +72,14 @@ describe('R4 s0 — ScenarioIndex put / get / has (RED-first; s1 flips)', () => 
     expect([back.uuid, back.name]).toEqual([unit.uuid, unit.name]);
   });
 
-  it.fails('put writes the scenario JSON at pathOf(uuid) under the store folder (5 shards + <uuid>.scenario.json)', async () => {
+  it('put writes the scenario JSON at pathOf(uuid) under the store folder (5 shards + <uuid>.scenario.json)', async () => {
     const unit = subject();
     await index.put(unit as never);
     const fs = await import('node:fs');
     expect(fs.existsSync(`${root}/${index.pathOf(unit.uuid)}`)).toBe(true);
   });
 
-  it.fails('get(absent uuid) REJECTS with a NAMED error — never undefined, never a guessed class', async () => {
+  it('get(absent uuid) REJECTS with a NAMED error — never undefined, never a guessed class', async () => {
     await expect(index.get('00000000-0000-4000-8000-0000000000ab')).rejects.toThrow(/ScenarioIndex\.get: .*00000000-0000-4000-8000-0000000000ab/);
   });
 });

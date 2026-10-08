@@ -1,4 +1,8 @@
 import { InternetProfile } from '../../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { Mof } from '../../../../../../latest/src/ts/EAM/layer2/Mof.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
+import { UcpUnit } from '../../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.js';
 import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
@@ -27,19 +31,49 @@ export class ScenarioIndex extends DefaultFolder {
     return `${[...uuid.slice(0, 5)].join('/')}/${uuid}.scenario.json`;
   }
 
-  async put(unit: ScenarioUnit): Promise<this> {
-    // implemented in the following spec iteration (spec/scenario.md)
-    return new SpecIteration().init().fail('ScenarioIndex.put');
+  async put(unit: UcpUnit): Promise<this> {
+    if (unit.uuid === '') throw new Error(`ScenarioIndex.put: ${unit.constructor.name} has no uuid — not initialized`);
+    const shard = this.shardOf(unit.uuid);
+    await shard.create();
+    await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify({ ior: String(unit.ownIor), model: unit.unit, ownerIor: '' }, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)
+    return this;
   }
 
-  async get(uuid: string): Promise<ScenarioUnit> {
-    // implemented in the following spec iteration (spec/scenario.md)
-    return new SpecIteration().init().fail('ScenarioIndex.get');
+  async get(uuid: string): Promise<UcpUnit> {
+    const file = this.fileOf(uuid);
+    if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);
+    const stored = JSON.parse(await file.read());
+    const ior = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), String(stored.ior)); // through the registry: Ior is a component, a static import would be a cycle
+    if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);
+    const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');
+    const type = Mof.loadedClass(key);
+    if (!UcpUnit.isUnitClass(type)) throw new Error(`ScenarioIndex.get: '${key}' is not a loaded unit class (ior.md rule 9) — never a fallback to a declared class`);
+    return new type().init(stored.model);
   }
 
   async has(uuid: string): Promise<boolean> {
-    // implemented in the following spec iteration (spec/scenario.md)
-    return new SpecIteration().init().fail('ScenarioIndex.has');
+    return this.fileOf(uuid).exists();
+  }
+
+  private shardOf(uuid: string): DefaultFolder {
+    return this.descend(this, this.pathOf(uuid).split('/').slice(0, -1));
+  }
+
+  private descend(folder: DefaultFolder, segments: string[]): DefaultFolder {
+    const [first, ...rest] = segments;
+    return first === undefined ? folder : this.descend(folder.folder(first), rest);
+  }
+
+  private fileOf(uuid: string): DefaultFile {
+    return this.shardOf(uuid).file(`${uuid}.scenario.json`);
+  }
+
+  protected override get fileKind(): new () => DefaultFile {
+    return NodeJSFile; // the store reads and writes THROUGH the file units (spec/scenario.md: never node:fs directly)
+  }
+
+  protected override get folderKind(): new () => DefaultFolder {
+    return NodeJSFolder;
   }
 
   override async remove(uuid: string = ''): Promise<this> {

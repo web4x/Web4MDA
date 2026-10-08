@@ -348,9 +348,8 @@ describe('R4 s0 · HELD gate NARROWED — ScenarioIndex put/get/has released, ev
   it('is failable: a seeded sync BODY is RED; a seeded put body is NOT (released)', () => {
     const held = new HeldStore().init();
     const text = readFileSync(src, 'utf8');
-    const stub = (m: string): string => `    return new SpecIteration().init().fail('ScenarioIndex.${m}');`;
     const seeded = (m: string): string => {
-      const out = text.replace(stub(m), '    await this.write(unit);\n    return this;');
+      const out = text.replace(new RegExp(`(\\n\\s+(?:override\\s+)?async ${m}\\([^\\n]*\\{\\n)`), '$1    await this.write(unit);\n'); // a WORK line at the top of the member's body
       expect(out, m).not.toBe(text); // the seed landed
       return out;
     };

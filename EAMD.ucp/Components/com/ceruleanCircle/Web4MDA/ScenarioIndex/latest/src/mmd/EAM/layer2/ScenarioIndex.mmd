@@ -5,8 +5,13 @@ classDiagram
     +profile InternetProfile | undefined
     +pathOf(uuid) string
     +put(unit) Promise<this>
-    +get(uuid) Promise<ScenarioUnit>
+    +get(uuid) Promise<UcpUnit>
     +has(uuid) Promise<boolean>
+    -shardOf(uuid) DefaultFolder
+    -descend(folder, segments) DefaultFolder
+    -fileOf(uuid) DefaultFile
+    #fileKind new () => DefaultFile
+    #folderKind new () => DefaultFolder
     +remove(uuid) Promise<this>
     +list() Promise<Array<DefaultFile | DefaultFolder>>
     +link(unit, path) Promise<this>
