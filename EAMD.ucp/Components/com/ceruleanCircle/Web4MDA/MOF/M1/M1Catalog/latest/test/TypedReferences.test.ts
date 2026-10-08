@@ -1,12 +1,23 @@
 // test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, onTestFinished } from 'vitest';
 import { FileModel } from '../../../../../latest/src/ts/EAM/layer3/FileModel.js';
 import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
+import { Mof } from '../../../../../latest/src/ts/EAM/layer2/Mof.js';
+import { InternetProfile } from '../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { ScenarioIndex } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
+import { ScenarioIndexModel } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
+
+/** F1 fixture (oopPO ruling 2026-10-08): ONE store, open for THIS test only, plus the catalog ATTACHED, so a by-value-era gate REACHES its assertion instead of the rule-8 refusal. */
+const openStore = (): void => {
+  Mof.open(new ScenarioIndex().init(new ScenarioIndexModel().init({ name: 'f1-store', profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) })));
+  new M1Catalog().init().attach(); // rule 7: the catalog's ClassModels REACH their loaded classes (ownIor, rule 8, needs them)
+  onTestFinished(() => Mof.close());
+};
 
 /**
  * D2 / Spec 7 AC12 (oopTester I6, red first on 3a2288e) — every concrete MODEL class round-trips through BOTH paths a
@@ -179,6 +190,7 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
 
   // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its decay claim retires at s2 (Version) + R4 (NodeJSFolder); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
   it.fails('AC12 INVERTED CANARIES (disclosed residual): a stored SUBCLASS instance comes back as the DECLARED class — GREEN while the decay exists, RED the day a discriminator lands', async () => {
+    openStore(); // F1 fixture (oopPO ruling 2026-10-08): an OPEN store so the gate reaches its assertion; assertions unchanged
     const residual = ends.filter((e) => e.kind === 'residual');
     const checked: string[] = [];
     const failures: string[] = [];
@@ -198,6 +210,7 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
         const m = new M();
         for (const other of ends.filter((e) => e.model === end.model)) {
           const b = await build(other.target);
+          if (other.target === 'Ior') b.value = Reflect.get(b.type, 'parse').call(b.type, 'ior:instance://f1.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001'); // F1 fixture (oopPO ruling 2026-10-08): a VALID Ior; the empty default is unparseable (disclosed); assertions unchanged
           fields(m)[other.name] = other.many ? [b.value] : b.value;
         }
         fields(m)[end.name] = end.many ? [stored] : stored;
@@ -265,6 +278,7 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     if (Link === undefined) return;
     const m = new Link();
     const b = await build('Ior');
+    b.value = Reflect.get(b.type, 'parse').call(b.type, 'ior:instance://f1.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001'); // F1 fixture (oopPO ruling 2026-10-08): a VALID Ior; the empty default renders the unparseable 'ior:component://:0/' (disclosed); assertions unchanged
     fields(m)['ior'] = b.value;
     expect(fields(new Link().init(m.toJSON() as never))['ior']).toBe(b.value);
     expect(fields(new Link().init(JSON.parse(JSON.stringify(m))))['ior']).not.toBe(b.value);

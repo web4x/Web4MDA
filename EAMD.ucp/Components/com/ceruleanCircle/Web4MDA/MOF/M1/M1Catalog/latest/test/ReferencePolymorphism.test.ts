@@ -1,12 +1,23 @@
 // test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, onTestFinished } from 'vitest';
 import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { M2TypescriptClass } from '../../../../M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
 import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
+import { Mof } from '../../../../../latest/src/ts/EAM/layer2/Mof.js';
+import { InternetProfile } from '../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { ScenarioIndex } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
+import { ScenarioIndexModel } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
+
+/** F1 fixture (oopPO ruling 2026-10-08): ONE store, open for THIS test only, plus the catalog ATTACHED, so a by-value-era gate REACHES its assertion instead of the rule-8 refusal. */
+const openStore = (): void => {
+  Mof.open(new ScenarioIndex().init(new ScenarioIndexModel().init({ name: 'f1-store', profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) })));
+  new M1Catalog().init().attach(); // rule 7: the catalog's ClassModels REACH their loaded classes (ownIor, rule 8, needs them)
+  onTestFinished(() => Mof.close());
+};
 
 /**
  * I6.5 — Spec 7 AC12 POLYMORPHIC reference ends (amendment a64bf146; mechanism ruling 75c82049), built by oopBashExpert.
@@ -89,6 +100,7 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
 
   // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its claim retires at R4; owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
   it.fails('INVERTED CANARY (disclosed residual): a stored NodeJSFolder comes back as the DECLARED DefaultFolder — GREEN while the decay exists, RED the day a discriminator lands', async () => {
+    openStore(); // F1 fixture (oopPO ruling 2026-10-08): an OPEN store so the gate reaches its assertion; assertions unchanged
     const Link = await model('LinkModel');
     const DefaultFolder = await component('DefaultFolder');
     const NodeJSFolder = await component('NodeJSFolder');
@@ -115,6 +127,7 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
 
   // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its claim retires at R4; owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
   it.fails('a stored component that HOLDS units is refused BY NAME — rehydrating it by value would drop them silently', async () => {
+    openStore(); // F1 fixture (oopPO ruling 2026-10-08): an OPEN store so the gate reaches its assertion; assertions unchanged
     const Link = await model('LinkModel');
     const DefaultFolder = await component('DefaultFolder');
     const m = new Link();
