@@ -4,6 +4,7 @@ import { Mof } from '../src/ts/EAM/layer2/Mof.js';
 import { InternetProfile } from '../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { ScenarioIndex } from '../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
 import { ScenarioIndexModel } from '../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
+import { OoshUnit } from '../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Loaded } from './Loaded.js';
 import { Scratch } from './Scratch.js';
 
@@ -254,5 +255,67 @@ describe('R3 s2 — A1 components BESIDE the IOR string (spec/ior.md rule 6, REA
     const back = element(fields(new M().init(json as never))[e.name], e.many) as { profiles: Array<{ components: object[] }>; constructor: unknown };
     expect(back.constructor).toBe(ior.constructor); // an Ior comes back
     expect(back.profiles[0]?.components.map((c) => c.constructor.name)).toEqual(['SecureTransport']); // its component as its EXACT class
+  });
+});
+
+/**
+ * R5 (plan references-by-IOR; owner oopBashExpert, gate oopTester) — OoshUnit transports the IOR strings: the `.env`
+ * unit (spec/oosh-mda.md §4a) carries every reference end BY REFERENCE and BYTE-IDENTICALLY. The cases are the SAME
+ * derived ends as R3 (case A Ior family, LINK, case B unit — never a hand list), each SET exactly as `stored(e)` sets it,
+ * plus the A1 Ior WITH a tagged component, whose `<end>Components` key travels BESIDE the string (spec/ior.md rule 6).
+ */
+describe('R5 — OoshUnit transports IOR strings: a model with reference ends round-trips through the .env form BYTE-IDENTICAL', () => {
+  type Case = { label: string; end: End; model: Model; M: new () => Model };
+  const cases = (): Case[] => {
+    const list: Case[] = ends.map((e) => {
+      const M = models.get(e.model);
+      if (M === undefined) throw new Error(`fixture: ${e.model}`);
+      return { label: `${e.model}.${e.name} [${e.family ? 'A' : e.link ? 'LINK' : 'B'}]`, end: e, model: stored(e).model, M };
+    });
+    const e = ends.find((k) => k.target === 'Ior');
+    if (e === undefined) throw new Error('R5: no end targets Ior (the A1 case is gone - re-derive this gate)');
+    const M = models.get(e.model);
+    if (M === undefined) throw new Error(`fixture: ${e.model}`);
+    const ior = build('Ior') as { profiles: Array<{ components: unknown[] }> };
+    const ST = loaded.ctor('SecureTransport') as new () => { init(): unknown };
+    ior.profiles[0]?.components.push(new ST().init());
+    const model = new M();
+    fields(model)[e.name] = e.many ? [ior] : ior;
+    list.push({ label: `${e.model}.${e.name} [A1 + tagged component]`, end: e, model, M });
+    return list;
+  };
+  /** Every case that does NOT survive render → read → render byte-identically (or is absent / by value in the unit), BY NAME. */
+  const broken = (all: Case[], read: (unit: string, c: Case) => Model): string[] => {
+    const out: string[] = [];
+    for (const c of all) {
+      const unit = new OoshUnit().render(c.model);
+      const line = unit.split('\n').find((l) => l.startsWith(`${c.end.name}=`));
+      if (line === undefined) {
+        out.push(`${c.label}: the end is not in the unit`);
+        continue;
+      }
+      if (/"(model|initialized|heldUnits)"/.test(line)) out.push(`${c.label}: stored BY VALUE in the unit`);
+      try {
+        if (new OoshUnit().render(read(unit, c)) !== unit) out.push(`${c.label}: not byte-identical`);
+      } catch (err) {
+        out.push(`${c.label}: ${(err as Error).message}`);
+      }
+    }
+    return out;
+  };
+  const oosh = (unit: string, c: Case): Model => new OoshUnit().parse(unit, new c.M());
+
+  it('every derived end (case A, LINK, case B) and an A1 Ior WITH a tagged component: render → parse → render is BYTE-IDENTICAL', () => {
+    const all = cases();
+    expect(all.filter((c) => c.end.family).length).toBeGreaterThan(0); // case A present
+    expect(all.filter((c) => !c.end.family && !c.end.link).length).toBeGreaterThan(0); // case B present
+    expect(broken(all, oosh)).toEqual([]);
+  });
+
+  it('is FAILABLE (seed by injection): a reader that DROPS the end REDs every case, BY NAME', () => {
+    const all = cases();
+    const dropped = broken(all, (unit, c) => oosh(unit.split('\n').filter((l) => !l.startsWith(`${c.end.name}=`)).join('\n'), c));
+    expect(dropped.length).toBe(all.length);
+    expect(dropped.every((d) => d.endsWith('not byte-identical'))).toBe(true);
   });
 });

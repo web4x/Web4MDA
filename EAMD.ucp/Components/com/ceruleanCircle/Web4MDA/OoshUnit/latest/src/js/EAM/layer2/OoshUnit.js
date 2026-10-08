@@ -27,6 +27,10 @@ export class OoshUnit extends UcpComponent {
 
   parse(text, model) {
     const declared = new Set(Object.keys(model.toJSON())); // from the LIVE instance prototype (R3: generated-from-model, never parsed-from-source)
+    for (let k = model.constructor; k !== null; k = Object.getPrototypeOf(k)) { // ior.md rule 6 (R5): a SET reference end carries its tagged components BESIDE its IOR string - exactly the keys Model.init consumes, derived from the model's own referenceEnds
+      const own = Object.getOwnPropertyDescriptor(k, 'referenceEnds');
+      for (const end of Object.keys(own === undefined || own.get === undefined ? {} : own.get.call(k))) declared.add(`${end}Components`);
+    }
     const json = Object.create(null);
     for (const raw of text.split('\n')) {
       const line = raw.trim();
