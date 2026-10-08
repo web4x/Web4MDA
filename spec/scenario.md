@@ -27,6 +27,8 @@ Measured: `EAMD.ucp` only ever existed as ~~`gen/EAMD.ucp/`~~ **[the top-level `
 
 ## 2. scenario.json — the unit on disk
 
+> **EXAMPLE values below (Tron, 2026-10-08):** `prod.wo-da.de:1234` is illustrative only. The real host:port of every stored IOR comes from `ScenarioIndexModel.profile`, a configurable model default — never this example.
+
 ```json
 { "ior": "ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest",
   "model": { "uuid": "…", "name": "…", "…": "the component's model.toJSON()",
