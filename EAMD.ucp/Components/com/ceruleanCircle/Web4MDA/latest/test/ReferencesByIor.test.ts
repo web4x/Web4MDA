@@ -5,6 +5,7 @@ import { InternetProfile } from '../../Ior/InternetProfile/latest/src/ts/EAM/lay
 import { ScenarioIndex } from '../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
 import { ScenarioIndexModel } from '../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
 import { Loaded } from './Loaded.js';
+import { Scratch } from './Scratch.js';
 
 /**
  * R3 gate (plan references-by-IOR, AMENDED 09d2982c; spec/model-json.md "Storage form: BY REFERENCE", AC12) — written
@@ -192,14 +193,44 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     expect(wrong).toEqual([]);
   });
 
-  it.fails('(c) a case-B end READS back as its EXACT class — needs Ior.resolve + ScenarioIndex.get (R4 flips this)', () => {
+  // R4 s2b (oopPO ruling A, d670fc71): init keeps a case-B end as a TYPED Ior; the exact unit comes ONLY by `await end.resolve()`
+  // (rule 9's one way back) — the ruled assertion change is that await. The units live in a store under THIS component's
+  // latest/test/gen (same profile as the file's store, so the IORs match), never the live Scenario/Index nor the repo root.
+  it('(c) a case-B end READS back as a typed Ior, and `await end.resolve()` answers its EXACT class (FLIPPED in R4 s2b)', async () => {
+    const Ior = loaded.ctor('Ior') as Function;
+    const scratch = new ScenarioIndex().init(
+      new ScenarioIndexModel().init({
+        name: new Scratch().at(import.meta.url).fixture('c-read-store'),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: undefined }),
+      }),
+    );
+    Mof.close(); // ONE store (rule 8): the file's store steps aside for this arm, and comes back in finally
+    Mof.open(scratch);
     const decayed: string[] = [];
-    for (const e of ends.filter((k) => !k.family && !k.link)) {
-      const { json, value } = stored(e);
-      const M = models.get(e.model);
-      if (M === undefined) throw new Error(`fixture: ${e.model}`);
-      const back = element(fields(new M().init(json as never))[e.name], e.many);
-      if (back === undefined || back === null || (back as object).constructor !== (element(value, e.many) as object).constructor) decayed.push(`${e.model}.${e.name}`);
+    try {
+      const caseB = ends.filter((k) => !k.family && !k.link);
+      expect(caseB.length).toBeGreaterThan(0); // non-vacuous
+      for (const e of caseB) {
+        try {
+          const { json, value } = stored(e);
+          const unit = element(value, e.many) as { ownIor: object };
+          await scratch.put(unit as never);
+          const M = models.get(e.model);
+          if (M === undefined) throw new Error(`fixture: ${e.model}`);
+          const back = element(fields(new M().init(json as never))[e.name], e.many);
+          if (!(back instanceof Ior) || String(back) !== String(unit.ownIor)) {
+            decayed.push(`${e.model}.${e.name}: init kept ${String(back)}, not the typed Ior ${String(unit.ownIor)}`);
+            continue;
+          }
+          const exact = (await (back as unknown as { resolve(): Promise<object> }).resolve()) as object;
+          if (exact.constructor !== (unit as object).constructor) decayed.push(`${e.model}.${e.name}: resolved ${exact.constructor.name}, stored ${(unit as object).constructor.name}`);
+        } catch (error) {
+          decayed.push(`${e.model}.${e.name}: ${(error as Error).message.slice(0, 80)}`); // listed BY NAME, never aborts the arm
+        }
+      }
+    } finally {
+      Mof.close();
+      Mof.open(store);
     }
     expect(decayed).toEqual([]);
   });

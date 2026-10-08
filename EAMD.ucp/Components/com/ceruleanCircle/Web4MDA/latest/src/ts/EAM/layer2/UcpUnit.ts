@@ -137,7 +137,8 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
       const ior = Mof.loadedClass('Web4MDA.Ior');
       const parse = Reflect.get(ior ?? {}, 'parse');
       if (this === ior && typeof parse === 'function') return parse.call(ior, stored).withComponents(Array.isArray(components) ? components : []); // A1: a whole Ior, its tagged components beside it
-      return stored; // B: a unit's own IOR — read back by Ior.resolve in R4, never guessed
+      if (typeof parse === 'function') return parse.call(ior, stored); // B: a unit's own IOR, kept as a typed Ior — the exact unit only by await end.resolve() (rule 9; R4 ruling A: never a hollow instance, never a sync read)
+      throw new Error(`UcpUnit.fromReference: the Ior class is not loaded — '${stored}' cannot be read back (rule 9)`);
     }
     const tag = stored !== null && typeof stored === 'object' ? Reflect.get(stored, 'class') : undefined;
     if (typeof tag !== 'string') return undefined; // not stored by reference: the by-value reader decides
