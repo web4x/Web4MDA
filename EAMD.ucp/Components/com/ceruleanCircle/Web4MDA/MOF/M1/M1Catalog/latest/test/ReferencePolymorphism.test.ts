@@ -7,16 +7,24 @@ import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { M2TypescriptClass } from '../../../../M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
 import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 import { Mof } from '../../../../../latest/src/ts/EAM/layer2/Mof.js';
 import { InternetProfile } from '../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { ScenarioIndex } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
 import { ScenarioIndexModel } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
 
-/** F1 fixture (oopPO ruling 2026-10-08): ONE store, open for THIS test only, plus the catalog ATTACHED, so a by-value-era gate REACHES its assertion instead of the rule-8 refusal. */
-const openStore = (): void => {
-  Mof.open(new ScenarioIndex().init(new ScenarioIndexModel().init({ name: 'f1-store', profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) })));
+/**
+ * F1 fixture (oopPO ruling 2026-10-08): ONE store, open for THIS test only, plus the catalog ATTACHED. R4-END: the store is ROOTED
+ * in THIS component's own `latest/test/gen` (a fixed, wiped Scratch fixture) — a ScenarioIndex is a folder named by its model, so a
+ * bare name would be cwd-relative; the live EAMD.ucp/Scenario is never touched.
+ */
+const openStore = (): { root: string; index: ScenarioIndex } => {
+  const root = new Scratch().at(import.meta.url).fixture('r4-end-store');
+  const index = new ScenarioIndex().init(new ScenarioIndexModel().init({ name: root, profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) }));
+  Mof.open(index);
   new M1Catalog().init().attach(); // rule 7: the catalog's ClassModels REACH their loaded classes (ownIor, rule 8, needs them)
   onTestFinished(() => Mof.close());
+  return { root, index };
 };
 
 /**
@@ -101,18 +109,25 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     for (const [path, roundTrip] of paths(TaggedProfile, new TaggedProfile())) expect(roundTrip, `${path} (empty)`).not.toThrow();
   });
 
-  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its claim retires at R4; owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('INVERTED CANARY (disclosed residual): a stored NodeJSFolder comes back as the DECLARED DefaultFolder — GREEN while the decay exists, RED the day a discriminator lands', async () => {
-    openStore(); // F1 fixture (oopPO ruling 2026-10-08): an OPEN store so the gate reaches its assertion; assertions unchanged
+  // R4-END (oopTester, oopPO window 2026-10-08, ruling A): REWRITTEN POSITIVELY — was the by-value-era INVERTED CANARY '…a stored NodeJSFolder comes back as the DECLARED DefaultFolder' (retired by R4: a unit end is stored BY REFERENCE).
+  it('a stored NodeJSFolder on the DefaultFolder-declared end reads back as a TYPED Ior, and await resolve() is the EXACT class NodeJSFolder on both paths — the declared-class decay is gone (R4, ruling A)', async () => {
+    const { root, index } = openStore(); // F1 fixture: ONE scratch store for this test only — the referenced unit lives THERE
+    expect(root, 'the store is THIS component\'s scratch, never the live EAMD.ucp/Scenario').toMatch(/\/M1Catalog\/latest\/test\/gen\//);
     const Link = await model('LinkModel');
     const DefaultFolder = await component('DefaultFolder');
     const NodeJSFolder = await component('NodeJSFolder');
+    const IorClass = await component('Ior');
+    const folder = new NodeJSFolder().init({ name: 'r4-end-folder' }) as unknown as Parameters<ScenarioIndex['put']>[0];
+    await index.put(folder); // by reference: the link stores the folder's IOR, the folder itself is a unit IN the store
     const m = new Link();
-    fields(m)['folder'] = new NodeJSFolder().init();
+    fields(m)['folder'] = folder;
     for (const [path, roundTrip] of paths(Link, m)) {
-      const back = fields(roundTrip())['folder'];
-      expect(back instanceof DefaultFolder, `${path}: declared class`).toBe(true);
-      expect(back instanceof NodeJSFolder, `${path}: the stored subclass is LOST (known decay)`).toBe(false);
+      const end = fields(roundTrip())['folder'] as { isTyped?: boolean; resolve?: () => Promise<object> };
+      expect(end instanceof IorClass, `${path}: a unit end reads back as an Ior, never a by-value object`).toBe(true);
+      expect(end.isTyped, `${path}: the Ior is TYPED`).toBe(true);
+      const back = await end.resolve?.();
+      expect(back?.constructor, `${path}: resolve() is the EXACT class NodeJSFolder`).toBe(NodeJSFolder);
+      expect(back?.constructor, `${path}: never the declared DefaultFolder`).not.toBe(DefaultFolder);
     }
   });
 

@@ -7,16 +7,66 @@ import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 import { Mof } from '../../../../../latest/src/ts/EAM/layer2/Mof.js';
+import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { InternetProfile } from '../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 import { ScenarioIndex } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
 import { ScenarioIndexModel } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
 
-/** F1 fixture (oopPO ruling 2026-10-08): ONE store, open for THIS test only, plus the catalog ATTACHED, so a by-value-era gate REACHES its assertion instead of the rule-8 refusal. */
-const openStore = (): void => {
-  Mof.open(new ScenarioIndex().init(new ScenarioIndexModel().init({ name: 'f1-store', profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) })));
+/**
+ * F1 fixture (oopPO ruling 2026-10-08): ONE store, open for THIS test only, plus the catalog ATTACHED. R4-END: the store is ROOTED
+ * in THIS component's own `latest/test/gen` (a fixed, wiped Scratch fixture) — a ScenarioIndex is a folder named by its model, so a
+ * bare name would be cwd-relative; the live EAMD.ucp/Scenario is never touched.
+ */
+const openStore = (): { root: string; index: ScenarioIndex } => {
+  const root = new Scratch().at(import.meta.url).fixture('r4-end-store');
+  const index = new ScenarioIndex().init(new ScenarioIndexModel().init({ name: root, profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) }));
+  Mof.open(index);
   new M1Catalog().init().attach(); // rule 7: the catalog's ClassModels REACH their loaded classes (ownIor, rule 8, needs them)
   onTestFinished(() => Mof.close());
+  return { root, index };
+};
+
+/** A VALID instance IOR for an Ior-typed end (the empty Ior default is unparseable — disclosed F1). */
+const VALID_IOR = 'ior:instance://f1.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001';
+
+/**
+ * The storage FORM the RULE requires for a stored value (spec/model-json.md Storage form) — decided from DECLARATIONS, NEVER from the
+ * writer's live toReference() (an oracle asking the writer agrees with a regressed writer: seed S1, measured GREEN-by-agreement):
+ * A1 a whole Ior (its IOR string); A2 an Ior PART, declared by `Ior.parts` (class-tagged JSON); A3 a Link — the ONE canonical-string unit
+ * spec A3 names, an EXACT allowance, fail-closed (a new string-stored class is expected as B and goes RED until reviewed); B every other
+ * unit (BY REFERENCE: its own typed IOR); 'value' a non-unit.
+ */
+type Form = 'A1' | 'A2' | 'A3' | 'B' | 'value';
+const formOf = (stored: unknown, IorC: Function, LinkC: Function): Form => {
+  if (stored instanceof IorC) return 'A1';
+  if (!UcpUnit.isUnitClass((stored as object | undefined)?.constructor)) return 'value';
+  if ((Reflect.get(IorC, 'parts') as Function[]).some((p) => stored instanceof p)) return 'A2';
+  return stored instanceof LinkC ? 'A3' : 'B';
+};
+const byReference = (stored: unknown, IorC: Function, LinkC: Function): boolean => formOf(stored, IorC, LinkC) === 'B';
+
+/**
+ * R4-END predicate (rulings C + A + A3): `got` is the STORED value's EXACT class, by the form it was stored in — A1 the identical IOR
+ * string; A2/value the exact class (constructor equality, never instanceof: a subclass is not its declared class); A3 the exact class
+ * AND the byte-identical canonical string; B a TYPED Ior whose resolve() is the exact stored unit class (by value = failure). '' = exact.
+ */
+const exactly = async (got: unknown, stored: unknown, IorC: Function, LinkC: Function): Promise<string> => {
+  const want = (stored as object | undefined)?.constructor;
+  const name = (v: unknown): string => (v as object | undefined)?.constructor?.name ?? String(v);
+  const form = formOf(stored, IorC, LinkC);
+  if (form === 'A1') return String(got) === String(stored) ? '' : `came back '${String(got)}', not the stored IOR '${String(stored)}'`;
+  if (form === 'B') {
+    if (!(got instanceof IorC)) return `a by-reference UNIT end came back BY VALUE (${name(got)}), not as an Ior`;
+    const ior = got as unknown as { isTyped: boolean; resolve(): Promise<object> };
+    if (!ior.isTyped) return `came back as an UNTYPED Ior '${String(got)}'`;
+    const back = await ior.resolve();
+    return back.constructor === want ? '' : `resolve() gave ${name(back)}, not the stored ${want?.name}`;
+  }
+  if ((got as object | undefined)?.constructor !== want) return `came back ${name(got)}, not the stored ${want?.name} (form ${form})`;
+  if (form === 'A3' && String(got) !== String(stored)) return `A3: '${String(got)}' is not byte-identical to the stored '${String(stored)}'`;
+  return '';
 };
 
 /**
@@ -142,20 +192,26 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(failures, failures.join(' | ')).toEqual([]);
   });
 
-  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its typed-rehydration claim retires at s2 (case A) + R4 (case B); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('SET references (AC12 amended): exact / derived-unique ends rehydrate TYPED, an end with SEVERAL concrete subclasses REFUSES BY NAME — on the JSON TEXT path AND the OOSH reader', async () => {
+  // R4-END (oopTester, oopPO window 2026-10-08, rulings C + A): REWRITTEN POSITIVELY — was the by-value-era '…an end with SEVERAL concrete subclasses REFUSES BY NAME' (retired: s2 class tags + R4 by-reference read).
+  it('SET references (R3 s2 + R4, rulings C + A): EVERY end of EVERY model comes back as its EXACT stored class on BOTH paths — a part by its class tag, a unit end as a TYPED Ior whose resolve() is the exact stored unit, an Ior end as its identical IOR string; no refusal remains', async () => {
+    const { root, index } = openStore();
+    expect(root, 'the store is THIS component\'s scratch, never the live EAMD.ucp/Scenario').toMatch(/\/M1Catalog\/latest\/test\/gen\//);
+    const IorC = (await live('Ior')) as Function;
+    const LinkC = (await live('Link')) as Function;
     const failures: string[] = [];
+    const checked: string[] = [];
     for (const [name, M] of models) {
       const own = ends.filter((e) => e.model === name);
       if (own.length === 0) continue;
       const m = new M();
-      const declared: Array<{ end: End; type: Function }> = [];
+      const stored: Array<{ end: End; value: unknown }> = [];
       for (const end of own) {
         const b = await build(end.target);
+        if (end.target === 'Ior') b.value = Reflect.get(b.type, 'parse').call(b.type, VALID_IOR);
+        if (byReference(b.value, IorC, LinkC)) await index.put(b.value as UcpUnit); // by reference: the unit lives IN the scratch store
         fields(m)[end.name] = end.many ? [b.value] : b.value; // ALL ends set at once: an unset neighbour would throw and MASK this check
-        declared.push({ end, type: b.type });
+        stored.push({ end, value: b.value });
       }
-      const refusing = own.filter((e) => e.kind === 'refuse');
       const paths: Array<[string, () => Model]> = [
         ['json', () => new M().init(JSON.parse(JSON.stringify(m)))],
         ['oosh', () => new OoshUnit().parse(new OoshUnit().render(m), new M())],
@@ -165,39 +221,31 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
         try {
           back = roundTrip();
         } catch (e) {
-          const message = (e as Error).message;
-          if (refusing.length > 0 && refusing.some((end) => refusesByName(message, end))) continue; // the AMENDED behaviour: refused BY NAME
-          failures.push(`${name} [${path}]: ${(e as Error).constructor.name}: ${message}`);
+          failures.push(`${name} [${path}]: ${(e as Error).constructor.name}: ${(e as Error).message}`);
           continue;
         }
-        if (refusing.length > 0) failures.push(`${name} [${path}]: did NOT refuse ${refusing.map((e) => `${e.name} -> ${e.target} (${e.subclasses.join(', ')})`).join('; ')} — init guessed`);
-        for (const { end, type } of declared) {
-          if (end.kind === 'refuse') continue;
-          const got = fields(back)[end.name];
-          if (!typed(got, type, end.many)) {
-            failures.push(`${name}.${end.name}${end.many ? '[]' : ''} [${path}]: ${Object.getPrototypeOf(element(got, end.many) ?? {})?.constructor?.name ?? 'null'} not ${end.target}`);
-            continue;
-          }
-          if (end.kind === 'derived') {
-            const only = (await live(end.subclasses[0] ?? '')) as Function;
-            if (!(element(got, end.many) instanceof only)) failures.push(`${name}.${end.name} [${path}]: not DERIVED as the unique subclass ${end.subclasses[0]}`);
-          }
+        for (const { end, value } of stored) {
+          checked.push(`${name}.${end.name} [${path}]`);
+          const why = await exactly(element(fields(back)[end.name], end.many), value, IorC, LinkC);
+          if (why !== '') failures.push(`${name}.${end.name}${end.many ? '[]' : ''} [${path}]: ${why}`);
         }
       }
     }
     expect(failures, failures.join(' | ')).toEqual([]);
+    expect(checked.length, 'non-vacuous: every DERIVED end checked on BOTH paths').toBe(ends.length * 2);
   });
 
-  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its decay claim retires at s2 (Version) + R4 (NodeJSFolder); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('AC12 INVERTED CANARIES (disclosed residual): a stored SUBCLASS instance comes back as the DECLARED class — GREEN while the decay exists, RED the day a discriminator lands', async () => {
-    openStore(); // F1 fixture (oopPO ruling 2026-10-08): an OPEN store so the gate reaches its assertion; assertions unchanged
+  // R4-END (oopTester, oopPO window 2026-10-08, rulings C + A): REWRITTEN POSITIVELY — was the by-value-era INVERTED CANARIES '…a stored SUBCLASS comes back as the DECLARED class' (retired: s2 Version by class tag, R4 NodeJSFolder by typed Ior).
+  it('AC12 residuals RETIRED (R3 s2 + R4): a stored SUBCLASS on a declared-class end comes back as the EXACT subclass on BOTH paths, never the declared class — LinkModel.folder <- NodeJSFolder (typed Ior, resolve) and RepositoryIdModel.namespace <- Version (class tag) are exercised', async () => {
+    const { index } = openStore();
+    const IorC = (await live('Ior')) as Function;
+    const LinkC = (await live('Link')) as Function;
     const residual = ends.filter((e) => e.kind === 'residual');
     const checked: string[] = [];
     const failures: string[] = [];
     for (const end of residual) {
       const M = models.get(end.model);
       if (M === undefined) continue;
-      const declared = (await live(end.target)) as Function;
       for (const subName of end.subclasses) {
         const Sub = concrete.get(subName);
         if (Sub === undefined) continue;
@@ -210,9 +258,11 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
         const m = new M();
         for (const other of ends.filter((e) => e.model === end.model)) {
           const b = await build(other.target);
-          if (other.target === 'Ior') b.value = Reflect.get(b.type, 'parse').call(b.type, 'ior:instance://f1.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001'); // F1 fixture (oopPO ruling 2026-10-08): a VALID Ior; the empty default is unparseable (disclosed); assertions unchanged
+          if (other.target === 'Ior') b.value = Reflect.get(b.type, 'parse').call(b.type, VALID_IOR);
+          if (byReference(b.value, IorC, LinkC)) await index.put(b.value as UcpUnit);
           fields(m)[other.name] = other.many ? [b.value] : b.value;
         }
+        if (byReference(stored, IorC, LinkC)) await index.put(stored as UcpUnit); // the stored SUBCLASS unit lives IN the scratch store
         fields(m)[end.name] = end.many ? [stored] : stored;
         const paths: Array<[string, () => Model]> = [
           ['json', () => new M().init(JSON.parse(JSON.stringify(m)))],
@@ -221,7 +271,8 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
         for (const [path, roundTrip] of paths) {
           const got = element(fields(roundTrip())[end.name], end.many);
           checked.push(`${end.model}.${end.name} <- ${subName} [${path}]`);
-          if (!decaysToDeclared(got, declared, Sub)) failures.push(`${end.model}.${end.name} <- ${subName} [${path}]: came back ${Object.getPrototypeOf(got ?? {})?.constructor?.name} — the declared-class residual CHANGED: retire this canary + its disclosure (spec/model-json.md AC12)`);
+          const why = await exactly(got, stored, IorC, LinkC);
+          if (why !== '') failures.push(`${end.model}.${end.name} <- ${subName} [${path}]: ${why} — the declared-class residual is BACK`);
         }
       }
     }
@@ -243,6 +294,28 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(decaysToDeclared(new Declared(), Declared, Stored)).toBe(true);
     expect(decaysToDeclared(new Stored(), Declared, Stored), 'SEED: a discriminator landed — the subclass survives').toBe(false);
     expect(decaysToDeclared({}, Declared, Stored), 'SEED: a plain object').toBe(false);
+  });
+
+  it('R4-END seeds by INJECTION (failability of formOf + exactly, oopTester): every wrong read-back is REJECTED by name, the right ones accepted', async () => {
+    openStore(); // the catalog attached + a scratch store: the live classes resolve exactly as in the gates above
+    const IorC = (await live('Ior')) as Function;
+    const LinkC = (await live('Link')) as Function;
+    const parse = (text: string): unknown => Reflect.get(IorC, 'parse').call(IorC, text);
+    const NodeJSFolder = (await live('NodeJSFolder')) as Ctor;
+    const Version = (await live('Version')) as Ctor;
+    const Namespace = (await live('Namespace')) as Ctor;
+    const unit = new NodeJSFolder().init();
+    expect(formOf(unit, IorC, LinkC), 'a non-part unit is stored BY REFERENCE').toBe('B');
+    expect(await exactly(new NodeJSFolder().init(), unit, IorC, LinkC), 'SEED: a B unit read back BY VALUE (even the right class)').toMatch(/came back BY VALUE/);
+    expect(await exactly(parse('ior:instance://f1.example:4713/00000000-0000-4000-8000-000000000002'), unit, IorC, LinkC), 'SEED: an UNTYPED legacy Ior').toMatch(/UNTYPED/);
+    const part = new Version().init();
+    expect(formOf(part, IorC, LinkC), 'an Ior part is class-tagged').toBe('A2');
+    expect(await exactly(new Version().init(), part, IorC, LinkC), 'the right part').toBe('');
+    expect(await exactly(new Namespace().init(), part, IorC, LinkC), 'SEED: a part read back as its DECLARED class').toMatch(/came back Namespace, not the stored Version/);
+    const ior = parse(VALID_IOR);
+    expect(formOf(ior, IorC, LinkC), 'a whole Ior').toBe('A1');
+    expect(await exactly(parse(VALID_IOR), ior, IorC, LinkC), 'the identical IOR string').toBe('');
+    expect(await exactly(parse(VALID_IOR.replace(/1$/, '2')), ior, IorC, LinkC), 'SEED: a different IOR string').toMatch(/not the stored IOR/);
   });
 
   it('AC12 seed "a reader that returns a plain object" → RED: the typed predicate rejects a plain object and accepts a real instance', async () => {
