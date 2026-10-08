@@ -37,7 +37,7 @@ Measured: `EAMD.ucp` only ever existed as ~~`gen/EAMD.ucp/`~~ **[the top-level `
   "ownerIor": "ior:instance://prod.wo-da.de:1234/276e4981-4415-4e31-af3f-c19217322725" }
 ```
 
-- Exactly three keys, as in Web4RawBin: **`ior`** = the component (TYPE) IOR, **`model`** = the UcpComponent's `model.toJSON()` ([model-json.md](model-json.md)), **`ownerIor`** = the owner's instance IOR. Identity = `model.uuid`.
+- Exactly three keys, as in Web4RawBin: **`ior`** = the component (TYPE) IOR, **`model`** = the unit's model `toJSON()` — a UcpComponent's model, or **the Model itself when the unit IS a model** (a catalogued `ClassModel`, R7; AMENDED 2026-10-08, ruling D) — plus `links` and `copies`; never a wrapper's JSON with the model nested inside ([model-json.md](model-json.md)), **`ownerIor`** = the owner's instance IOR. Identity = `model.uuid`.
 - **The important changes vs Web4RawBin:** (1) IORs carry **host:port + dotted namespace + version** (`ior:component://…/<ns>.<Name>.<version>`, `ior:instance://<host>:<port>/<uuid>`) instead of `ior:class:X` / `ior:instance:<uuid>[@origin]`; (2) **`links`** and **`copies`** are first-class collections inside `model` (Web4RawBin tracks only `unitLinks`, and copies only for federation).
 - **`links`** — every `ln` link (relative path) or remote IOR of the SAME unit, all pointing at its ONE index location. **`copies`** — every local or remote copy that must be kept synchronized.
 
