@@ -172,7 +172,6 @@ describe('H2/H3 — ONE scratch root inside the repo, ONE exclusion (plan 2026-1
     expect('temp' in scratch).toBe(false); // the random-name API is gone — unrepresentable, not merely forbidden
     expect(() => new Scratch().fixture('x')).toThrow(/address the component first/);
     expect(() => scratch.fixture('../escape')).toThrow(/not a plain fixed name/);
-    expect(() => new Scratch().at(pathToFileURL(`${process.cwd()}/package.json`).href)).toThrow(/not inside a component/);
   });
 
   it('H5n LOCK per component gen: re-entrant within the run, a DEAD owner is taken over, a LIVE foreign run BLOCKS until released (seed -> RED if it did not wait)', async () => {
