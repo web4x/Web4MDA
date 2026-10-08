@@ -141,4 +141,15 @@ describe('GarbageSweep — the H5b sweep (plan 2026-10-06), failable on fake roo
     expect(fake.report('gens)').found).toEqual([]);
     expect(fake.report('gens)').total).toBe(7); // C1: logs npm tmp + 2 caches; C2: lock + Other.test — every entry CHECKED, none skipped
   });
+
+  it('step 1b: a CLONE-SHAPED orphan (it holds .git) in a component gen is REPORTED by name — prune keeps it for its owner, the sweep names it', () => {
+    const c1 = `${fake.root}/${FakeRoots.C1}`;
+    fake.plantDir(`${FakeRoots.C1}/Idle-clone/.git`); // the seed: a peer's idle clone left in a shared gen
+    try {
+      expect(fake.report('gens)').found).toEqual([`${c1}/Idle-clone`]);
+    } finally {
+      rmSync(`${c1}/Idle-clone`, { recursive: true, force: true });
+    }
+    expect(fake.report('gens)').found).toEqual([]);
+  });
 });

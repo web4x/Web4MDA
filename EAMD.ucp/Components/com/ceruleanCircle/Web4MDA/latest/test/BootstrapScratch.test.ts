@@ -382,9 +382,12 @@ describe('prune never deletes an orphan a LIVE process uses — /proc cwd + open
     }
   }
 
-  /** The seed: a prune with the liveness rule taken out — every orphan counts as unused. */
+  /** The seed: a prune with BOTH protections taken out — every orphan counts as unused and as no clone. */
   class Blind extends Scratch {
     override isInUse(): boolean {
+      return false;
+    }
+    override isClone(): boolean {
       return false;
     }
   }
@@ -415,10 +418,27 @@ describe('prune never deletes an orphan a LIVE process uses — /proc cwd + open
     }
   });
 
-  it('(c) the SAME entry once its child has EXITED is pruned — a dead clone never escapes; a prune that keeps everything fails here (seed -> RED)', () => {
-    const dead = new LiveOrphan().init('dead').start('cwd');
-    dead.stop();
-    expect(new Scratch().isInUse(dead.entry), 'no live user left').toBe(false);
+  it('(c) step 1b: an IDLE clone (holds .git, its child has EXITED — no process inside) SURVIVES a shared run start; its OWNER removes it — a prune without the clone rule deletes it (seed -> RED)', () => {
+    const idle = new LiveOrphan().init('idle-clone').start('cwd');
+    idle.stop();
+    expect(new Scratch().isInUse(idle.entry), 'no live user left').toBe(false);
+    expect(new Scratch().isClone(idle.entry), 'clone-shaped').toBe(true);
+    expect(idle.prune(), 'kept: a clone is its owner\'s to remove').toEqual([]);
+    expect(existsSync(idle.entry)).toBe(true);
+    expect(new Scratch().orphans(idle.home), 'still an orphan by name: GarbageSweep reports it').toEqual(['Peer-clone']);
+    class CloneBlind extends Scratch {
+      override isClone(): boolean {
+        return false;
+      }
+    }
+    expect(idle.prune(new CloneBlind()), 'the seed: the clone rule taken out').toEqual(['Peer-clone']);
+    expect(existsSync(idle.entry), 'without the rule the idle clone is GONE').toBe(false);
+  });
+
+  it('(d) a DEAD NON-CLONE orphan (no .git, no process) is still PRUNED at a run start; a prune that keeps everything fails here (seed -> RED)', () => {
+    const dead = new LiveOrphan().init('dead-nonclone');
+    rmSync(`${dead.entry}/.git`, { recursive: true, force: true }); // not clone-shaped
+    expect([new Scratch().isClone(dead.entry), new Scratch().isInUse(dead.entry)]).toEqual([false, false]);
     class Hoarder extends Scratch {
       override isInUse(): boolean {
         return true;
@@ -426,7 +446,7 @@ describe('prune never deletes an orphan a LIVE process uses — /proc cwd + open
     }
     expect(dead.prune(new Hoarder()), 'the seed: nothing pruned').toEqual([]);
     expect(existsSync(dead.entry)).toBe(true);
-    expect(dead.prune(), 'the rule: the dead orphan goes').toEqual(['Peer-clone']);
+    expect(dead.prune(), 'the rule: the dead non-clone orphan goes').toEqual(['Peer-clone']);
     expect(existsSync(dead.entry)).toBe(false);
   });
 

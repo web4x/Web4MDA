@@ -134,13 +134,20 @@ export class Scratch {
    * Removes the orphans of `home` — called at a component's RUN START (its first lock), so the gen self-heals by construction.
    * An orphan a LIVE process still USES is never removed (oopPO ruling 2026-10-08: a peer's live clone and its open logs were
    * deleted by another run's prune) — it stays an orphan and goes at the first run start after its user has exited.
+   * A CLONE-SHAPED orphan (it holds `.git`) is NEVER pruned, idle or not (oopPO step 1b, 2026-10-08): its OWNER removes it;
+   * GarbageSweep reports it (Scratch.orphans) until they do.
    */
   prune(home: string): string[] {
     const gen = home.replace(/\/$/, '');
     const used = this.usedPaths();
-    const gone = this.orphans(home).filter((n) => !this.isInUse(`${gen}/${n}`, used));
+    const gone = this.orphans(home).filter((n) => !this.isClone(`${gen}/${n}`) && !this.isInUse(`${gen}/${n}`, used));
     for (const n of gone) rmSync(`${gen}/${n}`, { recursive: true, force: true });
     return gone;
+  }
+
+  /** Whether `path` is CLONE-SHAPED — it holds `.git`: someone's working copy, removed only by its owner (step 1b). */
+  isClone(path: string): boolean {
+    return existsSync(`${path}/.git`);
   }
 
   /**
