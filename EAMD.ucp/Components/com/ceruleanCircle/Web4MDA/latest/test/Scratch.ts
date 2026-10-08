@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -130,11 +130,58 @@ export class Scratch {
     return readdirSync(gen).filter((n) => !Scratch.LIVE.includes(n) && !owners.includes(n));
   }
 
-  /** Removes the orphans of `home` — called at a component's RUN START (its first lock), so the gen self-heals by construction. */
+  /**
+   * Removes the orphans of `home` — called at a component's RUN START (its first lock), so the gen self-heals by construction.
+   * An orphan a LIVE process still USES is never removed (oopPO ruling 2026-10-08: a peer's live clone and its open logs were
+   * deleted by another run's prune) — it stays an orphan and goes at the first run start after its user has exited.
+   */
   prune(home: string): string[] {
-    const gone = this.orphans(home);
-    for (const n of gone) rmSync(`${home.replace(/\/$/, '')}/${n}`, { recursive: true, force: true });
+    const gen = home.replace(/\/$/, '');
+    const used = this.usedPaths();
+    const gone = this.orphans(home).filter((n) => !this.isInUse(`${gen}/${n}`, used));
+    for (const n of gone) rmSync(`${gen}/${n}`, { recursive: true, force: true });
     return gone;
+  }
+
+  /**
+   * Whether a LIVE process uses `path`: its working directory or one of its OPEN FILES lies inside it. Measured from Linux
+   * /proc (cwd + fd). Without /proc nothing can be measured: a clone-shaped entry (it holds `.git`) then counts as in use —
+   * refused, never guessed away.
+   */
+  isInUse(path: string, used: string[] | null = this.usedPaths()): boolean {
+    if (used === null) return existsSync(`${path}/.git`);
+    if (!existsSync(path)) return false;
+    const target = realpathSync(path);
+    return used.some((p) => p === target || p.startsWith(`${target}/`));
+  }
+
+  /** Every cwd and open-file path of every live process (Linux /proc), or null where /proc cannot be read. */
+  usedPaths(): string[] | null {
+    if (!existsSync('/proc/self/fd')) return null;
+    const used = [];
+    for (const pid of readdirSync('/proc').filter((n) => /^\d+$/.test(n))) {
+      used.push(this.link(`/proc/${pid}/cwd`));
+      for (const fd of this.entries(`/proc/${pid}/fd`)) used.push(this.link(`/proc/${pid}/fd/${fd}`));
+    }
+    return used.filter((p) => p.startsWith('/'));
+  }
+
+  /** A symlink's target, '' when it is gone or unreadable (a process may exit mid-scan). */
+  private link(path: string): string {
+    try {
+      return readlinkSync(path);
+    } catch {
+      return '';
+    }
+  }
+
+  /** A directory's entries, none when it is gone or unreadable. */
+  private entries(dir: string): string[] {
+    try {
+      return readdirSync(dir);
+    } catch {
+      return [];
+    }
   }
 
   /** The names of the `.ts` files below `dir` (any depth, `gen` skipped) — each may own a fixture folder. */

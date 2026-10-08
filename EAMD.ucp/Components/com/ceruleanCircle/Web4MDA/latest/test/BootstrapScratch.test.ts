@@ -342,3 +342,98 @@ describe('orphan fixture folders are pruned at a component\'s run start, under i
     expect(existsSync(`${home}Moved.test`)).toBe(false); // restored -> GREEN
   });
 });
+
+/**
+ * A run start must never delete what a LIVE process still uses (oopPO ruling 2026-10-08, after a shared-checkout run's
+ * prune deleted a peer's live iso clone and its open logs, to the second). LIVE-OWNED = a running process has its cwd or
+ * an OPEN FILE inside the entry, measured from /proc. Each arm drives a REAL child process and REAL prune.
+ */
+describe('prune never deletes an orphan a LIVE process uses — /proc cwd + open fd (oopPO ruling 2026-10-08)', () => {
+  /** A component gen holding one orphan `Peer-clone` (clone-shaped: it has .git), and the child that may be using it. */
+  class LiveOrphan {
+    home = '';
+    child: ReturnType<typeof Child.spawn> | undefined = undefined; // every child goes through Child (the ONE child_process owner)
+    constructor() {}
+    init(name: string): this {
+      const root = new Scratch().at(import.meta.url).fixture(name);
+      this.home = `${root}/Component/latest/${new M1Catalog().scratchFolder}/`;
+      mkdirSync(`${this.home}Peer-clone/.git`, { recursive: true });
+      mkdirSync(`${this.home}Peer-clone/logs`, { recursive: true });
+      return this;
+    }
+    get entry(): string {
+      return `${this.home}Peer-clone`;
+    }
+    /** Starts a child whose cwd is inside the entry, or one that only holds an OPEN log there; waits until /proc shows it. */
+    start(how: 'cwd' | 'fd'): this {
+      this.child =
+        how === 'cwd'
+          ? Child.spawn('sleep', ['30'], { cwd: `${this.entry}/logs`, stdio: 'ignore' })
+          : Child.spawn('sh', ['-c', `exec 3>>'${this.entry}/logs/run.log'; exec sleep 30`], { cwd: this.home, stdio: 'ignore' });
+      for (let i = 0; i < 100 && !new Scratch().isInUse(this.entry); i += 1) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+      return this;
+    }
+    stop(): void {
+      this.child?.kill('SIGKILL');
+      for (let i = 0; i < 100 && new Scratch().isInUse(this.entry); i += 1) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+    }
+    prune(scratch: Scratch = new Scratch()): string[] {
+      return scratch.prune(this.home);
+    }
+  }
+
+  /** The seed: a prune with the liveness rule taken out — every orphan counts as unused. */
+  class Blind extends Scratch {
+    override isInUse(): boolean {
+      return false;
+    }
+  }
+
+  it('(a) a LIVE peer clone — a running child has its CWD inside — SURVIVES another run\'s prune; the blind prune deletes it (seed -> RED)', () => {
+    const live = new LiveOrphan().init('live-cwd').start('cwd');
+    try {
+      expect(new Scratch().orphans(live.home)).toEqual(['Peer-clone']); // it IS an orphan by name: only liveness saves it
+      expect(live.prune(), 'kept: its user is alive').toEqual([]);
+      expect(existsSync(live.entry)).toBe(true);
+      expect(live.prune(new Blind()), 'the seed').toEqual(['Peer-clone']);
+      expect(existsSync(live.entry), 'without the rule the live clone is GONE — the incident').toBe(false);
+    } finally {
+      live.stop();
+    }
+  });
+
+  it('(b) an entry where a running child holds an OPEN LOG (its cwd elsewhere) SURVIVES the prune; the blind prune deletes it (seed -> RED)', () => {
+    const live = new LiveOrphan().init('live-fd').start('fd');
+    try {
+      expect(new Scratch().isInUse(live.entry), 'the open fd is measured').toBe(true);
+      expect(live.prune(), 'kept: a live process writes into it').toEqual([]);
+      expect(existsSync(`${live.entry}/logs/run.log`)).toBe(true);
+      expect(live.prune(new Blind()), 'the seed').toEqual(['Peer-clone']);
+      expect(existsSync(live.entry)).toBe(false);
+    } finally {
+      live.stop();
+    }
+  });
+
+  it('(c) the SAME entry once its child has EXITED is pruned — a dead clone never escapes; a prune that keeps everything fails here (seed -> RED)', () => {
+    const dead = new LiveOrphan().init('dead').start('cwd');
+    dead.stop();
+    expect(new Scratch().isInUse(dead.entry), 'no live user left').toBe(false);
+    class Hoarder extends Scratch {
+      override isInUse(): boolean {
+        return true;
+      }
+    }
+    expect(dead.prune(new Hoarder()), 'the seed: nothing pruned').toEqual([]);
+    expect(existsSync(dead.entry)).toBe(true);
+    expect(dead.prune(), 'the rule: the dead orphan goes').toEqual(['Peer-clone']);
+    expect(existsSync(dead.entry)).toBe(false);
+  });
+
+  it('without /proc nothing is guessed: a clone-shaped entry (.git) counts as in use, a plain orphan does not', () => {
+    const plain = new LiveOrphan().init('no-proc');
+    mkdirSync(`${plain.home}Moved.test`, { recursive: true });
+    expect(new Scratch().isInUse(plain.entry, null)).toBe(true); // null = no /proc readable
+    expect(new Scratch().isInUse(`${plain.home}Moved.test`, null)).toBe(false);
+  });
+});
