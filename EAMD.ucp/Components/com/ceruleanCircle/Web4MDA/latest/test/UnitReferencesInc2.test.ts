@@ -333,12 +333,36 @@ class HeldStore {
 
 describe('R4 s0 · HELD gate NARROWED — ScenarioIndex put/get/has released, every other store member still the honest stub', () => {
   const src = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.ts';
-  it('the released and held member lists are DERIVED from spec/scenario.md, non-vacuous and disjoint', () => {
+  // FAIL-CLOSED (oopTester R4-END verify 106476d0, item 2): BOTH lists pinned by EQUALITY — a format-only edit of the spec row
+  // (prefix, casing, backticks, spacing) must turn this RED, never silently drop a member from the held guard.
+  const RELEASED = ['put', 'get', 'has'];
+  const HELD = ['remove', 'list', 'link', 'unlink', 'copy', 'sync', 'unitFor'];
+  it('the released and held member lists are DERIVED from spec/scenario.md and pinned by EQUALITY (fail-closed), disjoint', () => {
     const held = new HeldStore().init();
-    expect(held.released).toEqual(['put', 'get', 'has']);
-    expect(held.held.length).toBeGreaterThan(5);
+    expect(held.released).toEqual(RELEASED);
+    expect(held.held).toEqual(HELD);
     expect(held.held.filter((m) => held.released.includes(m))).toEqual([]);
-    expect(held.held).toContain('sync');
+  });
+
+  it('is fail-closed: every spec-FORMAT drift seed (H1 row prefix, H2 re-cased marker, H3 backticks dropped, H5 spacing) is RED; the intact spec is GREEN', () => {
+    const spec = readFileSync('spec/scenario.md', 'utf8');
+    const row = spec.split('\n').find((l) => l.startsWith('| `ScenarioIndex extends DefaultFolder`')) ?? '';
+    expect(row).not.toBe(''); // the row of record exists
+    const pinned = (text: string): boolean => {
+      const h = new HeldStore().init(text);
+      return JSON.stringify(h.released) === JSON.stringify(RELEASED) && JSON.stringify(h.held) === JSON.stringify(HELD);
+    };
+    expect(pinned(spec)).toBe(true); // GREEN: the intact spec
+    const seeds: Record<string, [string, string]> = {
+      H1: ['| `ScenarioIndex extends DefaultFolder`', '| ScenarioIndex extends DefaultFolder'],
+      H2: ['BODIES RELEASED', 'Bodies Released'],
+      H3: ['`remove`', 'remove'],
+      H5: ['`unitFor(file)`', '`unitFor (file)`'],
+    };
+    for (const [name, [from, to]] of Object.entries(seeds)) {
+      expect(row.includes(from), `${name}: the seed's target is in the row`).toBe(true);
+      expect(pinned(spec.replace(row, row.replace(from, to))), `${name} must be RED`).toBe(false);
+    }
   });
 
   it('every STILL-HELD ScenarioIndex member is exactly the honest stub (put/get/has are free to carry bodies)', () => {
