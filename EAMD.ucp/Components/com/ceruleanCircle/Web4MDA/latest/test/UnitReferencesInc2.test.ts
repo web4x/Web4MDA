@@ -297,6 +297,68 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
   });
 });
 
+/**
+ * R4 s0 — the HELD gate NARROWED (plan R4; spec/scenario.md "RELEASED 2026-10-07"): `ScenarioIndex.put/get/has` are
+ * RELEASED and may carry bodies; every OTHER ScenarioIndex store member stays the honest stub. Both lists are DERIVED from
+ * the ScenarioIndex row of spec/scenario.md (its "BODIES RELEASED" members and its "still stubs:" list) — never a hand list.
+ */
+class HeldStore {
+  private spec = '';
+  constructor() {}
+  init(spec: string = readFileSync('spec/scenario.md', 'utf8')): this {
+    this.spec = spec;
+    return this;
+  }
+  private get row(): string {
+    return this.spec.split('\n').find((l) => l.startsWith('| `ScenarioIndex extends DefaultFolder`')) ?? '';
+  }
+  get released(): string[] {
+    const m = /\*\*([^*]*)— BODIES RELEASED/.exec(this.row);
+    return [...(m?.[1] ?? '').matchAll(/`(\w+)`/g)].map((x) => x[1] ?? '');
+  }
+  get held(): string[] {
+    const m = /still stubs:(.*)\|\s*$/.exec(this.row);
+    return [...(m?.[1] ?? '').matchAll(/`(\w+)(?:\([^)]*\))?`/g)].map((x) => x[1] ?? '');
+  }
+  /** The held members of one ScenarioIndex source text whose body is NOT the exact honest stub. */
+  offenders(text: string): string[] {
+    const scan = new ReachScan().init();
+    const lines = text.split('\n');
+    return this.held.filter((member) => {
+      const at = lines.findIndex((l) => new RegExp(`^\\s+(?:override\\s+)?(?:async\\s+)?${member}\\s*\\(`).test(l));
+      return at < 0 || JSON.stringify(scan.body(lines, at)) !== JSON.stringify(scan.expected('ScenarioIndex', member));
+    });
+  }
+}
+
+describe('R4 s0 · HELD gate NARROWED — ScenarioIndex put/get/has released, every other store member still the honest stub', () => {
+  const src = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.ts';
+  it('the released and held member lists are DERIVED from spec/scenario.md, non-vacuous and disjoint', () => {
+    const held = new HeldStore().init();
+    expect(held.released).toEqual(['put', 'get', 'has']);
+    expect(held.held.length).toBeGreaterThan(5);
+    expect(held.held.filter((m) => held.released.includes(m))).toEqual([]);
+    expect(held.held).toContain('sync');
+  });
+
+  it('every STILL-HELD ScenarioIndex member is exactly the honest stub (put/get/has are free to carry bodies)', () => {
+    expect(new HeldStore().init().offenders(readFileSync(src, 'utf8'))).toEqual([]);
+  });
+
+  it('is failable: a seeded sync BODY is RED; a seeded put body is NOT (released)', () => {
+    const held = new HeldStore().init();
+    const text = readFileSync(src, 'utf8');
+    const stub = (m: string): string => `    return new SpecIteration().init().fail('ScenarioIndex.${m}');`;
+    const seeded = (m: string): string => {
+      const out = text.replace(stub(m), '    await this.write(unit);\n    return this;');
+      expect(out, m).not.toBe(text); // the seed landed
+      return out;
+    };
+    expect(held.offenders(seeded('sync'))).toEqual(['sync']); // RED
+    expect(held.offenders(seeded('put'))).toEqual([]); // released: a body is allowed
+  });
+});
+
 describe('T5.4 · ed15542 · the TYPES refuse a push through the view (tsc seeds, failable both ways)', () => {
   it('tsc: model.references accepts an entry; unit.references.push is a type error', () => {
     const dir = new Scratch().at(import.meta.url).fixture('inc2-tsc');

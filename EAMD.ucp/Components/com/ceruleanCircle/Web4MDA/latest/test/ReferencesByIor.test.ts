@@ -175,14 +175,18 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
       const M = models.get(e.model);
       if (M === undefined) throw new Error(`fixture: ${e.model}`);
       for (const text of ['Scenario/type/x/a.scenario.json', 'ior:instance://r3.example:4713/Web4MDA.ScenarioUnit.latest/00000000-0000-4000-8000-000000000002']) {
-        const link = Reflect.get(Link, 'parse').call(Link, text) as object;
-        expect(String(Reflect.get(link, 'ownIor')), `${e.model}.${e.name}`).not.toBe(text); // failable: the case-B rule (own IOR) would store something ELSE
-        const model = new M();
-        fields(model)[e.name] = e.many ? [link] : link;
-        const json = JSON.parse(JSON.stringify(model)) as Record<string, unknown>;
-        if (element(json[e.name], e.many) !== text) wrong.push(`${e.model}.${e.name} wrote ${JSON.stringify(json[e.name])} for ${text}`);
-        const back = element(fields(new M().init(json as never))[e.name], e.many);
-        if (!(back instanceof Link) || String(back) !== text) wrong.push(`${e.model}.${e.name} read ${String(back)} for ${text}`);
+        try {
+          const link = Reflect.get(Link, 'parse').call(Link, text) as object;
+          if (String(Reflect.get(link, 'ownIor')) === text) wrong.push(`${e.model}.${e.name} own IOR equals ${text}`); // failable: the case-B rule (own IOR) would store something ELSE
+          const model = new M();
+          fields(model)[e.name] = e.many ? [link] : link;
+          const json = JSON.parse(JSON.stringify(model)) as Record<string, unknown>;
+          if (element(json[e.name], e.many) !== text) wrong.push(`${e.model}.${e.name} wrote ${JSON.stringify(json[e.name])} for ${text}`);
+          const back = element(fields(new M().init(json as never))[e.name], e.many);
+          if (!(back instanceof Link) || String(back) !== text) wrong.push(`${e.model}.${e.name} read ${String(back)} for ${text}`);
+        } catch (error) {
+          wrong.push(`${e.model}.${e.name}: ${(error as Error).message.slice(0, 80)}`); // F4: a throwing end is listed BY NAME, like arm (b) — never aborts the arm
+        }
       }
     }
     expect(wrong).toEqual([]);
