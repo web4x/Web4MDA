@@ -1,0 +1,128 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/8b7dddd2-9774-4dd8-a859-a10450f19229",
+  "model": {
+    "uuid": "8b7dddd2-9774-4dd8-a859-a10450f19229",
+    "references": [],
+    "name": "M2PlantUmlAttribute",
+    "displayName": "M2 Plant Uml Attribute",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "8b7dddd2-9774-4dd8-a859-a10450f19229",
+      "references": [],
+      "name": "M2PlantUmlAttribute",
+      "displayName": "M2 Plant Uml Attribute",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M2",
+      "language": "",
+      "namespace": "Web4MDA.MOF.M2",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "36db94dd-50f7-48ee-be5b-930974d6edde",
+          "references": [],
+          "name": "Model",
+          "displayName": "Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Model",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "eae33276-bc2d-48f4-9616-e6918f9d9215",
+          "references": [],
+          "name": "M3Attribute",
+          "displayName": "M3 Attribute",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M3Attribute",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "2f15f975-c127-4553-bd7f-8df178a1b77c",
+          "references": [],
+          "name": "M2AbstractAttribute",
+          "displayName": "M2 Abstract Attribute",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M2AbstractAttribute",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "70041b39-561e-4cee-aaad-88d5f8b7141a",
+          "references": [],
+          "name": "toSource",
+          "displayName": "to Source",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "const a = this.attribute;",
+            "const type = a.type === '' ? '' : `: ${a.type}`;",
+            "return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.isStatic ? '{static} ' : ''}${a.name}${type} = ${a.initializer}`;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "773fc4f6-d3e0-4e6a-8c0c-f8c818bd521c",
+          "references": [],
+          "name": "extends M2AbstractAttribute",
+          "displayName": "extends M2 Abstract Attribute",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "M2AbstractAttribute",
+          "multiplicity": "1",
+          "redefines": ""
+        },
+        {
+          "uuid": "628669fe-0093-40f5-965d-bfcdc956e0b1",
+          "references": [],
+          "name": "instanceOf M3Attribute",
+          "displayName": "instance Of M3 Attribute",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlAttribute called new M3Attribute()) — spec/mof-self.md rule 2",
+          "kind": "instanceOf",
+          "source": "",
+          "target": "M3Attribute",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

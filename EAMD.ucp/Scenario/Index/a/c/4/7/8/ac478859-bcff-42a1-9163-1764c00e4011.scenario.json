@@ -1,0 +1,66 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/ac478859-bcff-42a1-9163-1764c00e4011",
+  "model": {
+    "uuid": "ac478859-bcff-42a1-9163-1764c00e4011",
+    "references": [],
+    "name": "RadicalOopGateModel",
+    "displayName": "Radical Oop Gate Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "ac478859-bcff-42a1-9163-1764c00e4011",
+      "references": [],
+      "name": "RadicalOopGateModel",
+      "displayName": "Radical Oop Gate Model",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": false,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "f442e3d6-9bdb-49d4-b545-b72eeab745c9",
+          "references": [],
+          "name": "ItemModel",
+          "displayName": "Item Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "ItemModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "7df50be3-eeb8-4619-891d-1f8488f340ef",
+          "references": [],
+          "name": "extends ItemModel",
+          "displayName": "extends Item Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "ItemModel",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

@@ -1,0 +1,66 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/1894c3b4-47c4-4642-9a4d-c9803cc90e4d",
+  "model": {
+    "uuid": "1894c3b4-47c4-4642-9a4d-c9803cc90e4d",
+    "references": [],
+    "name": "View",
+    "displayName": "View",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "1894c3b4-47c4-4642-9a4d-c9803cc90e4d",
+      "references": [],
+      "name": "View",
+      "displayName": "View",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": true,
+      "isInterface": true,
+      "isEntry": false,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "a7ea963a-b8af-40f5-8c58-7afa6d4c33d1",
+          "references": [],
+          "name": "Interface",
+          "displayName": "Interface",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Interface",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "4a0649c2-9d4f-47af-97be-c7cecc0d5a72",
+          "references": [],
+          "name": "extends Interface",
+          "displayName": "extends Interface",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "Interface",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

@@ -5,6 +5,8 @@ import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
@@ -488,4 +490,104 @@ describe('M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; 
     expect(loaded.status).toBe(0);
     expect(Number(loaded.stdout)).toBe(names.length);
   }, 15000); // budget: two tsx child processes, 1.4 s measured alone; ~2.5x a full-load estimate
+});
+
+/**
+ * R7a (spec/scenario.md §1, Tron 2026-10-08; ruling A): the generate path FILLS the live store — one scenario per catalogued
+ * CLASS (its ClassModel as data in a ScenarioUnit, uuid = the ClassModel's stable catalog uuid). Every expectation is DERIVED
+ * from the catalog; the gates read the COMMITTED store of this checkout; the seeds run on a scratch copy.
+ */
+describe('R7a — the live store holds EVERY catalogued class, once, idempotently (EAMD.ucp/Scenario/Index)', () => {
+  /** The stored scenario files below an Index root, as uuids, and their bytes. */
+  class StoreAudit {
+    root = '';
+    constructor() {}
+    init(root: string): this {
+      this.root = root;
+      return this;
+    }
+    files(dir: string = this.root): string[] {
+      if (!existsSync(dir)) return [];
+      return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${dir}/${e.name}`) : e.name.endsWith('.scenario.json') ? [`${dir}/${e.name}`] : []));
+    }
+    uuids(): string[] {
+      return this.files().map((f) => (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort();
+    }
+    bytes(): Map<string, string> {
+      return new Map(this.files().map((f) => [f, readFileSync(f, 'utf8')]));
+    }
+    /** The catalogued classes WITHOUT a scenario — named, so a RED says which unit. */
+    missing(catalog: M1Catalog): string[] {
+      const stored = new Set(this.uuids());
+      return catalog.classes().filter((c) => !stored.has(c.uuid)).map((c) => c.name);
+    }
+  }
+
+  const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
+
+  it('count == catalog: the committed Index holds exactly one scenario per catalogued class — none missing, none extra (derived)', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    expect(catalog.classes().length).toBeGreaterThan(50); // non-vacuous
+    expect(live().missing(catalog), 'a catalogued class with no scenario').toEqual([]);
+    expect(live().uuids()).toEqual(catalog.classes().map((c) => c.uuid).sort());
+  });
+
+  it('every get(uuid) answers the TYPED ClassModel of exactly that class — same uuid, name and JSON as the catalog', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    for (const c of catalog.classes()) {
+      const stored = await catalog.storedClass(c.uuid);
+      expect(stored, c.name).toBeInstanceOf(ClassModel);
+      expect([stored.uuid, stored.name], c.name).toEqual([c.uuid, c.name]);
+      expect(JSON.stringify(stored), c.name).toBe(JSON.stringify(c));
+    }
+  });
+
+  it('a 2nd store() is IDEMPOTENT: 0 new files, 0 changed bytes (put addresses by the stable uuid)', async () => {
+    await M1Catalog.load();
+    const before = live().bytes();
+    await new M1Catalog().init().store();
+    const after = live().bytes();
+    expect([...after.keys()].filter((f) => !before.has(f)), 'new files').toEqual([]);
+    expect([...after].filter(([f, b]) => before.get(f) !== b).map(([f]) => f), 'changed bytes').toEqual([]);
+  });
+
+  it('seed DROP ONE PUT -> RED by unit: a store missing one class names exactly that class', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-drop')}/`;
+    const [victim, ...rest] = catalog.classes();
+    if (victim === undefined) throw new Error('fixture: empty catalog');
+    class DropOne extends M1Catalog {
+      override classes(): ClassModel[] {
+        return rest; // the seed: one class is never put
+      }
+    }
+    await new DropOne().init().store(home);
+    expect(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).missing(catalog)).toEqual([victim.name]);
+  });
+
+  it('seed RE-MINTED uuid -> RED: a scenario minted afresh per run is a NEW file on the 2nd run (the duplicate-mint hazard)', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-remint')}/`;
+    class Reminting extends M1Catalog {
+      override scenarioOf(c: ClassModel): ScenarioUnit {
+        const id = crypto.randomUUID(); // the seed: the scenario's identity (its CARRIED model's uuid) minted afresh per run
+        return new ScenarioUnit().init({
+          uuid: id,
+          name: c.name,
+          model: { ...JSON.parse(JSON.stringify(c)), uuid: id },
+          ior: undefined,
+          ownerIor: undefined,
+        });
+      }
+    }
+    const audit = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+    await new Reminting().init().store(home);
+    const first = audit.files().length;
+    await new Reminting().init().store(home);
+    expect(audit.files().length, 'a re-mint doubles the store').toBe(first * 2);
+    expect(audit.missing(new M1Catalog().init()).length, 'and no class is findable by its own uuid').toBe(first);
+  });
 });

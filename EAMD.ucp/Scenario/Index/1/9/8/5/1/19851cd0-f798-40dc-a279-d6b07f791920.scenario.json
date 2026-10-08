@@ -1,0 +1,66 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/19851cd0-f798-40dc-a279-d6b07f791920",
+  "model": {
+    "uuid": "19851cd0-f798-40dc-a279-d6b07f791920",
+    "references": [],
+    "name": "ThinglishParserModel",
+    "displayName": "Thinglish Parser Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "19851cd0-f798-40dc-a279-d6b07f791920",
+      "references": [],
+      "name": "ThinglishParserModel",
+      "displayName": "Thinglish Parser Model",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "The model generates the `ThinglishParserModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": false,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "d96c32fd-fc5c-4446-882e-d42a7cb5781b",
+          "references": [],
+          "name": "ItemModel",
+          "displayName": "Item Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "ItemModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "1d018507-7604-40c7-ad3a-ab6f03a07b60",
+          "references": [],
+          "name": "extends ItemModel",
+          "displayName": "extends Item Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "ItemModel",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

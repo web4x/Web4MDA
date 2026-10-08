@@ -1,0 +1,300 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/b0961866-e6d4-430e-ab02-cc577916ebc4",
+  "model": {
+    "uuid": "b0961866-e6d4-430e-ab02-cc577916ebc4",
+    "references": [],
+    "name": "BrowserFolder",
+    "displayName": "Browser Folder",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "b0961866-e6d4-430e-ab02-cc577916ebc4",
+      "references": [],
+      "name": "BrowserFolder",
+      "displayName": "Browser Folder",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {
+        "UcpComponent": [
+          "FileModel"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "59b0a5c4-4400-437c-996b-eede521ab073",
+          "references": [],
+          "name": "BrowserFile",
+          "displayName": "Browser File",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "BrowserFile",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "be283035-36b8-4480-a5be-993d93dafda0",
+          "references": [],
+          "name": "DefaultFile",
+          "displayName": "Default File",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "DefaultFile",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "aacf36d1-a079-4094-b9f1-6b76f41c788e",
+          "references": [],
+          "name": "DefaultFolder",
+          "displayName": "Default Folder",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "DefaultFolder",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "9fa0cceb-9620-4f92-aa49-8c48bfb3e3c7",
+          "references": [],
+          "name": "FileModel",
+          "displayName": "File Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "FileModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "e475220b-8d24-4e41-ad96-0603611fef45",
+          "references": [],
+          "name": "FileServer",
+          "displayName": "File Server",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "FileServer",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "3ccb5243-8076-4b8a-bea7-5c55e7a65cba",
+          "references": [],
+          "name": "Interface",
+          "displayName": "Interface",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Interface",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "09df2cb0-4c83-4026-8433-e7f6350cf1f7",
+          "references": [],
+          "name": "Process",
+          "displayName": "Process",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Process",
+          "isInterface": true,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "74e31335-768e-42c7-b726-2ba8b73cd6b3",
+          "references": [],
+          "name": "exists",
+          "displayName": "exists",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<boolean>",
+          "body": [
+            "return (await FileServer.ask(this, 'folder.exists')) === true;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "36f2d8b8-f373-4c0e-8a00-ea8c03f88d0c",
+          "references": [],
+          "name": "remove",
+          "displayName": "remove",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<this>",
+          "body": [
+            "await FileServer.ask(this, 'folder.remove');",
+            "return this;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "3243f152-58dc-49dc-89bb-468a8fad5876",
+          "references": [],
+          "name": "create",
+          "displayName": "create",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<this>",
+          "body": [
+            "await FileServer.ask(this, 'folder.create');",
+            "return this;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "d1862dc0-02ba-48bd-bcb7-c4f7df85e5d5",
+          "references": [],
+          "name": "list",
+          "displayName": "list",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<Array<DefaultFile | DefaultFolder>>",
+          "body": [
+            "const entries = await FileServer.entries(this);",
+            "return entries.map((e) => (e.kind === 'folder' ? this.folder(e.name) : this.file(e.name)));"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "92c53d55-88d8-410b-8b1e-9722449fad0f",
+          "references": [],
+          "name": "fileKind",
+          "displayName": "file Kind",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "new () => DefaultFile",
+          "body": [
+            "return BrowserFile;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "97faa8a0-8af7-4845-a9bb-54093ded3c6d",
+          "references": [],
+          "name": "folderKind",
+          "displayName": "folder Kind",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "new () => DefaultFolder",
+          "body": [
+            "return BrowserFolder;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "1afbdf3d-dbd5-434a-be27-bfb096ccd28b",
+          "references": [],
+          "name": "extends DefaultFolder",
+          "displayName": "extends Default Folder",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "DefaultFolder",
+          "multiplicity": "1",
+          "redefines": ""
+        },
+        {
+          "uuid": "df8bb867-56ed-4f90-b4c2-7600094cb66c",
+          "references": [],
+          "name": "implements Process",
+          "displayName": "implements Process",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "realization",
+          "source": "",
+          "target": "Process",
+          "multiplicity": "1",
+          "redefines": ""
+        },
+        {
+          "uuid": "14bf8c4d-5e0f-4fb9-aade-3e9fbb96363c",
+          "references": [],
+          "name": "",
+          "displayName": "",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "containedBy",
+          "source": "BrowserFolder",
+          "target": "DefaultFolder",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

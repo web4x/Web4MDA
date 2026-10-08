@@ -1,0 +1,324 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2",
+  "model": {
+    "uuid": "6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2",
+    "references": [],
+    "name": "DefaultFile",
+    "displayName": "Default File",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2",
+      "references": [],
+      "name": "DefaultFile",
+      "displayName": "Default File",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {
+        "UcpComponent": [
+          "FileModel"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "c70620b9-16cc-4020-a680-ba4d762c2502",
+          "references": [],
+          "name": "File",
+          "displayName": "File",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "File",
+          "isInterface": true,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "2f05aa45-dd66-4006-84c4-0e22c9a4ec3a",
+          "references": [],
+          "name": "FileModel",
+          "displayName": "File Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "FileModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "3eb36dc8-e8ec-4bc2-9650-9459cf92d374",
+          "references": [],
+          "name": "Interface",
+          "displayName": "Interface",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Interface",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "f7932d85-a217-4cc4-8619-cf90ea56a0c3",
+          "references": [],
+          "name": "UcpComponent",
+          "displayName": "Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "UcpComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "b603d15d-9216-4df4-b80b-29b07bbbe2e6",
+          "references": [],
+          "name": "read",
+          "displayName": "read",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<string>",
+          "body": [
+            "return this.refuse('read');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "b79e02e5-107e-469e-a288-e683d0b8d76f",
+          "references": [],
+          "name": "write",
+          "displayName": "write",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "9d2a7cca-1d03-449f-b0bb-0161e36e6e5e",
+              "references": [],
+              "name": "_text",
+              "displayName": "_text",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Promise<this>",
+          "body": [
+            "return this.refuse('write');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "5a09b116-d7c6-435e-9db2-553324f22a56",
+          "references": [],
+          "name": "exists",
+          "displayName": "exists",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<boolean>",
+          "body": [
+            "return this.refuse('exists');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "c9d07819-82ed-4515-8e4f-39867e9ee64e",
+          "references": [],
+          "name": "remove",
+          "displayName": "remove",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<this>",
+          "body": [
+            "return this.refuse('remove');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "4cb80ae1-c2af-4e63-9618-7286c7baf25e",
+          "references": [],
+          "name": "link",
+          "displayName": "link",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "1241b694-1c1d-45f4-88e7-bc65530b6d6c",
+              "references": [],
+              "name": "_target",
+              "displayName": "_target",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Promise<this>",
+          "body": [
+            "return this.refuse('link');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "188e5113-c972-43f1-a868-4be452b8a3e5",
+          "references": [],
+          "name": "copyTo",
+          "displayName": "copy To",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "60c25d0d-e83e-4e6d-85f7-f6bfa57d4af4",
+              "references": [],
+              "name": "_target",
+              "displayName": "_target",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Promise<this>",
+          "body": [
+            "return this.refuse('copyTo');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "8adaf1e1-7c2c-4d26-96cb-afb817583eae",
+          "references": [],
+          "name": "refuse",
+          "displayName": "refuse",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "a438d4f3-5d83-4fc7-8942-6c77bf9e28d2",
+              "references": [],
+              "name": "operation",
+              "displayName": "operation",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "never",
+          "body": [
+            "throw new Error(`${this.constructor.name}.${operation}(): the file-unit contract has no I/O here — use NodeJSFile (Node) or BrowserFile (browser) for '${this.path}'`);"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "7e28cd4c-dc4e-4d80-9012-2ecb388edb37",
+          "references": [],
+          "name": "extends UcpComponent",
+          "displayName": "extends Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "UcpComponent",
+          "multiplicity": "1",
+          "redefines": ""
+        },
+        {
+          "uuid": "b46607c9-226a-4793-b4f1-77c8c943e2e4",
+          "references": [],
+          "name": "implements File",
+          "displayName": "implements File",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "realization",
+          "source": "",
+          "target": "File",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

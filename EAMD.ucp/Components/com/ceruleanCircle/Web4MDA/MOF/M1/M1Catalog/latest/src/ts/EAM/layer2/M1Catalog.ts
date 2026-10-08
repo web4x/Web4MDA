@@ -5,6 +5,10 @@ import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/t
 import { DefaultFolder } from '../../../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { InternetProfile } from '../../../../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { ScenarioIndex } from '../../../../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
+import { ScenarioIndexModel } from '../../../../../../../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
+import { ScenarioUnit } from '../../../../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { M2ES2020Class } from '../../../../../../../M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
 import { M1Layout } from '../../../../../../M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { M2ThinglishClass } from '../../../../../../../M2/M2ThinglishClass/latest/src/ts/EAM/layer2/M2ThinglishClass.js';
@@ -139,7 +143,75 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       }
       written.push(...(await this.place(language, target)));
     }
+    if (home === '') written.push(...(await this.store())); // R7a: the generate path FILLS the live store (spec/scenario.md §1, Tron 2026-10-08)
     return written;
+  }
+
+  /**
+   * The repository's LIVE store: `EAMD.ucp/Scenario/Index` (spec/scenario.md §1). Its authority is the one spec/scenario.md §2
+   * names (`prod.wo-da.de:1234`) — held HERE only, so the IOR every stored scenario carries has exactly one source.
+   */
+  liveIndex(home = ''): ScenarioIndex {
+    return new ScenarioIndex().init(
+      new ScenarioIndexModel().init({
+        name: `${home}EAMD.ucp/Scenario/Index`,
+        profile: new InternetProfile().init({
+          name: '',
+          tag: 0,
+          host: 'prod.wo-da.de',
+          port: 1234,
+          objectKey: undefined,
+        }),
+      }),
+    );
+  }
+
+  /**
+   * The scenario of a catalogued class (Tron, R7a ruling A): a ScenarioUnit carrying its ClassModel AS DATA. Its identity IS the
+   * carried model's uuid (ScenarioUnit.uuid) = the ClassModel's stable catalog uuid; the wrapper's own item uuid is set to the
+   * same value so the stored bytes are stable too (a minted wrapper uuid would rewrite every file on every run).
+   */
+  scenarioOf(c: ClassModel): ScenarioUnit {
+    return new ScenarioUnit().init({
+      uuid: c.uuid,
+      name: c.name,
+      model: JSON.parse(JSON.stringify(c)),
+      ior: undefined,
+      ownerIor: undefined,
+    });
+  }
+
+  /**
+   * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
+   * class's stable uuid: a second run rewrites the same bytes). Answers the written Index paths.
+   */
+  async store(home = ''): Promise<string[]> {
+    this.attach(); // a unit's own IOR names its class through the attached ClassModel (ior.md rule 8)
+    const index = this.liveIndex(home);
+    const own = Mof.store === undefined;
+    if (own) Mof.open(index);
+    try {
+      for (const c of this.classes()) await index.put(this.scenarioOf(c));
+    } finally {
+      if (own) Mof.close();
+    }
+    return this.classes().map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
+  }
+
+  /** The TYPED ClassModel stored under `uuid`: get(uuid) -> its ScenarioUnit -> the carried model as a ClassModel. */
+  async storedClass(uuid: string, home = ''): Promise<ClassModel> {
+    this.attach();
+    const index = this.liveIndex(home);
+    const own = Mof.store === undefined;
+    if (own) Mof.open(index);
+    try {
+      const unit = await index.get(uuid);
+      if (!(unit instanceof ScenarioUnit)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${unit.constructor.name}, not a class scenario`);
+      const { links: _links, copies: _copies, ...carried } = unit.toJSON().model as Record<string, unknown>;
+      return new ClassModel().init(JSON.parse(JSON.stringify(carried))); // plain JSON in: the model's own init types it
+    } finally {
+      if (own) Mof.close();
+    }
   }
 
   /**

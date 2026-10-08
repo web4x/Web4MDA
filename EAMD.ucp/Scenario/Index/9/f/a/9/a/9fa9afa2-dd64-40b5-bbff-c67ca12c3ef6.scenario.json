@@ -1,0 +1,96 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6",
+  "model": {
+    "uuid": "9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6",
+    "references": [],
+    "name": "Tree",
+    "displayName": "Tree",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6",
+      "references": [],
+      "name": "Tree",
+      "displayName": "Tree",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": true,
+      "isInterface": true,
+      "isEntry": false,
+      "typeParameters": [
+        "C extends Tree<any> = Tree<any>"
+      ],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "d0d67a12-40c4-49b8-90e2-fcc76cc6107e",
+          "references": [],
+          "name": "Interface",
+          "displayName": "Interface",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Interface",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "84541e87-fc75-40b9-a37c-5779a2dd2812",
+          "references": [],
+          "name": "extends Interface",
+          "displayName": "extends Interface",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "Interface",
+          "multiplicity": "1",
+          "redefines": ""
+        },
+        {
+          "uuid": "b8be8d46-1762-47c8-bc12-6c6ad553e8d2",
+          "references": [],
+          "name": "parent",
+          "displayName": "parent",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "containedBy",
+          "source": "Tree",
+          "target": "Tree",
+          "multiplicity": "0..1",
+          "redefines": ""
+        },
+        {
+          "uuid": "e04f60e5-3e14-46bf-92e1-8fe95427d948",
+          "references": [],
+          "name": "children",
+          "displayName": "children",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "contains",
+          "source": "Tree",
+          "target": "C",
+          "multiplicity": "0..n",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

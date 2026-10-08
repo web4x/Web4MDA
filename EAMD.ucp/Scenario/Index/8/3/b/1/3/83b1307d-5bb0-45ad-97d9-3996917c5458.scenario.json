@@ -1,0 +1,268 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/83b1307d-5bb0-45ad-97d9-3996917c5458",
+  "model": {
+    "uuid": "83b1307d-5bb0-45ad-97d9-3996917c5458",
+    "references": [],
+    "name": "Namespace",
+    "displayName": "Namespace",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "83b1307d-5bb0-45ad-97d9-3996917c5458",
+      "references": [],
+      "name": "Namespace",
+      "displayName": "Namespace",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "22bfca3f-9a59-4dad-b5db-f13136208d7a",
+          "references": [],
+          "name": "DefaultFolder",
+          "displayName": "Default Folder",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "DefaultFolder",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "b8f68117-f852-4eb9-bee4-6c6239593415",
+          "references": [],
+          "name": "UcpComponent",
+          "displayName": "Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "UcpComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "bfc2b535-41d6-413c-a342-38861ace4d5b",
+          "references": [],
+          "name": "namespace",
+          "displayName": "namespace",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return this.breadcrumb.filter((f) => f.constructor !== DefaultFolder).map((f) => f.name).join('.');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "2efcfc80-2638-40a0-a954-72b95f860cf4",
+          "references": [],
+          "name": "declare",
+          "displayName": "declare",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "9ed0545e-ec4e-42a1-811b-18489f8d4441",
+              "references": [],
+              "name": "dotted",
+              "displayName": "dotted",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "64c3e35a-411a-46e8-941e-cac0e4050264",
+              "references": [],
+              "name": "under",
+              "displayName": "under",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "UcpComponent",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Namespace",
+          "body": [
+            "if (under === undefined) throw new Error('Namespace.declare: no `under` given — the parent folder is REQUIRED, there is no global root (spec/eamd-ucp.md rule 2)');",
+            "const segments = dotted.split('.');",
+            "const leaf = segments.pop() ?? '';",
+            "const parent = segments.reduce((folder, segment) => Namespace.child(folder, segment, Namespace), under);",
+            "return Namespace.child(parent, leaf, this);"
+          ],
+          "visibility": "public",
+          "isStatic": true,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "8ba8c9be-30ca-45be-86f8-8bfd386a8f58",
+          "references": [],
+          "name": "child",
+          "displayName": "child",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "3f401376-5dee-4ba7-b8b5-c4f656fed03b",
+              "references": [],
+              "name": "under",
+              "displayName": "under",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "UcpComponent",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "ea1dfbac-7378-4c50-b309-f2582e13182e",
+              "references": [],
+              "name": "name",
+              "displayName": "name",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "534235cf-7e2f-4b91-869b-93437d22af98",
+              "references": [],
+              "name": "kind",
+              "displayName": "kind",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "typeof Namespace",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Namespace",
+          "body": [
+            "const existing = under.children.find((c) => c instanceof UcpComponent && c.name === name);",
+            "if (existing instanceof kind) return existing;",
+            "if (existing !== undefined) throw new Error(`Namespace.declare: '${name}' under '${under.path}' is a ${existing.constructor.name}, not a ${kind.name} — names are unique per parent regardless of kind (spec/eamd-ucp.md rule 2)`);",
+            "const created = new kind().init({",
+            "  name: name,",
+            "});",
+            "under.add(created);",
+            "return created;"
+          ],
+          "visibility": "protected",
+          "isStatic": true,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "4b6e4d71-280a-4503-8f32-d0265d9c9382",
+          "references": [],
+          "name": "start",
+          "displayName": "start",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "ca5f0b97-5d0e-47a2-a0aa-261f5983b98b",
+              "references": [],
+              "name": "argv",
+              "displayName": "argv",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "readonly string[]",
+              "defaultValue": "globalThis.process?.argv ?? []",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "e0287d2f-72cd-4d88-b7d5-81a25ef122cd",
+              "references": [],
+              "name": "entry",
+              "displayName": "entry",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "import.meta.url",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "boolean",
+          "body": [
+            "return super.start(argv, entry);"
+          ],
+          "visibility": "public",
+          "isStatic": true,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "1eb3c863-8c0d-4379-b463-84f52d8024f0",
+          "references": [],
+          "name": "extends DefaultFolder",
+          "displayName": "extends Default Folder",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "DefaultFolder",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

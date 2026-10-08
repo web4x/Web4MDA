@@ -1,0 +1,125 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/7cf76ee1-77af-4ab8-9255-bec0be0b0640",
+  "model": {
+    "uuid": "7cf76ee1-77af-4ab8-9255-bec0be0b0640",
+    "references": [],
+    "name": "NpmDependency",
+    "displayName": "Npm Dependency",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "7cf76ee1-77af-4ab8-9255-bec0be0b0640",
+      "references": [],
+      "name": "NpmDependency",
+      "displayName": "Npm Dependency",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {
+        "UcpComponent": [
+          "NpmDependencyModel"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "b458e97d-256e-4fdb-81b7-79ac9dd637df",
+          "references": [],
+          "name": "NpmDependencyModel",
+          "displayName": "Npm Dependency Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "NpmDependencyModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "82508bce-08c9-4466-b19c-83b2831d6fa4",
+          "references": [],
+          "name": "UcpComponent",
+          "displayName": "Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "UcpComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "fdbaea61-16c8-49fd-bf68-db3152e6227a",
+          "references": [],
+          "name": "range",
+          "displayName": "range",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return this.model.range ?? '';"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "a7bf35da-b5cb-412a-8565-a8d41aa6ddf8",
+          "references": [],
+          "name": "isDev",
+          "displayName": "is Dev",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "boolean",
+          "body": [
+            "return this.model.isDev === true;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "3fe2b69d-0056-4270-a680-e41b2ceb5c4e",
+          "references": [],
+          "name": "extends UcpComponent",
+          "displayName": "extends Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "UcpComponent",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

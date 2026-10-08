@@ -1,0 +1,92 @@
+{
+  "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/2041fddd-14a3-42c9-a38a-f296cdf22d52",
+  "model": {
+    "uuid": "2041fddd-14a3-42c9-a38a-f296cdf22d52",
+    "references": [],
+    "name": "ScenarioIndexModel",
+    "displayName": "Scenario Index Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "2041fddd-14a3-42c9-a38a-f296cdf22d52",
+      "references": [],
+      "name": "ScenarioIndexModel",
+      "displayName": "Scenario Index Model",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "The model generates the `ScenarioIndexModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": false,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "a0447ef0-85bd-4969-bc77-9bb06cc6ad90",
+          "references": [],
+          "name": "InternetProfile",
+          "displayName": "Internet Profile",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "InternetProfile",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "bbaf6d6d-af54-44f6-b439-673f3b55c7af",
+          "references": [],
+          "name": "FileModel",
+          "displayName": "File Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "FileModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "0b6322af-23b1-4a7b-932f-2b97710ca4e6",
+          "references": [],
+          "name": "extends FileModel",
+          "displayName": "extends File Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "FileModel",
+          "multiplicity": "1",
+          "redefines": ""
+        },
+        {
+          "uuid": "46b620dc-bdd5-44b1-b2b5-c541cb62bfd0",
+          "references": [],
+          "name": "profile",
+          "displayName": "profile",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "contains",
+          "source": "ScenarioIndexModel",
+          "target": "InternetProfile",
+          "multiplicity": "1",
+          "redefines": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

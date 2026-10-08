@@ -5,6 +5,10 @@ import { NodeJSFolder } from "../../../../../../../../DefaultFolder/latest/src/t
 import { DefaultFolder } from "../../../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js";
 import { AttributeModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js";
 import { ClassModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js";
+import { InternetProfile } from "../../../../../../../../Ior/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js";
+import { ScenarioIndex } from "../../../../../../../../ScenarioIndex/latest/src/thinglish.js/EAM/layer2/ScenarioIndex.class.js";
+import { ScenarioIndexModel } from "../../../../../../../../ScenarioIndex/latest/src/thinglish.js/EAM/layer3/ScenarioIndexModel.class.js";
+import { ScenarioUnit } from "../../../../../../../../ScenarioUnit/latest/src/thinglish.js/EAM/layer2/ScenarioUnit.class.js";
 import { M2ES2020Class } from "../../../../../../../M2/M2ES2020Class/latest/src/thinglish.js/EAM/layer2/M2ES2020Class.class.js";
 import { M1Layout } from "../../../../../../M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js";
 import { M2ThinglishClass } from "../../../../../../../M2/M2ThinglishClass/latest/src/thinglish.js/EAM/layer2/M2ThinglishClass.class.js";
@@ -120,7 +124,71 @@ class M1Catalog extends UcpComponent {
       }
       written.push(...await this.place(language, target));
     }
+    if (home === "") written.push(...await this.store());
     return written;
+  }
+  /**
+   * The repository's LIVE store: `EAMD.ucp/Scenario/Index` (spec/scenario.md §1). Its authority is the one spec/scenario.md §2
+   * names (`prod.wo-da.de:1234`) — held HERE only, so the IOR every stored scenario carries has exactly one source.
+   */
+  liveIndex(home = "") {
+    return new ScenarioIndex().init(
+      new ScenarioIndexModel().init({
+        name: `${home}EAMD.ucp/Scenario/Index`,
+        profile: new InternetProfile().init({
+          name: "",
+          tag: 0,
+          host: "prod.wo-da.de",
+          port: 1234,
+          objectKey: void 0
+        })
+      })
+    );
+  }
+  /**
+   * The scenario of a catalogued class (Tron, R7a ruling A): a ScenarioUnit carrying its ClassModel AS DATA. Its identity IS the
+   * carried model's uuid (ScenarioUnit.uuid) = the ClassModel's stable catalog uuid; the wrapper's own item uuid is set to the
+   * same value so the stored bytes are stable too (a minted wrapper uuid would rewrite every file on every run).
+   */
+  scenarioOf(c) {
+    return new ScenarioUnit().init({
+      uuid: c.uuid,
+      name: c.name,
+      model: JSON.parse(JSON.stringify(c)),
+      ior: void 0,
+      ownerIor: void 0
+    });
+  }
+  /**
+   * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
+   * class's stable uuid: a second run rewrites the same bytes). Answers the written Index paths.
+   */
+  async store(home = "") {
+    this.attach();
+    const index = this.liveIndex(home);
+    const own = Mof.store === void 0;
+    if (own) Mof.open(index);
+    try {
+      for (const c of this.classes()) await index.put(this.scenarioOf(c));
+    } finally {
+      if (own) Mof.close();
+    }
+    return this.classes().map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
+  }
+  /** The TYPED ClassModel stored under `uuid`: get(uuid) -> its ScenarioUnit -> the carried model as a ClassModel. */
+  async storedClass(uuid, home = "") {
+    this.attach();
+    const index = this.liveIndex(home);
+    const own = Mof.store === void 0;
+    if (own) Mof.open(index);
+    try {
+      const unit = await index.get(uuid);
+      if (!(unit instanceof ScenarioUnit)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${unit.constructor.name}, not a class scenario`);
+      const { links: _links, copies: _copies, ...carried } = unit.toJSON().model;
+      return new ClassModel().init(JSON.parse(JSON.stringify(carried)));
+    } finally {
+      if (own) Mof.close();
+    }
   }
   /**
    * Generate REALISES placement (plan d729ecd I3; Tron: "a new generate moves the component"). Every HELD source —
