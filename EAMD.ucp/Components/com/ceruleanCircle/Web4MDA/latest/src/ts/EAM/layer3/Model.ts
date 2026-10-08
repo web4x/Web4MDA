@@ -50,12 +50,20 @@ export abstract class Model extends Unit {
     return 'Web4MDA';
   }
 
+  /**
+   * The ONE owner of the companion key (spec/model-json.md A1-owner, AC12d): the name under which an end's tagged IOR
+   * components travel BESIDE its IOR string (ior.md rule 6). Every writer and reader asks this; none spells the suffix.
+   */
+  static companionKeyOf(end: string): string {
+    return `${end}Components`;
+  }
+
   /** The model's attributes as plain JSON — exactly its data keys, no methods. (Body is plain ES2020: it is generated into JavaScript verbatim.) */
   toJSON(): Json<this> {
     return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => { // BY REFERENCE (spec/model-json.md Storage form): a referenced unit / Ior / IOR part answers for itself
       const stored = Array.isArray(value) ? value.map((v) => v?.toReference?.() ?? v) : (value?.toReference?.() ?? value);
       const components = Array.isArray(value) ? value.map((v) => v?.componentsJSON ?? []) : (value?.componentsJSON ?? []);
-      return components.flat().length > 0 ? [[key, stored], [`${key}Components`, components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped
+      return components.flat().length > 0 ? [[key, stored], [Model.companionKeyOf(key), components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped
     })) as Json<this>;
   }
 
@@ -83,8 +91,8 @@ export abstract class Model extends Unit {
         if (unset) continue;
         if (typeof target === 'string') throw new Error(target);
         const read = Reflect.get(target, 'fromReference'); // BY REFERENCE (R3 s2): the referenced class reads its own stored form
-        const components = Reflect.get(plain, `${key}Components`); // ior.md rule 6: tagged components stored NEXT TO an IOR string
-        Reflect.deleteProperty(plain, `${key}Components`);
+        const components = Reflect.get(plain, Model.companionKeyOf(key)); // ior.md rule 6: tagged components stored NEXT TO an IOR string
+        Reflect.deleteProperty(plain, Model.companionKeyOf(key));
         const rebuilt = (Array.isArray(value) ? value : [value]).map((stored, i) => {
           if (stored instanceof target) return stored;
           const back = typeof read === 'function' ? read.call(target, stored, Array.isArray(value) && Array.isArray(components) ? components[i] : components) : undefined;

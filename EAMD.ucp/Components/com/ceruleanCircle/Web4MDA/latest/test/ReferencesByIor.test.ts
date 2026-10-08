@@ -318,4 +318,70 @@ describe('R5 — OoshUnit transports IOR strings: a model with reference ends ro
     expect(dropped.length).toBe(all.length);
     expect(dropped.every((d) => d.endsWith('not byte-identical'))).toBe(true);
   });
+
+  /**
+   * AC12d (spec/model-json.md A1-owner, oopPO ruling f73cb653) — `Model` ALONE owns the companion key name. Seeded to
+   * answer a DIFFERENT suffix, every case still round-trips byte-identical through JSON (Model.toJSON → Model.init) AND
+   * through .env (OoshUnit render → parse): all sites moved together. A site that disagrees with the owner (a hard-coded
+   * suffix) REDs BY THAT SITE'S NAME. The writer and the reader sides are seeded INDEPENDENTLY, so a disagreeing READER is
+   * reproduced in-process by the real code; a hard-coded WRITER (Model.toJSON ignoring its owner) exists only as a code
+   * edit — each per-site hard-coding edit was measured RED by its site name on an isolated clone (commit message).
+   */
+  const SEEDED = 'Ac12dSeeded';
+  const withOwner = <T>(seed: boolean, run: () => T): T => {
+    const owner = Model.companionKeyOf;
+    if (seed) Model.companionKeyOf = (end: string): string => `${end}${SEEDED}`;
+    try {
+      return run();
+    } finally {
+      Model.companionKeyOf = owner;
+    }
+  };
+  /** Every case broken, BY SITE: Model.toJSON must write the key the reader's owner answers; Model.init and OoshUnit.parse must read it. */
+  const siteBreaks = (all: Case[], seedWrite: boolean, seedRead: boolean): string[] => {
+    const out: string[] = [];
+    for (const c of all) {
+      const json = JSON.stringify(withOwner(seedWrite, () => c.model.toJSON()));
+      const unit = withOwner(seedWrite, () => new OoshUnit().render(c.model));
+      const written = withOwner(seedWrite, () => Model.companionKeyOf(c.end.name)); // the key the WRITER's owner answers
+      if (c.label.endsWith('[A1 + tagged component]') && !json.includes(`"${written}":`)) out.push(`Model.toJSON: ${c.label}: does not write its owner's key ${written}`);
+      try {
+        const back = withOwner(seedRead, () => new c.M().init(JSON.parse(json)));
+        // byte-identity ALONE is blind here (measured): an unconsumed companion key survives as a stray attribute and is
+        // re-emitted verbatim — so the reader must also have CONSUMED it (no own attribute of that name remains)
+        if (Object.prototype.hasOwnProperty.call(back, written)) out.push(`Model.init: ${c.label}: left ${written} unconsumed (a stray attribute)`);
+        if (JSON.stringify(withOwner(seedWrite, () => back.toJSON())) !== json) out.push(`Model.init: ${c.label}: not byte-identical`);
+      } catch (err) {
+        out.push(`Model.init: ${c.label}: ${(err as Error).message}`);
+      }
+      try {
+        const back = withOwner(seedRead, () => new OoshUnit().parse(unit, new c.M()));
+        if (withOwner(seedWrite, () => new OoshUnit().render(back)) !== unit) out.push(`OoshUnit.parse: ${c.label}: not byte-identical`);
+      } catch (err) {
+        out.push(`OoshUnit.parse: ${c.label}: ${(err as Error).message}`);
+      }
+    }
+    return out;
+  };
+
+  it('AC12d — the owner SEEDED to a different suffix: every case round-trips byte-identical through JSON AND .env, and the SEEDED key is what travels', () => {
+    const all = cases();
+    const a1 = all.find((c) => c.label.endsWith('[A1 + tagged component]'));
+    if (a1 === undefined) throw new Error('AC12d: no A1 case with a tagged component (re-derive this gate)');
+    const json = JSON.stringify(withOwner(true, () => a1.model.toJSON()));
+    const unit = withOwner(true, () => new OoshUnit().render(a1.model));
+    expect(siteBreaks(all, true, true)).toEqual([]); // FIRST: every failure is named by its SITE
+    expect(json, 'Model.toJSON: the seeded key must travel (the seed took effect, not vacuous)').toContain(`"${a1.end.name}${SEEDED}":`);
+    expect(json, 'Model.toJSON: no site still writes the old spelling').not.toContain(`"${a1.end.name}Components":`);
+    expect(unit, 'OoshUnit (.env): the seeded key travels in the unit').toMatch(new RegExp(`^${a1.end.name}${SEEDED}=`, 'm'));
+    expect(Model.companionKeyOf(a1.end.name)).toBe(`${a1.end.name}Components`); // restored
+  });
+
+  it('AC12d is FAILABLE: readers that disagree with the writer\'s owner RED BY SITE NAME (Model.init, OoshUnit.parse), in both directions; agreement -> GREEN', () => {
+    const all = cases();
+    const sites = (breaks: string[]): string[] => [...new Set(breaks.map((b) => b.split(':')[0] ?? ''))].sort();
+    expect(sites(siteBreaks(all, true, false))).toEqual(['Model.init', 'OoshUnit.parse']); // writer moved, readers hard-coded
+    expect(sites(siteBreaks(all, false, true))).toEqual(['Model.init', 'OoshUnit.parse']); // readers moved, writer hard-coded
+    expect(siteBreaks(all, false, false)).toEqual([]); // revert -> GREEN
+  });
 });

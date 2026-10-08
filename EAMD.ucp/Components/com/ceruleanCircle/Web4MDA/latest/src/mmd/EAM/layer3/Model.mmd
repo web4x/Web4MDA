@@ -3,6 +3,7 @@ classDiagram
   class Model {
     <<abstract>>
     +constructor()
+    +companionKeyOf(end)$ string
     +toJSON() Json<this>
     +init(json) this
   }

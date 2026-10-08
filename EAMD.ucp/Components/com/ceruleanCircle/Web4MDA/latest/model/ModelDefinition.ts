@@ -30,6 +30,24 @@ export class ModelDefinition {
       ],
       methods: [
         new MethodModel().init({
+          uuid: '191c4028-db44-4759-a955-81280109ebcd',
+          name: 'companionKeyOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e1eb0f85-90ed-4ad6-a956-013bd378eb57',
+              name: 'end',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'return `${end}Components`;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
           uuid: 'd045d897-ec52-4261-8405-e9710aaaffcb',
           name: 'toJSON',
           returnType: 'Json<this>',
@@ -37,7 +55,7 @@ export class ModelDefinition {
             'return Object.fromEntries(Object.entries(this).flatMap(([key, value]) => { // BY REFERENCE (spec/model-json.md Storage form): a referenced unit / Ior / IOR part answers for itself',
             '  const stored = Array.isArray(value) ? value.map((v) => v?.toReference?.() ?? v) : (value?.toReference?.() ?? value);',
             '  const components = Array.isArray(value) ? value.map((v) => v?.componentsJSON ?? []) : (value?.componentsJSON ?? []);',
-            '  return components.flat().length > 0 ? [[key, stored], [`${key}Components`, components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped',
+            '  return components.flat().length > 0 ? [[key, stored], [Model.companionKeyOf(key), components]] : [[key, stored]]; // ior.md rule 6: tagged components NEXT TO the IOR string, never dropped',
             '})) as Json<this>;',
           ],
           visibility: 'public',
@@ -68,8 +86,8 @@ export class ModelDefinition {
             '    if (unset) continue;',
             "    if (typeof target === 'string') throw new Error(target);",
             "    const read = Reflect.get(target, 'fromReference'); // BY REFERENCE (R3 s2): the referenced class reads its own stored form",
-            '    const components = Reflect.get(plain, `${key}Components`); // ior.md rule 6: tagged components stored NEXT TO an IOR string',
-            '    Reflect.deleteProperty(plain, `${key}Components`);',
+            '    const components = Reflect.get(plain, Model.companionKeyOf(key)); // ior.md rule 6: tagged components stored NEXT TO an IOR string',
+            '    Reflect.deleteProperty(plain, Model.companionKeyOf(key));',
             '    const rebuilt = (Array.isArray(value) ? value : [value]).map((stored, i) => {',
             '      if (stored instanceof target) return stored;',
             "      const back = typeof read === 'function' ? read.call(target, stored, Array.isArray(value) && Array.isArray(components) ? components[i] : components) : undefined;",
