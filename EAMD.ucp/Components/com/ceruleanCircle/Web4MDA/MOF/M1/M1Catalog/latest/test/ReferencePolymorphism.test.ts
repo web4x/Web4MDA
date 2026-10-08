@@ -59,20 +59,20 @@ beforeAll(async () => {
 });
 
 describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENERATION time (75c82049)', () => {
-  // R3 s2 (oopPO ruling Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s2 (the TaggedProfileModel.components refusal is retired: the stored class TAG names the exact subclass, Tron ruling C); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('every reference end is resolved by the catalog: 14 ends in 8 models, each a CONCRETE catalog class or a refusal naming its end', () => {
+  // R3-END (oopTester, oopPO window 2026-10-08): REWRITTEN POSITIVELY — was the by-value-era '…each a CONCRETE catalog class or a refusal naming its end' (retired by s2). Re-asserts ALL 14 ends.
+  it('every reference end is resolved by the catalog: 14 ends in 8 models, each a CATALOG CLASS — concrete, or abstract ONLY where the class TAG names the exact subclass at read time (R3 s2, Tron ruling C); no refusal remains', () => {
     const ends = catalog.referenceEnds();
     const concrete = new Set(catalog.concreteClasses().map((c) => c.name));
+    const known = new Set(catalog.classes().map((c) => c.name));
     const all = [...ends].flatMap(([m, e]) => Object.entries(e).map(([end, to]) => ({ m, end, to })));
     expect(ends.size).toBe(8);
     expect(all).toHaveLength(14);
-    for (const { m, end, to } of all) {
-      if (/^[A-Za-z_]\w*$/.test(to)) expect(concrete.has(to), `${m}.${end} → ${to}`).toBe(true);
-      else expect(to.startsWith(`${m}.${end}: `), `${m}.${end} refusal names its end`).toBe(true);
-    }
+    for (const { m, end, to } of all) expect(known.has(to), `${m}.${end} → ${to}: a catalog class, never a refusal string`).toBe(true);
+    // EXACT list, fail-closed: a new abstract end turns this RED until it is reviewed (an allowance by equality, never by pattern)
+    expect(all.filter((x) => !concrete.has(x.to)).map((x) => `${x.m}.${x.end} → ${x.to}`)).toEqual(['TaggedProfileModel.components → TaggedComponent']);
     expect(ends.get('IorModel')?.['profiles']).toBe('InternetProfile');
     expect(ends.get('LinkModel')?.['folder']).toBe('DefaultFolder');
-    expect(ends.get('TaggedProfileModel')?.['components']).toMatch(/^TaggedProfileModel\.components: TaggedComponent is abstract with several concrete subclasses \(SecureTransport, UnknownTaggedComponent\)/);
+    expect(ends.get('TaggedProfileModel')?.['components']).toBe('TaggedComponent');
   });
 
   it('abstract target with EXACTLY ONE concrete subclass → that subclass: IorModel.profiles comes back as InternetProfile on both paths', async () => {
@@ -86,14 +86,17 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     }
   });
 
-  // R3 s2 (oopPO ruling Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s2 (no refusal: tagged parts come back as their exact class); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('abstract target with SEVERAL concrete subclasses → init REFUSES BY NAME on both paths (never a guess); unset/empty passes', async () => {
+  // R3-END (oopTester, oopPO window 2026-10-08): REWRITTEN POSITIVELY — was the by-value-era '…init REFUSES BY NAME on both paths' (retired by s2: tagged parts come back as their exact class).
+  it('abstract target with SEVERAL concrete subclasses → the stored class TAG brings back the EXACT subclass on both paths, never a sibling (R3 s2, Tron ruling C); unset/empty passes', async () => {
     const TaggedProfile = await model('TaggedProfileModel');
     const SecureTransport = await component('SecureTransport');
+    const Unknown = await component('UnknownTaggedComponent');
     const set = new TaggedProfile();
     fields(set)['components'] = [new SecureTransport().init()];
     for (const [path, roundTrip] of paths(TaggedProfile, set)) {
-      expect(roundTrip, path).toThrow(/^TaggedProfileModel\.components: TaggedComponent is abstract with several concrete subclasses/);
+      const back = fields(roundTrip())['components'];
+      expect(Array.isArray(back) && back[0] instanceof SecureTransport, `${path}: the exact subclass`).toBe(true);
+      expect(Array.isArray(back) && back[0] instanceof Unknown, `${path}: never the sibling subclass`).toBe(false);
     }
     for (const [path, roundTrip] of paths(TaggedProfile, new TaggedProfile())) expect(roundTrip, `${path} (empty)`).not.toThrow();
   });
@@ -113,30 +116,22 @@ describe('I6.5 — AC12 polymorphic reference ends (a64bf146), resolved at GENER
     }
   });
 
-  // R3 s2 (oopPO ruling Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s2 (the Version -> Namespace decay is gone: the tag names Version); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('the same residual, second end (not named in the amendment, disclosed): a stored Version comes back as the declared Namespace', async () => {
+  // R3-END (oopTester, oopPO window 2026-10-08): REWRITTEN POSITIVELY — was the by-value-era '…a stored Version comes back as the declared Namespace' (retired by s2: the class tag names Version). Now on BOTH paths.
+  it('a stored Version on the Namespace-declared end comes back as VERSION, its exact class, on both paths — the Namespace decay is gone (R3 s2, Tron ruling C)', async () => {
     const RepositoryId = await model('RepositoryIdModel');
-    const Namespace = await component('Namespace');
     const Version = await component('Version');
     const m = new RepositoryId();
     fields(m)['namespace'] = new Version().init();
-    const back = fields(new RepositoryId().init(JSON.parse(JSON.stringify(m))))['namespace'];
-    expect(back instanceof Namespace).toBe(true);
-    expect(back instanceof Version).toBe(false);
+    for (const [path, roundTrip] of paths(RepositoryId, m)) {
+      const back = fields(roundTrip())['namespace'];
+      expect(back instanceof Version, `${path}: the exact class Version`).toBe(true);
+    }
   });
 
-  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — FAILS SINCE s1 (a case-B reference writes its ownIor, which needs an open store); its claim retires at R4; owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('a stored component that HOLDS units is refused BY NAME — rehydrating it by value would drop them silently', async () => {
-    openStore(); // F1 fixture (oopPO ruling 2026-10-08): an OPEN store so the gate reaches its assertion; assertions unchanged
-    const Link = await model('LinkModel');
-    const DefaultFolder = await component('DefaultFolder');
-    const m = new Link();
-    fields(m)['folder'] = new DefaultFolder().init();
-    const json = JSON.parse(JSON.stringify(m)) as { folder: { heldUnits: unknown[] } };
-    expect(() => new Link().init(json as never)).not.toThrow();
-    json.folder.heldUnits = [{}];
-    expect(() => new Link().init(json as never)).toThrow(/^LinkModel\.folder: the stored DefaultFolder holds 1 unit\(s\)/);
-  });
+  // R3-END (oopTester, oopPO ruling 2026-10-08 on F1 RP:117 = (a)): RETIRED as SUBSUMED — was the by-value-era 'a stored component that HOLDS units is refused BY NAME'.
+  // Its premise (a unit stored BY VALUE) is UNREPRESENTABLE under by-reference storage (a unit end stores its own IOR STRING); its regression — a unit
+  // stored by value again — is gated by ReferencesByIor arm (a) and its predicate seed ('the BY-REFERENCE predicate is failable: it rejects a by-value
+  // write': a stored {model, initialized, heldUnits} is RED). Not rewritten.
 
   it('generation fails BY NAME when an abstract target has NO concrete subclass (seeded in hand, restored)', () => {
     const repositoryId = catalog.storedModel('RepositoryId');

@@ -271,16 +271,20 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     expect(seeded, 'the JSON TEXT path reports the injected fault').toContain('SeededThrowingModel [json]: TypeError: SEEDED: injected serialization fault');
   });
 
-  // R3 s1 (oopPO ruling, Option A, oopTester-ratified): a BY-VALUE-era gate — RETIRED BY s1 (toJSON no longer hands back live instances — the premise is gone); owner oopTester rewrites it positively in the R3-END window. Only it -> it.fails changed.
-  it.fails('the literal init(m.toJSON()) is NOT an oracle: it hands back the SAME live instance (no serialization boundary crossed)', async () => {
+  // R3-END (oopTester, oopPO window 2026-10-08): REWRITTEN POSITIVELY — was the by-value-era 'the literal init(m.toJSON()) is NOT an oracle: it hands back the SAME live instance' (retired by s1).
+  it('init(m.toJSON()) IS an oracle now (R3 s1): toJSON hands back the BY-REFERENCE stored form, so init returns a NEW Ior carrying the SAME reference — never the live instance — exactly like the JSON TEXT path', async () => {
     const Link = models.get('LinkModel');
     expect(Link).toBeDefined();
     if (Link === undefined) return;
     const m = new Link();
     const b = await build('Ior');
-    b.value = Reflect.get(b.type, 'parse').call(b.type, 'ior:instance://f1.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001'); // F1 fixture (oopPO ruling 2026-10-08): a VALID Ior; the empty default renders the unparseable 'ior:component://:0/' (disclosed); assertions unchanged
+    b.value = Reflect.get(b.type, 'parse').call(b.type, 'ior:instance://f1.example:4713/Web4MDA.DefaultFolder.latest/00000000-0000-4000-8000-000000000001'); // a VALID Ior; the empty default renders the unparseable 'ior:component://:0/' (disclosed)
     fields(m)['ior'] = b.value;
-    expect(fields(new Link().init(m.toJSON() as never))['ior']).toBe(b.value);
-    expect(fields(new Link().init(JSON.parse(JSON.stringify(m))))['ior']).not.toBe(b.value);
+    const viaObject = fields(new Link().init(m.toJSON() as never))['ior'];
+    const viaText = fields(new Link().init(JSON.parse(JSON.stringify(m))))['ior'];
+    expect(viaObject).not.toBe(b.value); // no live instance crosses the boundary any more
+    expect(viaObject instanceof b.type).toBe(true); // an Ior comes back
+    expect(String(viaObject)).toBe(String(b.value)); // carrying the SAME reference
+    expect(String(viaText)).toBe(String(viaObject)); // the object path IS the text path
   });
 });
