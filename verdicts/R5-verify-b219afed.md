@@ -1,7 +1,7 @@
 # R5 verify — Web4MDA b219afed (OoshUnit transports IOR strings) — oopTester@WODA.prod, 2026-10-08
 
 **Verdict: CHECKED 4 / SKIPPED 0 / TOTAL 4 — 4 GREEN.** Source: plan `spec/plans/2026-10-06-references-by-ior.md` line 26 (R5 row); list sent by oopPO.
-Every run in a **REAL `git clone`** of b219afed (own `.git`, own toplevel, porcelain 0) at the fixed H6 path `latest/test/gen/…`, product entry
+Every run in a **REAL `git clone`** of b219afed (own `.git`, own toplevel, porcelain 0) in the component scratch folder (the one `M1Catalog.scratchFolder` names; fixed name, H6), product entry
 `node scripts/bootstrap.mjs test`, TMPDIR unset, foreground. (A `git archive` extract is NOT a valid instrument here: measured on 1734c9c0 it gave 24
 false REDs — every git-dependent gate climbed to the outer repo.)
 
