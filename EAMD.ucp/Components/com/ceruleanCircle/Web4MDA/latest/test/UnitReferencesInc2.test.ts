@@ -72,7 +72,7 @@ class Code {
 }
 
 /** The T5.2/3/5 mechanisms increment 2 must NOT reach for: fs link APIs, a shell `ln`, a store/synchroniser type, a sync call. */
-const REACH = /\b(symlink|symlinkSync|link|linkSync|readlink|readlinkSync)\s*\(|\b\w*(Store|Synchroni[sz]er)\b|\b(sync|synchroni[sz]e)\s*\(/;
+const REACH = /\b(symlink|symlinkSync|link|linkSync|unlink|unlinkSync|readlink|readlinkSync|copy|copyTo|copyFile|copyFileSync|cp|cpSync)\s*\(|\b\w*(Store|Synchroni[sz]er)\b|\b(sync|synchroni[sz]e)\s*\(/;
 /** A shell `ln`: spawned by name, or an `ln -s` command string — scanned with strings KEPT, comments removed. */
 const SHELL_LN = /\b(spawn|exec)\w*\s*\(\s*['"`]ln['"`]|['"`]ln\s+-[sf]/;
 const MEMBER_REACH = /link|store|sync|resolve|attach|addReference|removeReference/i;
@@ -193,7 +193,32 @@ describe('T5.4 · 87a49ef re-gate · the model FIELD is a second entry path (oop
  * refuse(...) delegation (DefaultFile / BrowserFile). Every listed pair MUST hit; any other hit stays RED.
  */
 const NEXT = 'implemented in the following spec iteration (spec/scenario.md)';
-const ALLOWED: Record<string, string[]> = { link: ['ScenarioUnit', 'ScenarioIndex', 'DefaultFile', 'BrowserFile', 'NodeJSFile'], sync: ['ScenarioUnit', 'ScenarioIndex'] };
+/** The four held ops of T5.2/3/5 — link / unlink / copy / sync — in their spec spellings (`copyTo` is the File/ScenarioUnit `copy`). */
+const HELD = /^(link|unlink|copy|copyTo|sync)$/;
+/**
+ * F2 (oopPO, 2026-10-08): the held members are DERIVED from spec/scenario.md's class table, never a hand list. A row's
+ * owner is its first backticked class; the ops cell names further owners (the `DefaultFile` contract: DefaultFile,
+ * BrowserFile, NodeJSFile). Only members of the four held ops are taken — put/get/has/save/load/resolve are not ops here.
+ */
+class HeldRow {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  allowed(spec: string = readFileSync('spec/scenario.md', 'utf8')): Record<string, string[]> {
+    const out: Record<string, string[]> = {};
+    for (const row of spec.split('\n').filter((l) => l.startsWith('| `'))) {
+      const cells = row.split('|').map((c) => c.trim());
+      const ops = cells[cells.length - 2] ?? '';
+      const members = [...ops.matchAll(/`(\w+)(?:\([^)`]*\))?`/g)].map((m) => m[1] ?? '').filter((m) => HELD.test(m));
+      if (members.length === 0) continue;
+      const owners = [/^\| `(\w+)/.exec(row)?.[1] ?? '', ...[...ops.matchAll(/\b([A-Z]\w*File)\b/g)].map((m) => m[1] ?? '')];
+      for (const m of members) out[m] = [...new Set([...(out[m] ?? []), ...owners])];
+    }
+    return out;
+  }
+}
+const ALLOWED: Record<string, string[]> = new HeldRow().init().allowed();
 const REFUSERS = ['DefaultFile', 'BrowserFile'];
 /**
  * R7b (plan 2026-10-06 R7b, oopPO GO 2026-10-08): `NodeJSFile.link` is no longer a stub — it IS the scenario.md §4 relative
@@ -275,7 +300,7 @@ class ReachScan {
       }
       const global = new RegExp(REACH.source, 'g');
       for (const m of line.matchAll(global)) {
-        const declared = /^\s+(?:override\s+)?(?:async\s+)?(link|sync)\s*\(/.exec(line);
+        const declared = new RegExp(`^\\s+(?:override\\s+)?(?:async\\s+)?(${Object.keys(ALLOWED).join('|')})\\s*\\(`).exec(line);
         const member = declared?.[1] ?? '';
         const listed = declared !== null && (ALLOWED[member] ?? []).includes(owner) && m.index === (declared?.[0].lastIndexOf(member) ?? -1); // the hit IS the declared name (not e.g. the 'sync' inside 'async')
         if (!listed) {
@@ -307,7 +332,7 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     expect(scans.flatMap((x) => x.violations)).toEqual([]);
     const listed = Object.entries(ALLOWED).flatMap(([member, owners]) => owners.map((o) => `${o}.${member}`)).sort();
     expect([...new Set(scans.flatMap((x) => x.allowed))].sort()).toEqual(listed); // every listed pair HITS (no dead entry)
-    expect(listed).toHaveLength(7);
+    expect([...new Set(Object.keys(ALLOWED).map((m) => m.replace(/To$/, '')))].sort(), 'F2: ALL FOUR held ops are covered').toEqual(['copy', 'link', 'sync', 'unlink']);
   });
 
   it('the spec 13 §4 allowance is failable: RED on a link/sync CALL in a body, a listed member doing real work, link in an UNLISTED class; GREEN on the declarations', () => {
@@ -321,7 +346,28 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     expect(reach.scan('x/ScenarioUnit.ts', "export class ScenarioUnit {\n  save(): void {\n    this.sync();\n  }\n}\n").violations).toHaveLength(1); // a CALL in a body
     expect(reach.scan('x/NodeJSFile.ts', "export class NodeJSFile {\n  async link(t: string): Promise<this> {\n    await fs.symlink(this.path, t);\n    return this;\n  }\n}\n").violations.length).toBeGreaterThan(0); // real work
     expect(reach.scan('x/Folder.ts', stub('Folder', 'link')).violations).toHaveLength(1); // an UNLISTED class
-    expect(reach.scan('x/ScenarioIndex.ts', stub('ScenarioIndex', 'unlink')).violations).toEqual([]); // unlink does not match REACH
+    expect(reach.scan('x/ScenarioIndex.ts', stub('ScenarioIndex', 'unlink'))).toEqual({ allowed: ['ScenarioIndex.unlink'], violations: [] }); // F2: unlink IS held — its stub is an allowed declaration
+  });
+
+  it('F2 — the held gate covers ALL FOUR ops (link/unlink/copy/sync), DERIVED from spec/scenario.md; seeding EACH declared op implemented REDs by its own name, and so does each op CALLED', () => {
+    const reach = new ReachScan().init();
+    const pairs = Object.entries(ALLOWED).flatMap(([m, owners]) => owners.map((o) => [o, m] as const));
+    expect(pairs.length).toBeGreaterThan(0);
+    for (const [o, m] of pairs) {
+      const implemented = `export class ${o} {\n  async ${m}(t: string): Promise<this> {\n    await this.write(t);\n    return this;\n  }\n}\n`;
+      const v = reach.scan(`x/${o}.ts`, implemented).violations;
+      expect(v, `${o}.${m} implemented`).toEqual([`x/${o}.ts: ${o}.${m} body is not the declared stub/refusal: ${JSON.stringify(['await this.write(t);', 'return this;'])}`]);
+      const call = `export class Folder {\n  async save(): Promise<this> {\n    await this.unit.${m}('x');\n    return this;\n  }\n}\n`;
+      expect(reach.scan('x/Folder.ts', call).violations, `a ${m} CALL`).toEqual([`x/Folder.ts: ${m}(`]);
+    }
+  });
+
+  it('F2 derivation is failable: dropping `copy` from the ScenarioIndex row of the spec drops ScenarioIndex.copy from the derived allowance (the live spec holds it)', () => {
+    const spec = readFileSync('spec/scenario.md', 'utf8');
+    const seeded = spec.replace('`unlink`, `copy`, `sync`, `unitFor(file)`', '`unlink`, `sync`, `unitFor(file)`');
+    expect(seeded, 'the seed changed the spec text').not.toBe(spec);
+    expect(new HeldRow().init().allowed(seeded)['copy'] ?? []).not.toContain('ScenarioIndex');
+    expect(ALLOWED['copy'] ?? []).toContain('ScenarioIndex');
   });
 
   it('the Unit API surface (Unit, UcpUnit, ModelUnit, RelationshipModel prototypes) has `references` and NO link/store/sync/resolve/attach member', () => {

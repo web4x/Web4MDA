@@ -3,13 +3,14 @@ import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSy
 import { dirname, isAbsolute, resolve } from 'node:path';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
+import { NodeJSFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
@@ -651,6 +652,43 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
     await new DropOne().init().store(home);
     expect(new TypeAudit().init(home).unlinked(catalog)).toEqual([victim.name]);
+  });
+
+  it('F1 MECHANISM — a FRESH store written through the REAL put path (store -> ScenarioIndex.put -> NodeJSFile.link) yields ONLY RELATIVE type/ links, one per class, all resolving', async () => {
+    await M1Catalog.load();
+    const classes = new M1Catalog().init().classes().length;
+    const home = `${new Scratch().at(import.meta.url).fixture('f1-relative')}/`;
+    const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs
+    try {
+      await new M1Catalog().init().store(home);
+      expect(spy.mock.calls.length, 'the put path links through NodeJSFile.link, once per class').toBe(classes);
+    } finally {
+      spy.mockRestore();
+    }
+    const types = new TypeAudit().init(home);
+    expect(types.links().length).toBe(classes);
+    expect(types.absolute(), 'absolute links written by the put path').toEqual([]);
+    expect(types.dangling(), 'dangling links written by the put path').toEqual([]);
+  });
+
+  it('F1 seed — an ABSOLUTE link written IN the real put path -> RED by the link\'s name', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('f1-absolute-seed')}/`;
+    let seeded = '';
+    const spy = vi.spyOn(NodeJSFile.prototype, 'link').mockImplementationOnce(async function (this: NodeJSFile, target: string): Promise<NodeJSFile> {
+      const fs = await import('node:fs/promises');
+      await fs.mkdir(dirname(this.path), { recursive: true });
+      await fs.symlink(resolve(target), this.path); // the seed: ONE link written ABSOLUTE inside the put path
+      seeded = this.path;
+      return this;
+    });
+    try {
+      await new M1Catalog().init().store(home);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(seeded, 'the seed ran inside the put path').not.toBe('');
+    expect(new TypeAudit().init(home).absolute().map((l) => resolve(l)), 'named by the link').toEqual([resolve(seeded)]);
   });
 
   it('R7b seed DANGLE A LINK -> RED by path: an Index file removed under its link is named by the link', async () => {
