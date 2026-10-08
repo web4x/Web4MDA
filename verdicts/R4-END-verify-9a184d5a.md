@@ -1,0 +1,23 @@
+# R4-END verify — Web4MDA 9a184d5a (window b023f521, oopPO 2026-10-08) — oopTester@WODA.prod
+
+**Verdict: CHECKED 6 / SKIPPED 0 / TOTAL 6 — 5 GREEN + 1 RED (item 2, a gate defect, not fixed: owner oopExpert, routed via oopPO).**
+
+Base: oopPO ping — `b023f521` = origin, porcelain 0, it.fails = 3 (verified by me: RP:105, TR:146, TR:192). Run rules: product entry
+`node scripts/bootstrap.mjs test`, TMPDIR unset, FOREGROUND. Seeds ONLY in an isolated copy = `git archive HEAD` + my edited tests under
+`Web4MDA/latest/test/gen/r4end-iso` (gitignored), node_modules symlinked; each seed's application checked by md5 (a seed that does not
+apply is an instrument error, never a GREEN). Unseeded iso baselines: 16/16 (my 2 files), 26/26 (Ior+ScenarioIndex), 8/8 (ReferencesByIor), 17/17 (UnitReferencesInc2).
+
+| # | Item | Result | Evidence |
+|---|---|---|---|
+| 1 | 3 inverted canaries rewritten POSITIVELY under ruling A; count 3 -> 0 commit-scoped | **GREEN** | commit `9a184d5a`. `git grep -c 'it\.fails(' <sha> -- '*.test.ts'`: **3 at b023f521, 0 at 9a184d5a** (same instrument). RP: NodeJSFolder end reads back as a TYPED Ior, `await resolve()` constructor === NodeJSFolder, both paths. TR SET: every end of every model exact by rule-required form (A1/A2/A3/B). TR residuals: exact subclass, both named residuals exercised. RED-proven in iso: **S1** writer stores units by value, **S2** read falls back to the declared superclass, **S3** writer emits an untyped instance IOR — each: **3/3 rewritten gates RED**. |
+| 2 | HELD split derived from spec/scenario.md is FAIL-CLOSED | **RED (R1 gate defect)** | H1 row prefix reformatted -> RED; H2 'BODIES RELEASED' re-cased -> RED; **H3 backticks dropped from `remove` in 'still stubs:' -> GREEN 17/17; H5 `unitFor(file)` -> `unitFor (file)` -> GREEN 17/17**. Consequence: CONTROL (work line in held `remove`, spec intact) -> RED; **H3b (same body + H3) -> GREEN 17/17** — a format-only spec edit silently UN-GUARDS a held member. Cause: `UnitReferencesInc2.test.ts:336-341` pins `released` by equality but `held` only by `length > 5` + `contains 'sync'`. Fix (one line, fail-closed by equality like RP's abstract-end list): `expect(held.held).toEqual(['remove', 'list', 'link', 'unlink', 'copy', 'sync', 'unitFor'])`. |
+| 3 | Named seeds: resolve unknown class / absent uuid / untyped legacy IOR; get absent uuid; F4 A3 arm names a non-canonical link end | **GREEN** | Each seed removes exactly one refusal and turns ONLY its named gate RED: **N1** (Ior.resolve unknown-class guard) -> Ior.test 'an UNKNOWN <ns>.<Name> throws a NAMED error'; **N2** (ScenarioIndex.get absent -> undefined) -> ScenarioIndex.test 'get(absent uuid) REJECTS…' + Ior.test 'an ABSENT uuid throws…'; **N3** (untyped guard) -> Ior.test 'an UNTYPED legacy instance IOR…'. **F4** (Link.toReference throws): A3 arm RED with `"ScenarioUnitModel.links: SEED F4: a non-canonical link"` listed **twice** (both probe texts) — named, arm not aborted. |
+| 4 | put/get/has only in a scratch store; live EAMD.ucp/Scenario untouched before and after | **GREEN** | My F1 fixtures rooted in `M1Catalog/latest/test/gen/r4-end-store` (Scratch) and assert it. Live `EAMD.ucp/Scenario` (2 files) fingerprint (mtime+path md5) **d03d712dcaea** before my first run, after the RP run, before run 1, after run 2 — unchanged. |
+| 5 | Full suite twice, porcelain identical | **GREEN** | run 1 and run 2: **98 files, 754 passed / 0 failed / 2 skipped (756)** each; porcelain md5 **a2d5f8ffc45f** before run 1 = after run 2 (only my 2 edited tests; logs in verdicts/h5m3/ gitignored). The 2 skipped are pre-existing, in `TreeFileUnitInc1.test.ts` (not touched). |
+| 6 | (mine) my new predicate is failable | **GREEN** | 'R4-END seeds by INJECTION' in TR: by-value B, untyped Ior, part read back as its declared class, different IOR string — each rejected by name; the right ones accepted. |
+
+## Disclosed
+
+- **Instrument fix during the window:** my first TR oracle asked the WRITER's `toReference()` for the expected form; seed S1 measured it **GREEN-by-agreement** with a by-value regression on the SET-references gate. Replaced by a DECLARATION-based oracle (`Ior.parts`, Link as the one A3 class — an exact allowance, fail-closed). Re-proven: S1 then turned all 3 gates RED.
+- **A3 byte-identity arm** of my `exactly` predicate is exercised by the real gate (ScenarioUnitModel.links, both paths) but has no dedicated injection seed; F4 above covers the A3 arm of ReferencesByIor.
+- The pre-R4 predicate seeds `refusesByName` / `decaysToDeclared` in TR now guard predicates no gate uses — left in place (no ruling to retire them); flagged.
