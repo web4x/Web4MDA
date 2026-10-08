@@ -8,6 +8,7 @@ import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/thing
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
 import type { ScenarioUnit } from '../../../../../../ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.js';
 import { SpecIteration } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/SpecIteration.class.js';
+import type { Init } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
 
 export class ScenarioIndex extends DefaultFolder {
   constructor() {
@@ -20,6 +21,10 @@ export class ScenarioIndex extends DefaultFolder {
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ScenarioIndexModel] };
+  }
+
+  override init(model?: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this {
+    return super.init(model); // typed JSON init { name, profile? } (oopPO R7a): profile is OPTIONAL because the MODEL defaults it (the initializer of ScenarioIndexModel.profile)
   }
 
   get profile(): InternetProfile | undefined {

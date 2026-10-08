@@ -62,6 +62,7 @@ export class M3MethodDefinition {
           target: 'M3Element',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -190,7 +190,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   /** A relationship end in a CLASS: a field beside the attributes (`parent = undefined;`, `children = [];`). */
   protected relationshipFieldLines(end: M2AbstractRelationship): string[] {
-    return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
   }
 
   /** A relationship end in an INTERFACE: abstract — nothing survives the build, so ES2020 renders nothing. */

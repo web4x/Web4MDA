@@ -43,6 +43,7 @@ export class RepositoryIdModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '6f04a452-1d3a-4917-ab39-cebc21da4a6b',
@@ -52,6 +53,7 @@ export class RepositoryIdModelDefinition {
           target: 'Namespace',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '91a2fb11-ef6f-478d-8892-24ba514fedb3',
@@ -61,6 +63,7 @@ export class RepositoryIdModelDefinition {
           target: 'Version',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

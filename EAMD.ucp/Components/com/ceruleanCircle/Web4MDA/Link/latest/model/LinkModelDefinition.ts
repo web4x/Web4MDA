@@ -43,6 +43,7 @@ export class LinkModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '4d5f3b9e-03e5-494f-a732-8743ce4e5c5c',
@@ -52,6 +53,7 @@ export class LinkModelDefinition {
           target: 'DefaultFolder',
           multiplicity: '0..1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'cba5482a-04c8-40ea-9158-a520a9e3be63',
@@ -61,6 +63,7 @@ export class LinkModelDefinition {
           target: 'Ior',
           multiplicity: '0..1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -33,6 +33,7 @@ export class SpecIterationModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

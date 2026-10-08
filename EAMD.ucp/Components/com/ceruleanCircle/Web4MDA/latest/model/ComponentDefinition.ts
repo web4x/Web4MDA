@@ -68,6 +68,7 @@ export class ComponentDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

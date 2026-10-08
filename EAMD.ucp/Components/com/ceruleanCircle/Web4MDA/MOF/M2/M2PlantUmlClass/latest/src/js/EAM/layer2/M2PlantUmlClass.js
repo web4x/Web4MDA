@@ -112,7 +112,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   relationshipMemberLines(end, _c) {
-    return [`  +${end.name}: ${end.target} [${end.multiplicity}]`];
+    return [`  +${end.name}: ${end.target} [${end.multiplicity}]${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\s*\n\s*/g, ' ')}`}`];
   }
 
   methodLines(m, _c) {

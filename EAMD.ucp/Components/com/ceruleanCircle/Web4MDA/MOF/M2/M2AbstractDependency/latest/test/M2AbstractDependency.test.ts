@@ -103,6 +103,7 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
         target: 'B',
         multiplicity: '0..n',
         redefines: '',
+        initializer: '',
       }),
     );
     const opposite = r.opposite('dependants');

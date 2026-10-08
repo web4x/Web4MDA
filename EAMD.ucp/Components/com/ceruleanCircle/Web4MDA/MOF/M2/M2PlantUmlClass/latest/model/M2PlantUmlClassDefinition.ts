@@ -404,7 +404,7 @@ export class M2PlantUmlClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            'return [`  +${end.name}: ${end.target} [${end.multiplicity}]`];',
+            "return [`  +${end.name}: ${end.target} [${end.multiplicity}]${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\\s*\\n\\s*/g, ' ')}`}`];",
           ],
           visibility: 'protected',
           isOverride: true,
@@ -447,6 +447,7 @@ export class M2PlantUmlClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '3abe108a-2af4-423b-9244-7b630303aaff',
@@ -457,6 +458,7 @@ export class M2PlantUmlClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -38,15 +38,18 @@ export class ScenarioIndexModelDefinition {
           target: 'FileModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '46b620dc-bdd5-44b1-b2b5-c541cb62bfd0',
           name: 'profile',
+          description: 'The authority of the store. DEFAULT = localhost:8080, profile named default — visibly a placeholder; a deployment sets its real InternetProfile through this model (Tron R7a). A production host is never committed as data.',
           kind: 'contains',
           source: 'ScenarioIndexModel',
           target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
+          initializer: "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: undefined,\n  })",
         }),
       ],
     });

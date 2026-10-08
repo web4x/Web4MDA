@@ -1,0 +1,374 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/b6ffc2b0-44d5-426e-af90-95f1f8d28465",
+  "model": {
+    "uuid": "b6ffc2b0-44d5-426e-af90-95f1f8d28465",
+    "references": [],
+    "name": "M2AbstractRelationship",
+    "displayName": "M2 Abstract Relationship",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "b6ffc2b0-44d5-426e-af90-95f1f8d28465",
+      "references": [],
+      "name": "M2AbstractRelationship",
+      "displayName": "M2 Abstract Relationship",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M2",
+      "language": "",
+      "namespace": "Web4MDA.MOF.M2",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {
+        "UcpComponent": [
+          "RelationshipModel"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "7efd24fc-42a9-4a8e-857f-efa77b5f37c0",
+          "references": [],
+          "name": "Model",
+          "displayName": "Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Model",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "e06a7263-a366-4dc2-be02-649efb1f0993",
+          "references": [],
+          "name": "Init",
+          "displayName": "Init",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Model",
+          "isInterface": false,
+          "isTypeOnly": true
+        },
+        {
+          "uuid": "0fb437f2-4559-413c-aa15-00b2f14dedf6",
+          "references": [],
+          "name": "RelationshipModel",
+          "displayName": "Relationship Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "RelationshipModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "6b480457-19f1-4815-923b-dd59545e5ede",
+          "references": [],
+          "name": "UcpComponent",
+          "displayName": "Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "UcpComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "14ef8b48-3f19-4c21-9592-3e2ea20492e6",
+          "references": [],
+          "name": "M3Relationship",
+          "displayName": "M3 Relationship",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M3Relationship",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "b20e5ce6-a52c-4dbc-ba5c-8d93b73d2580",
+          "references": [],
+          "name": "relationship",
+          "displayName": "relationship",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "RelationshipModel",
+          "body": [
+            "return this.model instanceof RelationshipModel ? this.model : new RelationshipModel();"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "341f6903-dfcc-4a5c-9669-c5991f30420a",
+          "references": [],
+          "name": "kind",
+          "displayName": "kind",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "RelationshipModel['kind']",
+          "body": [
+            "return this.relationship.kind;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "8be3cc10-a92e-47d9-bae0-a4f49357ff5a",
+          "references": [],
+          "name": "source",
+          "displayName": "source",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return this.relationship.source;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "9df8eacb-cd1a-4090-9ae4-974f3d43c492",
+          "references": [],
+          "name": "target",
+          "displayName": "target",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return this.relationship.target;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "0ab59cc4-3666-4143-8adf-9c28a773f82b",
+          "references": [],
+          "name": "redefines",
+          "displayName": "redefines",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return this.relationship.redefines;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "2fdb8d03-f390-46aa-87b3-885fa44d8e4a",
+          "references": [],
+          "name": "initializer",
+          "displayName": "initializer",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return this.relationship.initializer;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "8488a731-9eea-452e-978c-1b9a9fb3bcd2",
+          "references": [],
+          "name": "multiplicity",
+          "displayName": "multiplicity",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "RelationshipModel['multiplicity']",
+          "body": [
+            "return this.relationship.multiplicity === '' ? '0..1' : this.relationship.multiplicity;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "92bedd2b-1fe6-4605-b19a-230b4ee1a55b",
+          "references": [],
+          "name": "isMany",
+          "displayName": "is Many",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "boolean",
+          "body": [
+            "return this.multiplicity.endsWith('n');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "b493e8b4-04ec-4960-98ad-e85c477929b7",
+          "references": [],
+          "name": "isOptional",
+          "displayName": "is Optional",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "boolean",
+          "body": [
+            "return this.multiplicity.startsWith('0');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "8a12ed31-7a4d-4367-8869-1e2482cb6984",
+          "references": [],
+          "name": "toSource",
+          "displayName": "to Source",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return `${this.name}: ${this.target} ${this.multiplicity}`;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "df17d1fa-dfab-44ec-8452-cfcd5018ce68",
+          "references": [],
+          "name": "defaults",
+          "displayName": "defaults",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Init<RelationshipModel>",
+          "body": [
+            "return {",
+            "  name: '',",
+            "  kind: '',",
+            "  source: '',",
+            "  target: '',",
+            "  multiplicity: '0..1',",
+            "  redefines: '',",
+            "  initializer: '',",
+            "};"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "2d829725-7e56-453f-a5f2-f13f915241bf",
+          "references": [],
+          "name": "extends UcpComponent",
+          "displayName": "extends Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "UcpComponent",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        },
+        {
+          "uuid": "c5b66915-d25b-4487-a93d-cb4729d32278",
+          "references": [],
+          "name": "instanceOf M3Relationship",
+          "displayName": "instance Of M3 Relationship",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractRelationship called new M3Relationship()) — spec/mof-self.md rule 2",
+          "kind": "instanceOf",
+          "source": "",
+          "target": "M3Relationship",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

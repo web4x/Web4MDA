@@ -32,6 +32,7 @@ export class OoshUnitModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -89,6 +89,7 @@ export class M3RelationshipDefinition {
             '  target: this.source,',
             "  multiplicity: '0..n',",
             "  redefines: '',",
+            "  initializer: '',",
             '});',
           ],
           visibility: 'public',
@@ -105,6 +106,7 @@ export class M3RelationshipDefinition {
             "  target: '',",
             "  multiplicity: '',",
             "  redefines: '',",
+            "  initializer: '',",
             '};',
           ],
           visibility: 'protected',
@@ -120,6 +122,7 @@ export class M3RelationshipDefinition {
           target: 'M3Element',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

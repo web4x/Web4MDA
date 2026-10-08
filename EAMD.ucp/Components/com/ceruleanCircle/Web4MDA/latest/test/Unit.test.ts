@@ -22,6 +22,7 @@ class Reference {
       target: target,
       multiplicity: '1',
       redefines: '',
+      initializer: '',
     });
   }
 }

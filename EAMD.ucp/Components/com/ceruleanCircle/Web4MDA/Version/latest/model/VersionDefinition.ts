@@ -109,6 +109,7 @@ export class VersionDefinition {
           target: 'Namespace',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

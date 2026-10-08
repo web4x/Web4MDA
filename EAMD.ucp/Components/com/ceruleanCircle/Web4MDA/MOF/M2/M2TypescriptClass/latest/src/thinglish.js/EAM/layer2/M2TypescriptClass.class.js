@@ -60,6 +60,7 @@ export class M2TypescriptClass extends M2ES2020Class {
       target,
       multiplicity: '1',
       redefines: '',
+      initializer: '',
     });
   }
 
@@ -106,7 +107,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   relationshipFieldLines(end) {
-    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
   }
 
   relationshipMemberLines(end, _c) {

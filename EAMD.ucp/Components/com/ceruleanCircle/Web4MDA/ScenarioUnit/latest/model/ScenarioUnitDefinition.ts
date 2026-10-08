@@ -287,6 +287,7 @@ export class ScenarioUnitDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -404,6 +404,7 @@ export class IorDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

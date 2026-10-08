@@ -597,7 +597,7 @@ export class M2ThingClassDefinition {
           returnType: 'string',
           body: [
             'const end = this.end(r);',
-            "return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isOptional ? '?' : ''}: ${end.target} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}`;",
+            "return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isOptional ? '?' : ''}: ${end.target} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\\s*\\n\\s*/g, ' ')}`}`;",
           ],
           visibility: 'protected',
         }),
@@ -762,6 +762,7 @@ export class M2ThingClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '6f2b8c1e-5d3a-4e9b-a7c4-2f1d8e6b9a03',
@@ -772,6 +773,7 @@ export class M2ThingClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

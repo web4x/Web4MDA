@@ -67,7 +67,7 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
     expect(() => unit.ownIor).toThrow(`UcpUnit.ownIor: ${name} has no uuid — not initialized (rule 8)`); // no uuid: never an IOR with an empty segment
     Mof.close();
     unit.init();
-    Mof.open(new ScenarioIndex().init({ name: 'no-profile' }));
+    Mof.open(new ScenarioIndex().init({ name: 'no-profile', profile: undefined })); // R7a: the MODEL now defaults a profile, so the seed removes it EXPLICITLY
     expect(() => unit.ownIor).toThrow('UcpUnit.ownIor: the open store has no profile (rule 8)'); // a store IS open but has no profile: its own named error, never an invented authority (rule 8 at 8972bfa5)
     Mof.close();
     const first = store('a.example', 1);

@@ -58,6 +58,7 @@ export class M2PlantUmlAttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '628669fe-0093-40f5-965d-bfcdc956e0b1',
@@ -68,6 +69,7 @@ export class M2PlantUmlAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

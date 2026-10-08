@@ -1,0 +1,116 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/058923ff-2e28-4ec7-a143-1e26b838cd43",
+  "model": {
+    "uuid": "058923ff-2e28-4ec7-a143-1e26b838cd43",
+    "references": [],
+    "name": "SecureTransportModel",
+    "displayName": "Secure Transport Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "058923ff-2e28-4ec7-a143-1e26b838cd43",
+      "references": [],
+      "name": "SecureTransportModel",
+      "displayName": "Secure Transport Model",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "TAG_SSL_SEC_TRANS (tag 20): TLS required, and the TLS port. Spec 14 I3.",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA.Ior",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": false,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "8a3d00ef-5975-477e-83fe-c6db91b480e2",
+          "references": [],
+          "name": "TaggedComponentModel",
+          "displayName": "Tagged Component Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "TaggedComponentModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [
+        {
+          "uuid": "8140e1b6-1881-4842-97fd-88721dbfc08d",
+          "references": [],
+          "name": "tag",
+          "displayName": "tag",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "type": "",
+          "visibility": "public",
+          "initializer": "20",
+          "fallbacks": [],
+          "isOverride": true,
+          "isStatic": false,
+          "isReadonly": false
+        },
+        {
+          "uuid": "d1de2d56-ebdd-4c8f-a2b1-ae09acfe3090",
+          "references": [],
+          "name": "port",
+          "displayName": "port",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "type": "",
+          "visibility": "public",
+          "initializer": "0",
+          "fallbacks": [],
+          "isOverride": false,
+          "isStatic": false,
+          "isReadonly": false
+        },
+        {
+          "uuid": "0d9cc926-e9c1-4dff-8af2-7cf40c1d20ad",
+          "references": [],
+          "name": "tlsRequired",
+          "displayName": "tls Required",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "type": "",
+          "visibility": "public",
+          "initializer": "true",
+          "fallbacks": [],
+          "isOverride": false,
+          "isStatic": false,
+          "isReadonly": false
+        }
+      ],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "339f4856-a768-4c60-ab0d-966b5028f82d",
+          "references": [],
+          "name": "extends TaggedComponentModel",
+          "displayName": "extends Tagged Component Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "TaggedComponentModel",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

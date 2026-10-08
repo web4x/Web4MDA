@@ -1140,6 +1140,7 @@ export class M1LayoutDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

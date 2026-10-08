@@ -184,6 +184,7 @@ export class DefaultFolderDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '92f040c0-f606-42f5-b8b3-633b2231b507',
@@ -193,6 +194,7 @@ export class DefaultFolderDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

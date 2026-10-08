@@ -131,7 +131,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
-    return [`  +${end.name}: ${end.target} [${end.multiplicity}]`];
+    return [`  +${end.name}: ${end.target} [${end.multiplicity}]${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\s*\n\s*/g, ' ')}`}`];
   }
 
   protected override methodLines(m: MethodModel, _c: ClassModel): string[] {

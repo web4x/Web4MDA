@@ -108,7 +108,7 @@ class ThingParse {
         kw([...(m[1] ?? '').trim().split(' '), m[2] ?? '']);
         kind('attribute');
         if ((line.match(/`/g) ?? []).length % 2 === 1) literal = true;
-      } else if ((m = /^ {2}(relationship|collection) \w+\??: \S+ (\w+)(?: (redefines) \w+)?$/.exec(line))) {
+      } else if ((m = /^ {2}(relationship|collection) \w+\??: \S+ (\w+)(?: (redefines) \w+)?(?: = .+)?$/.exec(line))) { // R7a: an end may carry its initializer, as an attribute does
         this.ends.push(line);
         kw([m[1] ?? '', m[2] ?? '', m[3] ?? '']);
         kind(m[1] ?? '');

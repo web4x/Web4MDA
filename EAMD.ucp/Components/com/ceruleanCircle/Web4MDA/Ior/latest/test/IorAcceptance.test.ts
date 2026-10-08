@@ -81,7 +81,7 @@ class RepoIorStrings {
       const body = readFileSync(file, 'utf8').replace(/~~[\s\S]*?~~/g, '');
       for (const m of body.matchAll(/[`"]([^`"\s]+\.scenario\.json)[`"]/g)) out.add(m[1] ?? '');
     }
-    return [...out].filter((x) => x !== '' && !x.startsWith('/') && !x.includes('…') && !x.includes('<'));
+    return [...out].filter((x) => x !== '' && !x.startsWith('/') && !x.includes('…') && !x.includes('<') && !x.includes('${')); // R7a: a `${…}` template (a stored method body in the Index) is a placeholder too, never a concrete link
   }
   get jsonFiles(): number {
     return new Set(this.found.filter((s) => s.file.endsWith('.json')).map((s) => s.file)).size;

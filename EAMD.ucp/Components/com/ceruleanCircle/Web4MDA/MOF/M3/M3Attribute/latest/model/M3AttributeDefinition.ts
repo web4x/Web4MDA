@@ -63,6 +63,7 @@ export class M3AttributeDefinition {
           target: 'M3Element',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

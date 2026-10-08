@@ -58,6 +58,7 @@ export class SecureTransportModelDefinition {
           target: 'TaggedComponentModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

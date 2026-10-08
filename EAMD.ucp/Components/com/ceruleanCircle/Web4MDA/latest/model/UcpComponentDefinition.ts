@@ -326,6 +326,7 @@ export class UcpComponentDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'b92c1660-ab27-4660-a5e9-22ab96a030b5',
@@ -335,6 +336,7 @@ export class UcpComponentDefinition {
           target: 'Displayable',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'cf5389b2-0b12-428c-93b7-976809ce3d48',
@@ -344,6 +346,7 @@ export class UcpComponentDefinition {
           target: 'Component',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '2bc4fd08-4786-466f-9526-ad584c85b19e',
@@ -353,6 +356,7 @@ export class UcpComponentDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'b37df8bd-dc10-4456-89a1-ab9f9f72e0e0',
@@ -362,6 +366,7 @@ export class UcpComponentDefinition {
           target: 'UcpUnit',
           multiplicity: '0..n',
           redefines: 'children',
+          initializer: '',
         }),
       ],
     });

@@ -53,6 +53,7 @@ export class ScenarioUnitModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'a5ed9f26-df79-4e09-b6ea-d455e34350a1',
@@ -62,6 +63,7 @@ export class ScenarioUnitModelDefinition {
           target: 'Ior',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'b0256afb-68e3-419d-b75f-e16c1c39c1b1',
@@ -71,6 +73,7 @@ export class ScenarioUnitModelDefinition {
           target: 'Ior',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'b76eb851-0c0e-4444-a37f-862e97f1bf61',
@@ -80,6 +83,7 @@ export class ScenarioUnitModelDefinition {
           target: 'Link',
           multiplicity: '0..n',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '5dae7044-ffc6-4110-9642-1746b8928422',
@@ -89,6 +93,7 @@ export class ScenarioUnitModelDefinition {
           target: 'Ior',
           multiplicity: '0..n',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -49,6 +49,7 @@ export class NpmDependencyModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -99,6 +99,7 @@ export class ItemModelDefinition {
           target: 'ModelUnit',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

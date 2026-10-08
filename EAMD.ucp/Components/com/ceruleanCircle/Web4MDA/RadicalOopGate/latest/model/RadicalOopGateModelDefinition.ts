@@ -32,6 +32,7 @@ export class RadicalOopGateModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

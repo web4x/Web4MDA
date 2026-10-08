@@ -1,0 +1,1069 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/734e2013-c7fa-4f22-a1d2-8d02f36be893",
+  "model": {
+    "uuid": "734e2013-c7fa-4f22-a1d2-8d02f36be893",
+    "references": [],
+    "name": "M2TypescriptClass",
+    "displayName": "M2 Typescript Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "734e2013-c7fa-4f22-a1d2-8d02f36be893",
+      "references": [],
+      "name": "M2TypescriptClass",
+      "displayName": "M2 Typescript Class",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M2",
+      "language": "",
+      "namespace": "Web4MDA.MOF.M2",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "402a7def-ea7d-4bae-8b98-fe934d0ff4ca",
+          "references": [],
+          "name": "AttributeModel",
+          "displayName": "Attribute Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "AttributeModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "32c6222b-597c-46ad-8a56-645bba86142d",
+          "references": [],
+          "name": "ClassModel",
+          "displayName": "Class Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "ClassModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "d4460d13-9d53-4e74-ac7f-e3a695785824",
+          "references": [],
+          "name": "Init",
+          "displayName": "Init",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Model",
+          "isInterface": false,
+          "isTypeOnly": true
+        },
+        {
+          "uuid": "292d6e4e-c4dc-4cf4-b6cd-b9144df4b7d2",
+          "references": [],
+          "name": "MethodModel",
+          "displayName": "Method Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "MethodModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "dbaf5b50-9a95-4828-9cf3-c9a754c300d4",
+          "references": [],
+          "name": "ParameterModel",
+          "displayName": "Parameter Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "ParameterModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "70d4e19d-36c7-4c35-9b77-02483ef0f61a",
+          "references": [],
+          "name": "RelationshipModel",
+          "displayName": "Relationship Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "RelationshipModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "4e0239f9-dc3c-4db3-9aca-11f2881c9899",
+          "references": [],
+          "name": "M2AbstractRelationship",
+          "displayName": "M2 Abstract Relationship",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M2AbstractRelationship",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "697210c1-c25a-495f-b1cf-6b789363b8c5",
+          "references": [],
+          "name": "M2ES2020Class",
+          "displayName": "M2 ES2020 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M2ES2020Class",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "760a80a3-685d-4e87-8563-a275f58e3061",
+          "references": [],
+          "name": "M3Class",
+          "displayName": "M3 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M3Class",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "7e74cdd7-4a04-4e19-96a3-58b8c9178fb6",
+          "references": [],
+          "name": "M2TypescriptAttribute",
+          "displayName": "M2 Typescript Attribute",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M2TypescriptAttribute",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "0e175be5-9b85-43e1-9c97-57d2b05e493c",
+          "references": [],
+          "name": "extension",
+          "displayName": "extension",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return 'ts';"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "0239b39b-a497-4c4c-98c4-09ed1351ce67",
+          "references": [],
+          "name": "parseDeclaration",
+          "displayName": "parse Declaration",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "ff4dc7c1-3d01-4768-995f-5e70e99b6ad5",
+              "references": [],
+              "name": "source",
+              "displayName": "source",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "ClassModel",
+          "body": [
+            "const m = /^export (abstract )?class (\\w+)(?:<((?:[\\w, =]|<[\\w, ]*>)+)>)?(?: extends ([\\w<>, ]+?))?(?: implements ([\\w<>, ]+))? \\{$/m.exec(source);",
+            "if (m === null) {",
+            "  return new ClassModel().init({",
+            "    name: '',",
+            "    level: '',",
+            "    language: '',",
+            "    namespace: '',",
+            "  });",
+            "}",
+            "const name = m[2] ?? '';",
+            "const extended = m[4] === undefined ? [] : [m[4]];",
+            "const implemented = (m[5] ?? '').split(',').map((x) => x.trim()).filter((x) => x !== '');",
+            "const typeArguments = Object.fromEntries(",
+            "  [...extended, ...implemented]",
+            "    .map((w) => /^(\\w+)<([\\w, ]+)>$/.exec(w))",
+            "    .filter((b) => b !== null)",
+            "    .map((b) => [b[1] ?? '', (b[2] ?? '').split(',').map((t) => t.trim())]),",
+            ");",
+            "return new ClassModel().init({",
+            "  name,",
+            "  level: '',",
+            "  language: 'TypeScript',",
+            "  namespace: '',",
+            "  isAbstract: m[1] !== undefined,",
+            "  typeParameters: (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== ''),",
+            "  typeArguments,",
+            "  relationships: [...extended.map((w) => this.hierarchy(name, w.replace(/<.*>$/, ''), 'generalization')), ...implemented.map((w) => this.hierarchy(name, w.replace(/<.*>$/, ''), 'realization'))],",
+            "});"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "d3f186f2-10ae-4d07-8b33-2c5e4a58463d",
+          "references": [],
+          "name": "hierarchy",
+          "displayName": "hierarchy",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "39d45e1b-1471-4672-bca6-5b46e73acd9b",
+              "references": [],
+              "name": "source",
+              "displayName": "source",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "0a684780-30c9-4cfd-905d-67b4d5d99145",
+              "references": [],
+              "name": "target",
+              "displayName": "target",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "1ad6aa70-7dc3-4730-87bc-323b45177bff",
+              "references": [],
+              "name": "kind",
+              "displayName": "kind",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "'generalization' | 'realization'",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "RelationshipModel",
+          "body": [
+            "return new RelationshipModel().init({",
+            "  name: `${source} ${kind === 'generalization' ? 'extends' : 'implements'} ${target}`,",
+            "  kind,",
+            "  source,",
+            "  target,",
+            "  multiplicity: '1',",
+            "  redefines: '',",
+            "  initializer: '',",
+            "});"
+          ],
+          "visibility": "private",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "a2934945-84b8-4064-a644-fdddbb5b90a4",
+          "references": [],
+          "name": "defaults",
+          "displayName": "defaults",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Init<ClassModel>",
+          "body": [
+            "return {",
+            "  ...super.defaults(),",
+            "  name: 'M2TypescriptClass',",
+            "  language: 'TypeScript',",
+            "  namespace: '',",
+            "};"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "42933dc7-6772-413b-890b-45ef526999da",
+          "references": [],
+          "name": "classHeader",
+          "displayName": "class Header",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "b92d4e8f-666e-4d1f-9625-a727f6f61ffb",
+              "references": [],
+              "name": "c",
+              "displayName": "c",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "const abstract = c.isAbstract ? 'abstract ' : '';",
+            "const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.join(', ')}`;",
+            "const generic = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;",
+            "return `export ${abstract}class ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${c.superclass}`}${implemented} {`;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "afbfdafe-980a-412e-a277-2a78e0900e54",
+          "references": [],
+          "name": "importLines",
+          "displayName": "import Lines",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "b53819b9-c564-4e14-9633-9d4b05c6b1fa",
+              "references": [],
+              "name": "c",
+              "displayName": "c",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string[]",
+          "body": [
+            "return c.imports.map((i) => (i.isTypeOnly ? this.importLine(i, c).replace(/^import \\{/, 'import type {') : this.importLine(i, c)));"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "bbe913f3-1e3f-4810-989f-5b728b534e5f",
+          "references": [],
+          "name": "typeAliasLines",
+          "displayName": "type Alias Lines",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "0efde2b7-1446-4e18-ad34-241ac96a75c1",
+              "references": [],
+              "name": "c",
+              "displayName": "c",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string[]",
+          "body": [
+            "const lines = [];",
+            "for (const t of c.typeAliases) {",
+            "  const generic = t.typeParameters.length === 0 ? '' : `<${t.typeParameters.join(', ')}>`;",
+            "  lines.push(`export type ${t.name}${generic} = ${t.definition};`, '');",
+            "}",
+            "return lines;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "ad4ee773-d4e8-43dc-9e04-eb0acba0d76d",
+          "references": [],
+          "name": "renders",
+          "displayName": "renders",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "6ac76790-4010-4fce-94ea-a721170bdb15",
+              "references": [],
+              "name": "_m",
+              "displayName": "_m",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "MethodModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "boolean",
+          "body": [
+            "return true;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "33fb977c-162f-470d-a106-a2280fe8bfb9",
+          "references": [],
+          "name": "methodLines",
+          "displayName": "method Lines",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "97a825a8-6019-4511-a866-84b3c2f1f6cc",
+              "references": [],
+              "name": "m",
+              "displayName": "m",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "MethodModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "60d8ef37-05e3-44ff-9b4a-4e1e245e99d5",
+              "references": [],
+              "name": "c",
+              "displayName": "c",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string[]",
+          "body": [
+            "if (!m.isAbstract) return super.methodLines(m, c);",
+            "return [`  ${this.visibilityText(m)}abstract ${this.signature(m)};`];"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "f0ede899-4dbd-45e6-8352-7b318c7b37e6",
+          "references": [],
+          "name": "endType",
+          "displayName": "end Type",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "2eafec39-8cb3-4782-a66c-7096772e9687",
+              "references": [],
+              "name": "end",
+              "displayName": "end",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "M2AbstractRelationship",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "1adf2e07-2249-49e7-814b-2db8754a4f29",
+          "references": [],
+          "name": "relationshipFieldLines",
+          "displayName": "relationship Field Lines",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "21af8513-82bd-4622-b2f1-e1141e8df8bc",
+              "references": [],
+              "name": "end",
+              "displayName": "end",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "M2AbstractRelationship",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string[]",
+          "body": [
+            "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "19298448-43ff-453b-a2d0-a4d8ad6154b0",
+          "references": [],
+          "name": "relationshipMemberLines",
+          "displayName": "relationship Member Lines",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "7ef108de-f034-476b-a965-43f2d16faddb",
+              "references": [],
+              "name": "end",
+              "displayName": "end",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "M2AbstractRelationship",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "9d4aef53-1342-49af-b2c9-3db5dd26cb06",
+              "references": [],
+              "name": "_c",
+              "displayName": "_c",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string[]",
+          "body": [
+            "return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${end.isMany ? 'readonly ' : ''}${this.endType(end)};`]; // a many-end read through an accessor is a read-only VIEW (ucp.md T6)"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "3973f3d4-e4ea-4f6a-86d4-3dbadd0d5f7b",
+          "references": [],
+          "name": "bodyLine",
+          "displayName": "body Line",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "d735b8ee-83d5-4140-8b2b-2cf0fcda6407",
+              "references": [],
+              "name": "line",
+              "displayName": "line",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return line;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "982b3834-5b23-4771-a47a-c9c643a7b6ca",
+          "references": [],
+          "name": "namespaceReturnType",
+          "displayName": "namespace Return Type",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return ': string';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "0e68be5a-3113-474e-aa27-c8edf7a212ce",
+          "references": [],
+          "name": "implementsReturnType",
+          "displayName": "implements Return Type",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return ': Array<typeof Interface>';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "21696d22-f2f0-4100-9561-70e1b8a7877e",
+          "references": [],
+          "name": "overrideKeyword",
+          "displayName": "override Keyword",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "6e28a7ca-505b-4563-b1ad-08a2ced2e873",
+              "references": [],
+              "name": "c",
+              "displayName": "c",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return c.superclass === '' ? '' : 'override ';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "a3b6e88d-99e7-4fe7-b3d3-a02c408faedb",
+          "references": [],
+          "name": "typeParametersReturnType",
+          "displayName": "type Parameters Return Type",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return ': string[]';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "cf7975a6-e078-460c-b405-c617b76bbdf4",
+          "references": [],
+          "name": "typeArgumentsReturnType",
+          "displayName": "type Arguments Return Type",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return ': Record<string, Array<abstract new () => object>>';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "72e6658f-0fa2-41f3-a615-361113f0b5bb",
+          "references": [],
+          "name": "referencesReturnType",
+          "displayName": "references Return Type",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "string",
+          "body": [
+            "return ': Record<string, (abstract new () => { init(json?: unknown): unknown }) | string>';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "02cacf99-4638-4e44-861c-1d690e4a9b44",
+          "references": [],
+          "name": "attributeLine",
+          "displayName": "attribute Line",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "deca17e2-4a52-484b-9dd4-9d1d82622023",
+              "references": [],
+              "name": "a",
+              "displayName": "a",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "AttributeModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return `  ${new M2TypescriptAttribute().init(a).toSource()}`;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "2d2b199f-36b2-43b4-8620-0d97cc89b00d",
+          "references": [],
+          "name": "parameterText",
+          "displayName": "parameter Text",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "347cfa0d-e3cc-4492-9f92-8b68666fb9cd",
+              "references": [],
+              "name": "p",
+              "displayName": "p",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ParameterModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return `${p.isRest ? '...' : ''}${p.name}${p.isOptional ? '?' : ''}${p.type === '' ? '' : `: ${p.type}`}${p.defaultValue === '' ? '' : ` = ${p.defaultValue}`}`;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "8f552baa-9cd0-4e60-998d-8b3159828513",
+          "references": [],
+          "name": "methodTypeParametersText",
+          "displayName": "method Type Parameters Text",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "07c27800-311b-4883-a7d0-4747408a8cbe",
+              "references": [],
+              "name": "m",
+              "displayName": "m",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "MethodModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "2dfcd9e4-9691-416d-8580-24550fd0a1fd",
+          "references": [],
+          "name": "returnTypeText",
+          "displayName": "return Type Text",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "d9132199-1a65-4761-a641-3a49fb857d4e",
+              "references": [],
+              "name": "m",
+              "displayName": "m",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "MethodModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return m.returnType === '' ? '' : `: ${m.returnType}`;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "7e8e7ec1-ade1-48b1-8bb5-da70b5b2b00d",
+          "references": [],
+          "name": "visibilityText",
+          "displayName": "visibility Text",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "aa976e9b-aafa-41fd-9bac-0b60cf9eba95",
+              "references": [],
+              "name": "m",
+              "displayName": "m",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "MethodModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return m.visibility === 'public' ? '' : `${m.visibility} `;"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "493e583c-d8e2-42b2-b758-ff5b25000309",
+          "references": [],
+          "name": "overrideText",
+          "displayName": "override Text",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "16cfa323-165f-42fc-9a78-0dc7ba81255a",
+              "references": [],
+              "name": "m",
+              "displayName": "m",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "MethodModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "string",
+          "body": [
+            "return m.isOverride ? 'override ' : '';"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "f04f053e-d1ec-497f-ae77-d9c69530d1dc",
+          "references": [],
+          "name": "extends M2ES2020Class",
+          "displayName": "extends M2 ES2020 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "M2ES2020Class",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        },
+        {
+          "uuid": "0cea36a4-0814-4d54-b966-8803fde44253",
+          "references": [],
+          "name": "instanceOf M3Class",
+          "displayName": "instance Of M3 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptClass called new M3Class()) — spec/mof-self.md rule 2",
+          "kind": "instanceOf",
+          "source": "",
+          "target": "M3Class",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

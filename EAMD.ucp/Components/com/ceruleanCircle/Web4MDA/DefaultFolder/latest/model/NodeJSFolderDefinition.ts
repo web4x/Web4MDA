@@ -158,6 +158,7 @@ export class NodeJSFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'e28db057-fb6a-4a2b-8b5f-8dbd14243b8b',
@@ -167,6 +168,7 @@ export class NodeJSFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

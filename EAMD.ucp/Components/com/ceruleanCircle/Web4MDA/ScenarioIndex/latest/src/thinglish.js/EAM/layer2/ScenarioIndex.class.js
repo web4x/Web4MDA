@@ -20,6 +20,10 @@ export class ScenarioIndex extends DefaultFolder {
     return { UcpComponent: [ScenarioIndexModel] };
   }
 
+  init(model) {
+    return super.init(model); // typed JSON init { name, profile? } (oopPO R7a): profile is OPTIONAL because the MODEL defaults it (the initializer of ScenarioIndexModel.profile)
+  }
+
   get profile() {
     const m = this.model;
     return m instanceof ScenarioIndexModel ? m.profile : undefined;

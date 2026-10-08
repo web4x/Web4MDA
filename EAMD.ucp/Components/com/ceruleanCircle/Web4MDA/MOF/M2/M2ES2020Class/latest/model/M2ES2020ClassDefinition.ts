@@ -514,7 +514,7 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`];",
+            "return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];",
           ],
           visibility: 'protected',
         }),
@@ -983,6 +983,7 @@ export class M2ES2020ClassDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '2d80c112-d4b6-4a69-9924-30ee547b46e8',
@@ -993,6 +994,7 @@ export class M2ES2020ClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

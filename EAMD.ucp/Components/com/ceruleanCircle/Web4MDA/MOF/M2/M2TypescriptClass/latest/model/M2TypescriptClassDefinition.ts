@@ -160,6 +160,7 @@ export class M2TypescriptClassDefinition {
             '  target,',
             "  multiplicity: '1',",
             "  redefines: '',",
+            "  initializer: '',",
             '});',
           ],
           visibility: 'private',
@@ -314,7 +315,7 @@ export class M2TypescriptClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];",
+            "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];",
           ],
           visibility: 'protected',
           isOverride: true,
@@ -547,6 +548,7 @@ export class M2TypescriptClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '0cea36a4-0814-4d54-b966-8803fde44253',
@@ -557,6 +559,7 @@ export class M2TypescriptClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

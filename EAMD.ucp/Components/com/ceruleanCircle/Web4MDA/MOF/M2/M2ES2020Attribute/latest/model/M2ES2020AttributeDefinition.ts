@@ -57,6 +57,7 @@ export class M2ES2020AttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '1e6b8dff-68a6-41cb-a429-89b57deddb2d',
@@ -67,6 +68,7 @@ export class M2ES2020AttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -98,6 +98,7 @@ export class NpmPackageModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

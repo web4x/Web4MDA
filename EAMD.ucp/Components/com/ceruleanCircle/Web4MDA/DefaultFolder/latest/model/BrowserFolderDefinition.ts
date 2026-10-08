@@ -137,6 +137,7 @@ export class BrowserFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'df8bb867-56ed-4f90-b4c2-7600094cb66c',
@@ -146,6 +147,7 @@ export class BrowserFolderDefinition {
           target: 'Process',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '14bf8c4d-5e0f-4fb9-aade-3e9fbb96363c',
@@ -155,6 +157,7 @@ export class BrowserFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

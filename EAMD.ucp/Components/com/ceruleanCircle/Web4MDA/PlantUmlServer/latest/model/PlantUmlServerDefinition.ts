@@ -178,6 +178,7 @@ export class PlantUmlServerDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

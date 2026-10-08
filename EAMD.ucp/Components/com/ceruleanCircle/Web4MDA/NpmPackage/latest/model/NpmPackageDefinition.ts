@@ -278,6 +278,7 @@ export class NpmPackageDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

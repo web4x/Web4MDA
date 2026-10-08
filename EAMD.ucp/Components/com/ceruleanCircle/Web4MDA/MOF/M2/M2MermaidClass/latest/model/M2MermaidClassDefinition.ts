@@ -217,6 +217,7 @@ export class M2MermaidClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '5aac49a0-45ab-450d-bf92-4f676d4691cb',
@@ -227,6 +228,7 @@ export class M2MermaidClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

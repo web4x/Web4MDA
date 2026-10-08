@@ -113,6 +113,7 @@ export class ThinglishParserDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

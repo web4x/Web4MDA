@@ -168,6 +168,7 @@ export class M1SampleDefinition {
             '          target: child.uuid,',
             '          multiplicity: end.multiplicity,',
             "          redefines: '',",
+            "          initializer: '',",
             '        }),',
             '      );',
             '    }',
@@ -445,6 +446,7 @@ export class M1SampleDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

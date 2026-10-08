@@ -698,6 +698,7 @@ export class M2OoshClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '5272b092-d505-42a2-bf9d-43d86592283e',
@@ -708,6 +709,7 @@ export class M2OoshClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

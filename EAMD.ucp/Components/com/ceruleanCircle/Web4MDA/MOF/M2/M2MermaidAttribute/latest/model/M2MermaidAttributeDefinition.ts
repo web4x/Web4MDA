@@ -58,6 +58,7 @@ export class M2MermaidAttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'd45a86cf-a70c-4d7d-aad4-f1310fcba79e',
@@ -68,6 +69,7 @@ export class M2MermaidAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

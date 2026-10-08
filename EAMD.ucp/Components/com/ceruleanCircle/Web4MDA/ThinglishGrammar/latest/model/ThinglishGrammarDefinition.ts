@@ -199,6 +199,7 @@ export class ThinglishGrammarDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

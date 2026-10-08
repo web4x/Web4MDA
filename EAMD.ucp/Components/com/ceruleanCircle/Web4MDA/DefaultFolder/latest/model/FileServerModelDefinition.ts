@@ -42,6 +42,7 @@ export class FileServerModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '14ca2c32-29ec-4dcc-82e5-4905ee324036',
@@ -51,6 +52,7 @@ export class FileServerModelDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

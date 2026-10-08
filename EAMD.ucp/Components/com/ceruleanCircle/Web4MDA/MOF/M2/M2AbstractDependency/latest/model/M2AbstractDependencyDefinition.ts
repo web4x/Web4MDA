@@ -215,6 +215,7 @@ export class M2AbstractDependencyDefinition {
           target: 'M2AbstractCollection',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '3df10f85-6f6f-4850-b88e-01ebc6e564db',
@@ -224,6 +225,7 @@ export class M2AbstractDependencyDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

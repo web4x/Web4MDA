@@ -59,6 +59,7 @@ export class UnitDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

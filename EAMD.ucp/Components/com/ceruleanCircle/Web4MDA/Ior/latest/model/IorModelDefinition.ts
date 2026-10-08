@@ -43,6 +43,7 @@ export class IorModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '23a66446-d794-4997-8740-b1a3e09c78d1',
@@ -52,6 +53,7 @@ export class IorModelDefinition {
           target: 'RepositoryId',
           multiplicity: '0..1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '0fd14c27-a55f-4ed0-9c3c-9055ba90ad75',
@@ -61,6 +63,7 @@ export class IorModelDefinition {
           target: 'TaggedProfile',
           multiplicity: '1..n',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

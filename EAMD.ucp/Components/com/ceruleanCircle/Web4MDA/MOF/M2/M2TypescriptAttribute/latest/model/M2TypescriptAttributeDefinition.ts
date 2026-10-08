@@ -60,6 +60,7 @@ export class M2TypescriptAttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'e7dc64b5-c52f-4201-bf34-65ca86395cd6',
@@ -70,6 +71,7 @@ export class M2TypescriptAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

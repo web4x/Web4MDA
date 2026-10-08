@@ -414,6 +414,7 @@ export class UcpUnitDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'a2296e07-2aff-4f8a-b386-31f51cc13ffb',
@@ -423,6 +424,7 @@ export class UcpUnitDefinition {
           target: 'Unit',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '7ee570cc-16d1-4a34-b63d-3b795c5d261b',
@@ -432,6 +434,7 @@ export class UcpUnitDefinition {
           target: 'Tree',
           multiplicity: '0..1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

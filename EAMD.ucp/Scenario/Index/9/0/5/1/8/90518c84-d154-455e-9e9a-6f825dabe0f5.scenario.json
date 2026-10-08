@@ -1,0 +1,83 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/90518c84-d154-455e-9e9a-6f825dabe0f5",
+  "model": {
+    "uuid": "90518c84-d154-455e-9e9a-6f825dabe0f5",
+    "references": [],
+    "name": "UnknownTaggedComponent",
+    "displayName": "Unknown Tagged Component",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "90518c84-d154-455e-9e9a-6f825dabe0f5",
+      "references": [],
+      "name": "UnknownTaggedComponent",
+      "displayName": "Unknown Tagged Component",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "A TaggedComponent whose tag no class knows (rule 6, CORBA): PRESERVED, never dropped — its raw JSON is kept in `data` and re-emitted unchanged. Spec 14 I3.",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA.Ior",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {
+        "TaggedComponent": [
+          "TaggedComponentModel"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "74587a9a-9c7e-4db9-9ade-d84c8d2fca6f",
+          "references": [],
+          "name": "TaggedComponent",
+          "displayName": "Tagged Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "TaggedComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "60b5145c-2281-4727-b80f-5feaeac16f96",
+          "references": [],
+          "name": "TaggedComponentModel",
+          "displayName": "Tagged Component Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "TaggedComponentModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "41f31cdf-a392-4322-8ae2-db26ac33c0cc",
+          "references": [],
+          "name": "extends TaggedComponent",
+          "displayName": "extends Tagged Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "TaggedComponent",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

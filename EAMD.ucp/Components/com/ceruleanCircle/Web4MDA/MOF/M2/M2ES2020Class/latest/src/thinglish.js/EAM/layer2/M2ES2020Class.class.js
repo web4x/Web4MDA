@@ -157,7 +157,7 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   relationshipFieldLines(end) {
-    return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
   }
 
   relationshipMemberLines(_end, _c) {

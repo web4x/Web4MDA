@@ -155,6 +155,7 @@ export class DefaultFileDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'b46607c9-226a-4793-b4f1-77c8c943e2e4',
@@ -164,6 +165,7 @@ export class DefaultFileDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

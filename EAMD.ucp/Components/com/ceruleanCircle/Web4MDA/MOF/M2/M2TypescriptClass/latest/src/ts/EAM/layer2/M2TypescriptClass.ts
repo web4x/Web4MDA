@@ -71,6 +71,7 @@ export class M2TypescriptClass extends M2ES2020Class {
       target,
       multiplicity: '1',
       redefines: '',
+      initializer: '',
     });
   }
 
@@ -122,7 +123,7 @@ export class M2TypescriptClass extends M2ES2020Class {
 
   /** In a class: a typed field, `parent: Tree | undefined = undefined;`. */
   protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
-    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
   }
 
   /** In an interface: `abstract get parent(): Tree | undefined;`. */

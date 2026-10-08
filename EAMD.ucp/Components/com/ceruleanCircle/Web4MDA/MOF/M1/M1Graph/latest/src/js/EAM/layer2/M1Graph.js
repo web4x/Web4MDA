@@ -185,6 +185,7 @@ export class M1Graph extends UcpComponent {
       target,
       multiplicity: '1',
       redefines: '',
+      initializer: '',
     });
   }
 }

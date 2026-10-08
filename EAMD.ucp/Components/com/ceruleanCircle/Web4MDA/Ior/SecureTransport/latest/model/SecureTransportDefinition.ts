@@ -74,6 +74,7 @@ export class SecureTransportDefinition {
           target: 'TaggedComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

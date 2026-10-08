@@ -71,6 +71,7 @@ export class ThinglishGrammarModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -55,6 +55,7 @@ export class M1Sample extends UcpComponent<ClassModel> {
               target: child.uuid,
               multiplicity: end.multiplicity,
               redefines: '',
+              initializer: '',
             }),
           );
         }

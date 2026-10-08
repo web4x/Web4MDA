@@ -48,6 +48,7 @@ export class TaggedProfileModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'a0411b95-ca23-4756-8b60-d3800a002ea3',
@@ -57,6 +58,7 @@ export class TaggedProfileModelDefinition {
           target: 'TaggedComponent',
           multiplicity: '0..n',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

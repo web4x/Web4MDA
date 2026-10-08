@@ -65,6 +65,7 @@ export class TaggedComponentDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

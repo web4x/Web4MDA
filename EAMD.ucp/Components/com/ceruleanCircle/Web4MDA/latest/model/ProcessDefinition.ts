@@ -34,6 +34,7 @@ export class ProcessDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

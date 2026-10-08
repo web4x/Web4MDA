@@ -84,6 +84,7 @@ export class RepositoryIdDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

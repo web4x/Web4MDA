@@ -78,6 +78,7 @@ export class ObjectKeyDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -36,6 +36,10 @@ export class M2AbstractRelationship extends UcpComponent {
     return this.relationship.redefines;
   }
 
+  get initializer() {
+    return this.relationship.initializer;
+  }
+
   get multiplicity() {
     return this.relationship.multiplicity === '' ? '0..1' : this.relationship.multiplicity;
   }
@@ -60,6 +64,7 @@ export class M2AbstractRelationship extends UcpComponent {
       target: '',
       multiplicity: '0..1',
       redefines: '',
+      initializer: '',
     };
   }
 }

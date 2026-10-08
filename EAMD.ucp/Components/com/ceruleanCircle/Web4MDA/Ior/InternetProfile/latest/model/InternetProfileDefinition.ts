@@ -68,6 +68,7 @@ export class InternetProfileDefinition {
           target: 'TaggedProfile',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

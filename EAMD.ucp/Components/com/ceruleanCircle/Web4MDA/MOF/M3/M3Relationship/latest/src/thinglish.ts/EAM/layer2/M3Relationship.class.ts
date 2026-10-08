@@ -35,6 +35,7 @@ export class M3Relationship extends M3Element<RelationshipModel> {
       target: this.source,
       multiplicity: '0..n',
       redefines: '',
+      initializer: '',
     });
   }
 
@@ -46,6 +47,7 @@ export class M3Relationship extends M3Element<RelationshipModel> {
       target: '',
       multiplicity: '',
       redefines: '',
+      initializer: '',
     };
   }
 }

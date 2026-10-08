@@ -313,6 +313,7 @@ export class Web4MDADefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

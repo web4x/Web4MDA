@@ -246,6 +246,7 @@ export class OoshUnitDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

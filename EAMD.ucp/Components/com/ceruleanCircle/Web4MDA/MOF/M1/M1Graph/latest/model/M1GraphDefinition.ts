@@ -458,6 +458,7 @@ export class M1GraphDefinition {
             '  target,',
             "  multiplicity: '1',",
             "  redefines: '',",
+            "  initializer: '',",
             '});',
           ],
           visibility: 'private',
@@ -472,6 +473,7 @@ export class M1GraphDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

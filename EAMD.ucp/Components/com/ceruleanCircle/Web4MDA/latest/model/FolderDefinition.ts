@@ -54,6 +54,7 @@ export class FolderDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '21b71f5e-cb3b-4b75-879d-f88baa59eaf4',
@@ -63,6 +64,7 @@ export class FolderDefinition {
           target: 'File',
           multiplicity: '0..n',
           redefines: 'children',
+          initializer: '',
         }),
       ],
     });

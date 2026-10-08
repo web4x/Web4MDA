@@ -142,6 +142,7 @@ export class NamespaceDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

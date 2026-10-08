@@ -51,6 +51,7 @@ export class AuthorityDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

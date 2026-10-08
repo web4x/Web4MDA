@@ -10,6 +10,7 @@ dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.ScenarioUnit.latest
 dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
 
 class ScenarioIndex extends DefaultFolder {
 
@@ -24,6 +25,10 @@ class ScenarioIndex extends DefaultFolder {
 
   protected override property folderKind: new () => DefaultFolder get {
     return NodeJSFolder;
+  }
+
+  override init(model?: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this {
+    return super.init(model); // typed JSON init { name, profile? } (oopPO R7a): profile is OPTIONAL because the MODEL defaults it (the initializer of ScenarioIndexModel.profile)
   }
 
   pathOf(uuid: string): string {

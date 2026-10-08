@@ -72,6 +72,7 @@ export class SpecIterationDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -115,6 +115,7 @@ export class ModelDefinition {
           target: 'Unit',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
       typeAliases: [

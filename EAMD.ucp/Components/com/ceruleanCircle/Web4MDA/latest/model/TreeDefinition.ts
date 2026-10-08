@@ -35,6 +35,7 @@ export class TreeDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'b8be8d46-1762-47c8-bc12-6c6ad553e8d2',
@@ -44,6 +45,7 @@ export class TreeDefinition {
           target: 'Tree',
           multiplicity: '0..1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'e04f60e5-3e14-46bf-92e1-8fe95427d948',
@@ -53,6 +55,7 @@ export class TreeDefinition {
           target: 'C',
           multiplicity: '0..n',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

@@ -2,7 +2,13 @@ import { InternetProfile } from '../../../../../../Ior/InternetProfile/latest/sr
 import { FileModel } from '../../../../../../latest/src/ts/EAM/layer3/FileModel.js';
 
 export class ScenarioIndexModel extends FileModel {
-  profile: InternetProfile | undefined = undefined;
+  profile: InternetProfile | undefined = new InternetProfile().init({
+    name: 'default',
+    tag: 0,
+    host: 'localhost',
+    port: 8080,
+    objectKey: undefined,
+  });
   constructor() {
     super();
   }

@@ -197,6 +197,7 @@ export class M2ThinglishClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '0709795f-827d-44d0-b1be-6eca160b8285',
@@ -207,6 +208,7 @@ export class M2ThinglishClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

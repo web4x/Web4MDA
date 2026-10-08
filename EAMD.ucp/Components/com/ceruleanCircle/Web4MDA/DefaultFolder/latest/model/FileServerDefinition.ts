@@ -507,6 +507,7 @@ export class FileServerDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '0a4bbb81-d310-44e0-9913-df7261e6fbbc',
@@ -516,6 +517,7 @@ export class FileServerDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

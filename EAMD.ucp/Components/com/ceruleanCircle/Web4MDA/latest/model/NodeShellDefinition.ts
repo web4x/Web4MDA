@@ -216,6 +216,7 @@ export class NodeShellDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

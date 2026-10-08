@@ -72,6 +72,7 @@ export class M2AbstractAttributeDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'da99b138-dd91-4bdd-9a18-425fb89802ef',
@@ -82,6 +83,7 @@ export class M2AbstractAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

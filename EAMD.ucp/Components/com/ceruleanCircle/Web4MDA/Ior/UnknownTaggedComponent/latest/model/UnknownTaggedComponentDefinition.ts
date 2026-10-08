@@ -40,6 +40,7 @@ export class UnknownTaggedComponentDefinition {
           target: 'TaggedComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

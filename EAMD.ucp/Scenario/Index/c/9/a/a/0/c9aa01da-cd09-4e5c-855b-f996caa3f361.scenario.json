@@ -1,0 +1,140 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/c9aa01da-cd09-4e5c-855b-f996caa3f361",
+  "model": {
+    "uuid": "c9aa01da-cd09-4e5c-855b-f996caa3f361",
+    "references": [],
+    "name": "TaggedProfile",
+    "displayName": "Tagged Profile",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "c9aa01da-cd09-4e5c-855b-f996caa3f361",
+      "references": [],
+      "name": "TaggedProfile",
+      "displayName": "Tagged Profile",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "Abstract CORBA TaggedProfile: one way to reach the object; concrete profiles bind their own model. Spec 14 I1.",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA.Ior",
+      "version": "latest",
+      "isAbstract": true,
+      "isInterface": false,
+      "isEntry": false,
+      "typeParameters": [
+        "M extends TaggedProfileModel = TaggedProfileModel"
+      ],
+      "typeArguments": {
+        "UcpComponent": [
+          "M"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "1416a375-6a23-48ad-a0ee-128024ea8ebc",
+          "references": [],
+          "name": "TaggedComponent",
+          "displayName": "Tagged Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "TaggedComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "4f9ea01c-ef3f-42e4-ac6a-809c9026f493",
+          "references": [],
+          "name": "TaggedProfileModel",
+          "displayName": "Tagged Profile Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "TaggedProfileModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "d156b08b-f15d-4ac3-96ed-153b0fe1bf04",
+          "references": [],
+          "name": "UcpComponent",
+          "displayName": "Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "UcpComponent",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "0b3d1cea-8e9c-451c-abd5-1477f144a13b",
+          "references": [],
+          "name": "tag",
+          "displayName": "tag",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "number",
+          "body": [
+            "return this.model.tag ?? 0;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "e327a989-c476-4120-9278-365dfed4123d",
+          "references": [],
+          "name": "components",
+          "displayName": "components",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "TaggedComponent[]",
+          "body": [
+            "return this.model.components ?? [];"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "41044b45-0dea-4aa0-a530-5e8a806e175b",
+          "references": [],
+          "name": "extends UcpComponent",
+          "displayName": "extends Ucp Component",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "UcpComponent",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

@@ -1,0 +1,243 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/464ba3b0-bb38-4966-baba-f6d15fde48d2",
+  "model": {
+    "uuid": "464ba3b0-bb38-4966-baba-f6d15fde48d2",
+    "references": [],
+    "name": "M2AbstractClass",
+    "displayName": "M2 Abstract Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "464ba3b0-bb38-4966-baba-f6d15fde48d2",
+      "references": [],
+      "name": "M2AbstractClass",
+      "displayName": "M2 Abstract Class",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M2",
+      "language": "",
+      "namespace": "Web4MDA.MOF.M2",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "783e88ce-21a8-4e3c-a970-abfb857c9389",
+          "references": [],
+          "name": "ClassModel",
+          "displayName": "Class Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "ClassModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "3c4567cd-9d0b-43d0-be9a-3b1a6f097ec6",
+          "references": [],
+          "name": "Init",
+          "displayName": "Init",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "Model",
+          "isInterface": false,
+          "isTypeOnly": true
+        },
+        {
+          "uuid": "0edc798d-1248-44f2-bc6d-5cce20444acc",
+          "references": [],
+          "name": "M1Catalog",
+          "displayName": "M1 Catalog",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M1Catalog",
+          "isInterface": false,
+          "isTypeOnly": true
+        },
+        {
+          "uuid": "186c98e3-dda4-4477-a77c-13cd42381019",
+          "references": [],
+          "name": "M1Class",
+          "displayName": "M1 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M1Class",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "212aab8f-70e6-467e-8840-0f4481683d2f",
+          "references": [],
+          "name": "M2TypescriptClass",
+          "displayName": "M2 Typescript Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M2TypescriptClass",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "184199b3-3ce3-4aad-b054-a9b7f5892e21",
+          "references": [],
+          "name": "M3Class",
+          "displayName": "M3 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "M3Class",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "5a581d3d-e8ae-4ee2-9ed3-b3ed2d2f5c22",
+          "references": [],
+          "name": "create",
+          "displayName": "create",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "fa70f8a1-5df3-49b4-9762-b5d54bf6d5a6",
+              "references": [],
+              "name": "classModel",
+              "displayName": "class Model",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "ClassModel",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "M1Class",
+          "body": [
+            "const m1 = new ClassModel().init({",
+            "  ...classModel.toJSON(),",
+            "  isAbstract: true,",
+            "});",
+            "return super.create(m1);"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "19a9e4b4-4c28-4940-b863-0d7245f2712e",
+          "references": [],
+          "name": "createExisting",
+          "displayName": "create Existing",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "f52a5c2a-aa57-4d5e-9168-e1ef7378a58f",
+              "references": [],
+              "name": "catalog",
+              "displayName": "catalog",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "M1Catalog",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "M1Class[]",
+          "body": [
+            "this.resolving(catalog);",
+            "return catalog.abstractClasses().map((c) => this.create(c));"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "50165e96-321e-40f5-a09a-aa1ea41035db",
+          "references": [],
+          "name": "defaults",
+          "displayName": "defaults",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Init<ClassModel>",
+          "body": [
+            "return {",
+            "  ...super.defaults(),",
+            "  name: 'M2AbstractClass',",
+            "  isAbstract: true,",
+            "};"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "b98eaba7-5f7d-400e-8c82-0d5d17790130",
+          "references": [],
+          "name": "extends M2TypescriptClass",
+          "displayName": "extends M2 Typescript Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "M2TypescriptClass",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        },
+        {
+          "uuid": "4bfbfec2-dd22-4bfd-a67e-22ebbd9fddc6",
+          "references": [],
+          "name": "instanceOf M3Class",
+          "displayName": "instance Of M3 Class",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractClass called new M3Class()) — spec/mof-self.md rule 2",
+          "kind": "instanceOf",
+          "source": "",
+          "target": "M3Class",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

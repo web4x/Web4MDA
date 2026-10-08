@@ -81,6 +81,7 @@ export class M2AbstractCollectionDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: '02f385a2-16c2-46d8-bee1-9988f0e17951',
@@ -91,6 +92,7 @@ export class M2AbstractCollectionDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

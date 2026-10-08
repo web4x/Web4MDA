@@ -99,6 +99,16 @@ export class M2AbstractRelationshipDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '2fdb8d03-f390-46aa-87b3-885fa44d8e4a',
+          name: 'initializer',
+          returnType: 'string',
+          body: [
+            'return this.relationship.initializer;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '8488a731-9eea-452e-978c-1b9a9fb3bcd2',
           name: 'multiplicity',
           returnType: "RelationshipModel['multiplicity']",
@@ -149,6 +159,7 @@ export class M2AbstractRelationshipDefinition {
             "  target: '',",
             "  multiplicity: '0..1',",
             "  redefines: '',",
+            "  initializer: '',",
             '};',
           ],
           visibility: 'protected',
@@ -164,6 +175,7 @@ export class M2AbstractRelationshipDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'c5b66915-d25b-4487-a93d-cb4729d32278',
@@ -174,6 +186,7 @@ export class M2AbstractRelationshipDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

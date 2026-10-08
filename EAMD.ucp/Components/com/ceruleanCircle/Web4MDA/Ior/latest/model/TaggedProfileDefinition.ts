@@ -69,6 +69,7 @@ export class TaggedProfileDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

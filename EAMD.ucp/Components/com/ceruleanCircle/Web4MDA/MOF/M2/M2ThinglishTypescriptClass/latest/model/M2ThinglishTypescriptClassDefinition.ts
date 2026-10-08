@@ -135,6 +135,7 @@ export class M2ThinglishTypescriptClassDefinition {
           target: 'M2TypescriptClass',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'fe4e07f7-bedf-4aa8-bdd0-c4be74d0af6a',
@@ -145,6 +146,7 @@ export class M2ThinglishTypescriptClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

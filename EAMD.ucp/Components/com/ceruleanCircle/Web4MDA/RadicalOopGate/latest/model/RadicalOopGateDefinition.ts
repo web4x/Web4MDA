@@ -68,6 +68,7 @@ export class RadicalOopGateDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

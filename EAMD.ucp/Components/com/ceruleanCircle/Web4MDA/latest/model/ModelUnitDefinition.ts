@@ -63,6 +63,7 @@ export class ModelUnitDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

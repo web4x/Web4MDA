@@ -74,8 +74,33 @@ export class ScenarioIndexDefinition {
           name: 'SpecIteration',
           declaredBy: 'SpecIteration',
         }),
+        new ImportModel().init({
+          uuid: 'f663337c-23fc-4772-8f2d-47e888c00989',
+          name: 'Init',
+          declaredBy: 'Model',
+          isTypeOnly: true,
+        }),
       ],
       methods: [
+        new MethodModel().init({
+          uuid: '3c4d9372-1c57-4be7-9a23-3ef85f745893',
+          name: 'init',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '7a590cd4-7b4c-4b1c-abc8-2a65fac80944',
+              name: 'model',
+              type: "(Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel",
+              defaultValue: '',
+              isOptional: true,
+            }),
+          ],
+          returnType: 'this',
+          body: [
+            'return super.init(model); // typed JSON init { name, profile? } (oopPO R7a): profile is OPTIONAL because the MODEL defaults it (the initializer of ScenarioIndexModel.profile)',
+          ],
+          visibility: 'public',
+          isOverride: true,
+        }),
         new MethodModel().init({
           uuid: '01f4f118-58ea-475b-baa7-e55dcc90aaa7',
           name: 'profile',
@@ -400,6 +425,7 @@ export class ScenarioIndexDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

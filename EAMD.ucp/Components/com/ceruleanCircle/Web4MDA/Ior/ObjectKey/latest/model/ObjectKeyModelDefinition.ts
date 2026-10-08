@@ -48,6 +48,7 @@ export class ObjectKeyModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'd19b9cea-30e6-40c0-b8d2-b24fb4b95f81',
@@ -57,6 +58,7 @@ export class ObjectKeyModelDefinition {
           target: 'RepositoryId',
           multiplicity: '0..1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

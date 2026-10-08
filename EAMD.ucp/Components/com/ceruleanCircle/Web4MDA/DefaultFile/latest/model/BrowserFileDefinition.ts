@@ -151,6 +151,7 @@ export class BrowserFileDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'c51ce26a-410e-494a-9496-50c4c2a2935d',
@@ -160,6 +161,7 @@ export class BrowserFileDefinition {
           target: 'Process',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
         new RelationshipModel().init({
           uuid: 'bb39293a-94f3-4603-942c-a8b87d670749',
@@ -169,6 +171,7 @@ export class BrowserFileDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

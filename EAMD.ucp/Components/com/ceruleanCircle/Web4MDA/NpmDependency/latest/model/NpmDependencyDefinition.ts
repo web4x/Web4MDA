@@ -62,6 +62,7 @@ export class NpmDependencyDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

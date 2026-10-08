@@ -1,0 +1,99 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/349f4190-7d3b-48ff-b3ab-989bb484d600",
+  "model": {
+    "uuid": "349f4190-7d3b-48ff-b3ab-989bb484d600",
+    "references": [],
+    "name": "FileServerModel",
+    "displayName": "File Server Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "349f4190-7d3b-48ff-b3ab-989bb484d600",
+      "references": [],
+      "name": "FileServerModel",
+      "displayName": "File Server Model",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": false,
+      "typeParameters": [],
+      "typeArguments": {},
+      "imports": [
+        {
+          "uuid": "a1026cfc-4c24-4d06-ac32-64e61f0ecb62",
+          "references": [],
+          "name": "ItemModel",
+          "displayName": "Item Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "ItemModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [
+        {
+          "uuid": "1b5322c5-894a-4140-911a-9b97207ace4c",
+          "references": [],
+          "name": "port",
+          "displayName": "port",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "type": "",
+          "visibility": "public",
+          "initializer": "0",
+          "fallbacks": [],
+          "isOverride": false,
+          "isStatic": false,
+          "isReadonly": false
+        }
+      ],
+      "methods": [],
+      "relationships": [
+        {
+          "uuid": "00c7f1da-e797-4410-8206-cd6965f602b9",
+          "references": [],
+          "name": "extends ItemModel",
+          "displayName": "extends Item Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "ItemModel",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        },
+        {
+          "uuid": "14ca2c32-29ec-4dcc-82e5-4905ee324036",
+          "references": [],
+          "name": "",
+          "displayName": "",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "containedBy",
+          "source": "FileServerModel",
+          "target": "DefaultFolder",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

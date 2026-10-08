@@ -46,6 +46,7 @@ export class FileDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

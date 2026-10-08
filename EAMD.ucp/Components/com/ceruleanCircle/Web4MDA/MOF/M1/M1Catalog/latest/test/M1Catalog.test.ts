@@ -5,6 +5,8 @@ import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
@@ -14,6 +16,9 @@ import { Source } from '../../../../../latest/test/Source.js';
 import { Child } from '../../../../../latest/test/Child.js';
 import { PureLayout } from '../../../../../latest/test/PureLayout.js';
 import { Scratch } from '../../../../../latest/test/Scratch.js';
+import { M2TypescriptClass } from '../../../../M2/M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
+import { M2ES2020Class } from '../../../../M2/M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
+import type { M2AbstractRelationship } from '../../../../M2/M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
 
 // pure Thinglish (.thing) layout: ONE owner of the derivation (oopTester's PureLayout, from the MODEL, never the renderer) —
 // plan 2026-10-03: every class its own file, every model an interface (nothing inlined, nothing renamed)
@@ -488,4 +493,163 @@ describe('M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; 
     expect(loaded.status).toBe(0);
     expect(Number(loaded.stdout)).toBe(names.length);
   }, 15000); // budget: two tsx child processes, 1.4 s measured alone; ~2.5x a full-load estimate
+});
+
+/**
+ * R7a (spec/scenario.md §1, Tron 2026-10-08; ruling A): the generate path FILLS the live store — one scenario per catalogued
+ * CLASS (its ClassModel as data in a ScenarioUnit, uuid = the ClassModel's stable catalog uuid). Every expectation is DERIVED
+ * from the catalog; the gates read the COMMITTED store of this checkout; the seeds run on a scratch copy.
+ */
+describe('R7a — the live store holds EVERY catalogued class, once, idempotently (EAMD.ucp/Scenario/Index)', () => {
+  /** The stored scenario files below an Index root, as uuids, and their bytes. */
+  class StoreAudit {
+    root = '';
+    constructor() {}
+    init(root: string): this {
+      this.root = root;
+      return this;
+    }
+    files(dir: string = this.root): string[] {
+      if (!existsSync(dir)) return [];
+      return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.files(`${dir}/${e.name}`) : e.name.endsWith('.scenario.json') ? [`${dir}/${e.name}`] : []));
+    }
+    uuids(): string[] {
+      return this.files().map((f) => (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort();
+    }
+    bytes(): Map<string, string> {
+      return new Map(this.files().map((f) => [f, readFileSync(f, 'utf8')]));
+    }
+    /** The catalogued classes WITHOUT a scenario — named, so a RED says which unit. */
+    missing(catalog: M1Catalog): string[] {
+      const stored = new Set(this.uuids());
+      return catalog.classes().filter((c) => !stored.has(c.uuid)).map((c) => c.name);
+    }
+  }
+
+  const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
+
+  it('count == catalog: the committed Index holds exactly one scenario per catalogued class — none missing, none extra (derived)', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    expect(catalog.classes().length).toBeGreaterThan(50); // non-vacuous
+    expect(live().missing(catalog), 'a catalogued class with no scenario').toEqual([]);
+    expect(live().uuids()).toEqual(catalog.classes().map((c) => c.uuid).sort());
+  });
+
+  it('every get(uuid) answers the TYPED ClassModel of exactly that class — same uuid, name and JSON as the catalog', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    for (const c of catalog.classes()) {
+      const stored = await catalog.storedClass(c.uuid);
+      expect(stored, c.name).toBeInstanceOf(ClassModel);
+      expect([stored.uuid, stored.name], c.name).toEqual([c.uuid, c.name]);
+      expect(JSON.stringify(stored), c.name).toBe(JSON.stringify(c));
+    }
+  });
+
+  it('a 2nd store() is IDEMPOTENT: 0 new files, 0 changed bytes (put addresses by the stable uuid)', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-idempotent')}/`; // a SCRATCH store: the suite never rewrites the committed Index (AC2b b)
+    const scratch = (): StoreAudit => new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+    await new M1Catalog().init().store(home);
+    const before = scratch().bytes();
+    expect(before.size).toBe(new M1Catalog().init().classes().length);
+    await new M1Catalog().init().store(home);
+    const after = scratch().bytes();
+    expect([...after.keys()].filter((f) => !before.has(f)), 'new files').toEqual([]);
+    expect([...after].filter(([f, b]) => before.get(f) !== b).map(([f]) => f), 'changed bytes').toEqual([]);
+  });
+
+  it('seed DROP ONE PUT -> RED by unit: a store missing one class names exactly that class', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-drop')}/`;
+    const [victim, ...rest] = catalog.classes();
+    if (victim === undefined) throw new Error('fixture: empty catalog');
+    class DropOne extends M1Catalog {
+      override classes(): ClassModel[] {
+        return rest; // the seed: one class is never put
+      }
+    }
+    await new DropOne().init().store(home);
+    expect(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).missing(catalog)).toEqual([victim.name]);
+  });
+
+  it('seed RE-MINTED uuid -> RED: a scenario minted afresh per run is a NEW file on the 2nd run (the duplicate-mint hazard)', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7a-remint')}/`;
+    class Reminting extends M1Catalog {
+      override scenarioOf(c: ClassModel): ScenarioUnit {
+        const id = crypto.randomUUID(); // the seed: the scenario's identity (its CARRIED model's uuid) minted afresh per run
+        return new ScenarioUnit().init({
+          uuid: id,
+          name: c.name,
+          model: { ...JSON.parse(JSON.stringify(c)), uuid: id },
+          ior: undefined,
+          ownerIor: undefined,
+        });
+      }
+    }
+    const audit = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+    await new Reminting().init().store(home);
+    const first = audit.files().length;
+    await new Reminting().init().store(home);
+    expect(audit.files().length, 'a re-mint doubles the store').toBe(first * 2);
+    expect(audit.missing(new M1Catalog().init()).length, 'and no class is findable by its own uuid').toBe(first);
+  });
+});
+
+/**
+ * R7a authority (Tron: a configurable MODEL default; oopPO: the METAMODEL way, efc8e444). ScenarioIndexModel.profile's DEFAULT
+ * lives in ONE fact — its RelationshipModel.initializer — and EVERY target renders it; the store carries that default only.
+ */
+describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target renders; the store carries only the default', () => {
+  const catalog = new M1Catalog().init();
+  const marker = /host: 'localhost',\s+port: 8080/;
+  /** The renderer gate: a language that drops the end's initializer is named. */
+  const unrendered = (language: M2ES2020Class): string[] => {
+    const source = language.within(catalog.homeLayout()).createExisting(catalog).find((m1) => m1.name === 'ScenarioIndexModel')?.toSource() ?? ''; // the production path; render only, nothing written
+    return marker.test(source) ? [] : [`${language.constructor.name}: ScenarioIndexModel.profile renders no initializer`];
+  };
+
+  it('every target that renders an end renders its initializer (TS, ES2020, Thinglish ts/js, Thing, PlantUML)', () => {
+    const rendering = catalog.languages().filter((l) => !['M2MermaidClass', 'M2OoshClass'].includes(l.constructor.name)); // Mermaid shows no initializer (as for attributes); OOSH renders no ends
+    expect(rendering.map((l) => l.constructor.name)).toEqual(expect.arrayContaining(['M2TypescriptClass', 'M2ES2020Class', 'M2ThinglishTypescriptClass', 'M2ThinglishClass', 'M2ThingClass', 'M2PlantUmlClass']));
+    expect(rendering.flatMap((l) => unrendered(l))).toEqual([]);
+  });
+
+  it('is failable PER RENDERER: a TS and an ES2020 renderer that still hard-code undefined are each RED by name (seed -> RED)', () => {
+    class HardCodedTypescript extends M2TypescriptClass {
+      protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
+        return [`  ${end.name}: ${this.endType(end)} = ${end.isMany ? '[]' : 'undefined'};`]; // the seed: the pre-R7a body
+      }
+    }
+    class HardCodedES2020 extends M2ES2020Class {
+      protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
+        return [`  ${end.name} = ${end.isMany ? '[]' : 'undefined'};`]; // the seed: the pre-R7a body
+      }
+    }
+    expect(unrendered(new HardCodedTypescript().init())).toEqual(['HardCodedTypescript: ScenarioIndexModel.profile renders no initializer']);
+    expect(unrendered(new HardCodedES2020().init())).toEqual(['HardCodedES2020: ScenarioIndexModel.profile renders no initializer']);
+  });
+
+  it('the live Index is a typed JSON init {name}: its profile IS the model default (localhost:8080), never a production authority', () => {
+    expect(catalog.liveIndex().profile?.address).toBe('localhost:8080');
+    expect(readFileSync('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts', 'utf8')).not.toMatch(/new ScenarioIndexModel\(|new InternetProfile\(/);
+  });
+
+  /** Index files whose stored authority is not the default (or that name a production host / port 1234). */
+  const foreignAuthority = (files: Record<string, string>): string[] =>
+    Object.entries(files)
+      .filter(([, text]) => !text.includes('ior:instance://localhost:8080/') || /wo-da|"port":\s*1234\b|:1234\//.test(text))
+      .map(([f]) => f);
+
+  it('acceptance (a): EVERY committed Index file carries the DEFAULT authority — no port 1234, no production host', () => {
+    const root = 'EAMD.ucp/Scenario/Index';
+    const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.scenario.json') ? [`${dir}/${e.name}`] : []));
+    const files = Object.fromEntries(walk(root).map((f) => [f, readFileSync(f, 'utf8')]));
+    expect(Object.keys(files)).toHaveLength(catalog.classes().length);
+    expect(foreignAuthority(files)).toEqual([]);
+    expect(foreignAuthority({ seeded: '{ "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/x" }' })).toEqual(['seeded']); // the seed -> RED
+  });
 });

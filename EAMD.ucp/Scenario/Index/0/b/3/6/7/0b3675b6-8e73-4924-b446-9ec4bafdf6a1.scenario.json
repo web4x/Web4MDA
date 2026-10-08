@@ -1,0 +1,416 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ScenarioUnit.latest/0b3675b6-8e73-4924-b446-9ec4bafdf6a1",
+  "model": {
+    "uuid": "0b3675b6-8e73-4924-b446-9ec4bafdf6a1",
+    "references": [],
+    "name": "NodeShell",
+    "displayName": "Node Shell",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "model": {
+      "uuid": "0b3675b6-8e73-4924-b446-9ec4bafdf6a1",
+      "references": [],
+      "name": "NodeShell",
+      "displayName": "Node Shell",
+      "icon": "symbol-misc",
+      "badge": "M1",
+      "description": "a Web4MDA unit",
+      "level": "M1",
+      "language": "",
+      "namespace": "Web4MDA",
+      "version": "latest",
+      "isAbstract": false,
+      "isInterface": false,
+      "isEntry": true,
+      "typeParameters": [],
+      "typeArguments": {
+        "UcpUnit": [
+          "NodeShellModel"
+        ]
+      },
+      "imports": [
+        {
+          "uuid": "f6e2da6e-5206-4d68-9e7a-05cf504db58e",
+          "references": [],
+          "name": "NodeShellModel",
+          "displayName": "Node Shell Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "NodeShellModel",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "cdba1e70-4191-457e-9458-e07f6ce1f087",
+          "references": [],
+          "name": "NodeJSFile",
+          "displayName": "Node JS File",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "NodeJSFile",
+          "isInterface": false,
+          "isTypeOnly": false
+        },
+        {
+          "uuid": "9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e",
+          "references": [],
+          "name": "UcpUnit",
+          "displayName": "Ucp Unit",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "declaredBy": "UcpUnit",
+          "isInterface": false,
+          "isTypeOnly": false
+        }
+      ],
+      "attributes": [],
+      "methods": [
+        {
+          "uuid": "8fa1e055-aa24-41ac-8b92-3e9bde94eb92",
+          "references": [],
+          "name": "defaultModel",
+          "displayName": "default Model",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "NodeShellModel",
+          "body": [
+            "return new NodeShellModel();"
+          ],
+          "visibility": "protected",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "1559fac5-092b-47a3-8264-5f39b59e8b41",
+          "references": [],
+          "name": "isNode",
+          "displayName": "is Node",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "boolean",
+          "body": [
+            "return globalThis.process?.versions?.node !== undefined;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": true,
+          "typeParameters": []
+        },
+        {
+          "uuid": "18b0a9f9-bf40-42ea-9c4f-a28f367187e9",
+          "references": [],
+          "name": "packageRoot",
+          "displayName": "package Root",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<{ url: URL; marker: string }>",
+          "body": [
+            "return this.nearest('package.json');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "fb72c9cc-c65a-4ca2-9396-da8f5d2a7fad",
+          "references": [],
+          "name": "repositoryRoot",
+          "displayName": "repository Root",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<{ url: URL; marker: string }>",
+          "body": [
+            "return this.nearest('.git');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "5c262e63-3f5d-4858-9883-b4e387e36358",
+          "references": [],
+          "name": "nearest",
+          "displayName": "nearest",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "a91d5a64-2c1e-4ade-93cc-c5e2a729be8e",
+              "references": [],
+              "name": "marker",
+              "displayName": "marker",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Promise<{ url: URL; marker: string }>",
+          "body": [
+            "const searched = [];",
+            "let url = new URL('../', import.meta.url);",
+            "for (let up = 0; up < 40; up += 1) {",
+            "  searched.push(url.pathname);",
+            "  const at = new NodeJSFile().init({",
+            "    name: decodeURIComponent(new URL(marker, url).pathname), // a ROOT unit: its name is its absolute place",
+            "  });",
+            "  if (await at.exists()) return { url, marker };",
+            "  const parent = new URL('../', url);",
+            "  if (parent.href === url.href) break;",
+            "  url = parent;",
+            "}",
+            "throw new Error(`NodeShell: no ${marker} found in any ancestor of ${import.meta.url} — searched ${searched.join(', ')}`);"
+          ],
+          "visibility": "private",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "2ff0817d-2389-4f63-a9c2-d0a233aef7a5",
+          "references": [],
+          "name": "root",
+          "displayName": "root",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<string>",
+          "body": [
+            "return decodeURIComponent((await this.packageRoot()).url.pathname).replace(/\\/$/, '');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "f15dd66d-49da-43eb-a4e8-2104668f9b14",
+          "references": [],
+          "name": "exists",
+          "displayName": "exists",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "fbe9bb5d-0e1e-440b-a49c-d85d0823a68e",
+              "references": [],
+              "name": "relativePath",
+              "displayName": "relative Path",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Promise<boolean>",
+          "body": [
+            "const at = new NodeJSFile().init({",
+            "  name: decodeURIComponent(new URL(relativePath, (await this.packageRoot()).url).pathname),",
+            "});",
+            "return at.exists();"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "c27b74a5-a392-47ab-b870-66210f94cb5c",
+          "references": [],
+          "name": "installed",
+          "displayName": "installed",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<boolean>",
+          "body": [
+            "return this.exists('node_modules');"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "a4ea51de-ea83-4a9f-8b93-569b578a5647",
+          "references": [],
+          "name": "run",
+          "displayName": "run",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "9e4532e4-a918-45c2-8fd6-967551163153",
+              "references": [],
+              "name": "command",
+              "displayName": "command",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "Promise<number>",
+          "body": [
+            "const child = await import('node:child_process');",
+            "const root = await this.root();",
+            "const result = child.spawnSync('node', [`${root}/scripts/node22.mjs`, command], { stdio: 'inherit', cwd: root });",
+            "return result.status ?? 1;"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "30c29b33-b0f1-4849-aa11-7170176702ab",
+          "references": [],
+          "name": "install",
+          "displayName": "install",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [],
+          "returnType": "Promise<boolean>",
+          "body": [
+            "if (await this.installed()) return true;",
+            "await this.run('npm install --no-audit --no-fund');",
+            "return this.installed();"
+          ],
+          "visibility": "public",
+          "isStatic": false,
+          "isOverride": false,
+          "isAbstract": false,
+          "isAsync": true,
+          "isGetter": false,
+          "typeParameters": []
+        },
+        {
+          "uuid": "ab9479df-f785-4ed8-92d4-1d65e8bfc2aa",
+          "references": [],
+          "name": "start",
+          "displayName": "start",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "parameters": [
+            {
+              "uuid": "251cf913-11bd-4824-b62f-61b6000cb7ae",
+              "references": [],
+              "name": "argv",
+              "displayName": "argv",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "readonly string[]",
+              "defaultValue": "globalThis.process?.argv ?? []",
+              "isOptional": false,
+              "isRest": false
+            },
+            {
+              "uuid": "953c09c4-0c48-48e1-aee5-59e724ba6b35",
+              "references": [],
+              "name": "entry",
+              "displayName": "entry",
+              "icon": "symbol-misc",
+              "badge": "M1",
+              "description": "a Web4MDA unit",
+              "type": "string",
+              "defaultValue": "import.meta.url",
+              "isOptional": false,
+              "isRest": false
+            }
+          ],
+          "returnType": "boolean",
+          "body": [
+            "return super.start(argv, entry);"
+          ],
+          "visibility": "public",
+          "isStatic": true,
+          "isOverride": true,
+          "isAbstract": false,
+          "isAsync": false,
+          "isGetter": false,
+          "typeParameters": []
+        }
+      ],
+      "relationships": [
+        {
+          "uuid": "be8426f9-9224-48d0-b052-d1fe1def782a",
+          "references": [],
+          "name": "extends UcpUnit",
+          "displayName": "extends Ucp Unit",
+          "icon": "symbol-misc",
+          "badge": "M1",
+          "description": "a Web4MDA unit",
+          "kind": "generalization",
+          "source": "",
+          "target": "UcpUnit",
+          "multiplicity": "1",
+          "redefines": "",
+          "initializer": ""
+        }
+      ],
+      "typeAliases": []
+    },
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": ""
+}

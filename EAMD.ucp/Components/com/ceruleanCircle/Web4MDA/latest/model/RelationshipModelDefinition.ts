@@ -60,6 +60,13 @@ export class RelationshipModelDefinition {
           visibility: 'public',
           initializer: "''",
         }),
+        new AttributeModel().init({
+          uuid: '4959d5b9-e260-4c76-896a-1e08d9886464',
+          name: 'initializer',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
       ],
       relationships: [
         new RelationshipModel().init({
@@ -70,6 +77,7 @@ export class RelationshipModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });

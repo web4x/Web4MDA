@@ -114,6 +114,7 @@ export class M3ClassDefinition {
             '  target: target.name,',
             "  multiplicity: '0..n',",
             "  redefines: '',",
+            "  initializer: '',",
             '});',
           ],
           visibility: 'private',
@@ -143,6 +144,7 @@ export class M3ClassDefinition {
           target: 'M3Element',
           multiplicity: '1',
           redefines: '',
+          initializer: '',
         }),
       ],
     });
