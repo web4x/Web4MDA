@@ -17,10 +17,12 @@ Measured: `EAMD.ucp` only ever existed as ~~`gen/EAMD.ucp/`~~ **[the top-level `
   EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/…                        unchanged inside (moved from <repo>/Components)
   Scenario/
     Index/<c1>/<c2>/<c3>/<c4>/<c5>/<uuid>.scenario.json          the ONE place of every unit
-    type/<namespace folders, mirroring Components>/<speakable>.scenario.json   → relative ln into Index
+    type/~~<namespace folders, mirroring Components>/<speakable>.scenario.json~~ <namespace>/<component>/<version>/<unitname>.scenario.json   → relative ln into Index  (AMENDED 2026-10-08, Tron)
 ```
 
 - **Index sharding** = Web4RawBin's rule: the first 5 hex characters of the uuid (dashes removed), one directory per character.
+- **Tron, 2026-10-08 (verbatim):** "my understanding was that by now /var/dev/Workspaces/web4x/Web4MDA/EAMD.ucp/Scenario/Index would have scenarios stored in it..." and "Additionally /var/dev/Workspaces/web4x/Web4MDA/EAMD.ucp/Scenario/type should be filled with <namespace>/<component>/<version>/unitname.scenario.json ln links to the original sceanrioUnit in the intex".
+- **`type/` path (AMENDED 2026-10-08):** `type/<namespace folders>/<component>/<version>/<unitname>.scenario.json` — the folders are exactly the unit's type IOR parts (`<ns>.<Name>.<version>`: dotted namespace → nested folders, as in `EAMD.ucp/Components/`), the VERSION is its own folder (e.g. `latest`), `<unitname>` = the unit's `model.name`. The file is a **relative symlink** to the unit's ONE `Index/…/<uuid>.scenario.json` (relative, so a clone or a moved repo still resolves). The type view is a PROJECTION the Index owns — rebuilt from it, never edited by hand, never a second store. Two units of the same type+version with the same name is a collision: `put` **refuses by name**, never overwrites a link.
 - **`Scenario/type/`** reflects the component namespaces (same nested folders as `EAMD.ucp/Components/`); under a component's namespace folder (e.g. `…/MOF/M3/M3Attribute/`) each unit of that type has a **relative `ln` link with a speakable name** into its ONE index file.
 
 ## 2. scenario.json — the unit on disk
