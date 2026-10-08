@@ -919,7 +919,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/FileServer.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

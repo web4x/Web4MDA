@@ -100,7 +100,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/ImportModel.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

@@ -6,7 +6,7 @@ import { UcpUnit } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/Uc
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.class.js';
 import type { DefaultFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/DefaultFile.class.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
-import type { ScenarioUnit } from '../../../../../../ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.js';
+import { ScenarioUnit } from '../../../../../../ScenarioUnit/latest/src/thinglish.ts/EAM/layer2/ScenarioUnit.class.js';
 import { SpecIteration } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/SpecIteration.class.js';
 import type { Init } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
 import { Model } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
@@ -41,7 +41,8 @@ export class ScenarioIndex extends DefaultFolder {
     if (unit.uuid === '') throw new Error(`ScenarioIndex.put: ${unit.constructor.name} has no uuid — not initialized`);
     const shard = this.shardOf(unit.uuid);
     await shard.create();
-    const stored = unit instanceof UcpUnit ? { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' } : { ior: this.iorOf(unit), model: { ...unit.toJSON(), links: [], copies: [] }, ownerIor: '' }; // ruling D: a Model is stored AS ITSELF — its own model, its own IOR, no wrapper
+    if (!(unit instanceof UcpUnit)) return this.putModel(unit);
+    const stored = { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' };
     await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify(stored, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)
     return this;
   }
@@ -78,6 +79,25 @@ export class ScenarioIndex extends DefaultFolder {
 
   private shardOf(uuid: string): DefaultFolder {
     return this.descend(this, this.pathOf(uuid).split('/').slice(0, -1));
+  }
+
+  private async putModel(unit: Model): Promise<this> {
+    const ior = this.iorOf(unit);
+    const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior
+    const file = this.fileOf(unit.uuid);
+    await this.typeFile(typePath).link(file.path);
+    await file.write(JSON.stringify({ ior: ior, model: { ...unit.toJSON(), links: [typePath], copies: [] }, ownerIor: '' }, null, 2)); // ruling D: the Model AS ITSELF; its links name its type/ path
+    return this;
+  }
+
+  private typeFile(typePath: string): DefaultFile {
+    const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.'; // type/ is this Index's SIBLING (scenario.md layout)
+    const segments = typePath.split('/').slice(2); // below EAMD.ucp/Scenario/ — the root this store's parent already is
+    const name = segments.pop() ?? '';
+    const root = new NodeJSFolder().init({
+      name: parent,
+    });
+    return this.descend(root, segments).file(name);
   }
 
   private descend(folder: DefaultFolder, segments: string[]): DefaultFolder {

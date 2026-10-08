@@ -65,7 +65,9 @@
     ],
     "relationships": [],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/Interface.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

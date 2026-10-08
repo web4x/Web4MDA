@@ -128,7 +128,7 @@
         "description": "a Web4MDA unit",
         "declaredBy": "ScenarioUnit",
         "isInterface": false,
-        "isTypeOnly": true
+        "isTypeOnly": false
       },
       {
         "uuid": "7b2d79a5-b796-4bb9-ac89-41a7ce50539f",
@@ -289,7 +289,8 @@
           "if (unit.uuid === '') throw new Error(`ScenarioIndex.put: ${unit.constructor.name} has no uuid — not initialized`);",
           "const shard = this.shardOf(unit.uuid);",
           "await shard.create();",
-          "const stored = unit instanceof UcpUnit ? { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' } : { ior: this.iorOf(unit), model: { ...unit.toJSON(), links: [], copies: [] }, ownerIor: '' }; // ruling D: a Model is stored AS ITSELF — its own model, its own IOR, no wrapper",
+          "if (!(unit instanceof UcpUnit)) return this.putModel(unit);",
+          "const stored = { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' };",
           "await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify(stored, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)",
           "return this;"
         ],
@@ -494,6 +495,87 @@
         "returnType": "DefaultFolder",
         "body": [
           "return this.descend(this, this.pathOf(uuid).split('/').slice(0, -1));"
+        ],
+        "visibility": "private",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "d1c5b41c-7712-4961-9e0d-67b2746bb254",
+        "references": [],
+        "name": "putModel",
+        "displayName": "put Model",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "ruling D + R7b: a Model is stored AS ITSELF, linked under its unit's typePath, which its links record.",
+        "parameters": [
+          {
+            "uuid": "3e44a923-2b07-4adc-90fb-4316253fbbe7",
+            "references": [],
+            "name": "unit",
+            "displayName": "unit",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "Model",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Promise<this>",
+        "body": [
+          "const ior = this.iorOf(unit);",
+          "const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior",
+          "const file = this.fileOf(unit.uuid);",
+          "await this.typeFile(typePath).link(file.path);",
+          "await file.write(JSON.stringify({ ior: ior, model: { ...unit.toJSON(), links: [typePath], copies: [] }, ownerIor: '' }, null, 2)); // ruling D: the Model AS ITSELF; its links name its type/ path",
+          "return this;"
+        ],
+        "visibility": "private",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": true,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "071c9dbe-b5b9-45eb-aaa4-2b1d29318df9",
+        "references": [],
+        "name": "typeFile",
+        "displayName": "type File",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "The type-folder entry of a type path, rooted where this store is rooted.",
+        "parameters": [
+          {
+            "uuid": "f3802bab-229b-4299-8f92-37300fad6ec3",
+            "references": [],
+            "name": "typePath",
+            "displayName": "type Path",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "DefaultFile",
+        "body": [
+          "const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.'; // type/ is this Index's SIBLING (scenario.md layout)",
+          "const segments = typePath.split('/').slice(2); // below EAMD.ucp/Scenario/ — the root this store's parent already is",
+          "const name = segments.pop() ?? '';",
+          "const root = new NodeJSFolder().init({",
+          "  name: parent,",
+          "});",
+          "return this.descend(root, segments).file(name);"
         ],
         "visibility": "private",
         "isStatic": false,
@@ -912,7 +994,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/ScenarioIndex.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

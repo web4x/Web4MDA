@@ -1473,7 +1473,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/M2ThingClass.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

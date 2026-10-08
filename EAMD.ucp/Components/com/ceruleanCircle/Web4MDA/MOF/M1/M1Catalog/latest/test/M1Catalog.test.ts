@@ -1,6 +1,6 @@
 // vitest-solo: renders EVERY catalogued class to TypeScript — contention-sensitive (oopTester timeout-class-c41c2a8)
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, resolve } from 'node:path';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -577,20 +577,126 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).missing(catalog)).toEqual([victim.name]);
   });
 
-  it('seed RE-MINTED uuid -> RED: a scenario minted afresh per run is a NEW file on the 2nd run (the duplicate-mint hazard)', async () => {
+  /** R7b: the type/ links of a store root (`<home>EAMD.ucp/Scenario/type`) — read from DISK, never from the writer. */
+  class TypeAudit {
+    home = '';
+    constructor() {}
+    init(home: string): this {
+      this.home = home;
+      return this;
+    }
+    links(dir: string = `${this.home}EAMD.ucp/Scenario/type`): string[] {
+      if (!existsSync(dir)) return [];
+      return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.links(`${dir}/${e.name}`) : e.isSymbolicLink() ? [`${dir}/${e.name}`] : []));
+    }
+    /** The links whose target is gone — named by their (speakable) path. */
+    dangling(): string[] {
+      return this.links().filter((l) => !existsSync(l));
+    }
+    absolute(): string[] {
+      return this.links().filter((l) => isAbsolute(readlinkSync(l)));
+    }
+    /** Index file (real path) -> the type paths its model.links record. */
+    recorded(index: StoreAudit): Map<string, string[]> {
+      return new Map(index.files().map((f) => [realpathSync(f), (JSON.parse(readFileSync(f, 'utf8')) as { model: { links: string[] } }).model.links]));
+    }
+    /** The catalogued classes with NO type/ link resolving to their Index file — named. */
+    unlinked(catalog: M1Catalog): string[] {
+      const targets = new Set(this.links().filter((l) => existsSync(l)).map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')));
+      return catalog.classes().filter((c) => !targets.has(c.uuid)).map((c) => c.name);
+    }
+  }
+
+  it('R7b — every catalogued class has ONE type/ link under type/Web4MDA/ClassModel/latest/: RELATIVE, resolving, 0 dangling; the Index<->type BIJECTION holds BOTH ways', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7a-remint')}/`;
+    const catalog = new M1Catalog().init();
+    const types = new TypeAudit().init('');
+    const links = types.links();
+    expect(links.length).toBe(catalog.classes().length); // derived: one link per catalogued class
+    expect(links.every((l) => l.startsWith('EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/')), 'the type IOR parts as folders').toBe(true);
+    expect(types.absolute(), 'absolute links').toEqual([]);
+    expect(types.dangling(), 'dangling links').toEqual([]);
+    expect(types.unlinked(catalog), 'a class without a type/ link').toEqual([]);
+    const recorded = types.recorded(live());
+    expect(recorded.size).toBe(links.length);
+    for (const l of links) expect(recorded.get(realpathSync(l)), `${l}: its Index file must record exactly this link`).toEqual([l]); // type -> Index -> the same type path
+    for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
+    expect(new Set(links).size).toBe(links.length);
+  });
+
+  it('R7b — a 2nd store() changes NOTHING in type/ either: same link set, same targets, 0 changed bytes', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7b-idempotent')}/`;
+    const snapshot = (): string[] => new TypeAudit().init(home).links().map((l) => `${l} -> ${readlinkSync(l)}`).sort();
+    await new M1Catalog().init().store(home);
+    const before = snapshot();
+    const bytes = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).bytes();
+    expect(before.length).toBe(new M1Catalog().init().classes().length);
+    await new M1Catalog().init().store(home);
+    expect(snapshot()).toEqual(before);
+    const after = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).bytes();
+    expect([...after].filter(([f, b]) => bytes.get(f) !== b).map(([f]) => f), 'changed bytes').toEqual([]);
+  });
+
+  it('R7b seed DROP ONE PUT -> RED by name: the dropped class has no type/ link (and the bijection still holds for the rest)', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7b-drop')}/`;
+    const [victim, ...rest] = catalog.classes();
+    if (victim === undefined) throw new Error('fixture: empty catalog');
+    class DropOne extends M1Catalog {
+      override classes(): ClassModel[] {
+        return rest; // the seed
+      }
+    }
+    await new DropOne().init().store(home);
+    expect(new TypeAudit().init(home).unlinked(catalog)).toEqual([victim.name]);
+  });
+
+  it('R7b seed DANGLE A LINK -> RED by path: an Index file removed under its link is named by the link', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7b-dangle')}/`;
+    await new M1Catalog().init().store(home);
+    const types = new TypeAudit().init(home);
+    const victim = types.links()[0] ?? '';
+    rmSync(realpathSync(victim)); // the seed: the Index file goes, the link stays
+    expect(types.dangling()).toEqual([victim]);
+    expect(lstatSync(victim).isSymbolicLink()).toBe(true);
+  });
+
+  it('R7b seed DOUBLE-MINT (a uuid minted afresh per run) -> REFUSED by name on the 2nd run: the same type path cannot link a second Index file', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7b-remint')}/`;
     class Reminting extends M1Catalog {
       override classes(): ClassModel[] {
-        return super.classes().map((c) => new ClassModel().init({ ...JSON.parse(JSON.stringify(c)), uuid: crypto.randomUUID() })); // the seed: each stored model's identity minted afresh per run
+        return super.classes().map((c) => new ClassModel().init({ ...JSON.parse(JSON.stringify(c)), uuid: crypto.randomUUID() })); // the seed
       }
     }
     const audit = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
     await new Reminting().init().store(home);
     const first = audit.files().length;
-    await new Reminting().init().store(home);
-    expect(audit.files().length, 'a re-mint doubles the store').toBe(first * 2);
-    expect(audit.missing(new M1Catalog().init()).length, 'and no class is findable by its own uuid').toBe(first);
+    const refusal = await new Reminting().init().store(home).then(() => '', (error: unknown) => String(error));
+    const named = /type\/Web4MDA\/ClassModel\/latest\/(\w+)\.scenario\.json' already links .* \(a name collision\)/.exec(refusal)?.[1] ?? '';
+    expect(new M1Catalog().init().classes().map((c) => c.name), `refused BY NAME: ${refusal}`).toContain(named);
+    expect(audit.files().length, 'refused BEFORE a byte is written: no second Index file').toBe(first);
+  });
+
+  it('R7b seed COLLIDE NAMES (two classes, one name) -> REFUSED by name, nothing overwritten', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('r7b-collide')}/`;
+    const [a, b] = new M1Catalog().init().classes();
+    if (a === undefined || b === undefined) throw new Error('fixture');
+    const kept: ClassModel = a;
+    const renamed = new ClassModel().init({ ...JSON.parse(JSON.stringify(b)), name: a.name }); // the seed: b renamed to a's name
+    class Colliding extends M1Catalog {
+      override classes(): ClassModel[] {
+        return [kept, renamed];
+      }
+    }
+    await expect(new Colliding().init().store(home)).rejects.toThrow(new RegExp(`/${a.name}\\.scenario\\.json' already links`));
+    const types = new TypeAudit().init(home);
+    expect(types.links().map((l) => realpathSync(l).split('/').pop())).toEqual([`${a.uuid}.scenario.json`]); // the first link still names a, untouched
+    expect(resolve(types.links()[0] ?? '')).toContain(`/${a.name}.scenario.json`);
   });
 
   it('ruling D — every committed Index file IS its ClassModel as itself: ior names Web4MDA.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {

@@ -11,6 +11,8 @@ classDiagram
     -modelOf(type, stored) Model
     +has(uuid) Promise<boolean>
     -shardOf(uuid) DefaultFolder
+    -putModel(unit) Promise<this>
+    -typeFile(typePath) DefaultFile
     -descend(folder, segments) DefaultFolder
     -fileOf(uuid) DefaultFile
     #fileKind new () => DefaultFile

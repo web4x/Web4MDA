@@ -71,8 +71,20 @@ class NodeJSFile extends DefaultFile containedBy DefaultFile {
   }
 
   override async link(target: string): Promise<this> {
-    // implemented in the following spec iteration (spec/scenario.md)
-    return new SpecIteration().init().fail('NodeJSFile.link');
+    const fs = await import('node:fs/promises');
+    const paths = await import('node:path');
+    const relative = paths.relative(paths.dirname(this.path), target); // RELATIVE: the link and its target move together
+    let existing = '';
+    try {
+      existing = await fs.readlink(this.path);
+    } catch (error) {
+      if (!NodeJSFile.isMissing(error)) throw error;
+    }
+    if (existing === relative) return this; // idempotent: a second run changes nothing
+    if (existing !== '') throw new Error(`NodeJSFile.link: '${this.path}' already links '${existing}' — refusing to relink it to '${relative}' (a name collision)`);
+    await fs.mkdir(paths.dirname(this.path), { recursive: true });
+    await fs.symlink(relative, this.path);
+    return this;
   }
 
   override async copyTo(target: string): Promise<this> {

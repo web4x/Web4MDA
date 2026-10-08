@@ -36,8 +36,8 @@ describe('the file-unit contract gains link(target) / copyTo(target) (spec/scena
     }
   });
 
-  it('NodeJSFile STUBS both (it stays the only node:fs user; the bodies are the following spec iteration)', async () => {
-    for (const op of ['link', 'copyTo'] as const) {
+  it('NodeJSFile STUBS copyTo (it stays the only node:fs user; link is implemented since R7b — gated in M1Catalog.test R7b)', async () => {
+    for (const op of ['copyTo'] as const) {
       const stubbed = await new Rejection().init(() => new NodeJSFile().init()[op]('elsewhere'));
       expect(stubbed.name, op).toBe('SpecIteration');
       expect(stubbed.message, op).toBe(`NodeJSFile.${op}: ${NEXT}`);

@@ -641,7 +641,9 @@
         "definition": "new () => Model"
       }
     ],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/Mof.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

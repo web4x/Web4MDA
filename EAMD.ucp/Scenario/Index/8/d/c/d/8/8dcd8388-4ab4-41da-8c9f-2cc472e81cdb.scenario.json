@@ -122,7 +122,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/InternetProfile.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

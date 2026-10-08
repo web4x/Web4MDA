@@ -195,6 +195,40 @@ describe('T5.4 · 87a49ef re-gate · the model FIELD is a second entry path (oop
 const NEXT = 'implemented in the following spec iteration (spec/scenario.md)';
 const ALLOWED: Record<string, string[]> = { link: ['ScenarioUnit', 'ScenarioIndex', 'DefaultFile', 'BrowserFile', 'NodeJSFile'], sync: ['ScenarioUnit', 'ScenarioIndex'] };
 const REFUSERS = ['DefaultFile', 'BrowserFile'];
+/**
+ * R7b (plan 2026-10-06 R7b, oopPO GO 2026-10-08): `NodeJSFile.link` is no longer a stub — it IS the scenario.md §4 relative
+ * `ln -s`. Still EXACT: its body must be EXACTLY this one implementation (any other body stays RED), and link calls are
+ * allowed ONLY on the lines of that body — nowhere else.
+ */
+/** R7b: the ONE link CALLER — the store linking a stored Model into type/ — allowed only with EXACTLY this body. */
+const CALLERS: Record<string, string[]> = {
+  'ScenarioIndex.putModel': [
+    'const ior = this.iorOf(unit);',
+    "const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior",
+    'const file = this.fileOf(unit.uuid);',
+    'await this.typeFile(typePath).link(file.path);',
+    "await file.write(JSON.stringify({ ior: ior, model: { ...unit.toJSON(), links: [typePath], copies: [] }, ownerIor: '' }, null, 2)); // ruling D: the Model AS ITSELF; its links name its type/ path",
+    'return this;',
+  ],
+};
+const IMPLEMENTED: Record<string, string[]> = {
+  'NodeJSFile.link': [
+    "const fs = await import('node:fs/promises');",
+    "const paths = await import('node:path');",
+    'const relative = paths.relative(paths.dirname(this.path), target); // RELATIVE: the link and its target move together',
+    "let existing = '';",
+    'try {',
+    'existing = await fs.readlink(this.path);',
+    '} catch (error) {',
+    'if (!NodeJSFile.isMissing(error)) throw error;',
+    '}',
+    'if (existing === relative) return this; // idempotent: a second run changes nothing',
+    "if (existing !== '') throw new Error(`NodeJSFile.link: '${this.path}' already links '${existing}' — refusing to relink it to '${relative}' (a name collision)`);",
+    'await fs.mkdir(paths.dirname(this.path), { recursive: true });',
+    'await fs.symlink(relative, this.path);',
+    'return this;',
+  ],
+};
 
 /** Every REACH hit of one file, each classified as an allowed declaration or a violation. */
 class ReachScan {
@@ -215,6 +249,8 @@ class ReachScan {
     return out;
   }
   expected(owner: string, member: string): string[] {
+    const implemented = IMPLEMENTED[`${owner}.${member}`];
+    if (implemented !== undefined) return implemented;
     return REFUSERS.includes(owner) ? [`return this.refuse('${member}');`] : [`// ${NEXT}`, `return new SpecIteration().init().fail('${owner}.${member}');`];
   }
   /** { allowed: 'Owner.member' per allowed declaration, violations: 'file: reason' }. */
@@ -228,7 +264,15 @@ class ReachScan {
     const stripped = this.code.of(kept).split('\n');
     const raw = text.split('\n');
     const owner = this.owner(file);
+    const inside = new Set<number>(); // the lines of an IMPLEMENTED body that matched exactly — its own link calls are the implementation
     stripped.forEach((line, k) => {
+      if (inside.has(k)) return;
+      const caller = /^(\s+)(?:private\s+|protected\s+)?(?:async\s+)?(\w+)\s*\(/.exec(line);
+      const exact = caller === null ? undefined : CALLERS[`${owner}.${caller[2]}`];
+      if (caller !== null && exact !== undefined) {
+        if (JSON.stringify(this.body(raw, k)) !== JSON.stringify(exact)) violations.push(`${file}: ${owner}.${caller[2]} body is not the declared R7b link caller`);
+        else for (let j = k + 1; j < raw.length && raw[j] !== `${caller[1]}}`; j += 1) inside.add(j);
+      }
       const global = new RegExp(REACH.source, 'g');
       for (const m of line.matchAll(global)) {
         const declared = /^\s+(?:override\s+)?(?:async\s+)?(link|sync)\s*\(/.exec(line);
@@ -240,7 +284,11 @@ class ReachScan {
         }
         const body = this.body(raw, k);
         if (JSON.stringify(body) !== JSON.stringify(this.expected(owner, member))) violations.push(`${file}: ${owner}.${member} body is not the declared stub/refusal: ${JSON.stringify(body)}`);
-        else allowed.push(`${owner}.${member}`);
+        else {
+          allowed.push(`${owner}.${member}`);
+          const indent = (/^\s*/.exec(raw[k] ?? '') ?? [''])[0];
+          if (IMPLEMENTED[`${owner}.${member}`] !== undefined) for (let j = k + 1; j < raw.length && raw[j] !== `${indent}}`; j += 1) inside.add(j);
+        }
       }
     });
     const ln = SHELL_LN.exec(this.code.commentless(text));
@@ -266,6 +314,9 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     const reach = new ReachScan().init();
     const stub = (o: string, m: string): string => `export class ${o} {\n  async ${m}(_t: string): Promise<this> {\n    // ${NEXT}\n    return new SpecIteration().init().fail('${o}.${m}');\n  }\n}\n`;
     expect(reach.scan('x/ScenarioUnit.ts', stub('ScenarioUnit', 'link'))).toEqual({ allowed: ['ScenarioUnit.link'], violations: [] }); // GREEN
+    const caller = (call: string): string => `export class ScenarioIndex {\n  private async putModel(unit: Model): Promise<this> {\n    ${call}\n    return this;\n  }\n}\n`;
+    expect(reach.scan('x/ScenarioIndex.ts', caller("await this.typeFile('x').link('y');")).violations.length, 'R7b: a putModel that is not EXACTLY the declared caller').toBeGreaterThan(0); // RED
+    expect(reach.scan('x/ScenarioIndex.ts', caller('return this;')).violations, 'and a body without a link call is still not the declared caller').toHaveLength(1); // RED, by name
     expect(reach.scan('x/DefaultFile.ts', "export class DefaultFile {\n  async link(_t: string): Promise<this> {\n    return this.refuse('link');\n  }\n}\n").allowed).toEqual(['DefaultFile.link']); // GREEN
     expect(reach.scan('x/ScenarioUnit.ts', "export class ScenarioUnit {\n  save(): void {\n    this.sync();\n  }\n}\n").violations).toHaveLength(1); // a CALL in a body
     expect(reach.scan('x/NodeJSFile.ts', "export class NodeJSFile {\n  async link(t: string): Promise<this> {\n    await fs.symlink(this.path, t);\n    return this;\n  }\n}\n").violations.length).toBeGreaterThan(0); // real work

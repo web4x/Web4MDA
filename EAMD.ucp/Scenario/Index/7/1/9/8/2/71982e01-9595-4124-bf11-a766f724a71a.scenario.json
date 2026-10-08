@@ -69,7 +69,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/M3Element.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

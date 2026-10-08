@@ -287,7 +287,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/BrowserFolder.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

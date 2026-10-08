@@ -2188,7 +2188,9 @@
       }
     ],
     "typeAliases": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/M1Layout.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

@@ -276,7 +276,9 @@
         "definition": "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version'"
       }
     ],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/Model.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": ""

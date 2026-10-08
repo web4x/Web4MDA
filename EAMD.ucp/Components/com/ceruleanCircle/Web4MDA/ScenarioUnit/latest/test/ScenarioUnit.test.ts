@@ -64,10 +64,15 @@ describe('ScenarioUnit — one scenario.json (spec/scenario.md §2, spec 13 S3)'
     expect(shape({ ...json, links: (json.model as Record<string, unknown>).links })).toBe(false); // the seed
   });
 
-  it('derived paths: indexPath = Scenario/Index/<pathOf(uuid)>, typePath = Scenario/type/<ns>.<Name>.<version>/<speakable>.scenario.json', () => {
+  it('derived paths: indexPath = Scenario/Index/<pathOf(uuid)>, typePath = Scenario/type/<ns folders>/<Name>/<version>/<speakable>.scenario.json (R7b: the type IOR parts, scenario.md §1 amended 2026-10-08)', () => {
     const unit = new ExampleUnit().init().unit;
     expect(unit.indexPath).toBe(`EAMD.ucp/Scenario/Index/2/7/6/e/4/${UUID}.scenario.json`);
-    expect(unit.typePath).toBe('EAMD.ucp/Scenario/type/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest/name.scenario.json');
+    expect(unit.typePath).toBe('EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/name.scenario.json');
+  });
+
+  it('R7b: typePath is derived from the TYPED ior only — an untyped ior refuses by name (no folder is guessed)', () => {
+    const untyped = ScenarioUnit.from({ ior: `ior:instance://localhost:8080/${UUID}`, model: { uuid: UUID, name: 'x' }, ownerIor: '' });
+    expect(() => untyped.typePath).toThrow(/has no TYPED ior/);
   });
 
   it('UcpComponent.scenario / initFromScenario are STUBS on every component (the abstract owner, proven on a concrete one)', () => {
