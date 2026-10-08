@@ -85,6 +85,41 @@ export class LinkDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
+          uuid: 'ce61aa19-7c69-49b9-818c-f7e9924dbfc3',
+          name: 'toReference',
+          returnType: 'unknown',
+          body: [
+            'return this.toString(); // A3: a LINK is stored as its canonical string - its path or IOR (spec/model-json.md A3)',
+          ],
+          visibility: 'public',
+          isOverride: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ec11ab4d-1026-453f-a826-b847365ef337',
+          name: 'fromReference',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'b3295716-7291-4bf0-bb9d-4a4c9d021644',
+              name: 'stored',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '681268ae-0fb8-45bb-91dd-25a2cc942635',
+              name: 'components',
+              type: 'unknown',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'unknown',
+          body: [
+            "return typeof stored === 'string' ? Link.parse(stored) : super.fromReference(stored, components); // A3: the canonical string reads back as the Link it names",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isOverride: true,
+        }),
+        new MethodModel().init({
           uuid: 'ac046d94-3064-4698-a49c-16b4abc6032b',
           name: 'parse',
           parameters: [

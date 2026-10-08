@@ -6,6 +6,8 @@ class Link extends UcpComponent {
   +folder: DefaultFolder | undefined
   +relativePath: string
   +toString(): string
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
   +{static} parse(text: string): Link
   +{static} folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined
 }

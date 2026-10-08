@@ -6,6 +6,8 @@ classDiagram
     +folder DefaultFolder | undefined
     +relativePath string
     +toString() string
+    +toReference() unknown
+    +fromReference(stored, components)$ unknown
     +parse(text)$ Link
     +folderOf(segments, parent)$ DefaultFolder | undefined
   }

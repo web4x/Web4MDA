@@ -23,6 +23,14 @@ class Link extends UcpComponent<LinkModel> {
     return this.ior?.toString() ?? this.relativePath;
   }
 
+  override toReference(): unknown {
+    return this.toString(); // A3: a LINK is stored as its canonical string - its path or IOR (spec/model-json.md A3)
+  }
+
+  static override fromReference(stored: unknown, components: unknown): unknown {
+    return typeof stored === 'string' ? Link.parse(stored) : super.fromReference(stored, components); // A3: the canonical string reads back as the Link it names
+  }
+
   static parse(text: string): Link {
     if (text.startsWith('ior:')) {
       return new Link().init({
