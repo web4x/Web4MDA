@@ -23,6 +23,11 @@ export class IorDefinition {
       typeArguments: { UcpComponent: ['IorModel'] },
       imports: [
         new ImportModel().init({
+          uuid: '2826b356-77b1-4708-8534-8d3f50f261fa',
+          name: 'Mof',
+          declaredBy: 'Mof',
+        }),
+        new ImportModel().init({
           uuid: 'e03f48a0-32c2-415f-8881-50af8d323be4',
           name: 'InternetProfile',
           declaredBy: 'InternetProfile',
@@ -119,6 +124,28 @@ export class IorDefinition {
           ],
           visibility: 'public',
           isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'a334da60-edf3-4dcd-87af-095a07ccdc5d',
+          name: 'resolve',
+          description: 'The ONE way back from a reference to a unit (spec/ior.md rule 9): a component IOR -> its loaded class; an instance IOR -> ScenarioIndex.get(uuid) as the EXACT class. Never guesses, never falls back; only touches the store, only through get.',
+          returnType: 'Promise<object>',
+          body: [
+            "const key = this.isTyped ? Mof.key(this.typeId?.namespace?.path ?? '', this.typeId?.name ?? '') : '';",
+            'if (this.objectKey?.isInstance !== true) {',
+            '  const type = Mof.loadedClass(key);',
+            "  if (type === undefined) throw new Error(`Ior.resolve: '${key}' is not a loaded class (ior.md rule 9) — a component IOR names its class exactly`);",
+            '  return type;',
+            '}',
+            "if (!this.isTyped) throw new Error(`Ior.resolve: '${this}' is an untyped legacy instance IOR (ior.md rule 4) — its class is never invented`);",
+            "if (Mof.loadedClass(key) === undefined) throw new Error(`Ior.resolve: '${key}' is not a loaded class (ior.md rule 9) — never a guess, never a declared-class fallback`);",
+            'const store = Mof.store;',
+            "const get = store === undefined ? undefined : Reflect.get(store, 'get');",
+            "if (typeof get !== 'function') throw new Error(`Ior.resolve: no store with get() is open (ior.md rule 9) — '${this}' cannot be read back`);",
+            'return get.call(store, String(this.objectKey));',
+          ],
+          visibility: 'public',
+          isAsync: true,
         }),
         new MethodModel().init({
           uuid: '8d03a841-dd6c-486d-9e0f-1d378f7d9e52',

@@ -213,13 +213,12 @@ describe('Ior — spec 14 I3 (CORBA extensions: typed instances, multi-profile, 
 });
 
 /**
- * R4 s0 — Ior.resolve() (spec/ior.md rule 9, IOR9), written RED-FIRST as it.fails: `resolve` does not exist yet, so every
- * arm fails today; s2 adds it and flips them. The ONLY change s2 may make here is the call token in `resolve()` below
+ * R4 — Ior.resolve() (spec/ior.md rule 9, IOR9), written RED-FIRST as it.fails in s0 (0c6a22b4) and FLIPPED in s2, when
+ * resolve landed. The ONLY change s2 may make here is the call token in `resolve()` below
  * (`(ior as unknown as Resolvable).resolve()` -> `ior.resolve()`); the assertions stay byte-identical. The store is this
  * component's own `latest/test/gen` fixture — never the live `EAMD.ucp/Scenario/Index`.
  */
-type Resolvable = { resolve(): Promise<unknown> };
-const resolve = (ior: Ior): Promise<unknown> => (ior as unknown as Resolvable).resolve();
+const resolve = (ior: Ior): Promise<unknown> => ior.resolve();
 
 describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (IOR9; RED-first, s2 flips)', () => {
   let loaded: Loaded;
@@ -240,10 +239,9 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
     expect(Mof.store).toBe(index);
     expect(index.name).toMatch(/\/Ior\/latest\/test\/gen\//);
     expect(typeof loaded.ctor('NodeJSFolder')).toBe('function');
-    expect(typeof Reflect.get(Ior.prototype, 'resolve')).toBe('undefined'); // RED-first is honest: resolve does not exist yet (s2 adds it — then this line goes)
   });
 
-  it.fails('an INSTANCE IOR resolves to the stored unit as an instance of the EXACT class the IOR names (NodeJSFolder, never the declared DefaultFolder)', async () => {
+  it('an INSTANCE IOR resolves to the stored unit as an instance of the EXACT class the IOR names (NodeJSFolder, never the declared DefaultFolder)', async () => {
     const NodeJSFolder = loaded.ctor('NodeJSFolder') as new () => { init(json: object): { uuid: string; name: string; ownIor: Ior } };
     const unit = new NodeJSFolder().init({ name: 'r4-resolve' });
     await index.put(unit as never);
@@ -252,20 +250,20 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
     expect([back.uuid, back.name]).toEqual([unit.uuid, unit.name]);
   });
 
-  it.fails('a COMPONENT IOR resolves to the loaded class itself', async () => {
+  it('a COMPONENT IOR resolves to the loaded class itself', async () => {
     const back = await resolve(Ior.parse('ior:component://r4.example:4713/Web4MDA.NodeJSFolder.latest/'));
     expect(back).toBe(loaded.ctor('NodeJSFolder'));
   });
 
-  it.fails('an UNKNOWN <ns>.<Name> throws a NAMED error — never a guess, never a fallback to a declared class', async () => {
+  it('an UNKNOWN <ns>.<Name> throws a NAMED error — never a guess, never a fallback to a declared class', async () => {
     await expect(resolve(Ior.parse('ior:instance://r4.example:4713/Web4MDA.NoSuchClass.latest/00000000-0000-4000-8000-0000000000c1'))).rejects.toThrow(/Ior\.resolve: .*Web4MDA\.NoSuchClass/);
   });
 
-  it.fails('an ABSENT uuid throws a NAMED error (through ScenarioIndex.get) — never undefined', async () => {
+  it('an ABSENT uuid throws a NAMED error (through ScenarioIndex.get) — never undefined', async () => {
     await expect(resolve(Ior.parse('ior:instance://r4.example:4713/Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c2'))).rejects.toThrow(/00000000-0000-4000-8000-0000000000c2/);
   });
 
-  it.fails('an UNTYPED legacy instance IOR (rule 4) throws a NAMED error — its class cannot be known, so none is invented', async () => {
+  it('an UNTYPED legacy instance IOR (rule 4) throws a NAMED error — its class cannot be known, so none is invented', async () => {
     await expect(resolve(Ior.parse('ior:instance://r4.example:4713/00000000-0000-4000-8000-0000000000c3'))).rejects.toThrow(/Ior\.resolve: .*untyped/i);
   });
 });
