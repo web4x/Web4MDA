@@ -171,3 +171,24 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     expect(decayed).toEqual([]);
   });
 });
+
+describe('R3 s2 — A1 components BESIDE the IOR string (spec/ior.md rule 6, READ side; oopTester gate, oopPO F2 GO 2026-10-08)', () => {
+  it('a whole Ior WITH a tagged component (SecureTransport) round-trips: stored as its IOR string, the component BESIDE it by its numeric tag, read back as its EXACT class', () => {
+    const e = ends.find((k) => k.target === 'Ior');
+    if (e === undefined) throw new Error('ReferencesByIor: no end targets Ior (the A1 case is gone - re-derive this gate)');
+    const M = models.get(e.model);
+    if (M === undefined) throw new Error(`fixture: ${e.model}`);
+    const ior = build('Ior') as { profiles: Array<{ components: unknown[] }>; constructor: unknown };
+    const ST = loaded.ctor('SecureTransport') as new () => { init(): unknown };
+    const component = new ST().init() as { json: Record<string, unknown> };
+    ior.profiles[0]?.components.push(component);
+    const model = new M();
+    fields(model)[e.name] = e.many ? [ior] : ior;
+    const json = JSON.parse(JSON.stringify(model)) as Record<string, unknown>;
+    expect(typeof element(json[e.name], e.many)).toBe('string'); // A1: the Ior itself is stored as its IOR string
+    expect(json[`${e.name}Components`]).toEqual([{ profile: 0, ...component.json }]); // rule 6: BESIDE the string, never inside, never dropped
+    const back = element(fields(new M().init(json as never))[e.name], e.many) as { profiles: Array<{ components: object[] }>; constructor: unknown };
+    expect(back.constructor).toBe(ior.constructor); // an Ior comes back
+    expect(back.profiles[0]?.components.map((c) => c.constructor.name)).toEqual(['SecureTransport']); // its component as its EXACT class
+  });
+});
