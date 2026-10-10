@@ -14,6 +14,12 @@ class ScenarioIndex extends DefaultFolder {
   -shardOf(uuid: string): DefaultFolder
   -putModel(unit: Model): Promise<this>
   -storeModel(unit: Model, ownerIor: string): Promise<string>
+  -typePathOf(unit: Model): string
+  -unitsOf(unit: Model): Model[]
+  +prune(units: Model[]): Promise<string[]>
+  -filesUnder(folder: DefaultFolder): Promise<DefaultFile[]>
+  -isUnitFile(file: DefaultFile): boolean
+  -scenarioRoot: NodeJSFolder
   -typeFile(typePath: string): DefaultFile
   -descend(folder: DefaultFolder, segments: string[]): DefaultFolder
   -fileOf(uuid: string): DefaultFile

@@ -14,6 +14,12 @@ classDiagram
     -shardOf(uuid) DefaultFolder
     -putModel(unit) Promise<this>
     -storeModel(unit, ownerIor) Promise<string>
+    -typePathOf(unit) string
+    -unitsOf(unit) Model[]
+    +prune(units) Promise<string[]>
+    -filesUnder(folder) Promise<DefaultFile[]>
+    -isUnitFile(file) boolean
+    -scenarioRoot NodeJSFolder
     -typeFile(typePath) DefaultFile
     -descend(folder, segments) DefaultFolder
     -fileOf(uuid) DefaultFile

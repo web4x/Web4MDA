@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8133c3e0-dffb-4466-afb6-ce2bfbe50f73",
+  "model": {
+    "uuid": "8133c3e0-dffb-4466-afb6-ce2bfbe50f73",
+    "references": [],
+    "name": "filesUnder",
+    "displayName": "files Under",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "Every file below a folder, depth first (a link counts as a file); none when the folder does not exist.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/d8a44058-634e-475c-9d72-da7f55bf5be8"
+    ],
+    "returnType": "Promise<DefaultFile[]>",
+    "body": [
+      "if (!(await folder.exists())) return [];",
+      "const files = [];",
+      "for (const entry of await folder.list()) {",
+      "  if (entry instanceof DefaultFolder) files.push(...(await this.filesUnder(entry)));",
+      "  else files.push(entry);",
+      "}",
+      "return files;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/filesUnder.8133c3e0-dffb-4466-afb6-ce2bfbe50f73.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

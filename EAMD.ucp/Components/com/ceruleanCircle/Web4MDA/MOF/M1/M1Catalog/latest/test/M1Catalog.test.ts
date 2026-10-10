@@ -539,12 +539,12 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
   const GET_CPU_BUDGET = 5; // 1.5 x max of 2.93 / 3.07 / 3.04 CPU-s (OwnCpu, @798a5ad0 incl. S3.3, box load 8-10) = 4.6, rounded up
   const FIRST_STORE_CPU_BUDGET = 4; // S4a: 1.5 x max of 2.15 / 1.97 CPU-s (OwnCpu around a FRESH store, full suite @63f07b7e: every unit linked) = 3.2, rounded up
-  const STORE_CPU_BUDGET = 2; // 1.5 x max of 1.12 / 1.08 / 1.16 CPU-s (same) = 1.74, rounded up. The 2nd store() is I/O-BOUND (wall ~3.6s vs 1.1 CPU-s): this catches a COMPUTE slowdown, not pure I/O growth (more files) — disclosed
+  const STORE_CPU_BUDGET = 5; // O3 (oopPO decision 2026-10-10): 1.5 x max of 2.33 / 2.85 / 2.82 CPU-s (OwnCpu, final O3 code: full suite + 2 isolated) = 4.3, rounded up. RE-DERIVED, not raised: the 2nd store() now PRUNES and prune lists the WHOLE store by design (derive ~0.25 CPU-s, listing dominates, profiled); was 1.5 x 1.16 = 2 before O3. A recursive NodeJSFolder listing (Folder interface) is ranked after S4
   // FLOORS (F-B, oopTester 11ae877d): a guard with no lower bound passes on a ZERO reading (wrong field, a span that misses
   // the work, work moved where the instrument cannot see). Floor = 0.25 x the MIN of the same measurements, rounded DOWN to 0.05.
   const GET_CPU_FLOOR = 0.7; // 0.25 x min 2.93 = 0.73
   const FIRST_STORE_CPU_FLOOR = 0.45; // 0.25 x min 1.97 = 0.49
-  const STORE_CPU_FLOOR = 0.25; // 0.25 x min 1.08 = 0.27
+  const STORE_CPU_FLOOR = 0.55; // 0.25 x min 2.33 = 0.58 (O3 re-derivation, same readings as the budget), rounded down like its siblings
 
   /**
    * STORE SPEED GUARD (flake fix 2026-10-10, oopPO priority 1; the in-process twin of Pipeline.test's CHAIN SPEED GUARD):
@@ -952,7 +952,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(lstatSync(victim).isSymbolicLink()).toBe(true);
   });
 
-  it('R7b seed DOUBLE-MINT (a uuid minted afresh per run) -> SEEN by name on the 2nd run: S4 names carry the uuid, so nothing collides — instead EVERY class name is linked by TWO uuids in type/ClassModel', async () => {
+  it('R7b seed DOUBLE-MINT (a uuid minted afresh per run) -> SEEN by name on the 2nd run: S4 names carry the uuid, so nothing collides; O3 PRUNE removes the 1st run\'s units — so EVERY class name is re-linked under a NEW uuid (the identity churn, named), never by two', async () => {
     await M1Catalog.load();
     const home = `${new Scratch().at(import.meta.url).fixture('r7b-remint')}/`;
     class Reminting extends M1Catalog {
@@ -960,12 +960,21 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
         return super.classes().map((c) => new ClassModel().init({ ...c, uuid: crypto.randomUUID() })); // the seed (typed spread: its PARTS stay typed units — S3 stores them as units)
       }
     }
+    const classLinks = (): Array<[string, string]> =>
+      new TypeAudit()
+        .init(home)
+        .links()
+        .filter((l) => l.includes('/ClassModel/'))
+        .map((l) => /^(.*)\.([0-9a-f-]{36})\.scenario\.json$/.exec(l.split('/').pop() ?? '') ?? [])
+        .map(([, name, uuid]) => [name ?? '', uuid ?? '']);
     await new Reminting().init().store(home);
+    const first = new Map(classLinks());
     await new Reminting().init().store(home); // the 2nd run of the seed
-    const linkedNames = new TypeAudit().init(home).links().filter((l) => l.includes('/ClassModel/')).map((l) => (l.split('/').pop() ?? '').replace(/\.[0-9a-f-]{36}\.scenario\.json$/, ''));
-    const twice = [...new Set(linkedNames)].filter((n) => linkedNames.filter((x) => x === n).length === 2).sort();
-    expect(twice, 'every class name linked by two uuids').toEqual(new M1Catalog().init().classes().map((c) => c.name).sort());
-  });
+    const second = classLinks();
+    const names = new M1Catalog().init().classes().map((c) => c.name).sort();
+    expect(second.map(([n]) => n).sort(), 'ONE link per class name — the 1st run\'s were pruned (O3)').toEqual(names);
+    expect(second.filter(([n, u]) => first.get(n) !== u).map(([n]) => n).sort(), 'every class name re-linked under a NEW uuid').toEqual(names);
+    }, 44000); // WALL: TWO fresh stores (each with its O3 prune) = 2 x the R7b first-store budget 22000 (timed out at the 8.5s default with prune, full suite)
 
   it('S4 COLLIDE NAMES (two classes, one name) -> BOTH stored, unique BY CONSTRUCTION: two type/ links <name>.<uuid> each resolving to its OWN Index file, nothing overwritten', async () => {
     await M1Catalog.load();
@@ -1095,9 +1104,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const g = graph();
     const parts = catalogParts(catalog);
     expect(parts.size, 'non-vacuous').toBeGreaterThan(1000);
+    expect(g.dangling(), 'O1: named by Owner.member FIRST — the count below would only mask it').toEqual([]);
     expect(g.units.size, `Index = ${catalog.classes().length} classes + ${parts.size} parts`).toBe(catalog.classes().length + parts.size);
     expect(g.parts().sort()).toEqual([...parts].sort());
-    expect(g.dangling()).toEqual([]);
   });
 
   it('S3.3 seed DROP ONE PART PUT -> RED by Owner.member (and the derived count no longer holds)', async () => {
@@ -1113,6 +1122,64 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(new UnitGraph().init(dropped).dangling(), 'RED by Owner.member').toEqual([`${String(owner?.model.name)}.${member}`]);
     expect(new UnitGraph().init(dropped).units.size).not.toBe(new M1Catalog().init().classes().length + catalogParts(new M1Catalog().init()).size);
   });
+
+  /** O3: the units/links a store holds that the derivation does NOT — each named `<model name>.<uuid>`, so a RED says which. */
+  const stale = (home: string, catalog: M1Catalog): string[] => {
+    const derived = new Set([...catalog.classes().map((c) => c.uuid), ...catalogParts(catalog)]);
+    const index = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).files();
+    const links = new TypeAudit().init(home).links();
+    const name = (f: string): string => (JSON.parse(readFileSync(f, 'utf8')) as { model: { name?: string } }).model.name ?? '';
+    const uuidOf = (f: string): string => (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '').split('.').pop() ?? '';
+    return [
+      ...index.filter((f) => !derived.has(uuidOf(f))).map((f) => `Index ${name(f)}.${uuidOf(f)}`),
+      ...links.filter((f) => !derived.has(uuidOf(f))).map((f) => `type ${(f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '')}`),
+    ].sort();
+  };
+
+  it('O3 PRUNE: regeneration makes the store EQUAL the derivation — remove an END (one class\'s methods), store again: every unit and type/ link of the removed end is GONE, the count matches, a .gitkeep survives; seed a NON-PRUNING store -> RED by name', async () => {
+    await M1Catalog.load();
+    const scratch = new Scratch().at(import.meta.url);
+    const full = new M1Catalog().init();
+    const reduced = full.classes();
+    const victim = reduced.find((c) => c.methods.some((m) => m.parameters.length > 0));
+    if (victim === undefined) throw new Error('fixture: no class with a parameterised method');
+    const removed = [...victim.methods.map((m) => m.uuid), ...victim.methods.flatMap((m) => m.parameters.map((x) => x.uuid))];
+    const firstEnd = `Index ${victim.methods[0]?.name ?? ''}.${victim.methods[0]?.uuid ?? ''}`; // the first removed unit, by name
+    class RemoveEnd extends M1Catalog {
+      override classes(): ClassModel[] {
+        return reduced; // the end is removed below — the model no longer derives those units
+      }
+    }
+    for (const [fixture, prunes] of [['o3-prune', true], ['o3-seed-no-prune', false]] as const) {
+      const home = `${scratch.fixture(fixture)}/`;
+      victim.methods = full.classes().find((c) => c.uuid === victim.uuid)?.methods ?? []; // the END, present
+      await new RemoveEnd().init().store(home);
+      writeFileSync(`${home}EAMD.ucp/Scenario/Index/.gitkeep`, ''); // non-unit content is never pruned
+      const before = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).uuids();
+      expect(removed.every((u) => before.includes(u)), 'the end IS stored before it is removed (non-vacuous)').toBe(true);
+      victim.methods = []; // REMOVE THE END
+      class NoPrune extends RemoveEnd {
+        override liveIndex(h = ''): ReturnType<M1Catalog['liveIndex']> {
+          const index = super.liveIndex(h);
+          index.prune = async (): Promise<string[]> => []; // the seed: a store that never prunes
+          return index;
+        }
+      }
+      await (prunes ? new RemoveEnd() : new NoPrune()).init().store(home);
+      const named = stale(home, new RemoveEnd().init());
+      if (prunes) {
+        expect(named, 'O3: nothing stale').toEqual([]);
+        const after = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+        expect(after.uuids().length, 'Index == classes + distinct parts of the CURRENT derivation').toBe(reduced.length + catalogParts(new RemoveEnd().init()).size);
+        expect(new TypeAudit().init(home).links().length, 'one type/ link per unit').toBe(after.uuids().length);
+        expect(existsSync(`${home}EAMD.ucp/Scenario/Index/.gitkeep`), '.gitkeep survives').toBe(true);
+      } else {
+        expect(named.length, 'the seed leaves the removed end behind').toBe(removed.length * 2);
+        expect(named, 'RED by name').toContain(firstEnd);
+      }
+    }
+    victim.methods = full.classes().find((c) => c.uuid === victim.uuid)?.methods ?? [];
+  }, 60000); // WALL: 2 homes x (fresh store + re-store) — 2 x (22000 first-store + 9000 re-store, the R7b/2nd-store budgets) rounded down; speed is guarded by the store CPU guards, not here
 
   it('S3.2 seeds -> RED BY NAME (text edits of real Index files, no reproduce): a part EMBEDDED by value; a part naming a WRONG owner; a part naming ITSELF', () => {
     const texts = live().bytes();

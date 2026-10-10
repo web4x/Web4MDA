@@ -13,13 +13,9 @@
     ],
     "returnType": "DefaultFile",
     "body": [
-      "const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.'; // type/ is this Index's SIBLING (scenario.md layout)",
       "const segments = typePath.split('/').slice(2); // below EAMD.ucp/Scenario/ — the root this store's parent already is",
       "const name = segments.pop() ?? '';",
-      "const root = new NodeJSFolder().init({",
-      "  name: parent,",
-      "});",
-      "return this.descend(root, segments).file(name);"
+      "return this.descend(this.scenarioRoot, segments).file(name);"
     ],
     "visibility": "private",
     "isStatic": false,

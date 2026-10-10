@@ -164,16 +164,18 @@ class M1Catalog extends UcpComponent {
    * class's stable uuid: a second run rewrites the same bytes). Answers the written Index paths.
    */
   async store(home = "") {
+    const classes = this.classes();
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === void 0;
     if (own) Mof.open(index);
     try {
-      for (const c of this.classes()) await index.put(c);
+      for (const c of classes) await index.put(c);
+      await index.prune(classes);
     } finally {
       if (own) Mof.close();
     }
-    return this.classes().map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
+    return classes.map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
   }
   /** The TYPED ClassModel stored under `uuid` (ruling D): get(uuid) answers the class its stored IOR names — here a ClassModel. */
   async storedClass(uuid, home = "") {

@@ -106,21 +106,64 @@ export class ScenarioIndex extends DefaultFolder {
     }
     await this.shardOf(unit.uuid).create();
     const file = this.fileOf(unit.uuid);
-    const typePath = ScenarioUnit.from({ ior: ior, model: { uuid: unit.uuid, name: Reflect.get(unit, 'name') ?? '' }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior + name — EVERY unit, class or part (S4 projection a); only what the path reads, never the whole model through the reader
+    const typePath = this.typePathOf(unit); // EVERY unit, class or part (S4 projection a) — the same derivation prune() keeps
     await this.typeFile(typePath).link(file.path);
     const links = [typePath];
     await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE
     return ior;
   }
 
-  typeFile(typePath) {
-    const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.'; // type/ is this Index's SIBLING (scenario.md layout)
-    const segments = typePath.split('/').slice(2); // below EAMD.ucp/Scenario/ — the root this store's parent already is
-    const name = segments.pop() ?? '';
-    const root = new NodeJSFolder().init({
+  typePathOf(unit) {
+    return ScenarioUnit.from({ ior: this.iorOf(unit), model: { uuid: unit.uuid, name: Reflect.get(unit, 'name') ?? '' }, ownerIor: '' }).typePath;
+  }
+
+  unitsOf(unit) {
+    const all = [unit];
+    for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {
+      const members = Reflect.get(unit, end);
+      if (Array.isArray(members)) for (const part of members) all.push(...this.unitsOf(part));
+    }
+    return all;
+  }
+
+  async prune(units) {
+    const keep = units.flatMap((u) => this.unitsOf(u));
+    const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));
+    const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));
+    const index = new NodeJSFolder().init({
+      name: this.path,
+    });
+    const removed = [];
+    for (const file of await this.filesUnder(index)) if (this.isUnitFile(file) && !files.has(file.path)) removed.push((await file.remove()).path);
+    for (const file of await this.filesUnder(this.scenarioRoot.folder('type'))) if (this.isUnitFile(file) && !links.has(file.path)) removed.push((await file.remove()).path);
+    return removed;
+  }
+
+  async filesUnder(folder) {
+    if (!(await folder.exists())) return [];
+    const files = [];
+    for (const entry of await folder.list()) {
+      if (entry instanceof DefaultFolder) files.push(...(await this.filesUnder(entry)));
+      else files.push(entry);
+    }
+    return files;
+  }
+
+  isUnitFile(file) {
+    return file.path.endsWith('.scenario.json');
+  }
+
+  get scenarioRoot() {
+    const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.';
+    return new NodeJSFolder().init({
       name: parent,
     });
-    return this.descend(root, segments).file(name);
+  }
+
+  typeFile(typePath) {
+    const segments = typePath.split('/').slice(2); // below EAMD.ucp/Scenario/ — the root this store's parent already is
+    const name = segments.pop() ?? '';
+    return this.descend(this.scenarioRoot, segments).file(name);
   }
 
   descend(folder, segments) {

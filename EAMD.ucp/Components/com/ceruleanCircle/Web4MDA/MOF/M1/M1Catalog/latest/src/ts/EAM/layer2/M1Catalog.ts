@@ -186,16 +186,18 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * class's stable uuid: a second run rewrites the same bytes). Answers the written Index paths.
    */
   async store(home = ''): Promise<string[]> {
+    const classes = this.classes(); // derived ONCE: the puts and the prune see the same derivation (a re-deriving catalog must not prune what it just stored)
     this.attach(); // a unit's own IOR names its class through the attached ClassModel (ior.md rule 8)
     const index = this.liveIndex(home);
     const own = Mof.store === undefined;
     if (own) Mof.open(index);
     try {
-      for (const c of this.classes()) await index.put(c); // ruling D: the ClassModel IS the stored unit (no ScenarioUnit wrapper)
+      for (const c of classes) await index.put(c); // ruling D: the ClassModel IS the stored unit (no ScenarioUnit wrapper)
+      await index.prune(classes); // O3: the store EQUALS this derivation — the SAME classes just put, so no unit or link survives that it no longer derives
     } finally {
       if (own) Mof.close();
     }
-    return this.classes().map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
+    return classes.map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
   }
 
   /** The TYPED ClassModel stored under `uuid` (ruling D): get(uuid) answers the class its stored IOR names — here a ClassModel. */

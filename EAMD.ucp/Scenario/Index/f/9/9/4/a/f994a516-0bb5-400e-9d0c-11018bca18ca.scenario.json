@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/f994a516-0bb5-400e-9d0c-11018bca18ca",
+  "model": {
+    "uuid": "f994a516-0bb5-400e-9d0c-11018bca18ca",
+    "references": [],
+    "name": "scenarioRoot",
+    "displayName": "scenario Root",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The Scenario root this store hangs in — its parent folder, where the Index and type folders are siblings (the scenario layout).",
+    "parameters": [],
+    "returnType": "NodeJSFolder",
+    "body": [
+      "const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.';",
+      "return new NodeJSFolder().init({",
+      "  name: parent,",
+      "});"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/scenarioRoot.f994a516-0bb5-400e-9d0c-11018bca18ca.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}
