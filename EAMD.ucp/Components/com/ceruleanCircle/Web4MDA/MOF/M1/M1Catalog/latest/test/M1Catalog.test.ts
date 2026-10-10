@@ -888,6 +888,84 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(Object.keys(JSON.parse(readFileSync(live().classFiles()[0] ?? '', 'utf8')).model)).toContain('level'); // the ClassModel's OWN fields sit at the top of model
   });
 
+  /**
+   * S3.2 — the two NAMED guards of rule C (oopTester S3.1 gate b37be48b), read over Index file TEXTS (path -> JSON), so a
+   * seed is a text edit and never depends on reproducing the committed Index. A unit is named by its file's uuid.
+   */
+  class UnitGraph {
+    units = new Map<string, { ior: string; ownerIor: string; model: Record<string, unknown> }>();
+    constructor() {}
+    init(texts: Map<string, string>): this {
+      for (const [f, t] of texts) this.units.set((f.split('/').pop() ?? '').replace(/\.scenario\.json$/, ''), JSON.parse(t));
+      return this;
+    }
+    /** (a) every object carrying a `uuid` NESTED inside a unit's model — an embedded unit — named `<unit>: <path>`. */
+    embedded(): string[] {
+      const out: string[] = [];
+      const walk = (unit: string, value: unknown, path: string): void => {
+        if (Array.isArray(value)) value.forEach((v, k) => walk(unit, v, `${path}[${k}]`));
+        else if (value !== null && typeof value === 'object') {
+          if ('uuid' in value) out.push(`${unit}: ${path}`);
+          for (const [k, v] of Object.entries(value)) walk(unit, v, `${path}.${k}`);
+        }
+      };
+      for (const [unit, stored] of this.units) for (const [k, v] of Object.entries(stored.model)) walk(unit, v, `model.${k}`);
+      return out;
+    }
+    /** (b) every PART whose ownerIor does not resolve to a stored OWNER that lists this part's IOR (itself included) — named. */
+    wrongOwners(): string[] {
+      const out: string[] = [];
+      for (const [unit, stored] of this.units) {
+        if (stored.ownerIor === '') continue;
+        const ownerUuid = stored.ownerIor.split('/').pop() ?? '';
+        const owner = this.units.get(ownerUuid);
+        const lists = owner !== undefined && Object.values(owner.model).some((v) => Array.isArray(v) && v.includes(stored.ior));
+        if (ownerUuid === unit || !lists) out.push(`${unit}: ownerIor ${stored.ownerIor}`);
+      }
+      return out;
+    }
+    parts(): string[] {
+      return [...this.units].filter(([, s]) => s.ownerIor !== '').map(([u]) => u);
+    }
+  }
+
+  const graph = (): UnitGraph => new UnitGraph().init(live().bytes());
+
+  it('S3.2 (a) NO EMBEDDED UNIT: no object with a uuid sits inside any committed Index file\'s model — parts are stored BY REFERENCE (rule C)', () => {
+    const g = graph();
+    expect(g.parts().length, 'non-vacuous: part units exist').toBeGreaterThan(1000);
+    expect(g.embedded()).toEqual([]);
+  });
+
+  it('S3.2 (b) OWNER RESOLVES: every part\'s ownerIor names a stored owner that LISTS that part — never itself, never a stranger', () => {
+    const g = graph();
+    expect(g.parts().length).toBeGreaterThan(1000);
+    expect(g.wrongOwners()).toEqual([]);
+  });
+
+  it('S3.2 seeds -> RED BY NAME (text edits of real Index files, no reproduce): a part EMBEDDED by value; a part naming a WRONG owner; a part naming ITSELF', () => {
+    const texts = live().bytes();
+    const g = new UnitGraph().init(texts);
+    const [part] = g.parts();
+    if (part === undefined) throw new Error('fixture: no part unit');
+    const stored = g.units.get(part);
+    const ownerUuid = stored?.ownerIor.split('/').pop() ?? '';
+    const file = (uuid: string): string => [...texts.keys()].find((f) => f.endsWith(`/${uuid}.scenario.json`)) ?? '';
+    // seed 1: the owner EMBEDS the part by value in place of its IOR
+    const ownerText = texts.get(file(ownerUuid)) ?? '';
+    const embedded = new Map(texts).set(file(ownerUuid), ownerText.replace(JSON.stringify(stored?.ior), JSON.stringify(stored?.model)));
+    expect(embedded.get(file(ownerUuid)), 'seed 1 applied').not.toBe(ownerText);
+    expect(new UnitGraph().init(embedded).embedded().map((n) => n.split(':')[0]), 'embedded -> RED naming the owner').toEqual([ownerUuid]);
+    // seed 2: the part names ANOTHER class as its owner
+    const stranger = [...g.units].find(([u, s]) => s.ownerIor === '' && u !== ownerUuid)?.[1].ior ?? '';
+    const partText = texts.get(file(part)) ?? '';
+    const wrong = new Map(texts).set(file(part), partText.replace(JSON.stringify(stored?.ownerIor), JSON.stringify(stranger)));
+    expect(new UnitGraph().init(wrong).wrongOwners(), 'wrong owner -> RED by name').toEqual([`${part}: ownerIor ${stranger}`]);
+    // seed 3: the part names ITSELF
+    const self = new Map(texts).set(file(part), partText.replace(JSON.stringify(stored?.ownerIor), JSON.stringify(stored?.ior)));
+    expect(new UnitGraph().init(self).wrongOwners(), 'self-owner -> RED by name').toEqual([`${part}: ownerIor ${stored?.ior}`]);
+  });
+
   it('seed IOR-TYPE != MODEL CLASS -> RED by name: a stored ClassModel whose IOR names another Model class comes back as THAT class and storedClass refuses it, naming it', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
