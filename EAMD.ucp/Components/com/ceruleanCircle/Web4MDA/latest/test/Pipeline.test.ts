@@ -45,6 +45,19 @@ class ChildCpu {
     const after = stat.slice(stat.lastIndexOf(')') + 2).split(' '); // after[0] is field 3 (state): field 16 = after[13], field 17 = after[14]
     return (Number(after[13]) + Number(after[14])) / 100;
   }
+  /** The child CPU seconds burned while `work` ran (its waited children); undefined where /proc is absent. */
+  around(work: () => void): number | undefined {
+    const before = this.now();
+    work();
+    const after = this.now();
+    return before === undefined || after === undefined ? undefined : after - before;
+  }
+}
+/** The F-B seed: the SAME instrument ZEROED — the chain guard must go RED by name on its reading, never pass. */
+class ZeroedChildCpu extends ChildCpu {
+  override now(): number | undefined {
+    return 0;
+  }
 }
 
 /**
@@ -59,20 +72,26 @@ class ChildCpu {
  */
 class ChainSpeed {
   private budget = 0;
+  private floor = 0;
   constructor() {}
-  init(budget: number): this {
+  init(budget: number, floor: number): this {
     this.budget = budget;
+    this.floor = floor;
     return this;
+  }
+  get cpuFloor(): number {
+    return this.floor;
   }
   get cpuBudget(): number {
     return this.budget;
   }
-  /** The violations of a measured chain CPU time — empty is green; a named sentence otherwise. */
+  /** The violations of a measured chain CPU time — empty is green; a named sentence UNDER the floor (measured nothing) or OVER the budget. */
   verdict(cpu: number): string[] {
+    if (cpu < this.floor) return [`CHAIN SPEED INSTRUMENT: one bare npm start measured ${cpu.toFixed(2)} CPU-s < floor ${this.floor} CPU-s — the span measured NOTHING (a zero reading is never a pass; fix the instrument)`];
     return cpu <= this.budget ? [] : [`CHAIN SPEED: one bare npm start burned ${cpu.toFixed(2)} CPU-s > budget ${this.budget} CPU-s — the pipeline got SLOWER (profile it; never just raise this budget)`];
   }
 }
-const SPEED = new ChainSpeed().init(20);
+const SPEED = new ChainSpeed().init(20, 3); // floor (F-B, oopTester 11ae877d) = 0.25 x min 12.73 CPU-s = 3.18, rounded DOWN: a zero reading is RED, not green
 
 class Pipeline {
   private root = '';
@@ -88,10 +107,10 @@ class Pipeline {
    * package.json (spec/mof.md §6, amended by bootstrap.md).
    */
   run(): string[] {
-    const before = new ChildCpu().init().now();
-    const out = Child.execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
-    const after = new ChildCpu().init().now();
-    this.cpuSeconds = before === undefined || after === undefined ? undefined : after - before;
+    let out = '';
+    this.cpuSeconds = new ChildCpu().init().around(() => {
+      out = Child.execFileSync('npm', ['start'], { cwd: this.root, stdio: 'pipe', env: { ...process.env, PATH: `/opt/node22/bin:${process.env['PATH'] ?? ''}` } }).toString();
+    });
     return out.split('\n').filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort(); // every language written into EAMD.ucp/Components/ (spec 12 rule 6 a); a gen/ path is kept so a regression to it is SEEN as uncommitted output
   }
   /** The CPU seconds the last `run()` burned (the whole child tree); undefined before a run or without /proc. */
@@ -214,6 +233,17 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   it('the CHAIN SPEED GUARD is FAILABLE (seed by injection): a chain over its budget is NAMED, one at its budget is green', () => {
     expect(SPEED.verdict(SPEED.cpuBudget * 1.6)).toEqual([expect.stringContaining('CHAIN SPEED: one bare npm start burned')]);
     expect(SPEED.verdict(SPEED.cpuBudget)).toEqual([]);
+  });
+
+  it('F-B: the CHAIN SPEED GUARD has a FLOOR — with its instrument ZEROED a real child is RED by name; the REAL instrument reads real child work', (ctx) => {
+    if (new ChildCpu().init().now() === undefined) ctx.skip(); // no /proc: nothing to measure — a VISIBLE skip
+    const busy = (): void => {
+      Child.execFileSync(process.execPath, ['-e', 'const u = Date.now() + 400; while (Date.now() < u) {}'], { stdio: 'pipe' }); // ~0.4 CPU-s in a WAITED child
+    };
+    expect(SPEED.cpuFloor).toBeGreaterThan(0); // a zero floor IS the vacuity
+    const zeroed = new ZeroedChildCpu().init().around(busy) ?? -1;
+    expect(SPEED.verdict(zeroed)).toEqual([`CHAIN SPEED INSTRUMENT: one bare npm start measured 0.00 CPU-s < floor ${SPEED.cpuFloor} CPU-s — the span measured NOTHING (a zero reading is never a pass; fix the instrument)`]);
+    expect(new ChildCpu().init().around(busy) ?? 0).toBeGreaterThan(0.2); // the real instrument SEES a waited child's CPU: the floor is reachable
   });
 
   it('AC2b (a) is failable: ONE generator writer reverted to plain write() (M1Class.save) — exactly its files keep their inode (seed -> RED)', () => {

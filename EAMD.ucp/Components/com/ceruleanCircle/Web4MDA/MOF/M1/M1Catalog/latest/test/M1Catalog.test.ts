@@ -540,6 +540,11 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   const GET_CPU_BUDGET = 5; // 1.5 x max of 2.93 / 3.07 / 3.04 CPU-s (OwnCpu, @798a5ad0 incl. S3.3, box load 8-10) = 4.6, rounded up
   const FIRST_STORE_CPU_BUDGET = 4; // S4a: 1.5 x max of 2.15 / 1.97 CPU-s (OwnCpu around a FRESH store, full suite @63f07b7e: every unit linked) = 3.2, rounded up
   const STORE_CPU_BUDGET = 2; // 1.5 x max of 1.12 / 1.08 / 1.16 CPU-s (same) = 1.74, rounded up. The 2nd store() is I/O-BOUND (wall ~3.6s vs 1.1 CPU-s): this catches a COMPUTE slowdown, not pure I/O growth (more files) — disclosed
+  // FLOORS (F-B, oopTester 11ae877d): a guard with no lower bound passes on a ZERO reading (wrong field, a span that misses
+  // the work, work moved where the instrument cannot see). Floor = 0.25 x the MIN of the same measurements, rounded DOWN to 0.05.
+  const GET_CPU_FLOOR = 0.7; // 0.25 x min 2.93 = 0.73
+  const FIRST_STORE_CPU_FLOOR = 0.45; // 0.25 x min 1.97 = 0.49
+  const STORE_CPU_FLOOR = 0.25; // 0.25 x min 1.08 = 0.27
 
   /**
    * STORE SPEED GUARD (flake fix 2026-10-10, oopPO priority 1; the in-process twin of Pipeline.test's CHAIN SPEED GUARD):
@@ -550,21 +555,37 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
    */
   class OwnCpu {
     private budget = 0;
+    private floor = 0;
     private label = '';
     private start = 0;
     constructor() {}
-    init(label: string, budget: number): this {
+    init(label: string, budget: number, floor: number): this {
       this.label = label;
       this.budget = budget;
-      const u = process.cpuUsage();
-      this.start = (u.user + u.system) / 1e6;
+      this.floor = floor;
+      this.start = this.reading();
       return this;
     }
-    /** The violations of the span measured since init — empty is green; a named sentence otherwise. */
-    verdict(): string[] {
+    /** The process-wide CPU seconds so far — THE instrument (a zeroed instrument overrides only this). */
+    protected reading(): number {
       const u = process.cpuUsage();
-      const cpu = (u.user + u.system) / 1e6 - this.start;
+      return (u.user + u.system) / 1e6;
+    }
+    /** The CPU seconds of the span measured since init. */
+    get cpu(): number {
+      return this.reading() - this.start;
+    }
+    /** The violations of the span — empty is green; a named sentence for a span UNDER its floor (measured nothing) or OVER its budget. */
+    verdict(): string[] {
+      const cpu = this.cpu;
+      if (cpu < this.floor) return [`${this.label} SPEED INSTRUMENT: measured ${cpu.toFixed(2)} CPU-s < floor ${this.floor} CPU-s — the span measured NOTHING (a zero reading is never a pass; fix the instrument)`];
       return cpu <= this.budget ? [] : [`${this.label} SPEED: burned ${cpu.toFixed(2)} CPU-s > budget ${this.budget} CPU-s — it got SLOWER (profile it; never just raise this budget)`];
+    }
+  }
+  /** The F-B seed: the SAME guard with its instrument ZEROED — it must go RED by name, never pass. */
+  class ZeroedOwnCpu extends OwnCpu {
+    protected override reading(): number {
+      return 0;
     }
   }
 
@@ -579,7 +600,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('every get(uuid) answers the TYPED ClassModel of exactly that class — same uuid, name and JSON as the catalog', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
-    const speed = new OwnCpu().init('STORE get(uuid) over every class', GET_CPU_BUDGET);
+    const speed = new OwnCpu().init('STORE get(uuid) over every class', GET_CPU_BUDGET, GET_CPU_FLOOR);
     for (const c of catalog.classes()) {
       const stored = await catalog.storedClass(c.uuid);
       expect(stored, c.name).toBeInstanceOf(ClassModel);
@@ -597,7 +618,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const before = scratch().bytes();
     expect(scratch().classUuids().length).toBe(new M1Catalog().init().classes().length); // S3: owner files == classes; the parts are written too and must be idempotent below
     expect(before.size).toBeGreaterThan(scratch().classUuids().length);
-    const speed = new OwnCpu().init('STORE 2nd store() of the whole catalog', STORE_CPU_BUDGET);
+    const speed = new OwnCpu().init('STORE 2nd store() of the whole catalog', STORE_CPU_BUDGET, STORE_CPU_FLOOR);
     await new M1Catalog().init().store(home);
     expect(speed.verdict()).toEqual([]);
     const after = scratch().bytes();
@@ -606,9 +627,27 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   }, 25000); // WALL re-derived 2026-10-10 @798a5ad0 (incl. S3.3): 3.52/3.61/3.65s alone, 4.10s in a full suite; it TIMED OUT at 8.5s under cross-session load (>=3x) → 2.5 x 8.5s, rounded up to 5s. Speed: the CPU guard above
 
   it('the STORE SPEED GUARD is FAILABLE (seed by injection): a span over its budget is NAMED', () => {
-    expect(new OwnCpu().init('STORE seed', -1).verdict()).toEqual([expect.stringContaining('STORE seed SPEED: burned')]);
-    expect(new OwnCpu().init('STORE seed', 1e6).verdict()).toEqual([]);
-    expect(new OwnCpu().init('STORE FIRST store() of the whole catalog', -1).verdict()).toEqual([expect.stringContaining('STORE FIRST store() of the whole catalog SPEED: burned')]); // the first-store guard, named
+    expect(new OwnCpu().init('STORE seed', -1, 0).verdict()).toEqual([expect.stringContaining('STORE seed SPEED: burned')]);
+    expect(new OwnCpu().init('STORE seed', 1e6, 0).verdict()).toEqual([]);
+    expect(new OwnCpu().init('STORE FIRST store() of the whole catalog', -1, 0).verdict()).toEqual([expect.stringContaining('STORE FIRST store() of the whole catalog SPEED: burned')]); // the first-store guard, named
+  });
+
+  it('F-B: the STORE SPEED GUARD has a FLOOR — every guard with its instrument ZEROED is RED by name; the REAL instrument reads real work', () => {
+    const guards: Array<[string, number, number]> = [
+      ['STORE get(uuid) over every class', GET_CPU_BUDGET, GET_CPU_FLOOR],
+      ['STORE 2nd store() of the whole catalog', STORE_CPU_BUDGET, STORE_CPU_FLOOR],
+      ['STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_BUDGET, FIRST_STORE_CPU_FLOOR],
+    ];
+    for (const [label, budget, floor] of guards) {
+      expect(floor, label).toBeGreaterThan(0); // a zero floor IS the vacuity
+      expect(new ZeroedOwnCpu().init(label, budget, floor).verdict(), label).toEqual([`${label} SPEED INSTRUMENT: measured 0.00 CPU-s < floor ${floor} CPU-s — the span measured NOTHING (a zero reading is never a pass; fix the instrument)`]);
+    }
+    const real = new OwnCpu().init('STORE positive control', 1e6, 0);
+    const until = Date.now() + 400;
+    let spin = 0;
+    while (Date.now() < until) spin += 1; // ~0.4 CPU-s of real work in THIS process
+    expect(spin).toBeGreaterThan(0);
+    expect(real.cpu).toBeGreaterThan(0.2); // the real instrument SEES in-process work: the floor is reachable, not a wish
   });
 
   it('seed DROP ONE PUT -> RED by unit: a store missing one class names exactly that class', async () => {
@@ -866,7 +905,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs
     let calls = 0;
     try {
-      const speed = new OwnCpu().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_BUDGET);
+      const speed = new OwnCpu().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_BUDGET, FIRST_STORE_CPU_FLOOR);
       await new M1Catalog().init().store(home);
       expect(speed.verdict()).toEqual([]);
       calls = spy.mock.calls.length;
