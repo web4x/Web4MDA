@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/f08eab49-0791-4f5c-b622-c31ba06fa219",
+  "model": {
+    "uuid": "f08eab49-0791-4f5c-b622-c31ba06fa219",
+    "references": [],
+    "name": "levelTargets",
+    "displayName": "level Targets",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/1c5dd48c-07ab-4579-941c-476b353b6d24",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/41847d78-e244-402e-b016-6b4a2bc4372d"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const targets = this.classLevel(c, kind).map((r) => r.target);",
+      "return targets.filter((t, k) => targets.indexOf(t) === k);"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

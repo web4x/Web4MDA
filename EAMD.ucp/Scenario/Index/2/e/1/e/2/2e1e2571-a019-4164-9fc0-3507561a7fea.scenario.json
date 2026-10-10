@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2e1e2571-a019-4164-9fc0-3507561a7fea",
+  "model": {
+    "uuid": "2e1e2571-a019-4164-9fc0-3507561a7fea",
+    "references": [],
+    "name": "classLevel",
+    "displayName": "class Level",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/b9c60968-b070-45e8-a90f-e1dae32d2312",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/ae93b94e-2e98-4b9a-870b-4c5b5cb04175"
+    ],
+    "returnType": "RelationshipModel[]",
+    "body": [
+      "const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === '')));",
+      "const strange = this.ends(c).filter((r) => !/^\\w+$/.test(r.name));",
+      "if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);",
+      "if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits containedBy only)`);",
+      "return c.relationships.filter((r) => r.kind === kind && (kind === 'instanceOf' || r.name === ''));"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

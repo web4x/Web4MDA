@@ -1,0 +1,18 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/18f10a4a-e0c8-4499-ba6e-5e276c43c84a",
+  "model": {
+    "uuid": "18f10a4a-e0c8-4499-ba6e-5e276c43c84a",
+    "references": [],
+    "name": "M2TypescriptClass",
+    "displayName": "M2 Typescript Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "declaredBy": "M2TypescriptClass",
+    "isInterface": false,
+    "isTypeOnly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/9a81823f-e8bc-42ae-8ae8-02b93ad44948"
+}

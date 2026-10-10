@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/28507bc0-984b-4b64-99ff-6ce9f978b140",
+  "model": {
+    "uuid": "28507bc0-984b-4b64-99ff-6ce9f978b140",
+    "references": [],
+    "name": "refusal",
+    "displayName": "refusal",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/c5626a39-e944-4b80-bf95-32112294ac73"
+    ],
+    "returnType": "Error",
+    "body": [
+      "const error = new Error(`FileServer refused: ${message}`);",
+      "error.name = 'FileServerRefusal';",
+      "return error;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6ac0088c-8b93-4b9b-bdde-7fe92db146e2"
+}

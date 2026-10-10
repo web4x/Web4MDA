@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/90f68ed5-2b48-492c-a244-629cbac2940f",
+  "model": {
+    "uuid": "90f68ed5-2b48-492c-a244-629cbac2940f",
+    "references": [],
+    "name": "endLine",
+    "displayName": "end Line",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a4ed3cc3-2f5f-4c36-966f-181afc835283"
+    ],
+    "returnType": "string",
+    "body": [
+      "const end = this.end(r);",
+      "return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isOptional ? '?' : ''}: ${end.target} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\\s*\\n\\s*/g, ' ')}`}`;"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

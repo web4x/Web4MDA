@@ -1,0 +1,19 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/acae9456-6751-45a7-8d64-e68bebd21359",
+  "model": {
+    "uuid": "acae9456-6751-45a7-8d64-e68bebd21359",
+    "references": [],
+    "name": "request",
+    "displayName": "request",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "AsyncIterable<Uint8Array> & { method?: string | undefined; headers: Record<string, string | string[] | undefined> }",
+    "defaultValue": "",
+    "isOptional": false,
+    "isRest": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/fd7afbcb-b8ad-47c2-965b-b70541347ee4"
+}

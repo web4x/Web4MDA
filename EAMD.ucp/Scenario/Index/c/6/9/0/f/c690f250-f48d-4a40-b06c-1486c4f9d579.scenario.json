@@ -1,0 +1,22 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/c690f250-f48d-4a40-b06c-1486c4f9d579",
+  "model": {
+    "uuid": "c690f250-f48d-4a40-b06c-1486c4f9d579",
+    "references": [],
+    "name": "elements",
+    "displayName": "elements",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "Record<string, string>",
+    "visibility": "public",
+    "initializer": "{ class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/9da9f743-ea8b-4d52-8349-2b058cab7d24"
+}

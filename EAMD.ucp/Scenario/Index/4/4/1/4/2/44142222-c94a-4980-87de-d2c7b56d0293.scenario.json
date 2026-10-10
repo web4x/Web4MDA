@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/44142222-c94a-4980-87de-d2c7b56d0293",
+  "model": {
+    "uuid": "44142222-c94a-4980-87de-d2c7b56d0293",
+    "references": [],
+    "name": "modelOf",
+    "displayName": "model Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/49cbc254-5709-472a-96f7-c4a483ab5b2a",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/86bd1180-1879-49a9-b052-ca7d6cff9bd7"
+    ],
+    "returnType": "Promise<Model>",
+    "body": [
+      "const { links: _links, copies: _copies, ...model } = Object(stored);",
+      "for (const end of Object.keys(Reflect.get(type, 'partEnds') ?? {})) {",
+      "  if (!Array.isArray(model[end])) continue;",
+      "  const parts = [];",
+      "  for (const text of model[end]) parts.push(await this.get(this.ior(String(text)).objectKey?.toString() ?? '')); // ruling 5: EAGER — every part IOR back into its typed instance",
+      "  model[end] = parts;",
+      "}",
+      "return new type().init(model);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

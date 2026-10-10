@@ -1,0 +1,29 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/e2d91c16-c7cb-4161-a8e6-a10cd1d364bc",
+  "model": {
+    "uuid": "e2d91c16-c7cb-4161-a8e6-a10cd1d364bc",
+    "references": [],
+    "name": "remove",
+    "displayName": "remove",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<this>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "await fs.rm(this.path);",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f32ea01b-e811-466b-a5f4-19264c628c2b"
+}

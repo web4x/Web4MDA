@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/0185414e-ec5f-45b4-ac8f-2baf699cc9a8",
+  "model": {
+    "uuid": "0185414e-ec5f-45b4-ac8f-2baf699cc9a8",
+    "references": [],
+    "name": "read",
+    "displayName": "read",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<string>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "return fs.readFile(this.path, 'utf8');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f32ea01b-e811-466b-a5f4-19264c628c2b"
+}

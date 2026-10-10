@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/400de074-27b8-4b61-8a0c-4d5b4d80fcd8",
+  "model": {
+    "uuid": "400de074-27b8-4b61-8a0c-4d5b4d80fcd8",
+    "references": [],
+    "name": "classFolder",
+    "displayName": "class Folder",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/86c463e3-e4de-4738-80f0-215874c8e74c",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/ae7c1730-a983-4ebb-a292-c3bcb56b16dc"
+    ],
+    "returnType": "UcpComponent",
+    "body": [
+      "const owner = this.owners.get(name);",
+      "const layer = this.layers.get(name);",
+      "if (owner === undefined || layer === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no layout folder is guessed for it`);",
+      "return this.unitFolder(this.homeOf(name, owner), directory, layer);"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

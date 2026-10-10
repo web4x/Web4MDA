@@ -1,0 +1,29 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/711722c2-a148-437e-bc4b-3cf955d88a3c",
+  "model": {
+    "uuid": "711722c2-a148-437e-bc4b-3cf955d88a3c",
+    "references": [],
+    "name": "register",
+    "displayName": "register",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/40253cc5-3996-4948-89e1-6d992b6d5d9e"
+    ],
+    "returnType": "void",
+    "body": [
+      "Mof.loaded.set(Mof.key(Mof.namespaceOf(ctor), String(Reflect.get(ctor, 'name') ?? '')), ctor); // <namespace>.<Name> (spec/ior.md rule 9): twins never collide"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/457fee95-7e5c-4d8a-8396-461070215da4"
+}

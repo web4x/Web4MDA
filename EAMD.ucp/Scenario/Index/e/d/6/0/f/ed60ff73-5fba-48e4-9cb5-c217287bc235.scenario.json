@@ -1,0 +1,29 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ed60ff73-5fba-48e4-9cb5-c217287bc235",
+  "model": {
+    "uuid": "ed60ff73-5fba-48e4-9cb5-c217287bc235",
+    "references": [],
+    "name": "svgUrl",
+    "displayName": "svg Url",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/e600c69a-c9fc-41aa-9f43-301ebd59afd6"
+    ],
+    "returnType": "Promise<string>",
+    "body": [
+      "return `${this.url}/svg/${await this.encode(source)}`;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"
+}

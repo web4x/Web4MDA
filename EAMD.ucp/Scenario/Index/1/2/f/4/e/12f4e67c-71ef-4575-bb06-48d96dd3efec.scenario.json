@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/12f4e67c-71ef-4575-bb06-48d96dd3efec",
+  "model": {
+    "uuid": "12f4e67c-71ef-4575-bb06-48d96dd3efec",
+    "references": [],
+    "name": "held",
+    "displayName": "held",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/bd8a557a-ef1a-481e-a03a-8c03cb6393bf"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const carried = ['ModelUnit.uuid'];",
+      "return [...carried, ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)];"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

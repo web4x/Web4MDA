@@ -18,100 +18,17 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      {
-        "uuid": "36db94dd-50f7-48ee-be5b-930974d6edde",
-        "references": [],
-        "name": "Model",
-        "displayName": "Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "Model",
-        "isInterface": false,
-        "isTypeOnly": false
-      },
-      {
-        "uuid": "eae33276-bc2d-48f4-9616-e6918f9d9215",
-        "references": [],
-        "name": "M3Attribute",
-        "displayName": "M3 Attribute",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "M3Attribute",
-        "isInterface": false,
-        "isTypeOnly": false
-      },
-      {
-        "uuid": "2f15f975-c127-4553-bd7f-8df178a1b77c",
-        "references": [],
-        "name": "M2AbstractAttribute",
-        "displayName": "M2 Abstract Attribute",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "M2AbstractAttribute",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/36db94dd-50f7-48ee-be5b-930974d6edde",
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/eae33276-bc2d-48f4-9616-e6918f9d9215",
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/2f15f975-c127-4553-bd7f-8df178a1b77c"
     ],
     "attributes": [],
     "methods": [
-      {
-        "uuid": "70041b39-561e-4cee-aaad-88d5f8b7141a",
-        "references": [],
-        "name": "toSource",
-        "displayName": "to Source",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "string",
-        "body": [
-          "const a = this.attribute;",
-          "const type = a.type === '' ? '' : `: ${a.type}`;",
-          "return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.isStatic ? '{static} ' : ''}${a.name}${type} = ${a.initializer}`;"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": true,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": false,
-        "typeParameters": []
-      }
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/70041b39-561e-4cee-aaad-88d5f8b7141a"
     ],
     "relationships": [
-      {
-        "uuid": "773fc4f6-d3e0-4e6a-8c0c-f8c818bd521c",
-        "references": [],
-        "name": "extends M2AbstractAttribute",
-        "displayName": "extends M2 Abstract Attribute",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "M2AbstractAttribute",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      },
-      {
-        "uuid": "628669fe-0093-40f5-965d-bfcdc956e0b1",
-        "references": [],
-        "name": "instanceOf M3Attribute",
-        "displayName": "instance Of M3 Attribute",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2PlantUmlAttribute called new M3Attribute()) — spec/mof-self.md rule 2",
-        "kind": "instanceOf",
-        "source": "",
-        "target": "M3Attribute",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/773fc4f6-d3e0-4e6a-8c0c-f8c818bd521c",
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/628669fe-0093-40f5-965d-bfcdc956e0b1"
     ],
     "typeAliases": [],
     "links": [

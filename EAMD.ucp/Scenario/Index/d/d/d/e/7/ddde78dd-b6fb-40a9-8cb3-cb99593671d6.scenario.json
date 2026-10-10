@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ddde78dd-b6fb-40a9-8cb3-cb99593671d6",
+  "model": {
+    "uuid": "ddde78dd-b6fb-40a9-8cb3-cb99593671d6",
+    "references": [],
+    "name": "from",
+    "displayName": "from",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/238ffc90-6d82-4141-8a83-e4d755ead296"
+    ],
+    "returnType": "ScenarioUnit",
+    "body": [
+      "// reading back through the ONE generic reader (Model.init asks each end's class: Ior.fromReference, Link.fromReference - A3); the unit JSON",
+      "// IS the stored form, handed over exactly as a disk read gives it (JSON text), never a second reader",
+      "const { links = [], copies = [], ...rest } = json.model;",
+      "const stored = { name: '', ior: json.ior === '' ? undefined : json.ior, iorComponents: json.iorComponents, ownerIor: json.ownerIor === '' ? undefined : json.ownerIor, links: links, copies: copies, model: rest };",
+      "return new ScenarioUnit().init(JSON.parse(JSON.stringify(stored)));"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b5129948-929b-4683-b9ea-82c16d6567b0"
+}

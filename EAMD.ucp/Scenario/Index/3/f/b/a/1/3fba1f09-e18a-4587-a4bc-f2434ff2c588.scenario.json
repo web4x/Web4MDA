@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/3fba1f09-e18a-4587-a4bc-f2434ff2c588",
+  "model": {
+    "uuid": "3fba1f09-e18a-4587-a4bc-f2434ff2c588",
+    "references": [],
+    "name": "translated",
+    "displayName": "translated",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/feec501b-6997-4bdc-b000-e3857ecdef9d"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const marker = this.isInterfaceLike(c) && [c.superclass, ...c.interfaces].some((t) => this.bare(t) === 'Interface') ? ['marker Interface'] : [];",
+      "return [...(c.isEntry ? ['isEntry'] : []), ...(this.isInterfaceLike(c) && c.isAbstract ? ['isAbstract'] : []), ...marker];"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

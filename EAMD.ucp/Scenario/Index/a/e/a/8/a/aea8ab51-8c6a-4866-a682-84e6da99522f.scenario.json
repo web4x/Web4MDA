@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/aea8ab51-8c6a-4866-a682-84e6da99522f",
+  "model": {
+    "uuid": "aea8ab51-8c6a-4866-a682-84e6da99522f",
+    "references": [],
+    "name": "multiplicity",
+    "displayName": "multiplicity",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "RelationshipModel['multiplicity']",
+    "body": [
+      "return this.relationship.multiplicity === '' ? '0..n' : this.relationship.multiplicity;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/a9e91279-65c9-4406-90f3-c34e8472053f"
+}

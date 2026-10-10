@@ -22,113 +22,17 @@
       ]
     },
     "imports": [
-      {
-        "uuid": "0d15dcf9-011a-426d-88d8-5ab0d1f6c2f6",
-        "references": [],
-        "name": "SecureTransportModel",
-        "displayName": "Secure Transport Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "SecureTransportModel",
-        "isInterface": false,
-        "isTypeOnly": false
-      },
-      {
-        "uuid": "42fd8946-9ff4-4e22-b12f-f7b322371149",
-        "references": [],
-        "name": "TaggedComponent",
-        "displayName": "Tagged Component",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "TaggedComponent",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/0d15dcf9-011a-426d-88d8-5ab0d1f6c2f6",
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/42fd8946-9ff4-4e22-b12f-f7b322371149"
     ],
     "attributes": [],
     "methods": [
-      {
-        "uuid": "caafc72e-2ac5-4ee9-aec5-2771eef3824a",
-        "references": [],
-        "name": "port",
-        "displayName": "port",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "number",
-        "body": [
-          "return this.model.port ?? 0;"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "58e8de01-9b91-47a7-ad34-bcc6ca1cad87",
-        "references": [],
-        "name": "isTlsRequired",
-        "displayName": "is Tls Required",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "boolean",
-        "body": [
-          "return this.model.tlsRequired ?? true;"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "0f5976eb-b03d-4f88-a42a-20be780b2a8f",
-        "references": [],
-        "name": "json",
-        "displayName": "json",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "Record<string, unknown>",
-        "body": [
-          "return { tag: this.tag, port: this.port, tlsRequired: this.isTlsRequired };"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": true,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      }
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/caafc72e-2ac5-4ee9-aec5-2771eef3824a",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/58e8de01-9b91-47a7-ad34-bcc6ca1cad87",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/0f5976eb-b03d-4f88-a42a-20be780b2a8f"
     ],
     "relationships": [
-      {
-        "uuid": "5de1ed27-c35c-4aad-8600-dc2c09d8789b",
-        "references": [],
-        "name": "extends TaggedComponent",
-        "displayName": "extends Tagged Component",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "TaggedComponent",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/5de1ed27-c35c-4aad-8600-dc2c09d8789b"
     ],
     "typeAliases": [],
     "links": [

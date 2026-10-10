@@ -1,0 +1,50 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/4c7fb85a-e7d4-4913-be55-0c8934e319d1",
+  "model": {
+    "uuid": "4c7fb85a-e7d4-4913-be55-0c8934e319d1",
+    "references": [],
+    "name": "generate",
+    "displayName": "generate",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/cc84629b-260b-4eee-852e-cd48b52dd863"
+    ],
+    "returnType": "Promise<string[]>",
+    "body": [
+      "await M1Catalog.load();",
+      "const catalog = new M1Catalog().init();",
+      "await M1Layout.load(catalog);",
+      "const layout = catalog.homeLayout(home);",
+      "const pumlDir = new NodeJSFolder().init({",
+      "  name: layout.packageFolder('src', 'puml').path,",
+      "});",
+      "await pumlDir.create();",
+      "const puml = pumlDir.file(`${this.name}.puml`);",
+      "await puml.writeAtomic(this.toSource());",
+      "const server = new PlantUmlServer().init();",
+      "if (!(await server.isReachable())) {",
+      "  console.log(`M1Graph: no PlantUML server at ${server.url} — ${this.name}.svg SKIPPED (visible skip)`);",
+      "  return [puml.path];",
+      "}",
+      "const svgDir = new NodeJSFolder().init({",
+      "  name: layout.packageFolder('src', 'svg').path,",
+      "});",
+      "await svgDir.create();",
+      "const svg = svgDir.file(`${this.name}.svg`);",
+      "await svg.writeAtomic(await server.svg(this.toSource()));",
+      "return [puml.path, svg.path];"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b09ecd95-6aa6-4df8-ba40-63e70cea6f1a"
+}

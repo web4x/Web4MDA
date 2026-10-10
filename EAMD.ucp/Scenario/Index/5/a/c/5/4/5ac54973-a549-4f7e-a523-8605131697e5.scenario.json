@@ -1,0 +1,39 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/5ac54973-a549-4f7e-a523-8605131697e5",
+  "model": {
+    "uuid": "5ac54973-a549-4f7e-a523-8605131697e5",
+    "references": [],
+    "name": "component",
+    "displayName": "component",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/b9eecb13-b62f-4f0e-b89e-1437d7066b65"
+    ],
+    "returnType": "void",
+    "body": [
+      "const model = this.models.get(name);",
+      "const container = model === undefined ? '' : this.containerOf(model);",
+      "if (container !== '' && !this.parentOf(container).children.some((f) => f instanceof UcpComponent && f.name === container)) this.component(container);",
+      "if (this.parentOf(name).children.some((f) => f instanceof UcpComponent && f.name === name)) return;",
+      "const ctor = M1Layout.components.get(name) ?? (this.standIn ? DefaultFolder : undefined);",
+      "if (ctor === undefined) throw new Error(`M1Layout: component '${name}' is not loaded — await M1Layout.load(catalog) before layOut()`);",
+      "const folder = new ctor().init({",
+      "  name: name,",
+      "});",
+      "this.parentOf(name).add(folder);",
+      "Version.latest(folder);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

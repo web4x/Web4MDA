@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/abaab34c-5068-4b19-bc33-77e4bf617f9a",
+  "model": {
+    "uuid": "abaab34c-5068-4b19-bc33-77e4bf617f9a",
+    "references": [],
+    "name": "methodLines",
+    "displayName": "method Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/29494601-9b00-48a0-9ce2-0a4524e5c1e3",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/3628ada8-7837-4750-a941-8664edb9a67c"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const modifiers = `${m.isAbstract && !this.isInterfaceLike(c) ? 'abstract ' : ''}${m.isStatic ? 'static ' : ''}${m.visibility === 'public' ? '' : `${m.visibility} `}${m.isOverride ? 'override ' : ''}${m.isAsync ? 'async ' : ''}`;",
+      "const signature = m.isGetter",
+      "  ? `${modifiers}property ${m.name}${this.typeText(m.returnType)} get`",
+      "  : `${modifiers}${m.name}${m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`}(${m.parameters.map((p) => this.parameterText(p)).join(', ')})${this.typeText(m.returnType)}`;",
+      "if (m.isAbstract || (this.isInterfaceLike(c) && m.body.length === 0)) return [`  ${signature};`];",
+      "return [`  ${signature} {`, ...m.body.map((l) => (l === '' ? '' : `    ${l}`)), '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

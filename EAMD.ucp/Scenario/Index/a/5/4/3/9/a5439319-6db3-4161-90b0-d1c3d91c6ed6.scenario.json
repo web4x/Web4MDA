@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/a5439319-6db3-4161-90b0-d1c3d91c6ed6",
+  "model": {
+    "uuid": "a5439319-6db3-4161-90b0-d1c3d91c6ed6",
+    "references": [],
+    "name": "extends M2AbstractCollection",
+    "displayName": "extends M2 Abstract Collection",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "generalization",
+    "source": "",
+    "target": "M2AbstractCollection",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/75b4bf5d-5646-4d29-ba13-7baf88926f9a"
+}

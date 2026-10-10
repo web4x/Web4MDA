@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/d19b9cea-30e6-40c0-b8d2-b24fb4b95f81",
+  "model": {
+    "uuid": "d19b9cea-30e6-40c0-b8d2-b24fb4b95f81",
+    "references": [],
+    "name": "repositoryId",
+    "displayName": "repository Id",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "contains",
+    "source": "ObjectKeyModel",
+    "target": "RepositoryId",
+    "multiplicity": "0..1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/836a89b6-daf8-436b-bd66-ed616f7f06dc"
+}

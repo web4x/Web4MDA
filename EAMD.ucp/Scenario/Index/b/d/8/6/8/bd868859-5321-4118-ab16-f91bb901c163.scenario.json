@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/bd868859-5321-4118-ab16-f91bb901c163",
+  "model": {
+    "uuid": "bd868859-5321-4118-ab16-f91bb901c163",
+    "references": [],
+    "name": "defaults",
+    "displayName": "defaults",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Init<ClassModel>",
+    "body": [
+      "return {",
+      "  ...super.defaults(),",
+      "  name: 'M2PlantUmlClass',",
+      "  language: 'PlantUML',",
+      "  namespace: '',",
+      "};"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

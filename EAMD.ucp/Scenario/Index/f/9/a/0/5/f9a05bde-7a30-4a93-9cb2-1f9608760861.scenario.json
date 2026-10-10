@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/f9a05bde-7a30-4a93-9cb2-1f9608760861",
+  "model": {
+    "uuid": "f9a05bde-7a30-4a93-9cb2-1f9608760861",
+    "references": [],
+    "name": "isShown",
+    "displayName": "is Shown",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/83ec4ddc-01ad-484d-8f28-0e3603ba4ed7",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/6e67841f-6c44-4242-aacb-1f091bd7d5a4",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/83203e7e-6070-4850-8fdd-491312cd7962"
+    ],
+    "returnType": "boolean",
+    "body": [
+      "if (key === 'uuid' || key === 'name') return true;",
+      "if (key === 'displayName') return value !== Defaults.displayNameOf(m.name);",
+      "if (key === 'icon') return value !== Defaults.icon;",
+      "if (key === 'badge') return value !== Defaults.badge;",
+      "if (key === 'description') return value !== Defaults.description;",
+      "if (key === 'version') return value !== Defaults.version;",
+      "return this.isWritten(value);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6d5f0808-6758-443b-8a82-c4909c6c561e"
+}

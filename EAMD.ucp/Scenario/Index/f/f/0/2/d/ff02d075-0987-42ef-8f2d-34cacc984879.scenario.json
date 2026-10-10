@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ff02d075-0987-42ef-8f2d-34cacc984879",
+  "model": {
+    "uuid": "ff02d075-0987-42ef-8f2d-34cacc984879",
+    "references": [],
+    "name": "unitFor",
+    "displayName": "unit For",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/8de2d2f4-fd84-4309-8c88-1cf155584c3a"
+    ],
+    "returnType": "Promise<ScenarioUnit>",
+    "body": [
+      "// implemented in the following spec iteration (spec/scenario.md)",
+      "return new SpecIteration().init().fail('ScenarioIndex.unitFor');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

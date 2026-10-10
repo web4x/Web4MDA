@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/17f87405-62a7-41e3-bc40-29279a0d443e",
+  "model": {
+    "uuid": "17f87405-62a7-41e3-bc40-29279a0d443e",
+    "references": [],
+    "name": "typePath",
+    "displayName": "type Path",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "string",
+    "body": [
+      "const speakable = this.model.model?.name || this.uuid;",
+      "const id = this.ior?.typeId;",
+      "if (id === undefined) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);",
+      "const folders = [...(id.namespace?.namespace ?? '').split('.'), id.name ?? '', id.version?.name ?? ''].filter((f) => f !== ''); // the type IOR's parts: dotted namespace -> nested folders (scenario.md §1, 2026-10-08)",
+      "return `EAMD.ucp/Scenario/type/${folders.join('/')}/${speakable}.scenario.json`;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b5129948-929b-4683-b9ea-82c16d6567b0"
+}

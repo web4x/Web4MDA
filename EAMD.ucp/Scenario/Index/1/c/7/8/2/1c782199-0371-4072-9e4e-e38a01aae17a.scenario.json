@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/1c782199-0371-4072-9e4e-e38a01aae17a",
+  "model": {
+    "uuid": "1c782199-0371-4072-9e4e-e38a01aae17a",
+    "references": [],
+    "name": "interfaceSource",
+    "displayName": "interface Source",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/5bc0ba4f-7c00-4ae7-b335-b648ebd7dc96"
+    ],
+    "returnType": "string",
+    "body": [
+      "const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];",
+      "for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));",
+      "for (const m of c.methods) lines.push(...this.methodLines(m, c));",
+      "lines.push('}', '@enduml');",
+      "return lines.join('\\n') + '\\n';"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

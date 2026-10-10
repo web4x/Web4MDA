@@ -1,0 +1,50 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/0c3bf17e-73c7-4956-8b91-e971e15797f0",
+  "model": {
+    "uuid": "0c3bf17e-73c7-4956-8b91-e971e15797f0",
+    "references": [],
+    "name": "parse",
+    "displayName": "parse",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/53e2815e-afa8-448c-90cb-ff445f06b682"
+    ],
+    "returnType": "Ior",
+    "body": [
+      "const match = /^ior:([^:/]*):\\/\\/([^/]*)\\/(.*)$/.exec(text);",
+      "if (match === null) throw Ior.malformed('not an IOR', text);",
+      "const scheme = match[1] ?? '';",
+      "const address = match[2] ?? '';",
+      "const path = match[3] ?? '';",
+      "if (scheme !== 'component' && scheme !== 'instance') throw Ior.malformed('unknown scheme', text);",
+      "if (path === '') throw Ior.malformed(scheme === 'instance' ? 'missing uuid' : 'missing version', text);",
+      "const slash = path.lastIndexOf('/');",
+      "const typed = scheme === 'component' || slash >= 0; // a legacy instance string carries NO type: it stays untyped (rule 4)",
+      "const uuid = scheme === 'component' ? '' : path.slice(slash + 1);",
+      "if (scheme === 'instance' && uuid === '') throw Ior.malformed('missing uuid', text);",
+      "const type = typed ? Ior.repositoryId(scheme === 'component' ? path : path.slice(0, slash), text) : undefined;",
+      "const key = new ObjectKey().init({",
+      "  name: '',",
+      "  repositoryId: scheme === 'component' ? type : undefined,",
+      "  instanceUuid: uuid,",
+      "});",
+      "return new Ior().init({",
+      "  name: '',",
+      "  typeId: type,",
+      "  profiles: address.split(',').map((a) => Ior.profile(a, key, text)),",
+      "});"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

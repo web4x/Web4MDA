@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/37bced70-b79d-47d0-bc95-e0bbdab77e86",
+  "model": {
+    "uuid": "37bced70-b79d-47d0-bc95-e0bbdab77e86",
+    "references": [],
+    "name": "link",
+    "displayName": "link",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/4daa1627-cd80-4978-8446-ad2325b5ed49",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/c6e8d497-e330-49c3-b202-f515a769889d"
+    ],
+    "returnType": "Promise<this>",
+    "body": [
+      "// implemented in the following spec iteration (spec/scenario.md)",
+      "return new SpecIteration().init().fail('ScenarioIndex.link');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

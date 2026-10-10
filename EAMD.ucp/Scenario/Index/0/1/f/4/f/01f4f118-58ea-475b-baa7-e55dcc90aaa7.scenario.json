@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/01f4f118-58ea-475b-baa7-e55dcc90aaa7",
+  "model": {
+    "uuid": "01f4f118-58ea-475b-baa7-e55dcc90aaa7",
+    "references": [],
+    "name": "profile",
+    "displayName": "profile",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "InternetProfile | undefined",
+    "body": [
+      "const m = this.model;",
+      "return m instanceof ScenarioIndexModel ? m.profile : undefined;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

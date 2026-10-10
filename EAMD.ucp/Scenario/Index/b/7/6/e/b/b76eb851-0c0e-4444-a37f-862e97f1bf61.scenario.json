@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/b76eb851-0c0e-4444-a37f-862e97f1bf61",
+  "model": {
+    "uuid": "b76eb851-0c0e-4444-a37f-862e97f1bf61",
+    "references": [],
+    "name": "links",
+    "displayName": "links",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "contains",
+    "source": "ScenarioUnitModel",
+    "target": "Link",
+    "multiplicity": "0..n",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/7606ea0a-5c78-4845-9429-de73e531cd1c"
+}

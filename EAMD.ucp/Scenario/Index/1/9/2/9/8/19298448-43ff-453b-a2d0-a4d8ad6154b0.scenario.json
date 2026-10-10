@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/19298448-43ff-453b-a2d0-a4d8ad6154b0",
+  "model": {
+    "uuid": "19298448-43ff-453b-a2d0-a4d8ad6154b0",
+    "references": [],
+    "name": "relationshipMemberLines",
+    "displayName": "relationship Member Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/7ef108de-f034-476b-a965-43f2d16faddb",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/9d4aef53-1342-49af-b2c9-3db5dd26cb06"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${end.isMany ? 'readonly ' : ''}${this.endType(end)};`]; // a many-end read through an accessor is a read-only VIEW (ucp.md T6)"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/734e2013-c7fa-4f22-a1d2-8d02f36be893"
+}

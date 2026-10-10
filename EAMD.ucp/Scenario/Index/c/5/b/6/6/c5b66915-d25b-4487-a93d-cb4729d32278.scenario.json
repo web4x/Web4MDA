@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/c5b66915-d25b-4487-a93d-cb4729d32278",
+  "model": {
+    "uuid": "c5b66915-d25b-4487-a93d-cb4729d32278",
+    "references": [],
+    "name": "instanceOf M3Relationship",
+    "displayName": "instance Of M3 Relationship",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2AbstractRelationship called new M3Relationship()) — spec/mof-self.md rule 2",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Relationship",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b6ffc2b0-44d5-426e-af90-95f1f8d28465"
+}

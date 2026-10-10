@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/5e59233a-f55e-4fbe-83cb-500b83b33e5e",
+  "model": {
+    "uuid": "5e59233a-f55e-4fbe-83cb-500b83b33e5e",
+    "references": [],
+    "name": "file",
+    "displayName": "file",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/8220ca78-b453-4464-857b-26cbc71617db"
+    ],
+    "returnType": "DefaultFile",
+    "body": [
+      "const held = this.children.find((c) => c.name === name);",
+      "if (held instanceof DefaultFile) return held;",
+      "if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a file`);",
+      "const created = new this.fileKind().init({",
+      "  name: name,",
+      "});",
+      "this.add(created);",
+      "return created;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/673a629c-a6c6-4ddb-bd34-110bf2c1333a"
+}

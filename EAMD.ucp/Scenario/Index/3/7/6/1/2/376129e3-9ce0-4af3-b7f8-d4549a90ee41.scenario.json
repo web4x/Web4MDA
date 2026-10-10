@@ -1,0 +1,47 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/376129e3-9ce0-4af3-b7f8-d4549a90ee41",
+  "model": {
+    "uuid": "376129e3-9ce0-4af3-b7f8-d4549a90ee41",
+    "references": [],
+    "name": "profile",
+    "displayName": "profile",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/0cbaf788-1e4f-44dc-9256-369b04cf35f7",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/5b9b2308-6b2e-43b8-b7d2-3134f6047e20",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/9f4e2bbb-832b-4d8f-9ed9-5dd3311223ca"
+    ],
+    "returnType": "InternetProfile",
+    "body": [
+      "const colon = address.lastIndexOf(':');",
+      "const host = colon < 0 ? address : address.slice(0, colon);",
+      "const port = colon < 0 ? '' : address.slice(colon + 1);",
+      "if (host === '') throw Ior.malformed('empty host', text);",
+      "if (port === '') throw Ior.malformed('missing port', text);",
+      "// each port defect has its OWN message, so a seed proves the specific guard (oopTester I2 finding 2)",
+      "if (!/^[0-9]+$/.test(port)) throw Ior.malformed('port not decimal', text);",
+      "if (/^0+$/.test(port)) throw Ior.malformed('port is zero — not in 1-65535', text);",
+      "if (port.startsWith('0')) throw Ior.malformed('port has leading zeros', text);",
+      "if (Number(port) > 65535) throw Ior.malformed('port out of range 1-65535', text);",
+      "return new InternetProfile().init({",
+      "  name: '',",
+      "  tag: 0,",
+      "  host: host,",
+      "  port: Number(port),",
+      "  objectKey: key,",
+      "});"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

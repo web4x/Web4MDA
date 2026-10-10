@@ -1,0 +1,40 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/6eb360af-2522-4dd8-aee9-35d3c950b1e6",
+  "model": {
+    "uuid": "6eb360af-2522-4dd8-aee9-35d3c950b1e6",
+    "references": [],
+    "name": "start",
+    "displayName": "start",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/d50580e5-1eff-48ed-88c8-93b21cebf8b0",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/97ad4fe8-2a99-4ea3-88ee-72d6ac932154"
+    ],
+    "returnType": "boolean",
+    "body": [
+      "if (!super.start(argv, entry)) return false;",
+      "void M1Catalog.load()",
+      "  .then(() => new M1Graph().init().fromModel().generate())",
+      "  .then((paths) => paths.forEach((p) => console.log(p)))",
+      "  .then(() => M1Graph.interfacesOfWeb4MDA().generate())",
+      "  .then((paths) => paths.forEach((p) => console.log(p)))",
+      "  .then(() => M1Graph.mofOfWeb4MDA().generate())",
+      "  .then((paths) => paths.forEach((p) => console.log(p)))",
+      "  .then(() => M1Graph.m2AbstractClassChain().generate())",
+      "  .then((paths) => paths.forEach((p) => console.log(p)));",
+      "return true;"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b09ecd95-6aa6-4df8-ba40-63e70cea6f1a"
+}

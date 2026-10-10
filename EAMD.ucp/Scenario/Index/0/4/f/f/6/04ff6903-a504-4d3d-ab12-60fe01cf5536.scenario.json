@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/04ff6903-a504-4d3d-ab12-60fe01cf5536",
+  "model": {
+    "uuid": "04ff6903-a504-4d3d-ab12-60fe01cf5536",
+    "references": [],
+    "name": "createExisting",
+    "displayName": "create Existing",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/c0c0a2c9-714f-4d36-b927-113b309c84ee"
+    ],
+    "returnType": "M1Class[]",
+    "body": [
+      "this.resolving(catalog);",
+      "if (this.home === undefined) this.within(catalog.homeLayout(''));",
+      "const classes = catalog.classes();",
+      "this.declared = new Map();",
+      "for (const k of [...classes, catalog.placedModel()]) this.declared.set(k.name, k);",
+      "this.models = new Set(classes.filter((c) => c.name === 'Model' || this.descends(c, 'Model')).map((c) => c.name));",
+      "return classes.map((c) => this.create(c));"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

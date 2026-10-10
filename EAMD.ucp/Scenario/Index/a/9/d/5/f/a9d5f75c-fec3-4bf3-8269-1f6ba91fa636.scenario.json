@@ -1,0 +1,51 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/a9d5f75c-fec3-4bf3-8269-1f6ba91fa636",
+  "model": {
+    "uuid": "a9d5f75c-fec3-4bf3-8269-1f6ba91fa636",
+    "references": [],
+    "name": "unitOf",
+    "displayName": "unit Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/8f77e0c2-dff8-492f-a38a-aee13e2e5aae"
+    ],
+    "returnType": "string",
+    "body": [
+      "const imports = this.dependenciesOf(c);",
+      "const lines = [`namespace ${this.namespaceOf(c)}`];",
+      "if (imports.length > 0) lines.push('');",
+      "for (const i of imports) lines.push(`dependency ${this.dependencyOf(c, i)}`);",
+      "lines.push('', this.headerOf(c));",
+      "const ends = this.ends(c);",
+      "const groups = [",
+      "  c.attributes.map((a) => [this.attributeLine(a)]),",
+      "  ends.filter((r) => !this.end(r).isMany).map((r) => [this.endLine(r)]),",
+      "  ends.filter((r) => this.end(r).isMany).map((r) => [this.endLine(r)]),",
+      "  c.methods.filter((m) => m.isGetter).map((m) => this.methodLines(m, c)),",
+      "  c.methods.filter((m) => !m.isGetter).map((m) => this.methodLines(m, c)),",
+      "];",
+      "let previous = 0; // a multi-line member (a block) is set apart by a blank line",
+      "for (const group of groups) {",
+      "  for (const member of group) {",
+      "    if (previous > 1 || member.length > 1) lines.push('');",
+      "    lines.push(...member);",
+      "    previous = member.length;",
+      "  }",
+      "}",
+      "lines.push('}');",
+      "return lines.join('\\n') + '\\n';"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

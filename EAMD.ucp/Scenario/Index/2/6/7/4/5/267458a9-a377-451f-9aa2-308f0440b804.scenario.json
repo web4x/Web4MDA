@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/267458a9-a377-451f-9aa2-308f0440b804",
+  "model": {
+    "uuid": "267458a9-a377-451f-9aa2-308f0440b804",
+    "references": [],
+    "name": "parts",
+    "displayName": "parts",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Array<Function>",
+    "body": [
+      "return [TaggedProfile, TaggedComponent, RepositoryId, ObjectKey, Namespace]; // the parts an Ior OWNS (A2) — InternetProfile, Version and the concrete components by inheritance"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

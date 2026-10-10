@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/dab70467-0bcc-4004-b3ef-69cb272850a9",
+  "model": {
+    "uuid": "dab70467-0bcc-4004-b3ef-69cb272850a9",
+    "references": [],
+    "name": "interfacesOfWeb4MDA",
+    "displayName": "interfaces Of Web4 MDA",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "M1Graph",
+    "body": [
+      "return new M1Graph()",
+      "  .init({",
+      "    name: 'Web4MDA-interfaces',",
+      "    level: '',",
+      "    language: '',",
+      "    namespace: '',",
+      "  })",
+      "  .fromModel()",
+      "  .focus('Web4MDA');"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b09ecd95-6aa6-4df8-ba40-63e70cea6f1a"
+}

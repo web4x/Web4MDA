@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/9b58345a-4f79-41a3-b576-687dd7b7b5cd",
+  "model": {
+    "uuid": "9b58345a-4f79-41a3-b576-687dd7b7b5cd",
+    "references": [],
+    "name": "fileKind",
+    "displayName": "file Kind",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "new () => DefaultFile",
+    "body": [
+      "return NodeJSFile; // the store reads and writes THROUGH the file units (spec/scenario.md: never node:fs directly)"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

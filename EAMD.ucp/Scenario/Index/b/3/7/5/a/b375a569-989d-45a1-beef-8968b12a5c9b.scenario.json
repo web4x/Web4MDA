@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/b375a569-989d-45a1-beef-8968b12a5c9b",
+  "model": {
+    "uuid": "b375a569-989d-45a1-beef-8968b12a5c9b",
+    "references": [],
+    "name": "extends M3Element",
+    "displayName": "extends M3 Element",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "generalization",
+    "source": "",
+    "target": "M3Element",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/a327baa8-578b-4277-aa7b-8f4af74f0acb"
+}

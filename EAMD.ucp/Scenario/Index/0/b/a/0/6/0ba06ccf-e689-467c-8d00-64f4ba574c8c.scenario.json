@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/0ba06ccf-e689-467c-8d00-64f4ba574c8c",
+  "model": {
+    "uuid": "0ba06ccf-e689-467c-8d00-64f4ba574c8c",
+    "references": [],
+    "name": "copy",
+    "displayName": "copy",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/08a6bcdf-6ad1-4208-a912-a0bc1f863cfc",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/6cfbce62-a487-409a-9d38-9e0ca601ae60"
+    ],
+    "returnType": "Promise<this>",
+    "body": [
+      "// implemented in the following spec iteration (spec/scenario.md)",
+      "return new SpecIteration().init().fail('ScenarioIndex.copy');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

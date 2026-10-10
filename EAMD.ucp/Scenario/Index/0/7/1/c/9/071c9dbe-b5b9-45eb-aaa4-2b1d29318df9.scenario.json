@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/071c9dbe-b5b9-45eb-aaa4-2b1d29318df9",
+  "model": {
+    "uuid": "071c9dbe-b5b9-45eb-aaa4-2b1d29318df9",
+    "references": [],
+    "name": "typeFile",
+    "displayName": "type File",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The type-folder entry of a type path, rooted where this store is rooted.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/f3802bab-229b-4299-8f92-37300fad6ec3"
+    ],
+    "returnType": "DefaultFile",
+    "body": [
+      "const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.'; // type/ is this Index's SIBLING (scenario.md layout)",
+      "const segments = typePath.split('/').slice(2); // below EAMD.ucp/Scenario/ — the root this store's parent already is",
+      "const name = segments.pop() ?? '';",
+      "const root = new NodeJSFolder().init({",
+      "  name: parent,",
+      "});",
+      "return this.descend(root, segments).file(name);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

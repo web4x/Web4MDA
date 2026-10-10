@@ -1,0 +1,29 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/6306e4ff-7a92-4731-bc66-58a05bb9864b",
+  "model": {
+    "uuid": "6306e4ff-7a92-4731-bc66-58a05bb9864b",
+    "references": [],
+    "name": "ior",
+    "displayName": "ior",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The ONE parse of a stored IOR text — through the registry: Ior is a component, a static import would be a cycle.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/f3d1f61e-f9ef-4925-af2e-bffa0bebc45e"
+    ],
+    "returnType": "",
+    "body": [
+      "return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

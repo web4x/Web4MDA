@@ -1,0 +1,43 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8ba75f28-ba51-4ac6-a4f6-d8caef895aae",
+  "model": {
+    "uuid": "8ba75f28-ba51-4ac6-a4f6-d8caef895aae",
+    "references": [],
+    "name": "repositoryId",
+    "displayName": "repository Id",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/248e3524-a7f8-48ce-91d0-8918ba30c57d",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/60b17056-502a-4f83-a9f1-01ef4f58bfc8"
+    ],
+    "returnType": "RepositoryId",
+    "body": [
+      "const segments = dotted.split('.');",
+      "if (segments.length < 2 || segments.some((s) => s === '')) throw Ior.malformed('missing version', text);",
+      "const version = segments.pop() ?? '';",
+      "const name = segments.pop() ?? '';",
+      "const namespace = segments.join('.');",
+      "return new RepositoryId().init({",
+      "  name: name,",
+      "  namespace: namespace === '' ? undefined : new Namespace().init({",
+      "    name: namespace,",
+      "  }),",
+      "  version: new Version().init({",
+      "    name: version,",
+      "  }),",
+      "});"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/7bdc4477-7466-4530-906a-36b15d91f930",
+  "model": {
+    "uuid": "7bdc4477-7466-4530-906a-36b15d91f930",
+    "references": [],
+    "name": "rotl",
+    "displayName": "rotl",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/73688329-025e-44e6-98a4-6daab097b24d",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/c8b28bbc-557b-48f4-93cf-b7ab8b349e55"
+    ],
+    "returnType": "number",
+    "body": [
+      "return ((x << n) | (x >>> (32 - n))) >>> 0;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/ee93eb4c-8b17-4498-afbd-c11349724357"
+}

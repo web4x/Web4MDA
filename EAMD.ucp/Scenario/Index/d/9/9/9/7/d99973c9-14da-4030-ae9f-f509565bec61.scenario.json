@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/d99973c9-14da-4030-ae9f-f509565bec61",
+  "model": {
+    "uuid": "d99973c9-14da-4030-ae9f-f509565bec61",
+    "references": [],
+    "name": "exists",
+    "displayName": "exists",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<boolean>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "try {",
+      "  await fs.access(this.path);",
+      "  return true;",
+      "} catch (error) {",
+      "  if (NodeJSFile.isMissing(error)) return false;",
+      "  throw error;",
+      "}"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/ff69e191-0a79-4e8e-9082-5ccff418106b"
+}

@@ -18,37 +18,12 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      {
-        "uuid": "f36fc12e-0ea4-440d-a878-981c4eba1c81",
-        "references": [],
-        "name": "ItemModel",
-        "displayName": "Item Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "ItemModel",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/f36fc12e-0ea4-440d-a878-981c4eba1c81"
     ],
     "attributes": [],
     "methods": [],
     "relationships": [
-      {
-        "uuid": "3fda6b52-04e0-464f-b149-f0efedce8841",
-        "references": [],
-        "name": "extends ItemModel",
-        "displayName": "extends Item Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "ItemModel",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/3fda6b52-04e0-464f-b149-f0efedce8841"
     ],
     "typeAliases": [],
     "links": [

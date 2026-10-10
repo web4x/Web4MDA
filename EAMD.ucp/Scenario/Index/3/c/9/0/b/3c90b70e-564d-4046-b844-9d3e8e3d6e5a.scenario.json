@@ -1,0 +1,19 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/3c90b70e-564d-4046-b844-9d3e8e3d6e5a",
+  "model": {
+    "uuid": "3c90b70e-564d-4046-b844-9d3e8e3d6e5a",
+    "references": [],
+    "name": "bytes",
+    "displayName": "bytes",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "Uint8Array<ArrayBuffer>",
+    "defaultValue": "",
+    "isOptional": false,
+    "isRest": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/e4b61752-75ac-4d21-aa02-84d6693a445d"
+}

@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/e8794e0b-7919-4bbb-b749-308dcb7efd70",
+  "model": {
+    "uuid": "e8794e0b-7919-4bbb-b749-308dcb7efd70",
+    "references": [],
+    "name": "defaults",
+    "displayName": "defaults",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Init<RelationshipModel>",
+    "body": [
+      "return {",
+      "  name: 'M3Relationship',",
+      "  kind: '',",
+      "  source: '',",
+      "  target: '',",
+      "  multiplicity: '',",
+      "  redefines: '',",
+      "  initializer: '',",
+      "};"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/890d337b-2bcd-4d4f-a1de-7c096250818d"
+}

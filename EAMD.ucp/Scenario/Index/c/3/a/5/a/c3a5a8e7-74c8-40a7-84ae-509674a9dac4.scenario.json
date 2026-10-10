@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/c3a5a8e7-74c8-40a7-84ae-509674a9dac4",
+  "model": {
+    "uuid": "c3a5a8e7-74c8-40a7-84ae-509674a9dac4",
+    "references": [],
+    "name": "folderOf",
+    "displayName": "folder Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/55f25f24-ed3b-4de5-9814-ad14e9dc1d05",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/2b4faf02-2bc1-4b3a-b50a-72534fe245ee"
+    ],
+    "returnType": "DefaultFolder | undefined",
+    "body": [
+      "// in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written",
+      "const [first, ...rest] = segments;",
+      "if (first === undefined) return parent;",
+      "const folder = new DefaultFolder().init({",
+      "  name: first,",
+      "});",
+      "parent?.add(folder);",
+      "return Link.folderOf(rest, folder);"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/5489dbd2-7ccc-4f96-9a4f-0d9b23101a96"
+}

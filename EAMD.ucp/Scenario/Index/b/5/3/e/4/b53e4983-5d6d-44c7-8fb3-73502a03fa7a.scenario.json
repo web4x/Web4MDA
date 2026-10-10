@@ -1,0 +1,39 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b53e4983-5d6d-44c7-8fb3-73502a03fa7a",
+  "model": {
+    "uuid": "b53e4983-5d6d-44c7-8fb3-73502a03fa7a",
+    "references": [],
+    "name": "enclosing",
+    "displayName": "enclosing",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/9dded715-d364-4f71-a93e-643e047d687a"
+    ],
+    "returnType": "string",
+    "body": [
+      "if (this.users === undefined) return this.packageName; // no facts yet",
+      "if (this.visiting.has(c.name)) {",
+      "  this.cuts += 1; // a dependency cycle: the Package, provisionally",
+      "  return this.packageName;",
+      "}",
+      "this.visiting.add(c.name);",
+      "const chains = (this.users.get(c.name) ?? []).map((u) => this.userEnclosures(u));",
+      "this.visiting.delete(c.name);",
+      "const first = chains[0];",
+      "if (first === undefined) return this.packageName; // used by nothing: a unit of the Package",
+      "return first.find((owner) => this.isPackageSegment(owner) && chains.every((chain) => chain.includes(owner))) ?? this.packageName; // rule 6 picks ONLY the Package segment (Tron 2026-10-05)"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

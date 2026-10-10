@@ -1,0 +1,22 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/82f00254-cc49-4379-b419-51261be9f1af",
+  "model": {
+    "uuid": "82f00254-cc49-4379-b419-51261be9f1af",
+    "references": [],
+    "name": "trails",
+    "displayName": "trails",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "Map<string, string[]>",
+    "visibility": "private",
+    "initializer": "new Map()",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

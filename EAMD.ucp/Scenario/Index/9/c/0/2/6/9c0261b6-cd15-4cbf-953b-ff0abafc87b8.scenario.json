@@ -1,0 +1,45 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/9c0261b6-cd15-4cbf-953b-ff0abafc87b8",
+  "model": {
+    "uuid": "9c0261b6-cd15-4cbf-953b-ff0abafc87b8",
+    "references": [],
+    "name": "start",
+    "displayName": "start",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/c0bcaf10-fa3c-42a1-9cb7-454de2ced9b8",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/b6beaac9-4af2-4d91-9146-9692961a63d6"
+    ],
+    "returnType": "boolean",
+    "body": [
+      "if (!super.start(argv, entry)) return false;",
+      "// OOSH is an EXTERNAL product: Web4MDA cannot compute its install path from its own root, so the location is",
+      "// carved out of root-relativity (AC15) — but NOT out of refuse-rather-than-guess. `OOSH_DIR` must be NAMED;",
+      "// a machine-specific default (`/root/oosh` is WODA.prod, `/Users/donges/oosh` is the Mac) would be a positional",
+      "// guess in an env-var costume and silently wrong off this box. Absent → the step SKIPS VISIBLY, never silently.",
+      "const sourceDir = globalThis.process?.env['OOSH_DIR'] ?? '';",
+      "if (sourceDir === '') {",
+      "  console.log('generate:oosh — SKIPPED: OOSH_DIR is not set, so the OOSH target is not generated on this box (set OOSH_DIR to an oosh checkout to generate the OOSH target)');",
+      "  return true;",
+      "}",
+      "void M1Catalog.load()",
+      "  .then(() => M1Layout.load(new M1Catalog().init()))",
+      "  .then(() => {",
+      "  void new M2OoshClass().init().generate(sourceDir, undefined, '', true).then((paths) => paths.forEach((p) => console.log(p)));",
+      "});",
+      "return true;"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d6915648-b79c-43b9-ac03-826a8520e825"
+}

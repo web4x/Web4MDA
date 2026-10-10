@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/add574d4-94b3-4818-a0f0-f9b2e2dbb4b5",
+  "model": {
+    "uuid": "add574d4-94b3-4818-a0f0-f9b2e2dbb4b5",
+    "references": [],
+    "name": "save",
+    "displayName": "save",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<this>",
+    "body": [
+      "// implemented in the following spec iteration (spec/scenario.md)",
+      "return new SpecIteration().init().fail('ScenarioUnit.save');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b5129948-929b-4683-b9ea-82c16d6567b0"
+}

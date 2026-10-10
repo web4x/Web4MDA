@@ -24,93 +24,16 @@
       ]
     },
     "imports": [
-      {
-        "uuid": "4234f187-4499-4c9d-97d6-a8e5321d4f61",
-        "references": [],
-        "name": "TaggedComponentModel",
-        "displayName": "Tagged Component Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "TaggedComponentModel",
-        "isInterface": false,
-        "isTypeOnly": false
-      },
-      {
-        "uuid": "902b50c3-f36a-4159-b15f-365c8c7f4dfa",
-        "references": [],
-        "name": "UcpComponent",
-        "displayName": "Ucp Component",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "UcpComponent",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/4234f187-4499-4c9d-97d6-a8e5321d4f61",
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/902b50c3-f36a-4159-b15f-365c8c7f4dfa"
     ],
     "attributes": [],
     "methods": [
-      {
-        "uuid": "2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e",
-        "references": [],
-        "name": "tag",
-        "displayName": "tag",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "number",
-        "body": [
-          "return this.model.tag ?? 0;"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "be609cad-e253-4256-af30-27d484855848",
-        "references": [],
-        "name": "json",
-        "displayName": "json",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "Record<string, unknown>",
-        "body": [
-          "const data = this.model.data ?? '';",
-          "return data === '' ? { tag: this.tag } : JSON.parse(data);"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      }
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/be609cad-e253-4256-af30-27d484855848"
     ],
     "relationships": [
-      {
-        "uuid": "e8cbf30b-36d6-4227-9d99-6316177c5bd6",
-        "references": [],
-        "name": "extends UcpComponent",
-        "displayName": "extends Ucp Component",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "UcpComponent",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/e8cbf30b-36d6-4227-9d99-6316177c5bd6"
     ],
     "typeAliases": [],
     "links": [

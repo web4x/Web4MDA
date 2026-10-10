@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/5abfc2b0-7c01-495b-8cdc-a21b71e4a381",
+  "model": {
+    "uuid": "5abfc2b0-7c01-495b-8cdc-a21b71e4a381",
+    "references": [],
+    "name": "put",
+    "displayName": "put",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/71620dcd-6030-4e30-ae68-ee2835901c8e"
+    ],
+    "returnType": "Promise<this>",
+    "body": [
+      "if (unit.uuid === '') throw new Error(`ScenarioIndex.put: ${unit.constructor.name} has no uuid — not initialized`);",
+      "const shard = this.shardOf(unit.uuid);",
+      "await shard.create();",
+      "if (!(unit instanceof UcpUnit)) return this.putModel(unit);",
+      "const stored = { ior: String(unit.ownIor), model: unit.unit, ownerIor: '' };",
+      "await shard.file(`${unit.uuid}.scenario.json`).write(JSON.stringify(stored, null, 2)); // the scenario-unit JSON form: references BY REFERENCE (model-json.md Storage form)",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b956d980-0c37-4080-aada-14858de1dfcd",
+  "model": {
+    "uuid": "b956d980-0c37-4080-aada-14858de1dfcd",
+    "references": [],
+    "name": "importLine",
+    "displayName": "import Line",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/62a0d5b8-120d-4367-b942-da6de05e7bc2",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/7f245260-920e-4e2b-bf5d-f09866cdb624"
+    ],
+    "returnType": "string",
+    "body": [
+      "return `import { ${i.name} } from '${this.specifier(c, i)}';`;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

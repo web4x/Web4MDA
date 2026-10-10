@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/edc95702-03c4-476d-b1e7-1205d2145774",
+  "model": {
+    "uuid": "edc95702-03c4-476d-b1e7-1205d2145774",
+    "references": [],
+    "name": "supersOf",
+    "displayName": "supers Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a59c17d5-afb9-4d19-bb36-e72f8dbff90e"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "if (!this.isInterfaceLike(c)) return [];",
+      "return [...(c.superclass === '' ? [] : [c.superclass]), ...c.interfaces].filter((t) => this.bare(t) !== 'Interface');"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

@@ -1,0 +1,43 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/15abdba0-6b96-4818-b33d-c2c8971335db",
+  "model": {
+    "uuid": "15abdba0-6b96-4818-b33d-c2c8971335db",
+    "references": [],
+    "name": "component",
+    "displayName": "component",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/28aa165d-ae36-42eb-900f-e2a04f231c7c"
+    ],
+    "returnType": "TaggedComponent",
+    "body": [
+      "const secure = new SecureTransport().init(); // a known tag is ITS class; an unknown tag is preserved, never dropped (rule 6)",
+      "if (json['tag'] === secure.tag) {",
+      "  return new SecureTransport().init({",
+      "    name: '',",
+      "    tag: secure.tag,",
+      "    data: '',",
+      "    port: Number(json['port'] ?? 0),",
+      "    tlsRequired: json['tlsRequired'] !== false,",
+      "  });",
+      "}",
+      "return new UnknownTaggedComponent().init({",
+      "  name: '',",
+      "  tag: Number(json['tag'] ?? 0),",
+      "  data: JSON.stringify(json),",
+      "});"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

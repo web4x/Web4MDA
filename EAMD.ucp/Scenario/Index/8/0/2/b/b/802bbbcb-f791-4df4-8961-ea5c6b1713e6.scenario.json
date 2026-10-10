@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/802bbbcb-f791-4df4-8961-ea5c6b1713e6",
+  "model": {
+    "uuid": "802bbbcb-f791-4df4-8961-ea5c6b1713e6",
+    "references": [],
+    "name": "admit",
+    "displayName": "admit",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/7fbb7b94-279c-49a0-9a05-a59a453f3e9b",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/7245963e-027d-4fb5-b373-9f1fe9c716de"
+    ],
+    "returnType": "void",
+    "body": [
+      "if (method !== 'POST') throw this.refusal(`method '${String(method)}' — only POST`);",
+      "if (headers['host'] !== `${this.host}:${this.port}`) throw this.refusal(`Host '${String(headers['host'])}' is not ${this.host}:${this.port}`);",
+      "const origin = headers['origin'];",
+      "if (origin !== undefined && origin !== this.origin) throw this.refusal(`Origin '${String(origin)}' is not ${this.origin}`);",
+      "const type = String(headers['content-type'] ?? '').split(';')[0]?.trim().toLowerCase();",
+      "if (type !== 'application/json') throw this.refusal(`Content-Type '${String(headers['content-type'])}' is not application/json`);"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6ac0088c-8b93-4b9b-bdde-7fe92db146e2"
+}

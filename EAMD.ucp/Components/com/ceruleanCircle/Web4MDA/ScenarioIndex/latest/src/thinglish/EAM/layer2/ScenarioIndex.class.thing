@@ -49,7 +49,7 @@ class ScenarioIndex extends DefaultFolder {
     const file = this.fileOf(uuid);
     if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);
     const stored = JSON.parse(await file.read());
-    const ior = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), String(stored.ior)); // through the registry: Ior is a component, a static import would be a cycle
+    const ior = this.ior(String(stored.ior));
     if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);
     const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');
     const type = Mof.loadedClass(key);
@@ -66,9 +66,19 @@ class ScenarioIndex extends DefaultFolder {
     return type.instanceIor(profile.address, model.uuid);
   }
 
-  private modelOf(type: new () => Model, stored: unknown): Model {
+  private async modelOf(type: new () => Model, stored: unknown): Promise<Model> {
     const { links: _links, copies: _copies, ...model } = Object(stored);
+    for (const end of Object.keys(Reflect.get(type, 'partEnds') ?? {})) {
+      if (!Array.isArray(model[end])) continue;
+      const parts = [];
+      for (const text of model[end]) parts.push(await this.get(this.ior(String(text)).objectKey?.toString() ?? '')); // ruling 5: EAGER — every part IOR back into its typed instance
+      model[end] = parts;
+    }
     return new type().init(model);
+  }
+
+  private ior(text: string) {
+    return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);
   }
 
   async has(uuid: string): Promise<boolean> {
@@ -80,12 +90,30 @@ class ScenarioIndex extends DefaultFolder {
   }
 
   private async putModel(unit: Model): Promise<this> {
-    const ior = this.iorOf(unit);
-    const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior
-    const file = this.fileOf(unit.uuid);
-    await this.typeFile(typePath).link(file.path);
-    await file.write(JSON.stringify({ ior: ior, model: { ...unit.toJSON(), links: [typePath], copies: [] }, ownerIor: '' }, null, 2)); // ruling D: the Model AS ITSELF; its links name its type/ path
+    await this.storeModel(unit, '');
     return this;
+  }
+
+  private async storeModel(unit: Model, ownerIor: string): Promise<string> {
+    const ior = this.iorOf(unit);
+    const model = { ...unit.toJSON() };
+    for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {
+      const members = Reflect.get(unit, end);
+      if (!Array.isArray(members)) continue;
+      const iors = [];
+      for (const part of members) iors.push(await this.storeModel(part, ior)); // parts FIRST: an owner never names an IOR that is not stored
+      Reflect.set(model, end, iors);
+    }
+    await this.shardOf(unit.uuid).create();
+    const file = this.fileOf(unit.uuid);
+    const links = [];
+    if (ownerIor === '') {
+      const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior
+      await this.typeFile(typePath).link(file.path);
+      links.push(typePath);
+    }
+    await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE
+    return ior;
   }
 
   private typeFile(typePath: string): DefaultFile {

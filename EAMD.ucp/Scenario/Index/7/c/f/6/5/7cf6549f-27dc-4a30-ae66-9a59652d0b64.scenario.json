@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/7cf6549f-27dc-4a30-ae66-9a59652d0b64",
+  "model": {
+    "uuid": "7cf6549f-27dc-4a30-ae66-9a59652d0b64",
+    "references": [],
+    "name": "defaults",
+    "displayName": "defaults",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Init<ClassModel>",
+    "body": [
+      "return {",
+      "  ...super.defaults(),",
+      "  name: 'M2ThingClass',",
+      "  language: 'Thing',",
+      "  namespace: '',",
+      "};"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

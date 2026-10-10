@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/d1c5b41c-7712-4961-9e0d-67b2746bb254",
+  "model": {
+    "uuid": "d1c5b41c-7712-4961-9e0d-67b2746bb254",
+    "references": [],
+    "name": "putModel",
+    "displayName": "put Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "ruling D + R7b: a Model is stored AS ITSELF, linked under its unit's typePath, which its links record.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/3e44a923-2b07-4adc-90fb-4316253fbbe7"
+    ],
+    "returnType": "Promise<this>",
+    "body": [
+      "await this.storeModel(unit, '');",
+      "return this;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

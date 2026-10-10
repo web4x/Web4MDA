@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/21b71f5e-cb3b-4b75-879d-f88baa59eaf4",
+  "model": {
+    "uuid": "21b71f5e-cb3b-4b75-879d-f88baa59eaf4",
+    "references": [],
+    "name": "children",
+    "displayName": "children",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "contains",
+    "source": "Folder",
+    "target": "File",
+    "multiplicity": "0..n",
+    "redefines": "children",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/64e8e121-9b4b-4f2a-871a-07c3bdeecd9d"
+}

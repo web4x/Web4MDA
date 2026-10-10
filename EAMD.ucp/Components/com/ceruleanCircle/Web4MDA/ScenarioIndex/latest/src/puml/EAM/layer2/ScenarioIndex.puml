@@ -8,10 +8,12 @@ class ScenarioIndex extends DefaultFolder {
   +put(unit: UcpUnit | Model): Promise<this>
   +get(uuid: string): Promise<UcpUnit | Model>
   -iorOf(model: Model): string
-  -modelOf(type: new () => Model, stored: unknown): Model
+  -modelOf(type: new () => Model, stored: unknown): Promise<Model>
+  -ior(text: string): 
   +has(uuid: string): Promise<boolean>
   -shardOf(uuid: string): DefaultFolder
   -putModel(unit: Model): Promise<this>
+  -storeModel(unit: Model, ownerIor: string): Promise<string>
   -typeFile(typePath: string): DefaultFile
   -descend(folder: DefaultFolder, segments: string[]): DefaultFolder
   -fileOf(uuid: string): DefaultFile

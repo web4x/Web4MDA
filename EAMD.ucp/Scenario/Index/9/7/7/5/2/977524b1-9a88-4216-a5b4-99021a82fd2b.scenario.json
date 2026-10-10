@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/977524b1-9a88-4216-a5b4-99021a82fd2b",
+  "model": {
+    "uuid": "977524b1-9a88-4216-a5b4-99021a82fd2b",
+    "references": [],
+    "name": "render",
+    "displayName": "render",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/43c67afb-9cfb-4d20-9d05-ae00b09ef660"
+    ],
+    "returnType": "string",
+    "body": [
+      "const json = model.toJSON();",
+      "return Object.entries(json)",
+      "  .filter(([, value]) => value !== undefined) // an UNSET reference is OMITTED: the form JSON.stringify already writes (I6.4, model-json AC12)",
+      "  .map(([key, value]) => `${key}=${this.quote(JSON.stringify(value))}`)",
+      "  .join('\\n')",
+      "  .concat('\\n');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/0890b8bd-4585-4fe6-91a4-07a9677cb040"
+}

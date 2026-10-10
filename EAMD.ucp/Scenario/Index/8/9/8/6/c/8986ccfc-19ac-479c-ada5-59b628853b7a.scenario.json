@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8986ccfc-19ac-479c-ada5-59b628853b7a",
+  "model": {
+    "uuid": "8986ccfc-19ac-479c-ada5-59b628853b7a",
+    "references": [],
+    "name": "literalOf",
+    "displayName": "literal Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/bf927efc-d1ec-4cf5-b1df-792c62ea959e",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/83243e42-bdef-40e5-a722-671deffc264d",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/794ba07e-fa8c-413a-9a95-53cceb800eab"
+    ],
+    "returnType": "string",
+    "body": [
+      "if (typeof value === 'string') return this.quoted(value);",
+      "if (Array.isArray(value) && value.some((v) => v instanceof ItemModel)) return ['[', ...value.map((v) => `${indent}  ${this.literal(v, `${indent}  `)},`), `${indent}]`].join('\\n');",
+      "if (Array.isArray(value) && key === 'body') return ['[', ...value.map((v) => `${indent}  ${this.quoted(String(v))},`), `${indent}]`].join('\\n');",
+      "if (Array.isArray(value)) return `[${value.map((v) => this.quoted(String(v))).join(', ')}]`;",
+      "if (value !== null && typeof value === 'object') return `{ ${Object.entries(value).map(([k, v]) => `${/^\\w+$/.test(k) ? k : this.quoted(k)}: ${this.literalOf(k, v, indent)}`).join(', ')} }`;",
+      "return String(value);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6d5f0808-6758-443b-8a82-c4909c6c561e"
+}

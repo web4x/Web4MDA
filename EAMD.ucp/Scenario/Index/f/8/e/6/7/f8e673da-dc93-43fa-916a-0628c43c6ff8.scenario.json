@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/f8e673da-dc93-43fa-916a-0628c43c6ff8",
+  "model": {
+    "uuid": "f8e673da-dc93-43fa-916a-0628c43c6ff8",
+    "references": [],
+    "name": "edges",
+    "displayName": "edges",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "RelationshipModel[]",
+    "body": [
+      "const edges = [];",
+      "for (const n of this.nodes) {",
+      "  for (const r of n.relationships) {",
+      "    if (r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'instanceOf') continue;",
+      "    if (this.isPresent(r.target)) edges.push(this.edge(n.name, r.target, r.kind));",
+      "  }",
+      "}",
+      "return edges;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b09ecd95-6aa6-4df8-ba40-63e70cea6f1a"
+}

@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/bb5809f7-68f8-4971-bb28-3acf393deac3",
+  "model": {
+    "uuid": "bb5809f7-68f8-4971-bb28-3acf393deac3",
+    "references": [],
+    "name": "generate",
+    "displayName": "generate",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<string[]>",
+    "body": [
+      "const shell = this.shell();",
+      "if (shell === undefined) return [];",
+      "for (const step of this.steps) {",
+      "  const status = await shell.run(`node --import tsx ${step}`);",
+      "  if (status !== 0) throw new Error(`Web4MDA.generate: ${step} exited ${status}`);",
+      "}",
+      "return this.targets; // every step exited 0: the step list IS the proof — nothing reads the output back (spec 12 AC6)"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0"
+}

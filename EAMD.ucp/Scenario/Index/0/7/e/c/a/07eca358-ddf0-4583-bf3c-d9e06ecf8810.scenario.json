@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/07eca358-ddf0-4583-bf3c-d9e06ecf8810",
+  "model": {
+    "uuid": "07eca358-ddf0-4583-bf3c-d9e06ecf8810",
+    "references": [],
+    "name": "enclosures",
+    "displayName": "enclosures",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/5909fe05-c38d-4556-bd2b-0e35c396a56d"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const out = [owner];",
+      "for (let c = this.models.get(owner); c !== undefined && this.containerOf(c) !== ''; c = this.models.get(this.containerOf(c))) out.push(this.containerOf(c));",
+      "if (out[out.length - 1] !== this.packageName) out.push(this.packageName);",
+      "return out;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

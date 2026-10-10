@@ -1,0 +1,39 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2d53317f-5471-4ebe-b43a-95ea45168996",
+  "model": {
+    "uuid": "2d53317f-5471-4ebe-b43a-95ea45168996",
+    "references": [],
+    "name": "decideOwner",
+    "displayName": "decide Owner",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/70e3c8cb-1303-40fb-8b7a-99adc1a536b3"
+    ],
+    "returnType": "string",
+    "body": [
+      "if (c.name === this.packageName) return this.packageName;",
+      "const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');",
+      "if (unit !== undefined) return unit.target;",
+      "if (this.isComponent(c.name)) return c.name;",
+      "const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.ownsModel(k.name, c.name)).map((k) => k.name);",
+      "if (binders.length === 1 && binders[0] !== undefined) return binders[0]; // ruling A + rule 4 (b): an OWNED model is held by its owner — BEFORE the namespace container, at any depth (I5c)",
+      "const container = this.containerOf(c);",
+      "if (container !== '') return container;",
+      "const realisers = [...this.models.values()].filter((k) => k.interfaces.map((i) => this.bare(i)).includes(c.name)).map((k) => k.name);",
+      "if (c.isInterface && realisers.length === 1 && realisers[0] !== undefined && this.isComponent(realisers[0])) return realisers[0];",
+      "return this.enclosing(c); // rule 6: shared -> the SMALLEST Package enclosing every user (oopPO, I4b F2)"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

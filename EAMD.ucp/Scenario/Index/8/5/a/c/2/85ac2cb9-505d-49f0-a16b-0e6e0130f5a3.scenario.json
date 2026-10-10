@@ -1,0 +1,19 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/85ac2cb9-505d-49f0-a16b-0e6e0130f5a3",
+  "model": {
+    "uuid": "85ac2cb9-505d-49f0-a16b-0e6e0130f5a3",
+    "references": [],
+    "name": "language",
+    "displayName": "language",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "M2ES2020Class",
+    "defaultValue": "",
+    "isOptional": false,
+    "isRest": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/87db39b2-959b-433f-8def-ac02b9b62e74"
+}

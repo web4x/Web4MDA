@@ -225,15 +225,28 @@ const REFUSERS = ['DefaultFile', 'BrowserFile'];
  * `ln -s`. Still EXACT: its body must be EXACTLY this one implementation (any other body stays RED), and link calls are
  * allowed ONLY on the lines of that body — nowhere else.
  */
-/** R7b: the ONE link CALLER — the store linking a stored Model into type/ — allowed only with EXACTLY this body. */
+/** R7b: the ONE link CALLER — the store linking a stored Model into type/ — allowed only with EXACTLY this body (S3: it moved from putModel into storeModel, which stores parts first). */
 const CALLERS: Record<string, string[]> = {
-  'ScenarioIndex.putModel': [
+  'ScenarioIndex.storeModel': [
     'const ior = this.iorOf(unit);',
-    "const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior",
+    'const model = { ...unit.toJSON() };',
+    "for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {",
+    'const members = Reflect.get(unit, end);',
+    'if (!Array.isArray(members)) continue;',
+    'const iors = [];',
+    'for (const part of members) iors.push(await this.storeModel(part, ior)); // parts FIRST: an owner never names an IOR that is not stored',
+    'Reflect.set(model, end, iors);',
+    '}',
+    'await this.shardOf(unit.uuid).create();',
     'const file = this.fileOf(unit.uuid);',
+    'const links = [];',
+    "if (ownerIor === '') {",
+    "const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior",
     'await this.typeFile(typePath).link(file.path);',
-    "await file.write(JSON.stringify({ ior: ior, model: { ...unit.toJSON(), links: [typePath], copies: [] }, ownerIor: '' }, null, 2)); // ruling D: the Model AS ITSELF; its links name its type/ path",
-    'return this;',
+    'links.push(typePath);',
+    '}',
+    'await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE',
+    'return ior;',
   ],
 };
 const IMPLEMENTED: Record<string, string[]> = {
@@ -339,8 +352,8 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     const reach = new ReachScan().init();
     const stub = (o: string, m: string): string => `export class ${o} {\n  async ${m}(_t: string): Promise<this> {\n    // ${NEXT}\n    return new SpecIteration().init().fail('${o}.${m}');\n  }\n}\n`;
     expect(reach.scan('x/ScenarioUnit.ts', stub('ScenarioUnit', 'link'))).toEqual({ allowed: ['ScenarioUnit.link'], violations: [] }); // GREEN
-    const caller = (call: string): string => `export class ScenarioIndex {\n  private async putModel(unit: Model): Promise<this> {\n    ${call}\n    return this;\n  }\n}\n`;
-    expect(reach.scan('x/ScenarioIndex.ts', caller("await this.typeFile('x').link('y');")).violations.length, 'R7b: a putModel that is not EXACTLY the declared caller').toBeGreaterThan(0); // RED
+    const caller = (call: string): string => `export class ScenarioIndex {\n  private async storeModel(unit: Model, ownerIor: string): Promise<string> {\n    ${call}\n    return '';\n  }\n}\n`;
+    expect(reach.scan('x/ScenarioIndex.ts', caller("await this.typeFile('x').link('y');")).violations.length, 'R7b: a storeModel that is not EXACTLY the declared caller').toBeGreaterThan(0); // RED
     expect(reach.scan('x/ScenarioIndex.ts', caller('return this;')).violations, 'and a body without a link call is still not the declared caller').toHaveLength(1); // RED, by name
     expect(reach.scan('x/DefaultFile.ts', "export class DefaultFile {\n  async link(_t: string): Promise<this> {\n    return this.refuse('link');\n  }\n}\n").allowed).toEqual(['DefaultFile.link']); // GREEN
     expect(reach.scan('x/ScenarioUnit.ts', "export class ScenarioUnit {\n  save(): void {\n    this.sync();\n  }\n}\n").violations).toHaveLength(1); // a CALL in a body

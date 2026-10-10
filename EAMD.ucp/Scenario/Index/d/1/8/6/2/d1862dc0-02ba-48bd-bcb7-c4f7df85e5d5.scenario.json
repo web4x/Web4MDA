@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/d1862dc0-02ba-48bd-bcb7-c4f7df85e5d5",
+  "model": {
+    "uuid": "d1862dc0-02ba-48bd-bcb7-c4f7df85e5d5",
+    "references": [],
+    "name": "list",
+    "displayName": "list",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<Array<DefaultFile | DefaultFolder>>",
+    "body": [
+      "const entries = await FileServer.entries(this);",
+      "return entries.map((e) => (e.kind === 'folder' ? this.folder(e.name) : this.file(e.name)));"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b0961866-e6d4-430e-ab02-cc577916ebc4"
+}

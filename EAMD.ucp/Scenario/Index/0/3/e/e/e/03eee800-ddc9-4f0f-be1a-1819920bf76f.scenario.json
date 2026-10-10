@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/03eee800-ddc9-4f0f-be1a-1819920bf76f",
+  "model": {
+    "uuid": "03eee800-ddc9-4f0f-be1a-1819920bf76f",
+    "references": [],
+    "name": "folderOf",
+    "displayName": "folder Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/385f2aa0-75a0-4e40-bb82-042abd0514b0"
+    ],
+    "returnType": "UcpComponent",
+    "body": [
+      "const component = this.parentOf(owner).children.find((f) => f instanceof UcpComponent && f.name === owner);",
+      "if (!(component instanceof UcpComponent)) throw new Error(`M1Layout: component '${owner}' has no folder — layOut() did not place it`);",
+      "return component;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

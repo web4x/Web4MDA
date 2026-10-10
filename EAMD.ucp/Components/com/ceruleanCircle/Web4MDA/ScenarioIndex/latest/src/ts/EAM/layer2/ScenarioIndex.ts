@@ -51,7 +51,7 @@ export class ScenarioIndex extends DefaultFolder {
     const file = this.fileOf(uuid);
     if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);
     const stored = JSON.parse(await file.read());
-    const ior = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), String(stored.ior)); // through the registry: Ior is a component, a static import would be a cycle
+    const ior = this.ior(String(stored.ior));
     if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);
     const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');
     const type = Mof.loadedClass(key);
@@ -70,9 +70,20 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   /** A stored Model back as its IOR's class, initialised from its OWN model — the store's links/copies are not model fields. */
-  private modelOf(type: new () => Model, stored: unknown): Model {
+  private async modelOf(type: new () => Model, stored: unknown): Promise<Model> {
     const { links: _links, copies: _copies, ...model } = Object(stored);
+    for (const end of Object.keys(Reflect.get(type, 'partEnds') ?? {})) {
+      if (!Array.isArray(model[end])) continue;
+      const parts = [];
+      for (const text of model[end]) parts.push(await this.get(this.ior(String(text)).objectKey?.toString() ?? '')); // ruling 5: EAGER — every part IOR back into its typed instance
+      model[end] = parts;
+    }
     return new type().init(model);
+  }
+
+  /** The ONE parse of a stored IOR text — through the registry: Ior is a component, a static import would be a cycle. */
+  private ior(text: string) {
+    return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);
   }
 
   async has(uuid: string): Promise<boolean> {
@@ -85,12 +96,31 @@ export class ScenarioIndex extends DefaultFolder {
 
   /** ruling D + R7b: a Model is stored AS ITSELF, linked under its unit's typePath, which its links record. */
   private async putModel(unit: Model): Promise<this> {
-    const ior = this.iorOf(unit);
-    const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior
-    const file = this.fileOf(unit.uuid);
-    await this.typeFile(typePath).link(file.path);
-    await file.write(JSON.stringify({ ior: ior, model: { ...unit.toJSON(), links: [typePath], copies: [] }, ownerIor: '' }, null, 2)); // ruling D: the Model AS ITSELF; its links name its type/ path
+    await this.storeModel(unit, '');
     return this;
+  }
+
+  /** Rule C (subscenarios by IOR, S3): a Model is stored AS UNITS — every part FIRST, each its own unit with ownerIor = this unit's IOR; the owner keeps the parts' IOR strings. */
+  private async storeModel(unit: Model, ownerIor: string): Promise<string> {
+    const ior = this.iorOf(unit);
+    const model = { ...unit.toJSON() };
+    for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {
+      const members = Reflect.get(unit, end);
+      if (!Array.isArray(members)) continue;
+      const iors = [];
+      for (const part of members) iors.push(await this.storeModel(part, ior)); // parts FIRST: an owner never names an IOR that is not stored
+      Reflect.set(model, end, iors);
+    }
+    await this.shardOf(unit.uuid).create();
+    const file = this.fileOf(unit.uuid);
+    const links = [];
+    if (ownerIor === '') {
+      const typePath = ScenarioUnit.from({ ior: ior, model: { ...unit.toJSON() }, ownerIor: '' }).typePath; // the ONE owner of the type path: the unit, from its ior
+      await this.typeFile(typePath).link(file.path);
+      links.push(typePath);
+    }
+    await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE
+    return ior;
   }
 
   /** The type-folder entry of a type path, rooted where this store is rooted. */

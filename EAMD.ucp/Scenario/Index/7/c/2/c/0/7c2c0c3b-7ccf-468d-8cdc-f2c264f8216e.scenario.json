@@ -1,0 +1,22 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e",
+  "model": {
+    "uuid": "7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e",
+    "references": [],
+    "name": "cache",
+    "displayName": "cache",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "WeakMap<object, Mof>",
+    "visibility": "private",
+    "initializer": "new WeakMap()",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": true,
+    "isReadonly": true,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/457fee95-7e5c-4d8a-8396-461070215da4"
+}

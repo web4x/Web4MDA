@@ -45,9 +45,29 @@ class M1Catalog extends UcpComponent {
    */
   attach() {
     UcpUnit.start.call(ClassModel, [], "");
+    for (const part of this.partClasses()) UcpUnit.start.call(part, [], "");
     const unattached = [];
     for (const c of this.classes()) if (!Mof.attach(c.name, c)) unattached.push(c.name);
     return unattached;
+  }
+  /**
+   * The Model classes of every stored PART (subscenarios by IOR, S3) — DERIVED from the catalog's own part instances along
+   * each class's derived `partEnds` (ruling 2), recursively (a method's parameters are parts of a part); never a list.
+   */
+  partClasses() {
+    const found = /* @__PURE__ */ new Set();
+    const pending = [...this.classes()];
+    for (let unit = pending.pop(); unit !== void 0; unit = pending.pop()) {
+      for (const end of Object.keys(Reflect.get(unit.constructor, "partEnds") ?? {})) {
+        const members = Reflect.get(unit, end);
+        if (!Array.isArray(members)) continue;
+        for (const part of members) {
+          found.add(part.constructor);
+          pending.push(part);
+        }
+      }
+    }
+    return [...found];
   }
   /**
    * The ONE scratch folder of the product, relative to a component's `latest` (plan 2026-10-06 H2/H3, oopPO ruling A):

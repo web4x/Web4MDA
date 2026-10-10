@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/e7dc64b5-c52f-4201-bf34-65ca86395cd6",
+  "model": {
+    "uuid": "e7dc64b5-c52f-4201-bf34-65ca86395cd6",
+    "references": [],
+    "name": "instanceOf M3Attribute",
+    "displayName": "instance Of M3 Attribute",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2TypescriptAttribute called new M3Attribute()) — spec/mof-self.md rule 2",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Attribute",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/af39d0bc-832a-4b4d-b744-94a7015ae53e"
+}

@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ddbbde48-e695-4781-8c4f-a3c38f815ba9",
+  "model": {
+    "uuid": "ddbbde48-e695-4781-8c4f-a3c38f815ba9",
+    "references": [],
+    "name": "isTyped",
+    "displayName": "is Typed",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "boolean",
+    "body": [
+      "// rule 4 (amended): every IOR CREATED carries its type; only a parsed legacy untyped instance string has none — never invented",
+      "return this.typeId !== undefined;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

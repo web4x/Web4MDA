@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2cf9d777-5955-4fc1-a6fb-2ff2e16b3138",
+  "model": {
+    "uuid": "2cf9d777-5955-4fc1-a6fb-2ff2e16b3138",
+    "references": [],
+    "name": "methodSource",
+    "displayName": "method Source",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/bc4d63a3-71c8-4a40-9912-6d982df9945e",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/df4da7f5-2795-480f-b8ce-abef8faa2eb5"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const fq = m.visibility === 'private' ? `private.${c.name}.${m.name}` : `${c.name}.${m.name}`;",
+      "const params = m.parameters.map((p) => this.paramToken(p)).join(' ');",
+      "const hasDoc = m.parameters.length > 0 || m.description !== '';",
+      "const signature = hasDoc ? `${fq}() # ${params} # ${m.description}` : `${fq}()`;",
+      "return [signature, '{', ...m.body, '}'];"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d6915648-b79c-43b9-ac03-826a8520e825"
+}

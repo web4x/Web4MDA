@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/5272b092-d505-42a2-bf9d-43d86592283e",
+  "model": {
+    "uuid": "5272b092-d505-42a2-bf9d-43d86592283e",
+    "references": [],
+    "name": "instanceOf M3Class",
+    "displayName": "instance Of M3 Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2OoshClass called new M3Class()) — spec/mof-self.md rule 2",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Class",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d6915648-b79c-43b9-ac03-826a8520e825"
+}

@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b29d818c-a902-4c5b-96c9-af08f366cad4",
+  "model": {
+    "uuid": "b29d818c-a902-4c5b-96c9-af08f366cad4",
+    "references": [],
+    "name": "visit",
+    "displayName": "visit",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/e99b4e38-993e-420b-a365-0f82b3515aed",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/4310d859-b432-4bdd-aa9b-69f4fcb11b4e"
+    ],
+    "returnType": "void",
+    "body": [
+      "const n = this.nodes.find((x) => x.name === name);",
+      "if (n === undefined || keep.has(n.name)) return;",
+      "keep.add(n.name);",
+      "if (n.superclass !== '') this.visit(this.bare(n.superclass), keep);",
+      "for (const i of n.interfaces) this.visit(this.bare(i), keep);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b09ecd95-6aa6-4df8-ba40-63e70cea6f1a"
+}

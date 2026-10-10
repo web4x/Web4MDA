@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/f04f053e-d1ec-497f-ae77-d9c69530d1dc",
+  "model": {
+    "uuid": "f04f053e-d1ec-497f-ae77-d9c69530d1dc",
+    "references": [],
+    "name": "extends M2ES2020Class",
+    "displayName": "extends M2 ES2020 Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "generalization",
+    "source": "",
+    "target": "M2ES2020Class",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/734e2013-c7fa-4f22-a1d2-8d02f36be893"
+}

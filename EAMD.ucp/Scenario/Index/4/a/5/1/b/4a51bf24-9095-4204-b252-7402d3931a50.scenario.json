@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/4a51bf24-9095-4204-b252-7402d3931a50",
+  "model": {
+    "uuid": "4a51bf24-9095-4204-b252-7402d3931a50",
+    "references": [],
+    "name": "svg",
+    "displayName": "svg",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/0e64a21d-dd11-417a-9648-88bc8968bfb8"
+    ],
+    "returnType": "Promise<string>",
+    "body": [
+      "const res = await fetch(await this.svgUrl(source));",
+      "if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);",
+      "return res.text();"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"
+}

@@ -1,0 +1,39 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/871a3808-2026-4e62-b902-df951466cd54",
+  "model": {
+    "uuid": "871a3808-2026-4e62-b902-df951466cd54",
+    "references": [],
+    "name": "objectSource",
+    "displayName": "object Source",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/ad7a9d55-d56f-458e-bc26-864fe89e1a94",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/8def3a44-f536-4f0c-ace4-9d3876408449",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/b70af5e3-ba67-48a0-baf3-1813681aaabe"
+    ],
+    "returnType": "string",
+    "body": [
+      "const lines = ['@startuml', `' ${title} — M0 instances created by Web4MDA, rendered from their units`, `title ${title}: ${units.length} objects, ${links.length} links`];",
+      "for (const u of units) {",
+      "  lines.push(`object \"${u.unit instanceof ModelUnit ? u.unit.name : ''} : ${u.constructor.name}\" as ${this.alias(units, u.uuid)} {`);",
+      "  for (const [key, value] of Object.entries(u.unit)) if (typeof value === 'string' && value !== '') lines.push(`  ${key} = ${value}`);",
+      "  lines.push('}');",
+      "}",
+      "for (const l of links) lines.push(`${this.alias(units, l.source)} *-- ${this.alias(units, l.target)} : ${l.name}`);",
+      "lines.push('@enduml');",
+      "return lines.join('\\n') + '\\n';"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

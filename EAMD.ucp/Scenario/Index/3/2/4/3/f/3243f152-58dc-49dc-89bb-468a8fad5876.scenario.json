@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/3243f152-58dc-49dc-89bb-468a8fad5876",
+  "model": {
+    "uuid": "3243f152-58dc-49dc-89bb-468a8fad5876",
+    "references": [],
+    "name": "create",
+    "displayName": "create",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<this>",
+    "body": [
+      "await FileServer.ask(this, 'folder.create');",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b0961866-e6d4-430e-ab02-cc577916ebc4"
+}

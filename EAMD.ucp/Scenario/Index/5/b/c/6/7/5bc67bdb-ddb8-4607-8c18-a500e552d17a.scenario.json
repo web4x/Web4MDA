@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/5bc67bdb-ddb8-4607-8c18-a500e552d17a",
+  "model": {
+    "uuid": "5bc67bdb-ddb8-4607-8c18-a500e552d17a",
+    "references": [],
+    "name": "shell",
+    "displayName": "shell",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "NodeShell | undefined",
+    "body": [
+      "return this.isNode ? new NodeShell().init() : undefined;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0"
+}

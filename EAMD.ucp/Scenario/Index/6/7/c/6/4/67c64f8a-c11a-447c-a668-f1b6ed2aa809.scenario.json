@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/67c64f8a-c11a-447c-a668-f1b6ed2aa809",
+  "model": {
+    "uuid": "67c64f8a-c11a-447c-a668-f1b6ed2aa809",
+    "references": [],
+    "name": "interfaceSource",
+    "displayName": "interface Source",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/5f411488-1e70-401d-95b1-94746740e926"
+    ],
+    "returnType": "string",
+    "body": [
+      "const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`, '    <<interface>>'];",
+      "for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));",
+      "for (const m of c.methods) lines.push(...this.methodLines(m, c));",
+      "lines.push('  }');",
+      "if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);",
+      "return lines.join('\\n') + '\\n';"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/23aeee45-847c-4522-900f-71fee390ac1c"
+}

@@ -1,0 +1,29 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b0eb9557-d47e-47f9-af20-e3d048541e76",
+  "model": {
+    "uuid": "b0eb9557-d47e-47f9-af20-e3d048541e76",
+    "references": [],
+    "name": "displayNameOf",
+    "displayName": "display Name Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/10ada0e9-7f56-4579-b21a-b52baff87db3"
+    ],
+    "returnType": "string",
+    "body": [
+      "return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45ac12ad-2428-425e-8402-b613669cc607"
+}

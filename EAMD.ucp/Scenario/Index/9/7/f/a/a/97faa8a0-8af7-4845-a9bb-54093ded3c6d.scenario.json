@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/97faa8a0-8af7-4845-a9bb-54093ded3c6d",
+  "model": {
+    "uuid": "97faa8a0-8af7-4845-a9bb-54093ded3c6d",
+    "references": [],
+    "name": "folderKind",
+    "displayName": "folder Kind",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "new () => DefaultFolder",
+    "body": [
+      "return BrowserFolder;"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b0961866-e6d4-430e-ab02-cc577916ebc4"
+}

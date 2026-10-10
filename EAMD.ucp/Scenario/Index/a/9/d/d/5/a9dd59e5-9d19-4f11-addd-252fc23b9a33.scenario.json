@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/a9dd59e5-9d19-4f11-addd-252fc23b9a33",
+  "model": {
+    "uuid": "a9dd59e5-9d19-4f11-addd-252fc23b9a33",
+    "references": [],
+    "name": "mofOfWeb4MDA",
+    "displayName": "mof Of Web4 MDA",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "M1Graph",
+    "body": [
+      "const catalog = new M1Catalog().init();",
+      "return new M1Graph()",
+      "  .init({",
+      "    name: 'Web4MDA-MOF',",
+      "    level: '',",
+      "    language: '',",
+      "    namespace: '',",
+      "  })",
+      "  .fromModel(catalog)",
+      "  .mof(catalog);"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b09ecd95-6aa6-4df8-ba40-63e70cea6f1a"
+}

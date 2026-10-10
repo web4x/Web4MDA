@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/25107b60-9ba8-42b5-8ed9-2e00de0a6ca7",
+  "model": {
+    "uuid": "25107b60-9ba8-42b5-8ed9-2e00de0a6ca7",
+    "references": [],
+    "name": "objectKey",
+    "displayName": "object Key",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "ObjectKey | undefined",
+    "body": [
+      "return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

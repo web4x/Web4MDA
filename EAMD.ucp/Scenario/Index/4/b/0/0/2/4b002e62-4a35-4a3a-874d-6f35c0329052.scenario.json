@@ -1,0 +1,38 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/4b002e62-4a35-4a3a-874d-6f35c0329052",
+  "model": {
+    "uuid": "4b002e62-4a35-4a3a-874d-6f35c0329052",
+    "references": [],
+    "name": "boundModel",
+    "displayName": "bound Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/72c9b035-f5ee-4b7f-8c79-bb4b003c05fa"
+    ],
+    "returnType": "string",
+    "body": [
+      "let env = new Map();",
+      "for (let c = this.models.get(name); c !== undefined; c = this.models.get(this.bare(c.superclass))) {",
+      "  const bound = c.typeArguments['UcpComponent']?.[0];",
+      "  if (bound !== undefined) return env.get(bound) ?? bound;",
+      "  const args = (c.typeArguments[this.bare(c.superclass)] ?? []).map((a) => env.get(a) ?? a);",
+      "  const next = new Map();",
+      "  (this.models.get(this.bare(c.superclass))?.typeParameters ?? []).forEach((p, i) => next.set(p.split(' ')[0] ?? p, args[i] ?? ''));",
+      "  env = next;",
+      "}",
+      "return '';"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/d6645861-17c8-418b-8d2f-e3291d61adbc",
+  "model": {
+    "uuid": "d6645861-17c8-418b-8d2f-e3291d61adbc",
+    "references": [],
+    "name": "extends Interface",
+    "displayName": "extends Interface",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "generalization",
+    "source": "",
+    "target": "Interface",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/c0f16528-f5ea-4df4-8dcc-677242b7e616"
+}

@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/e73dd784-4b2b-405c-9a01-30c9c513c0cf",
+  "model": {
+    "uuid": "e73dd784-4b2b-405c-9a01-30c9c513c0cf",
+    "references": [],
+    "name": "of",
+    "displayName": "hash Uuid",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/91ad99e6-445a-4e79-a2b2-1a72a58a04a8"
+    ],
+    "returnType": "string",
+    "body": [
+      "const h = this.sha1(seed); // pure (no node:crypto): identical digest, so the uuids are byte-identical",
+      "const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);",
+      "return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-${variant}${h.slice(17, 20)}-${h.slice(20, 32)}`;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/ee93eb4c-8b17-4498-afbd-c11349724357"
+}

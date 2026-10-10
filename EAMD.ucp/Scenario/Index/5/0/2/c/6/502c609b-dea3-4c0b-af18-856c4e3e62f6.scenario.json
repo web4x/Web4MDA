@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/502c609b-dea3-4c0b-af18-856c4e3e62f6",
+  "model": {
+    "uuid": "502c609b-dea3-4c0b-af18-856c4e3e62f6",
+    "references": [],
+    "name": "references",
+    "displayName": "references",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "readonly Readonly<RelationshipModel>[]",
+    "body": [
+      "return Object.freeze([...(this.model.references ?? [])]); // a non-live list of the frozen tracked entries"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e994e082-88ea-4c95-8b53-3a149a8b1717"
+}

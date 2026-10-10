@@ -1,0 +1,22 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/b269c218-69a5-4b7a-8fec-389da2a4d832",
+  "model": {
+    "uuid": "b269c218-69a5-4b7a-8fec-389da2a4d832",
+    "references": [],
+    "name": "pkg",
+    "displayName": "pkg",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "UcpComponent | undefined",
+    "visibility": "private",
+    "initializer": "undefined",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

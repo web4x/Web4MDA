@@ -22,197 +22,20 @@
       ]
     },
     "imports": [
-      {
-        "uuid": "fd9305dd-7a6c-444d-a594-7525d55a1c2b",
-        "references": [],
-        "name": "RelationshipModel",
-        "displayName": "Relationship Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "RelationshipModel",
-        "isInterface": false,
-        "isTypeOnly": false
-      },
-      {
-        "uuid": "27c0268f-96e3-435c-bcea-a972c90e8a7f",
-        "references": [],
-        "name": "Init",
-        "displayName": "Init",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "Model",
-        "isInterface": false,
-        "isTypeOnly": true
-      },
-      {
-        "uuid": "4825c7ab-0d58-4971-bd2e-0310601aaa46",
-        "references": [],
-        "name": "M3Element",
-        "displayName": "M3 Element",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "M3Element",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/fd9305dd-7a6c-444d-a594-7525d55a1c2b",
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/27c0268f-96e3-435c-bcea-a972c90e8a7f",
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/4825c7ab-0d58-4971-bd2e-0310601aaa46"
     ],
     "attributes": [],
     "methods": [
-      {
-        "uuid": "2d7f9de4-8d13-48e3-aa91-b3d5fe81dc8c",
-        "references": [],
-        "name": "kind",
-        "displayName": "kind",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "RelationshipModel['kind']",
-        "body": [
-          "return this.model.kind ?? '';"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "7a8a0490-4333-4ec9-8f8e-5b6954452117",
-        "references": [],
-        "name": "source",
-        "displayName": "source",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "string",
-        "body": [
-          "return this.model.source ?? '';"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "ebcb7a6e-59fb-4a6d-82d0-ba777ff99af9",
-        "references": [],
-        "name": "target",
-        "displayName": "target",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "string",
-        "body": [
-          "return this.model.target ?? '';"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "7cbf32e2-5b4d-40c6-8bad-b41881bfccf8",
-        "references": [],
-        "name": "opposite",
-        "displayName": "opposite",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [
-          {
-            "uuid": "8aedd110-86c9-47f3-a96b-ae4473041cde",
-            "references": [],
-            "name": "name",
-            "displayName": "name",
-            "icon": "symbol-misc",
-            "badge": "M1",
-            "description": "a Web4MDA unit",
-            "type": "string",
-            "defaultValue": "",
-            "isOptional": false,
-            "isRest": false
-          }
-        ],
-        "returnType": "RelationshipModel",
-        "body": [
-          "return new RelationshipModel().init({",
-          "  name: name,",
-          "  kind: this.kind,",
-          "  source: this.target,",
-          "  target: this.source,",
-          "  multiplicity: '0..n',",
-          "  redefines: '',",
-          "  initializer: '',",
-          "});"
-        ],
-        "visibility": "public",
-        "isStatic": false,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": false,
-        "typeParameters": []
-      },
-      {
-        "uuid": "e8794e0b-7919-4bbb-b749-308dcb7efd70",
-        "references": [],
-        "name": "defaults",
-        "displayName": "defaults",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "Init<RelationshipModel>",
-        "body": [
-          "return {",
-          "  name: 'M3Relationship',",
-          "  kind: '',",
-          "  source: '',",
-          "  target: '',",
-          "  multiplicity: '',",
-          "  redefines: '',",
-          "  initializer: '',",
-          "};"
-        ],
-        "visibility": "protected",
-        "isStatic": false,
-        "isOverride": true,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": false,
-        "typeParameters": []
-      }
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2d7f9de4-8d13-48e3-aa91-b3d5fe81dc8c",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/7a8a0490-4333-4ec9-8f8e-5b6954452117",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ebcb7a6e-59fb-4a6d-82d0-ba777ff99af9",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/7cbf32e2-5b4d-40c6-8bad-b41881bfccf8",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/e8794e0b-7919-4bbb-b749-308dcb7efd70"
     ],
     "relationships": [
-      {
-        "uuid": "9fea2386-c146-4b91-9c31-d7fcddc7b327",
-        "references": [],
-        "name": "extends M3Element",
-        "displayName": "extends M3 Element",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "M3Element",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/9fea2386-c146-4b91-9c31-d7fcddc7b327"
     ],
     "typeAliases": [],
     "links": [

@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/98bdf863-ef2f-4ace-9989-20830157ec4e",
+  "model": {
+    "uuid": "98bdf863-ef2f-4ace-9989-20830157ec4e",
+    "references": [],
+    "name": "confine",
+    "displayName": "confine",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/b6e4f567-46c6-4ae4-b5aa-bdd926be3b4b",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/9469497d-173d-4a2f-b777-aec6cbfb2504"
+    ],
+    "returnType": "Promise<void>",
+    "body": [
+      "let real = '';",
+      "try {",
+      "  real = await NodeJSFile.whereIs(unit);",
+      "} catch (error) {",
+      "  throw this.refusal(`'${unit.path}' cannot be resolved inside the root (${error instanceof Error ? error.message : String(error)})`);",
+      "}",
+      "if (real !== '' && real !== realRoot && !real.startsWith(`${realRoot}/`)) throw this.refusal(`'${unit.path}' leaves the root through a link`);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6ac0088c-8b93-4b9b-bdde-7fe92db146e2"
+}

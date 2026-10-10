@@ -1,0 +1,18 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/26f37edf-b7a0-42db-82fd-759acf11a447",
+  "model": {
+    "uuid": "26f37edf-b7a0-42db-82fd-759acf11a447",
+    "references": [],
+    "name": "SpecIteration",
+    "displayName": "Spec Iteration",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "declaredBy": "SpecIteration",
+    "isInterface": false,
+    "isTypeOnly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/72a1afbe-8115-4f4c-ad1d-310a65646755"
+}

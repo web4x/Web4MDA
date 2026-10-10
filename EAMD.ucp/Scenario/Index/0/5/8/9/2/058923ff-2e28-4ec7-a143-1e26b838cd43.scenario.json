@@ -18,86 +18,16 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      {
-        "uuid": "8a3d00ef-5975-477e-83fe-c6db91b480e2",
-        "references": [],
-        "name": "TaggedComponentModel",
-        "displayName": "Tagged Component Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "TaggedComponentModel",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/8a3d00ef-5975-477e-83fe-c6db91b480e2"
     ],
     "attributes": [
-      {
-        "uuid": "8140e1b6-1881-4842-97fd-88721dbfc08d",
-        "references": [],
-        "name": "tag",
-        "displayName": "tag",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "type": "",
-        "visibility": "public",
-        "initializer": "20",
-        "fallbacks": [],
-        "isOverride": true,
-        "isStatic": false,
-        "isReadonly": false
-      },
-      {
-        "uuid": "d1de2d56-ebdd-4c8f-a2b1-ae09acfe3090",
-        "references": [],
-        "name": "port",
-        "displayName": "port",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "type": "",
-        "visibility": "public",
-        "initializer": "0",
-        "fallbacks": [],
-        "isOverride": false,
-        "isStatic": false,
-        "isReadonly": false
-      },
-      {
-        "uuid": "0d9cc926-e9c1-4dff-8af2-7cf40c1d20ad",
-        "references": [],
-        "name": "tlsRequired",
-        "displayName": "tls Required",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "type": "",
-        "visibility": "public",
-        "initializer": "true",
-        "fallbacks": [],
-        "isOverride": false,
-        "isStatic": false,
-        "isReadonly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/8140e1b6-1881-4842-97fd-88721dbfc08d",
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/d1de2d56-ebdd-4c8f-a2b1-ae09acfe3090",
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/0d9cc926-e9c1-4dff-8af2-7cf40c1d20ad"
     ],
     "methods": [],
     "relationships": [
-      {
-        "uuid": "339f4856-a768-4c60-ab0d-966b5028f82d",
-        "references": [],
-        "name": "extends TaggedComponentModel",
-        "displayName": "extends Tagged Component Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "TaggedComponentModel",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/339f4856-a768-4c60-ab0d-966b5028f82d"
     ],
     "typeAliases": [],
     "links": [

@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ce61aa19-7c69-49b9-818c-f7e9924dbfc3",
+  "model": {
+    "uuid": "ce61aa19-7c69-49b9-818c-f7e9924dbfc3",
+    "references": [],
+    "name": "toReference",
+    "displayName": "to Reference",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "unknown",
+    "body": [
+      "return this.toString(); // A3: a LINK is stored as its canonical string - its path or IOR (spec/model-json.md A3)"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/5489dbd2-7ccc-4f96-9a4f-0d9b23101a96"
+}

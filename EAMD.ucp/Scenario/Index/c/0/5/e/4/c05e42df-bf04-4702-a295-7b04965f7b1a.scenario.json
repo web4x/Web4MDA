@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/c05e42df-bf04-4702-a295-7b04965f7b1a",
+  "model": {
+    "uuid": "c05e42df-bf04-4702-a295-7b04965f7b1a",
+    "references": [],
+    "name": "open",
+    "displayName": "open",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/6f0ef9ed-fb76-4bd1-938f-466a61efcb22"
+    ],
+    "returnType": "void",
+    "body": [
+      "if (Mof.opened !== undefined && Mof.opened !== store) throw new Error('Mof.open: a store is already open — ONE store (rule 8)');",
+      "Mof.opened = store;"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/457fee95-7e5c-4d8a-8396-461070215da4"
+}

@@ -1,0 +1,39 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/9663f594-0998-4b7f-9b7a-63f83dd90e84",
+  "model": {
+    "uuid": "9663f594-0998-4b7f-9b7a-63f83dd90e84",
+    "references": [],
+    "name": "load",
+    "displayName": "load",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/b209bfe6-5557-47de-affc-a9ca891a229e"
+    ],
+    "returnType": "Promise<void>",
+    "body": [
+      "const probe = M1Layout.pathsOnly(catalog);",
+      "for (const c of catalog.classes()) {",
+      "  if (!probe.isComponent(c.name) || M1Layout.components.has(c.name)) continue;",
+      "  const realised = catalog.foundAt(c.name).split('/').filter((s) => s !== '').slice(0, -2).map((name) => ({ name })); // <component>/latest where its model source SITS — never the DERIVED place a pending move() names (plan d729ecd I4b: moves compose, generate realises)",
+      "  const here = decodeURIComponent(new URL('./', import.meta.url).pathname).split('/').filter((s) => s !== '').map((name) => ({ name }));",
+      "  const specifier = `./${probe.walk(here, [...realised, ...['src', 'ts', 'EAM', probe.layerOf(c)].map((name) => ({ name }))], `${c.name}.js`)}` as const; // the layout's own relative walk, RELATIVE BY TYPE (`./${string}`)",
+      "  const module = await import(/* @vite-ignore */ specifier); // a computed specifier: the module is untyped by nature",
+      "  const ctor = module[c.name];",
+      "  if (ctor === undefined) throw new Error(`M1Layout.load: ${specifier} does not export a class '${c.name}'`);",
+      "  M1Layout.components.set(c.name, ctor);",
+      "}"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

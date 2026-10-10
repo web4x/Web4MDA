@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/f9d2f5e8-0b34-4e3f-aa19-56a4d9e95f48",
+  "model": {
+    "uuid": "f9d2f5e8-0b34-4e3f-aa19-56a4d9e95f48",
+    "references": [],
+    "name": "fileKind",
+    "displayName": "file Kind",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "new () => DefaultFile",
+    "body": [
+      "return NodeJSFile;"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/ff69e191-0a79-4e8e-9082-5ccff418106b"
+}

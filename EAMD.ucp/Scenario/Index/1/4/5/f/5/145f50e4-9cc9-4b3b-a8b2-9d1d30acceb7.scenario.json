@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/145f50e4-9cc9-4b3b-a8b2-9d1d30acceb7",
+  "model": {
+    "uuid": "145f50e4-9cc9-4b3b-a8b2-9d1d30acceb7",
+    "references": [],
+    "name": "parseFile",
+    "displayName": "parse File",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/91e62e76-eba0-4124-b357-bae994a86953"
+    ],
+    "returnType": "Promise<ClassModel>",
+    "body": [
+      "const name = path.slice(path.lastIndexOf('/') + 1);",
+      "const file = new NodeJSFile().init({",
+      "  name: path,",
+      "});",
+      "return this.parse(name, await file.read());"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d6915648-b79c-43b9-ac03-826a8520e825"
+}

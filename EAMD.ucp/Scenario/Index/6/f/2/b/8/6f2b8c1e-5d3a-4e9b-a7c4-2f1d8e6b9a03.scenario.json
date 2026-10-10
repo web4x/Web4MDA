@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/6f2b8c1e-5d3a-4e9b-a7c4-2f1d8e6b9a03",
+  "model": {
+    "uuid": "6f2b8c1e-5d3a-4e9b-a7c4-2f1d8e6b9a03",
+    "references": [],
+    "name": "instanceOf M3Class",
+    "displayName": "instance Of M3 Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: an M2 language class is an instance of M3Class (spec rule 2, INC 4b) — a MODEL fact, no source form",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Class",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2ac8ee08-390d-47bd-870e-119933f4afb5"
+}

@@ -56,9 +56,30 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    */
   attach(): string[] {
     UcpUnit.start.call(ClassModel, [], ''); // ruling D: the stored MODEL class enters the registry through the ONE entry point (AC8) — a ClassModel stored as itself is a unit whose IOR names it
+    for (const part of this.partClasses()) UcpUnit.start.call(part, [], ''); // S3: every stored PART's class too — a part unit's own IOR names it (ior.md rule 8)
     const unattached = [];
     for (const c of this.classes()) if (!Mof.attach(c.name, c)) unattached.push(c.name);
     return unattached;
+  }
+
+  /**
+   * The Model classes of every stored PART (subscenarios by IOR, S3) — DERIVED from the catalog's own part instances along
+   * each class's derived `partEnds` (ruling 2), recursively (a method's parameters are parts of a part); never a list.
+   */
+  partClasses(): Function[] {
+    const found = new Set<Function>();
+    const pending: object[] = [...this.classes()];
+    for (let unit = pending.pop(); unit !== undefined; unit = pending.pop()) {
+      for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {
+        const members: unknown = Reflect.get(unit, end);
+        if (!Array.isArray(members)) continue;
+        for (const part of members) {
+          found.add(part.constructor);
+          pending.push(part);
+        }
+      }
+    }
+    return [...found];
   }
 
   /**

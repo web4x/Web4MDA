@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/c5345553-f5f5-40d9-9808-7752de364b2e",
+  "model": {
+    "uuid": "c5345553-f5f5-40d9-9808-7752de364b2e",
+    "references": [],
+    "name": "ownerOf",
+    "displayName": "owner Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/ec0b9865-4d08-4de0-af63-04018ce05988"
+    ],
+    "returnType": "string",
+    "body": [
+      "const known = this.decided.get(c.name);",
+      "if (known !== undefined) return known;",
+      "const cuts = this.cuts;",
+      "const owner = this.decideOwner(c);",
+      "if (this.cuts === cuts) this.decided.set(c.name, owner); // a value derived through the cycle guard is NOT final: never cached",
+      "return owner;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

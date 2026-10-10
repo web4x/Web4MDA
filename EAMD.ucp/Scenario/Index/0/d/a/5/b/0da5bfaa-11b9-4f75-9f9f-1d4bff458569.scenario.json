@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/0da5bfaa-11b9-4f75-9f9f-1d4bff458569",
+  "model": {
+    "uuid": "0da5bfaa-11b9-4f75-9f9f-1d4bff458569",
+    "references": [],
+    "name": "componentsJSON",
+    "displayName": "components JSON",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Array<Record<string, unknown>>",
+    "body": [
+      "// rule 6: the tagged components, serialized NEXT TO the IOR string (never inside it), each naming its profile",
+      "return this.profiles.flatMap((p, profile) => p.components.map((c) => ({ profile: profile, ...c.json })));"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

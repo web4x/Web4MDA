@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/aa4340d6-e42c-48ac-a86b-fcab979dcea1",
+  "model": {
+    "uuid": "aa4340d6-e42c-48ac-a86b-fcab979dcea1",
+    "references": [],
+    "name": "classHeader",
+    "displayName": "class Header",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a5ac2493-e710-4df3-870c-5fa21187bc8d"
+    ],
+    "returnType": "string",
+    "body": [
+      "const kind = c.isInterface ? 'interface' : c.isAbstract ? 'abstract class' : 'class';",
+      "const generic = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;",
+      "const implemented = c.interfaces.length === 0 ? '' : ` implements ${c.interfaces.map((i) => this.bare(i)).join(', ')}`;",
+      "return `${kind} ${c.name}${generic}${c.superclass === '' ? '' : ` extends ${this.bare(c.superclass)}`}${implemented}`;"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

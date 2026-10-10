@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/114d44af-4cb8-4787-bf66-655f6d035996",
+  "model": {
+    "uuid": "114d44af-4cb8-4787-bf66-655f6d035996",
+    "references": [],
+    "name": "graphSource",
+    "displayName": "graph Source",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/6909df18-e93e-4088-a2f2-1610c322d517",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/456bb7af-b910-42d5-86a5-f22e4a22095f",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/df337869-0b09-430c-925d-87dc6cfcdd94",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/4ab52d75-92d8-443f-a8a0-319d0f75c40e"
+    ],
+    "returnType": "string",
+    "body": [
+      "const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];",
+      "for (const n of nodes) lines.push(`${this.nodeHeader(n)}${placed.includes(n.name) ? ' <<placed>>' : ''}`); // a PLACED unit: modelled, not catalogued",
+      "for (const e of edges) lines.push(this.edgeLine(e, nodes));",
+      "lines.push('@enduml');",
+      "return lines.join('\\n') + '\\n';"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

@@ -1,0 +1,22 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/e353a0b8-8906-4386-9ffa-1447665d3dab",
+  "model": {
+    "uuid": "e353a0b8-8906-4386-9ffa-1447665d3dab",
+    "references": [],
+    "name": "leafChildren",
+    "displayName": "leaf Children",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "Tree[]",
+    "visibility": "private",
+    "initializer": "[]",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": true,
+    "isReadonly": true,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e994e082-88ea-4c95-8b53-3a149a8b1717"
+}

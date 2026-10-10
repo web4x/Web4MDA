@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/511d0f7a-0f9a-4ef9-83a2-2fb312fa4a9d",
+  "model": {
+    "uuid": "511d0f7a-0f9a-4ef9-83a2-2fb312fa4a9d",
+    "references": [],
+    "name": "edgeLine",
+    "displayName": "edge Line",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/f486d430-f503-43eb-99ff-1be138995aca",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/90211ebf-97a0-4afb-a931-cd404b4fcb95"
+    ],
+    "returnType": "string",
+    "body": [
+      "const args = nodes.find((n) => n.name === e.source)?.typeArguments[this.bare(e.target)];",
+      "const label = args === undefined || args.length === 0 ? '' : ` : <${args.join(', ')}>`;",
+      "if (e.kind === 'instanceOf') return `${e.source} ..> ${this.bare(e.target)} : <<instanceOf>>`;",
+      "return `${this.bare(e.target)} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}${label}`;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

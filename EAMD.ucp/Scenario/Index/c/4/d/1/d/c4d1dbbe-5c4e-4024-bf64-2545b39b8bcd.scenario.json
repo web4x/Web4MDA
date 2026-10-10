@@ -1,0 +1,41 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/c4d1dbbe-5c4e-4024-bf64-2545b39b8bcd",
+  "model": {
+    "uuid": "c4d1dbbe-5c4e-4024-bf64-2545b39b8bcd",
+    "references": [],
+    "name": "whereIs",
+    "displayName": "where Is",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a2f1b3b3-01cf-41b5-a02d-c3dd844aef7c"
+    ],
+    "returnType": "Promise<string>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "try {",
+      "  return await fs.realpath(unit.path);",
+      "} catch (error) {",
+      "  if (!NodeJSFile.isMissing(error)) throw error;",
+      "}",
+      "try {",
+      "  await fs.lstat(unit.path);",
+      "} catch (error) {",
+      "  if (NodeJSFile.isMissing(error)) return '';",
+      "  throw error;",
+      "}",
+      "throw new Error(`NodeJSFile.whereIs: '${unit.path}' is a dangling link`);"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f32ea01b-e811-466b-a5f4-19264c628c2b"
+}

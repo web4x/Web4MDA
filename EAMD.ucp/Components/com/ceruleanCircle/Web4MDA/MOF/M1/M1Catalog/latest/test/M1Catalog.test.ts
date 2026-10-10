@@ -522,6 +522,13 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     bytes(): Map<string, string> {
       return new Map(this.files().map((f) => [f, readFileSync(f, 'utf8')]));
     }
+    /** S3 (rule C): the files of OWNER units — `ownerIor` empty: the classes. Every other Index file is a PART unit. */
+    classFiles(): string[] {
+      return this.files().filter((f) => (JSON.parse(readFileSync(f, 'utf8')) as { ownerIor: string }).ownerIor === '');
+    }
+    classUuids(): string[] {
+      return this.classFiles().map((f) => (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort();
+    }
     /** The catalogued classes WITHOUT a scenario — named, so a RED says which unit. */
     missing(catalog: M1Catalog): string[] {
       const stored = new Set(this.uuids());
@@ -531,12 +538,12 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
 
-  it('count == catalog: the committed Index holds exactly one scenario per catalogued class — none missing, none extra (derived)', async () => {
+  it('count == catalog: the committed Index holds exactly one OWNER scenario per catalogued class — none missing, none extra (derived; S3: parts are their own units, ownerIor set)', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     expect(catalog.classes().length).toBeGreaterThan(50); // non-vacuous
     expect(live().missing(catalog), 'a catalogued class with no scenario').toEqual([]);
-    expect(live().uuids()).toEqual(catalog.classes().map((c) => c.uuid).sort());
+    expect(live().classUuids()).toEqual(catalog.classes().map((c) => c.uuid).sort());
   });
 
   it('every get(uuid) answers the TYPED ClassModel of exactly that class — same uuid, name and JSON as the catalog', async () => {
@@ -556,7 +563,8 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const scratch = (): StoreAudit => new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
     await new M1Catalog().init().store(home);
     const before = scratch().bytes();
-    expect(before.size).toBe(new M1Catalog().init().classes().length);
+    expect(scratch().classUuids().length).toBe(new M1Catalog().init().classes().length); // S3: owner files == classes; the parts are written too and must be idempotent below
+    expect(before.size).toBeGreaterThan(scratch().classUuids().length);
     await new M1Catalog().init().store(home);
     const after = scratch().bytes();
     expect([...after.keys()].filter((f) => !before.has(f)), 'new files').toEqual([]);
@@ -599,7 +607,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
     /** Index file (real path) -> the type paths its model.links record. */
     recorded(index: StoreAudit): Map<string, string[]> {
-      return new Map(index.files().map((f) => [realpathSync(f), (JSON.parse(readFileSync(f, 'utf8')) as { model: { links: string[] } }).model.links]));
+      return new Map(index.classFiles().map((f) => [realpathSync(f), (JSON.parse(readFileSync(f, 'utf8')) as { model: { links: string[] } }).model.links])); // S3: owner (class) files; part links arrive in S4
     }
     /** The catalogued classes with NO type/ link resolving to their Index file — named. */
     unlinked(catalog: M1Catalog): string[] {
@@ -828,7 +836,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const home = `${new Scratch().at(import.meta.url).fixture('r7b-remint')}/`;
     class Reminting extends M1Catalog {
       override classes(): ClassModel[] {
-        return super.classes().map((c) => new ClassModel().init({ ...JSON.parse(JSON.stringify(c)), uuid: crypto.randomUUID() })); // the seed
+        return super.classes().map((c) => new ClassModel().init({ ...c, uuid: crypto.randomUUID() })); // the seed (typed spread: its PARTS stay typed units — S3 stores them as units)
       }
     }
     const audit = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
@@ -846,7 +854,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const [a, b] = new M1Catalog().init().classes();
     if (a === undefined || b === undefined) throw new Error('fixture');
     const kept: ClassModel = a;
-    const renamed = new ClassModel().init({ ...JSON.parse(JSON.stringify(b)), name: a.name }); // the seed: b renamed to a's name
+    const renamed = new ClassModel().init({ ...b, name: a.name }); // the seed: b renamed to a's name (typed spread: its parts stay typed units — S3)
     class Colliding extends M1Catalog {
       override classes(): ClassModel[] {
         return [kept, renamed];
@@ -862,19 +870,22 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const files = live().files();
-    expect(files.length).toBe(catalog.classes().length); // non-vacuous: every catalogued class
+    expect(live().classFiles().length).toBe(catalog.classes().length); // non-vacuous: every catalogued class (S3: owner files; parts are checked below too)
     const wrong = files.flatMap((f) => {
       const uuid = (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '');
       const stored = JSON.parse(readFileSync(f, 'utf8'));
       const problems = [];
-      if (stored.ior !== `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`);
+      const owner = stored.ownerIor === '';
+      if (owner && stored.ior !== `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`);
+      if (!owner && !new RegExp(`^ior:instance://localhost:8080/Web4MDA\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
+      if (!owner && !/^ior:instance:\/\/localhost:8080\/Web4MDA\.\w+Model\.latest\/[0-9a-f-]{36}$/.test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`);
       if ('model' in stored.model) problems.push('model.model nesting');
       if (stored.model.uuid !== uuid) problems.push(`model.uuid ${stored.model.uuid}`);
       if (!Array.isArray(stored.model.links) || !Array.isArray(stored.model.copies)) problems.push('links/copies');
       return problems.map((p) => `${uuid}: ${p}`);
     });
     expect(wrong).toEqual([]);
-    expect(Object.keys(JSON.parse(readFileSync(files[0] ?? '', 'utf8')).model)).toContain('level'); // the ClassModel's OWN fields sit at the top of model
+    expect(Object.keys(JSON.parse(readFileSync(live().classFiles()[0] ?? '', 'utf8')).model)).toContain('level'); // the ClassModel's OWN fields sit at the top of model
   });
 
   it('seed IOR-TYPE != MODEL CLASS -> RED by name: a stored ClassModel whose IOR names another Model class comes back as THAT class and storedClass refuses it, naming it', async () => {
@@ -955,7 +966,7 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
     const root = 'EAMD.ucp/Scenario/Index';
     const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.scenario.json') ? [`${dir}/${e.name}`] : []));
     const files = Object.fromEntries(walk(root).map((f) => [f, readFileSync(f, 'utf8')]));
-    expect(Object.keys(files)).toHaveLength(catalog.classes().length);
+    expect(Object.values(files).filter((t) => (JSON.parse(t) as { ownerIor: string }).ownerIor === ''), 'S3: one OWNER file per class; parts are scanned too').toHaveLength(catalog.classes().length);
     expect(foreignAuthority(files)).toEqual([]);
     expect(foreignAuthority({ seeded: '{ "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/x" }' })).toEqual(['seeded']); // the seed -> RED
   });

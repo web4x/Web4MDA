@@ -1,0 +1,48 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/53b166f4-f87e-4154-90c2-f564bd0932df",
+  "model": {
+    "uuid": "53b166f4-f87e-4154-90c2-f564bd0932df",
+    "references": [],
+    "name": "create",
+    "displayName": "create",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/5468665d-ac8c-453e-af51-17a21a3890fa"
+    ],
+    "returnType": "M1Class",
+    "body": [
+      "const chained = classModel.attributes.filter((a) => a.fallbacks.length > 0).map((a) => a.name);",
+      "if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);",
+      "const named = this.ends(classModel).filter((r) => r.kind === 'contains').map((r) => r.name);",
+      "if (this.rendersReferenceEnds && this.catalog === undefined && !classModel.isInterface && !classModel.isAbstract && named.length > 0) throw new Error(`${this.directory}: ${classModel.name} has reference ends (${named.join(', ')}) and was not given the catalog - its static get referenceEnds() is resolved by the catalog at generation time; refused, never silently omitted (spec/model-json.md AC12)`);",
+      "const derived = this.rendersReferenceEnds ? Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\\w*$/.test(n) && !classModel.imports.some((i) => i.name === n)) : [];",
+      "const m1 = new ClassModel().init({",
+      "  ...classModel.toJSON(),",
+      "  imports: [",
+      "    ...classModel.imports,",
+      "    ...derived.map((n) =>",
+      "      new ImportModel().init({",
+      "        name: n,",
+      "        declaredBy: n,",
+      "      }),",
+      "    ),",
+      "  ],",
+      "  level: 'M1',",
+      "  language: this.language,",
+      "});",
+      "return new M1Class().init(m1, this);"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

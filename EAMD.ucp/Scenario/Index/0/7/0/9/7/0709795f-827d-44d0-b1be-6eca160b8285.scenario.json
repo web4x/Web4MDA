@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/0709795f-827d-44d0-b1be-6eca160b8285",
+  "model": {
+    "uuid": "0709795f-827d-44d0-b1be-6eca160b8285",
+    "references": [],
+    "name": "instanceOf M3Class",
+    "displayName": "instance Of M3 Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2ThinglishClass called new M3Class()) — spec/mof-self.md rule 2",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Class",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/8202e598-b04e-432a-bf3d-3da7a7f56ccb"
+}

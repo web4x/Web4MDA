@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/93d68025-6bbe-4ec2-9364-72fe6031ebfb",
+  "model": {
+    "uuid": "93d68025-6bbe-4ec2-9364-72fe6031ebfb",
+    "references": [],
+    "name": "methodLines",
+    "displayName": "method Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/f9503695-f80c-43bb-8f0c-024d051b533e",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/81977ed7-053b-4302-ab1d-a7afc006a346"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const modifier = `${m.isStatic ? '{static} ' : ''}${m.isAbstract ? '{abstract} ' : ''}`;",
+      "const params = m.parameters.map((p) => (p.type === '' ? p.name : `${p.name}: ${p.type}`)).join(', ');",
+      "const generic = m.typeParameters.length === 0 ? '' : `<${m.typeParameters.join(', ')}>`;",
+      "const signature = m.isGetter ? `${m.name}` : `${m.name}${generic}(${params})`;",
+      "return [`  ${m.visibility === 'private' ? '-' : m.visibility === 'protected' ? '#' : '+'}${modifier}${signature}: ${m.returnType}`];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

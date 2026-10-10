@@ -8,10 +8,12 @@ classDiagram
     +put(unit) Promise<this>
     +get(uuid) Promise<UcpUnit | Model>
     -iorOf(model) string
-    -modelOf(type, stored) Model
+    -modelOf(type, stored) Promise<Model>
+    -ior(text) 
     +has(uuid) Promise<boolean>
     -shardOf(uuid) DefaultFolder
     -putModel(unit) Promise<this>
+    -storeModel(unit, ownerIor) Promise<string>
     -typeFile(typePath) DefaultFile
     -descend(folder, segments) DefaultFolder
     -fileOf(uuid) DefaultFile

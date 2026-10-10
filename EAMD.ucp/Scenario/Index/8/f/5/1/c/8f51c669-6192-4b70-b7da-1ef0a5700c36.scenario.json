@@ -1,0 +1,42 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8f51c669-6192-4b70-b7da-1ef0a5700c36",
+  "model": {
+    "uuid": "8f51c669-6192-4b70-b7da-1ef0a5700c36",
+    "references": [],
+    "name": "link",
+    "displayName": "link",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/8f62b255-d6a4-41a9-aa3b-c55b34254847"
+    ],
+    "returnType": "Promise<this>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "const paths = await import('node:path');",
+      "const relative = paths.relative(paths.dirname(this.path), target); // RELATIVE: the link and its target move together",
+      "let existing = '';",
+      "try {",
+      "  existing = await fs.readlink(this.path);",
+      "} catch (error) {",
+      "  if (!NodeJSFile.isMissing(error)) throw error;",
+      "}",
+      "if (existing === relative) return this; // idempotent: a second run changes nothing",
+      "if (existing !== '') throw new Error(`NodeJSFile.link: '${this.path}' already links '${existing}' — refusing to relink it to '${relative}' (a name collision)`);",
+      "await fs.mkdir(paths.dirname(this.path), { recursive: true });",
+      "await fs.symlink(relative, this.path);",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f32ea01b-e811-466b-a5f4-19264c628c2b"
+}

@@ -1,0 +1,18 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/fec4e5eb-1a7a-4154-a6db-5534c80b3b92",
+  "model": {
+    "uuid": "fec4e5eb-1a7a-4154-a6db-5534c80b3b92",
+    "references": [],
+    "name": "UcpComponent",
+    "displayName": "Ucp Component",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "declaredBy": "UcpComponent",
+    "isInterface": false,
+    "isTypeOnly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0"
+}

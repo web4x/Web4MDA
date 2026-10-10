@@ -18,70 +18,15 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      {
-        "uuid": "b60c9d36-23d7-4b09-a4bd-76411233f78b",
-        "references": [],
-        "name": "ItemModel",
-        "displayName": "Item Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "declaredBy": "ItemModel",
-        "isInterface": false,
-        "isTypeOnly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/b60c9d36-23d7-4b09-a4bd-76411233f78b"
     ],
     "attributes": [
-      {
-        "uuid": "aa3ac754-04b2-4663-84d7-ec227858f8c3",
-        "references": [],
-        "name": "range",
-        "displayName": "range",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "type": "",
-        "visibility": "public",
-        "initializer": "''",
-        "fallbacks": [],
-        "isOverride": false,
-        "isStatic": false,
-        "isReadonly": false
-      },
-      {
-        "uuid": "d864336e-de07-452e-8548-879d85256857",
-        "references": [],
-        "name": "isDev",
-        "displayName": "is Dev",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "type": "",
-        "visibility": "public",
-        "initializer": "false",
-        "fallbacks": [],
-        "isOverride": false,
-        "isStatic": false,
-        "isReadonly": false
-      }
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/aa3ac754-04b2-4663-84d7-ec227858f8c3",
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/d864336e-de07-452e-8548-879d85256857"
     ],
     "methods": [],
     "relationships": [
-      {
-        "uuid": "6e9896f0-6c53-43de-97af-74275b8ae6f3",
-        "references": [],
-        "name": "extends ItemModel",
-        "displayName": "extends Item Model",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "kind": "generalization",
-        "source": "",
-        "target": "ItemModel",
-        "multiplicity": "1",
-        "redefines": "",
-        "initializer": ""
-      }
+      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/6e9896f0-6c53-43de-97af-74275b8ae6f3"
     ],
     "typeAliases": [],
     "links": [

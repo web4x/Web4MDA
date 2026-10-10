@@ -1,0 +1,46 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/87435b62-763b-4c14-8314-9822c54e5224",
+  "model": {
+    "uuid": "87435b62-763b-4c14-8314-9822c54e5224",
+    "references": [],
+    "name": "move",
+    "displayName": "move",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/f146c028-93d5-417d-85a2-9c424fdecb5e",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/2179f536-8423-4be5-9e8a-cb26dbf21bd6"
+    ],
+    "returnType": "Promise<string[]>",
+    "body": [
+      "const name = this.constructor.name;",
+      "const layout = catalog.homeLayout('');",
+      "if (layout.ownerOf(catalog.classNamed(name)) !== name) throw new Error(`${name}.move: the subject '${name}' is not a component — a move that would change nothing is refused, never a silent no-op`); // symmetric with the target (oopPO I5c)",
+      "const model = catalog.storedModel(name); // the STORED state: its namespace is the ONE location fact",
+      "if (target === name) throw new Error(`${name}.move: a component is never packaged in itself`);",
+      "if (target !== '') {",
+      "  if (layout.ownerOf(catalog.classNamed(target)) !== target) throw new Error(`${name}.move: '${target}' is not a component`);",
+      "  for (let c = target; c !== ''; c = layout.containerOf(catalog.classNamed(c))) if (c === name) throw new Error(`${name}.move: '${target}' is packaged in ${name} — a cycle`);",
+      "}",
+      "for (const d of catalog.dependants(name)) {",
+      "  const located = catalog.classNamed(d).imports.filter((i) => /[/.]/.test(i.declaredBy));",
+      "  if (located.length > 0) throw new Error(`${name}.move: ${d} names a location in a dependency fact (${located.map((i) => i.declaredBy).join(', ')}) — rule 8`);",
+      "}",
+      "model.namespace = target === '' ? layout.packageName : `${catalog.classNamed(target).namespace}.${target}`; // ONE value, relative, never empty (Tron, DRY: I4c)",
+      "const written = [await catalog.persist(model)];",
+      "for (const unit of this.rehome(catalog, [], 0)) written.push(await catalog.persist(unit)); // SAME mutation (I5 rulings A + 1)",
+      "return written;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/72a1afbe-8115-4f4c-ad1d-310a65646755"
+}

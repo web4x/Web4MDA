@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8331b817-723c-4ddb-81d5-e598c977b809",
+  "model": {
+    "uuid": "8331b817-723c-4ddb-81d5-e598c977b809",
+    "references": [],
+    "name": "methodLines",
+    "displayName": "method Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/175c15f0-a093-4619-9357-a308f24ebe11",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/41232b2c-79ea-4bad-a1b3-588c72bd1dd5"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const prefix = `${this.visibilityText(m)}${m.isStatic ? 'static ' : ''}${this.overrideText(m)}${m.isAsync ? 'async ' : ''}${m.isGetter ? 'get ' : ''}`;",
+      "const params = m.parameters.map((p) => this.parameterText(p)).join(', ');",
+      "return [`  ${prefix}${m.name}${this.methodTypeParametersText(m)}(${params})${this.returnTypeText(m)} {`, ...m.body.map((l) => `    ${this.bodyLine(l)}`), '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

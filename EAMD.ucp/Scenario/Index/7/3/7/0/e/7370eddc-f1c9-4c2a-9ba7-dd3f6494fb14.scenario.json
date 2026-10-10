@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/7370eddc-f1c9-4c2a-9ba7-dd3f6494fb14",
+  "model": {
+    "uuid": "7370eddc-f1c9-4c2a-9ba7-dd3f6494fb14",
+    "references": [],
+    "name": "derivedNamespace",
+    "displayName": "derived Namespace",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/0fa11ae6-12a2-492f-84d4-7fcd7c66cf32"
+    ],
+    "returnType": "string",
+    "body": [
+      "const holder = this.heldBy(c);",
+      "if (holder !== '') return this.models.get(holder)?.namespace ?? '';",
+      "const segments = c.namespace.split('.');",
+      "let i = segments.length - 1;",
+      "while (i > 0 && !this.isPackageSegment(segments[i] ?? '')) i -= 1;",
+      "const owner = this.ownerOf(c);",
+      "const base = owner === this.packageName ? this.packageName : `${this.models.get(owner)?.namespace ?? ''}.${owner}`;",
+      "return [base, ...segments.slice(i + 1)].join('.');"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/df8bb867-56ed-4f90-b4c2-7600094cb66c",
+  "model": {
+    "uuid": "df8bb867-56ed-4f90-b4c2-7600094cb66c",
+    "references": [],
+    "name": "implements Process",
+    "displayName": "implements Process",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "realization",
+    "source": "",
+    "target": "Process",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b0961866-e6d4-430e-ab02-cc577916ebc4"
+}

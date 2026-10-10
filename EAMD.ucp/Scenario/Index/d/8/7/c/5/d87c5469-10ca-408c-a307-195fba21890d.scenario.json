@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/d87c5469-10ca-408c-a307-195fba21890d",
+  "model": {
+    "uuid": "d87c5469-10ca-408c-a307-195fba21890d",
+    "references": [],
+    "name": "encode",
+    "displayName": "encode",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/549a57a4-cf3e-4521-893d-61ba2b098346"
+    ],
+    "returnType": "Promise<string>",
+    "body": [
+      "const bytes = await this.deflate(new TextEncoder().encode(source));",
+      "let out = '';",
+      "for (let i = 0; i < bytes.length; i += 3) {",
+      "  const b1 = bytes[i] ?? 0;",
+      "  const b2 = bytes[i + 1] ?? 0;",
+      "  const b3 = bytes[i + 2] ?? 0;",
+      "  out += this.char(b1 >> 2) + this.char(((b1 & 0x3) << 4) | (b2 >> 4)) + this.char(((b2 & 0xf) << 2) | (b3 >> 6)) + this.char(b3 & 0x3f);",
+      "}",
+      "return out;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"
+}

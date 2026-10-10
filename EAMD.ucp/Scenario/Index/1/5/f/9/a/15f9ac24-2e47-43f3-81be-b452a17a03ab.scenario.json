@@ -20,48 +20,8 @@
     "imports": [],
     "attributes": [],
     "methods": [
-      {
-        "uuid": "6ad81dff-1aef-4bc2-be6c-5e03f5961a80",
-        "references": [],
-        "name": "implements",
-        "displayName": "implements",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "Array<typeof Interface>",
-        "body": [
-          "return [];"
-        ],
-        "visibility": "public",
-        "isStatic": true,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      },
-      {
-        "uuid": "b427d42b-b53f-4d61-9570-6357a0d6e24d",
-        "references": [],
-        "name": "typeArguments",
-        "displayName": "type Arguments",
-        "icon": "symbol-misc",
-        "badge": "M1",
-        "description": "a Web4MDA unit",
-        "parameters": [],
-        "returnType": "Record<string, Array<abstract new () => object>>",
-        "body": [
-          "return {};"
-        ],
-        "visibility": "public",
-        "isStatic": true,
-        "isOverride": false,
-        "isAbstract": false,
-        "isAsync": false,
-        "isGetter": true,
-        "typeParameters": []
-      }
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/6ad81dff-1aef-4bc2-be6c-5e03f5961a80",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b427d42b-b53f-4d61-9570-6357a0d6e24d"
     ],
     "relationships": [],
     "typeAliases": [],

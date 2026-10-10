@@ -1,0 +1,22 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/332700df-3b5e-4a23-8bcb-20e547f37d96",
+  "model": {
+    "uuid": "332700df-3b5e-4a23-8bcb-20e547f37d96",
+    "references": [],
+    "name": "boundPort",
+    "displayName": "bound Port",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "",
+    "visibility": "private",
+    "initializer": "0",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6ac0088c-8b93-4b9b-bdde-7fe92db146e2"
+}

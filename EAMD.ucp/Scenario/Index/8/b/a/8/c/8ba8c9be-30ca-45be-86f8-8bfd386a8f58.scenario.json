@@ -1,0 +1,38 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8ba8c9be-30ca-45be-86f8-8bfd386a8f58",
+  "model": {
+    "uuid": "8ba8c9be-30ca-45be-86f8-8bfd386a8f58",
+    "references": [],
+    "name": "child",
+    "displayName": "child",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/3f401376-5dee-4ba7-b8b5-c4f656fed03b",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/ea1dfbac-7378-4c50-b309-f2582e13182e",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/534235cf-7e2f-4b91-869b-93437d22af98"
+    ],
+    "returnType": "Namespace",
+    "body": [
+      "const existing = under.children.find((c) => c instanceof UcpComponent && c.name === name);",
+      "if (existing instanceof kind) return existing;",
+      "if (existing !== undefined) throw new Error(`Namespace.declare: '${name}' under '${under.path}' is a ${existing.constructor.name}, not a ${kind.name} — names are unique per parent regardless of kind (spec/eamd-ucp.md rule 2)`);",
+      "const created = new kind().init({",
+      "  name: name,",
+      "});",
+      "under.add(created);",
+      "return created;"
+    ],
+    "visibility": "protected",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/83b1307d-5bb0-45ad-97d9-3996917c5458"
+}

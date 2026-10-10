@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/f36f2721-7612-4430-9c40-127b3c83f5e2",
+  "model": {
+    "uuid": "f36f2721-7612-4430-9c40-127b3c83f5e2",
+    "references": [],
+    "name": "implementsLines",
+    "displayName": "implements Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/7b0c4f54-6f49-4f20-819a-4dc32758fbbb"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "if (c.interfaces.length === 0) return [];",
+      "const own = c.interfaces.map((i) => this.bare(i)).join(', ');",
+      "return ['', `  static ${this.overrideKeyword(c)}get implements()${this.implementsReturnType()} {`, `    return [${own}];`, '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

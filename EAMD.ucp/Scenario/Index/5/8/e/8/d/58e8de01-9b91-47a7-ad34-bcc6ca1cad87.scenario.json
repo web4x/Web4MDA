@@ -1,0 +1,27 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/58e8de01-9b91-47a7-ad34-bcc6ca1cad87",
+  "model": {
+    "uuid": "58e8de01-9b91-47a7-ad34-bcc6ca1cad87",
+    "references": [],
+    "name": "isTlsRequired",
+    "displayName": "is Tls Required",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "boolean",
+    "body": [
+      "return this.model.tlsRequired ?? true;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b43d3654-8252-4010-827c-d99f15df567e"
+}

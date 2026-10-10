@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2bdc397b-fe71-4dae-ac4e-a7b65690c339",
+  "model": {
+    "uuid": "2bdc397b-fe71-4dae-ac4e-a7b65690c339",
+    "references": [],
+    "name": "layerOf",
+    "displayName": "layer Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/0f8a77b1-1e04-4fe3-9cff-44981db7cf76"
+    ],
+    "returnType": "string",
+    "body": [
+      "if (c.isInterface || this.descends(c.name, 'Model') || c.name === 'Model') return 'layer3';",
+      "if (this.realises(c.name, 'View')) return 'layer5';",
+      "if (this.realises(c.name, 'Process')) return 'layer4'; // the layer-4 marker (oopPO ruling a935551; first Process: BrowserFile)",
+      "return 'layer2';"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/7366ce0a-4abc-47ed-b2b4-bd870ffdd734",
+  "model": {
+    "uuid": "7366ce0a-4abc-47ed-b2b4-bd870ffdd734",
+    "references": [],
+    "name": "referencesLines",
+    "displayName": "references Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/3ef2da04-cc9a-4e6b-a785-9d8e80aaf3f5"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const ends = Object.entries(this.endsOf(c.name));",
+      "if (ends.length === 0) return [];",
+      "const record = ends.map(([end, to]) => `${end}: ${/^[A-Za-z_]\\w*$/.test(to) ? to : `'${to}'`}`).join(', ');",
+      "return ['', `  static ${this.inheritsReferences(c.name) ? this.overrideKeyword(c) : ''}get referenceEnds()${this.referencesReturnType()} {`, `    return { ${record} };`, '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

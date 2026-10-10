@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/5aac49a0-45ab-450d-bf92-4f676d4691cb",
+  "model": {
+    "uuid": "5aac49a0-45ab-450d-bf92-4f676d4691cb",
+    "references": [],
+    "name": "instanceOf M3Class",
+    "displayName": "instance Of M3 Class",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: RECORDED in git history bb0656d^ (the inc-1-removed factory of M2MermaidClass called new M3Class()) — spec/mof-self.md rule 2",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Class",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/23aeee45-847c-4522-900f-71fee390ac1c"
+}

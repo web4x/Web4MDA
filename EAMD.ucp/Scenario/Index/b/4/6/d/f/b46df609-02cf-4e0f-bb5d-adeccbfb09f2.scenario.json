@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b46df609-02cf-4e0f-bb5d-adeccbfb09f2",
+  "model": {
+    "uuid": "b46df609-02cf-4e0f-bb5d-adeccbfb09f2",
+    "references": [],
+    "name": "modelTypes",
+    "displayName": "model Types",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/35b5d7f0-4248-4cd4-ac24-c49a7c64800b"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const names = [m.constructor.name];",
+      "for (const value of Object.values(m)) {",
+      "  if (!Array.isArray(value)) continue;",
+      "  for (const v of value) if (v instanceof ItemModel) for (const n of this.modelTypes(v)) if (!names.includes(n)) names.push(n);",
+      "}",
+      "return names;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6d5f0808-6758-443b-8a82-c4909c6c561e"
+}

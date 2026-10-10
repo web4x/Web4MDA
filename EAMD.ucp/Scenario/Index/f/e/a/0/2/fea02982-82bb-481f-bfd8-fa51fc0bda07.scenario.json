@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/fea02982-82bb-481f-bfd8-fa51fc0bda07",
+  "model": {
+    "uuid": "fea02982-82bb-481f-bfd8-fa51fc0bda07",
+    "references": [],
+    "name": "descend",
+    "displayName": "descend",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/46583713-b87a-4a84-867e-c476c5137e2c",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/66afb484-4ee6-4d10-8077-ffbbcbc079f8"
+    ],
+    "returnType": "DefaultFolder",
+    "body": [
+      "const [first, ...rest] = segments;",
+      "return first === undefined ? folder : this.descend(folder.folder(first), rest);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

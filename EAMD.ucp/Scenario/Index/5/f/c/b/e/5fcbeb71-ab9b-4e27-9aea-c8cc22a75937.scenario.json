@@ -1,0 +1,42 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/5fcbeb71-ab9b-4e27-9aea-c8cc22a75937",
+  "model": {
+    "uuid": "5fcbeb71-ab9b-4e27-9aea-c8cc22a75937",
+    "references": [],
+    "name": "init",
+    "displayName": "init",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/fe39f12e-0679-4a71-ba3c-179fe48c2fdb"
+    ],
+    "returnType": "this",
+    "body": [
+      "if (json instanceof Model) this.model = json;",
+      "else this.model = this.build(json);",
+      "// TRACKING TIME (oopTester on 87a49ef): the model's references become a NON-WRITABLE own property, so an outside",
+      "// holder of the model cannot reassign them (`m.references = …` throws); still enumerable (the JSON carries them) and",
+      "// configurable only so init() — the ONE path — can re-track the same model. A deliberate defineProperty/Reflect",
+      "// rewrite is a reflection bypass, OUTSIDE the threat model (oopPO ruling); copying the model is Tron's question.",
+      "Object.defineProperty(this.model, 'references', {",
+      "  value: this.tracked(this.model.references ?? []),",
+      "  writable: false,",
+      "  enumerable: true,",
+      "  configurable: true,",
+      "});",
+      "this.initialized = true;",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e994e082-88ea-4c95-8b53-3a149a8b1717"
+}

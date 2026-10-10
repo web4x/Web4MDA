@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/12e18dff-bcb0-4388-b60f-25b93a7f3531",
+  "model": {
+    "uuid": "12e18dff-bcb0-4388-b60f-25b93a7f3531",
+    "references": [],
+    "name": "partsLines",
+    "displayName": "parts Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/604ebab3-e19c-4d61-b1ee-5d7b85275680"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const parts = Object.entries(this.partsOf(c.name));",
+      "if (parts.length === 0) return [];",
+      "const record = parts.map(([end, part]) => `${end}: '${part}'`).join(', ');",
+      "return ['', `  static ${this.inheritsParts(c.name) ? this.overrideKeyword(c) : ''}get partEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

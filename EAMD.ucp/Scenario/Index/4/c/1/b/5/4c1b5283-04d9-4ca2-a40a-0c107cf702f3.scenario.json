@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/4c1b5283-04d9-4ca2-a40a-0c107cf702f3",
+  "model": {
+    "uuid": "4c1b5283-04d9-4ca2-a40a-0c107cf702f3",
+    "references": [],
+    "name": "collect",
+    "displayName": "collect",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/41aca674-9ecf-473e-a715-16c0733c299b",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/10492c2a-fa05-481a-af25-65bd1bf62271"
+    ],
+    "returnType": "UcpUnit[]",
+    "body": [
+      "out.push(u);",
+      "for (const end of this.containments(u)) for (const child of this.held(u, end.name)) this.collect(child, out);",
+      "return out;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/ede1a9d3-3625-4802-aaa1-3401385c3fd8"
+}

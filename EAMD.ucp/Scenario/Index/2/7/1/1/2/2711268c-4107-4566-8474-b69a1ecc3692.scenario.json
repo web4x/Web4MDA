@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2711268c-4107-4566-8474-b69a1ecc3692",
+  "model": {
+    "uuid": "2711268c-4107-4566-8474-b69a1ecc3692",
+    "references": [],
+    "name": "folder",
+    "displayName": "folder",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/012f425f-dafa-4dcf-be01-430f558e6b49"
+    ],
+    "returnType": "DefaultFolder",
+    "body": [
+      "const held = this.children.find((c) => c.name === name);",
+      "if (held instanceof DefaultFolder) return held;",
+      "if (held !== undefined) throw new Error(`${this.path}: '${name}' is a ${held.constructor.name}, not a folder`);",
+      "const created = new this.folderKind().init({",
+      "  name: name,",
+      "});",
+      "this.add(created);",
+      "return created;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/673a629c-a6c6-4ddb-bd34-110bf2c1333a"
+}

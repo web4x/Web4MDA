@@ -1,0 +1,40 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/281bde6b-2656-41b8-bbd0-e5860860afcb",
+  "model": {
+    "uuid": "281bde6b-2656-41b8-bbd0-e5860860afcb",
+    "references": [],
+    "name": "refuseCycles",
+    "displayName": "refuse Cycles",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "void",
+    "body": [
+      "for (const c of this.models.values()) {",
+      "  if (!this.isComponent(c.name)) continue;",
+      "  const chain = [c.name];",
+      "  for (let k = this.containerOf(c); k !== ''; ) {",
+      "    if (chain.includes(k)) {",
+      "      const cycle = chain.slice(chain.indexOf(k));",
+      "      throw new Error(`M1Layout: a namespace CYCLE — ${[...cycle, k].join(' -> ')}: ${cycle.join(' and ')} are packaged in each other; refused before anything is written`);",
+      "    }",
+      "    chain.push(k);",
+      "    const m = this.models.get(k);",
+      "    if (m === undefined) break;",
+      "    k = this.containerOf(m);",
+      "  }",
+      "}"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

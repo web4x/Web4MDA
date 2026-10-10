@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/7ee570cc-16d1-4a34-b63d-3b795c5d261b",
+  "model": {
+    "uuid": "7ee570cc-16d1-4a34-b63d-3b795c5d261b",
+    "references": [],
+    "name": "parent",
+    "displayName": "parent",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "containedBy",
+    "source": "UcpUnit",
+    "target": "Tree",
+    "multiplicity": "0..1",
+    "redefines": "",
+    "initializer": "",
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e994e082-88ea-4c95-8b53-3a149a8b1717"
+}

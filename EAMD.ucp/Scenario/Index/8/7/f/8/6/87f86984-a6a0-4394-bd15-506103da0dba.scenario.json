@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/87f86984-a6a0-4394-bd15-506103da0dba",
+  "model": {
+    "uuid": "87f86984-a6a0-4394-bd15-506103da0dba",
+    "references": [],
+    "name": "ownIor",
+    "displayName": "own Ior",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Ior",
+    "body": [
+      "const store = Mof.store;",
+      "if (store === undefined) throw new Error('UcpUnit.ownIor: no store is open (rule 8)');",
+      "const profile = store.profile;",
+      "if (profile === undefined) throw new Error('UcpUnit.ownIor: the open store has no profile (rule 8)'); // two conditions, two named errors (rule 8 at 8972bfa5)",
+      "const model = Mof.of(this.constructor).classModel;",
+      "if (model === undefined) throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no ClassModel attached (rule 8)`);",
+      "if (this.uuid === '') throw new Error(`UcpUnit.ownIor: ${this.constructor.name} has no uuid — not initialized (rule 8)`);",
+      "const parse = Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse');",
+      "if (typeof parse !== 'function') throw new Error('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');",
+      "return parse.call(Mof.loadedClass('Web4MDA.Ior'), model.instanceIor(profile.address, this.uuid));"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/e994e082-88ea-4c95-8b53-3a149a8b1717"
+}

@@ -1,0 +1,18 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/05797d49-9e76-407e-a295-a42968368d5d",
+  "model": {
+    "uuid": "05797d49-9e76-407e-a295-a42968368d5d",
+    "references": [],
+    "name": "Tree",
+    "displayName": "Tree",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "declaredBy": "Tree",
+    "isInterface": true,
+    "isTypeOnly": false,
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/7c6652dc-cbb2-4b2d-84e4-f3e0b10d655f"
+}

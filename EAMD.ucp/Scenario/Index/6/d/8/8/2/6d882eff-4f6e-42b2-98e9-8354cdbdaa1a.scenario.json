@@ -1,0 +1,42 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/6d882eff-4f6e-42b2-98e9-8354cdbdaa1a",
+  "model": {
+    "uuid": "6d882eff-4f6e-42b2-98e9-8354cdbdaa1a",
+    "references": [],
+    "name": "templateLines",
+    "displayName": "template Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/1912f735-32f7-4ca3-8ed5-ece679352a17"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const lines = [];",
+      "if (c.typeParameters.length > 0 && !c.methods.some((m) => m.name === 'typeParameters')) {",
+      "  // a class that declares its OWN typeParameters getter (an override the superclass spelling cannot reveal) is not synthesized",
+      "  const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t); // `M extends Model = Model` → `M`",
+      "  const genericSuper = c.superclass.includes('<'); // only a generic superclass declares typeParameters already",
+      "  lines.push('', `  static ${genericSuper ? this.overrideKeyword(c) : ''}get typeParameters()${this.typeParametersReturnType()} {`, `    return [${bare.map((t) => `'${t}'`).join(', ')}];`, '  }');",
+      "}",
+      "const names = c.typeParameters.map((t) => t.split(' ')[0] ?? t);",
+      "const bindings = Object.entries(c.typeArguments).filter(([, args]) => !args.every((a) => names.includes(a))); // a FORWARD (`extends UcpUnit<M>`) is not a value binding",
+      "if (bindings.length > 0) {",
+      "  const record = bindings.map(([template, args]) => `${template}: [${args.join(', ')}]`).join(', ');",
+      "  lines.push('', `  static ${this.overrideKeyword(c)}get typeArguments()${this.typeArgumentsReturnType()} {`, `    return { ${record} };`, '  }');",
+      "}",
+      "return lines;"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}
