@@ -756,9 +756,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const catalog = new M1Catalog().init();
     const types = new TypeAudit().init('');
     const links = types.links();
-    expect(links.length, 'non-vacuous: the parts are linked too').toBeGreaterThan(catalog.classes().length);
     // F-D: every NAMED check runs BEFORE any count — a defect is reported by its link/file, never as an off-by-one total
     expect(types.violations(live(), catalog), 'the named checks (outsideType, absolute, dangling, withoutTargetUuid, misnamed, multiLinked, unlinkedFiles, unlinked)').toEqual({});
+    expect(links.length, 'non-vacuous: the parts are linked too').toBeGreaterThan(catalog.classes().length); // F-D'/F-E': a COMPARISON count is a count too — after the battery
     const recorded = types.recorded(live());
     for (const l of links) expect(recorded.get(realpathSync(l)), `${l}: its Index file must record exactly this link`).toEqual([l]); // type -> Index -> the same type path
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
@@ -1160,14 +1160,14 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('S3.2 (a) NO EMBEDDED UNIT: no object with a uuid sits inside any committed Index file\'s model — parts are stored BY REFERENCE (rule C)', () => {
     const g = graph();
-    expect(g.parts().length, 'non-vacuous: part units exist').toBeGreaterThan(1000);
     expect(g.embedded()).toEqual([]);
+    expect(g.parts().length, 'non-vacuous: part units exist').toBeGreaterThan(1000); // F-E': the comparison count AFTER the named check
   });
 
   it('S3.2 (b) OWNER RESOLVES: every part\'s ownerIor names a stored owner that LISTS that part — never itself, never a stranger', () => {
     const g = graph();
-    expect(g.parts().length).toBeGreaterThan(1000);
     expect(g.wrongOwners()).toEqual([]);
+    expect(g.parts().length, 'non-vacuous').toBeGreaterThan(1000); // F-E': the comparison count AFTER the named check
   });
 
   it('S3.3 COUNT == classes + DISTINCT parts (derived from the catalog\'s own instances), and NO owner lists a part without a stored unit', async () => {
@@ -1370,7 +1370,8 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
    * - NAMED checks  = the audit members this text asserts EMPTY (`…).toEqual([])` / `…).toEqual({})` / `[[], []]`);
    * - COUNT sources = every other audit member (links, files, uuids, bytes, classFiles, classUuids, recorded, units, …),
    *   plus every local bound from one (transitively — `units = …files().length`, `dropped = …texts…`);
-   * - a COUNT assert = an `expect(` line ending in `toBe(`/`toHaveLength(` that reads a count source/binding off
+   * - a COUNT assert = an `expect(` line ending in `toBe(`/`toHaveLength(` OR a comparison (`toBeGreaterThan(`,
+   *   `toBeGreaterThanOrEqual(`, `toBeLessThan(`, `toBeLessThanOrEqual(` — F-D'/F-E': a non-vacuity floor IS a count) that reads a count source/binding off
    *   `.length`/`.size`, by `toHaveLength`, or compares to a bound count.
    * A test whose first count assert precedes its first named check (or has none) is an offender, named by its title.
    */
@@ -1469,7 +1470,7 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
           if (binding !== null && (new RegExp(`new (${audits.join('|')})\\(\\)`).test(l) || new RegExp(`=\\s*(${[...helpers, 'x'].join('|')})\\(\\)\\s*;`).test(l)) && !readsSource(l)) receivers.add(binding[1] ?? '');
           else if (binding !== null && (readsSource(l) || uses(l, bound))) (counting(l) ? counts : bound).add(binding[1] ?? '');
           if (firstNamed < 0 && /^\s+expect\(/.test(l) && [...l.matchAll(/\.(\w+)\(/g)].some((m) => named.has(m[1] ?? ''))) firstNamed = i;
-          const counted = /^\s+expect\(/.test(l) && /\)\.(not\.)?(toBe|toHaveLength)\(/.test(l) && (((readsSource(l) || uses(l, bound)) && counting(l)) || uses(l, counts));
+          const counted = /^\s+expect\(/.test(l) && /\)\.(not\.)?(toBe|toHaveLength|toBeGreaterThan|toBeGreaterThanOrEqual|toBeLessThan|toBeLessThanOrEqual)\(/.test(l) && (((readsSource(l) || uses(l, bound)) && counting(l)) || uses(l, counts));
           if (firstCount < 0 && counted) firstCount = i;
         });
         if (firstCount >= 0 && (firstNamed < 0 || firstNamed > firstCount)) out.push(`${title} @ ${(body[firstCount] ?? '').trim().slice(0, 80)}`);
@@ -1491,7 +1492,7 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
     expect(offenders).toEqual([]);
   });
 
-  it('F-E PATTERN is failable: a count BEFORE its named check, a count with NO named check, and a count via a BINDING are each named; named-first stays GREEN (seed -> RED)', () => {
+  it('F-E PATTERN is failable: a count BEFORE its named check, a count with NO named check, a count via a BINDING, and a COMPARISON count (toBeGreaterThan/OrEqual, toBeLessThan/OrEqual — F-D prime) are each named; named-first stays GREEN (seed -> RED)', () => {
     const fixture = [
       'describe(\'x\', () => {',
       '  class Audit {',
@@ -1527,12 +1528,45 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
       "  it('GREEN not a count of units', () => {",
       '    expect(other.length).toBe(3);',
       '  });',
+      "  it('RED comparison count first (F-D prime)', () => {",
+      '    const a = new Audit();',
+      "    expect(a.links().length, 'non-vacuous').toBeGreaterThan(0);",
+      '    expect(a.dangling()).toEqual([]);',
+      '  });',
+      "  it('RED greater-or-equal via a binding', () => {",
+      '    const a = new Audit();',
+      '    const links = a.links();',
+      '    expect(links.length).toBeGreaterThanOrEqual(1);',
+      '    expect(a.dangling()).toEqual([]);',
+      '  });',
+      "  it('RED less-than with no name', () => {",
+      '    const a = new Audit();',
+      '    expect(a.links().length).toBeLessThan(9);',
+      '  });',
+      "  it('RED less-or-equal before the name', () => {",
+      '    const a = new Audit();',
+      '    expect(a.links().length).toBeLessThanOrEqual(9);',
+      '    expect(a.dangling()).toEqual([]);',
+      '  });',
+      "  it('GREEN comparison after the name', () => {",
+      '    const a = new Audit();',
+      '    expect(a.dangling()).toEqual([]);',
+      "    expect(a.links().length, 'non-vacuous').toBeGreaterThan(0);",
+      '  });',
       '});',
       '',
     ].join('\n');
     const gate = new CountAfterName().init(fixture);
     expect([...gate.named], 'derived from the fixture itself').toEqual(['dangling']);
     expect([...gate.sources]).toEqual(['links']);
-    expect(gate.offenders().map((o) => o.split(' @ ')[0])).toEqual(['RED count first', 'RED no name at all', 'RED via a binding']);
+    expect(gate.offenders().map((o) => o.split(' @ ')[0])).toEqual([
+      'RED count first',
+      'RED no name at all',
+      'RED via a binding',
+      'RED comparison count first (F-D prime)',
+      'RED greater-or-equal via a binding',
+      'RED less-than with no name',
+      'RED less-or-equal before the name',
+    ]);
   });
 });
