@@ -12,7 +12,9 @@
     "defaultValue": "",
     "isOptional": false,
     "isRest": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/path.c6e8d497-e330-49c3-b202-f515a769889d.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/37bced70-b79d-47d0-bc95-e0bbdab77e86"

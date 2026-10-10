@@ -11,7 +11,9 @@
     "declaredBy": "M2ES2020Attribute",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2ES2020Attribute.b034e922-fe1f-4d64-8979-5333d828cba9.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"

@@ -15,7 +15,9 @@
     "isOverride": false,
     "isStatic": false,
     "isReadonly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/isInterface.8bbf4376-9536-4344-8898-7761ff0b2187.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f3653f34-2e41-4c3b-8ada-afafc75d4d36"

@@ -11,7 +11,9 @@
     "declaredBy": "Model",
     "isInterface": false,
     "isTypeOnly": true,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Init.dcd22705-069e-42b9-b089-44f8b4ea43a9.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/8202e598-b04e-432a-bf3d-3da7a7f56ccb"

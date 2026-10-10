@@ -18,7 +18,9 @@
     "isAsync": false,
     "isGetter": true,
     "typeParameters": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/badge.760203c1-1e66-425f-965b-575db930f9d0.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/58ef1bf3-87ea-4ea4-a63c-219958631dca"

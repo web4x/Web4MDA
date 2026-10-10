@@ -11,7 +11,9 @@
     "declaredBy": "M3Element",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M3Element.4825c7ab-0d58-4971-bd2e-0310601aaa46.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/890d337b-2bcd-4d4f-a1de-7c096250818d"

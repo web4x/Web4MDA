@@ -20,7 +20,9 @@
     "isAsync": false,
     "isGetter": true,
     "typeParameters": [],
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/units.6e7c0fb3-d12c-4735-a4ee-f01e8365bbf2.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/ede1a9d3-3625-4802-aaa1-3401385c3fd8"

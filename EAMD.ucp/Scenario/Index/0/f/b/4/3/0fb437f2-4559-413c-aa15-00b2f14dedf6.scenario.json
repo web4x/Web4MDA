@@ -11,7 +11,9 @@
     "declaredBy": "RelationshipModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/RelationshipModel.0fb437f2-4559-413c-aa15-00b2f14dedf6.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b6ffc2b0-44d5-426e-af90-95f1f8d28465"

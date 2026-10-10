@@ -11,7 +11,9 @@
     "declaredBy": "ScenarioIndexModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/ScenarioIndexModel.26284c17-cbcf-4d34-ae98-17a94c873544.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"

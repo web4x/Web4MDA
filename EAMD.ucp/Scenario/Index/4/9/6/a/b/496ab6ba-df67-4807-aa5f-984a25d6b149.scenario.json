@@ -11,7 +11,9 @@
     "declaredBy": "M2AbstractAttribute",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2AbstractAttribute.496ab6ba-df67-4807-aa5f-984a25d6b149.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/826f7e73-0872-4133-8454-301c9132eb44"

@@ -11,7 +11,9 @@
     "declaredBy": "MethodModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/MethodModel.292d6e4e-c4dc-4cf4-b6cd-b9144df4b7d2.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/734e2013-c7fa-4f22-a1d2-8d02f36be893"

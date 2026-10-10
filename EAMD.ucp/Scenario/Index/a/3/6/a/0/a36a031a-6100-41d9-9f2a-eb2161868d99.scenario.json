@@ -11,7 +11,9 @@
     "declaredBy": "PlantUmlServerModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/PlantUmlServerModel.a36a031a-6100-41d9-9f2a-eb2161868d99.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"

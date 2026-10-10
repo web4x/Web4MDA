@@ -11,7 +11,9 @@
     "declaredBy": "UcpComponent",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/UcpComponent.970e87aa-7a7e-4a52-a523-cd094afb4e0a.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/08fc43c4-9149-4351-a281-b95aa5fbf31b"

@@ -11,7 +11,9 @@
     "declaredBy": "M3Attribute",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M3Attribute.1c9491a1-77b7-43ed-b945-a809bfc6aa85.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/826f7e73-0872-4133-8454-301c9132eb44"

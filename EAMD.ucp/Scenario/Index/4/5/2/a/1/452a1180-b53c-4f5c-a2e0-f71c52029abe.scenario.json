@@ -11,7 +11,9 @@
     "declaredBy": "Process",
     "isInterface": true,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Process.452a1180-b53c-4f5c-a2e0-f71c52029abe.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/0133f226-e98d-4e02-9574-567469d912af"

@@ -11,7 +11,9 @@
     "declaredBy": "TaggedComponentModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/TaggedComponentModel.60b5145c-2281-4727-b80f-5feaeac16f96.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/90518c84-d154-455e-9e9a-6f825dabe0f5"

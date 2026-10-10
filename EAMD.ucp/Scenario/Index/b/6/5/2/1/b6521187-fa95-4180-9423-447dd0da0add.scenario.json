@@ -11,7 +11,9 @@
     "declaredBy": "M1Layout",
     "isInterface": false,
     "isTypeOnly": true,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M1Layout.b6521187-fa95-4180-9423-447dd0da0add.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"

@@ -11,7 +11,9 @@
     "declaredBy": "Namespace",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Namespace.73dd011c-0cab-4c62-80c0-f8b3f21e55f2.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/08fc43c4-9149-4351-a281-b95aa5fbf31b"

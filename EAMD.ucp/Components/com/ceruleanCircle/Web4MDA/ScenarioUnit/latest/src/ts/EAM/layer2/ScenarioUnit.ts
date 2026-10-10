@@ -43,11 +43,11 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
   }
 
   get typePath(): string {
-    const speakable = this.model.model?.name || this.uuid;
+    const name = (this.model.model?.name ?? '').split('/').join('_').split(' ').join('_'); // scenario.md link names: '/' and space -> '_'
     const id = this.ior?.typeId;
     if (id === undefined) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);
     const folders = [...(id.namespace?.namespace ?? '').split('.'), id.name ?? '', id.version?.name ?? ''].filter((f) => f !== ''); // the type IOR's parts: dotted namespace -> nested folders (scenario.md §1, 2026-10-08)
-    return `EAMD.ucp/Scenario/type/${folders.join('/')}/${speakable}.scenario.json`;
+    return `EAMD.ucp/Scenario/type/${folders.join('/')}/${name === '' ? '' : `${name}.`}${this.uuid}.scenario.json`; // <name>.<uuid>: unique BY CONSTRUCTION (S4); an empty name -> the uuid alone
   }
 
   toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string } {

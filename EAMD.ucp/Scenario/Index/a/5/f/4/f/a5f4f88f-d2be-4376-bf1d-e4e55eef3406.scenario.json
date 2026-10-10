@@ -11,7 +11,9 @@
     "declaredBy": "NodeJSFolder",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/NodeJSFolder.a5f4f88f-d2be-4376-bf1d-e4e55eef3406.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"

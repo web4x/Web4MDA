@@ -11,7 +11,9 @@
     "declaredBy": "ThinglishGrammarModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/ThinglishGrammarModel.c2e9a4bd-c69d-4cab-af58-9e46ac2f4985.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/f1818ced-0a11-4688-926d-34dd6456dd91"

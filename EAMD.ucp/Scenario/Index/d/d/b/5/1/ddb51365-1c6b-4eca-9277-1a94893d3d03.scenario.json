@@ -12,7 +12,9 @@
     "defaultValue": "globalThis.process?.argv ?? []",
     "isOptional": false,
     "isRest": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/argv.ddb51365-1c6b-4eca-9277-1a94893d3d03.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8aadb746-7aec-4582-bbfb-3d6240490d7c"

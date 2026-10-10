@@ -11,7 +11,9 @@
     "declaredBy": "RadicalOopGateModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/RadicalOopGateModel.1bd455ab-80bc-41d8-a1ff-01b3ec9df35b.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/8c23ef7a-99c9-486f-9464-a5a44070abd0"

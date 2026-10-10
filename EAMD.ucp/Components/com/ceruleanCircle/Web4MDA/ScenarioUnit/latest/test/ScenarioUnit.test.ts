@@ -64,10 +64,19 @@ describe('ScenarioUnit — one scenario.json (spec/scenario.md §2, spec 13 S3)'
     expect(shape({ ...json, links: (json.model as Record<string, unknown>).links })).toBe(false); // the seed
   });
 
-  it('derived paths: indexPath = Scenario/Index/<pathOf(uuid)>, typePath = Scenario/type/<ns folders>/<Name>/<version>/<speakable>.scenario.json (R7b: the type IOR parts, scenario.md §1 amended 2026-10-08)', () => {
+  it('derived paths: indexPath = Scenario/Index/<pathOf(uuid)>, typePath = Scenario/type/<ns folders>/<Name>/<version>/<name>.<uuid>.scenario.json (S4: unique BY CONSTRUCTION, scenario.md link names amended 2026-10-10)', () => {
     const unit = new ExampleUnit().init().unit;
     expect(unit.indexPath).toBe(`EAMD.ucp/Scenario/Index/2/7/6/e/4/${UUID}.scenario.json`);
-    expect(unit.typePath).toBe('EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/name.scenario.json');
+    expect(unit.typePath).toBe(`EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/name.${UUID}.scenario.json`);
+  });
+
+  it("S4 link names: '/' and space -> '_' (the name never makes a folder), an EMPTY name -> the uuid alone; the uuid is ALWAYS the last segment before .scenario.json", () => {
+    const json = JSON.parse(JSON.stringify(new ExampleUnit().init().unit)) as { model: Record<string, unknown> };
+    const named = (name: string): string => ScenarioUnit.from({ ...json, model: { ...json.model, name: name } } as never).typePath;
+    const folder = 'EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M3/M3Attribute/latest/';
+    expect(named('a/b c')).toBe(`${folder}a_b_c.${UUID}.scenario.json`);
+    expect(named('')).toBe(`${folder}${UUID}.scenario.json`);
+    for (const n of ['x', 'a/b', 'a b', '']) expect(named(n).endsWith(`${UUID}.scenario.json`), n).toBe(true);
   });
 
   it('R7b: typePath is derived from the TYPED ior only — an untyped ior refuses by name (no folder is guessed)', () => {

@@ -14,7 +14,9 @@
     "multiplicity": "0..n",
     "redefines": "",
     "initializer": "",
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/copies.5dae7044-ffc6-4110-9642-1746b8928422.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/7606ea0a-5c78-4845-9429-de73e531cd1c"

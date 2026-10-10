@@ -11,7 +11,9 @@
     "declaredBy": "SpecIterationModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/SpecIterationModel.37520411-ea24-4f14-91de-408ad6bb72c9.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/20ce8fa0-69e4-4239-8e50-4a0ecb09ebca"

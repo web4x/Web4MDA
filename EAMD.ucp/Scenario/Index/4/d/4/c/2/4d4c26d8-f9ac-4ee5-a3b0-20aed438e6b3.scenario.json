@@ -11,7 +11,9 @@
     "declaredBy": "RepositoryId",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/RepositoryId.4d4c26d8-f9ac-4ee5-a3b0-20aed438e6b3.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/db4478f4-4dcd-41f2-8ac7-a0bb29656e47"

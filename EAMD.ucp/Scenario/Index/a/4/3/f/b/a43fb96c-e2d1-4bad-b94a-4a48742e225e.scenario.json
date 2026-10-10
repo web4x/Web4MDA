@@ -11,7 +11,9 @@
     "declaredBy": "TaggedProfileModel",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/TaggedProfileModel.a43fb96c-e2d1-4bad-b94a-4a48742e225e.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/77675c9e-13ae-40dc-804e-9948f8f52bc0"

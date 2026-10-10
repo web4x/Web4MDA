@@ -11,7 +11,9 @@
     "declaredBy": "M2ThinglishClass",
     "isInterface": false,
     "isTypeOnly": false,
-    "links": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2ThinglishClass.6383fd08-c00f-47ba-91be-3b6a1b5bc1a6.scenario.json"
+    ],
     "copies": []
   },
   "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/9a81823f-e8bc-42ae-8ae8-02b93ad44948"
