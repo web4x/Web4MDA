@@ -701,6 +701,24 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
         return target === '' || !(name === `${target}.scenario.json` || name.endsWith(`.${target}.scenario.json`));
       });
     }
+    /**
+     * F-C: the links whose `<name>` part is NOT their TARGET's model name — read from the target Index file (the model as
+     * stored), never from the link itself. scenario.md naming: '/' and ' ' -> '_'; an empty name -> `<uuid>.scenario.json`.
+     */
+    misnamed(): string[] {
+      return this.links().filter((l) => {
+        if (!existsSync(l)) return false; // dangling(): named there
+        const model = (JSON.parse(readFileSync(realpathSync(l), 'utf8')) as { model: { uuid: string; name?: string } }).model;
+        const name = (model.name ?? '').split('/').join('_').split(' ').join('_');
+        return (l.split('/').pop() ?? '') !== `${name === '' ? '' : `${name}.`}${model.uuid}.scenario.json`;
+      });
+    }
+    /** F-D: every link whose TARGET Index file is reached by more than one link — named by the links, before any count. */
+    multiLinked(): string[] {
+      const byTarget = new Map<string, string[]>();
+      for (const l of this.links().filter((k) => existsSync(k))) byTarget.set(realpathSync(l), [...(byTarget.get(realpathSync(l)) ?? []), l]);
+      return [...byTarget.values()].filter((ls) => ls.length > 1).flat().sort();
+    }
     /** The catalogued classes with NO type/ link resolving to their Index file — named. */
     unlinked(catalog: M1Catalog): string[] {
       const targets = new Set(this.links().filter((l) => existsSync(l)).map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')));
@@ -713,19 +731,23 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const catalog = new M1Catalog().init();
     const types = new TypeAudit().init('');
     const links = types.links();
-    expect(links.length).toBe(live().files().length); // derived: one link per Index unit (classes + parts)
-    expect(links.length).toBeGreaterThan(catalog.classes().length); // non-vacuous: the parts are linked too
-    expect(links.filter((l) => l.startsWith('EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/')).length, 'the class links').toBe(catalog.classes().length);
-    expect(links.every((l) => l.startsWith('EAMD.ucp/Scenario/type/')), 'the type IOR parts as folders').toBe(true);
+    expect(links.length, 'non-vacuous: the parts are linked too').toBeGreaterThan(catalog.classes().length);
+    // F-D: every NAMED check runs BEFORE any count — a defect is reported by its link/file, never as an off-by-one total
+    expect(links.filter((l) => !l.startsWith('EAMD.ucp/Scenario/type/')), 'the type IOR parts as folders').toEqual([]);
     expect(types.absolute(), 'absolute links').toEqual([]);
     expect(types.dangling(), 'dangling links').toEqual([]);
     expect(types.withoutTargetUuid(), 'a link not named <name>.<target uuid>.scenario.json').toEqual([]);
+    expect(types.misnamed(), 'F-C: a link whose <name> is not its target model.name').toEqual([]);
+    expect(types.multiLinked(), 'F-D: a target reached by more than one link').toEqual([]);
     expect(types.unlinkedFiles(live()), 'an Index unit without a type/ link').toEqual([]);
     expect(types.unlinked(catalog), 'a class without a type/ link').toEqual([]);
     const recorded = types.recorded(live());
-    expect(recorded.size).toBe(links.length);
     for (const l of links) expect(recorded.get(realpathSync(l)), `${l}: its Index file must record exactly this link`).toEqual([l]); // type -> Index -> the same type path
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
+    // the counts LAST — they can only confirm what the named checks already proved
+    expect(links.length, 'one link per Index unit (classes + parts)').toBe(live().files().length);
+    expect(links.filter((l) => l.startsWith('EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/')).length, 'the class links').toBe(catalog.classes().length);
+    expect(recorded.size).toBe(links.length);
     expect(new Set(links).size).toBe(links.length);
   });
 
@@ -777,6 +799,36 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     symlinkSync(target, bare);
     expect(types.withoutTargetUuid()).toEqual([bare]);
   }, 22000); // WALL (S4a, every unit linked): full-load max 8.71s (F1 MECHANISM timed out at the 8.5s default @63f07b7e; S4a seeds 5.49/6.42s in 2 clean full runs) -> 2.5 x 8.71s, rounded up. Speed: the FIRST-store CPU guard (F1 MECHANISM)
+
+  it('F-C + F-D seeds -> RED BY NAME on a real store: a CONSISTENT rename (link AND its Index record) is named by misnamed(); a DUPLICATE link to one target is named by multiLinked() — no count involved', async () => {
+    await M1Catalog.load();
+    const home = `${new Scratch().at(import.meta.url).fixture('s4a-fcfd-seeds')}/`;
+    await new M1Catalog().init().store(home);
+    const index = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+    const types = new TypeAudit().init(home);
+    expect([types.misnamed(), types.multiLinked()], 'GREEN before the seeds').toEqual([[], []]);
+    const named = types.links().find((l) => !/\/[0-9a-f-]{36}\.scenario\.json$/.test(l)); // a link WITH a <name> part
+    if (named === undefined) throw new Error('fixture: no named link');
+    const file = realpathSync(named);
+    // seed PHYSNAMEC: rename the link AND rewrite its Index record consistently — the bijection holds, the name lies
+    const renamed = named.replace(/\/[^/]+(\.[0-9a-f-]{36}\.scenario\.json)$/, '/Renamed$1');
+    const target = readlinkSync(named);
+    rmSync(named);
+    symlinkSync(target, renamed);
+    const stored = JSON.parse(readFileSync(file, 'utf8')) as { model: { links: string[] } };
+    stored.model.links = stored.model.links.map((l) => (`${home}${l}` === named ? renamed.slice(home.length) : l));
+    writeFileSync(file, JSON.stringify(stored, null, 2));
+    expect(types.unlinkedFiles(index), 'the seed keeps the bijection (only the name lies)').toEqual([]);
+    expect(types.misnamed()).toEqual([renamed]);
+    // seed DUPLINK: a 2nd link to the same target, correctly named for it — only multiLinked() can see it
+    rmSync(renamed);
+    symlinkSync(target, named);
+    const dup = `${named.slice(0, named.lastIndexOf('/'))}/sub-dup/${named.split('/').pop() ?? ''}`;
+    mkdirSync(dup.slice(0, dup.lastIndexOf('/')), { recursive: true });
+    symlinkSync(`../${target}`, dup);
+    expect(types.misnamed(), 'the duplicate is correctly NAMED').toEqual([]);
+    expect(types.multiLinked()).toEqual([named, dup].sort());
+  }, 22000); // WALL: one full store, as the S4 (a) seeds arm above (2.5 x the 8.71s full-load max)
 
   /**
    * S1 (plan 2026-10-10 sub-scenarios by IOR): every UNIT of the catalog tree — each class and EVERY nested part that
