@@ -44,8 +44,11 @@ describe('Web4MDA', () => {
     log.mockRestore();
   });
 
-  // AC3 budget (oopPO ruling 2026-09-28, oopTester measured): start() ~3.4s isolated, ~4.1s in the full suite = 80-97% of the
-  // 5s default, so load variance timed it out (5044ms). 15s still REDs a 3x slowdown — no regression masked. This test only.
+  // AC3 budget — RE-DERIVED 2026-10-10 @c03a203d (flake diagnosis): `main` is MOCKED below, so start() is only its DISPATCH:
+  // measured 4-6 ms alone (3 runs, box load ~11) and 1 ms in 2 full-suite runs; no hooks; the repo default 8500 ms applies
+  // (TestBudget gates it). A timeout "at 5s" cannot come from this test under the repo config — it is an INSTRUMENT signal
+  // (a run without vitest.config.ts), not this test. (Struck: "~3.4s isolated, ~4.1s in the full suite … 15s budget" — that
+  // measured the REAL chain, before the chain moved to Pipeline.test.ts; no explicit budget remains, none is needed.)
   // AC2b (b): this test once ran the REAL chain here — generate + package.json write — in the REPO ROOT, rewriting 536
   // tracked files every suite run. What it claims is start()'s DISPATCH; the chain's output is gated where it may run:
   // test/Pipeline.test.ts runs the real `npm start` (this same entry) in a SCRATCH copy and compares the generated files byte for byte.
