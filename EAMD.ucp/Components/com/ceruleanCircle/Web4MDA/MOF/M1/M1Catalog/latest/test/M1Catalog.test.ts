@@ -684,6 +684,15 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       if (!existsSync(dir)) return [];
       return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.links(`${dir}/${e.name}`) : e.isSymbolicLink() ? [`${dir}/${e.name}`] : []));
     }
+    /**
+     * F-E'': the link CALLS (paths a put path asked NodeJSFile.link to write) that are NOT a derived unit's type link —
+     * named by path. The derived links are the final store's own links, which the battery has proven bijective with the
+     * Index; a ghost written then PRUNED leaves no trace on disk, so only the call record can name it.
+     */
+    ghosts(called: string[]): string[] {
+      const derived = new Set(this.links().map((l) => resolve(l)));
+      return called.map((c) => resolve(c)).filter((c) => !derived.has(c));
+    }
     /** The links whose target is gone — named by their (speakable) path. */
     dangling(): string[] {
       return this.links().filter((l) => !existsSync(l));
@@ -975,22 +984,40 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const home = `${new Scratch().at(import.meta.url).fixture('f1-relative')}/`;
     const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs
     let calls = 0;
+    let called: string[] = [];
     try {
       const speed = new OwnCpu().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_BUDGET, FIRST_STORE_CPU_FLOOR);
       await new M1Catalog().init().store(home);
       expect(speed.verdict()).toEqual([]);
       calls = spy.mock.calls.length;
+      called = spy.mock.contexts.map((f) => (f as NodeJSFile).path); // the type path each link CALL wrote — kept even when the prune removes it again
     } finally {
       spy.mockRestore();
     }
-    // F-E: the named checks of what the put path wrote run BEFORE any count — a dangling/absolute/misnamed link is RED by its name, never as `1868 to be 1865`
+    // F-E: the named checks run BEFORE any count. The battery names what is ON DISK after the prune (dangling/absolute/misnamed …);
+    // F-E'': a link the put path WROTE and the prune REMOVED again is not on disk, so ghosts() names it from the call record, by path.
     expect(new TypeAudit().init(home).violations(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`)), 'links written by the put path').toEqual({});
+    expect(new TypeAudit().init(home).ghosts(called), 'link CALLS that are not a derived unit\'s type link (written then pruned)').toEqual([]);
     const units = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).files().length;
     expect(units).toBeGreaterThan(new M1Catalog().init().classes().length); // non-vacuous: parts are units
     expect(calls, 'the put path links through NodeJSFile.link, once per unit').toBe(units);
     const types = new TypeAudit().init(home);
     expect(types.links().length).toBe(units);
   }, 22000); // WALL (S4a, every unit linked): full-load max 8.71s (F1 MECHANISM timed out at the 8.5s default @63f07b7e; S4a seeds 5.49/6.42s in 2 clean full runs) -> 2.5 x 8.71s, rounded up. Speed: the FIRST-store CPU guard (F1 MECHANISM)
+
+  it('F-E\'\' is failable without touching src: ghosts() names a link CALL that is not on disk (written then pruned) by its path, and passes the real links (seed -> RED)', () => {
+    const home = `${new Scratch().at(import.meta.url).fixture('fe2-ghosts')}/`;
+    const dir = `${home}EAMD.ucp/Scenario/type/X/XModel/latest`;
+    mkdirSync(dir, { recursive: true });
+    mkdirSync(`${home}EAMD.ucp/Scenario/Index`, { recursive: true });
+    writeFileSync(`${home}EAMD.ucp/Scenario/Index/u1.scenario.json`, '{}');
+    symlinkSync('../../../../Index/u1.scenario.json', `${dir}/x.u1.scenario.json`);
+    const real = `${dir}/x.u1.scenario.json`;
+    const ghost = `${dir}/x.00000000-0000-4000-8000-000000000000.scenario.json`; // the DANGLEXTRA shape: called, then pruned (never on disk)
+    const audit = new TypeAudit().init(home);
+    expect(audit.ghosts([real]), 'GREEN: every call is a derived link').toEqual([]);
+    expect(audit.ghosts([real, ghost, ghost]), 'RED by NAME, once per call').toEqual([resolve(ghost), resolve(ghost)]);
+  });
 
   it('F1 seed — an ABSOLUTE link written IN the real put path -> RED by the link\'s name', async () => {
     await M1Catalog.load();
