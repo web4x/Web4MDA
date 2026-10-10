@@ -534,6 +534,11 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       const stored = new Set(this.uuids());
       return catalog.classes().filter((c) => !stored.has(c.uuid)).map((c) => c.name);
     }
+    /** The OWNER files whose uuid is NO catalogued class — named: with missing() they name every off-by-one of the owner count. */
+    strays(catalog: M1Catalog): string[] {
+      const catalogued = new Set(catalog.classes().map((c) => c.uuid));
+      return this.classUuids().filter((u) => !catalogued.has(u));
+    }
   }
 
   const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
@@ -616,6 +621,8 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const scratch = (): StoreAudit => new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
     await new M1Catalog().init().store(home);
     const before = scratch().bytes();
+    const catalog = new M1Catalog().init();
+    expect([scratch().missing(catalog), scratch().strays(catalog)], 'named BEFORE the owner count (F-E): missing classes, stray owner files').toEqual([[], []]);
     expect(scratch().classUuids().length).toBe(new M1Catalog().init().classes().length); // S3: owner files == classes; the parts are written too and must be idempotent below
     expect(before.size).toBeGreaterThan(scratch().classUuids().length);
     const speed = new OwnCpu().init('STORE 2nd store() of the whole catalog', STORE_CPU_BUDGET, STORE_CPU_FLOOR);
@@ -719,6 +726,24 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       for (const l of this.links().filter((k) => existsSync(k))) byTarget.set(realpathSync(l), [...(byTarget.get(realpathSync(l)) ?? []), l]);
       return [...byTarget.values()].filter((ls) => ls.length > 1).flat().sort();
     }
+    /**
+     * F-E as a PATTERN: EVERY named check of a store's type/ links — the ONE battery a test runs BEFORE any unit/link
+     * count (O1, DUPLINK, F-D and the put path each REDed first as an off-by-one total). Only the checks that FOUND
+     * something are returned: a clean store is `{}`, a RED names its links/files under the check that caught them.
+     */
+    violations(index: StoreAudit, catalog?: M1Catalog): Record<string, string[]> {
+      const checks: Record<string, string[]> = {
+        outsideType: this.links().filter((l) => !l.startsWith(`${this.home}EAMD.ucp/Scenario/type/`)),
+        absolute: this.absolute(),
+        dangling: this.dangling(),
+        withoutTargetUuid: this.withoutTargetUuid(),
+        misnamed: this.misnamed(),
+        multiLinked: this.multiLinked(),
+        unlinkedFiles: this.unlinkedFiles(index),
+        unlinked: catalog === undefined ? [] : this.unlinked(catalog),
+      };
+      return Object.fromEntries(Object.entries(checks).filter(([, named]) => named.length > 0));
+    }
     /** The catalogued classes with NO type/ link resolving to their Index file — named. */
     unlinked(catalog: M1Catalog): string[] {
       const targets = new Set(this.links().filter((l) => existsSync(l)).map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')));
@@ -733,14 +758,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const links = types.links();
     expect(links.length, 'non-vacuous: the parts are linked too').toBeGreaterThan(catalog.classes().length);
     // F-D: every NAMED check runs BEFORE any count — a defect is reported by its link/file, never as an off-by-one total
-    expect(links.filter((l) => !l.startsWith('EAMD.ucp/Scenario/type/')), 'the type IOR parts as folders').toEqual([]);
-    expect(types.absolute(), 'absolute links').toEqual([]);
-    expect(types.dangling(), 'dangling links').toEqual([]);
-    expect(types.withoutTargetUuid(), 'a link not named <name>.<target uuid>.scenario.json').toEqual([]);
-    expect(types.misnamed(), 'F-C: a link whose <name> is not its target model.name').toEqual([]);
-    expect(types.multiLinked(), 'F-D: a target reached by more than one link').toEqual([]);
-    expect(types.unlinkedFiles(live()), 'an Index unit without a type/ link').toEqual([]);
-    expect(types.unlinked(catalog), 'a class without a type/ link').toEqual([]);
+    expect(types.violations(live(), catalog), 'the named checks (outsideType, absolute, dangling, withoutTargetUuid, misnamed, multiLinked, unlinkedFiles, unlinked)').toEqual({});
     const recorded = types.recorded(live());
     for (const l of links) expect(recorded.get(realpathSync(l)), `${l}: its Index file must record exactly this link`).toEqual([l]); // type -> Index -> the same type path
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
@@ -758,12 +776,13 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     await new M1Catalog().init().store(home);
     const before = snapshot();
     const bytes = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).bytes();
+    expect(new TypeAudit().init(home).violations(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`)), 'named BEFORE the count (F-E)').toEqual({});
     expect(before.length).toBe(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).files().length); // S4: every unit linked
     await new M1Catalog().init().store(home);
     expect(snapshot()).toEqual(before);
     const after = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).bytes();
     expect([...after].filter(([f, b]) => bytes.get(f) !== b).map(([f]) => f), 'changed bytes').toEqual([]);
-  });
+  }, 28000); // WALL (F-E sweep: the named battery runs before the count — misnamed() reads every link target): 9.93/11.19s alone @bb1682e9+sweep, load 2.8 (was under the 8.5s default without it) -> 2.5 x 11.19s, rounded up
 
   it('R7b seed DROP ONE PUT -> RED by name: the dropped class has no type/ link (and the bijection still holds for the rest)', async () => {
     await M1Catalog.load();
@@ -964,13 +983,13 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     } finally {
       spy.mockRestore();
     }
+    // F-E: the named checks of what the put path wrote run BEFORE any count — a dangling/absolute/misnamed link is RED by its name, never as `1868 to be 1865`
+    expect(new TypeAudit().init(home).violations(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`)), 'links written by the put path').toEqual({});
     const units = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).files().length;
     expect(units).toBeGreaterThan(new M1Catalog().init().classes().length); // non-vacuous: parts are units
     expect(calls, 'the put path links through NodeJSFile.link, once per unit').toBe(units);
     const types = new TypeAudit().init(home);
     expect(types.links().length).toBe(units);
-    expect(types.absolute(), 'absolute links written by the put path').toEqual([]);
-    expect(types.dangling(), 'dangling links written by the put path').toEqual([]);
   }, 22000); // WALL (S4a, every unit linked): full-load max 8.71s (F1 MECHANISM timed out at the 8.5s default @63f07b7e; S4a seeds 5.49/6.42s in 2 clean full runs) -> 2.5 x 8.71s, rounded up. Speed: the FIRST-store CPU guard (F1 MECHANISM)
 
   it('F1 seed — an ABSOLUTE link written IN the real put path -> RED by the link\'s name', async () => {
@@ -1050,6 +1069,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const files = live().files();
+    expect([live().missing(catalog), live().strays(catalog)], 'named BEFORE the owner count (F-E)').toEqual([[], []]);
     expect(live().classFiles().length).toBe(catalog.classes().length); // non-vacuous: every catalogued class (S3: owner files; parts are checked below too)
     const wrong = files.flatMap((f) => {
       const uuid = (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '');
@@ -1170,8 +1190,8 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const owner = g.units.get(stored?.ownerIor.split('/').pop() ?? '');
     const member = Object.entries(owner?.model ?? {}).find(([, v]) => Array.isArray(v) && v.includes(stored?.ior))?.[0] ?? '';
     const dropped = new Map([...texts].filter(([f]) => !f.endsWith(`/${part}.scenario.json`))); // the seed: one part never put
-    expect(dropped.size).toBe(texts.size - 1);
     expect(new UnitGraph().init(dropped).dangling(), 'RED by Owner.member').toEqual([`${String(owner?.model.name)}.${member}`]);
+    expect(dropped.size).toBe(texts.size - 1); // the seed dropped exactly one — confirmed AFTER the name (F-E)
     expect(new UnitGraph().init(dropped).units.size).not.toBe(new M1Catalog().init().classes().length + catalogParts(new M1Catalog().init()).size);
   });
 
@@ -1222,6 +1242,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       if (prunes) {
         expect(named, 'O3: nothing stale').toEqual([]);
         const after = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+        expect(new TypeAudit().init(home).violations(after), 'the pruned store\'s links, named BEFORE the counts (F-E)').toEqual({});
         expect(after.uuids().length, 'Index == classes + distinct parts of the CURRENT derivation').toBe(reduced.length + catalogParts(new RemoveEnd().init()).size);
         expect(new TypeAudit().init(home).links().length, 'one type/ link per unit').toBe(after.uuids().length);
         expect(existsSync(`${home}EAMD.ucp/Scenario/Index/.gitkeep`), '.gitkeep survives').toBe(true);
@@ -1334,8 +1355,184 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
     const root = 'EAMD.ucp/Scenario/Index';
     const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.scenario.json') ? [`${dir}/${e.name}`] : []));
     const files = Object.fromEntries(walk(root).map((f) => [f, readFileSync(f, 'utf8')]));
+    const owners = new Set(Object.entries(files).filter(([, t]) => (JSON.parse(t) as { ownerIor: string }).ownerIor === '').map(([f]) => (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '')));
+    const catalogued = new Set(catalog.classes().map((c) => c.uuid));
+    expect([catalog.classes().filter((c) => !owners.has(c.uuid)).map((c) => c.name), [...owners].filter((u) => !catalogued.has(u))], 'named BEFORE the owner count (F-E): missing classes, stray owner files').toEqual([[], []]);
     expect(Object.values(files).filter((t) => (JSON.parse(t) as { ownerIor: string }).ownerIor === ''), 'S3: one OWNER file per class; parts are scanned too').toHaveLength(catalog.classes().length);
     expect(foreignAuthority(files)).toEqual([]);
     expect(foreignAuthority({ seeded: '{ "ior": "ior:instance://prod.wo-da.de:1234/Web4MDA.ScenarioUnit.latest/x" }' })).toEqual(['seeded']); // the seed -> RED
+  });
+
+  /**
+   * F-E as a PATTERN (oopPO, after the 4th repeat: O1, DUPLINK, F-D, the put path): in EVERY test, a COUNT of units/links
+   * comes only AFTER the named checks. Derived, never a hand list:
+   * - AUDIT classes = the test-local classes that define a NAMED check;
+   * - NAMED checks  = the audit members this text asserts EMPTY (`…).toEqual([])` / `…).toEqual({})` / `[[], []]`);
+   * - COUNT sources = every other audit member (links, files, uuids, bytes, classFiles, classUuids, recorded, units, …),
+   *   plus every local bound from one (transitively — `units = …files().length`, `dropped = …texts…`);
+   * - a COUNT assert = an `expect(` line ending in `toBe(`/`toHaveLength(` that reads a count source/binding off
+   *   `.length`/`.size`, by `toHaveLength`, or compares to a bound count.
+   * A test whose first count assert precedes its first named check (or has none) is an offender, named by its title.
+   */
+  class CountAfterName {
+    private text = '';
+    constructor() {}
+    init(text: string): this {
+      this.text = text;
+      return this;
+    }
+    private get lines(): string[] {
+      return this.text.split('\n');
+    }
+    /** member names per test-local class (`  class X {` … `  }`): methods, getters, fields. */
+    private members(): Map<string, Set<string>> {
+      const out = new Map<string, Set<string>>();
+      let current = '';
+      for (const line of this.lines) {
+        const opened = /^ {2}class (\w+)\b.*\{$/.exec(line);
+        if (opened !== null) current = opened[1] ?? '';
+        else if (/^ {2}\}$/.test(line)) current = '';
+        else if (current !== '') {
+          const m = /^ {4}(?:private |static |readonly |get )*(\w+)\s*(?:\(|[:=])/.exec(line);
+          if (m !== null && m[1] !== 'constructor' && m[1] !== 'init') out.set(current, new Set([...(out.get(current) ?? []), m[1] ?? '']));
+        }
+      }
+      return out;
+    }
+    /** audit members asserted EMPTY anywhere in the text. */
+    get named(): Set<string> {
+      const all = new Set([...this.members().values()].flatMap((ms) => [...ms]));
+      const asserted = this.lines.filter((l) => /\)\.toEqual\((\[\]|\{\}|\[\[\], \[\]\])\);/.test(l)).flatMap((l) => [...l.matchAll(/\.(\w+)\(/g)].map((m) => m[1] ?? ''));
+      return new Set(asserted.filter((m) => all.has(m)));
+    }
+    /** the members of the unit/link audit classes that are NOT named checks. */
+    get sources(): Set<string> {
+      const named = this.named;
+      const audits = this.audits;
+      return new Set([...this.members()].filter(([c]) => audits.includes(c)).flatMap(([, ms]) => [...ms]).filter((m) => !named.has(m)));
+    }
+    /** the named checks OF the unit/link audits (a CPU guard's empty verdict() names no unit). */
+    get namedChecks(): Set<string> {
+      const audits = this.audits;
+      const own = new Set([...this.members()].filter(([c]) => audits.includes(c)).flatMap(([, ms]) => [...ms]));
+      return new Set([...this.named].filter((m) => own.has(m)));
+    }
+    /** `it('title', …` blocks: title + body lines (up to the next `it(` at the same indent or the describe end). */
+    blocks(): Array<{ title: string; body: string[] }> {
+      const out: Array<{ title: string; body: string[] }> = [];
+      for (const line of this.lines) {
+        const it = /^ {2}it\((['`])(.*?)\1/.exec(line);
+        if (it !== null) out.push({ title: it[2] ?? '', body: [] });
+        else if (/^ {2}\S/.test(line) && !/^ {2}\}/.test(line)) out.push({ title: '', body: [] }); // a non-test top-level statement ends the block
+        else out[out.length - 1]?.body.push(line);
+      }
+      return out.filter((b) => b.title !== '');
+    }
+    /**
+     * The UNIT/LINK audit classes: test-local classes that define a named check AND whose other members are COUNTED
+     * somewhere in the text (`.links().length`, `.units.size`) — derived; a CPU guard defines a named check but counts nothing.
+     */
+    private get audits(): string[] {
+      const named = this.named;
+      return [...this.members()]
+        .filter(([, ms]) => [...ms].some((m) => named.has(m)))
+        .filter(([, ms]) => [...ms].some((m) => !named.has(m) && new RegExp(`\\.${m}(\\([^()]*\\))?\\.(length|size)\\b`).test(this.text)))
+        .map(([c]) => c);
+    }
+    /** File-level helpers TYPED as an audit (`const live = (): StoreAudit => …`): calling one yields an audit receiver. */
+    private get helpers(): string[] {
+      const audits = this.audits;
+      return this.lines.map((l) => /^\s+const (\w+) = \([^)]*\): (\w+) =>/.exec(l)).filter((m) => m !== null && audits.includes(m[2] ?? '')).map((m) => m?.[1] ?? '');
+    }
+    /** The offending tests: first unit/link COUNT before the first named check (or none), named `title @ count line`. */
+    offenders(): string[] {
+      const named = this.namedChecks;
+      const sources = [...this.sources];
+      const audits = this.audits;
+      const helpers = this.helpers;
+      const out: string[] = [];
+      for (const { title, body } of this.blocks()) {
+        const receivers = new Set<string>(); // locals holding an audit object
+        const bound = new Set<string>(); // locals holding units/links read off an audit (transitively)
+        const counts = new Set<string>(); // locals holding a COUNT of them (`units = …files().length`)
+        const uses = (l: string, set: Set<string>): boolean => [...set].some((b) => new RegExp(`\\b${b}\\b(?!\\()`).test(l));
+        /** a count source read off an audit receiver: `new Audit().init(…).files()`, `live().files()`, `types.links()`, `g.units` */
+        const readsSource = (l: string): boolean =>
+          sources.some((m) =>
+            new RegExp(`(new (${audits.join('|')})\\(\\)\\.init\\((?:[^()]|\\([^()]*\\))*\\)|\\b(${[...helpers, 'x'].join('|')})\\(\\)|\\b(${[...receivers, 'x'].join('|')})\\b)\\.${m}\\b`).test(l),
+          );
+        const counting = (l: string): boolean => /\.(length|size)\b|toHaveLength\(/.test(l);
+        let firstNamed = -1;
+        let firstCount = -1;
+        body.forEach((l, i) => {
+          const binding = /^\s+(?:const|let) (\w+)\s*=/.exec(l) ?? /^\s+const \[(\w+)/.exec(l);
+          if (binding !== null && (new RegExp(`new (${audits.join('|')})\\(\\)`).test(l) || new RegExp(`=\\s*(${[...helpers, 'x'].join('|')})\\(\\)\\s*;`).test(l)) && !readsSource(l)) receivers.add(binding[1] ?? '');
+          else if (binding !== null && (readsSource(l) || uses(l, bound))) (counting(l) ? counts : bound).add(binding[1] ?? '');
+          if (firstNamed < 0 && /^\s+expect\(/.test(l) && [...l.matchAll(/\.(\w+)\(/g)].some((m) => named.has(m[1] ?? ''))) firstNamed = i;
+          const counted = /^\s+expect\(/.test(l) && /\)\.(not\.)?(toBe|toHaveLength)\(/.test(l) && (((readsSource(l) || uses(l, bound)) && counting(l)) || uses(l, counts));
+          if (firstCount < 0 && counted) firstCount = i;
+        });
+        if (firstCount >= 0 && (firstNamed < 0 || firstNamed > firstCount)) out.push(`${title} @ ${(body[firstCount] ?? '').trim().slice(0, 80)}`);
+      }
+      return out;
+    }
+  }
+
+  const testFiles = (dir = 'EAMD.ucp'): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (e.name === 'gen' && dir.endsWith('/test') ? [] : testFiles(`${dir}/${e.name}`)) : e.name.endsWith('.test.ts') ? [`${dir}/${e.name}`] : []));
+
+  it('F-E PATTERN — in EVERY test file, a unit/link COUNT comes only AFTER the named checks (derived: named checks, count sources, bindings; offenders named by test title)', () => {
+    const files = testFiles();
+    expect(files.length, 'non-vacuous: the whole test tree is scanned').toBeGreaterThan(20);
+    const self = new CountAfterName().init(readFileSync(new URL(import.meta.url).pathname, 'utf8'));
+    expect([...self.named].sort(), 'the named checks are DERIVED from this file').toEqual(expect.arrayContaining(['dangling', 'missing', 'misnamed', 'multiLinked', 'strays', 'violations']));
+    expect([...self.sources].sort(), 'the count sources are DERIVED too').toEqual(expect.arrayContaining(['bytes', 'classFiles', 'classUuids', 'files', 'links', 'units']));
+    const offenders = files.flatMap((f) => new CountAfterName().init(readFileSync(f, 'utf8')).offenders().map((o) => `${f}: ${o}`));
+    expect(offenders).toEqual([]);
+  });
+
+  it('F-E PATTERN is failable: a count BEFORE its named check, a count with NO named check, and a count via a BINDING are each named; named-first stays GREEN (seed -> RED)', () => {
+    const fixture = [
+      'describe(\'x\', () => {',
+      '  class Audit {',
+      '    constructor() {}',
+      '    links(): string[] {',
+      '      return [];',
+      '    }',
+      '    dangling(): string[] {',
+      '      return [];',
+      '    }',
+      '  }',
+      '',
+      "  it('GREEN named first', () => {",
+      '    const a = new Audit();',
+      '    expect(a.dangling()).toEqual([]);',
+      '    expect(a.links().length).toBe(3);',
+      '  });',
+      "  it('RED count first', () => {",
+      '    const a = new Audit();',
+      '    expect(a.links().length).toBe(3);',
+      '    expect(a.dangling()).toEqual([]);',
+      '  });',
+      "  it('RED no name at all', () => {",
+      '    const a = new Audit();',
+      '    expect(a.links()).toHaveLength(3);',
+      '  });',
+      "  it('RED via a binding', () => {",
+      '    const a = new Audit();',
+      '    const units = a.links().length;',
+      '    expect(calls).toBe(units);',
+      '    expect(a.dangling()).toEqual([]);',
+      '  });',
+      "  it('GREEN not a count of units', () => {",
+      '    expect(other.length).toBe(3);',
+      '  });',
+      '});',
+      '',
+    ].join('\n');
+    const gate = new CountAfterName().init(fixture);
+    expect([...gate.named], 'derived from the fixture itself').toEqual(['dangling']);
+    expect([...gate.sources]).toEqual(['links']);
+    expect(gate.offenders().map((o) => o.split(' @ ')[0])).toEqual(['RED count first', 'RED no name at all', 'RED via a binding']);
   });
 });
