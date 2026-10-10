@@ -727,14 +727,14 @@ class M1Catalog extends UcpComponent {
   }
   /**
    * S2 (plan 2026-10-10 sub-scenarios by IOR; spec/model-json.md storage rule C): the PART ends of every MODEL class — an
-   * attribute whose type names a catalogued `ModelUnit` that is NOT a `UcpUnit` (those stay references, rule A2). Per model:
+   * attribute whose type names a catalogued `ModelUnit` (a `UcpUnit` can never be one — the chains are disjoint, so it stays a reference, rule A2). Per model:
    * member → its part class. DERIVED from the catalog, never a hand list; today ClassModel.imports/attributes/methods/
    * relationships/typeAliases, MethodModel.parameters, ModelUnit.references. Rendered into each model as `static get partEnds()`.
    */
   partEnds() {
     const all = this.classes();
     const parent = new Map(all.map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
-    const isUnit = (type) => all.some((k) => k.name === type) && (type === ModelUnit.name || this.extendsClass(parent, type, ModelUnit.name)) && !this.extendsClass(parent, type, UcpUnit.name);
+    const isUnit = (type) => all.some((k) => k.name === type) && (type === ModelUnit.name || this.extendsClass(parent, type, ModelUnit.name));
     const found = /* @__PURE__ */ new Map();
     for (const c of all.filter((k) => this.extendsClass(parent, k.name, Model.name))) {
       const ends = {};

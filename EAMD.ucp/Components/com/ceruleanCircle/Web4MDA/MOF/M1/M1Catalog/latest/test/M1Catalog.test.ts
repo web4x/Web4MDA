@@ -730,12 +730,30 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('S2 — the GENERATED `static get partEnds()` of every declaring model equals the derivation (the class answers, read at runtime)', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
+    let checked = 0;
     for (const [model, ends] of catalog.partEnds()) {
       const entry = catalog.classes().find((c) => c.name === model);
       if (entry === undefined) throw new Error(`fixture: ${model}`);
       const loaded = (await import(pathToFileURL(resolve(`${new Source().init().of(model)}`)).href)) as Record<string, { partEnds?: Record<string, string> }>;
       expect(loaded[model]?.partEnds, model).toEqual(ends);
+      checked++;
     }
+    expect(checked, 'non-vacuous (S2 audit OBS): every declaring model was loaded and read').toBe(catalog.partEnds().size);
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  it('S2 audit F2 — a type that is BOTH a ModelUnit and a UcpUnit is UNREPRESENTABLE: the two superclass chains are disjoint (single inheritance), so partEnds needs no UcpUnit exclusion', () => {
+    const catalog = new M1Catalog().init();
+    const parent = new Map(catalog.classes().map((c) => [c.name, c.superclass.replace(/<.*>$/, '')]));
+    const chain = (name: string): string[] => (name === '' || !parent.has(name) ? [name] : [name, ...chain(parent.get(name) ?? '')]);
+    const modelUnit = chain('ModelUnit');
+    const ucpUnit = chain('UcpUnit');
+    expect(modelUnit.length, 'ModelUnit chain derived from the catalog').toBeGreaterThan(1);
+    expect(ucpUnit.length, 'UcpUnit chain derived from the catalog').toBeGreaterThan(1);
+    expect(modelUnit).not.toContain('UcpUnit');
+    expect(ucpUnit).not.toContain('ModelUnit');
+    const both = catalog.classes().filter((c) => chain(c.name).includes('ModelUnit') && chain(c.name).includes('UcpUnit')).map((c) => c.name);
+    expect(both, 'no catalogued class descends from both').toEqual([]);
   });
 
   it('S2 seeds — a new *Model[] attribute on a model APPEARS as a part end; a UcpUnit-typed one does NOT', async () => {

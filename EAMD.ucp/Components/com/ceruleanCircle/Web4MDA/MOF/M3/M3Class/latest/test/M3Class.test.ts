@@ -305,6 +305,18 @@ describe('M3Class', () => {
       expect(getterGone, `${name}: seed applied`).not.toBe(src);
       expect(rendered, `${name}: removed partEnds getter -> RED`).not.toBe(new Reproduced().init(getterGone).toString());
     }
+    // (d) S2 audit F1 (oopTester): (c) compares the render with src — self-referential if both drift together. Independent:
+    // the resolving render MINUS its partEnds getter equals the BARE render (blank lines normalised) — resolving adds the
+    // getter and NOTHING else. Models that also carry reference ends are refused bare (I6.5b) and are covered by (b).
+    const getter = /\n  static (?:override )?get partEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/;
+    const partsOnly = [...parts.keys()].filter((name) => !hasContains(name));
+    expect(partsOnly.length, 'non-vacuous: models with part ends and no reference ends exist').toBeGreaterThan(0);
+    for (const name of partsOnly) {
+      const full = resolving.create(catalog.classNamed(name)).toSource();
+      const minus = full.replace(getter, '\n');
+      expect(minus, `${name}: the getter is present to remove`).not.toBe(full);
+      expect(new Reproduced().init(minus).toString(), `${name}: resolving − partEnds == bare`).toBe(new Reproduced().init(bare.create(catalog.classNamed(name)).toSource()).toString());
+    }
   });
 
   it('I6.5b BARE RENDER REFUSES LOUDLY (oopTester I6): every concrete class WITH reference ends, rendered WITHOUT the catalog, throws BY NAME (class + every end) — refused, never silently omitted; failable by INJECTION into a model copy', () => {
