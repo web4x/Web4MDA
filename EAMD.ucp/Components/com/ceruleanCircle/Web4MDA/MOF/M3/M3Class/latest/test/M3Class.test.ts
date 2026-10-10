@@ -273,7 +273,8 @@ describe('M3Class', () => {
     const resolving = new M2TypescriptClass().init().resolving(catalog);
     const hasContains = (name: string): boolean => catalog.classNamed(name).relationships.some((r) => r.kind === 'contains' && r.name !== '');
     // (a) resolving ADDS NOTHING where there is nothing to resolve — so it cannot mask a drift there.
-    const plain = catalog.classes().filter((c) => !hasContains(c.name));
+    const parts = catalog.partEnds(); // S2: part ends are resolved by the catalog too
+    const plain = catalog.classes().filter((c) => !hasContains(c.name) && !parts.has(c.name));
     expect(plain.length, 'non-vacuous: most classes carry no reference end').toBeGreaterThan(40);
     const changed = plain.filter((c) => bare.create(c).toSource() !== resolving.create(c).toSource()).map((c) => c.name);
     expect(changed, changed.join(', ')).toEqual([]);
@@ -291,6 +292,18 @@ describe('M3Class', () => {
       const getterGone = src.replace(/\n  static (?:override )?get referenceEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/, '\n'); // SEED 2: the getter silently omitted
       expect(getterGone, `${name}: seed 2 applied`).not.toBe(src);
       expect(rendered, `${name}: removed getter -> RED`).not.toBe(new Reproduced().init(getterGone).toString());
+    }
+    // (c) S2: every model with derived PART ends — the resolving render carries `partEnds`, reproduces its src, and an
+    // omitted getter goes RED (derived from M1Catalog.partEnds, never a hand list).
+    expect(parts.size, 'non-vacuous: part ends exist').toBeGreaterThan(0);
+    for (const name of parts.keys()) {
+      const src = readFileSync(new Source().init().of(name), 'utf8');
+      const rendered = new Reproduced().init(resolving.create(catalog.classNamed(name)).toSource()).toString();
+      expect(rendered, `${name}: the resolving render carries its partEnds getter`).toMatch(/get partEnds\(\)/);
+      expect(rendered, `${name}: reproduces its committed src`).toBe(new Reproduced().init(src).toString());
+      const getterGone = src.replace(/\n  static (?:override )?get partEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/, '\n'); // SEED: the getter silently omitted
+      expect(getterGone, `${name}: seed applied`).not.toBe(src);
+      expect(rendered, `${name}: removed partEnds getter -> RED`).not.toBe(new Reproduced().init(getterGone).toString());
     }
   });
 

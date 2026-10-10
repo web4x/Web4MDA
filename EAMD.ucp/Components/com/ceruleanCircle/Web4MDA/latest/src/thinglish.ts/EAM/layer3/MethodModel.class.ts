@@ -19,4 +19,8 @@ export class MethodModel extends ItemModel {
   static override get namespace(): string {
     return 'Web4MDA';
   }
+
+  static override get partEnds(): Record<string, string> {
+    return { parameters: 'ParameterModel' };
+  }
 }

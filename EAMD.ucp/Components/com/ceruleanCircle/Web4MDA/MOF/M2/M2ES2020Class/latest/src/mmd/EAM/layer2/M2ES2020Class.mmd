@@ -5,6 +5,8 @@ classDiagram
     -M1Catalog | undefined catalog
     -Map~string, Record~string, string~~ | undefined referenceEnds
     -Set~string~ | undefined referenceHeirs
+    -Map~string, Record~string, string~~ | undefined partEnds
+    -Set~string~ | undefined partHeirs
     +constructor()
     +language string
     +extension string
@@ -44,6 +46,10 @@ classDiagram
     #referencesReturnType() string
     -endsOf(name) Record<string, string>
     -inheritsReferences(name) boolean
+    #partsLines(c) string[]
+    #partsReturnType() string
+    -partsOf(name) Record<string, string>
+    -inheritsParts(name) boolean
     #attributeLine(a) string
     #constructorLines(c) string[]
     #methodLines(m, _c) string[]

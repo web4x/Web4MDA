@@ -431,6 +431,16 @@ export class M2TypescriptClassDefinition {
           isOverride: true,
         }),
         new MethodModel().init({
+          uuid: '0d4f8260-ab73-4ada-b967-2a39abd86aaf',
+          name: 'partsReturnType',
+          returnType: 'string',
+          body: [
+            "return ': Record<string, string>';",
+          ],
+          visibility: 'protected',
+          isOverride: true,
+        }),
+        new MethodModel().init({
           uuid: '02cacf99-4638-4e44-861c-1d690e4a9b44',
           name: 'attributeLine',
           parameters: [

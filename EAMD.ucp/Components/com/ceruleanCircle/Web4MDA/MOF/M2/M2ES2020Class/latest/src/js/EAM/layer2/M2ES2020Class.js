@@ -17,6 +17,8 @@ export class M2ES2020Class extends UcpComponent {
   catalog = undefined;
   referenceEnds = undefined;
   referenceHeirs = undefined;
+  partEnds = undefined;
+  partHeirs = undefined;
   constructor() {
     super();
   }
@@ -54,6 +56,8 @@ export class M2ES2020Class extends UcpComponent {
     this.catalog = catalog;
     this.referenceEnds = undefined;
     this.referenceHeirs = undefined;
+    this.partEnds = undefined;
+    this.partHeirs = undefined;
     return this;
   }
 
@@ -248,13 +252,34 @@ export class M2ES2020Class extends UcpComponent {
     return this.referenceHeirs.has(name);
   }
 
+  partsLines(c) {
+    const parts = Object.entries(this.partsOf(c.name));
+    if (parts.length === 0) return [];
+    const record = parts.map(([end, part]) => `${end}: '${part}'`).join(', ');
+    return ['', `  static ${this.inheritsParts(c.name) ? this.overrideKeyword(c) : ''}get partEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];
+  }
+
+  partsReturnType() {
+    return '';
+  }
+
+  partsOf(name) {
+    if (this.partEnds === undefined) this.partEnds = this.catalog === undefined ? new Map() : this.catalog.partEnds();
+    return this.partEnds.get(name) ?? {};
+  }
+
+  inheritsParts(name) {
+    if (this.partHeirs === undefined) this.partHeirs = this.catalog === undefined ? new Set() : this.catalog.partHeirs();
+    return this.partHeirs.has(name);
+  }
+
   attributeLine(a) {
     return `  ${new M2ES2020Attribute().init(a).toSource()}`;
   }
 
   constructorLines(c) {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
+    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];
   }
 
   methodLines(m, _c) {

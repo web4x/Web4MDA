@@ -29,6 +29,10 @@ export class ClassModel extends ItemModel {
     return 'Web4MDA';
   }
 
+  static get partEnds() {
+    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel' };
+  }
+
   get superclass() {
     const g = this.relationships.find((r) => r.kind === 'generalization');
     if (g === undefined) return '';

@@ -11,4 +11,8 @@ export class ModelUnit extends Model {
   static get namespace() {
     return 'Web4MDA';
   }
+
+  static get partEnds() {
+    return { references: 'RelationshipModel' };
+  }
 }

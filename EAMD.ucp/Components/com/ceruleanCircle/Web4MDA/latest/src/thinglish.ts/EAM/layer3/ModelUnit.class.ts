@@ -12,4 +12,8 @@ export abstract class ModelUnit extends Model {
   static override get namespace(): string {
     return 'Web4MDA';
   }
+
+  static get partEnds(): Record<string, string> {
+    return { references: 'RelationshipModel' };
+  }
 }

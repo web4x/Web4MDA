@@ -810,6 +810,27 @@
         "typeParameters": []
       },
       {
+        "uuid": "0d4f8260-ab73-4ada-b967-2a39abd86aaf",
+        "references": [],
+        "name": "partsReturnType",
+        "displayName": "parts Return Type",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "return ': Record<string, string>';"
+        ],
+        "visibility": "protected",
+        "isStatic": false,
+        "isOverride": true,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
         "uuid": "02cacf99-4638-4e44-861c-1d690e4a9b44",
         "references": [],
         "name": "attributeLine",

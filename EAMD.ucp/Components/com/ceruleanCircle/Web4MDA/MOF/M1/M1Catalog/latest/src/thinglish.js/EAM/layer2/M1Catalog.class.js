@@ -6,6 +6,7 @@ import { DefaultFolder } from "../../../../../../../../DefaultFolder/latest/src/
 import { AttributeModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/AttributeModel.class.js";
 import { ClassModel } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js";
 import { UcpUnit } from "../../../../../../../../latest/src/thinglish.js/EAM/layer2/UcpUnit.class.js";
+import { ModelUnit } from "../../../../../../../../latest/src/thinglish.js/EAM/layer3/ModelUnit.class.js";
 import { InternetProfile } from "../../../../../../../../Ior/InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js";
 import { ScenarioIndex } from "../../../../../../../../ScenarioIndex/latest/src/thinglish.js/EAM/layer2/ScenarioIndex.class.js";
 import { ScenarioIndexModel } from "../../../../../../../../ScenarioIndex/latest/src/thinglish.js/EAM/layer3/ScenarioIndexModel.class.js";
@@ -723,6 +724,33 @@ class M1Catalog extends UcpComponent {
       if (Object.keys(ends).length > 0) found.set(c.name, ends);
     }
     return found;
+  }
+  /**
+   * S2 (plan 2026-10-10 sub-scenarios by IOR; spec/model-json.md storage rule C): the PART ends of every MODEL class — an
+   * attribute whose type names a catalogued `ModelUnit` that is NOT a `UcpUnit` (those stay references, rule A2). Per model:
+   * member → its part class. DERIVED from the catalog, never a hand list; today ClassModel.imports/attributes/methods/
+   * relationships/typeAliases, MethodModel.parameters, ModelUnit.references. Rendered into each model as `static get partEnds()`.
+   */
+  partEnds() {
+    const all = this.classes();
+    const parent = new Map(all.map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
+    const isUnit = (type) => all.some((k) => k.name === type) && (type === ModelUnit.name || this.extendsClass(parent, type, ModelUnit.name)) && !this.extendsClass(parent, type, UcpUnit.name);
+    const found = /* @__PURE__ */ new Map();
+    for (const c of all.filter((k) => this.extendsClass(parent, k.name, Model.name))) {
+      const ends = {};
+      for (const a of c.attributes) {
+        const type = a.type.replace(/\[\]$/, "").replace(/<.*>$/, "");
+        if (isUnit(type)) ends[a.name] = type;
+      }
+      if (Object.keys(ends).length > 0) found.set(c.name, ends);
+    }
+    return found;
+  }
+  /** The models whose generated `static get partEnds()` OVERRIDES an ancestor model's (TypeScript renders it `override`). Derived. */
+  partHeirs() {
+    const declaring = [...this.partEnds().keys()];
+    const parent = new Map(this.classes().map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
+    return new Set(declaring.filter((name) => declaring.some((other) => other !== name && this.extendsClass(parent, name, other))));
   }
   /**
    * The MODEL classes whose generated `static get referenceEnds()` OVERRIDES an ancestor model's (I6.5) — TypeScript renders

@@ -716,6 +716,47 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(new UnitUuids().init().duplicates(new UnitUuids().init().of(trees))).toEqual([`${first.uuid}: ${first.owner} + ${other.owner}`]);
   });
 
+  /** S2: the part ends as `Model.member` strings — read from the catalog's derivation. */
+  const partMembers = (catalog: M1Catalog): string[] => [...catalog.partEnds()].flatMap(([model, ends]) => Object.keys(ends).map((end) => `${model}.${end}`)).sort();
+
+  it('S2 — M1Catalog.partEnds() DERIVES exactly the part members spec/model-json.md rule C names today (7), each with its part class', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    expect(partMembers(catalog)).toEqual(['ClassModel.attributes', 'ClassModel.imports', 'ClassModel.methods', 'ClassModel.relationships', 'ClassModel.typeAliases', 'MethodModel.parameters', 'ModelUnit.references']);
+    expect(catalog.partEnds().get('MethodModel')).toEqual({ parameters: 'ParameterModel' });
+    expect([...catalog.partHeirs()].sort(), 'overriding declarations (ModelUnit is their ancestor)').toEqual(['ClassModel', 'MethodModel']);
+  });
+
+  it('S2 — the GENERATED `static get partEnds()` of every declaring model equals the derivation (the class answers, read at runtime)', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    for (const [model, ends] of catalog.partEnds()) {
+      const entry = catalog.classes().find((c) => c.name === model);
+      if (entry === undefined) throw new Error(`fixture: ${model}`);
+      const loaded = (await import(pathToFileURL(resolve(`${new Source().init().of(model)}`)).href)) as Record<string, { partEnds?: Record<string, string> }>;
+      expect(loaded[model]?.partEnds, model).toEqual(ends);
+    }
+  });
+
+  it('S2 seeds — a new *Model[] attribute on a model APPEARS as a part end; a UcpUnit-typed one does NOT', async () => {
+    await M1Catalog.load();
+    const seed = (name: string, type: string): M1Catalog => {
+      class Seeded extends M1Catalog {
+        override classes(): ClassModel[] {
+          return super.classes().map((c) =>
+            c.name !== 'MethodModel'
+              ? c
+              : new ClassModel().init({ ...c.toJSON(), attributes: [...c.attributes, new AttributeModel().init({ name: name, type: type, visibility: 'public', initializer: '[]' } as never)] } as never),
+          );
+        }
+      }
+      return new Seeded().init();
+    };
+    expect(partMembers(seed('extras', 'ImportModel[]'))).toContain('MethodModel.extras'); // a part: ImportModel is a ModelUnit, not a UcpUnit
+    expect(partMembers(seed('owner', 'Ior'))).not.toContain('MethodModel.owner'); // a reference: Ior is a UcpUnit (rule A2)
+    expect(partMembers(seed('owner', 'Ior'))).toHaveLength(7);
+  });
+
   it('F1 MECHANISM — a FRESH store written through the REAL put path (store -> ScenarioIndex.put -> NodeJSFile.link) yields ONLY RELATIVE type/ links, one per class, all resolving', async () => {
     await M1Catalog.load();
     const classes = new M1Catalog().init().classes().length;

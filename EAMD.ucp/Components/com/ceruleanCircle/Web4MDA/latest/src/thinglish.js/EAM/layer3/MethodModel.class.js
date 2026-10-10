@@ -19,4 +19,8 @@ export class MethodModel extends ItemModel {
   static get namespace() {
     return 'Web4MDA';
   }
+
+  static get partEnds() {
+    return { parameters: 'ParameterModel' };
+  }
 }

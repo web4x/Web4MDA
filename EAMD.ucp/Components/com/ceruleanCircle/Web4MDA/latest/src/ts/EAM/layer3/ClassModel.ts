@@ -37,6 +37,11 @@ export class ClassModel extends ItemModel {
   }
 
   /** The class this one extends — derived from its `generalization` relationship, bound (`Container<Unit>`); '' for a root. */
+  /** S2 (spec/model-json.md storage rule C): this model's PART members → part class name, generated from M1Catalog.partEnds. */
+  static override get partEnds(): Record<string, string> {
+    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel' };
+  }
+
   get superclass(): string {
     const g = this.relationships.find((r) => r.kind === 'generalization');
     if (g === undefined) return '';

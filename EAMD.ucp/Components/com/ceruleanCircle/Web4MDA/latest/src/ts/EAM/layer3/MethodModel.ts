@@ -21,4 +21,9 @@ export class MethodModel extends ItemModel {
   static override get namespace(): string {
     return 'Web4MDA';
   }
+
+  /** S2 (spec/model-json.md storage rule C): this model's PART members → part class name, generated from M1Catalog.partEnds. */
+  static override get partEnds(): Record<string, string> {
+    return { parameters: 'ParameterModel' };
+  }
 }

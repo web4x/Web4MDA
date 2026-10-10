@@ -135,6 +135,20 @@ export class M2ES2020ClassDefinition {
           visibility: 'private',
           initializer: 'undefined',
         }),
+        new AttributeModel().init({
+          uuid: 'e1cf0239-2876-4af3-8ef1-3437ba38cd2a',
+          name: 'partEnds',
+          type: 'Map<string, Record<string, string>> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
+        new AttributeModel().init({
+          uuid: '4c62f436-b17e-4c8e-bf89-80375bd12f24',
+          name: 'partHeirs',
+          type: 'Set<string> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -218,6 +232,8 @@ export class M2ES2020ClassDefinition {
             'this.catalog = catalog;',
             'this.referenceEnds = undefined;',
             'this.referenceHeirs = undefined;',
+            'this.partEnds = undefined;',
+            'this.partHeirs = undefined;',
             'return this;',
           ],
           visibility: 'public',
@@ -794,6 +810,71 @@ export class M2ES2020ClassDefinition {
           visibility: 'private',
         }),
         new MethodModel().init({
+          uuid: '12e18dff-bcb0-4388-b60f-25b93a7f3531',
+          name: 'partsLines',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '604ebab3-e19c-4d61-b1ee-5d7b85275680',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const parts = Object.entries(this.partsOf(c.name));',
+            'if (parts.length === 0) return [];',
+            "const record = parts.map(([end, part]) => `${end}: '${part}'`).join(', ');",
+            "return ['', `  static ${this.inheritsParts(c.name) ? this.overrideKeyword(c) : ''}get partEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: 'f90343eb-f856-4b36-b94f-859afaaa3818',
+          name: 'partsReturnType',
+          returnType: 'string',
+          body: [
+            "return '';",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '3f34cf59-e40b-45be-96f9-4c1c41ff282a',
+          name: 'partsOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6fa27129-878d-44f4-87d0-f177582be475',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Record<string, string>',
+          body: [
+            'if (this.partEnds === undefined) this.partEnds = this.catalog === undefined ? new Map() : this.catalog.partEnds();',
+            'return this.partEnds.get(name) ?? {};',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '91300afb-7620-481a-bc03-8c7280d76a5c',
+          name: 'inheritsParts',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '79f40073-d147-401b-8ee4-23109f536c66',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            'if (this.partHeirs === undefined) this.partHeirs = this.catalog === undefined ? new Set() : this.catalog.partHeirs();',
+            'return this.partHeirs.has(name);',
+          ],
+          visibility: 'private',
+        }),
+        new MethodModel().init({
           uuid: '8b68c6f3-d001-4970-85cb-787edbf6b4e6',
           name: 'attributeLine',
           parameters: [
@@ -824,7 +905,7 @@ export class M2ES2020ClassDefinition {
           returnType: 'string[]',
           body: [
             "const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];",
-            'return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];',
+            'return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];',
           ],
           visibility: 'protected',
         }),

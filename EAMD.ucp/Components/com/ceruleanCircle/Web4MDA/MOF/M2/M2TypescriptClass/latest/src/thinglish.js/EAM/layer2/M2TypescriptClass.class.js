@@ -142,6 +142,10 @@ export class M2TypescriptClass extends M2ES2020Class {
     return ': Record<string, (abstract new () => { init(json?: unknown): unknown }) | string>';
   }
 
+  partsReturnType() {
+    return ': Record<string, string>';
+  }
+
   attributeLine(a) {
     return `  ${new M2TypescriptAttribute().init(a).toSource()}`;
   }

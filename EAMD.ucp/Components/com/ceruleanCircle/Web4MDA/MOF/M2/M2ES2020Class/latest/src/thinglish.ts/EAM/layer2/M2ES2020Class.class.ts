@@ -20,6 +20,8 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   private catalog: M1Catalog | undefined = undefined;
   private referenceEnds: Map<string, Record<string, string>> | undefined = undefined;
   private referenceHeirs: Set<string> | undefined = undefined;
+  private partEnds: Map<string, Record<string, string>> | undefined = undefined;
+  private partHeirs: Set<string> | undefined = undefined;
   constructor() {
     super();
   }
@@ -57,6 +59,8 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     this.catalog = catalog;
     this.referenceEnds = undefined;
     this.referenceHeirs = undefined;
+    this.partEnds = undefined;
+    this.partHeirs = undefined;
     return this;
   }
 
@@ -251,13 +255,34 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.referenceHeirs.has(name);
   }
 
+  protected partsLines(c: ClassModel): string[] {
+    const parts = Object.entries(this.partsOf(c.name));
+    if (parts.length === 0) return [];
+    const record = parts.map(([end, part]) => `${end}: '${part}'`).join(', ');
+    return ['', `  static ${this.inheritsParts(c.name) ? this.overrideKeyword(c) : ''}get partEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];
+  }
+
+  protected partsReturnType(): string {
+    return '';
+  }
+
+  private partsOf(name: string): Record<string, string> {
+    if (this.partEnds === undefined) this.partEnds = this.catalog === undefined ? new Map() : this.catalog.partEnds();
+    return this.partEnds.get(name) ?? {};
+  }
+
+  private inheritsParts(name: string): boolean {
+    if (this.partHeirs === undefined) this.partHeirs = this.catalog === undefined ? new Set() : this.catalog.partHeirs();
+    return this.partHeirs.has(name);
+  }
+
   protected attributeLine(a: AttributeModel): string {
     return `  ${new M2ES2020Attribute().init(a).toSource()}`;
   }
 
   protected constructorLines(c: ClassModel): string[] {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];
+    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];
   }
 
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {

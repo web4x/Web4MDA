@@ -279,6 +279,38 @@
         "isOverride": false,
         "isStatic": false,
         "isReadonly": false
+      },
+      {
+        "uuid": "e1cf0239-2876-4af3-8ef1-3437ba38cd2a",
+        "references": [],
+        "name": "partEnds",
+        "displayName": "part Ends",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "type": "Map<string, Record<string, string>> | undefined",
+        "visibility": "private",
+        "initializer": "undefined",
+        "fallbacks": [],
+        "isOverride": false,
+        "isStatic": false,
+        "isReadonly": false
+      },
+      {
+        "uuid": "4c62f436-b17e-4c8e-bf89-80375bd12f24",
+        "references": [],
+        "name": "partHeirs",
+        "displayName": "part Heirs",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "type": "Set<string> | undefined",
+        "visibility": "private",
+        "initializer": "undefined",
+        "fallbacks": [],
+        "isOverride": false,
+        "isStatic": false,
+        "isReadonly": false
       }
     ],
     "methods": [
@@ -444,6 +476,8 @@
           "this.catalog = catalog;",
           "this.referenceEnds = undefined;",
           "this.referenceHeirs = undefined;",
+          "this.partEnds = undefined;",
+          "this.partHeirs = undefined;",
           "return this;"
         ],
         "visibility": "public",
@@ -1578,6 +1612,137 @@
         "typeParameters": []
       },
       {
+        "uuid": "12e18dff-bcb0-4388-b60f-25b93a7f3531",
+        "references": [],
+        "name": "partsLines",
+        "displayName": "parts Lines",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "604ebab3-e19c-4d61-b1ee-5d7b85275680",
+            "references": [],
+            "name": "c",
+            "displayName": "c",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "ClassModel",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "string[]",
+        "body": [
+          "const parts = Object.entries(this.partsOf(c.name));",
+          "if (parts.length === 0) return [];",
+          "const record = parts.map(([end, part]) => `${end}: '${part}'`).join(', ');",
+          "return ['', `  static ${this.inheritsParts(c.name) ? this.overrideKeyword(c) : ''}get partEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];"
+        ],
+        "visibility": "protected",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "f90343eb-f856-4b36-b94f-859afaaa3818",
+        "references": [],
+        "name": "partsReturnType",
+        "displayName": "parts Return Type",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [],
+        "returnType": "string",
+        "body": [
+          "return '';"
+        ],
+        "visibility": "protected",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "3f34cf59-e40b-45be-96f9-4c1c41ff282a",
+        "references": [],
+        "name": "partsOf",
+        "displayName": "parts Of",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "6fa27129-878d-44f4-87d0-f177582be475",
+            "references": [],
+            "name": "name",
+            "displayName": "name",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "Record<string, string>",
+        "body": [
+          "if (this.partEnds === undefined) this.partEnds = this.catalog === undefined ? new Map() : this.catalog.partEnds();",
+          "return this.partEnds.get(name) ?? {};"
+        ],
+        "visibility": "private",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
+        "uuid": "91300afb-7620-481a-bc03-8c7280d76a5c",
+        "references": [],
+        "name": "inheritsParts",
+        "displayName": "inherits Parts",
+        "icon": "symbol-misc",
+        "badge": "M1",
+        "description": "a Web4MDA unit",
+        "parameters": [
+          {
+            "uuid": "79f40073-d147-401b-8ee4-23109f536c66",
+            "references": [],
+            "name": "name",
+            "displayName": "name",
+            "icon": "symbol-misc",
+            "badge": "M1",
+            "description": "a Web4MDA unit",
+            "type": "string",
+            "defaultValue": "",
+            "isOptional": false,
+            "isRest": false
+          }
+        ],
+        "returnType": "boolean",
+        "body": [
+          "if (this.partHeirs === undefined) this.partHeirs = this.catalog === undefined ? new Set() : this.catalog.partHeirs();",
+          "return this.partHeirs.has(name);"
+        ],
+        "visibility": "private",
+        "isStatic": false,
+        "isOverride": false,
+        "isAbstract": false,
+        "isAsync": false,
+        "isGetter": false,
+        "typeParameters": []
+      },
+      {
         "uuid": "8b68c6f3-d001-4970-85cb-787edbf6b4e6",
         "references": [],
         "name": "attributeLine",
@@ -1638,7 +1803,7 @@
         "returnType": "string[]",
         "body": [
           "const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];",
-          "return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c)];"
+          "return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];"
         ],
         "visibility": "protected",
         "isStatic": false,
