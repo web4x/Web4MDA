@@ -927,7 +927,34 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     parts(): string[] {
       return [...this.units].filter(([, s]) => s.ownerIor !== '').map(([u]) => u);
     }
+    /** (c) every part IOR an owner LISTS with no stored unit behind it — named `<Owner>.<member>` (a dropped put). */
+    dangling(): string[] {
+      const out: string[] = [];
+      for (const [unit, stored] of this.units) {
+        for (const [member, value] of Object.entries(stored.model)) {
+          if (!Array.isArray(value)) continue;
+          for (const v of value) if (typeof v === 'string' && v.startsWith('ior:instance:') && !this.units.has(v.split('/').pop() ?? '')) out.push(`${String(stored.model.name) || unit}.${member}`);
+        }
+      }
+      return out;
+    }
   }
+
+  /** The DISTINCT part units the catalog itself holds — walked from its OWN instances along each class's derived partEnds. */
+  const catalogParts = (catalog: M1Catalog): Set<string> => {
+    const found = new Set<string>();
+    const pending: object[] = [...catalog.classes()];
+    for (let unit = pending.pop(); unit !== undefined; unit = pending.pop()) {
+      for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {
+        const members: unknown = Reflect.get(unit, end);
+        if (Array.isArray(members)) for (const part of members) if (!found.has(part.uuid)) {
+          found.add(part.uuid);
+          pending.push(part);
+        }
+      }
+    }
+    return found;
+  };
 
   const graph = (): UnitGraph => new UnitGraph().init(live().bytes());
 
@@ -941,6 +968,31 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const g = graph();
     expect(g.parts().length).toBeGreaterThan(1000);
     expect(g.wrongOwners()).toEqual([]);
+  });
+
+  it('S3.3 COUNT == classes + DISTINCT parts (derived from the catalog\'s own instances), and NO owner lists a part without a stored unit', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const g = graph();
+    const parts = catalogParts(catalog);
+    expect(parts.size, 'non-vacuous').toBeGreaterThan(1000);
+    expect(g.units.size, `Index = ${catalog.classes().length} classes + ${parts.size} parts`).toBe(catalog.classes().length + parts.size);
+    expect(g.parts().sort()).toEqual([...parts].sort());
+    expect(g.dangling()).toEqual([]);
+  });
+
+  it('S3.3 seed DROP ONE PART PUT -> RED by Owner.member (and the derived count no longer holds)', async () => {
+    await M1Catalog.load();
+    const texts = live().bytes();
+    const g = new UnitGraph().init(texts);
+    const [part] = g.parts();
+    const stored = g.units.get(part ?? '');
+    const owner = g.units.get(stored?.ownerIor.split('/').pop() ?? '');
+    const member = Object.entries(owner?.model ?? {}).find(([, v]) => Array.isArray(v) && v.includes(stored?.ior))?.[0] ?? '';
+    const dropped = new Map([...texts].filter(([f]) => !f.endsWith(`/${part}.scenario.json`))); // the seed: one part never put
+    expect(dropped.size).toBe(texts.size - 1);
+    expect(new UnitGraph().init(dropped).dangling(), 'RED by Owner.member').toEqual([`${String(owner?.model.name)}.${member}`]);
+    expect(new UnitGraph().init(dropped).units.size).not.toBe(new M1Catalog().init().classes().length + catalogParts(new M1Catalog().init()).size);
   });
 
   it('S3.2 seeds -> RED BY NAME (text edits of real Index files, no reproduce): a part EMBEDDED by value; a part naming a WRONG owner; a part naming ITSELF', () => {
