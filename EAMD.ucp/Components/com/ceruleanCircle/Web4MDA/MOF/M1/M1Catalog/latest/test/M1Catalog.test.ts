@@ -537,6 +537,35 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   }
 
   const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
+  const GET_CPU_BUDGET = 5; // 1.5 x max of 2.93 / 3.07 / 3.04 CPU-s (OwnCpu, @798a5ad0 incl. S3.3, box load 8-10) = 4.6, rounded up
+  const STORE_CPU_BUDGET = 2; // 1.5 x max of 1.12 / 1.08 / 1.16 CPU-s (same) = 1.74, rounded up. The 2nd store() is I/O-BOUND (wall ~3.6s vs 1.1 CPU-s): this catches a COMPUTE slowdown, not pure I/O growth (more files) — disclosed
+
+  /**
+   * STORE SPEED GUARD (flake fix 2026-10-10, oopPO priority 1; the in-process twin of Pipeline.test's CHAIN SPEED GUARD):
+   * the CPU seconds THIS process burns over a measured span — `process.cpuUsage()` is process-wide, so libuv's fs thread
+   * pool is included. Cross-session load inflated these two arms' WALL time >= 3x (2.7s alone → timed out at 8.5s at
+   * S3.3 9f3d427e); CPU is load-robust, so the wall budgets can be generous flake protection while a SLOWER store/get is
+   * caught HERE, by name. Each budget = 1.5 x the max of 3 measurements by this instrument (see each arm), rounded up.
+   */
+  class OwnCpu {
+    private budget = 0;
+    private label = '';
+    private start = 0;
+    constructor() {}
+    init(label: string, budget: number): this {
+      this.label = label;
+      this.budget = budget;
+      const u = process.cpuUsage();
+      this.start = (u.user + u.system) / 1e6;
+      return this;
+    }
+    /** The violations of the span measured since init — empty is green; a named sentence otherwise. */
+    verdict(): string[] {
+      const u = process.cpuUsage();
+      const cpu = (u.user + u.system) / 1e6 - this.start;
+      return cpu <= this.budget ? [] : [`${this.label} SPEED: burned ${cpu.toFixed(2)} CPU-s > budget ${this.budget} CPU-s — it got SLOWER (profile it; never just raise this budget)`];
+    }
+  }
 
   it('count == catalog: the committed Index holds exactly one OWNER scenario per catalogued class — none missing, none extra (derived; S3: parts are their own units, ownerIor set)', async () => {
     await M1Catalog.load();
@@ -549,13 +578,15 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('every get(uuid) answers the TYPED ClassModel of exactly that class — same uuid, name and JSON as the catalog', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
+    const speed = new OwnCpu().init('STORE get(uuid) over every class', GET_CPU_BUDGET);
     for (const c of catalog.classes()) {
       const stored = await catalog.storedClass(c.uuid);
       expect(stored, c.name).toBeInstanceOf(ClassModel);
       expect([stored.uuid, stored.name], c.name).toEqual([c.uuid, c.name]);
       expect(JSON.stringify(stored), c.name).toBe(JSON.stringify(c));
     }
-  });
+    expect(speed.verdict()).toEqual([]);
+  }, 25000); // WALL re-derived 2026-10-10 @798a5ad0 (incl. S3.3): 2.54/2.70/2.80s alone, 2.81s in a full suite; it TIMED OUT at 8.5s under cross-session load (>=3x) → 2.5 x 8.5s, rounded up to 5s. Speed: the CPU guard above
 
   it('a 2nd store() is IDEMPOTENT: 0 new files, 0 changed bytes (put addresses by the stable uuid)', async () => {
     await M1Catalog.load();
@@ -565,10 +596,17 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const before = scratch().bytes();
     expect(scratch().classUuids().length).toBe(new M1Catalog().init().classes().length); // S3: owner files == classes; the parts are written too and must be idempotent below
     expect(before.size).toBeGreaterThan(scratch().classUuids().length);
+    const speed = new OwnCpu().init('STORE 2nd store() of the whole catalog', STORE_CPU_BUDGET);
     await new M1Catalog().init().store(home);
+    expect(speed.verdict()).toEqual([]);
     const after = scratch().bytes();
     expect([...after.keys()].filter((f) => !before.has(f)), 'new files').toEqual([]);
     expect([...after].filter(([f, b]) => before.get(f) !== b).map(([f]) => f), 'changed bytes').toEqual([]);
+  }, 25000); // WALL re-derived 2026-10-10 @798a5ad0 (incl. S3.3): 3.52/3.61/3.65s alone, 4.10s in a full suite; it TIMED OUT at 8.5s under cross-session load (>=3x) → 2.5 x 8.5s, rounded up to 5s. Speed: the CPU guard above
+
+  it('the STORE SPEED GUARD is FAILABLE (seed by injection): a span over its budget is NAMED', () => {
+    expect(new OwnCpu().init('STORE seed', -1).verdict()).toEqual([expect.stringContaining('STORE seed SPEED: burned')]);
+    expect(new OwnCpu().init('STORE seed', 1e6).verdict()).toEqual([]);
   });
 
   it('seed DROP ONE PUT -> RED by unit: a store missing one class names exactly that class', async () => {
