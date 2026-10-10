@@ -112,6 +112,29 @@ class Reproduced {
   }
 }
 
+/**
+ * S3 slice 0b re-fix (oopTester F3 at 973529a5: the partition asserts were complementary filters of ONE list — true for
+ * every input). Which part-end models each AC5 arm's loop ACTUALLY asserted, recorded INSIDE the loops: a name an arm
+ * skips (a `continue`, a narrowed loop) is missing from its record, so COMPLETE and DISJOINT are measured on what ran.
+ */
+class ArmCoverage {
+  b: string[] = [];
+  d: string[] = [];
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /** Part-end models NO arm asserted — named. */
+  uncovered(parts: string[]): string[] {
+    const covered = new Set([...this.b, ...this.d]);
+    return parts.filter((name) => !covered.has(name));
+  }
+  /** Part-end models BOTH arms asserted — named. */
+  doubled(parts: string[]): string[] {
+    return parts.filter((name) => this.b.includes(name) && this.d.includes(name));
+  }
+}
+
 describe('M3Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {
     expect(new RadicalOopGate().init().check(M3Class)).toEqual([]);
@@ -281,6 +304,7 @@ describe('M3Class', () => {
     // (b) every model the catalog resolves: reproduced, and both injected seeds go RED (derived, never a hand list).
     const resolved = [...catalog.referenceEnds().keys()];
     for (const n of ['LinkModel', 'TaggedProfileModel', 'IorModel']) expect(resolved, `resolved models must include ${n}`).toContain(n);
+    const arms = new ArmCoverage().init();
     for (const name of resolved) {
       const src = readFileSync(new Source().init().of(name), 'utf8');
       const rendered = new Reproduced().init(resolving.create(catalog.classNamed(name)).toSource()).toString();
@@ -292,6 +316,7 @@ describe('M3Class', () => {
       const getterGone = src.replace(/\n  static (?:override )?get referenceEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/, '\n'); // SEED 2: the getter silently omitted
       expect(getterGone, `${name}: seed 2 applied`).not.toBe(src);
       expect(rendered, `${name}: removed getter -> RED`).not.toBe(new Reproduced().init(getterGone).toString());
+      arms.b.push(name); // recorded AFTER its asserts: arm (b) asserted this model
     }
     // (c) S2: every model with derived PART ends — the resolving render carries `partEnds`, reproduces its src, and an
     // omitted getter goes RED (derived from M1Catalog.partEnds, never a hand list).
@@ -309,20 +334,47 @@ describe('M3Class', () => {
     // the resolving render MINUS its partEnds getter equals the BARE render (blank lines normalised) — resolving adds the
     // getter and NOTHING else. Models that also carry reference ends are refused bare (I6.5b) and are covered by (b).
     const getter = /\n  static (?:override )?get partEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/;
-    // S3 slice 0b (oopTester): ONE predicate — (d) admits EXACTLY the complement of (b)'s set within the part-end models,
-    // so no model can fall in neither arm. Gate: (b)∩parts ∪ (d) == every part-end model, and the two are disjoint.
+    // S3 slice 0b (oopTester): ONE predicate — (d) admits EXACTLY the complement of (b)'s set within the part-end models.
+    // COMPLETE/DISJOINT are measured on what each loop ACTUALLY asserted (ArmCoverage, F3) — never on the filters themselves.
     const bSet = new Set(resolved);
     const partsOnly = [...parts.keys()].filter((name) => !bSet.has(name));
-    const partsInB = [...parts.keys()].filter((name) => bSet.has(name));
-    expect([...partsInB, ...partsOnly].sort(), 'partition COMPLETE: every part-end model is covered by (b) or (d)').toEqual([...parts.keys()].sort());
-    expect(partsInB.filter((name) => partsOnly.includes(name)), 'partition DISJOINT').toEqual([]);
     expect(partsOnly.length, 'non-vacuous: models with part ends and no reference ends exist').toBeGreaterThan(0);
     for (const name of partsOnly) {
       const full = resolving.create(catalog.classNamed(name)).toSource();
       const minus = full.replace(getter, '\n');
       expect(minus, `${name}: the getter is present to remove`).not.toBe(full);
       expect(new Reproduced().init(minus).toString(), `${name}: resolving − partEnds == bare`).toBe(new Reproduced().init(bare.create(catalog.classNamed(name)).toSource()).toString());
+      arms.d.push(name); // recorded AFTER its asserts: arm (d) asserted this model
     }
+    expect(arms.uncovered([...parts.keys()]), 'partition COMPLETE: every part-end model was ASSERTED by arm (b) or (d)').toEqual([]);
+    expect(arms.doubled([...parts.keys()]), 'partition DISJOINT: no part-end model asserted by both arms').toEqual([]);
+  });
+
+  it('S3 slice 0b re-fix (oopTester F3) is failable: a `continue` seeded into EITHER arm loop leaves that model unasserted -> RED BY NAME; a model run by both arms -> RED BY NAME', () => {
+    const catalog = new M1Catalog().init();
+    const parts = [...catalog.partEnds().keys()];
+    const bSet = new Set(catalog.referenceEnds().keys());
+    const moved = parts[0] ?? '';
+    expect(moved, 'non-vacuous: part-end models exist').not.toBe('');
+    // the arms as the real test runs them: (b) over its predicate set, (d) over the part-end complement — seeds by name
+    const run = (inB: Set<string>, skip: string, both: string): ArmCoverage => {
+      const arms = new ArmCoverage().init();
+      for (const name of inB) {
+        if (name === skip) continue; // the seed in arm (b)
+        arms.b.push(name);
+      }
+      for (const name of [...parts.filter((n) => !inB.has(n)), both].filter((n) => n !== '')) {
+        if (name === skip) continue; // the seed in arm (d)
+        arms.d.push(name);
+      }
+      return arms;
+    };
+    const withMoved = new Set([...bSet, moved]); // a part-end model ALSO holding reference ends — today none does, so arm (b) is seeded this way
+    expect(run(bSet, '', '').uncovered(parts), 'GREEN shape today').toEqual([]);
+    expect(run(withMoved, '', '').uncovered(parts), 'GREEN shape with a part-end model in (b)').toEqual([]);
+    expect(run(bSet, moved, '').uncovered(parts), `continue in arm (d) on ${moved} -> RED by name`).toEqual([moved]);
+    expect(run(withMoved, moved, '').uncovered(parts), `continue in arm (b) on ${moved} -> RED by name`).toEqual([moved]);
+    expect(run(withMoved, '', moved).doubled(parts), 'a model asserted by both arms -> RED by name').toEqual([moved]);
   });
 
   it('I6.5b BARE RENDER REFUSES LOUDLY (oopTester I6): every concrete class WITH reference ends, rendered WITHOUT the catalog, throws BY NAME (class + every end) — refused, never silently omitted; failable by INJECTION into a model copy', () => {
