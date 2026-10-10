@@ -1,0 +1,32 @@
+# F-C + F-D closure gate — Web4MDA 8c4838d2 (oopTester@WODA.prod, 2026-10-10)
+
+The fix for my S4a findings: **F-C** (no guard compared a type/ link's `<name>` with its target's `model.name`) and **F-D** (the bijection was reported by COUNT before it named the offender). 8c4838d2 adds `types.misnamed()` and `types.multiLinked()` to the R7b + S4 (a) link test and orders them before the counts, plus its own in-test seeds. This gate confirms closure with MY S4a seeds on a REAL committed store, not the commit's own seeds, and probes the sanitizer so `misnamed()` is neither fooled nor over-eager.
+
+**Result: CHECKED 9 / SKIPPED 0 / TOTAL 9 — 8 GREEN + 1 FINDING.** F-C is closed: a consistent rename and every raw / dot-prefixed name is NAMED by `misnamed()`; a name the product itself sanitizes is NOT flagged. F-D is closed for duplicate links: a correctly named second link is NAMED by `multiLinked()` before any count. **F-D' (new, narrow):** in the same link test a non-vacuity COUNT (line 734) still runs before the named checks, so a store whose parts are unlinked REDs there by count; the unlinked files are named only by two other tests.
+
+## Method
+The gitignored scratch clone `seediso` pinned to 8c4838d2, product entry `node scripts/bootstrap.mjs test M1Catalog.test.ts ScenarioUnit.test.ts UnitReferencesInc2.test.ts` — the S4a seed scope, fixed before any result (87 tests). Seeds act on the real committed `EAMD.ucp/Scenario/type` tree and its Index records (physical link edits, re-pointed records), or on the REAL generator source (NOPARTLINK: `.test.ts` and `*Definition.ts` excluded). NAME-product seeds take the new link path from the PRODUCT (`ScenarioUnit.from(...).typePath`), never a hand-written sanitizer; a mode would be an instrument CONFOUND if that call failed (it did not). Each mode run ALONE; the clone is reset (`checkout -f`, `reset --hard`, `clean`) before every mode and after the last, verified clean. Script and logs: `oopTester-fcd/s38.sh`, `oopTester-fcd/s38-<MODE>.log` in the gate scratch.
+
+Collateral (expected, not findings): renaming the part `030a7fda…` (the `alphabet` attribute of `PlantUmlServer`) REDs "every get(uuid) answers the TYPED ClassModel … same JSON" for `PlantUmlServer` (store vs derivation) — which also proves each NAME seed really changed the store. NOPARTLINK edits the generator, so it also REDs "the TypeScript rendering is the components' own src" and a `UnitReferencesInc2` source walk.
+
+## Results
+| # | check | measured | verdict |
+|---|---|---|---|
+| 1 | **BASE** — unseeded | **87 / 87** | GREEN |
+| 2 | **PHYSNAMEC** — the part's link `alphabet.<uuid>` renamed `Renamed.<uuid>` AND its Index record updated, COMMITTED (a consistent lie: the bijection holds) | R7b + S4 (a) REDs FIRST at line 740 by name: **`F-C: a link whose <name> is not its target model.name`** listing **`…/AttributeModel/latest/Renamed.030a7fda-….scenario.json`**; 86 / 87 | GREEN (F-C closed — at S4a only the UcpComponentMove round trip caught this) |
+| 3 | **DUPLINK** — a 2nd link `Dup.<uuid>` to the same target (uncommitted, as at S4a) | REDs at line 740 by name, before any count: `F-C` listing **`…/latest/Dup.030a7fda-….scenario.json`**. Named by `misnamed()` (F-C), not `multiLinked()` — "Dup" is not the model.name, so F-C fires first | GREEN (named before count; does not by itself prove F-D — see 4) |
+| 4 | **DUPSAME** — a CORRECTLY named 2nd link `alphabet.<uuid>` in a sibling type folder `Web4MDA/DupType/latest` → same target (`misnamed()` must stay `[]`) | line 740 passes; REDs at line 741 by name, before any count: **`F-D: a target reached by more than one link`** listing BOTH **`…/AttributeModel/latest/alphabet.030a7fda-….scenario.json`** and **`…/DupType/latest/alphabet.030a7fda-….scenario.json`**; 86 / 87 | GREEN (F-D closed; `multiLinked()` proven failable) |
+| 5 | **NOPARTLINK** — the real generator links OWNERS only (`if (!ownerIor)` around the link, records without links; 6 copies each), `type/` wiped, regenerated (3518 scenario files changed), COMMITTED | R7b + S4 (a) REDs FIRST at **line 734 by COUNT**: **`non-vacuous: the parts are linked too: expected 106 to be greater than 106`** — before the named checks at 740–742. The 1759 unlinked files ARE named, but only by other tests: S4 (a) seeds (line 789 `GREEN before the seeds: expected [ [ …(1759) ], [] ]`) and F-C + F-D seeds (line 821). Other count-first REDs: line 761 (`106 to be 1865`), F1 MECHANISM 969, O3 PRUNE 1226 | **FINDING F-D'** |
+| 6 | **SANITIZE** — model.name `'Has Space/Slash'`, link named by the PRODUCT → `Has_Space_Slash.<uuid>`, COMMITTED | R7b + S4 (a) PASSES: `misnamed()` = `[]` (not fooled by the product's own sanitization); only the collateral get(uuid) RED | GREEN |
+| 7 | **SANITIZERAW** — same name, RAW unsanitized link `Has Space/Slash.<uuid>`, COMMITTED | REDs at 740 by name: `F-C` listing **`…/AttributeModel/latest/Has Space/Slash.030a7fda-….scenario.json`** | GREEN |
+| 8 | **EMPTYNAME** — model.name `''`, link named by the PRODUCT → `<uuid>.scenario.json` (uuid alone), COMMITTED | R7b + S4 (a) PASSES: `misnamed()` = `[]`; only the collateral get(uuid) RED | GREEN |
+| 9 | **EMPTYBAD** — model.name `''`, dot-prefixed link `.<uuid>.scenario.json`, COMMITTED | REDs at 740 by name: `F-C` listing **`…/AttributeModel/latest/.030a7fda-….scenario.json`** | GREEN |
+
+## Observations
+- **F-D' — one count still precedes the named checks in the link test.** Line 734 (`non-vacuous: the parts are linked too`) is a count and sits above line 735's own comment "every NAMED check runs BEFORE any count". On an owners-only store the link test's first report is `106 to be greater than 106`, unnamed. Fix: move the non-vacuity assert after `misnamed()` / `multiLinked()` / `unlinkedFiles()` (or name what it measures).
+- **Carried to the F-E gate (1c07c7f6):** under NOPARTLINK the count-first REDs at lines 761, 969 (F1 MECHANISM) and 1226 (O3 PRUNE) are the "name before count" pattern 1c07c7f6 claims to sweep; they are re-checked there.
+- **Seed design note:** a duplicate link with a wrong name (DUPLINK) can only ever be caught by `misnamed()`, which runs first; `multiLinked()` needs a correctly named duplicate in another folder (DUPSAME). Both are now in the gate script.
+- **Not exercised:** F-A (derived walls for store-walking arms) — no whole-suite or slowdown run in this scope.
+
+## Not run
+Nothing on the ranked list.
