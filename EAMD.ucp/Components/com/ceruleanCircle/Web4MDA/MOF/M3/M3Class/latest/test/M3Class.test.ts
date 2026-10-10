@@ -309,7 +309,13 @@ describe('M3Class', () => {
     // the resolving render MINUS its partEnds getter equals the BARE render (blank lines normalised) — resolving adds the
     // getter and NOTHING else. Models that also carry reference ends are refused bare (I6.5b) and are covered by (b).
     const getter = /\n  static (?:override )?get partEnds\(\)[^\n]*\{\n[^\n]*\n  \}\n/;
-    const partsOnly = [...parts.keys()].filter((name) => !hasContains(name));
+    // S3 slice 0b (oopTester): ONE predicate — (d) admits EXACTLY the complement of (b)'s set within the part-end models,
+    // so no model can fall in neither arm. Gate: (b)∩parts ∪ (d) == every part-end model, and the two are disjoint.
+    const bSet = new Set(resolved);
+    const partsOnly = [...parts.keys()].filter((name) => !bSet.has(name));
+    const partsInB = [...parts.keys()].filter((name) => bSet.has(name));
+    expect([...partsInB, ...partsOnly].sort(), 'partition COMPLETE: every part-end model is covered by (b) or (d)').toEqual([...parts.keys()].sort());
+    expect(partsInB.filter((name) => partsOnly.includes(name)), 'partition DISJOINT').toEqual([]);
     expect(partsOnly.length, 'non-vacuous: models with part ends and no reference ends exist').toBeGreaterThan(0);
     for (const name of partsOnly) {
       const full = resolving.create(catalog.classNamed(name)).toSource();
