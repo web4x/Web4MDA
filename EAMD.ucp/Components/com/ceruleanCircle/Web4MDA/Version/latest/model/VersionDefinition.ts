@@ -79,13 +79,13 @@ export class VersionDefinition {
           name: 'start',
           parameters: [
             new ParameterModel().init({
-              uuid: 'ca5f0b97-5d0e-47a2-a0aa-261f5983b98b',
+              uuid: 'f5313deb-f442-47cb-a475-69740bcb71cb',
               name: 'argv',
               type: 'readonly string[]',
               defaultValue: 'globalThis.process?.argv ?? []',
             }),
             new ParameterModel().init({
-              uuid: 'e0287d2f-72cd-4d88-b7d5-81a25ef122cd',
+              uuid: 'c365a04c-bf75-4c15-967a-8548430e7c53',
               name: 'entry',
               type: 'string',
               defaultValue: 'import.meta.url',

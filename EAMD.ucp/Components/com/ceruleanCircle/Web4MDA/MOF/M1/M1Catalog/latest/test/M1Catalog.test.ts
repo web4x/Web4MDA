@@ -654,6 +654,68 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(new TypeAudit().init(home).unlinked(catalog)).toEqual([victim.name]);
   });
 
+  /**
+   * S1 (plan 2026-10-10 sub-scenarios by IOR): every UNIT of the catalog tree — each class and EVERY nested part that
+   * carries a uuid (imports, attributes, methods, parameters, relationships, type aliases …) — walked from the classes'
+   * JSON, so the set is DERIVED, never a list of part kinds. Each unit is named by its owner path.
+   */
+  class UnitUuids {
+    constructor() {}
+    init(): this {
+      return this;
+    }
+    of(trees: unknown[]): Array<{ uuid: string; owner: string }> {
+      const out: Array<{ uuid: string; owner: string }> = [];
+      for (const t of trees) this.walk(t, '', out);
+      return out;
+    }
+    /** `<uuid>: <owner> + <owner> …` for every uuid held by more than one unit. */
+    duplicates(units: Array<{ uuid: string; owner: string }>): string[] {
+      const by = new Map<string, string[]>();
+      for (const u of units) by.set(u.uuid, [...(by.get(u.uuid) ?? []), u.owner]);
+      return [...by].filter(([, owners]) => owners.length > 1).map(([uuid, owners]) => `${uuid}: ${owners.join(' + ')}`);
+    }
+    private walk(node: unknown, path: string, out: Array<{ uuid: string; owner: string }>): void {
+      if (Array.isArray(node)) {
+        node.forEach((n) => this.walk(n, path, out));
+        return;
+      }
+      if (node === null || typeof node !== 'object') return;
+      const record = node as Record<string, unknown>;
+      const name = typeof record['name'] === 'string' ? record['name'] : '';
+      const here = path === '' ? name : `${path}/${name}`;
+      if (typeof record['uuid'] === 'string' && record['uuid'] !== '') out.push({ uuid: record['uuid'], owner: here });
+      for (const [key, value] of Object.entries(record)) if (value !== null && typeof value === 'object') this.walk(value, `${here}.${key}`, out);
+    }
+  }
+
+  const catalogTrees = (): Array<Record<string, unknown>> => JSON.parse(JSON.stringify(new M1Catalog().init().classes())) as Array<Record<string, unknown>>;
+
+  it('S1 — every UNIT uuid in the catalog tree is DISTINCT: each class and every nested part, walked from the JSON (derived)', () => {
+    const classes = new M1Catalog().init().classes().length;
+    const units = new UnitUuids().init().of(catalogTrees());
+    expect(units.length, 'the parts are IN the walk, not only the classes').toBeGreaterThan(classes * 5);
+    expect(new UnitUuids().init().duplicates(units)).toEqual([]);
+  });
+
+  it('S1 seed — ONE part uuid duplicated into another class -> RED naming BOTH owners', () => {
+    const trees = catalogTrees();
+    const parts = new UnitUuids().init().of(trees).filter((u) => u.owner.includes('.parameters/'));
+    const first = parts[0];
+    const other = parts.find((u) => first !== undefined && u.owner.split('.')[0] !== first.owner.split('.')[0]);
+    if (first === undefined || other === undefined) throw new Error('fixture: two classes with parameters');
+    const seed = (node: unknown): void => {
+      if (Array.isArray(node)) node.forEach(seed);
+      else if (node !== null && typeof node === 'object') {
+        const r = node as Record<string, unknown>;
+        if (r['uuid'] === other.uuid) r['uuid'] = first.uuid; // the seed: the copy-paste that S1 removed
+        Object.values(r).forEach(seed);
+      }
+    };
+    seed(trees);
+    expect(new UnitUuids().init().duplicates(new UnitUuids().init().of(trees))).toEqual([`${first.uuid}: ${first.owner} + ${other.owner}`]);
+  });
+
   it('F1 MECHANISM — a FRESH store written through the REAL put path (store -> ScenarioIndex.put -> NodeJSFile.link) yields ONLY RELATIVE type/ links, one per class, all resolving', async () => {
     await M1Catalog.load();
     const classes = new M1Catalog().init().classes().length;
