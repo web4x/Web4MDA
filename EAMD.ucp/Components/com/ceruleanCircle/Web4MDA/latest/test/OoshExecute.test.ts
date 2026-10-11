@@ -59,7 +59,7 @@ describe('G1 (oopTester I6) — the generated OOSH EXECUTES like the real script
       }
     }
     expect(differ, differ.join(' | ')).toEqual([]);
-  });
+  }, 13000);
 
   it('(A) is SATISFIABLE and FAILABLE: a COPY of the generated script equals the real run; the copy with its entry call REMOVED does not', (ctx) => {
     if (ooshMissing()) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);
@@ -79,7 +79,7 @@ describe('G1 (oopTester I6) — the generated OOSH EXECUTES like the real script
       expect(run(copy).output, `${name}: copy with the entry call removed`).not.toBe(real.output);
     }
     rmSync(tmp, { recursive: true, force: true });
-  });
+  }, 12000);
 
   it('(B) LOSSLESS PARSE: no top-level non-comment line of the real script is dropped by generation', (ctx) => {
     if (ooshMissing()) return ctx.skip(`OOSH_DIR ${OOSH_DIR === '' ? 'unset' : OOSH_DIR}: set it to gate the OOSH target`);

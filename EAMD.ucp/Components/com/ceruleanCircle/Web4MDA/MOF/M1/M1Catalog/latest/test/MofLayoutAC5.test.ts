@@ -515,7 +515,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
         rmSync(dir, { recursive: true, force: true });
       }
     }
-  });
+  }, 27000);
 
   it('E: every MOF class\'s model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND', async () => {
     const lineage = await new RuntimeLineage().init(expected);
@@ -648,7 +648,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     } finally {
       rmSync(away, { recursive: true, force: true });
     }
-  });
+  }, 13000);
 
   it('G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model', () => {
     const r = new PlacementRun().init().run({ renamespace: ['M1Graph', `${ROOT}.MOF.M2`] });

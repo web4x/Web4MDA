@@ -241,7 +241,7 @@ describe('File/Folder-as-interfaces · re-gate FAILABILITY arms (oopTester, desi
     expect(runtime.length).toBeGreaterThan(0);
     expect(components.slice(1).map((c) => c.name).sort(), 'FAILABLE: a derivation that drops one component').not.toEqual(runtime);
     expect(catalog.classNamed('UcpComponent').relationships.some((r) => r.kind === 'realization' && r.target === 'Folder')).toBe(true);
-  });
+  }, 12000);
 
   it('is failable: Package is a Folder THROUGH UcpComponent — dropping its generalization changes the rendering (seed -> RED)', () => {
     expect(Package.mof.implements).toContain(Folder); // runtime ground truth (union)

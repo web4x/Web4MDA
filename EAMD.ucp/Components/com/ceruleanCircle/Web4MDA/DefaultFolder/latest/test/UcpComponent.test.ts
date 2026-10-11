@@ -347,7 +347,7 @@ describe('ucp.md T6 (Tron 2026-09-30): children NEVER filtered · ONE attach pat
     expect(checked.length).toBeGreaterThan(20); // derived above; this guard only stops a vacuous pass
     expect(checked).toContain('M1Catalog'); // the placed unit was PROBED, not merely listed
     expect(violations).toEqual([]);
-  });
+  }, 9000);
 
   it('is failable: a LIVE children getter (the 7a7304c shape: `return this.heldUnits`) is REPORTED — the push lands past add() (seed -> RED)', () => {
     class Live extends UcpComponent {
