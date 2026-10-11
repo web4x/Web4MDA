@@ -1,7 +1,5 @@
 # Plan — Sub-scenarios by IOR: every contained part is its own ScenarioUnit (Web4MDA, 2026-10-10)
 
-> **⏸ PAUSED before S4b (2026-10-11)** by the approved plan [2026-10-11 namespace root + component-typed IORs](2026-10-11-namespace-root-and-component-typed-iors.md): S4b's carrier and all of S4c rest on the package-relative namespace that plan reverses. S4b resumes after its P5 re-ruling; S4c is dropped there.
->
 > **Status: CURRENT — ✅ APPROVED by Tron in plan mode 2026-10-10** (committed at approval, identical to the plan-mode file). Execution: S0 (oopPO, specs) → S1–S4 (oopExpert) → S5 (oopTester) → Tron rules DONE.
 
 ## Context
