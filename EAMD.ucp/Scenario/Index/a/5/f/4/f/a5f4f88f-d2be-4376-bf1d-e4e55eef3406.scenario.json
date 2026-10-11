@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/NodeJSFolder.a5f4f88f-d2be-4376-bf1d-e4e55eef3406.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/NodeJSFolder.a5f4f88f-d2be-4376-bf1d-e4e55eef3406.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/ImportModel/NodeJSFolder.scenario.json"
     ],
     "copies": []
   },

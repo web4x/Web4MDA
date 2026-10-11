@@ -15,7 +15,8 @@
     "redefines": "",
     "initializer": "",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/extends_M2TypescriptClass.6b7aaa81-381c-4936-88d1-4f8ec0ab1e1d.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/extends_M2TypescriptClass.6b7aaa81-381c-4936-88d1-4f8ec0ab1e1d.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishTypescriptClass/latest/model/scenarios/M2ThinglishTypescriptClass/RelationshipModel/extends_M2TypescriptClass.scenario.json"
     ],
     "copies": []
   },

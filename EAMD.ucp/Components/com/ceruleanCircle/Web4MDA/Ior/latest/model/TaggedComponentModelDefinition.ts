@@ -18,6 +18,7 @@ export class TaggedComponentModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior',
       imports: [
         new ImportModel().init({
           uuid: '03181c7d-cf7d-4f11-a4f5-a3760071a937',

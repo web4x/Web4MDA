@@ -11,6 +11,10 @@ export class NodeJSFile extends DefaultFile {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.DefaultFile';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [FileModel] };
   }
@@ -66,6 +70,16 @@ export class NodeJSFile extends DefaultFile {
     try {
       await fs.access(this.path);
       return true;
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return false;
+      throw error;
+    }
+  }
+
+  async isLink() {
+    const fs = await import('node:fs/promises');
+    try {
+      return (await fs.lstat(this.path)).isSymbolicLink();
     } catch (error) {
       if (NodeJSFile.isMissing(error)) return false;
       throw error;

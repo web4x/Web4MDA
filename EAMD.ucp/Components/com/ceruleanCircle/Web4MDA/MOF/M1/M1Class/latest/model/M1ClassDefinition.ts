@@ -19,6 +19,7 @@ export class M1ClassDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.MOF.M1',
+      component: 'Web4MDA.MOF.M1.M1Class',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [

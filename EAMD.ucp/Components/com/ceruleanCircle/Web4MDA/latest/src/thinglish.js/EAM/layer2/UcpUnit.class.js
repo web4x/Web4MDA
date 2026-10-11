@@ -20,6 +20,10 @@ export class UcpUnit extends File {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get implements() {
     return [Unit];
   }

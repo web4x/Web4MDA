@@ -11,6 +11,10 @@ export class M2MermaidAttribute extends M2AbstractAttribute {
     return 'Web4MDA.MOF.M2';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M2.M2MermaidAttribute';
+  }
+
   toSource() {
     const a = this.attribute;
     const type = a.type === '' ? '' : `${a.type.replace(/[<>[\]]/g, '~')} `;

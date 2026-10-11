@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/64cb9c69-e6b7-4ac1-a9a7-453708c2b06c",
+  "model": {
+    "uuid": "64cb9c69-e6b7-4ac1-a9a7-453708c2b06c",
+    "references": [],
+    "name": "componentLines",
+    "displayName": "component Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/43b476e9-21e2-4ebd-9e17-27ec2d085e47"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "if (c.component === '') return [];",
+      "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/componentLines.64cb9c69-e6b7-4ac1-a9a7-453708c2b06c.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/MethodModel/componentLines.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

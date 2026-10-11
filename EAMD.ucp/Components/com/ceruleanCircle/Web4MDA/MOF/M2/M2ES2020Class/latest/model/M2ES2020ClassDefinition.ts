@@ -19,6 +19,7 @@ export class M2ES2020ClassDefinition {
       level: 'M2',
       language: '',
       namespace: 'Web4MDA.MOF.M2',
+      component: 'Web4MDA.MOF.M2.M2ES2020Class',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [
@@ -421,6 +422,7 @@ export class M2ES2020ClassDefinition {
             "  level: 'M2',",
             "  language: 'ES2020',",
             "  namespace: '',",
+            "  component: '',",
             '};',
           ],
           visibility: 'protected',
@@ -624,6 +626,24 @@ export class M2ES2020ClassDefinition {
           returnType: 'string[]',
           body: [
             "return ['', `  static ${this.overrideKeyword(c)}get namespace()${this.namespaceReturnType()} {`, `    return '${c.namespace}';`, '  }'];",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '64cb9c69-e6b7-4ac1-a9a7-453708c2b06c',
+          name: 'componentLines',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '43b476e9-21e2-4ebd-9e17-27ec2d085e47',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            "if (c.component === '') return [];",
+            "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];",
           ],
           visibility: 'protected',
         }),
@@ -905,7 +925,7 @@ export class M2ES2020ClassDefinition {
           returnType: 'string[]',
           body: [
             "const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];",
-            'return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];',
+            'return [...ctor, ...this.namespaceLines(c), ...this.componentLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];',
           ],
           visibility: 'protected',
         }),

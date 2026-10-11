@@ -17,6 +17,7 @@ export class FileServerModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.DefaultFolder',
       imports: [
         new ImportModel().init({
           uuid: 'a1026cfc-4c24-4d06-ac32-64e61f0ecb62',

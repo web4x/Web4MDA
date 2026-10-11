@@ -19,6 +19,7 @@ export class IorDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.Ior',
       isEntry: true,
       typeArguments: { UcpComponent: ['IorModel'] },
       imports: [
@@ -208,7 +209,7 @@ export class IorDefinition {
           body: [
             'for (const entry of json) {',
             '  const { profile = 0, ...component } = entry;',
-            '  this.profiles[Number(profile)]?.components.push(Ior.component(component));',
+            '  this.profiles[Number(profile)]?.components.push(Ior.taggedComponent(component));',
             '}',
             'return this;',
           ],
@@ -301,7 +302,7 @@ export class IorDefinition {
         }),
         new MethodModel().init({
           uuid: '15abdba0-6b96-4818-b33d-c2c8971335db',
-          name: 'component',
+          name: 'taggedComponent',
           parameters: [
             new ParameterModel().init({
               uuid: '28aa165d-ae36-42eb-900f-e2a04f231c7c',

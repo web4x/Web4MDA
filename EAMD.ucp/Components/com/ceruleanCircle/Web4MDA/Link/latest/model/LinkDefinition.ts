@@ -19,6 +19,7 @@ export class LinkDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.Link',
       isEntry: true,
       typeArguments: { UcpComponent: ['LinkModel'] },
       imports: [

@@ -13,6 +13,10 @@ export class LinkModel extends ItemModel {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.Link';
+  }
+
   static get referenceEnds() {
     return { folder: DefaultFolder, ior: Ior };
   }

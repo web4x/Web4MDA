@@ -73,6 +73,7 @@ class M2OoshClass extends M2ES2020Class instanceOf M3Class {
       level: 'M1',
       language: 'OOSH',
       namespace: '',
+      component: '',
     });
     const lines = source.split('\n');
     let seenFunction = false;

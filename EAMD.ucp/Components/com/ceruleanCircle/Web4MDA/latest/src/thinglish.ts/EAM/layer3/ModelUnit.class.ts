@@ -13,6 +13,10 @@ export abstract class ModelUnit extends Model {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   static get partEnds(): Record<string, string> {
     return { references: 'RelationshipModel' };
   }

@@ -11,6 +11,7 @@
     "level": "M2",
     "language": "",
     "namespace": "Web4MDA.MOF.M2",
+    "component": "Web4MDA.MOF.M2.M2TypescriptClass",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,

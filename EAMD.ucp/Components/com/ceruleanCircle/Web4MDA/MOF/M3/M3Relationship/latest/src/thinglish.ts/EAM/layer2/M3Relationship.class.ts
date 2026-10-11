@@ -11,6 +11,10 @@ export class M3Relationship extends M3Element<RelationshipModel> {
     return 'Web4MDA.MOF.M3';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M3.M3Relationship';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { M3Element: [RelationshipModel] };
   }

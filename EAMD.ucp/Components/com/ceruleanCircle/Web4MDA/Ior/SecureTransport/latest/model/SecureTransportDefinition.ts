@@ -18,6 +18,7 @@ export class SecureTransportDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.SecureTransport',
       isEntry: true,
       typeArguments: { TaggedComponent: ['SecureTransportModel'] },
       imports: [

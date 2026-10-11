@@ -28,7 +28,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/render.977524b1-9a88-4216-a5b4-99021a82fd2b.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/render.977524b1-9a88-4216-a5b4-99021a82fd2b.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/MethodModel/render.scenario.json"
     ],
     "copies": []
   },

@@ -18,6 +18,7 @@ export class DefaultFolderDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.DefaultFolder',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [

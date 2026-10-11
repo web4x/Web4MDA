@@ -17,6 +17,7 @@ export class M2ES2020AttributeDefinition {
       level: 'M2',
       language: '',
       namespace: 'Web4MDA.MOF.M2',
+      component: 'Web4MDA.MOF.M2.M2ES2020Attribute',
       isEntry: true,
       imports: [
         new ImportModel().init({

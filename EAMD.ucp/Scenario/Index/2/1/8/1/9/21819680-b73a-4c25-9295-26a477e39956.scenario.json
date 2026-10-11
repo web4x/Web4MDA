@@ -11,7 +11,8 @@
     "typeParameters": [],
     "definition": "Array<typeof Interface>",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Interfaces.21819680-b73a-4c25-9295-26a477e39956.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Interfaces.21819680-b73a-4c25-9295-26a477e39956.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/TypeAliasModel/Interfaces.scenario.json"
     ],
     "copies": []
   },

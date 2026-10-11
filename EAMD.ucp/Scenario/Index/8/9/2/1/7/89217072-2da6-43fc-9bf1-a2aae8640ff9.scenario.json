@@ -29,7 +29,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/findBrace.89217072-2da6-43fc-9bf1-a2aae8640ff9.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/findBrace.89217072-2da6-43fc-9bf1-a2aae8640ff9.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/MethodModel/findBrace.scenario.json"
     ],
     "copies": []
   },

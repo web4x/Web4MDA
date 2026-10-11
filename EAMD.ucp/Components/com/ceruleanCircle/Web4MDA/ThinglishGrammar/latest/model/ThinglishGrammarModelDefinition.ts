@@ -18,6 +18,7 @@ export class ThinglishGrammarModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.ThinglishGrammar',
       imports: [
         new ImportModel().init({
           uuid: 'f8eb2092-0657-4479-a996-5557e3083ddc',

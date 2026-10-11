@@ -18,6 +18,7 @@ export class TaggedComponentDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior',
       isAbstract: true,
       typeParameters: ['M extends TaggedComponentModel = TaggedComponentModel'],
       typeArguments: { UcpComponent: ['M'] },

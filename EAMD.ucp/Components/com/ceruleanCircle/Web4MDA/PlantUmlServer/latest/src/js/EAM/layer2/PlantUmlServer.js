@@ -11,6 +11,10 @@ export class PlantUmlServer extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.PlantUmlServer';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [PlantUmlServerModel] };
   }

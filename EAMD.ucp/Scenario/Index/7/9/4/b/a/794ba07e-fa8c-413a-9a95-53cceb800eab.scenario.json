@@ -13,7 +13,8 @@
     "isOptional": false,
     "isRest": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/indent.794ba07e-fa8c-413a-9a95-53cceb800eab.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/indent.794ba07e-fa8c-413a-9a95-53cceb800eab.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/DefinitionSource/ParameterModel/literalOf.indent.scenario.json"
     ],
     "copies": []
   },

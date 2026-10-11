@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isRefusal.951756f7-ddcf-467b-9567-de6e58e724c3.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isRefusal.951756f7-ddcf-467b-9567-de6e58e724c3.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/FileServer/MethodModel/isRefusal.scenario.json"
     ],
     "copies": []
   },

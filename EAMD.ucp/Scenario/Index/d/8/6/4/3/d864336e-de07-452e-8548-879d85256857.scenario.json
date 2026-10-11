@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/isDev.d864336e-de07-452e-8548-879d85256857.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/isDev.d864336e-de07-452e-8548-879d85256857.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/scenarios/NpmDependencyModel/AttributeModel/isDev.scenario.json"
     ],
     "copies": []
   },

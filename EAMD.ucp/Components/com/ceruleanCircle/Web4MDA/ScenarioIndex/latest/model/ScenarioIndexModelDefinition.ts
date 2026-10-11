@@ -17,6 +17,7 @@ export class ScenarioIndexModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.ScenarioIndex',
       imports: [
         new ImportModel().init({
           uuid: 'a0447ef0-85bd-4969-bc77-9bb06cc6ad90',

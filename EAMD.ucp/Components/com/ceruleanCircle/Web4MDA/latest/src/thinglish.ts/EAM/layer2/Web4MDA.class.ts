@@ -15,6 +15,10 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [Web4MDAModel] };
   }

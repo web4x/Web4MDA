@@ -3,8 +3,8 @@
   "model": {
     "uuid": "15abdba0-6b96-4818-b33d-c2c8971335db",
     "references": [],
-    "name": "component",
-    "displayName": "component",
+    "name": "taggedComponent",
+    "displayName": "tagged Component",
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
@@ -37,7 +37,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/component.15abdba0-6b96-4818-b33d-c2c8971335db.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/taggedComponent.15abdba0-6b96-4818-b33d-c2c8971335db.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/scenarios/Ior/MethodModel/taggedComponent.scenario.json"
     ],
     "copies": []
   },

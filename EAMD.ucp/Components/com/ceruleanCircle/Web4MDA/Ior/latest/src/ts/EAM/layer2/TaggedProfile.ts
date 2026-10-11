@@ -11,6 +11,10 @@ export abstract class TaggedProfile<M extends TaggedProfileModel = TaggedProfile
     return 'Web4MDA.Ior';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior';
+  }
+
   static override get typeParameters(): string[] {
     return ['M'];
   }

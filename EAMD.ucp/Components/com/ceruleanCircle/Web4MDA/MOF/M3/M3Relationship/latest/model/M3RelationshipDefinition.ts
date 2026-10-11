@@ -18,6 +18,7 @@ export class M3RelationshipDefinition {
       level: 'M3',
       language: '',
       namespace: 'Web4MDA.MOF.M3',
+      component: 'Web4MDA.MOF.M3.M3Relationship',
       isEntry: true,
       typeArguments: { M3Element: ['RelationshipModel'] },
       imports: [

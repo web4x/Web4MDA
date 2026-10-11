@@ -21,7 +21,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/multiplicity.8488a731-9eea-452e-978c-1b9a9fb3bcd2.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/multiplicity.8488a731-9eea-452e-978c-1b9a9fb3bcd2.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/scenarios/M2AbstractRelationship/MethodModel/multiplicity.scenario.json"
     ],
     "copies": []
   },

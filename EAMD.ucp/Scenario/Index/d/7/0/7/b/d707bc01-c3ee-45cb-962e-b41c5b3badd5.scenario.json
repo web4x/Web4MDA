@@ -32,7 +32,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/chain.d707bc01-c3ee-45cb-962e-b41c5b3badd5.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/chain.d707bc01-c3ee-45cb-962e-b41c5b3badd5.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/MethodModel/chain.scenario.json"
     ],
     "copies": []
   },

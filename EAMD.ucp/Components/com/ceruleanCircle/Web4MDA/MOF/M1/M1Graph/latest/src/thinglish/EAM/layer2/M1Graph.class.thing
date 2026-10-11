@@ -113,6 +113,7 @@ class M1Graph extends UcpComponent<ClassModel> {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       })
       .fromModel(catalog)
       .mof(catalog);
@@ -125,6 +126,7 @@ class M1Graph extends UcpComponent<ClassModel> {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       })
       .fromModel()
       .chain('M2AbstractClass', 'UcpComponent');
@@ -137,6 +139,7 @@ class M1Graph extends UcpComponent<ClassModel> {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       })
       .fromModel()
       .focus('Web4MDA');
@@ -162,6 +165,7 @@ class M1Graph extends UcpComponent<ClassModel> {
       level: '',
       language: '',
       namespace: '',
+      component: '',
     };
   }
 

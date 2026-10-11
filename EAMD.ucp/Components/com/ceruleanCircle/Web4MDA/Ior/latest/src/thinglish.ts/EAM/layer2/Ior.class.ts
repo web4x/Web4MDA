@@ -20,6 +20,10 @@ export class Ior extends UcpComponent<IorModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [IorModel] };
   }
@@ -80,7 +84,7 @@ export class Ior extends UcpComponent<IorModel> {
   withComponents(json: Array<Record<string, unknown>>): this {
     for (const entry of json) {
       const { profile = 0, ...component } = entry;
-      this.profiles[Number(profile)]?.components.push(Ior.component(component));
+      this.profiles[Number(profile)]?.components.push(Ior.taggedComponent(component));
     }
     return this;
   }
@@ -130,7 +134,7 @@ export class Ior extends UcpComponent<IorModel> {
     });
   }
 
-  static component(json: Record<string, unknown>): TaggedComponent {
+  static taggedComponent(json: Record<string, unknown>): TaggedComponent {
     const secure = new SecureTransport().init(); // a known tag is ITS class; an unknown tag is preserved, never dropped (rule 6)
     if (json['tag'] === secure.tag) {
       return new SecureTransport().init({

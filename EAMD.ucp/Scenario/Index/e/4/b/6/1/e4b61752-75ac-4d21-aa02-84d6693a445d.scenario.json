@@ -24,7 +24,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/deflate.e4b61752-75ac-4d21-aa02-84d6693a445d.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/deflate.e4b61752-75ac-4d21-aa02-84d6693a445d.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/MethodModel/deflate.scenario.json"
     ],
     "copies": []
   },

@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M3Relationship.ef1f1088-bd29-485f-bccd-a2d5ef439cbf.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M3Relationship.ef1f1088-bd29-485f-bccd-a2d5ef439cbf.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/ImportModel/M3Relationship.scenario.json"
     ],
     "copies": []
   },

@@ -9,6 +9,10 @@ export class Tree extends Interface {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get typeParameters() {
     return ['C'];
   }

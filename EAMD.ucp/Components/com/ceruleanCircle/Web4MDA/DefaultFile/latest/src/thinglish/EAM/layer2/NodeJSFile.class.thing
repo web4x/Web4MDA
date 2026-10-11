@@ -64,6 +64,16 @@ class NodeJSFile extends DefaultFile containedBy DefaultFile {
     }
   }
 
+  async isLink(): Promise<boolean> {
+    const fs = await import('node:fs/promises');
+    try {
+      return (await fs.lstat(this.path)).isSymbolicLink();
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return false;
+      throw error;
+    }
+  }
+
   override async remove(): Promise<this> {
     const fs = await import('node:fs/promises');
     await fs.rm(this.path);

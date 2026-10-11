@@ -14,6 +14,10 @@ export class M3Class extends M3Element {
     return 'Web4MDA.MOF.M3';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M3.M3Class';
+  }
+
   static get typeArguments() {
     return { M3Element: [ClassModel] };
   }
@@ -46,6 +50,7 @@ export class M3Class extends M3Element {
       level: 'M3',
       language: '',
       namespace: '',
+      component: '',
     };
   }
 }

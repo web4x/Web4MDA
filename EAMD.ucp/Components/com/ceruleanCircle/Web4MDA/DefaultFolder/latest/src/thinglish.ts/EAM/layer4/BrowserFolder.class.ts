@@ -15,6 +15,10 @@ export class BrowserFolder extends DefaultFolder implements Process {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.DefaultFolder';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [Process];
   }

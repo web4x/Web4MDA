@@ -18,6 +18,7 @@ export class TaggedProfileModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior',
       imports: [
         new ImportModel().init({
           uuid: '8dad724b-7a43-4350-b5f3-7a4fa8196077',

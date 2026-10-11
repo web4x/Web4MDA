@@ -18,6 +18,7 @@ export class VersionDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.Version',
       isEntry: true,
       imports: [
         new ImportModel().init({

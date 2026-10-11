@@ -22,7 +22,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/modifiers.b7490614-0bf1-4341-bff8-f793a28fc415.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/modifiers.b7490614-0bf1-4341-bff8-f793a28fc415.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/MethodModel/modifiers.scenario.json"
     ],
     "copies": []
   },

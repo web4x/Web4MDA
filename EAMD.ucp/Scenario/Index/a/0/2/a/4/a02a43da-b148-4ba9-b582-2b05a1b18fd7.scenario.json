@@ -11,7 +11,8 @@
     "typeParameters": [],
     "definition": "Record<string, Array<abstract new () => object>>",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Bindings.a02a43da-b148-4ba9-b582-2b05a1b18fd7.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Bindings.a02a43da-b148-4ba9-b582-2b05a1b18fd7.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/TypeAliasModel/Bindings.scenario.json"
     ],
     "copies": []
   },

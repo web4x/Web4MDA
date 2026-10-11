@@ -19,7 +19,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/badge.760203c1-1e66-425f-965b-575db930f9d0.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/badge.760203c1-1e66-425f-965b-575db930f9d0.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Displayable/MethodModel/badge.scenario.json"
     ],
     "copies": []
   },

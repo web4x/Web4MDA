@@ -19,6 +19,7 @@ export class MofDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',

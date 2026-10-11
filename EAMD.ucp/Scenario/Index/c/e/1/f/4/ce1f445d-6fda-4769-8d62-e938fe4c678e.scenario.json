@@ -11,6 +11,7 @@
     "level": "M1",
     "language": "",
     "namespace": "Web4MDA",
+    "component": "Web4MDA",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,

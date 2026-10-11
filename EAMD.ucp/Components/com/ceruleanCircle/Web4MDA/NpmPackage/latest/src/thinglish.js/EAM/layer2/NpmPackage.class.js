@@ -14,6 +14,10 @@ export class NpmPackage extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.NpmPackage';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [NpmPackageModel] };
   }

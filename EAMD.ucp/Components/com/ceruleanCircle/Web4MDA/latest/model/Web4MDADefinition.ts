@@ -19,6 +19,7 @@ export class Web4MDADefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['Web4MDAModel'] },
       imports: [

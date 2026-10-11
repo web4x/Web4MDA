@@ -16,6 +16,7 @@ export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
   language = '';
   namespace = '';
+  component = '';
   version = Defaults.version;
   isAbstract = false;
   isInterface = false;
@@ -33,6 +34,10 @@ export class ClassModel extends ItemModel {
   }
 
   static override get namespace(): string {
+    return 'Web4MDA';
+  }
+
+  static override get component(): string {
     return 'Web4MDA';
   }
 

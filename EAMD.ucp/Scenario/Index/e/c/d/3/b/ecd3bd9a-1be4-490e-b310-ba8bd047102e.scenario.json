@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/ecd3bd9a-1be4-490e-b310-ba8bd047102e",
+  "model": {
+    "uuid": "ecd3bd9a-1be4-490e-b310-ba8bd047102e",
+    "references": [],
+    "name": "partLinksOf",
+    "displayName": "part Links Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "S4b projection (b) — the ONE derivation of a class's part links: part uuid -> a repo-relative link file below the scenarios root, in the folder of its class, then of its part type, named by `partPath` (the owner chain inside the class, dotted) plus `.scenario.json`. Refuses a collision on the case-folded SANITIZED key inside one class and part-type folder, naming both parts (a macOS peer would silently merge them — unrepresentable, not just gated). storeModel() links them; prune() keeps exactly them.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a3d96ef7-ba66-434a-9087-6b4e48b2d4a7"
+    ],
+    "returnType": "Map<string, string>",
+    "body": [
+      "const links = new Map();",
+      "const root = this.scenariosOf(unit);",
+      "if (root !== '') this.partLinksBelow(unit, [], `${root}/${this.segmentOf(unit)}`, new Map(), links);",
+      "return links;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/partLinksOf.ecd3bd9a-1be4-490e-b310-ba8bd047102e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/partLinksOf.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

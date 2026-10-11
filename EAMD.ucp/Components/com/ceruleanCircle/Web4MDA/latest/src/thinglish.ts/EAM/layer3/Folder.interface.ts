@@ -9,6 +9,10 @@ export abstract class Folder extends File {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   abstract override get children(): readonly File[];
 
   abstract add(child: File): this;

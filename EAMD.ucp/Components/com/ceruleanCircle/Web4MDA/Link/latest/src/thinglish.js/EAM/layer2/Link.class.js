@@ -12,6 +12,10 @@ export class Link extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.Link';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [LinkModel] };
   }

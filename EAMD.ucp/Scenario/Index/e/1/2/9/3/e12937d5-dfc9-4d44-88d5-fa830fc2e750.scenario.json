@@ -15,7 +15,8 @@
     "redefines": "",
     "initializer": "",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/extends_Namespace.e12937d5-dfc9-4d44-88d5-fa830fc2e750.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/extends_Namespace.e12937d5-dfc9-4d44-88d5-fa830fc2e750.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/scenarios/Version/RelationshipModel/extends_Namespace.scenario.json"
     ],
     "copies": []
   },

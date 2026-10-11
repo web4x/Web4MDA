@@ -27,7 +27,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/edgeLine.511d0f7a-0f9a-4ef9-83a2-2fb312fa4a9d.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/edgeLine.511d0f7a-0f9a-4ef9-83a2-2fb312fa4a9d.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/MethodModel/edgeLine.scenario.json"
     ],
     "copies": []
   },

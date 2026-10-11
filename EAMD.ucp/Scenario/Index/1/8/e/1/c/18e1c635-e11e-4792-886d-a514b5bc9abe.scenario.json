@@ -13,7 +13,8 @@
     "isOptional": false,
     "isRest": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/component.18e1c635-e11e-4792-886d-a514b5bc9abe.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/component.18e1c635-e11e-4792-886d-a514b5bc9abe.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/scenarios/Version/ParameterModel/latest.component.scenario.json"
     ],
     "copies": []
   },

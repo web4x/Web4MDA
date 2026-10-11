@@ -22,6 +22,10 @@ export class M2TypescriptClass extends M2ES2020Class {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2TypescriptClass';
+  }
+
   override get extension(): string {
     return 'ts';
   }
@@ -39,6 +43,7 @@ export class M2TypescriptClass extends M2ES2020Class {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       });
     }
     const name = m[2] ?? '';
@@ -55,6 +60,7 @@ export class M2TypescriptClass extends M2ES2020Class {
       level: '',
       language: 'TypeScript',
       namespace: '',
+      component: '',
       isAbstract: m[1] !== undefined,
       typeParameters: (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== ''),
       typeArguments,

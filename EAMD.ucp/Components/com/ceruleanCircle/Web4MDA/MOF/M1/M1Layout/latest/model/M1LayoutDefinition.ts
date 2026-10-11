@@ -19,6 +19,7 @@ export class M1LayoutDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.MOF.M1',
+      component: 'Web4MDA.MOF.M1.M1Layout',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [

@@ -24,7 +24,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/rotl.7bdc4477-7466-4530-906a-36b15d91f930.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/rotl.7bdc4477-7466-4530-906a-36b15d91f930.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NameUuid/MethodModel/rotl.scenario.json"
     ],
     "copies": []
   },

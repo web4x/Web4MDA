@@ -12,6 +12,10 @@ export class ObjectKeyModel extends ItemModel {
     return 'Web4MDA.Ior';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior.ObjectKey';
+  }
+
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
     return { repositoryId: RepositoryId };
   }

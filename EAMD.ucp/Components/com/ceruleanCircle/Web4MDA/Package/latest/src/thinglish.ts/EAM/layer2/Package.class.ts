@@ -11,6 +11,10 @@ export class Package extends UcpComponent<PackageModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Package';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [PackageModel] };
   }

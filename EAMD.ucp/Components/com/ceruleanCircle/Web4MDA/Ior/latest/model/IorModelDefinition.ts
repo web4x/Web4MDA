@@ -17,6 +17,7 @@ export class IorModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.Ior',
       imports: [
         new ImportModel().init({
           uuid: 'ea4c9a20-7335-4ccc-af7e-ec9918ab50b3',

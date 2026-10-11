@@ -12,6 +12,10 @@ export abstract class Interface {
     return 'Web4MDA';
   }
 
+  static get component(): string {
+    return 'Web4MDA';
+  }
+
   static get implements(): Array<typeof Interface> {
     return [];
   }

@@ -10,7 +10,8 @@
     "description": "Rule C (subscenarios by IOR, S3): a Model is stored AS UNITS — every part (its class's derived partEnds) FIRST, each its own unit with its own IOR and ownerIor = this unit's IOR; the owner keeps the parts' IOR strings in place. Returns the stored IOR.",
     "parameters": [
       "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/bd41a826-6744-4f60-9251-e37b693d2b74",
-      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a5434fb3-4a0a-415c-b88c-d5d4155b9529"
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/a5434fb3-4a0a-415c-b88c-d5d4155b9529",
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/10f789c4-b53e-4345-a558-25c1f8063415"
     ],
     "returnType": "Promise<string>",
     "body": [
@@ -20,14 +21,25 @@
       "  const members = Reflect.get(unit, end);",
       "  if (!Array.isArray(members)) continue;",
       "  const iors = [];",
-      "  for (const part of members) iors.push(await this.storeModel(part, ior)); // parts FIRST: an owner never names an IOR that is not stored",
+      "  for (const part of members) iors.push(await this.storeModel(part, ior, partLinks)); // parts FIRST: an owner never names an IOR that is not stored",
       "  Reflect.set(model, end, iors);",
       "}",
       "await this.shardOf(unit.uuid).create();",
       "const file = this.fileOf(unit.uuid);",
       "const typePath = this.typePathOf(unit); // EVERY unit, class or part (S4 projection a) — the same derivation prune() keeps",
       "await this.typeFile(typePath).link(file.path);",
-      "const links = [typePath];",
+      "const partLink = partLinks.get(unit.uuid); // S4b projection (b): a PART also lives in its owning component's latest/model/scenarios",
+      "if (partLink !== undefined) {",
+      "  const entry = this.partFile(partLink);",
+      "  try {",
+      "    await entry.link(file.path);",
+      "  } catch (refused) {",
+      "    if (!(await entry.isLink())) throw refused; // a regular file here is refused by name, never replaced",
+      "    await entry.remove(); // a STALE derived link is STORE OUTPUT (R1): replaced, never a source",
+      "    await entry.link(file.path);",
+      "  }",
+      "}",
+      "const links = partLink === undefined ? [typePath] : [typePath, partLink]; // a class: 1 link, a part: 2 (scenario.md)",
       "await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE",
       "return ior;"
     ],
@@ -39,7 +51,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/storeModel.76071a09-6712-4612-831b-ff73ae614373.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/storeModel.76071a09-6712-4612-831b-ff73ae614373.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/storeModel.scenario.json"
     ],
     "copies": []
   },

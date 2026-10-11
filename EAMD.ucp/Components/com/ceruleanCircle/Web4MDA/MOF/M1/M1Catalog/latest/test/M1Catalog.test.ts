@@ -1,5 +1,5 @@
 // vitest-solo: renders EVERY catalogued class to TypeScript — contention-sensitive (oopTester timeout-class-c41c2a8)
-import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, resolve } from 'node:path';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
@@ -9,13 +9,18 @@ import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.j
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
+import { ScenarioIndex } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
+import { Mof } from '../../../../../latest/src/ts/EAM/layer2/Mof.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { NodeJSFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
+import { NodeJSFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
 import { Source } from '../../../../../latest/test/Source.js';
+import { Loaded } from '../../../../../latest/test/Loaded.js';
+import { M1Layout } from '../../../M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { Child } from '../../../../../latest/test/Child.js';
 import { PureLayout } from '../../../../../latest/test/PureLayout.js';
 import { Scratch } from '../../../../../latest/test/Scratch.js';
@@ -504,6 +509,18 @@ describe('M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; 
  * from the catalog; the gates read the COMMITTED store of this checkout; the seeds run on a scratch copy.
  */
 describe('R7a — the live store holds EVERY catalogued class, once, idempotently (EAMD.ucp/Scenario/Index)', () => {
+  /**
+   * A SCRATCH store home WITH its package folder (S4b INTERIM root, spec): `locate` finds the package under
+   * EAMD.ucp Components by its key's first segment and REFUSES 0 hits by name — a bare scratch home has none. The
+   * package folder MIRRORS the real one: its path comes from the LAYOUT (the Package's own `latest`), never a
+   * hand-written domain (oopPO R4) — so every link the store writes sits exactly where the link audits derive it.
+   */
+  const packageHome = async (fixture: string): Promise<string> => {
+    const home = `${new Scratch().at(import.meta.url).fixture(fixture)}/`;
+    await new NodeJSFolder().init({ name: `${home}${new M1Catalog().init().homeLayout().packageFolder().path}` }).create();
+    return home;
+  };
+
   /** The stored scenario files below an Index root, as uuids, and their bytes. */
   class StoreAudit {
     root = '';
@@ -543,12 +560,21 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
   const GET_CPU_BUDGET = 5; // 1.5 x max of 2.93 / 3.07 / 3.04 CPU-s (OwnCpu, @798a5ad0 incl. S3.3, box load 8-10) = 4.6, rounded up
-  const FIRST_STORE_CPU_BUDGET = 4; // S4a: 1.5 x max of 2.15 / 1.97 CPU-s (OwnCpu around a FRESH store, full suite @63f07b7e: every unit linked) = 3.2, rounded up
+  // FIRST store = a COARSE RATIO to its same-run REFERENCE (oopPO ruling N1, 2026-10-11): load-robust, catches only GROSS
+  // regressions. It does NOT catch the held-root regression (one fresh root folder per link): in vitest that adds ~10%, below
+  // the ~20% run-to-run noise (F1 solo, store/ref: fixed 7.23 / 6.40 / 7.55 vs held-root reverted 7.66 / 7.91 / 9.62) — that
+  // regression is caught by the N1 MECHANISM gate in the F1 arm below (HeldRoots over the REAL store), deterministically.
+  // A LOAD GUARD for GROSS regressions only. Resolution, MEASURED (F1 solo, store/ref): fixed 6.40 / 7.14 / 7.23 / 7.55 / 7.59 /
+  // 8.00 / 8.31 / 8.61 (8 runs) · seed "put loop run THREE times" in M1Catalog.store (~+80% store CPU) 12.71 / 13.52 / 14.21 =
+  // RED by name, its own failability seed · seed "put loop twice" 9.53 - 11.66 (7 runs) STRADDLES it = NOT reliably caught ·
+  // ~10% regressions (held root reverted, every segment folder rebuilt per link) stay GREEN under it.
+  const FIRST_STORE_CPU_RATIO = 10.5; // 1.2 x max fixed 8.61 = 10.3, rounded up to 0.5: ~18% over the fixed max, ~21% under the x3 seed's min // 1.2 x max fixed ratio 7.55 (spread 6.40 - 7.55) = 9.06, rounded to 9 (oopPO: "about 9")
+  const REFERENCE_CPU_FLOOR = 0.1; // 0.25 x min reference reading 0.51 CPU-s (over the 18 F1 runs above) = 0.13, rounded down to 0.05
   const STORE_CPU_BUDGET = 5; // O3 (oopPO decision 2026-10-10): 1.5 x max of 2.33 / 2.85 / 2.82 CPU-s (OwnCpu, final O3 code: full suite + 2 isolated) = 4.3, rounded up. RE-DERIVED, not raised: the 2nd store() now PRUNES and prune lists the WHOLE store by design (derive ~0.25 CPU-s, listing dominates, profiled); was 1.5 x 1.16 = 2 before O3. A recursive NodeJSFolder listing (Folder interface) is ranked after S4
   // FLOORS (F-B, oopTester 11ae877d): a guard with no lower bound passes on a ZERO reading (wrong field, a span that misses
   // the work, work moved where the instrument cannot see). Floor = 0.25 x the MIN of the same measurements, rounded DOWN to 0.05.
   const GET_CPU_FLOOR = 0.7; // 0.25 x min 2.93 = 0.73
-  const FIRST_STORE_CPU_FLOOR = 0.45; // 0.25 x min 1.97 = 0.49
+  const FIRST_STORE_CPU_FLOOR = 1.05; // 0.25 x min 4.32 = 1.08, rounded down to 0.05 (S4b + held roots, oopPO N1)
   const STORE_CPU_FLOOR = 0.55; // 0.25 x min 2.33 = 0.58 (O3 re-derivation, same readings as the budget), rounded down like its siblings
 
   /**
@@ -576,9 +602,15 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       const u = process.cpuUsage();
       return (u.user + u.system) / 1e6;
     }
-    /** The CPU seconds of the span measured since init. */
+    /** Freezes the span here — a RATIO reads two spans after both ended (S4b N1). */
+    stop(): this {
+      this.end = this.reading();
+      return this;
+    }
+    private end: number | undefined = undefined;
+    /** The CPU seconds of the span measured since init (until stop(), when stopped). */
     get cpu(): number {
-      return this.reading() - this.start;
+      return (this.end ?? this.reading()) - this.start;
     }
     /** The violations of the span — empty is green; a named sentence for a span UNDER its floor (measured nothing) or OVER its budget. */
     verdict(): string[] {
@@ -591,6 +623,88 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   class ZeroedOwnCpu extends OwnCpu {
     protected override reading(): number {
       return 0;
+    }
+  }
+  /**
+   * S4b N1 (oopPO ruling CORRECTED 2026-10-11, oopTester measured): the SAME-RUN REFERENCE of the FIRST-store guard — a FIXED
+   * workload through the SAME file units the store multiplies (unit objects, write, relative link, list), run in THIS process
+   * just before the store, so box load cancels out of the ratio. Fixed shape (FOLDERS x FILES), never derived from the catalog.
+   */
+  class ReferenceWork {
+    private home = '';
+    constructor() {}
+    init(home: string): this {
+      this.home = home;
+      return this;
+    }
+    async run(): Promise<void> {
+      const root = new NodeJSFolder().init({
+        name: `${this.home}reference`,
+      });
+      for (let f = 0; f < 40; f += 1) {
+        const folder = root.folder(`f${f}`);
+        await folder.create();
+        for (let i = 0; i < 25; i += 1) {
+          const file = folder.file(`u${i}.json`);
+          await file.write(JSON.stringify({ folder: f, unit: i }));
+          await folder.file(`u${i}.link.json`).link(file.path);
+        }
+        await folder.list();
+      }
+    }
+  }
+  /**
+   * N1 MECHANISM (oopPO ruling 2026-10-11 + oopTester conditions 1 and i): over the REAL store, the FOLDER OBJECT each link
+   * actually hangs in is read from the link's own file — its parent chain up to the topmost folder — never from the fix's own
+   * method (an oracle on ScenarioIndex.root would depend on the fix). Every root path must be ONE object across all its links;
+   * a duplicate root is named BY ITS PATH; `busy(many)` keeps the gate non-vacuous (a single link would pass trivially).
+   */
+  class HeldRoots {
+    private objects = new Map<string, Set<unknown>>();
+    private counts = new Map<string, number>();
+    constructor() {}
+    init(files: unknown[]): this {
+      for (const file of files) {
+        let top = file as { parent?: unknown; path: string };
+        while (top.parent !== undefined && top.parent !== null) top = top.parent as { parent?: unknown; path: string };
+        this.counts.set(top.path, (this.counts.get(top.path) ?? 0) + 1);
+        const held = this.objects.get(top.path) ?? new Set<unknown>();
+        held.add(top);
+        this.objects.set(top.path, held);
+      }
+      return this;
+    }
+    /** The root paths asked for at least `many` times. */
+    busy(many: number): string[] {
+      return [...this.counts].filter(([, n]) => n >= many).map(([path]) => path).sort();
+    }
+    violations(): string[] {
+      return [...this.objects].filter(([, held]) => held.size > 1).map(([path, held]) => `ScenarioIndex root '${path}' came back as ${held.size} DIFFERENT folder objects over ${this.counts.get(path) ?? 0} links — ONE held root per path (N1)`);
+    }
+  }
+  /**
+   * The FIRST-store guard as a RATIO to its same-run reference (oopPO ruling N1 corrected): an absolute budget wide enough for
+   * box load cannot see the held-root regression (fixed ~1.16 vs unfixed ~1.34 in oopTester's measurement); a ratio can.
+   * Both spans keep their ZERO FLOOR (F-B): a reference or a store that measured nothing is RED by name, never a pass.
+   */
+  class CpuRatio {
+    private label = '';
+    private threshold = 0;
+    private spans: OwnCpu[] = [];
+    constructor() {}
+    init(label: string, threshold: number, reference: OwnCpu, target: OwnCpu): this {
+      this.label = label;
+      this.threshold = threshold;
+      this.spans = [reference, target];
+      return this;
+    }
+    verdict(): string[] {
+      const [reference, target] = this.spans;
+      if (reference === undefined || target === undefined) return [`${this.label} SPEED RATIO: no spans`];
+      const floors = [...reference.verdict(), ...target.verdict()];
+      if (floors.length > 0) return floors;
+      const ratio = target.cpu / reference.cpu;
+      return ratio <= this.threshold ? [] : [`${this.label} SPEED RATIO: ${ratio.toFixed(2)} x its same-run reference (${target.cpu.toFixed(2)} / ${reference.cpu.toFixed(2)} CPU-s) > threshold ${this.threshold} — it got SLOWER (profile it; never just raise this threshold)`];
     }
   }
 
@@ -617,7 +731,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('a 2nd store() is IDEMPOTENT: 0 new files, 0 changed bytes (put addresses by the stable uuid)', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7a-idempotent')}/`; // a SCRATCH store: the suite never rewrites the committed Index (AC2b b)
+    const home = await packageHome('r7a-idempotent'); // a SCRATCH store: the suite never rewrites the committed Index (AC2b b)
     const scratch = (): StoreAudit => new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
     await new M1Catalog().init().store(home);
     const before = scratch().bytes();
@@ -636,14 +750,26 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('the STORE SPEED GUARD is FAILABLE (seed by injection): a span over its budget is NAMED', () => {
     expect(new OwnCpu().init('STORE seed', -1, 0).verdict()).toEqual([expect.stringContaining('STORE seed SPEED: burned')]);
     expect(new OwnCpu().init('STORE seed', 1e6, 0).verdict()).toEqual([]);
-    expect(new OwnCpu().init('STORE FIRST store() of the whole catalog', -1, 0).verdict()).toEqual([expect.stringContaining('STORE FIRST store() of the whole catalog SPEED: burned')]); // the first-store guard, named
+    const spin = (): void => {
+      const until = Date.now() + 60;
+      while (Date.now() < until);
+    };
+    const ref = new OwnCpu().init('STORE seed reference', Infinity, 0);
+    spin();
+    ref.stop();
+    const target = new OwnCpu().init('STORE FIRST store() of the whole catalog', Infinity, 0);
+    spin();
+    target.stop();
+    expect(new CpuRatio().init('STORE FIRST store() of the whole catalog', -1, ref, target).verdict()).toEqual([expect.stringContaining('STORE FIRST store() of the whole catalog SPEED RATIO:')]); // the first-store guard (a RATIO since S4b N1), named
+    expect(new CpuRatio().init('STORE FIRST store() of the whole catalog', 1e6, ref, target).verdict()).toEqual([]);
   });
 
   it('F-B: the STORE SPEED GUARD has a FLOOR — every guard with its instrument ZEROED is RED by name; the REAL instrument reads real work', () => {
     const guards: Array<[string, number, number]> = [
       ['STORE get(uuid) over every class', GET_CPU_BUDGET, GET_CPU_FLOOR],
       ['STORE 2nd store() of the whole catalog', STORE_CPU_BUDGET, STORE_CPU_FLOOR],
-      ['STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_BUDGET, FIRST_STORE_CPU_FLOOR],
+      ['STORE FIRST store() of the whole catalog', Infinity, FIRST_STORE_CPU_FLOOR], // a RATIO since S4b N1: no absolute ceiling, the zero floor kept
+      ['STORE same-run REFERENCE workload', Infinity, REFERENCE_CPU_FLOOR],
     ];
     for (const [label, budget, floor] of guards) {
       expect(floor, label).toBeGreaterThan(0); // a zero floor IS the vacuity
@@ -660,7 +786,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('seed DROP ONE PUT -> RED by unit: a store missing one class names exactly that class', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7a-drop')}/`;
+    const home = await packageHome('r7a-drop');
     const [victim, ...rest] = catalog.classes();
     if (victim === undefined) throw new Error('fixture: empty catalog');
     class DropOne extends M1Catalog {
@@ -689,8 +815,8 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
      * named by path. The derived links are the final store's own links, which the battery has proven bijective with the
      * Index; a ghost written then PRUNED leaves no trace on disk, so only the call record can name it.
      */
-    ghosts(called: string[]): string[] {
-      const derived = new Set(this.links().map((l) => resolve(l)));
+    ghosts(called: string[], parts: PartLinkAudit): string[] {
+      const derived = new Set([...this.links(), ...parts.links()].map((l) => resolve(l))); // oopExpert R1: the component links (S4 b) are derived too
       return called.map((c) => resolve(c)).filter((c) => !derived.has(c));
     }
     /** The links whose target is gone — named by their (speakable) path. */
@@ -700,7 +826,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     absolute(): string[] {
       return this.links().filter((l) => isAbsolute(readlinkSync(l)));
     }
-    /** Index file (real path) -> the type paths its model.links record — EVERY unit, class and part (S4 projection a). */
+    /** Index file (real path) -> the TYPE paths its model.links record — projection (a) ONLY; the component projection (b) is PartLinkAudit.recorded()'s (explicit split, oopExpert R3). */
     recorded(index: StoreAudit): Map<string, string[]> {
       return new Map(index.files().map((f) => [realpathSync(f), (JSON.parse(readFileSync(f, 'utf8')) as { model: { links: string[] } }).model.links.filter((l) => l.startsWith('EAMD.ucp/Scenario/type/'))]));
     }
@@ -760,6 +886,300 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
   }
 
+  /**
+   * S4b projection (b): the part links of a store root — every `<Component>/latest/model/scenarios` below Components, read
+   * from DISK, never from the writer. A link's EXPECTED path is derived from the STORED units — the part's IOR type, its
+   * ownerIor chain up to the class — and from where that class's `<Class>Definition.ts` lies: a derivation independent of
+   * ScenarioIndex.partLinksOf. oopExpert R4: every check is NAMED and asserted empty before any count.
+   */
+  class PartLinkAudit {
+    home = '';
+    private cache = new Map<string, { ior: string; ownerIor: string; model: { uuid: string; name?: string; links: string[] } }>();
+    private models: Map<string, string> | undefined = undefined;
+    constructor() {}
+    init(home: string): this {
+      this.home = home;
+      return this;
+    }
+    /** Every scenarios root below Components — WALKED, never listed (a vanished component's root is found too); inside a version only model/ is looked at. */
+    roots(dir: string = `${this.home}EAMD.ucp/Components`): string[] {
+      if (!existsSync(dir)) return [];
+      return readdirSync(dir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .flatMap((e) => (e.name !== 'latest' ? this.roots(`${dir}/${e.name}`) : existsSync(`${dir}/latest/model/scenarios`) ? [`${dir}/latest/model/scenarios`] : []));
+    }
+    /** Every entry below the roots — links AND anything else (notLink() names the latter). */
+    links(): string[] {
+      return this.roots().flatMap((r) => this.below(r));
+    }
+    private below(dir: string): string[] {
+      return readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? this.below(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+    }
+    private isLink(l: string): boolean {
+      return lstatSync(l).isSymbolicLink();
+    }
+    private resolving(): string[] {
+      return this.links().filter((l) => this.isLink(l) && existsSync(l));
+    }
+    notLink(): string[] {
+      return this.links().filter((l) => !this.isLink(l));
+    }
+    dangling(): string[] {
+      return this.links().filter((l) => this.isLink(l) && !existsSync(l));
+    }
+    absolute(): string[] {
+      return this.links().filter((l) => this.isLink(l) && isAbsolute(readlinkSync(l)));
+    }
+    /** Links whose target is not an Index unit of THIS store root. */
+    outsideIndex(): string[] {
+      const index = realpathSync(`${this.home}EAMD.ucp/Scenario/Index`);
+      return this.resolving().filter((l) => !realpathSync(l).startsWith(`${index}/`));
+    }
+    /** Links to a CLASS unit — a class has no component link (scenario.md: a class 1 link, a part 2). */
+    toClass(): string[] {
+      return this.resolving().filter((l) => this.unit(realpathSync(l)).ownerIor === '');
+    }
+    /** Links NOT at the path derived from their TARGET's stored chain — a wrong component, Class, PartType or partPath. */
+    misnamed(): string[] {
+      const classes = new Set(this.toClass());
+      return this.resolving().filter((l) => !classes.has(l) && l !== this.expected(realpathSync(l)));
+    }
+    /** Every link whose target is reached by more than one component link — named by the links. */
+    multiLinked(): string[] {
+      const byTarget = new Map<string, string[]>();
+      for (const l of this.resolving()) byTarget.set(realpathSync(l), [...(byTarget.get(realpathSync(l)) ?? []), l]);
+      return [...byTarget.values()].filter((ls) => ls.length > 1).flat().sort();
+    }
+    /** Links whose path equals another's CASE-FOLDED (the macOS peer would merge them) — both named. */
+    caseFolded(): string[] {
+      const byFold = new Map<string, string[]>();
+      for (const l of this.links()) byFold.set(l.toLowerCase(), [...(byFold.get(l.toLowerCase()) ?? []), l]);
+      return [...byFold.values()].filter((ls) => ls.length > 1).flat().sort();
+    }
+    /** The Index PART files no component link resolves to — named by their file. */
+    unlinkedParts(index: StoreAudit): string[] {
+      const targets = new Set(this.resolving().map((l) => realpathSync(l)));
+      return index.files().filter((f) => this.unit(f).ownerIor !== '' && !targets.has(realpathSync(f)));
+    }
+    /** Index file (real path) -> the COMPONENT paths its model.links record (projection b only — the explicit split, oopExpert R3), rooted at this home. */
+    recorded(index: StoreAudit): Map<string, string[]> {
+      return new Map(index.files().map((f) => [realpathSync(f), this.unit(f).model.links.filter((l) => l.startsWith('EAMD.ucp/Components/')).map((l) => `${this.home}${l}`)]));
+    }
+    violations(index: StoreAudit): Record<string, string[]> {
+      const checks: Record<string, string[]> = {
+        notLink: this.notLink(),
+        dangling: this.dangling(),
+        absolute: this.absolute(),
+        outsideIndex: this.outsideIndex(),
+        toClass: this.toClass(),
+        misnamed: this.misnamed(),
+        multiLinked: this.multiLinked(),
+        caseFolded: this.caseFolded(),
+        unlinkedParts: this.unlinkedParts(index),
+      };
+      return Object.fromEntries(Object.entries(checks).filter(([, named]) => named.length > 0));
+    }
+    /** The component path a stored PART file must be linked at — from the store itself: its IOR type, its ownerIor chain to the class, that class's Definition folder. */
+    expected(file: string): string {
+      const part = this.unit(file);
+      const type = (part.ior.split('/').slice(-2)[0] ?? '').split('.').slice(-2)[0] ?? ''; // `<ns>.<Type>.<version>` (version 'latest': no dot)
+      const chain = [];
+      let unit = part;
+      while (unit.ownerIor !== '') {
+        chain.unshift(this.segment(unit.model));
+        unit = this.unit(this.fileOf(unit.ownerIor.split('/').pop() ?? ''));
+      }
+      const name = unit.model.name ?? '';
+      return `${this.home}${this.definitions().get(name) ?? `<no ${name}Definition.ts in the repository>`}/scenarios/${name}/${type}/${chain.join('.')}.scenario.json`;
+    }
+    /** scenario.md: '/' and space -> '_'; an empty name -> the uuid (the chain kept). */
+    private segment(model: { uuid: string; name?: string }): string {
+      const name = (model.name ?? '').split('/').join('_').split(' ').join('_');
+      return name === '' ? model.uuid : name;
+    }
+    private fileOf(uuid: string): string {
+      return `${this.home}EAMD.ucp/Scenario/Index/${[...uuid.slice(0, 5)].join('/')}/${uuid}.scenario.json`;
+    }
+    private unit(file: string): { ior: string; ownerIor: string; model: { uuid: string; name?: string; links: string[] } } {
+      const known = this.cache.get(file);
+      if (known !== undefined) return known;
+      const unit = JSON.parse(readFileSync(file, 'utf8')) as { ior: string; ownerIor: string; model: { uuid: string; name?: string; links: string[] } };
+      this.cache.set(file, unit);
+      return unit;
+    }
+    /** Class name -> its repo-relative `<Component>/latest/model` folder: WHERE ITS Definition FILE LIES in the REPOSITORY (ground truth, not the layout; a scratch home holds no Definitions). */
+    private definitions(): Map<string, string> {
+      if (this.models !== undefined) return this.models;
+      const found = new Map<string, string>();
+      const walk = (dir: string): void => {
+        for (const e of readdirSync(dir, { withFileTypes: true })) {
+          if (!e.isDirectory()) continue;
+          if (e.name === 'latest') {
+            if (existsSync(`${dir}/latest/model`)) for (const f of readdirSync(`${dir}/latest/model`)) if (f.endsWith('Definition.ts')) found.set(f.replace(/Definition\.ts$/, ''), `${dir}/latest/model`);
+          } else walk(`${dir}/${e.name}`);
+        }
+      };
+      walk('EAMD.ucp/Components');
+      this.models = found;
+      return found;
+    }
+  }
+
+  it('S4 (b) — EVERY part has ONE component link <Component>/latest/model/scenarios/<Class>/<PartType>/<partPath>.scenario.json: a SYMLINK, relative, resolving into the Index, at the path derived from its STORED chain; classes have none; unique case-folded; the per-component BIJECTION holds both ways', () => {
+    const parts = new PartLinkAudit().init('');
+    const index = live();
+    // R4: every NAMED check runs BEFORE any count
+    expect(parts.violations(index), 'the named checks (notLink, dangling, absolute, outsideIndex, toClass, misnamed, multiLinked, caseFolded, unlinkedParts)').toEqual({});
+    for (const f of index.files()) {
+      const u = JSON.parse(readFileSync(f, 'utf8')) as { ownerIor: string; model: { links: string[] } };
+      const kinds = u.model.links.map((l) => (l.startsWith('EAMD.ucp/Scenario/type/') ? 'type' : l.startsWith('EAMD.ucp/Components/') ? 'component' : `OTHER ${l}`));
+      expect(kinds, `${f}: a class records [type], a part [type, component] (R3: the split is explicit)`).toEqual(u.ownerIor === '' ? ['type'] : ['type', 'component']);
+    }
+    const links = parts.links();
+    const recorded = parts.recorded(index);
+    for (const l of links) expect(recorded.get(realpathSync(l)), `${l}: its Index file records exactly this component link`).toEqual([l]);
+    for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file);
+    // the counts LAST — they can only confirm what the named checks proved
+    const partFiles = index.files().filter((f) => (JSON.parse(readFileSync(f, 'utf8')) as { ownerIor: string }).ownerIor !== '');
+    expect(links.length, 'one component link per part').toBe(partFiles.length);
+    expect(new Set(links.map((l) => realpathSync(l))).size).toBe(links.length);
+  }, 28000); // WALL: re-derived with the full suite below
+
+  it("S4 (b) RULED B — the SAME <PartType>/<partPath> under two CLASSES of one component stays GREEN (oopExpert's probe, kept: the component-wide key collided 100 keys / 276 units before the class folder)", () => {
+    const parts = new PartLinkAudit().init('');
+    expect(parts.violations(live()), 'named before the count').toEqual({});
+    const classesByKey = new Map<string, Set<string>>();
+    for (const l of parts.links()) {
+      const [component, rest] = l.split('/latest/model/scenarios/');
+      const [owner, ...key] = (rest ?? '').split('/');
+      const k = `${component} ${key.join('/').toLowerCase()}`;
+      classesByKey.set(k, new Set([...(classesByKey.get(k) ?? []), owner ?? '']));
+    }
+    expect([...classesByKey.values()].filter((c) => c.size > 1).length, 'the collision the class folder removes is REAL (non-vacuous)').toBeGreaterThan(0);
+  }, 28000);
+
+  it('S4 (b) seeds -> RED BY NAME on a real store, then ONE re-store repairs them: a DROPPED link (unlinkedParts), a MISNAMED link (misnamed), a STALE link at a derived path (misnamed; relinked); a REGULAR file is refused by name, never deleted', async () => {
+    await M1Catalog.load();
+    const home = await packageHome('s4b-seeds');
+    const index = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
+    await new M1Catalog().init().store(home);
+    const parts = new PartLinkAudit().init(home);
+    expect(parts.violations(index), 'GREEN before the seeds').toEqual({});
+    const [dropped, renamed, stale, other] = parts.links();
+    if (dropped === undefined || renamed === undefined || stale === undefined || other === undefined) throw new Error('fixture: fewer than 4 component links');
+    const droppedTarget = realpathSync(dropped);
+    unlinkSync(dropped); // seed DROP
+    const misnamed = `${dirname(renamed)}/seed-misnamed.scenario.json`;
+    renameSync(renamed, misnamed); // seed MISNAME: its target is still linked, but not at its derived path
+    const staleTo = readlinkSync(other);
+    unlinkSync(stale);
+    symlinkSync(staleTo, stale); // seed STALE: a derived path now resolves to ANOTHER part
+    const seeded = new PartLinkAudit().init(home);
+    expect(seeded.unlinkedParts(index), 'the dropped part, by its Index file').toEqual(expect.arrayContaining([droppedTarget]));
+    expect(seeded.misnamed(), 'the misnamed and the stale link, by path').toEqual(expect.arrayContaining([misnamed, stale]));
+    await new M1Catalog().init().store(home); // ONE re-store: relink + prune make the store EQUAL the derivation again
+    expect(new PartLinkAudit().init(home).violations(index), 'repaired: dropped relinked, misnamed pruned, stale relinked').toEqual({});
+    const regular = `${dirname(other)}/seed-regular.scenario.json`;
+    writeFileSync(regular, '{}'); // seed REGULAR FILE: only links live in latest/model/scenarios
+    expect(new PartLinkAudit().init(home).notLink(), 'named before the store refuses it').toEqual([regular]);
+    await expect(new M1Catalog().init().store(home)).rejects.toThrow(`'${regular}' is not a link`);
+    expect(existsSync(regular), 'the regular file is NEVER deleted').toBe(true);
+    rmSync(regular);
+  }, 60000); // WALL: re-derived with the full suite below
+
+  it('S4 (b) seed COLLISION -> the writer REFUSES, naming BOTH parts: two parts of one class and part type whose names differ only in CASE, and two that collide only AFTER sanitizing (a/b vs a_b) — oopExpert R2', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const victim = catalog.classes().find((c) => c.methods.length >= 2);
+    const [first, second] = victim?.methods ?? [];
+    if (victim === undefined || first === undefined || second === undefined) throw new Error('fixture: no class with 2 methods');
+    const names = [first.name, second.name];
+    const home = `${new Scratch().at(import.meta.url).fixture('s4b-collision')}/`;
+    await new NodeJSFolder().init({ name: `${home}EAMD.ucp/Components/X/${victim.component.split('.')[0] ?? ''}` }).create(); // the victim's PACKAGE folder: the index locates it (S4b carrier, interim root) — no path handed to the index
+    try {
+      for (const [a, b] of [[first.name, first.name.toUpperCase()], ['a/b', 'a_b']]) {
+        first.name = a ?? '';
+        second.name = b ?? '';
+        const index = new ScenarioIndex().init({ name: `${home}EAMD.ucp/Scenario/Index` });
+        const own = Mof.store === undefined;
+        if (own) Mof.open(index);
+        try {
+          catalog.attach();
+          await expect(index.put(victim), `${a} vs ${b}`).rejects.toThrow(/collides \(case-folded, after/);
+          await index.put(victim).catch((e: unknown) => {
+            expect(String(e), 'names BOTH parts by uuid').toContain(first.uuid);
+            expect(String(e)).toContain(second.uuid);
+          });
+        } finally {
+          if (own) Mof.close();
+        }
+      }
+    } finally {
+      first.name = names[0] ?? '';
+      second.name = names[1] ?? '';
+    }
+  });
+
+  it("S4b CARRIER — every Definition AUTHORS its owner component key (oopExpert ruling A + P1): authored == owners() == a key COMPOSED from the LOADED classes' own namespace getters (the package = the ONE class that is the root of its own namespace; a class no component holds keys as its OWN namespace) == the LOADED class's generated static component == the STORED unit's component — and it names the folder M1Layout lays out", async () => {
+    const audit = await new CarrierAudit().init();
+    const models = audit.classes;
+    // every NAMED check BEFORE any count — a defect is reported by its class, never as an off-by-one total
+    expect(audit.violations(models), 'the named checks (authoredOff, oracleOff, codeOff, folderOff)').toEqual({});
+    expect(audit.storedOff(audit.stored()), 'storedOff: the live store\'s class units carry the authored key').toEqual([]);
+    // the counts LAST: non-vacuous over every case the rule distinguishes
+    expect(audit.ownNamespaceDiffers(models).length, "NON-VACUITY: >=1 class whose own namespace differs from its owner's").toBeGreaterThan(0);
+    expect(audit.packageOwned(models).length, 'NON-VACUITY: >=1 class the package owns (keyed by its OWN namespace)').toBeGreaterThan(0);
+    expect(audit.stored().length, 'every catalogued class is stored').toBe(models.length);
+  });
+
+  it('S4b CARRIER seeds -> RED BY CLASS NAME: a component-held class authored with its OWN namespace instead of its owner\'s; a package-owned class authored in the Mof.key form; a STORED unit with a stale component; a 2nd class that is the root of its own namespace (both named)', async () => {
+    const audit = await new CarrierAudit().init();
+    const held = audit.ownNamespaceDiffers(audit.classes).find((c) => audit.packageOwned([c]).length === 0);
+    if (held === undefined) throw new Error('fixture: no component-held class whose own namespace differs from its owner\'s');
+    held.component = Mof.key(held.namespace, audit.ownerOf(held)); // its OWN namespace instead of its owner's
+    expect(audit.violations([held]).oracleOff, 'own-namespace seed').toEqual([held.name]);
+    expect(audit.violations([held]).authoredOff).toEqual([held.name]);
+    const pkg = audit.packageName();
+    const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === pkg);
+    if (owned === undefined) throw new Error('fixture: no package-owned class in the package namespace');
+    owned.component = Mof.key(pkg, pkg); // the Mof.key form P1 corrected ('Web4MDA.Web4MDA')
+    expect(audit.violations([owned]), 'Mof.key-form seed').toEqual({ authoredOff: [owned.name], oracleOff: [owned.name], codeOff: [owned.name], folderOff: [owned.name] });
+    const [unit] = audit.stored();
+    if (unit === undefined) throw new Error('fixture: an empty live store');
+    expect(audit.storedOff([{ ...unit, component: `${unit.component}.Stale` }]), 'stale stored component').toEqual([unit.name]);
+    class TwoRoots extends M1Catalog {
+      constructor() {
+        super();
+      }
+      override classes(): ClassModel[] {
+        return [...super.classes(), new ClassModel().init({ name: 'SecondRoot', level: 'M1', language: '', namespace: 'SecondRoot', component: 'SecondRoot' })];
+      }
+    }
+    expect(() => new TwoRoots().init().packageModel(), 'exactly ONE package is failable, not assumed').toThrow(/found 2/);
+    expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`${pkg}.*SecondRoot|SecondRoot.*${pkg}`));
+  });
+
+  it('S4b INTERIM root refusals -> RED BY NAME (oopPO ruling, spec 3bf55984): the package folder found 0 times (no EAMD.ucp/Components at all), and found TWICE at its shallowest depth — both paths named', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const victim = catalog.classNamed('ClassModel');
+    const pkg = victim.component.split('.')[0] ?? '';
+    for (const [fixture, folders, count] of [['s4b-root-none', [], 0], ['s4b-root-twice', ['A', 'B'], 2]] as const) {
+      const home = `${new Scratch().at(import.meta.url).fixture(fixture)}/`;
+      for (const f of folders) await new NodeJSFolder().init({ name: `${home}EAMD.ucp/Components/${f}/${pkg}` }).create();
+      const index = new ScenarioIndex().init({ name: `${home}EAMD.ucp/Scenario/Index` });
+      const own = Mof.store === undefined;
+      if (own) Mof.open(index);
+      try {
+        catalog.attach();
+        await expect(index.put(victim), fixture).rejects.toThrow(`package '${pkg}' found ${count} times`);
+        for (const f of folders) await expect(index.put(victim), `${fixture} names ${f}`).rejects.toThrow(`EAMD.ucp/Components/${f}`);
+      } finally {
+        if (own) Mof.close();
+      }
+    }
+  });
+
   it('R7b + S4 (a) — EVERY unit (class AND part) has ONE type/ link <name>.<uuid>.scenario.json: RELATIVE, resolving, 0 dangling, named by its TARGET uuid; the Index<->type BIJECTION holds BOTH ways', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
@@ -780,7 +1200,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('R7b — a 2nd store() changes NOTHING in type/ either: same link set, same targets, 0 changed bytes', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7b-idempotent')}/`;
+    const home = await packageHome('r7b-idempotent');
     const snapshot = (): string[] => new TypeAudit().init(home).links().map((l) => `${l} -> ${readlinkSync(l)}`).sort();
     await new M1Catalog().init().store(home);
     const before = snapshot();
@@ -796,7 +1216,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('R7b seed DROP ONE PUT -> RED by name: the dropped class has no type/ link (and the bijection still holds for the rest)', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7b-drop')}/`;
+    const home = await packageHome('r7b-drop');
     const [victim, ...rest] = catalog.classes();
     if (victim === undefined) throw new Error('fixture: empty catalog');
     class DropOne extends M1Catalog {
@@ -810,7 +1230,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('S4 (a) seeds -> RED BY NAME on a real store: a PART whose type/ link is dropped is named by its Index file; a type/ link WITHOUT the uuid is named by its link', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('s4a-seeds')}/`;
+    const home = await packageHome('s4a-seeds');
     await new M1Catalog().init().store(home);
     const index = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
     const types = new TypeAudit().init(home);
@@ -830,7 +1250,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('F-C + F-D seeds -> RED BY NAME on a real store: a CONSISTENT rename (link AND its Index record) is named by misnamed(); a DUPLICATE link to one target is named by multiLinked() — no count involved', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('s4a-fcfd-seeds')}/`;
+    const home = await packageHome('s4a-fcfd-seeds');
     await new M1Catalog().init().store(home);
     const index = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`);
     const types = new TypeAudit().init(home);
@@ -981,26 +1401,38 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('F1 MECHANISM — a FRESH store written through the REAL put path (store -> ScenarioIndex.put -> NodeJSFile.link) yields ONLY RELATIVE type/ links, one per UNIT (S4: classes and parts), all resolving', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('f1-relative')}/`;
-    const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs
+    const home = await packageHome('f1-relative');
+    const reference = new OwnCpu().init('STORE same-run REFERENCE workload', Infinity, REFERENCE_CPU_FLOOR); // BEFORE the link spy: its links are not the store's calls
+    await new ReferenceWork().init(home).run();
+    reference.stop();
+    const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs — type/ AND the (b) part links (oopPO R2: both through link())
     let calls = 0;
     let called: string[] = [];
+    let roots = new HeldRoots();
+    let speed: string[] = [];
     try {
-      const speed = new OwnCpu().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_BUDGET, FIRST_STORE_CPU_FLOOR);
+      const store = new OwnCpu().init('STORE FIRST store() of the whole catalog', Infinity, FIRST_STORE_CPU_FLOOR);
       await new M1Catalog().init().store(home);
-      expect(speed.verdict()).toEqual([]);
+      store.stop();
+      speed = new CpuRatio().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_RATIO, reference, store).verdict(); // asserted AFTER the N1 mechanism: the deterministic gate names its defect first
       calls = spy.mock.calls.length;
       called = spy.mock.contexts.map((f) => (f as NodeJSFile).path); // the type path each link CALL wrote — kept even when the prune removes it again
+      roots = new HeldRoots().init([...spy.mock.contexts]); // the file object each link CALL wrote through
     } finally {
       spy.mockRestore();
     }
+    expect(roots.busy(100), 'N1 MECHANISM non-vacuous: BOTH roots (repo home, Scenario root) asked for over MANY links').toEqual([home.slice(0, -1), `${home}EAMD.ucp/Scenario`].sort());
+    expect(roots.violations(), 'N1 MECHANISM: ONE held root folder object per root path across every link').toEqual([]);
+    expect(speed, 'FIRST store coarse LOAD ratio (gross regressions only)').toEqual([]);
     // F-E: the named checks run BEFORE any count. The battery names what is ON DISK after the prune (dangling/absolute/misnamed …);
     // F-E'': a link the put path WROTE and the prune REMOVED again is not on disk, so ghosts() names it from the call record, by path.
     expect(new TypeAudit().init(home).violations(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`)), 'links written by the put path').toEqual({});
-    expect(new TypeAudit().init(home).ghosts(called), 'link CALLS that are not a derived unit\'s type link (written then pruned)').toEqual([]);
+    expect(new PartLinkAudit().init(home).violations(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`)), 'component links written by the put path (S4 b)').toEqual({});
+    expect(new TypeAudit().init(home).ghosts(called, new PartLinkAudit().init(home)), 'link CALLS that are not a derived unit\'s type or component link (written then pruned)').toEqual([]);
     const units = new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).files().length;
+    const componentLinks = new PartLinkAudit().init(home).links().length;
     expect(units).toBeGreaterThan(new M1Catalog().init().classes().length); // non-vacuous: parts are units
-    expect(calls, 'the put path links through NodeJSFile.link, once per unit').toBe(units);
+    expect(calls, 'the put path links through NodeJSFile.link, once per unit (type) + once per part (component)').toBe(units + componentLinks);
     const types = new TypeAudit().init(home);
     expect(types.links().length).toBe(units);
   }, 22000); // WALL (S4a, every unit linked): full-load max 8.71s (F1 MECHANISM timed out at the 8.5s default @63f07b7e; S4a seeds 5.49/6.42s in 2 clean full runs) -> 2.5 x 8.71s, rounded up. Speed: the FIRST-store CPU guard (F1 MECHANISM)
@@ -1015,13 +1447,14 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const real = `${dir}/x.u1.scenario.json`;
     const ghost = `${dir}/x.00000000-0000-4000-8000-000000000000.scenario.json`; // the DANGLEXTRA shape: called, then pruned (never on disk)
     const audit = new TypeAudit().init(home);
-    expect(audit.ghosts([real]), 'GREEN: every call is a derived link').toEqual([]);
-    expect(audit.ghosts([real, ghost, ghost]), 'RED by NAME, once per call').toEqual([resolve(ghost), resolve(ghost)]);
+    const none = new PartLinkAudit().init(`${new Scratch().at(import.meta.url).fixture('fe2-no-parts')}/`); // no component link at all: the derived set is the type links
+    expect(audit.ghosts([real], none), 'GREEN: every call is a derived link').toEqual([]);
+    expect(audit.ghosts([real, ghost, ghost], none), 'RED by NAME, once per call').toEqual([resolve(ghost), resolve(ghost)]);
   });
 
   it('F1 seed — an ABSOLUTE link written IN the real put path -> RED by the link\'s name', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('f1-absolute-seed')}/`;
+    const home = await packageHome('f1-absolute-seed');
     let seeded = '';
     const spy = vi.spyOn(NodeJSFile.prototype, 'link').mockImplementationOnce(async function (this: NodeJSFile, target: string): Promise<NodeJSFile> {
       const fs = await import('node:fs/promises');
@@ -1041,7 +1474,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('R7b seed DANGLE A LINK -> RED by path: an Index file removed under its link is named by the link', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7b-dangle')}/`;
+    const home = await packageHome('r7b-dangle');
     await new M1Catalog().init().store(home);
     const types = new TypeAudit().init(home);
     const victim = types.links()[0] ?? '';
@@ -1052,7 +1485,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('R7b seed DOUBLE-MINT (a uuid minted afresh per run) -> SEEN by name on the 2nd run: S4 names carry the uuid, so nothing collides; O3 PRUNE removes the 1st run\'s units — so EVERY class name is re-linked under a NEW uuid (the identity churn, named), never by two', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7b-remint')}/`;
+    const home = await packageHome('r7b-remint');
     class Reminting extends M1Catalog {
       override classes(): ClassModel[] {
         return super.classes().map((c) => new ClassModel().init({ ...c, uuid: crypto.randomUUID() })); // the seed (typed spread: its PARTS stay typed units — S3 stores them as units)
@@ -1076,7 +1509,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   it('S4 COLLIDE NAMES (two classes, one name) -> BOTH stored, unique BY CONSTRUCTION: two type/ links <name>.<uuid> each resolving to its OWN Index file, nothing overwritten', async () => {
     await M1Catalog.load();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7b-collide')}/`;
+    const home = await packageHome('r7b-collide');
     const [a, b] = new M1Catalog().init().classes();
     if (a === undefined || b === undefined) throw new Error('fixture');
     const kept: ClassModel = a;
@@ -1250,7 +1683,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       }
     }
     for (const [fixture, prunes] of [['o3-prune', true], ['o3-seed-no-prune', false]] as const) {
-      const home = `${scratch.fixture(fixture)}/`;
+      const home = await packageHome(fixture);
       victim.methods = full.classes().find((c) => c.uuid === victim.uuid)?.methods ?? []; // the END, present
       await new RemoveEnd().init().store(home);
       writeFileSync(`${home}EAMD.ucp/Scenario/Index/.gitkeep`, ''); // non-unit content is never pruned
@@ -1307,7 +1740,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('seed IOR-TYPE != MODEL CLASS -> RED by name: a stored ClassModel whose IOR names another Model class comes back as THAT class and storedClass refuses it, naming it', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7a-d-iortype')}/`;
+    const home = await packageHome('r7a-d-iortype');
     await catalog.store(home);
     const victim = catalog.classes()[0];
     const other = catalog.classes().find((c) => c.name === 'AttributeModel');
@@ -1323,7 +1756,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('seed UNLOADED Model-class IOR -> RED by name: an IOR naming a class nobody loaded is a named error, never a guessed class', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
-    const home = `${new Scratch().at(import.meta.url).fixture('r7a-d-unloaded')}/`;
+    const home = await packageHome('r7a-d-unloaded');
     await catalog.store(home);
     const victim = catalog.classes()[0];
     if (victim === undefined) throw new Error('fixture: empty catalog');
@@ -1597,3 +2030,79 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
     ]);
   });
 });
+
+/**
+ * S4b carrier gate (oopExpert ruling A + P1): every class's AUTHORED component against owners(), against a key COMPOSED from
+ * the LOADED classes' own namespace getters (never ClassModel fields, never a layout PATH — the package derived from the loaded
+ * classes too), against the LOADED class's generated `static get component()`, and against the folder M1Layout lays out.
+ * Ownership itself is M1Layout.ownerOf (rule 6) — the one owner derivation, never re-implemented here.
+ */
+class CarrierAudit {
+  private catalog: M1Catalog = new M1Catalog();
+  private loaded: Loaded = new Loaded();
+  private layout: M1Layout | undefined = undefined;
+  constructor() {}
+  async init(): Promise<this> {
+    await M1Catalog.load();
+    this.catalog = new M1Catalog().init();
+    this.loaded = await new Loaded().init();
+    this.layout = M1Layout.pathsOnly(this.catalog);
+    return this;
+  }
+  get classes(): ClassModel[] {
+    return this.catalog.classes();
+  }
+  ownerOf(c: ClassModel): string {
+    if (this.layout === undefined) throw new Error('CarrierAudit: init() first');
+    return this.layout.ownerOf(c);
+  }
+  /** The LOADED class's own static getter `key` ('namespace' | 'component'). */
+  private own(name: string, key: string): string {
+    return String(Reflect.get(this.loaded.ctor(name) as object, key) ?? '');
+  }
+  /** The package, DERIVED from the LOADED classes: the one whose own namespace getter IS its name — exactly one. */
+  packageName(): string {
+    const roots = this.classes.filter((c) => this.own(c.name, 'namespace') === c.name).map((c) => c.name);
+    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must be the root of its own namespace — found ${roots.join(', ')}`);
+    return roots[0] ?? '';
+  }
+  /** The oracle key: a class the package owns keys as its OWN namespace (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
+  oracle(c: ClassModel): string {
+    const owner = this.ownerOf(c);
+    return owner === this.packageName() ? this.own(c.name, 'namespace') : Mof.key(this.own(owner, 'namespace'), owner);
+  }
+  ownNamespaceDiffers(models: ClassModel[]): ClassModel[] {
+    return models.filter((c) => this.own(c.name, 'namespace') !== this.own(this.ownerOf(c), 'namespace'));
+  }
+  packageOwned(models: ClassModel[]): ClassModel[] {
+    const pkg = this.packageName();
+    return models.filter((c) => this.ownerOf(c) === pkg);
+  }
+  /** The named checks over `models` — each a list of class names; only the failing ones are reported. */
+  violations(models: ClassModel[]): Record<string, string[]> {
+    if (this.layout === undefined) throw new Error('CarrierAudit: init() first');
+    const owners = this.catalog.owners();
+    const out: Record<string, string[]> = { authoredOff: [], oracleOff: [], codeOff: [], folderOff: [] };
+    for (const c of models) {
+      if (c.component !== owners[c.name]) out['authoredOff']?.push(c.name);
+      if (c.component !== this.oracle(c)) out['oracleOff']?.push(c.name);
+      if (this.own(c.name, 'component') !== c.component) out['codeOff']?.push(c.name);
+      const folder = this.layout.definitionFolder(c.name).path;
+      if (!folder.endsWith(`/${c.component.split('.').join('/')}/latest/model`) || !existsSync(folder)) out['folderOff']?.push(c.name);
+    }
+    return Object.fromEntries(Object.entries(out).filter(([, names]) => names.length > 0));
+  }
+  /** Every catalogued class's STORED unit in the live store: its name and the component it carries. */
+  stored(): { name: string; component: string }[] {
+    const index = this.catalog.liveIndex();
+    return this.classes.map((c) => {
+      const model = JSON.parse(readFileSync(`${index.name}/${index.pathOf(c.uuid)}`, 'utf8')).model;
+      return { name: c.name, component: String(model.component ?? '') };
+    });
+  }
+  /** The stored units whose component is not the owners() key. */
+  storedOff(units: { name: string; component: string }[]): string[] {
+    const owners = this.catalog.owners();
+    return units.filter((u) => u.component !== owners[u.name]).map((u) => u.name);
+  }
+}

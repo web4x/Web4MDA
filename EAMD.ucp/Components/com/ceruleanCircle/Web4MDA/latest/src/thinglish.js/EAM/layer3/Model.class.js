@@ -9,6 +9,10 @@ export class Model extends Unit {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static companionKeyOf(end) {
     return `${end}Components`;
   }

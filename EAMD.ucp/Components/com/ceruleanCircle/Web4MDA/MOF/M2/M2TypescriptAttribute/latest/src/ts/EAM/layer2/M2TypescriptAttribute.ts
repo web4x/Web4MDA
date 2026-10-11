@@ -12,6 +12,10 @@ export class M2TypescriptAttribute extends M2AbstractAttribute {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2TypescriptAttribute';
+  }
+
   override toSource(): string {
     const a = this.attribute;
     const visibility = a.visibility === 'public' ? '' : `${a.visibility} `;

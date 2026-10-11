@@ -9,6 +9,10 @@ export class Displayable extends Interface {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   get name() {
     throw new Error('Displayable.name: interface member');
   }

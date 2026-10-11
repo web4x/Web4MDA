@@ -18,6 +18,7 @@ export class RepositoryIdDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.RepositoryId',
       isEntry: true,
       typeArguments: { UcpComponent: ['RepositoryIdModel'] },
       imports: [

@@ -13,7 +13,8 @@
     ],
     "definition": "{ [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] }",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Init.01ea6253-37d7-4a53-9d38-27628ddf8fd8.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Init.01ea6253-37d7-4a53-9d38-27628ddf8fd8.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/TypeAliasModel/Init.scenario.json"
     ],
     "copies": []
   },

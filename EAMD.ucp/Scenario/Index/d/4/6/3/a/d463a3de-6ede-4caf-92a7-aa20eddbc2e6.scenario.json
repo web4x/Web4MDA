@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/pathOf.d463a3de-6ede-4caf-92a7-aa20eddbc2e6.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/pathOf.d463a3de-6ede-4caf-92a7-aa20eddbc2e6.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/pathOf.scenario.json"
     ],
     "copies": []
   },

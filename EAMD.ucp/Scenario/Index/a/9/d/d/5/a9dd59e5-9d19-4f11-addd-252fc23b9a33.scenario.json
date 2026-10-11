@@ -18,6 +18,7 @@
       "    level: '',",
       "    language: '',",
       "    namespace: '',",
+      "    component: '',",
       "  })",
       "  .fromModel(catalog)",
       "  .mof(catalog);"
@@ -30,7 +31,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/mofOfWeb4MDA.a9dd59e5-9d19-4f11-addd-252fc23b9a33.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/mofOfWeb4MDA.a9dd59e5-9d19-4f11-addd-252fc23b9a33.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/MethodModel/mofOfWeb4MDA.scenario.json"
     ],
     "copies": []
   },

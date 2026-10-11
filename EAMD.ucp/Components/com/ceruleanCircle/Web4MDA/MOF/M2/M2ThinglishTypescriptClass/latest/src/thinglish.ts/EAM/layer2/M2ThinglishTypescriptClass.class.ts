@@ -15,6 +15,10 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2ThinglishTypescriptClass';
+  }
+
   override get directory(): string {
     return 'thinglish.ts';
   }

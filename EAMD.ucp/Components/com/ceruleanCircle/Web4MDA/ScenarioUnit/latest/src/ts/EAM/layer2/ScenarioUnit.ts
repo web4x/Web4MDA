@@ -14,6 +14,10 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.ScenarioUnit';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ScenarioUnitModel] };
   }

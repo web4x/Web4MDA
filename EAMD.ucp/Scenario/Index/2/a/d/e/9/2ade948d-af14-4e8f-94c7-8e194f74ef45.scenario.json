@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2ade948d-af14-4e8f-94c7-8e194f74ef45",
+  "model": {
+    "uuid": "2ade948d-af14-4e8f-94c7-8e194f74ef45",
+    "references": [],
+    "name": "partFile",
+    "displayName": "part File",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The (b) link entry of a repo-relative part path — a NodeJSFile, which owns isLink(), remove() and link().",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/27fc71b1-f355-4ade-aabd-4f8323340ad3"
+    ],
+    "returnType": "NodeJSFile",
+    "body": [
+      "const file = this.homeFile(path);",
+      "if (file instanceof NodeJSFile) return file;",
+      "throw new Error(`ScenarioIndex: '${path}' is a ${file.constructor.name}, not a NodeJSFile — a (b) link is written through the file unit`);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/partFile.2ade948d-af14-4e8f-94c7-8e194f74ef45.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/partFile.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

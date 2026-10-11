@@ -33,7 +33,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/decideOwner.2d53317f-5471-4ebe-b43a-95ea45168996.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/decideOwner.2d53317f-5471-4ebe-b43a-95ea45168996.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/MethodModel/decideOwner.scenario.json"
     ],
     "copies": []
   },

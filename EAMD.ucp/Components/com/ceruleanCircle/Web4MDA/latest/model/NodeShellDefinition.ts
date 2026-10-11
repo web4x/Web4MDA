@@ -18,6 +18,7 @@ export class NodeShellDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpUnit: ['NodeShellModel'] },
       imports: [

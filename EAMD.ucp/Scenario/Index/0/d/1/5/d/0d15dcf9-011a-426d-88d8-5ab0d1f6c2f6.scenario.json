@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/SecureTransportModel.0d15dcf9-011a-426d-88d8-5ab0d1f6c2f6.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/SecureTransportModel.0d15dcf9-011a-426d-88d8-5ab0d1f6c2f6.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/SecureTransport/latest/model/scenarios/SecureTransport/ImportModel/SecureTransportModel.scenario.json"
     ],
     "copies": []
   },

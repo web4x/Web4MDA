@@ -10,6 +10,10 @@ export abstract class Component extends Tree {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   abstract init(json?: Model | object): this;
 
   abstract get isInitialized(): boolean;

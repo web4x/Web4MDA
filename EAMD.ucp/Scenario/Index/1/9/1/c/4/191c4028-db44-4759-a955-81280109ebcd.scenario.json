@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/companionKeyOf.191c4028-db44-4759-a955-81280109ebcd.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/companionKeyOf.191c4028-db44-4759-a955-81280109ebcd.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/MethodModel/companionKeyOf.scenario.json"
     ],
     "copies": []
   },

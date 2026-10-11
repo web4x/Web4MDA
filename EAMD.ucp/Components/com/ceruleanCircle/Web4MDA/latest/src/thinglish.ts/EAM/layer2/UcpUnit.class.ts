@@ -22,6 +22,10 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [Unit];
   }

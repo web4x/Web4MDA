@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Namespace.ef137725-4b6c-4efc-83b3-752f8bd45dc3.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Namespace.ef137725-4b6c-4efc-83b3-752f8bd45dc3.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/ImportModel/Namespace.scenario.json"
     ],
     "copies": []
   },

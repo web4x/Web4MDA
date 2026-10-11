@@ -13,7 +13,8 @@
     ],
     "definition": "{ [K in keyof M as M[K] extends (...a: never[]) => unknown ? never : Writable<M, K>]: M[K] }",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Json.150a00e2-b292-4c1f-bbce-cdb2678723ff.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Json.150a00e2-b292-4c1f-bbce-cdb2678723ff.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/TypeAliasModel/Json.scenario.json"
     ],
     "copies": []
   },

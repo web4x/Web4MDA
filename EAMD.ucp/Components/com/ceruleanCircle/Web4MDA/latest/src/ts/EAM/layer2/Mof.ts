@@ -37,6 +37,10 @@ export class Mof {
     return 'Web4MDA';
   }
 
+  static get component(): string {
+    return 'Web4MDA';
+  }
+
   /** The MOF model of a class — initialized on first ask, then the same object forever. */
   static of(ctor: object): Mof {
     const cached = Mof.cache.get(ctor);

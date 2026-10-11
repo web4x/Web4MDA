@@ -29,7 +29,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/walk.c447a062-8e61-451a-b7b8-2186ed27f3ad.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/walk.c447a062-8e61-451a-b7b8-2186ed27f3ad.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/MethodModel/walk.scenario.json"
     ],
     "copies": []
   },

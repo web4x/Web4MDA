@@ -21,7 +21,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isMany.92bedd2b-1fe6-4605-b19a-230b4ee1a55b.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isMany.92bedd2b-1fe6-4605-b19a-230b4ee1a55b.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/scenarios/M2AbstractRelationship/MethodModel/isMany.scenario.json"
     ],
     "copies": []
   },

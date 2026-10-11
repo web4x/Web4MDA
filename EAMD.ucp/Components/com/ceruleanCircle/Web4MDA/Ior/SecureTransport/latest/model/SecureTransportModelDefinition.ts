@@ -18,6 +18,7 @@ export class SecureTransportModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.SecureTransport',
       imports: [
         new ImportModel().init({
           uuid: '8a3d00ef-5975-477e-83fe-c6db91b480e2',

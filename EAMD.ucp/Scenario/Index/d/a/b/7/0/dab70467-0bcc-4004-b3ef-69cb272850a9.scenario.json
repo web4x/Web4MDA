@@ -17,6 +17,7 @@
       "    level: '',",
       "    language: '',",
       "    namespace: '',",
+      "    component: '',",
       "  })",
       "  .fromModel()",
       "  .focus('Web4MDA');"
@@ -29,7 +30,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/interfacesOfWeb4MDA.dab70467-0bcc-4004-b3ef-69cb272850a9.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/interfacesOfWeb4MDA.dab70467-0bcc-4004-b3ef-69cb272850a9.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/MethodModel/interfacesOfWeb4MDA.scenario.json"
     ],
     "copies": []
   },

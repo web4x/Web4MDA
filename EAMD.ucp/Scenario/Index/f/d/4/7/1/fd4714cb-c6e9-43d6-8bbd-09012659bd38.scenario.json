@@ -24,7 +24,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/paramToken.fd4714cb-c6e9-43d6-8bbd-09012659bd38.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/paramToken.fd4714cb-c6e9-43d6-8bbd-09012659bd38.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/MethodModel/paramToken.scenario.json"
     ],
     "copies": []
   },

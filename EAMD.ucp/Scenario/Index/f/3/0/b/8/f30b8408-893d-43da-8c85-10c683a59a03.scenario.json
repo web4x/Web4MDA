@@ -13,7 +13,8 @@
     "isOptional": false,
     "isRest": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/uuid.f30b8408-893d-43da-8c85-10c683a59a03.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/uuid.f30b8408-893d-43da-8c85-10c683a59a03.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/ParameterModel/has.uuid.scenario.json"
     ],
     "copies": []
   },

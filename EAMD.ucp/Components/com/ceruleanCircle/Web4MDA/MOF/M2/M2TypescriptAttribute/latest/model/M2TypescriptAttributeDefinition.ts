@@ -17,6 +17,7 @@ export class M2TypescriptAttributeDefinition {
       level: 'M2',
       language: '',
       namespace: 'Web4MDA.MOF.M2',
+      component: 'Web4MDA.MOF.M2.M2TypescriptAttribute',
       isEntry: true,
       imports: [
         new ImportModel().init({

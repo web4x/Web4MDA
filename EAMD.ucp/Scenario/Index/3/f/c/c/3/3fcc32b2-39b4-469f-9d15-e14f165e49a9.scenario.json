@@ -29,7 +29,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/writeFile.3fcc32b2-39b4-469f-9d15-e14f165e49a9.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/writeFile.3fcc32b2-39b4-469f-9d15-e14f165e49a9.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/MethodModel/writeFile.scenario.json"
     ],
     "copies": []
   },

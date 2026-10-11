@@ -16,6 +16,10 @@ export class RadicalOopGate extends UcpComponent<RadicalOopGateModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.RadicalOopGate';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [RadicalOopGateModel] };
   }

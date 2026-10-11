@@ -19,6 +19,7 @@ export class FileServerDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.DefaultFolder',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileServerModel'] },
       imports: [

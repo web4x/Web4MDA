@@ -28,9 +28,41 @@ class Placement {
   init(): this {
     return this;
   }
-  /** Every directory under `root`, descending INTO every folder (a nested `latest` must be visible). */
+  /** The store-output folders this oracle SKIPPED (deduplicated, counted and reported — never a silent skip). */
+  readonly skipped = new Set<string>();
+  private names: { version: string; model: string } | undefined = undefined;
+  /**
+   * STORE OUTPUT, located by names DERIVED from the layout (oopPO R3 condition, no path literal): any folder directly
+   * inside a component's `<Version>/<model>` folder — the layout lays out none there; the store's layout-B links live there.
+   */
+  isStoreOutput(d: string): boolean {
+    if (this.names === undefined) {
+      const layout = new M1Catalog().init().homeLayout();
+      const name = (f: { path: string }): string => f.path.split('/').pop() ?? '';
+      this.names = { version: name(layout.packageFolder()), model: name(layout.definitionFolder(new M1Layout().init().packageName)) };
+    }
+    const parts = d.split('/');
+    return parts.at(-2) === this.names.model && parts.at(-3) === this.names.version;
+  }
+  /**
+   * Every HELD-SOURCE directory under `root`, descending INTO every folder (a nested `latest` must be visible) — but
+   * never into STORE OUTPUT (layout B links, regenerated and pruned by the store, oopPO R1/R3): those are skipped and
+   * counted. An oracle that finds anchors by name searches sources only.
+   */
   dirs(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() && !new M1Catalog().isScratch(`${root}/${e.name}`) ? [`${root}/${e.name}`, ...this.dirs(`${root}/${e.name}`)] : []));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => {
+      const d = `${root}/${e.name}`;
+      if (!e.isDirectory() || new M1Catalog().isScratch(d)) return [];
+      if (this.isStoreOutput(d)) {
+        this.skipped.add(d);
+        return [];
+      }
+      return [d, ...this.dirs(d)];
+    });
+  }
+  /** The Package folder candidates: every held-source directory named like the Package (exactly one is RIGHT). */
+  anchors(root: string, packageName: string): string[] {
+    return this.dirs(root).filter((d) => d.endsWith(`/${packageName}`));
   }
   /** The component placements below the Package folder P: `<ns...>/<C>/latest`, the Package's own `latest` excluded. */
   measured(p: string): string[] {
@@ -243,8 +275,23 @@ describe('T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopT
 
 describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle)', () => {
   const packageName = new M1Layout().init().packageName;
-  const anchors = PLACE.dirs('EAMD.ucp/Components').filter((d) => d.endsWith(`/${packageName}`));
+  const anchors = PLACE.anchors('EAMD.ucp/Components', packageName);
   const p = anchors[0] ?? '';
+
+  it('R3 seed: a derived link folder named like the Package is IGNORED; a duplicate HELD SOURCE folder is RED, naming both', () => {
+    const s = new Scratch().at(import.meta.url).fixture('r3-anchors');
+    mkdirSync(`${s}/EAMD.ucp/Components/a/${packageName}/latest/model/scenarios/${packageName}/MethodModel`, { recursive: true }); // layout B: store output
+    expect(PLACE.anchors(`${s}/EAMD.ucp/Components`, packageName), 'the link folder is not a source').toEqual([`${s}/EAMD.ucp/Components/a/${packageName}`]);
+    mkdirSync(`${s}/EAMD.ucp/Components/b/${packageName}/latest`, { recursive: true }); // the seed: a second HELD Package folder
+    expect(PLACE.anchors(`${s}/EAMD.ucp/Components`, packageName).sort(), 'a duplicate source is named').toEqual([`${s}/EAMD.ucp/Components/a/${packageName}`, `${s}/EAMD.ucp/Components/b/${packageName}`]);
+  });
+
+  it('the anchor search is NON-VACUOUS and reported: CHECKED held dirs / SKIPPED store-output folders / TOTAL', () => {
+    const checked = PLACE.dirs('EAMD.ucp/Components').length;
+    const skipped = [...PLACE.skipped].filter((d) => d.startsWith('EAMD.ucp/Components/')).length;
+    console.log(`R3 anchors: CHECKED ${checked} / SKIPPED ${skipped} store-output folders / TOTAL ${checked + skipped}`);
+    expect(skipped, 'the committed tree holds layout-B links: the skip is exercised, never vacuous').toBeGreaterThan(0);
+  });
 
   it('the Package folder is found (exactly one) and holds its own Version `latest` as a direct child', () => {
     expect(anchors).toHaveLength(1);

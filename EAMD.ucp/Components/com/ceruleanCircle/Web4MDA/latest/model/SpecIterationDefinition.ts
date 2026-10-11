@@ -19,6 +19,7 @@ export class SpecIterationDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       isEntry: true,
       typeArguments: { UcpUnit: ['SpecIterationModel'] },
       imports: [

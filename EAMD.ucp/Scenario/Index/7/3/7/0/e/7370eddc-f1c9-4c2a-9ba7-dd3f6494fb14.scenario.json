@@ -30,7 +30,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/derivedNamespace.7370eddc-f1c9-4c2a-9ba7-dd3f6494fb14.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/derivedNamespace.7370eddc-f1c9-4c2a-9ba7-dd3f6494fb14.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/MethodModel/derivedNamespace.scenario.json"
     ],
     "copies": []
   },

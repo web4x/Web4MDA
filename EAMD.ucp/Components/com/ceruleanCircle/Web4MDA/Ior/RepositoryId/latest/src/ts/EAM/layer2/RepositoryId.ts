@@ -12,6 +12,10 @@ export class RepositoryId extends UcpComponent<RepositoryIdModel> {
     return 'Web4MDA.Ior';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior.RepositoryId';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [RepositoryIdModel] };
   }

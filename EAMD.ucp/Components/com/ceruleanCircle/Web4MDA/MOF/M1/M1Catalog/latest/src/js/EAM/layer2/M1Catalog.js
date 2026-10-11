@@ -28,6 +28,7 @@ import { UcpComponent } from "../../../../../../../../latest/src/js/EAM/layer2/U
 import { DefinitionSource } from "../../../../../../../../latest/src/js/EAM/layer2/DefinitionSource.js";
 import { M2AbstractDependency } from "../../../../../../../M2/M2AbstractDependency/latest/src/js/EAM/layer2/M2AbstractDependency.js";
 class M1Catalog extends UcpComponent {
+  ownerKeys = void 0;
   constructor() {
     super();
   }
@@ -158,6 +159,36 @@ class M1Catalog extends UcpComponent {
     return new ScenarioIndex().init({
       name: `${home}EAMD.ucp/Scenario/Index`
     });
+  }
+  /**
+   * S4b carrier (oopExpert C2, the R2 namespace precedent): each catalogued class's OWNER component key —
+   * `Mof.key(owner namespace, owner name)`, a NAME never a path — derived from ONE layout and memoised (a layout per
+   * call burned 6.5 CPU-s over 106 gets). The SOURCE every Definition's AUTHORED `component` is checked against
+   * (oopExpert ruling A, namespace-exact): the generator renders the authored field into `static get component()`, the
+   * store reads it; a component MOVE leaves them stale until the Definitions are regenerated — the gate REDs, by design.
+   */
+  owners() {
+    if (this.ownerKeys === void 0) {
+      const layout = M1Layout.pathsOnly(this);
+      const pkg = this.packageModel();
+      const keys = {};
+      for (const c of this.classes()) {
+        const owner = this.classNamed(layout.ownerOf(c));
+        keys[c.name] = owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name);
+      }
+      this.ownerKeys = keys;
+    }
+    return this.ownerKeys;
+  }
+  /**
+   * The PACKAGE — DERIVED, never named (oopExpert P1): the one catalogued class that is the ROOT of its own namespace
+   * (`namespace === name`). Exactly one; anything else is refused by name.
+   */
+  packageModel() {
+    const roots = this.classes().filter((c) => c.namespace === c.name);
+    const [pkg] = roots;
+    if (roots.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE class must be the root of its own namespace (the package) \u2014 found ${roots.length}: ${roots.map((c) => c.name).join(", ")}`);
+    return pkg;
   }
   /**
    * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
@@ -339,11 +370,25 @@ class M1Catalog extends UcpComponent {
   async prune(path, dir, root) {
     const version = /^(.*\/latest)(\/|$)/.exec(dir)?.[1] ?? dir;
     const component = this.folderAt(path.dirname(version));
-    if (await component.exists()) await this.pruneBelow(component);
+    if (await component.exists()) {
+      await this.dropDerivedLinks(this.folderAt(`${version}/model/scenarios`));
+      await this.pruneBelow(component);
+    }
     for (let d = component.path; d !== root && d.startsWith(root); d = path.dirname(d)) {
       const folder = this.folderAt(d);
       if (!await folder.exists() || (await folder.list()).length > 0) break;
       await folder.remove();
+    }
+  }
+  /**
+   * oopPO R1: a moved component's `latest/model/scenarios` links are STORE OUTPUT, never held sources — dropped here so the
+   * old component empties; the next store regenerates them at the new place (and prunes). A regular file is no link: left.
+   */
+  async dropDerivedLinks(folder) {
+    if (!await folder.exists()) return;
+    for (const e of await folder.list()) {
+      if (e instanceof DefaultFolder) await this.dropDerivedLinks(e);
+      else if (e instanceof NodeJSFile && await e.isLink()) await e.remove();
     }
   }
   async pruneBelow(folder) {
@@ -376,6 +421,7 @@ class M1Catalog extends UcpComponent {
       level: "M1",
       language: "",
       namespace: "Web4MDA.MOF.M1",
+      component: "Web4MDA.MOF.M1.M1Catalog",
       // the 21 classes this unit imports — DECLARED as model facts like every Definition's (oopPO ruling: never parsed
       // from the source; the gate's independent oracle checks model == code). Keeps dependants(X) complete for move().
       imports: [

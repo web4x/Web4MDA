@@ -11,6 +11,10 @@ export class NodeShell extends UcpUnit<NodeShellModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpUnit: [NodeShellModel] };
   }

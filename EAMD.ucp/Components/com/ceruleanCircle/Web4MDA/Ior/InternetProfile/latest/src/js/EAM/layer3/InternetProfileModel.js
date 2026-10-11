@@ -13,6 +13,10 @@ export class InternetProfileModel extends TaggedProfileModel {
     return 'Web4MDA.Ior';
   }
 
+  static get component() {
+    return 'Web4MDA.Ior.InternetProfile';
+  }
+
   static get referenceEnds() {
     return { objectKey: ObjectKey };
   }

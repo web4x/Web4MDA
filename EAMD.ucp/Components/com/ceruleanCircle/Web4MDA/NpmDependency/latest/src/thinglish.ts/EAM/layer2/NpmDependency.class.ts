@@ -10,6 +10,10 @@ export class NpmDependency extends UcpComponent<NpmDependencyModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.NpmDependency';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [NpmDependencyModel] };
   }

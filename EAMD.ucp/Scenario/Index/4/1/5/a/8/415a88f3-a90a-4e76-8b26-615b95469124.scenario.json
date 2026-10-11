@@ -24,7 +24,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/signature.415a88f3-a90a-4e76-8b26-615b95469124.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/signature.415a88f3-a90a-4e76-8b26-615b95469124.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/MethodModel/signature.scenario.json"
     ],
     "copies": []
   },

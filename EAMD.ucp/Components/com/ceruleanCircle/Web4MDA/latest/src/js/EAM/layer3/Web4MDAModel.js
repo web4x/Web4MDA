@@ -13,4 +13,8 @@ export class Web4MDAModel extends ItemModel {
   static get namespace() {
     return 'Web4MDA';
   }
+
+  static get component() {
+    return 'Web4MDA';
+  }
 }

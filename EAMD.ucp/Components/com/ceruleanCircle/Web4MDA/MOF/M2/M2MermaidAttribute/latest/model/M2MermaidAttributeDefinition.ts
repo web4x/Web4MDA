@@ -17,6 +17,7 @@ export class M2MermaidAttributeDefinition {
       level: 'M2',
       language: '',
       namespace: 'Web4MDA.MOF.M2',
+      component: 'Web4MDA.MOF.M2.M2MermaidAttribute',
       isEntry: true,
       imports: [
         new ImportModel().init({

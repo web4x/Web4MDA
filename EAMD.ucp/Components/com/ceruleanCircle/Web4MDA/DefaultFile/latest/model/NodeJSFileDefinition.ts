@@ -18,6 +18,7 @@ export class NodeJSFileDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.DefaultFile',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -171,6 +172,23 @@ export class NodeJSFileDefinition {
           ],
           visibility: 'public',
           isOverride: true,
+          isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '79869de9-1270-42f2-8fbb-94a7b2d7dd3b',
+          name: 'isLink',
+          description: 'Whether this entry IS a symlink — its own entry, never its target; false when nothing is there (S4b: a prune deletes only links).',
+          returnType: 'Promise<boolean>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'try {',
+            '  return (await fs.lstat(this.path)).isSymbolicLink();',
+            '} catch (error) {',
+            '  if (NodeJSFile.isMissing(error)) return false;',
+            '  throw error;',
+            '}',
+          ],
+          visibility: 'public',
           isAsync: true,
         }),
         new MethodModel().init({

@@ -13,6 +13,10 @@ export class BrowserFile extends DefaultFile implements Process {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.DefaultFile';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [Process];
   }

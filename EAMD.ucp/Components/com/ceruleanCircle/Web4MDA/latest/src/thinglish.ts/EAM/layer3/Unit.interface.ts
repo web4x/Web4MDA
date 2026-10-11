@@ -10,6 +10,10 @@ export abstract class Unit extends Interface {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   abstract get uuid(): string;
 
   abstract get references(): readonly Readonly<RelationshipModel>[];

@@ -15,7 +15,8 @@
     "redefines": "",
     "initializer": "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: undefined,\n  })",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/profile.46b620dc-bdd5-44b1-b2b5-c541cb62bfd0.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/profile.46b620dc-bdd5-44b1-b2b5-c541cb62bfd0.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndexModel/RelationshipModel/profile.scenario.json"
     ],
     "copies": []
   },

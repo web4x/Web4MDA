@@ -10,6 +10,10 @@ export class UnknownTaggedComponent extends TaggedComponent<TaggedComponentModel
     return 'Web4MDA.Ior';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior.UnknownTaggedComponent';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { TaggedComponent: [TaggedComponentModel] };
   }

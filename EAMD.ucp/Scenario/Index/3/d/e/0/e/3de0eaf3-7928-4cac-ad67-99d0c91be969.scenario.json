@@ -26,7 +26,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isReachable.3de0eaf3-7928-4cac-ad67-99d0c91be969.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isReachable.3de0eaf3-7928-4cac-ad67-99d0c91be969.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/MethodModel/isReachable.scenario.json"
     ],
     "copies": []
   },

@@ -17,6 +17,7 @@ export class DefinitionSourceDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '8fb61eaa-18a6-4da7-855d-9b6ed5a56416',

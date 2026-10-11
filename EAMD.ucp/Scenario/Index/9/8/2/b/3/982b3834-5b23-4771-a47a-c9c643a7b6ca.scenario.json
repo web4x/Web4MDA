@@ -21,7 +21,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/namespaceReturnType.982b3834-5b23-4771-a47a-c9c643a7b6ca.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/namespaceReturnType.982b3834-5b23-4771-a47a-c9c643a7b6ca.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/MethodModel/namespaceReturnType.scenario.json"
     ],
     "copies": []
   },

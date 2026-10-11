@@ -10,6 +10,10 @@ export class M3Method extends M3Element {
     return 'Web4MDA.MOF.M3';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M3.M3Method';
+  }
+
   static get typeArguments() {
     return { M3Element: [MethodModel] };
   }

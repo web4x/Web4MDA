@@ -22,6 +22,10 @@ export class M1Sample extends UcpComponent {
     return 'Web4MDA.MOF.M1';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M1.M1Sample';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [ClassModel] };
   }
@@ -132,6 +136,7 @@ export class M1Sample extends UcpComponent {
       level: '',
       language: '',
       namespace: '',
+      component: '',
     };
   }
 

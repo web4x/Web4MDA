@@ -15,5 +15,9 @@ export abstract class File extends Tree {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.DefaultFile';
+  }
+
   abstract get path(): string;
 }

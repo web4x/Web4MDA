@@ -8,4 +8,8 @@ export class Displayable extends Interface {
   static get namespace() {
     return 'Web4MDA';
   }
+
+  static get component() {
+    return 'Web4MDA';
+  }
 }

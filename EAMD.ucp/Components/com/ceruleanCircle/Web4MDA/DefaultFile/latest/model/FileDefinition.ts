@@ -17,6 +17,7 @@ export class FileDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.DefaultFile',
       isAbstract: true,
       isInterface: true,
       imports: [

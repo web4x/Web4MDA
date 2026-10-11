@@ -11,7 +11,8 @@
     "typeParameters": [],
     "definition": "new () => Model",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/ModelClass.1decb069-e938-448e-ac72-0ee6785dd5d4.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/ModelClass.1decb069-e938-448e-ac72-0ee6785dd5d4.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/TypeAliasModel/ModelClass.scenario.json"
     ],
     "copies": []
   },

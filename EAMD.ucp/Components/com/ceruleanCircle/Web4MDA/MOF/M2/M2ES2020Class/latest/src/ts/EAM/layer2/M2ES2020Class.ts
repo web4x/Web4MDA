@@ -36,6 +36,10 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2ES2020Class';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
   }
@@ -165,6 +169,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
       level: 'M2',
       language: 'ES2020',
       namespace: '',
+      component: '',
     };
   }
 
@@ -227,6 +232,16 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   /** Every class's OWN static namespace getter (spec/ior.md rule 9, option A): the registry keys <namespace>.<Name> at module load. */
   protected namespaceLines(c: ClassModel): string[] {
     return ['', `  static ${this.overrideKeyword(c)}get namespace()${this.namespaceReturnType()} {`, `    return '${c.namespace}';`, '  }'];
+  }
+
+  /**
+   * Every class's OWN static component getter (S4b carrier, oopExpert ruling A — namespace-exact): the OWNER
+   * component's qualified key, rendered from the AUTHORED model field (checked against `M1Catalog.owners()` by the
+   * gate) — a NAME, never a path. A model that authors no component (a diagram model) gets no getter.
+   */
+  protected componentLines(c: ClassModel): string[] {
+    if (c.component === '') return [];
+    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];
   }
 
   protected namespaceReturnType(): string {
@@ -342,7 +357,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   protected constructorLines(c: ClassModel): string[] {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.namespaceLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];
+    return [...ctor, ...this.namespaceLines(c), ...this.componentLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];
   }
 
   protected methodLines(m: MethodModel, _c: ClassModel): string[] {

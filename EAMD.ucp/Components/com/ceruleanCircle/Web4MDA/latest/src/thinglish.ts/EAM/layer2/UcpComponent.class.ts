@@ -21,6 +21,10 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [Displayable, Component, Folder];
   }

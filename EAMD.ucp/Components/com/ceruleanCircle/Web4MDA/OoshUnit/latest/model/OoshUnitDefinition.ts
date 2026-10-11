@@ -18,6 +18,7 @@ export class OoshUnitDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.OoshUnit',
       isEntry: true,
       typeArguments: { UcpComponent: ['OoshUnitModel'] },
       imports: [

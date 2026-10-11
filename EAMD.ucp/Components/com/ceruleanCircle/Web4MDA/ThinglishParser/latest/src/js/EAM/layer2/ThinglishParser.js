@@ -13,6 +13,10 @@ export class ThinglishParser extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.ThinglishParser';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [ThinglishParserModel] };
   }

@@ -18,6 +18,7 @@ export class ObjectKeyDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.ObjectKey',
       isEntry: true,
       typeArguments: { UcpComponent: ['ObjectKeyModel'] },
       imports: [

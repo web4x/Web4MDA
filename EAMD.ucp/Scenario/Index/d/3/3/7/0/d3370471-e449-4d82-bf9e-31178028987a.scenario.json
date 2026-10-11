@@ -11,6 +11,7 @@
     "level": "M1",
     "language": "",
     "namespace": "Web4MDA.MOF.M1",
+    "component": "Web4MDA.MOF.M1.M1Class",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,

@@ -19,6 +19,10 @@ export abstract class Model extends Unit {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   static companionKeyOf(end: string): string {
     return `${end}Components`;
   }

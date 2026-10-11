@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/install.30c29b33-b0f1-4849-aa11-7170176702ab.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/install.30c29b33-b0f1-4849-aa11-7170176702ab.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/MethodModel/install.scenario.json"
     ],
     "copies": []
   },

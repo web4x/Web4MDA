@@ -18,6 +18,7 @@ export class NamespaceDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.Namespace',
       isEntry: true,
       imports: [
         new ImportModel().init({

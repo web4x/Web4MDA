@@ -225,7 +225,7 @@ const REFUSERS = ['DefaultFile', 'BrowserFile'];
  * `ln -s`. Still EXACT: its body must be EXACTLY this one implementation (any other body stays RED), and link calls are
  * allowed ONLY on the lines of that body — nowhere else.
  */
-/** R7b: the ONE link CALLER — the store linking a stored Model into type/ — allowed only with EXACTLY this body (S3: it moved from putModel into storeModel, which stores parts first). */
+/** R7b: the ONE link CALLER — the store linking a stored Model into type/ and (S4b projection b, oopPO R2) a part into its component's scenarios, both through the declared DefaultFile.link() — allowed only with EXACTLY this body (S3: it moved from putModel into storeModel, which stores parts first). */
 const CALLERS: Record<string, string[]> = {
   'ScenarioIndex.storeModel': [
     'const ior = this.iorOf(unit);',
@@ -234,14 +234,25 @@ const CALLERS: Record<string, string[]> = {
     'const members = Reflect.get(unit, end);',
     'if (!Array.isArray(members)) continue;',
     'const iors = [];',
-    'for (const part of members) iors.push(await this.storeModel(part, ior)); // parts FIRST: an owner never names an IOR that is not stored',
+    'for (const part of members) iors.push(await this.storeModel(part, ior, partLinks)); // parts FIRST: an owner never names an IOR that is not stored',
     'Reflect.set(model, end, iors);',
     '}',
     'await this.shardOf(unit.uuid).create();',
     'const file = this.fileOf(unit.uuid);',
     'const typePath = this.typePathOf(unit); // EVERY unit, class or part (S4 projection a) — the same derivation prune() keeps',
     'await this.typeFile(typePath).link(file.path);',
-    'const links = [typePath];',
+    "const partLink = partLinks.get(unit.uuid); // S4b projection (b): a PART also lives in its owning component's latest/model/scenarios",
+    'if (partLink !== undefined) {',
+    'const entry = this.partFile(partLink);',
+    'try {',
+    'await entry.link(file.path);',
+    '} catch (refused) {',
+    'if (!(await entry.isLink())) throw refused; // a regular file here is refused by name, never replaced',
+    'await entry.remove(); // a STALE derived link is STORE OUTPUT (R1): replaced, never a source',
+    'await entry.link(file.path);',
+    '}',
+    '}',
+    'const links = partLink === undefined ? [typePath] : [typePath, partLink]; // a class: 1 link, a part: 2 (scenario.md)',
     'await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE',
     'return ior;',
   ],

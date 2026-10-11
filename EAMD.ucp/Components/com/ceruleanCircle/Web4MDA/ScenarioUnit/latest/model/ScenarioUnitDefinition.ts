@@ -19,6 +19,7 @@ export class ScenarioUnitDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.ScenarioUnit',
       isEntry: true,
       typeArguments: { UcpComponent: ['ScenarioUnitModel'] },
       imports: [

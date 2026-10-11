@@ -17,6 +17,7 @@ export class NpmPackageModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.NpmPackage',
       imports: [
         new ImportModel().init({
           uuid: 'c2f92e27-1a48-4a5e-8eff-e0c1d57794a7',

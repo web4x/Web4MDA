@@ -23,6 +23,10 @@ export class M1Sample extends UcpComponent<ClassModel> {
     return 'Web4MDA.MOF.M1';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M1.M1Sample';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
   }
@@ -133,6 +137,7 @@ export class M1Sample extends UcpComponent<ClassModel> {
       level: '',
       language: '',
       namespace: '',
+      component: '',
     };
   }
 

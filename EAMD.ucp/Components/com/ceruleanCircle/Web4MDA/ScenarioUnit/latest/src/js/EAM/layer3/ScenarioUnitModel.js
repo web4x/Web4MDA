@@ -16,6 +16,10 @@ export class ScenarioUnitModel extends ItemModel {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.ScenarioUnit';
+  }
+
   static get referenceEnds() {
     return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
   }

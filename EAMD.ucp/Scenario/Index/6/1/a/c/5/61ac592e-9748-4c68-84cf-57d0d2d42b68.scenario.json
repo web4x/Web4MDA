@@ -20,6 +20,7 @@
       "  level: 'M1',",
       "  language: 'OOSH',",
       "  namespace: '',",
+      "  component: '',",
       "});",
       "const lines = source.split('\\n');",
       "let seenFunction = false;",
@@ -86,7 +87,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/parse.61ac592e-9748-4c68-84cf-57d0d2d42b68.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/parse.61ac592e-9748-4c68-84cf-57d0d2d42b68.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/MethodModel/parse.scenario.json"
     ],
     "copies": []
   },

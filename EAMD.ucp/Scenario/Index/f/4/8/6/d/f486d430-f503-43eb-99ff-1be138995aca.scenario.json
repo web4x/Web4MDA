@@ -13,7 +13,8 @@
     "isOptional": false,
     "isRest": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/e.f486d430-f503-43eb-99ff-1be138995aca.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/e.f486d430-f503-43eb-99ff-1be138995aca.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/ParameterModel/edgeLine.e.scenario.json"
     ],
     "copies": []
   },

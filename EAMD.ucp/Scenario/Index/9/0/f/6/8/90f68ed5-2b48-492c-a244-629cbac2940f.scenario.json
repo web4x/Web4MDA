@@ -24,7 +24,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/endLine.90f68ed5-2b48-492c-a244-629cbac2940f.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/endLine.90f68ed5-2b48-492c-a244-629cbac2940f.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/scenarios/M2ThingClass/MethodModel/endLine.scenario.json"
     ],
     "copies": []
   },

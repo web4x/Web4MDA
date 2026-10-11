@@ -31,7 +31,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/opposite.7cbf32e2-5b4d-40c6-8bad-b41881bfccf8.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/opposite.7cbf32e2-5b4d-40c6-8bad-b41881bfccf8.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/scenarios/M3Relationship/MethodModel/opposite.scenario.json"
     ],
     "copies": []
   },
