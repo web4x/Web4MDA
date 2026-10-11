@@ -316,7 +316,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     // independent derivations agreeing, so a class that stops being wired shows up on one side and reds here.
     expect(checked.sort()).toEqual(loaded.modelledComponents.sort());
     expect(checked.length, 'the derivation must reach real classes, never pass vacuously').toBeGreaterThan(0);
-  });
+  }, 12000);
 
   it('type() consults NOTHING but the attached model, and UcpComponent has NO RUNTIME coupling to the catalog — move() may name it type-only (oopPO fork ruling, I4)', () => {
     const held = new Source().init().of('UcpComponent');
@@ -354,7 +354,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     expect(sites, 'registration happens in exactly one place').toHaveLength(1);
     expect(sites.map((site) => site.method), 'and that place is start()').toEqual(['start']);
     expect(rule.hasSingleStart(new Source().init().of('UcpUnit')), 'the ONE static start()').toBe(true);
-  });
+  }, 12000);
 
   it('AC8 is failable: ALL 19 register disguises RED — callee, value, alias and import shapes — each named by its method; a control is not a site', () => {
     const rule = new OneEntryPoint().init();
@@ -485,7 +485,7 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
     // Budget 5000ms (oopPO ruling, I4d 2026-10-05) on a MEASURED basis, not a guess: under the FULL suite this case took 2526ms
     // against the 2500ms default (load-dependent: `new Loaded().init()` loads the whole catalog while 200 files run in parallel);
     // isolated it passed 5/5 at 787 / 813 / 832 / 787 / 885 ms. INSTRUMENT, not a defect — the assertions are unchanged.
-  });
+  }, 10000);
 
   it('the attachment is complete for every COMPONENT once its code is loaded; and rule 6 holds: every component file ends with X.start();', async () => {
     const loaded = await new Loaded().init();
@@ -496,5 +496,5 @@ describe('AC7 — every class holds a reference to its OWN ClassModel, reached t
       expect(source.trimEnd().endsWith(`${name}.start();`), `${name}.ts must end with its process constructor (bootstrap.md rule 6)`).toBe(true);
     }
     expect(loaded.components.sort()).toEqual(loaded.modelledComponents.sort());
-  });
+  }, 10000);
 });

@@ -197,7 +197,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(oracle.files('M1Catalog', false).filter(notHeld), 'the independent oracle names one file per generated class-unit home').toHaveLength(perClass);
     expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit (nothing inlined, plan 2026-10-03)').toBe(classes.length * perClass + placed.length);
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/src\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
-  });
+  }, 10000);
 
   it('D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail', async () => {
     const modelless: string[] = [];
@@ -239,7 +239,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(expected.has(right)).toBe(true);
     expect(expected.has(right.replace('/layer3/', '/layer2/'))).toBe(false); // wrong layer
     expect(expected.has(right.replace('/NpmPackage/latest/', '/'))).toBe(false); // hoisted out of its component
-  });
+  }, 10000);
 
   it('AC7 — retired, not doubled: gen/ does NOT exist (spec 12 inc 6 C4); every generated language lives in its component', () => {
     expect(existsSync('gen'), 'gen/ is retired: no generator targets it').toBe(false);

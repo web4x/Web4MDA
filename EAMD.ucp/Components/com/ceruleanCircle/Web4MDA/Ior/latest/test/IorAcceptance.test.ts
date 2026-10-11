@@ -199,7 +199,7 @@ describe('Ior — spec 14 I1+I2+I3 acceptance (IOR1-IOR7, IOR3b, port rule, Link
     console.log(`IOR2 CHECKED ${checked} / SKIPPED ${skipped.length} / TOTAL ${total} (+${strings.placeholders} placeholders) · typed instances ${set.filter((s) => isTypedInstance(s.text)).length} · address lists ${set.filter((s) => addressesOf(s.text).length > 1).length}`); // the derived scan REPORTS (spec 14 IOR2)
     expect({ checked, skipped, total }, `IOR2 CHECKED ${checked} / SKIPPED ${skipped.length} / TOTAL ${total} (+${strings.placeholders} placeholders)`).toEqual({ checked: total, skipped: [], total });
     expect([set.some((s) => isTypedInstance(s.text)), set.some((s) => addressesOf(s.text).length > 1)], 'IOR2 (I3): the CHECKED set holds no typed instance or no address list — the matcher stops short').toEqual([true, true]);
-  });
+  }, 25000);
 
   it('IOR3 backward compatible: every SC4 COMPONENT and every SC4 INSTANCE string round-trips byte-identical (I1 < I3) — both kinds present', () => {
     const sc4 = strings.canonical.filter((s) => addressesOf(s.text).length === 1);

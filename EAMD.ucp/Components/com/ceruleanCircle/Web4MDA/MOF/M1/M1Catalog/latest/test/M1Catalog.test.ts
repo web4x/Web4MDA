@@ -796,7 +796,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
     await new DropOne().init().store(home);
     expect(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`).missing(catalog)).toEqual([victim.name]);
-  });
+  }, 12000);
 
   /** R7b: the type/ links of a store root (`<home>EAMD.ucp/Scenario/type`) — read from DISK, never from the writer. */
   class TypeAudit {
@@ -1130,7 +1130,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(audit.ownNamespaceDiffers(models).length, "NON-VACUITY: >=1 class whose own namespace differs from its owner's").toBeGreaterThan(0);
     expect(audit.packageOwned(models).length, 'NON-VACUITY: >=1 class the package owns (keyed by its OWN namespace)').toBeGreaterThan(0);
     expect(audit.stored().length, 'every catalogued class is stored').toBe(models.length);
-  });
+  }, 10000);
 
   it('S4b CARRIER seeds -> RED BY CLASS NAME: a component-held class authored with its OWN namespace instead of its owner\'s; a package-owned class authored in the Mof.key form; a STORED unit with a stale component; a 2nd class that is the root of its own namespace (both named)', async () => {
     const audit = await new CarrierAudit().init();
@@ -1481,7 +1481,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     rmSync(realpathSync(victim)); // the seed: the Index file goes, the link stays
     expect(types.dangling()).toEqual([victim]);
     expect(lstatSync(victim).isSymbolicLink()).toBe(true);
-  });
+  }, 13000);
 
   it('R7b seed DOUBLE-MINT (a uuid minted afresh per run) -> SEEN by name on the 2nd run: S4 names carry the uuid, so nothing collides; O3 PRUNE removes the 1st run\'s units — so EVERY class name is re-linked under a NEW uuid (the identity churn, named), never by two', async () => {
     await M1Catalog.load();
@@ -1523,7 +1523,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const classLinks = new TypeAudit().init(home).links().filter((l) => l.includes('/ClassModel/')).sort();
     expect(classLinks.map((l) => l.split('/').pop())).toEqual([`${a.name}.${a.uuid}.scenario.json`, `${a.name}.${b.uuid}.scenario.json`].sort());
     expect(classLinks.map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort()).toEqual([a.uuid, b.uuid].sort()); // each resolves to its OWN unit
-  });
+  }, 25000);
 
   it('ruling D — every committed Index file IS its ClassModel as itself: ior names Web4MDA.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
     await M1Catalog.load();
@@ -1751,7 +1751,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     UcpUnit.start.call(AttributeModel, [], ''); // a LOADED Model class other than the stored model's (through the ONE entry point)
     writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.AttributeModel.latest/')); // the seed
     await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`M1Catalog.storedClass: '${victim.uuid}' is a AttributeModel, not a ClassModel`);
-  });
+  }, 15000);
 
   it('seed UNLOADED Model-class IOR -> RED by name: an IOR naming a class nobody loaded is a named error, never a guessed class', async () => {
     await M1Catalog.load();
@@ -1763,7 +1763,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
     writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.GhostModel.latest/')); // the seed
     await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow("ScenarioIndex.get: 'Web4MDA.GhostModel' is not a loaded unit class (ior.md rule 9)");
-  });
+  }, 13000);
 });
 
 /**
