@@ -11,6 +11,10 @@ export class ObjectKey extends UcpComponent<ObjectKeyModel> {
     return 'Web4MDA.Ior';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior.ObjectKey';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ObjectKeyModel] };
   }

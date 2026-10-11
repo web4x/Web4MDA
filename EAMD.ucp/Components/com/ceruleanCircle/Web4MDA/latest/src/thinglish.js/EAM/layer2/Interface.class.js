@@ -5,6 +5,10 @@ export class Interface {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get implements() {
     return [];
   }

@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/isOverride.d1081027-3976-40a2-a8b7-c480a2a28636.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/isOverride.d1081027-3976-40a2-a8b7-c480a2a28636.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/AttributeModel/AttributeModel/isOverride.scenario.json"
     ],
     "copies": []
   },

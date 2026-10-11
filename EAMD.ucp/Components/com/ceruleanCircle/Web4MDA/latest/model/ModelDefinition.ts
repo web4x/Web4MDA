@@ -19,6 +19,7 @@ export class ModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       isAbstract: true,
       imports: [
         new ImportModel().init({

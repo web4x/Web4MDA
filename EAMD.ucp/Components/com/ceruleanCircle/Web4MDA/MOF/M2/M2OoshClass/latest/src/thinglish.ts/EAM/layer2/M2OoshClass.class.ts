@@ -23,6 +23,10 @@ export class M2OoshClass extends M2ES2020Class {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2OoshClass';
+  }
+
   override get extension(): string {
     return '';
   }
@@ -78,6 +82,7 @@ export class M2OoshClass extends M2ES2020Class {
       level: 'M1',
       language: 'OOSH',
       namespace: '',
+      component: '',
     });
     const lines = source.split('\n');
     let seenFunction = false;

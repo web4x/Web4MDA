@@ -21,7 +21,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/rendersDefaultChains.e9f316ac-5054-444a-abb0-fbe6a45ec4a3.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/rendersDefaultChains.e9f316ac-5054-444a-abb0-fbe6a45ec4a3.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/MethodModel/rendersDefaultChains.scenario.json"
     ],
     "copies": []
   },

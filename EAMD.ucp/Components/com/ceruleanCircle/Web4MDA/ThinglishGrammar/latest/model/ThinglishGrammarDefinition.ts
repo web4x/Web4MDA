@@ -19,6 +19,7 @@ export class ThinglishGrammarDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.ThinglishGrammar',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishGrammarModel'] },
       imports: [

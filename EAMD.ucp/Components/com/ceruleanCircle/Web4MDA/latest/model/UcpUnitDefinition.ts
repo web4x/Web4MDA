@@ -19,6 +19,7 @@ export class UcpUnitDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
       imports: [

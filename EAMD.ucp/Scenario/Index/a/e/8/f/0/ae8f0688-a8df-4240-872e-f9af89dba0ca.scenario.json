@@ -13,15 +13,20 @@
     ],
     "returnType": "Promise<string[]>",
     "body": [
+      "await this.locate(units);",
       "const keep = units.flatMap((u) => this.unitsOf(u));",
       "const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));",
       "const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));",
+      "const partLinks = new Set(units.flatMap((u) => [...this.partLinksOf(u).values()].map((p) => this.homeFile(p).path))); // S4b (b): the SAME derivation storeModel() links",
       "const index = new NodeJSFolder().init({",
       "  name: this.path,",
       "});",
       "const removed = [];",
       "for (const file of await this.filesUnder(index)) if (this.isUnitFile(file) && !files.has(file.path)) removed.push((await file.remove()).path);",
       "for (const file of await this.filesUnder(this.scenarioRoot.folder('type'))) if (this.isUnitFile(file) && !links.has(file.path)) removed.push((await file.remove()).path);",
+      "for (const root of await this.scenarioRootsUnder(this.homeRoot.folder('EAMD.ucp').folder('Components'))) {",
+      "  for (const file of await this.filesUnder(root)) if (this.isUnitFile(file) && !partLinks.has(file.path)) removed.push((await this.removeLink(file)).path);",
+      "}",
       "return removed;"
     ],
     "visibility": "public",
@@ -32,7 +37,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/prune.ae8f0688-a8df-4240-872e-f9af89dba0ca.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/prune.ae8f0688-a8df-4240-872e-f9af89dba0ca.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/prune.scenario.json"
     ],
     "copies": []
   },

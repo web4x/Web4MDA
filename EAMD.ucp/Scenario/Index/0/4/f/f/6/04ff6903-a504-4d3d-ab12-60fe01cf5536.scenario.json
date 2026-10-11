@@ -29,7 +29,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/createExisting.04ff6903-a504-4d3d-ab12-60fe01cf5536.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/createExisting.04ff6903-a504-4d3d-ab12-60fe01cf5536.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/scenarios/M2ThingClass/MethodModel/createExisting.scenario.json"
     ],
     "copies": []
   },

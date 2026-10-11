@@ -9,6 +9,10 @@ export class Authority extends Interface {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   get profile() {
     throw new Error('Authority.profile: interface member');
   }

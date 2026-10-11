@@ -46,7 +46,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/captureBody.25b26d24-6042-40e1-b804-4dd86e400b96.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/captureBody.25b26d24-6042-40e1-b804-4dd86e400b96.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/MethodModel/captureBody.scenario.json"
     ],
     "copies": []
   },

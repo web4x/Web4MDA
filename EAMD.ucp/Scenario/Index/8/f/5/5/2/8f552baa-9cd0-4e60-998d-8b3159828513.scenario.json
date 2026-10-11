@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/methodTypeParametersText.8f552baa-9cd0-4e60-998d-8b3159828513.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/methodTypeParametersText.8f552baa-9cd0-4e60-998d-8b3159828513.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/MethodModel/methodTypeParametersText.scenario.json"
     ],
     "copies": []
   },

@@ -9,6 +9,10 @@ export class Folder extends File {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   get children() {
     throw new Error('Folder.children: interface member');
   }

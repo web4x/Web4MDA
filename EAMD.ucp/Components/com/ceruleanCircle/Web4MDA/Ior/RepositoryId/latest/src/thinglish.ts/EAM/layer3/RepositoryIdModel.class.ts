@@ -13,6 +13,10 @@ export class RepositoryIdModel extends ItemModel {
     return 'Web4MDA.Ior';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior.RepositoryId';
+  }
+
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
     return { namespace: Namespace, version: Version };
   }

@@ -19,6 +19,7 @@ export class M2AbstractDependencyDefinition {
       level: 'M2',
       language: '',
       namespace: 'Web4MDA.MOF.M2',
+      component: 'Web4MDA.MOF.M2.M2AbstractDependency',
       isEntry: true,
       imports: [
         new ImportModel().init({

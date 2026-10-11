@@ -14,6 +14,10 @@ export class IorModel extends ItemModel {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Ior';
+  }
+
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
     return { typeId: RepositoryId, profiles: InternetProfile };
   }

@@ -10,6 +10,10 @@ export class Version extends Namespace {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.Version';
+  }
+
   static latest(component) {
     return Version.named('latest', component);
   }

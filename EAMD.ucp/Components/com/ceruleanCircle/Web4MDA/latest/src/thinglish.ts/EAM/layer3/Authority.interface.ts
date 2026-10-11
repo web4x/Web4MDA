@@ -10,5 +10,9 @@ export abstract class Authority extends Interface {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   abstract get profile(): InternetProfile | undefined;
 }

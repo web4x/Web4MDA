@@ -19,6 +19,7 @@ export class M3ClassDefinition {
       level: 'M3',
       language: '',
       namespace: 'Web4MDA.MOF.M3',
+      component: 'Web4MDA.MOF.M3.M3Class',
       isEntry: true,
       typeArguments: { M3Element: ['ClassModel'] },
       imports: [
@@ -129,6 +130,7 @@ export class M3ClassDefinition {
             "  level: 'M3',",
             "  language: '',",
             "  namespace: '',",
+            "  component: '',",
             '};',
           ],
           visibility: 'protected',

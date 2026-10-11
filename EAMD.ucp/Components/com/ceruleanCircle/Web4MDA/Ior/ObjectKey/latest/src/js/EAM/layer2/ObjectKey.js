@@ -11,6 +11,10 @@ export class ObjectKey extends UcpComponent {
     return 'Web4MDA.Ior';
   }
 
+  static get component() {
+    return 'Web4MDA.Ior.ObjectKey';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [ObjectKeyModel] };
   }

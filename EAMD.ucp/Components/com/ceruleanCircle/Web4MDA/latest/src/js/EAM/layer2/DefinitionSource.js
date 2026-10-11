@@ -8,6 +8,10 @@ export class DefinitionSource {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   definition(c, prefix) {
     const types = this.modelTypes(c).filter((t) => t !== 'ClassModel').sort();
     return [

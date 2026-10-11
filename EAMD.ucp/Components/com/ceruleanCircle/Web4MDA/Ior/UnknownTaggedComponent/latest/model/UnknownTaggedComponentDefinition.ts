@@ -17,6 +17,7 @@ export class UnknownTaggedComponentDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.UnknownTaggedComponent',
       isEntry: true,
       typeArguments: { TaggedComponent: ['TaggedComponentModel'] },
       imports: [

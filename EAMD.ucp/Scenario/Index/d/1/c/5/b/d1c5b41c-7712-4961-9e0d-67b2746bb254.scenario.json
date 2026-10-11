@@ -13,7 +13,8 @@
     ],
     "returnType": "Promise<this>",
     "body": [
-      "await this.storeModel(unit, '');",
+      "await this.locate([unit]);",
+      "await this.storeModel(unit, '', this.partLinksOf(unit));",
       "return this;"
     ],
     "visibility": "private",
@@ -24,7 +25,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/putModel.d1c5b41c-7712-4961-9e0d-67b2746bb254.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/putModel.d1c5b41c-7712-4961-9e0d-67b2746bb254.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/putModel.scenario.json"
     ],
     "copies": []
   },

@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/trails.82f00254-cc49-4379-b419-51261be9f1af.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/trails.82f00254-cc49-4379-b419-51261be9f1af.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/scenarios/M2ThingClass/AttributeModel/trails.scenario.json"
     ],
     "copies": []
   },

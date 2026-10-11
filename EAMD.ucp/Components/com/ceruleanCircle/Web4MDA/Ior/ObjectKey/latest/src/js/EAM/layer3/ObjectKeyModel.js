@@ -12,6 +12,10 @@ export class ObjectKeyModel extends ItemModel {
     return 'Web4MDA.Ior';
   }
 
+  static get component() {
+    return 'Web4MDA.Ior.ObjectKey';
+  }
+
   static get referenceEnds() {
     return { repositoryId: RepositoryId };
   }

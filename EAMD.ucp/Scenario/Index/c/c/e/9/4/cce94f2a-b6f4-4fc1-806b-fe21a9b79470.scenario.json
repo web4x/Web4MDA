@@ -13,7 +13,8 @@
     "isOptional": false,
     "isRest": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/braceLine.cce94f2a-b6f4-4fc1-806b-fe21a9b79470.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ParameterModel/latest/braceLine.cce94f2a-b6f4-4fc1-806b-fe21a9b79470.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/ParameterModel/captureBody.braceLine.scenario.json"
     ],
     "copies": []
   },

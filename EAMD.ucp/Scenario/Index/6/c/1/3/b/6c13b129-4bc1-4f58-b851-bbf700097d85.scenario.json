@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/6c13b129-4bc1-4f58-b851-bbf700097d85",
+  "model": {
+    "uuid": "6c13b129-4bc1-4f58-b851-bbf700097d85",
+    "references": [],
+    "name": "homeFile",
+    "displayName": "home File",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The entry of a repo-relative path, rooted where this store is rooted.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/acb7a3d0-023a-4e4a-9400-e873387adb40"
+    ],
+    "returnType": "DefaultFile",
+    "body": [
+      "const segments = path.split('/');",
+      "const name = segments.pop() ?? '';",
+      "return this.descend(this.homeRoot, segments).file(name);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/homeFile.6c13b129-4bc1-4f58-b851-bbf700097d85.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/homeFile.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

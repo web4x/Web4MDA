@@ -17,6 +17,10 @@ export class ScenarioIndexModel extends FileModel {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.ScenarioIndex';
+  }
+
   static get referenceEnds() {
     return { profile: InternetProfile };
   }

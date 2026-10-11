@@ -21,6 +21,10 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return 'Web4MDA.MOF.M2';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M2.M2PlantUmlClass';
+  }
+
   get extension() {
     return 'puml';
   }

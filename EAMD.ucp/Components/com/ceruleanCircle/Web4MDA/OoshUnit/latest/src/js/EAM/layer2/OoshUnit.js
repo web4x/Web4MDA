@@ -12,6 +12,10 @@ export class OoshUnit extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.OoshUnit';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [OoshUnitModel] };
   }

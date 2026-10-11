@@ -16,6 +16,7 @@ export class ViewDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       isAbstract: true,
       isInterface: true,
       imports: [

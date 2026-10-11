@@ -23,7 +23,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/superclass.9b53927c-1bc8-4553-8bbc-36ea657c3535.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/superclass.9b53927c-1bc8-4553-8bbc-36ea657c3535.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/ClassModel/MethodModel/superclass.scenario.json"
     ],
     "copies": []
   },

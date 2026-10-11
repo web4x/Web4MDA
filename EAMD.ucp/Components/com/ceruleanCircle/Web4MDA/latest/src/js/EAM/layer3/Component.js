@@ -9,4 +9,8 @@ export class Component extends Tree {
   static get namespace() {
     return 'Web4MDA';
   }
+
+  static get component() {
+    return 'Web4MDA';
+  }
 }

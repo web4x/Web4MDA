@@ -12,6 +12,10 @@ export class M2ES2020Attribute extends M2AbstractAttribute {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2ES2020Attribute';
+  }
+
   override toSource(): string {
     const a = this.attribute;
     return `${a.isStatic ? 'static ' : ''}${a.name} = ${a.initializer};`;

@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isPackageSegment.bbca2551-03da-4162-80ec-4fb09d5d4351.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/isPackageSegment.bbca2551-03da-4162-80ec-4fb09d5d4351.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/MethodModel/isPackageSegment.scenario.json"
     ],
     "copies": []
   },

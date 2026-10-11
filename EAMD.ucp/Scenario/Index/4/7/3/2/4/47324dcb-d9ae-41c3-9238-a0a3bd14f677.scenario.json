@@ -16,6 +16,7 @@
       "  level: '',",
       "  language: '',",
       "  namespace: '',",
+      "  component: '',",
       "};"
     ],
     "visibility": "protected",
@@ -26,7 +27,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/defaults.47324dcb-d9ae-41c3-9238-a0a3bd14f677.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/defaults.47324dcb-d9ae-41c3-9238-a0a3bd14f677.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/MethodModel/defaults.scenario.json"
     ],
     "copies": []
   },

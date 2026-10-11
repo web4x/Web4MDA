@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Interface.27947869-9d51-487c-9d49-f42ceb6e4cba.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/Interface.27947869-9d51-487c-9d49-f42ceb6e4cba.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/ImportModel/Interface.scenario.json"
     ],
     "copies": []
   },

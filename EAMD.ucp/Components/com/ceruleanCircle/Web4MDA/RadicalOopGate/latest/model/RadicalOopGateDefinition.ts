@@ -18,6 +18,7 @@ export class RadicalOopGateDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.RadicalOopGate',
       isEntry: true,
       typeArguments: { UcpComponent: ['RadicalOopGateModel'] },
       imports: [

@@ -15,7 +15,8 @@
     "redefines": "",
     "initializer": "",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/extends_UcpComponent.e8cbf30b-36d6-4227-9d99-6316177c5bd6.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/extends_UcpComponent.e8cbf30b-36d6-4227-9d99-6316177c5bd6.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/scenarios/TaggedComponent/RelationshipModel/extends_UcpComponent.scenario.json"
     ],
     "copies": []
   },

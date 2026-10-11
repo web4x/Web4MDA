@@ -21,6 +21,10 @@ export class M2ThingClass extends M2ES2020Class {
     return 'Web4MDA.MOF.M2';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M2.M2ThingClass';
+  }
+
   get extension() {
     return 'class.thing';
   }

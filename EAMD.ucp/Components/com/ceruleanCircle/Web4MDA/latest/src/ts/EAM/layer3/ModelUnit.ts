@@ -19,6 +19,10 @@ export abstract class ModelUnit extends Model {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   /** S2 (spec/model-json.md storage rule C): this model's PART members → part class name, generated from M1Catalog.partEnds. */
   static get partEnds(): Record<string, string> {
     return { references: 'RelationshipModel' };

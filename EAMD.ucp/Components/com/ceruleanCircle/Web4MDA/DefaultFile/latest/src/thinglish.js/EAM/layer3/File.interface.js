@@ -9,6 +9,10 @@ export class File extends Tree {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.DefaultFile';
+  }
+
   get path() {
     throw new Error('File.path: interface member');
   }

@@ -50,6 +50,10 @@ export abstract class Model extends Unit {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   /**
    * The ONE owner of the companion key (spec/model-json.md A1-owner, AC12d): the name under which an end's tagged IOR
    * components travel BESIDE its IOR string (ior.md rule 6). Every writer and reader asks this; none spells the suffix.

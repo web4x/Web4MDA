@@ -41,7 +41,8 @@
       "M extends Model"
     ],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/parse.16e42920-6eb6-414e-b078-28c11289861a.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/parse.16e42920-6eb6-414e-b078-28c11289861a.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/MethodModel/parse.scenario.json"
     ],
     "copies": []
   },

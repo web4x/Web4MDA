@@ -10,6 +10,10 @@ export class UnknownTaggedComponent extends TaggedComponent {
     return 'Web4MDA.Ior';
   }
 
+  static get component() {
+    return 'Web4MDA.Ior.UnknownTaggedComponent';
+  }
+
   static get typeArguments() {
     return { TaggedComponent: [TaggedComponentModel] };
   }

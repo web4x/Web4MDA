@@ -5,6 +5,10 @@ export class Defaults {
     return 'Web4MDA';
   }
 
+  static get component(): string {
+    return 'Web4MDA';
+  }
+
   static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
     return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
   }

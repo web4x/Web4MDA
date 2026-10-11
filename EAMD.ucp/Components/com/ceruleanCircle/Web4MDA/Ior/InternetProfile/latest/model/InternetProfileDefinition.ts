@@ -18,6 +18,7 @@ export class InternetProfileDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.InternetProfile',
       isEntry: true,
       typeArguments: { TaggedProfile: ['InternetProfileModel'] },
       imports: [

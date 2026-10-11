@@ -12,6 +12,10 @@ export class M2AbstractDependency extends M2AbstractCollection {
     return 'Web4MDA.MOF.M2';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M2.M2AbstractDependency';
+  }
+
   over(catalog) {
     this.catalog = catalog;
     return this;

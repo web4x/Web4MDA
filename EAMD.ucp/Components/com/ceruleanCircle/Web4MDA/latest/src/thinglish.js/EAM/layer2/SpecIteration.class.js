@@ -10,6 +10,10 @@ export class SpecIteration extends UcpUnit {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get typeArguments() {
     return { UcpUnit: [SpecIterationModel] };
   }

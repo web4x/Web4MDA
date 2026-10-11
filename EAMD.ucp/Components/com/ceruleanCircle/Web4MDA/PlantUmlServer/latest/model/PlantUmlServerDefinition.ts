@@ -19,6 +19,7 @@ export class PlantUmlServerDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.PlantUmlServer',
       isEntry: true,
       typeArguments: { UcpComponent: ['PlantUmlServerModel'] },
       imports: [

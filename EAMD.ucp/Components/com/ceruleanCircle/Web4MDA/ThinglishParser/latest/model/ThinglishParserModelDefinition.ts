@@ -17,6 +17,7 @@ export class ThinglishParserModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.ThinglishParser',
       imports: [
         new ImportModel().init({
           uuid: 'd96c32fd-fc5c-4446-882e-d42a7cb5781b',

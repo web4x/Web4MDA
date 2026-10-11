@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/toSource.bb2ac046-dd7f-4e22-a207-8f758c96f0f1.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/toSource.bb2ac046-dd7f-4e22-a207-8f758c96f0f1.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidAttribute/latest/model/scenarios/M2MermaidAttribute/MethodModel/toSource.scenario.json"
     ],
     "copies": []
   },

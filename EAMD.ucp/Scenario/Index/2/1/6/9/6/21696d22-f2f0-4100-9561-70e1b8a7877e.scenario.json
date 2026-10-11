@@ -23,7 +23,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/overrideKeyword.21696d22-f2f0-4100-9561-70e1b8a7877e.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/overrideKeyword.21696d22-f2f0-4100-9561-70e1b8a7877e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/MethodModel/overrideKeyword.scenario.json"
     ],
     "copies": []
   },

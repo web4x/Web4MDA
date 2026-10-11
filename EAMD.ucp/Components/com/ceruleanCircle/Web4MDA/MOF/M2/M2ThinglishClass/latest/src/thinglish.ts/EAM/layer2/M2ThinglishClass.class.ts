@@ -15,6 +15,10 @@ export class M2ThinglishClass extends M2ES2020Class {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2ThinglishClass';
+  }
+
   override get directory(): string {
     return 'thinglish.js';
   }

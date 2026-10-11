@@ -13,6 +13,10 @@ export class DefaultFolder extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.DefaultFolder';
+  }
+
   static get implements() {
     return [Folder];
   }

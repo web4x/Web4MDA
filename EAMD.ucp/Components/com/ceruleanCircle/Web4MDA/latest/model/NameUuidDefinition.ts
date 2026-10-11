@@ -16,6 +16,7 @@ export class NameUuidDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       methods: [
         new MethodModel().init({
           uuid: 'e73dd784-4b2b-405c-9a01-30c9c513c0cf',

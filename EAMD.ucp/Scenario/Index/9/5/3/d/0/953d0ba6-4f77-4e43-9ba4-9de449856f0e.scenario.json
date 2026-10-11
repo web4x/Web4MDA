@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/953d0ba6-4f77-4e43-9ba4-9de449856f0e",
+  "model": {
+    "uuid": "953d0ba6-4f77-4e43-9ba4-9de449856f0e",
+    "references": [],
+    "name": "scenariosOf",
+    "displayName": "scenarios Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative — from the unit's OWN data (oopExpert C2): its `component` key (a NAME), segment by segment below the folder holding its package (located once, `locate`). '' = no component key, no projection.",
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/9d13856b-d4d6-4beb-906e-782cda1cd610"
+    ],
+    "returnType": "string",
+    "body": [
+      "const key = String(Reflect.get(unit, 'component') ?? '');",
+      "if (key === '') return '';",
+      "const pkg = key.split('.')[0] ?? '';",
+      "const parent = this.packages.get(pkg);",
+      "if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);",
+      "return `${parent}/${key.split('.').join('/')}/latest/model/scenarios`;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/scenariosOf.953d0ba6-4f77-4e43-9ba4-9de449856f0e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/scenariosOf.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

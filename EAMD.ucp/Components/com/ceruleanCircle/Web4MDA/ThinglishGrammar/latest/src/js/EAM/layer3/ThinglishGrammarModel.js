@@ -30,4 +30,8 @@ version           = "latest" | "prod" | tag ;`;
   static get namespace() {
     return 'Web4MDA';
   }
+
+  static get component() {
+    return 'Web4MDA.ThinglishGrammar';
+  }
 }

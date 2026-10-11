@@ -90,6 +90,7 @@ class Held {
   private walk(root: string, dir: string): void {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
+      if (e.isDirectory() && p.endsWith('/latest/model/scenarios')) continue; // store OUTPUT (layout B links), never a held source — realise drops it, the store regenerates it (oopPO R1/R3)
       if (e.isDirectory() && !new M1Catalog().isScratch(p)) this.walk(root, p);
       else if (/\/(model|test)\/|\/src\/ts\//.test(p.slice(root.length))) this.files.set(p.slice(root.length), readFileSync(p, 'utf8')); // judged RELATIVE to the package: the copy itself may live in latest/test/gen (scratch law)
     }

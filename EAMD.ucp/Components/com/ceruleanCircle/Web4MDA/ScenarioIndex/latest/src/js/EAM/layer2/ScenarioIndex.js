@@ -10,12 +10,18 @@ import { SpecIteration } from '../../../../../../latest/src/js/EAM/layer2/SpecIt
 import { Model } from '../../../../../../latest/src/js/EAM/layer3/Model.js';
 
 export class ScenarioIndex extends DefaultFolder {
+  roots = new Map();
+  packages = new Map();
   constructor() {
     super();
   }
 
   static get namespace() {
     return 'Web4MDA';
+  }
+
+  static get component() {
+    return 'Web4MDA.ScenarioIndex';
   }
 
   static get typeArguments() {
@@ -29,6 +35,40 @@ export class ScenarioIndex extends DefaultFolder {
   get profile() {
     const m = this.model;
     return m instanceof ScenarioIndexModel ? m.profile : undefined;
+  }
+
+  scenariosOf(unit) {
+    const key = String(Reflect.get(unit, 'component') ?? '');
+    if (key === '') return '';
+    const pkg = key.split('.')[0] ?? '';
+    const parent = this.packages.get(pkg);
+    if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);
+    return `${parent}/${key.split('.').join('/')}/latest/model/scenarios`;
+  }
+
+  async locate(units) {
+    for (const unit of units) {
+      const pkg = String(Reflect.get(unit, 'component') ?? '').split('.')[0] ?? '';
+      if (pkg === '' || this.packages.has(pkg)) continue;
+      let level = [['EAMD.ucp', 'Components']];
+      let hits = level.slice(0, 0);
+      while (level.length > 0 && hits.length === 0) {
+        const next = level.slice(0, 0);
+        for (const segments of level) {
+          const folder = this.descend(this.homeRoot, segments);
+          if (!(await folder.exists())) continue; // an absent EAMD.ucp/Components finds 0 — the named refusal fires, never an ENOENT
+          for (const entry of await folder.list()) {
+            const name = entry.path.split('/').pop() ?? '';
+            if (!(entry instanceof DefaultFolder) || name === 'latest') continue;
+            if (name === pkg) hits.push(segments);
+            else next.push([...segments, name]);
+          }
+        }
+        level = next;
+      }
+      if (hits.length !== 1) throw new Error(`ScenarioIndex: package '${pkg}' found ${hits.length} times under EAMD.ucp/Components at its shallowest depth${hits.length === 0 ? '' : ` (${hits.map((h) => h.join('/')).join(', ')})`} — its folder must be unique`);
+      this.packages.set(pkg, (hits[0] ?? []).join('/'));
+    }
   }
 
   pathOf(uuid) {
@@ -90,31 +130,104 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   async putModel(unit) {
-    await this.storeModel(unit, '');
+    await this.locate([unit]);
+    await this.storeModel(unit, '', this.partLinksOf(unit));
     return this;
   }
 
-  async storeModel(unit, ownerIor) {
+  async storeModel(unit, ownerIor, partLinks) {
     const ior = this.iorOf(unit);
     const model = { ...unit.toJSON() };
     for (const end of Object.keys(Reflect.get(unit.constructor, 'partEnds') ?? {})) {
       const members = Reflect.get(unit, end);
       if (!Array.isArray(members)) continue;
       const iors = [];
-      for (const part of members) iors.push(await this.storeModel(part, ior)); // parts FIRST: an owner never names an IOR that is not stored
+      for (const part of members) iors.push(await this.storeModel(part, ior, partLinks)); // parts FIRST: an owner never names an IOR that is not stored
       Reflect.set(model, end, iors);
     }
     await this.shardOf(unit.uuid).create();
     const file = this.fileOf(unit.uuid);
     const typePath = this.typePathOf(unit); // EVERY unit, class or part (S4 projection a) — the same derivation prune() keeps
     await this.typeFile(typePath).link(file.path);
-    const links = [typePath];
+    const partLink = partLinks.get(unit.uuid); // S4b projection (b): a PART also lives in its owning component's latest/model/scenarios
+    if (partLink !== undefined) {
+      const entry = this.partFile(partLink);
+      try {
+        await entry.link(file.path);
+      } catch (refused) {
+        if (!(await entry.isLink())) throw refused; // a regular file here is refused by name, never replaced
+        await entry.remove(); // a STALE derived link is STORE OUTPUT (R1): replaced, never a source
+        await entry.link(file.path);
+      }
+    }
+    const links = partLink === undefined ? [typePath] : [typePath, partLink]; // a class: 1 link, a part: 2 (scenario.md)
     await file.write(JSON.stringify({ ior: ior, model: { ...model, links: links, copies: [] }, ownerIor: ownerIor }, null, 2)); // ruling D: the Model AS ITSELF; parts BY REFERENCE
     return ior;
   }
 
   typePathOf(unit) {
     return ScenarioUnit.from({ ior: this.iorOf(unit), model: { uuid: unit.uuid, name: Reflect.get(unit, 'name') ?? '' }, ownerIor: '' }).typePath;
+  }
+
+  partLinksOf(unit) {
+    const links = new Map();
+    const root = this.scenariosOf(unit);
+    if (root !== '') this.partLinksBelow(unit, [], `${root}/${this.segmentOf(unit)}`, new Map(), links);
+    return links;
+  }
+
+  partLinksBelow(holder, chain, folder, seen, links) {
+    for (const end of Object.keys(Reflect.get(holder.constructor, 'partEnds') ?? {})) {
+      const members = Reflect.get(holder, end);
+      if (!Array.isArray(members)) continue;
+      for (const part of members) {
+        const path = [...chain, this.segmentOf(part)];
+        const key = `${part.constructor.name}/${path.join('.')}`;
+        const other = seen.get(key.toLowerCase());
+        if (other !== undefined) throw new Error(`ScenarioIndex.put: ${folder}/${key} collides (case-folded, after '/' and space -> '_') with ${other.constructor.name} '${String(Reflect.get(other, 'name') ?? '')}' ${other.uuid} — part '${String(Reflect.get(part, 'name') ?? '')}' ${part.uuid}: two parts would share one link`);
+        seen.set(key.toLowerCase(), part);
+        links.set(part.uuid, `${folder}/${key}.scenario.json`);
+        this.partLinksBelow(part, path, folder, seen, links);
+      }
+    }
+  }
+
+  segmentOf(unit) {
+    const name = String(Reflect.get(unit, 'name') ?? '').split('/').join('_').split(' ').join('_');
+    return name === '' ? unit.uuid : name;
+  }
+
+  partFile(path) {
+    const file = this.homeFile(path);
+    if (file instanceof NodeJSFile) return file;
+    throw new Error(`ScenarioIndex: '${path}' is a ${file.constructor.name}, not a NodeJSFile — a (b) link is written through the file unit`);
+  }
+
+  get homeRoot() {
+    const at = this.path.lastIndexOf('EAMD.ucp/');
+    return this.root(at <= 0 ? '.' : this.path.slice(0, at - 1));
+  }
+
+  homeFile(path) {
+    const segments = path.split('/');
+    const name = segments.pop() ?? '';
+    return this.descend(this.homeRoot, segments).file(name);
+  }
+
+  async scenarioRootsUnder(folder) {
+    if (!(await folder.exists())) return [];
+    const roots = [];
+    for (const entry of await folder.list()) {
+      if (!(entry instanceof DefaultFolder)) continue;
+      if (entry.path.split('/').pop() !== 'latest') roots.push(...(await this.scenarioRootsUnder(entry)));
+      else if (await entry.folder('model').folder('scenarios').exists()) roots.push(entry.folder('model').folder('scenarios'));
+    }
+    return roots;
+  }
+
+  async removeLink(file) {
+    if (!(file instanceof NodeJSFile) || !(await file.isLink())) throw new Error(`ScenarioIndex.prune: '${file.path}' is not a link — only links live in latest/model/scenarios; refusing to delete it`);
+    return file.remove();
   }
 
   unitsOf(unit) {
@@ -127,15 +240,20 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   async prune(units) {
+    await this.locate(units);
     const keep = units.flatMap((u) => this.unitsOf(u));
     const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));
     const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));
+    const partLinks = new Set(units.flatMap((u) => [...this.partLinksOf(u).values()].map((p) => this.homeFile(p).path))); // S4b (b): the SAME derivation storeModel() links
     const index = new NodeJSFolder().init({
       name: this.path,
     });
     const removed = [];
     for (const file of await this.filesUnder(index)) if (this.isUnitFile(file) && !files.has(file.path)) removed.push((await file.remove()).path);
     for (const file of await this.filesUnder(this.scenarioRoot.folder('type'))) if (this.isUnitFile(file) && !links.has(file.path)) removed.push((await file.remove()).path);
+    for (const root of await this.scenarioRootsUnder(this.homeRoot.folder('EAMD.ucp').folder('Components'))) {
+      for (const file of await this.filesUnder(root)) if (this.isUnitFile(file) && !partLinks.has(file.path)) removed.push((await this.removeLink(file)).path);
+    }
     return removed;
   }
 
@@ -154,10 +272,17 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   get scenarioRoot() {
-    const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.';
-    return new NodeJSFolder().init({
-      name: parent,
+    return this.root(this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.');
+  }
+
+  root(name) {
+    const held = this.roots.get(name);
+    if (held !== undefined) return held;
+    const created = new NodeJSFolder().init({
+      name: name,
     });
+    this.roots.set(name, created);
+    return created;
   }
 
   typeFile(typePath) {

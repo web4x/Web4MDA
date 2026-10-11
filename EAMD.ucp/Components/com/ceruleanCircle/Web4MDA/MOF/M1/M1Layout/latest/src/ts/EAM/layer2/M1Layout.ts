@@ -45,6 +45,10 @@ export class M1Layout extends UcpComponent<FileModel> {
     return 'Web4MDA.MOF.M1';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M1.M1Layout';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [FileModel] };
   }

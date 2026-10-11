@@ -15,6 +15,10 @@ export class FileServer extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.DefaultFolder';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [FileServerModel] };
   }

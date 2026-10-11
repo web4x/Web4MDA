@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2AbstractRelationship.81d5fb1e-2dae-49ac-89a1-ec7a5966204c.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2AbstractRelationship.81d5fb1e-2dae-49ac-89a1-ec7a5966204c.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/ImportModel/M2AbstractRelationship.scenario.json"
     ],
     "copies": []
   },

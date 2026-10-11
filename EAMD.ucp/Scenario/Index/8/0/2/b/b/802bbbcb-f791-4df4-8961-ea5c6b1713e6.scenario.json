@@ -29,7 +29,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/admit.802bbbcb-f791-4df4-8961-ea5c6b1713e6.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/admit.802bbbcb-f791-4df4-8961-ea5c6b1713e6.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/FileServer/MethodModel/admit.scenario.json"
     ],
     "copies": []
   },

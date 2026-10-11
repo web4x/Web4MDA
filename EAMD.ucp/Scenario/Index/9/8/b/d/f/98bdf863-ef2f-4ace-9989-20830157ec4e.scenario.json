@@ -30,7 +30,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/confine.98bdf863-ef2f-4ace-9989-20830157ec4e.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/confine.98bdf863-ef2f-4ace-9989-20830157ec4e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/FileServer/MethodModel/confine.scenario.json"
     ],
     "copies": []
   },

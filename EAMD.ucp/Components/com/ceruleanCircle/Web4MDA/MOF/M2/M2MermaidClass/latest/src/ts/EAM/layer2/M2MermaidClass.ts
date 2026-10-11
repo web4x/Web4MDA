@@ -20,6 +20,10 @@ export class M2MermaidClass extends M2ES2020Class {
     return 'Web4MDA.MOF.M2';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M2.M2MermaidClass';
+  }
+
   override get extension(): string {
     return 'mmd';
   }

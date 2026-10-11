@@ -15,6 +15,10 @@ export class Web4MDA extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [Web4MDAModel] };
   }

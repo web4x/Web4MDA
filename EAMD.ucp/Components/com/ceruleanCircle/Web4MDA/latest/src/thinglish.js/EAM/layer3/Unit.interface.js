@@ -9,6 +9,10 @@ export class Unit extends Interface {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   get uuid() {
     throw new Error('Unit.uuid: interface member');
   }

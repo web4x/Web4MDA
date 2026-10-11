@@ -30,7 +30,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/sourceOf.b3229737-d570-4773-ab6c-f1726b1a058f.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/sourceOf.b3229737-d570-4773-ab6c-f1726b1a058f.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/MethodModel/sourceOf.scenario.json"
     ],
     "copies": []
   },

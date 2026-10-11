@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/instanceUuid.b7e44c6d-30d6-4430-ac80-2a75f6266a44.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/instanceUuid.b7e44c6d-30d6-4430-ac80-2a75f6266a44.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/ObjectKey/latest/model/scenarios/ObjectKeyModel/AttributeModel/instanceUuid.scenario.json"
     ],
     "copies": []
   },

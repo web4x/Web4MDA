@@ -35,7 +35,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/fromReference.7c4b9f7e-cd26-4d86-9e4c-cb5b92d42d2a.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/fromReference.7c4b9f7e-cd26-4d86-9e4c-cb5b92d42d2a.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/MethodModel/fromReference.scenario.json"
     ],
     "copies": []
   },

@@ -12,6 +12,7 @@ interface ClassModel extends ItemModel {
   attribute level: 'M1' | 'M2' | 'M3' | '' = ''
   attribute language = ''
   attribute namespace = ''
+  attribute component = ''
   attribute version = Defaults.version
   attribute isAbstract = false
   attribute isInterface = false

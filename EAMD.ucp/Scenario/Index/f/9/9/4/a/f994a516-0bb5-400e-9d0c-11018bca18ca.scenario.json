@@ -11,10 +11,7 @@
     "parameters": [],
     "returnType": "NodeJSFolder",
     "body": [
-      "const parent = this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.';",
-      "return new NodeJSFolder().init({",
-      "  name: parent,",
-      "});"
+      "return this.root(this.path.includes('/') ? this.path.slice(0, this.path.lastIndexOf('/')) : '.');"
     ],
     "visibility": "private",
     "isStatic": false,
@@ -24,7 +21,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/scenarioRoot.f994a516-0bb5-400e-9d0c-11018bca18ca.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/scenarioRoot.f994a516-0bb5-400e-9d0c-11018bca18ca.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/scenarioRoot.scenario.json"
     ],
     "copies": []
   },

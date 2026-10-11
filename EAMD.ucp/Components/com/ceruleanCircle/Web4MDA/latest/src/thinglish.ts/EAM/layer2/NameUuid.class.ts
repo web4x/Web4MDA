@@ -5,6 +5,10 @@ export class NameUuid {
     return 'Web4MDA';
   }
 
+  static get component(): string {
+    return 'Web4MDA';
+  }
+
   of(seed: string): string {
     const h = this.sha1(seed); // pure (no node:crypto): identical digest, so the uuids are byte-identical
     const variant = ((parseInt(h[16] ?? '8', 16) & 0x3) | 0x8).toString(16);

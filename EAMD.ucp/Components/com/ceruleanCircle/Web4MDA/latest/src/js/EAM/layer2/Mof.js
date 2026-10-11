@@ -16,6 +16,10 @@ export class Mof {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static of(ctor) {
     const cached = Mof.cache.get(ctor);
     if (cached !== undefined) return cached;

@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/license.e5084a34-44e3-468b-aef3-0df6053775d4.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/license.e5084a34-44e3-468b-aef3-0df6053775d4.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackageModel/AttributeModel/license.scenario.json"
     ],
     "copies": []
   },

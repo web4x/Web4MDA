@@ -19,6 +19,7 @@ export class ClassModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '84445119-8257-45a3-bfe7-eb9eba307a24',
@@ -74,6 +75,13 @@ export class ClassModelDefinition {
         new AttributeModel().init({
           uuid: 'dd22c2fa-c304-45e5-bbc9-4dfde6ae96ce',
           name: 'namespace',
+          type: '',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: '27dacd63-266c-411a-b451-2a4e844d561a',
+          name: 'component',
           type: '',
           visibility: 'public',
           initializer: "''",

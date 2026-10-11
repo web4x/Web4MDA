@@ -11,6 +11,10 @@ export class M3Method extends M3Element<MethodModel> {
     return 'Web4MDA.MOF.M3';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M3.M3Method';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { M3Element: [MethodModel] };
   }

@@ -18,6 +18,7 @@ export class InternetProfileModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA.Ior',
+      component: 'Web4MDA.Ior.InternetProfile',
       imports: [
         new ImportModel().init({
           uuid: 'e9239ec6-a717-4933-9fb9-28950d8e5a26',

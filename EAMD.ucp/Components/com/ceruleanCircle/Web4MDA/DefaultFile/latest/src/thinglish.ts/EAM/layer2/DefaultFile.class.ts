@@ -12,6 +12,10 @@ export class DefaultFile extends UcpComponent<FileModel> implements File {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.DefaultFile';
+  }
+
   static override get implements(): Array<typeof Interface> {
     return [File];
   }

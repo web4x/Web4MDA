@@ -12,6 +12,10 @@ export class Link extends UcpComponent<LinkModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.Link';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [LinkModel] };
   }

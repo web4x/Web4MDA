@@ -25,7 +25,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/svg.4a51bf24-9095-4204-b252-7402d3931a50.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/svg.4a51bf24-9095-4204-b252-7402d3931a50.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/MethodModel/svg.scenario.json"
     ],
     "copies": []
   },

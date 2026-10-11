@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2AbstractRelationship.68343594-2ac6-46eb-a780-02e494dc0715.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/M2AbstractRelationship.68343594-2ac6-46eb-a780-02e494dc0715.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/ImportModel/M2AbstractRelationship.scenario.json"
     ],
     "copies": []
   },

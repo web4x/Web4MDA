@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/port.1b5322c5-894a-4140-911a-9b97207ace4c.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/port.1b5322c5-894a-4140-911a-9b97207ace4c.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/FileServerModel/AttributeModel/port.scenario.json"
     ],
     "copies": []
   },

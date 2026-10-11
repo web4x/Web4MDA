@@ -11,7 +11,8 @@
     "typeParameters": [],
     "definition": "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version'",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/DefaultedKey.428416c5-b6c1-42e2-a6bf-00f8ffb096d2.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/DefaultedKey.428416c5-b6c1-42e2-a6bf-00f8ffb096d2.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/TypeAliasModel/DefaultedKey.scenario.json"
     ],
     "copies": []
   },

@@ -10,6 +10,10 @@ export class Component extends Tree {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   init(json) {
     throw new Error('Component.init: interface member');
   }

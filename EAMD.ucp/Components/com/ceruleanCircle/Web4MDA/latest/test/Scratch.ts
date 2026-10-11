@@ -298,7 +298,7 @@ export class Scratch {
     const scratchDirs = this.scratchDirs(from, catalog);
     const walk = (src: string, dst: string): void => {
       if (!scratchDirs.some((d) => d.startsWith(`${src}/`))) {
-        cpSync(src, dst, { recursive: true });
+        cpSync(src, dst, { recursive: true, verbatimSymlinks: true }); // a link is copied AS ITS TEXT: node otherwise rewrites a RELATIVE target to an ABSOLUTE one into the source tree (S4b part links live in Components — measured: all 1791 differed)
         return;
       }
       mkdirSync(dst, { recursive: true });

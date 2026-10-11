@@ -23,6 +23,10 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.NpmPackage';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [NpmPackageModel] };
   }

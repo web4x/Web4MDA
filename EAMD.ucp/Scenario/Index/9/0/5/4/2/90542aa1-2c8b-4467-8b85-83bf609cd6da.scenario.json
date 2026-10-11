@@ -16,6 +16,7 @@
       "  level: 'M2',",
       "  language: 'ES2020',",
       "  namespace: '',",
+      "  component: '',",
       "};"
     ],
     "visibility": "protected",
@@ -26,7 +27,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/defaults.90542aa1-2c8b-4467-8b85-83bf609cd6da.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/defaults.90542aa1-2c8b-4467-8b85-83bf609cd6da.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/MethodModel/defaults.scenario.json"
     ],
     "copies": []
   },

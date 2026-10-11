@@ -12,6 +12,10 @@ export class TaggedProfileModel extends ItemModel {
     return 'Web4MDA.Ior';
   }
 
+  static get component() {
+    return 'Web4MDA.Ior';
+  }
+
   static get referenceEnds() {
     return { components: TaggedComponent };
   }

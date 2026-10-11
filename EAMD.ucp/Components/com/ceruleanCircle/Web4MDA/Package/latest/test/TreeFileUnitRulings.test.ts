@@ -28,9 +28,21 @@ class Placement {
   init(): this {
     return this;
   }
-  /** Every directory under `root`, descending INTO every folder (a nested `latest` must be visible). */
+  /**
+   * Every HELD-SOURCE directory under `root`, descending INTO every folder (a nested `latest` must be visible) — but
+   * never into a `<Component>/latest/model/scenarios` folder: its links are STORE OUTPUT (layout B), regenerated and
+   * pruned by the store, never held sources (oopPO R1/R3). An oracle that finds anchors by name searches sources only.
+   */
   dirs(root: string): string[] {
-    return readdirSync(root, { withFileTypes: true }).flatMap((e) => (e.isDirectory() && !new M1Catalog().isScratch(`${root}/${e.name}`) ? [`${root}/${e.name}`, ...this.dirs(`${root}/${e.name}`)] : []));
+    return readdirSync(root, { withFileTypes: true }).flatMap((e) => {
+      const d = `${root}/${e.name}`;
+      if (!e.isDirectory() || new M1Catalog().isScratch(d) || d.endsWith('/latest/model/scenarios')) return [];
+      return [d, ...this.dirs(d)];
+    });
+  }
+  /** The Package folder candidates: every held-source directory named like the Package (exactly one is RIGHT). */
+  anchors(root: string, packageName: string): string[] {
+    return this.dirs(root).filter((d) => d.endsWith(`/${packageName}`));
   }
   /** The component placements below the Package folder P: `<ns...>/<C>/latest`, the Package's own `latest` excluded. */
   measured(p: string): string[] {
@@ -243,8 +255,16 @@ describe('T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopT
 
 describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle)', () => {
   const packageName = new M1Layout().init().packageName;
-  const anchors = PLACE.dirs('EAMD.ucp/Components').filter((d) => d.endsWith(`/${packageName}`));
+  const anchors = PLACE.anchors('EAMD.ucp/Components', packageName);
   const p = anchors[0] ?? '';
+
+  it('R3 seed: a derived link folder named like the Package is IGNORED; a duplicate HELD SOURCE folder is RED, naming both', () => {
+    const s = new Scratch().at(import.meta.url).fixture('r3-anchors');
+    mkdirSync(`${s}/EAMD.ucp/Components/a/${packageName}/latest/model/scenarios/${packageName}/MethodModel`, { recursive: true }); // layout B: store output
+    expect(PLACE.anchors(`${s}/EAMD.ucp/Components`, packageName), 'the link folder is not a source').toEqual([`${s}/EAMD.ucp/Components/a/${packageName}`]);
+    mkdirSync(`${s}/EAMD.ucp/Components/b/${packageName}/latest`, { recursive: true }); // the seed: a second HELD Package folder
+    expect(PLACE.anchors(`${s}/EAMD.ucp/Components`, packageName).sort(), 'a duplicate source is named').toEqual([`${s}/EAMD.ucp/Components/a/${packageName}`, `${s}/EAMD.ucp/Components/b/${packageName}`]);
+  });
 
   it('the Package folder is found (exactly one) and holds its own Version `latest` as a direct child', () => {
     expect(anchors).toHaveLength(1);

@@ -19,6 +19,7 @@ export class ThinglishParserDefinition {
       level: 'M1',
       language: '',
       namespace: 'Web4MDA',
+      component: 'Web4MDA.ThinglishParser',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishParserModel'] },
       imports: [

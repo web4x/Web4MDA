@@ -42,7 +42,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/parseDoc.af72d5d2-deef-458b-9313-619ffbe7c9a3.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/parseDoc.af72d5d2-deef-458b-9313-619ffbe7c9a3.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2OoshClass/latest/model/scenarios/M2OoshClass/MethodModel/parseDoc.scenario.json"
     ],
     "copies": []
   },

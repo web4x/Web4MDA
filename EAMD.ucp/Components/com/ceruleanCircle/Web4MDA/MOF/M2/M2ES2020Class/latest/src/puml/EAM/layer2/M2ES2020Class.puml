@@ -34,6 +34,7 @@ class M2ES2020Class extends UcpComponent {
   #renders(m: MethodModel): boolean
   #implementsLines(c: ClassModel): string[]
   #namespaceLines(c: ClassModel): string[]
+  #componentLines(c: ClassModel): string[]
   #namespaceReturnType(): string
   #overrideKeyword(_c: ClassModel): string
   #implementsReturnType(): string

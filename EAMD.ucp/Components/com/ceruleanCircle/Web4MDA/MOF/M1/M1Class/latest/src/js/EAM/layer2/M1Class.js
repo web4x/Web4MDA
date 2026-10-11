@@ -12,6 +12,10 @@ export class M1Class extends UcpComponent {
     return 'Web4MDA.MOF.M1';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M1.M1Class';
+  }
+
   static get typeArguments() {
     return { UcpComponent: [ClassModel] };
   }

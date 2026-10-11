@@ -30,7 +30,8 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/ownIor.87f86984-a6a0-4394-bd15-506103da0dba.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/ownIor.87f86984-a6a0-4394-bd15-506103da0dba.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/MethodModel/ownIor.scenario.json"
     ],
     "copies": []
   },

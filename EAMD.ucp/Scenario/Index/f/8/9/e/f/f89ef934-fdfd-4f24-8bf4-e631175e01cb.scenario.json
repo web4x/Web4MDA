@@ -17,6 +17,7 @@
       "    level: '',",
       "    language: '',",
       "    namespace: '',",
+      "    component: '',",
       "  })",
       "  .fromModel()",
       "  .chain('M2AbstractClass', 'UcpComponent');"
@@ -29,7 +30,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/m2AbstractClassChain.f89ef934-fdfd-4f24-8bf4-e631175e01cb.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/m2AbstractClassChain.f89ef934-fdfd-4f24-8bf4-e631175e01cb.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/MethodModel/m2AbstractClassChain.scenario.json"
     ],
     "copies": []
   },

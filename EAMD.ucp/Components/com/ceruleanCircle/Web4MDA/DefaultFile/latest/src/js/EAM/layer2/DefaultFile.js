@@ -12,6 +12,10 @@ export class DefaultFile extends UcpComponent {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.DefaultFile';
+  }
+
   static get implements() {
     return [File];
   }

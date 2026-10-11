@@ -11,4 +11,8 @@ export class SecureTransportModel extends TaggedComponentModel {
   static override get namespace(): string {
     return 'Web4MDA.Ior';
   }
+
+  static override get component(): string {
+    return 'Web4MDA.Ior.SecureTransport';
+  }
 }

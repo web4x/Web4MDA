@@ -12,6 +12,10 @@ export class ModelUnit extends Model {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get partEnds() {
     return { references: 'RelationshipModel' };
   }

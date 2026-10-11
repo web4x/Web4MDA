@@ -13,6 +13,10 @@ export abstract class Displayable extends Interface {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA';
+  }
+
   abstract get name(): string;
 
   abstract get displayName(): string;

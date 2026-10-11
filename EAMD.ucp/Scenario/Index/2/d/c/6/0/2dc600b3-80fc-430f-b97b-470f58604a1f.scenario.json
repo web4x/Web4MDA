@@ -26,7 +26,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/unquote.2dc600b3-80fc-430f-b97b-470f58604a1f.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/unquote.2dc600b3-80fc-430f-b97b-470f58604a1f.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/MethodModel/unquote.scenario.json"
     ],
     "copies": []
   },

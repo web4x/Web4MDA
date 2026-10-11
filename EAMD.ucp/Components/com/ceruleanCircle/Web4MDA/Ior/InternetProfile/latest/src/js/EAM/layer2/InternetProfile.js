@@ -11,6 +11,10 @@ export class InternetProfile extends TaggedProfile {
     return 'Web4MDA.Ior';
   }
 
+  static get component() {
+    return 'Web4MDA.Ior.InternetProfile';
+  }
+
   static get typeArguments() {
     return { TaggedProfile: [InternetProfileModel] };
   }

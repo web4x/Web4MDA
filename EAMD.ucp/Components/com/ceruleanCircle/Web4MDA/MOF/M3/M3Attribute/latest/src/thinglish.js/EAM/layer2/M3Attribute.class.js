@@ -10,6 +10,10 @@ export class M3Attribute extends M3Element {
     return 'Web4MDA.MOF.M3';
   }
 
+  static get component() {
+    return 'Web4MDA.MOF.M3.M3Attribute';
+  }
+
   static get typeArguments() {
     return { M3Element: [AttributeModel] };
   }

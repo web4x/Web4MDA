@@ -188,8 +188,9 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
   it('ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them', () => {
     const catalog = new M1Catalog().init();
     const es = new M2ES2020Class().init().create(catalog.classNamed('Displayable')).toSource();
-    // abstract members do not survive; the generated static namespace getter does (spec/ior.md rule 9: concrete identity, not an abstract member)
-    expect(es).toBe("import { Interface } from './Interface.js';\n\nexport class Displayable extends Interface {\n  constructor() {\n    super();\n  }\n\n  static get namespace() {\n    return 'Web4MDA';\n  }\n}\n");
+    // abstract members do not survive; the generated static namespace and component getters do (spec/ior.md rule 9: concrete
+    // identity, not an abstract member; S4b carrier: `component` = the OWNER component's key, here the package itself)
+    expect(es).toBe("import { Interface } from './Interface.js';\n\nexport class Displayable extends Interface {\n  constructor() {\n    super();\n  }\n\n  static get namespace() {\n    return 'Web4MDA';\n  }\n\n  static get component() {\n    return 'Web4MDA';\n  }\n}\n");
     expect(new M2ThinglishClass().init().create(catalog.classNamed('Displayable')).toSource()).toContain('get displayName() {');
   });
 

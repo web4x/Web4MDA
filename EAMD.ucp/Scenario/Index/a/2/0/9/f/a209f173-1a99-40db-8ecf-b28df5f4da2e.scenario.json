@@ -12,7 +12,8 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/PlantUmlServer.a209f173-1a99-40db-8ecf-b28df5f4da2e.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/ImportModel/latest/PlantUmlServer.a209f173-1a99-40db-8ecf-b28df5f4da2e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Sample/latest/model/scenarios/M1Sample/ImportModel/PlantUmlServer.scenario.json"
     ],
     "copies": []
   },

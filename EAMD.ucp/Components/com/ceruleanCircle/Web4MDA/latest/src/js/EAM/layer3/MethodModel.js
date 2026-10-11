@@ -20,6 +20,10 @@ export class MethodModel extends ItemModel {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA';
+  }
+
   static get partEnds() {
     return { parameters: 'ParameterModel' };
   }

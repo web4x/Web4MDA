@@ -19,6 +19,10 @@ export class M1Graph extends UcpComponent<ClassModel> {
     return 'Web4MDA.MOF.M1';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.MOF.M1.M1Graph';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ClassModel] };
   }
@@ -122,6 +126,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       })
       .fromModel(catalog)
       .mof(catalog);
@@ -134,6 +139,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       })
       .fromModel()
       .chain('M2AbstractClass', 'UcpComponent');
@@ -146,6 +152,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
         level: '',
         language: '',
         namespace: '',
+        component: '',
       })
       .fromModel()
       .focus('Web4MDA');
@@ -171,6 +178,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
       level: '',
       language: '',
       namespace: '',
+      component: '',
     };
   }
 

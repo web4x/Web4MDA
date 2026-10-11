@@ -16,6 +16,10 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.ThinglishGrammar';
+  }
+
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
     return { UcpComponent: [ThinglishGrammarModel] };
   }

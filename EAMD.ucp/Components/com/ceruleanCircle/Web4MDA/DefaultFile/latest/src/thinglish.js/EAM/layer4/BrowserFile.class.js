@@ -13,6 +13,10 @@ export class BrowserFile extends DefaultFile {
     return 'Web4MDA';
   }
 
+  static get component() {
+    return 'Web4MDA.DefaultFile';
+  }
+
   static get implements() {
     return [Process];
   }

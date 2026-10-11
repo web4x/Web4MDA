@@ -16,7 +16,8 @@
     "isStatic": false,
     "isReadonly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/boundPort.332700df-3b5e-4a23-8bcb-20e547f37d96.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/boundPort.332700df-3b5e-4a23-8bcb-20e547f37d96.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/FileServer/AttributeModel/boundPort.scenario.json"
     ],
     "copies": []
   },

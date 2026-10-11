@@ -9,4 +9,8 @@ export class PackageModel extends ItemModel {
   static override get namespace(): string {
     return 'Web4MDA';
   }
+
+  static override get component(): string {
+    return 'Web4MDA.Package';
+  }
 }

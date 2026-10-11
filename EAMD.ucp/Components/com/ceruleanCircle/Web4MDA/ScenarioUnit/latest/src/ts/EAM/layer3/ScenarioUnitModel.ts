@@ -16,6 +16,10 @@ export class ScenarioUnitModel extends ItemModel {
     return 'Web4MDA';
   }
 
+  static override get component(): string {
+    return 'Web4MDA.ScenarioUnit';
+  }
+
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {
     return { ior: Ior, ownerIor: Ior, links: Link, copies: Ior };
   }
