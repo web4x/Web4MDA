@@ -18,8 +18,8 @@ export class M2OoshClassDefinition {
       name: 'M2OoshClass',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2OoshClass',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2OoshClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

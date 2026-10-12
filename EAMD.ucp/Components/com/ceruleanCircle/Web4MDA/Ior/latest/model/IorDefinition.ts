@@ -18,8 +18,8 @@ export class IorDefinition {
       description: 'An Interoperable Object Reference as a typed graph (spec/ior.md): the string exists only at the transport boundary. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.Ior',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.Ior',
       isEntry: true,
       typeArguments: { UcpComponent: ['IorModel'] },
       imports: [

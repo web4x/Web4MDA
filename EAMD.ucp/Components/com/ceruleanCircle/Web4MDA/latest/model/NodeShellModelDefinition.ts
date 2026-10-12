@@ -15,8 +15,8 @@ export class NodeShellModelDefinition {
       name: 'NodeShellModel',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'a8a8250d-e282-41d0-94c4-0a44ff1534de',

@@ -17,8 +17,8 @@ export class NamespaceDefinition {
       name: 'Namespace',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.Namespace',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.Namespace',
       isEntry: true,
       imports: [
         new ImportModel().init({

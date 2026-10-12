@@ -16,8 +16,8 @@ export class Web4MDAModelDefinition {
       name: 'Web4MDAModel',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'ace8fd52-06ac-436d-80ec-6e783507c649',

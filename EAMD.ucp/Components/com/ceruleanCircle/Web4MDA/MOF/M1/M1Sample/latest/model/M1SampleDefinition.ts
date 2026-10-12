@@ -18,8 +18,8 @@ export class M1SampleDefinition {
       name: 'M1Sample',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.MOF.M1',
-      component: 'Web4MDA.MOF.M1.M1Sample',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Sample',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [

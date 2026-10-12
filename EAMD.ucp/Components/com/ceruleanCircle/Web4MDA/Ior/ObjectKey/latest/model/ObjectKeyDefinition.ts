@@ -17,8 +17,8 @@ export class ObjectKeyDefinition {
       description: 'CORBA object_key: component vs instance is WHAT IT KEYS (rule 2). Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.Ior',
-      component: 'Web4MDA.Ior.ObjectKey',
+      namespace: 'com.ceruleanCircle.Web4MDA.Ior',
+      component: 'com.ceruleanCircle.Web4MDA.Ior.ObjectKey',
       isEntry: true,
       typeArguments: { UcpComponent: ['ObjectKeyModel'] },
       imports: [

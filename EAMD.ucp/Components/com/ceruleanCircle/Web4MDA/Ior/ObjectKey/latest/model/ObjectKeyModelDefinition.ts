@@ -17,8 +17,8 @@ export class ObjectKeyModelDefinition {
       description: 'CORBA object_key: keys the TYPE itself (a RepositoryId) or an instance uuid — never a scheme string. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.Ior',
-      component: 'Web4MDA.Ior.ObjectKey',
+      namespace: 'com.ceruleanCircle.Web4MDA.Ior',
+      component: 'com.ceruleanCircle.Web4MDA.Ior.ObjectKey',
       imports: [
         new ImportModel().init({
           uuid: '185376b0-cbb0-4184-9461-dbb72325540a',

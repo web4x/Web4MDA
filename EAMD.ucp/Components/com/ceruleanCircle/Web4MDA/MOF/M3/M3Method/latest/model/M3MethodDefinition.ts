@@ -16,8 +16,8 @@ export class M3MethodDefinition {
       name: 'M3Method',
       level: 'M3',
       language: '',
-      namespace: 'Web4MDA.MOF.M3',
-      component: 'Web4MDA.MOF.M3.M3Method',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Method',
       isEntry: true,
       typeArguments: { M3Element: ['MethodModel'] },
       imports: [

@@ -17,8 +17,8 @@ export class M3RelationshipDefinition {
       name: 'M3Relationship',
       level: 'M3',
       language: '',
-      namespace: 'Web4MDA.MOF.M3',
-      component: 'Web4MDA.MOF.M3.M3Relationship',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship',
       isEntry: true,
       typeArguments: { M3Element: ['RelationshipModel'] },
       imports: [
