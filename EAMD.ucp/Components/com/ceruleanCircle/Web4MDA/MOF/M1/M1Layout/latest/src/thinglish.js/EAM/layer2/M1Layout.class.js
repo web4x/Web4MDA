@@ -26,11 +26,11 @@ export class M1Layout extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M1.M1Layout';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout';
   }
 
   static get typeArguments() {
@@ -185,6 +185,7 @@ export class M1Layout extends UcpComponent {
   }
 
   segmentsOf(c) {
+    if (c.name === this.packageName) return []; // the PACKAGE sits AT the root it defines (rule 7a: its namespace is one level above its qualified name) — no segments below it
     const segments = c.namespace.split('.');
     const root = this.packageQualified.split('.'); // the package QUALIFIED name, all its segments (P2a) — never one segment by assumption
     if (segments.slice(0, root.length).join('.') !== this.packageQualified || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is rooted at the package qualified name '${this.packageQualified}', never empty (Tron, I4c; P2a)`);

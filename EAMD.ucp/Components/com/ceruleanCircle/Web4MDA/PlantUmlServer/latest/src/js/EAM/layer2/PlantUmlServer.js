@@ -8,11 +8,11 @@ export class PlantUmlServer extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.PlantUmlServer';
+    return 'com.ceruleanCircle.Web4MDA.PlantUmlServer';
   }
 
   static get typeArguments() {

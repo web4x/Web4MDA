@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/d6712228-0e19-43df-b868-88b08594ced2",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/d6712228-0e19-43df-b868-88b08594ced2",
   "model": {
     "uuid": "d6712228-0e19-43df-b868-88b08594ced2",
     "references": [],
@@ -10,8 +10,8 @@
     "description": "a Web4MDA unit",
     "level": "M1",
     "language": "",
-    "namespace": "Web4MDA",
-    "component": "Web4MDA.PlantUmlServer",
+    "namespace": "com.ceruleanCircle.Web4MDA",
+    "component": "com.ceruleanCircle.Web4MDA.PlantUmlServer",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,
@@ -19,18 +19,18 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/02509a37-81d1-4053-bdd2-ed5a61bbad77"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/02509a37-81d1-4053-bdd2-ed5a61bbad77"
     ],
     "attributes": [
-      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/330377f2-75a7-4153-939f-22a41845a3f1"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.AttributeModel.latest/330377f2-75a7-4153-939f-22a41845a3f1"
     ],
     "methods": [],
     "relationships": [
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/6dca16a5-fbc6-4eda-816b-4be3073ae97a"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/6dca16a5-fbc6-4eda-816b-4be3073ae97a"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/PlantUmlServerModel.d6712228-0e19-43df-b868-88b08594ced2.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/PlantUmlServerModel.d6712228-0e19-43df-b868-88b08594ced2.scenario.json"
     ],
     "copies": []
   },

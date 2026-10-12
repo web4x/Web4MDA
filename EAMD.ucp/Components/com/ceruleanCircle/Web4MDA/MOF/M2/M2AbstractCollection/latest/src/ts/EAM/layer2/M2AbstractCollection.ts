@@ -15,11 +15,11 @@ export class M2AbstractCollection extends M2AbstractRelationship {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2AbstractCollection';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractCollection';
   }
 
   override get multiplicity(): RelationshipModel['multiplicity'] {

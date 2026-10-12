@@ -20,11 +20,11 @@ export class M1Sample extends UcpComponent<ClassModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M1.M1Sample';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Sample';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

@@ -11,11 +11,11 @@ export class M3Class extends M3Element {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M3';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M3.M3Class';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Class';
   }
 
   static get typeArguments() {

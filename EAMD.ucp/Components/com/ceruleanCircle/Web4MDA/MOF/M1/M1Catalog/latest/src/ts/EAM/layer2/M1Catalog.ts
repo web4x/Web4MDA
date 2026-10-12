@@ -43,9 +43,9 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     super();
   }
 
-  /** The placed unit declares its namespace like every generated class (spec/ior.md rule 9): it registers as Web4MDA.MOF.M1.M1Catalog. */
+  /** The placed unit declares its namespace like every generated class (spec/ior.md rule 9): it registers as com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog (rule 7a: below the package qualified name). */
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
@@ -520,8 +520,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       name: 'M1Catalog',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.MOF.M1',
-      component: 'Web4MDA.MOF.M1.M1Catalog',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog',
       // the 21 classes this unit imports — DECLARED as model facts like every Definition's (oopPO ruling: never parsed
       // from the source; the gate's independent oracle checks model == code). Keeps dependants(X) complete for move().
       imports: [

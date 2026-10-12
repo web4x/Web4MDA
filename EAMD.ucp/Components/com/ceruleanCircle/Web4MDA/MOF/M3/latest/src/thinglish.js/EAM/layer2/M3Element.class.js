@@ -7,11 +7,11 @@ export class M3Element extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M3';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M3';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3';
   }
 
   static get typeParameters() {

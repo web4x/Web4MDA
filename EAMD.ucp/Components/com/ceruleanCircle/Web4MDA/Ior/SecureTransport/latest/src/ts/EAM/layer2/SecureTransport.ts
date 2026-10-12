@@ -7,11 +7,11 @@ export class SecureTransport extends TaggedComponent<SecureTransportModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Ior.SecureTransport';
+    return 'com.ceruleanCircle.Web4MDA.Ior.SecureTransport';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

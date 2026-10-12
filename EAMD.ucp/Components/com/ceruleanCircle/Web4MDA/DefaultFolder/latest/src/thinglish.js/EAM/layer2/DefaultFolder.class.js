@@ -10,11 +10,11 @@ export class DefaultFolder extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static get implements() {
@@ -27,6 +27,10 @@ export class DefaultFolder extends UcpComponent {
 
   async exists() {
     return this.refuse('exists');
+  }
+
+  existsSync() {
+    return this.refuse('existsSync');
   }
 
   async remove() {

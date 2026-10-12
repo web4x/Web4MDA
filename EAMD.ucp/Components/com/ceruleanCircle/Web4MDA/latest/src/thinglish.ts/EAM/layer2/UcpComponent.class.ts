@@ -18,11 +18,11 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get implements(): Array<typeof Interface> {

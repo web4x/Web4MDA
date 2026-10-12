@@ -6,11 +6,11 @@ export class DefinitionSource {
   constructor() {}
 
   static get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   definition(c: ClassModel, prefix: string): string {

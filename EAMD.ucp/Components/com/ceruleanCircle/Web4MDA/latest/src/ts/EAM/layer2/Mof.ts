@@ -34,11 +34,11 @@ export class Mof {
   constructor() {}
 
   static get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   /** The MOF model of a class — initialized on first ask, then the same object forever. */

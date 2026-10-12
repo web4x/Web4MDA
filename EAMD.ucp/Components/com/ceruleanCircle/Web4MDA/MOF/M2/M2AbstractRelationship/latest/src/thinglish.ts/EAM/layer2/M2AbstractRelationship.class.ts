@@ -10,11 +10,11 @@ export class M2AbstractRelationship extends UcpComponent<RelationshipModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2AbstractRelationship';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

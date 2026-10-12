@@ -18,11 +18,11 @@ export class M3Class extends M3Element<ClassModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M3';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M3.M3Class';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Class';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

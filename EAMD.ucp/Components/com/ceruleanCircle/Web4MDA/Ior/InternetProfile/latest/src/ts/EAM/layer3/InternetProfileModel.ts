@@ -10,11 +10,11 @@ export class InternetProfileModel extends TaggedProfileModel {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Ior.InternetProfile';
+    return 'com.ceruleanCircle.Web4MDA.Ior.InternetProfile';
   }
 
   static override get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {

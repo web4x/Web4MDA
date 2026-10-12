@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.TypeAliasModel.latest/01ea6253-37d7-4a53-9d38-27628ddf8fd8",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.TypeAliasModel.latest/01ea6253-37d7-4a53-9d38-27628ddf8fd8",
   "model": {
     "uuid": "01ea6253-37d7-4a53-9d38-27628ddf8fd8",
     "references": [],
@@ -13,10 +13,10 @@
     ],
     "definition": "{ [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] }",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/TypeAliasModel/latest/Init.01ea6253-37d7-4a53-9d38-27628ddf8fd8.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/TypeAliasModel/latest/Init.01ea6253-37d7-4a53-9d38-27628ddf8fd8.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/TypeAliasModel/Init.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/30f7523f-19b1-4932-b1f5-43465707d6d3"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/30f7523f-19b1-4932-b1f5-43465707d6d3"
 }

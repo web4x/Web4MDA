@@ -10,11 +10,11 @@ export class OoshUnit extends UcpComponent<OoshUnitModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.OoshUnit';
+    return 'com.ceruleanCircle.Web4MDA.OoshUnit';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

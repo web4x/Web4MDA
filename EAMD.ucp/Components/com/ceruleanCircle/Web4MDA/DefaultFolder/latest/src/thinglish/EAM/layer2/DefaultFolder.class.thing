@@ -20,6 +20,10 @@ class DefaultFolder extends UcpComponent<FileModel> implements Folder {
     return this.refuse('exists');
   }
 
+  existsSync(): boolean {
+    return this.refuse('existsSync');
+  }
+
   async remove(): Promise<this> {
     return this.refuse('remove');
   }

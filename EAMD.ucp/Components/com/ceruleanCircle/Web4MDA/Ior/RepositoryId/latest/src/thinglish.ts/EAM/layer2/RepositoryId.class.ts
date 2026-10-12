@@ -9,11 +9,11 @@ export class RepositoryId extends UcpComponent<RepositoryIdModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Ior.RepositoryId';
+    return 'com.ceruleanCircle.Web4MDA.Ior.RepositoryId';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

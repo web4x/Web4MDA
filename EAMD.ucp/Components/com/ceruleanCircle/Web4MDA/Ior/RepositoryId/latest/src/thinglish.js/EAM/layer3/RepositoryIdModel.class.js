@@ -10,11 +10,11 @@ export class RepositoryIdModel extends ItemModel {
   }
 
   static get namespace() {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static get component() {
-    return 'Web4MDA.Ior.RepositoryId';
+    return 'com.ceruleanCircle.Web4MDA.Ior.RepositoryId';
   }
 
   static get referenceEnds() {

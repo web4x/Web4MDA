@@ -8,11 +8,11 @@ export class M2PlantUmlAttribute extends M2AbstractAttribute {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2PlantUmlAttribute';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlAttribute';
   }
 
   toSource() {

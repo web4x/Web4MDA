@@ -19,11 +19,11 @@ export class DefaultFile extends UcpComponent<FileModel> implements File {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.DefaultFile';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFile';
   }
 
   static override get implements(): Array<typeof Interface> {

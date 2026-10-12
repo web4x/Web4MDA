@@ -20,11 +20,11 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static override get implements(): Array<typeof Interface> {

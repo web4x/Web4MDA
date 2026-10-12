@@ -12,11 +12,11 @@ export abstract class ItemModel extends ModelUnit {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   override init(json: Init<this>): this {

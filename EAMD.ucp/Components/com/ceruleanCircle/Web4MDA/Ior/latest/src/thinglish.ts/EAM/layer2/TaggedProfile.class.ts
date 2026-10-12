@@ -8,11 +8,11 @@ export abstract class TaggedProfile<M extends TaggedProfileModel = TaggedProfile
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get typeParameters(): string[] {

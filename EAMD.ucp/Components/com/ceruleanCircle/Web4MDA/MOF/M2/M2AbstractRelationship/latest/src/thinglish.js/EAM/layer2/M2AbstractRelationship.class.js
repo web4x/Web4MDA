@@ -9,11 +9,11 @@ export class M2AbstractRelationship extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2AbstractRelationship';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship';
   }
 
   static get typeArguments() {

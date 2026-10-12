@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/b0961866-e6d4-430e-ab02-cc577916ebc4",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/b0961866-e6d4-430e-ab02-cc577916ebc4",
   "model": {
     "uuid": "b0961866-e6d4-430e-ab02-cc577916ebc4",
     "references": [],
@@ -10,8 +10,8 @@
     "description": "a Web4MDA unit",
     "level": "M1",
     "language": "",
-    "namespace": "Web4MDA",
-    "component": "Web4MDA.DefaultFolder",
+    "namespace": "com.ceruleanCircle.Web4MDA",
+    "component": "com.ceruleanCircle.Web4MDA.DefaultFolder",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,
@@ -23,31 +23,32 @@
       ]
     },
     "imports": [
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/59b0a5c4-4400-437c-996b-eede521ab073",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/be283035-36b8-4480-a5be-993d93dafda0",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/aacf36d1-a079-4094-b9f1-6b76f41c788e",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/9fa0cceb-9620-4f92-aa49-8c48bfb3e3c7",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/e475220b-8d24-4e41-ad96-0603611fef45",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/3ccb5243-8076-4b8a-bea7-5c55e7a65cba",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/09df2cb0-4c83-4026-8433-e7f6350cf1f7"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/59b0a5c4-4400-437c-996b-eede521ab073",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/be283035-36b8-4480-a5be-993d93dafda0",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/aacf36d1-a079-4094-b9f1-6b76f41c788e",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/9fa0cceb-9620-4f92-aa49-8c48bfb3e3c7",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/e475220b-8d24-4e41-ad96-0603611fef45",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/3ccb5243-8076-4b8a-bea7-5c55e7a65cba",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/09df2cb0-4c83-4026-8433-e7f6350cf1f7"
     ],
     "attributes": [],
     "methods": [
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/74e31335-768e-42c7-b726-2ba8b73cd6b3",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/36f2d8b8-f373-4c0e-8a00-ea8c03f88d0c",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/3243f152-58dc-49dc-89bb-468a8fad5876",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/d1862dc0-02ba-48bd-bcb7-c4f7df85e5d5",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/92c53d55-88d8-410b-8b1e-9722449fad0f",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/97faa8a0-8af7-4845-a9bb-54093ded3c6d"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/74e31335-768e-42c7-b726-2ba8b73cd6b3",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/1c5253a0-2229-44d7-9f23-87b17c0191bf",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/36f2d8b8-f373-4c0e-8a00-ea8c03f88d0c",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/3243f152-58dc-49dc-89bb-468a8fad5876",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/d1862dc0-02ba-48bd-bcb7-c4f7df85e5d5",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/92c53d55-88d8-410b-8b1e-9722449fad0f",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/97faa8a0-8af7-4845-a9bb-54093ded3c6d"
     ],
     "relationships": [
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/1afbdf3d-dbd5-434a-be27-bfb096ccd28b",
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/df8bb867-56ed-4f90-b4c2-7600094cb66c",
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/14bf8c4d-5e0f-4fb9-aade-3e9fbb96363c"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/1afbdf3d-dbd5-434a-be27-bfb096ccd28b",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/df8bb867-56ed-4f90-b4c2-7600094cb66c",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/14bf8c4d-5e0f-4fb9-aade-3e9fbb96363c"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/BrowserFolder.b0961866-e6d4-430e-ab02-cc577916ebc4.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/BrowserFolder.b0961866-e6d4-430e-ab02-cc577916ebc4.scenario.json"
     ],
     "copies": []
   },

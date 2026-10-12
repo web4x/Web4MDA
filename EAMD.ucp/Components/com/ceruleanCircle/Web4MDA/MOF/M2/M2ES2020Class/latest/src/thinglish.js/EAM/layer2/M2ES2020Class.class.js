@@ -24,11 +24,11 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2ES2020Class';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class';
   }
 
   static get typeArguments() {

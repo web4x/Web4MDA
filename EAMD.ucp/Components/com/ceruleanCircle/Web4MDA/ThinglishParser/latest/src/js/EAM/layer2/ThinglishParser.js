@@ -10,11 +10,11 @@ export class ThinglishParser extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.ThinglishParser';
+    return 'com.ceruleanCircle.Web4MDA.ThinglishParser';
   }
 
   static get typeArguments() {

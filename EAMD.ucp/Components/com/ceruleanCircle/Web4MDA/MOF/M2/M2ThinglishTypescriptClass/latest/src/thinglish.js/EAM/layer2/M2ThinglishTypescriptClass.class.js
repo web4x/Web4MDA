@@ -11,11 +11,11 @@ export class M2ThinglishTypescriptClass extends M2TypescriptClass {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2ThinglishTypescriptClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ThinglishTypescriptClass';
   }
 
   get directory() {

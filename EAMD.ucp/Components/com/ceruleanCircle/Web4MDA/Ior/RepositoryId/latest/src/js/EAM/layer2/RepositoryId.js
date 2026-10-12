@@ -9,11 +9,11 @@ export class RepositoryId extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static get component() {
-    return 'Web4MDA.Ior.RepositoryId';
+    return 'com.ceruleanCircle.Web4MDA.Ior.RepositoryId';
   }
 
   static get typeArguments() {

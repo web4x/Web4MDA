@@ -18,11 +18,11 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2ThingClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ThingClass';
   }
 
   get extension() {

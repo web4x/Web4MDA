@@ -8,11 +8,11 @@ export class M3Method extends M3Element<MethodModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M3';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M3.M3Method';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Method';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

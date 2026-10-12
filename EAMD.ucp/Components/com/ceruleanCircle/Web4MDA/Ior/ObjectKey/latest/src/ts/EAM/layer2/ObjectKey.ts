@@ -8,11 +8,11 @@ export class ObjectKey extends UcpComponent<ObjectKeyModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Ior.ObjectKey';
+    return 'com.ceruleanCircle.Web4MDA.Ior.ObjectKey';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

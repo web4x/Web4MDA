@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/058923ff-2e28-4ec7-a143-1e26b838cd43",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/058923ff-2e28-4ec7-a143-1e26b838cd43",
   "model": {
     "uuid": "058923ff-2e28-4ec7-a143-1e26b838cd43",
     "references": [],
@@ -10,8 +10,8 @@
     "description": "TAG_SSL_SEC_TRANS (tag 20): TLS required, and the TLS port. Spec 14 I3.",
     "level": "M1",
     "language": "",
-    "namespace": "Web4MDA.Ior",
-    "component": "Web4MDA.Ior.SecureTransport",
+    "namespace": "com.ceruleanCircle.Web4MDA.Ior",
+    "component": "com.ceruleanCircle.Web4MDA.Ior.SecureTransport",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,
@@ -19,20 +19,20 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/8a3d00ef-5975-477e-83fe-c6db91b480e2"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/8a3d00ef-5975-477e-83fe-c6db91b480e2"
     ],
     "attributes": [
-      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/8140e1b6-1881-4842-97fd-88721dbfc08d",
-      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/d1de2d56-ebdd-4c8f-a2b1-ae09acfe3090",
-      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/0d9cc926-e9c1-4dff-8af2-7cf40c1d20ad"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.AttributeModel.latest/8140e1b6-1881-4842-97fd-88721dbfc08d",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.AttributeModel.latest/d1de2d56-ebdd-4c8f-a2b1-ae09acfe3090",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.AttributeModel.latest/0d9cc926-e9c1-4dff-8af2-7cf40c1d20ad"
     ],
     "methods": [],
     "relationships": [
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/339f4856-a768-4c60-ab0d-966b5028f82d"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/339f4856-a768-4c60-ab0d-966b5028f82d"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/SecureTransportModel.058923ff-2e28-4ec7-a143-1e26b838cd43.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/SecureTransportModel.058923ff-2e28-4ec7-a143-1e26b838cd43.scenario.json"
     ],
     "copies": []
   },

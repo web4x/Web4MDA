@@ -12,11 +12,11 @@ export class BrowserFolder extends DefaultFolder {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static get implements() {
@@ -29,6 +29,10 @@ export class BrowserFolder extends DefaultFolder {
 
   async exists() {
     return (await FileServer.ask(this, 'folder.exists')) === true;
+  }
+
+  existsSync() {
+    return this.refuse('existsSync');
   }
 
   async remove() {
