@@ -2085,10 +2085,17 @@ class CarrierAudit {
   private own(name: string, key: string): string {
     return String(Reflect.get(this.loaded.ctor(name) as object, key) ?? '');
   }
-  /** The package, DERIVED from the LOADED classes: the one whose own namespace getter IS its name — exactly one. */
+  /** The package, DERIVED from the LOADED classes by D1 (eamd-ucp rule 2), independently of packageModel(): the ONE class whose qualified
+   *  name (own namespace getter + '.' + name) roots EVERY other loaded class's own namespace — exactly one (P2b: the package sits AT the root). */
   packageName(): string {
-    const roots = this.classes.filter((c) => this.own(c.name, 'namespace') === c.name).map((c) => c.name);
-    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must be the root of its own namespace — found ${roots.join(', ')}`);
+    const all = this.classes; // ONE read: the getter answers fresh instances per call, so identity is by NAME
+    const roots = all
+      .filter((p) => {
+        const q = `${this.own(p.name, 'namespace')}.${p.name}`;
+        return all.every((c) => c.name === p.name || this.own(c.name, 'namespace') === '' || this.own(c.name, 'namespace') === q || this.own(c.name, 'namespace').startsWith(`${q}.`)); // a class authoring NO namespace carrier does not vote on the root (the carrier assertions judge it)
+      })
+      .map((c) => c.name);
+    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must root every loaded namespace (D1) — found ${roots.length}: ${roots.join(', ')}`);
     return roots[0] ?? '';
   }
   /** The oracle key: a class the package owns keys as its OWN namespace (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
