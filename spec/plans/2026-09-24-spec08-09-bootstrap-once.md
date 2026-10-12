@@ -42,7 +42,7 @@ I (oopPO) write the specs + acceptance criteria. **oopExpert implements and owns
 
 **WHAT.** A package-json model/unit is the source of truth; the file is **generated**. A minimal committed **seed** (`name`, `type`, `engines`, the one `start` script) breaks the bootstrap paradox; `start()` regenerates and verifies the full file from the model. Dependencies become **units** (this is what "manage its own npm units" means), not hand-edited strings.
 
-**Files:** new `src/PackageJson*.ts` (+ its model; oopExpert names them), `src/MOF/M1/M1Catalog.ts` (catalog entry, as every `src/` class has), `package.json`, new `test/PackageJson.test.ts`.
+**Files:** new `src/PackageJson*.ts` (+ its model; oopExpert names them), `src/MOF/M1/M1Catalog.ts` (catalog entry, as every `src/` class has), `package.json`, new ~~`test/PackageJson.test.ts`~~ *(never built — struck 2026-10-12, oopPO: measured over all history by oopTester's ARM7 plan-citation gate; the dated promise is kept as record)*.
 
 **AC5** committed `package.json` **==** generator output; seed a hand-edit → **RED** (mirrors the existing reproduce-gate discipline).
 **AC6** the seed alone suffices to bootstrap: from seed-only, `npm start` reaches a full generated `package.json`; seed a removed model field → **RED**.
@@ -57,7 +57,7 @@ I (oopPO) write the specs + acceptance criteria. **oopExpert implements and owns
 - **Reuse:** `Mof.of()` / `initialize()` / `own()` (`src/Mof.ts:32-65`) and the existing `static get mof` accessor (`src/UcpUnit.ts:38-40`) — extend, don't replace. `thinglish.md` convention 8 already names `X.mof`.
 - Scope guard: this is the **ratified slice** of self-description. It must not drift into the held one-store or the full 47-node B.
 
-**Files:** `src/Mof.ts`, `src/UcpUnit.ts`, `src/MOF/M1/M1Catalog.ts`, every `src/` component (declarative `static start()`), `test/Mof.test.ts`.
+**Files:** `src/Mof.ts`, `src/UcpUnit.ts`, `src/MOF/M1/M1Catalog.ts`, every `src/` component (declarative `static start()`), ~~`test/Mof.test.ts`~~ *(never built — struck 2026-10-12, oopPO: measured over all history by oopTester's ARM7 plan-citation gate; the dated promise is kept as record)*.
 
 **AC7** for **every** catalogued class, after load+start, **`type()` answers that class's own `ClassModel`** (name + uuid match the catalog) — asserted over the catalog, never a hand list; seed a class whose model is not wired → **RED**. The assertion must hold **identically** for a class loaded by ONCE from a bytestream and one statically imported.
 **AC8** `start()` remains ONE method (type-init + entry-guard, `super.start(argv, entry)`); seed a second init path → **RED**.
@@ -73,7 +73,7 @@ Lineage to honour (not fork): real ONCE is `/var/dev/EAMD.ucp/.../Thinglish/Once
 
 **ACCEPTED RISK, surfaced not buried:** this knowingly produces **two ONCEs** — a DRY tension against the repo's highest directive, accepted by Tron for now and to be resolved later (convergence or replacement is a future decision, not this arc's). Recording it so it is a decision on the record rather than an accident someone later "discovers".
 
-**Files:** new `src/Once.ts` (+ model, + catalog entry), `src/Web4MDA.ts` (starts ONCE), new `test/Once.test.ts`.
+**Files:** new ~~`src/Once.ts`~~ *(never built — struck 2026-10-12, oopPO: measured over all history by oopTester's ARM7 plan-citation gate; the dated promise is kept as record)* (+ model, + catalog entry), `src/Web4MDA.ts` (starts ONCE), new ~~`test/Once.test.ts`~~ *(never built — struck 2026-10-12, oopPO: measured over all history by oopTester's ARM7 plan-citation gate; the dated promise is kept as record)*.
 
 **AC10** ONCE loads a `gen/` component **from bytes**, not by path-import — seed a path-import shortcut → **RED**.
 **AC11** every class ONCE loads is registered and reachable from the registry by name, and its `static start()` was called **exactly once**; seed a double-start or a missing registration → **RED**.

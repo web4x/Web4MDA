@@ -68,7 +68,7 @@ Container                              RETIRED (its job = Tree's child type para
 |---|---|---|
 | 0 | **Spec** (oopPO, doc gates before push) — details below | `spec/ucp.md`, `spec/thinglish.md`, `spec/eamd-ucp.md` |
 | 1 | **Tree = TreeNode**, File a non-unit leaf, UcpUnit extends File — details below | `src/Tree.ts`, `src/Container.ts` (delete), `src/File.ts`, `src/Folder.ts`, `src/UcpUnit.ts`, `src/UcpComponent.ts`, `src/Package.ts`, `src/Component.ts`, `src/MOF/M1/M1Catalog.ts` (Tree 336, Container 376, File 7118, Folder 7160, UcpUnit 6916, UcpComponent 7247, Package 8276) |
-| 2 | **Unit properties in the model** (no longer blocked) — details below | `src/Unit.ts`, new `src/UnitModel.ts`, `src/Model.ts` |
+| 2 | **Unit properties in the model** (no longer blocked) — details below | `src/Unit.ts`, new ~~`src/UnitModel.ts`~~ *(never built — struck 2026-10-12, oopPO: measured over all history by oopTester's ARM7 plan-citation gate; the dated promise is kept as record)*, `src/Model.ts` |
 | — | **LATER, spec'd only:** `DefaultFile` as the layer-2 async Node fs wrapper; `BrowserFile` at layer4 executing server-side through DefaultFile/NodeJSFile | — |
 | — | **HELD, spec'd only:** the Unit and scenario store (central location, `ln` mechanism, remote sync) | — |
 

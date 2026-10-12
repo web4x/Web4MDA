@@ -114,7 +114,7 @@ gen/EAMD.ucp/
 - Increments 1–3: full suite on an **isolated clone of the exact sha** (never the shared tree).
   - Every new gate is proven failable by seeding.
   - Report CHECKED/SKIPPED/TOTAL where a gate scans.
-- Increment 1: a seeded `src/MOF/Loose.ts` → catalog gate RED; revert → GREEN.
+- Increment 1: a seeded "src/MOF/Loose.ts" *(a named SEED path, deliberately non-existent — quoted, not a repo citation; re-quoted 2026-10-12, oopPO)* → catalog gate RED; revert → GREEN.
 - Increment 2: moving a folder under a new parent changes every descendant's derived `path` and `breadcrumb`; `Namespace.declare` twice → one chain; no class stores a path string (catalog attribute scan).
 - Increment 3:
   - `npm start` from a cold clone produces exactly `gen/EAMD.ucp/…` with no flat language dirs left.
