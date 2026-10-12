@@ -24,11 +24,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2PlantUmlClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass';
   }
 
   override get extension(): string {

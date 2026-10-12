@@ -16,8 +16,8 @@ export class RelationshipModelDefinition {
       name: 'RelationshipModel',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '26745538-9fb4-4948-be2c-2a055cf4b296',

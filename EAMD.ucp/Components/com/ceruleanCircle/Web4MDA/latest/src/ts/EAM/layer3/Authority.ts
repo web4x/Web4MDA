@@ -12,11 +12,11 @@ export abstract class Authority extends Interface {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   abstract get profile(): InternetProfile | undefined;

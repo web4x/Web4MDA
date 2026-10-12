@@ -17,8 +17,8 @@ export class DefaultFileDefinition {
       name: 'DefaultFile',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.DefaultFile',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.DefaultFile',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [

@@ -17,8 +17,8 @@ export class M2TypescriptClassDefinition {
       name: 'M2TypescriptClass',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2TypescriptClass',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

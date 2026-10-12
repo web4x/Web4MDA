@@ -1,4 +1,4 @@
-namespace com.ceruleanCircle.Web4MDA
+namespace com.ceruleanCircle
 
 dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest

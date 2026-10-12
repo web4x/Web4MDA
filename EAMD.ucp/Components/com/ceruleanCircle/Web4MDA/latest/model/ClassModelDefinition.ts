@@ -18,8 +18,8 @@ export class ClassModelDefinition {
       name: 'ClassModel',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '84445119-8257-45a3-bfe7-eb9eba307a24',

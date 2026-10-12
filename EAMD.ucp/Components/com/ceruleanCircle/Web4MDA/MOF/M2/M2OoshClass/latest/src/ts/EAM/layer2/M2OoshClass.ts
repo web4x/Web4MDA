@@ -30,11 +30,11 @@ export class M2OoshClass extends M2ES2020Class {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2OoshClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2OoshClass';
   }
 
   /** OOSH scripts are extensionless (`odocker`, `oo`, `this`). */

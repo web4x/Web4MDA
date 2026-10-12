@@ -15,11 +15,11 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2TypescriptClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass';
   }
 
   override get extension(): string {

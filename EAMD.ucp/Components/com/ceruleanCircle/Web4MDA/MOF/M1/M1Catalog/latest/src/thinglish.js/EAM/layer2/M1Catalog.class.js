@@ -35,7 +35,7 @@ class M1Catalog extends UcpComponent {
   }
   /** The placed unit declares its namespace like every generated class (spec/ior.md rule 9): it registers as Web4MDA.MOF.M1.M1Catalog. */
   static get namespace() {
-    return "Web4MDA.MOF.M1";
+    return "com.ceruleanCircle.Web4MDA.MOF.M1";
   }
   static get typeArguments() {
     return { UcpComponent: [ClassModel] };
@@ -197,23 +197,25 @@ class M1Catalog extends UcpComponent {
     return this.ownerKeys;
   }
   /**
-   * The PACKAGE — DERIVED, never named (oopExpert P1): the one catalogued class that is the ROOT of its own namespace
-   * (`namespace === name`). Exactly one; anything else is refused by name.
+   * The PACKAGE — DERIVED, never named (oopPO D1, P2b): the ONE catalogued class whose qualified name
+   * (`<namespace>.<name>`) prefixes the namespace of every OTHER class. 0 or more than 1 → refused by name, never a guess.
    */
   packageModel() {
-    const roots = this.classes().filter((c) => c.namespace === c.name);
+    const all = this.classes();
+    const qualified = (c) => Mof.key(c.namespace, c.name);
+    const roots = all.filter((c) => all.every((o) => o === c || o.namespace === qualified(c) || o.namespace.startsWith(`${qualified(c)}.`)));
     const [pkg] = roots;
-    if (roots.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE class must be the root of its own namespace (the package) \u2014 found ${roots.length}: ${roots.map((c) => c.name).join(", ")}`);
+    if (roots.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE class's qualified name must prefix every other namespace (the package, D1) \u2014 found ${roots.length}: ${roots.map((c) => c.name).join(", ")}`);
     return pkg;
   }
   /**
-   * The package's QUALIFIED NAME — the namespace ROOT every catalogued namespace starts with (spec/eamd-ucp.md rule 6,
-   * P2a, oopPO R1 2026-10-12). Every reader of the package root asks HERE: none computes it from the package's name,
-   * by dropping one segment, or from a literal (AC9). Until P2b the package roots its own namespace, so this is that
-   * namespace; P2b flips `packageModel()` to D1 and this to `<namespace>.<name>` in the same commit as the migration.
+   * The package's QUALIFIED NAME — `<namespace>.<name>`, the namespace ROOT every other catalogued namespace starts
+   * with (spec/eamd-ucp.md rule 6, oopPO R1: flipped to D1 in P2b, atomically with the data migration). Every reader
+   * of the package root asks HERE: none computes it from the package's name, by dropping a segment, or from a literal (AC9).
    */
   packageQualifiedName() {
-    return this.packageModel().namespace;
+    const pkg = this.packageModel();
+    return Mof.key(pkg.namespace, pkg.name);
   }
   /**
    * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
@@ -445,8 +447,8 @@ class M1Catalog extends UcpComponent {
       name: "M1Catalog",
       level: "M1",
       language: "",
-      namespace: "Web4MDA.MOF.M1",
-      component: "Web4MDA.MOF.M1.M1Catalog",
+      namespace: "com.ceruleanCircle.Web4MDA.MOF.M1",
+      component: "com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog",
       // the 21 classes this unit imports — DECLARED as model facts like every Definition's (oopPO ruling: never parsed
       // from the source; the gate's independent oracle checks model == code). Keeps dependants(X) complete for move().
       imports: [

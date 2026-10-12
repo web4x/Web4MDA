@@ -10,11 +10,11 @@ export class LinkModel extends ItemModel {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Link';
+    return 'com.ceruleanCircle.Web4MDA.Link';
   }
 
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {

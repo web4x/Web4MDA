@@ -18,8 +18,8 @@ export class ModelDefinition {
       name: 'Model',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       imports: [
         new ImportModel().init({

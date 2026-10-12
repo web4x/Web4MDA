@@ -9,11 +9,11 @@ export class NodeJSFolder extends DefaultFolder {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static get typeArguments() {

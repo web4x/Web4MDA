@@ -18,8 +18,8 @@ export class M2ThinglishTypescriptClassDefinition {
       name: 'M2ThinglishTypescriptClass',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2ThinglishTypescriptClass',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ThinglishTypescriptClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

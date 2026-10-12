@@ -44,11 +44,11 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M1.M1Layout';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
@@ -82,7 +82,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     this.packageNamed = catalog.packageModel().name; // the package NAME and its QUALIFIED NAME, both asked of the catalog (spec/eamd-ucp.md rule 6, AC9)
     this.packageQualified = catalog.packageQualifiedName();
     this.pkg = new Web4MDA().init();
-    Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
+    Namespace.declare(catalog.packageModel().namespace, components).add(this.pkg); // the package's OWN namespace (D1: the root above it), derived — never a literal (P2b, plan row 1)
     this.latest = Version.latest(this.pkg);
     for (const c of catalog.classes()) this.models.set(c.name, c);
     this.refuseCycles();
@@ -233,6 +233,7 @@ export class M1Layout extends UcpComponent<FileModel> {
 
   /** The segments of a class's relative namespace BELOW the package root — a missing root or an empty segment is a named error. */
   private segmentsOf(c: ClassModel): string[] {
+    if (c.name === this.packageNamed) return []; // the PACKAGE sits AT the root: its own namespace is the root ABOVE its qualified name (D1, P2b)
     const segments = c.namespace.split('.');
     const root = this.packageQualified.split('.'); // the package QUALIFIED name, all its segments (P2a) — never one segment by assumption
     if (segments.slice(0, root.length).join('.') !== this.packageQualified || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is rooted at the package qualified name '${this.packageQualified}', never empty (Tron, I4c; P2a)`);
@@ -382,6 +383,8 @@ export class M1Layout extends UcpComponent<FileModel> {
    * a shared unit — the Package rule 6 picks over ALL its users, plus the unit's own segments below its old Package (rule 2).
    */
   derivedNamespace(c: ClassModel): string {
+    const isPackage = c.name === this.packageNamed; // the PACKAGE itself (D1, P2b) …
+    if (isPackage) return c.namespace; // … its namespace is the root ABOVE its qualified name: gated by D1 + G1, never re-derived here
     const holder = this.heldBy(c);
     if (holder !== '') return this.models.get(holder)?.namespace ?? '';
     const segments = c.namespace.split('.');

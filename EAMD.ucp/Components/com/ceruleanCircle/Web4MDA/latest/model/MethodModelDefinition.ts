@@ -16,8 +16,8 @@ export class MethodModelDefinition {
       name: 'MethodModel',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '96963db2-3d84-44c0-96eb-1e9e530f385c',

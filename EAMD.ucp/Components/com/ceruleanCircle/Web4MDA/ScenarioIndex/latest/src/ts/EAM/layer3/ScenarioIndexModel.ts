@@ -16,11 +16,11 @@ export class ScenarioIndexModel extends FileModel {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.ScenarioIndex';
+    return 'com.ceruleanCircle.Web4MDA.ScenarioIndex';
   }
 
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {

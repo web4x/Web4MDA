@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/e9ece784-7755-423a-a96f-08ca488ed46f",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/e9ece784-7755-423a-a96f-08ca488ed46f",
   "model": {
     "uuid": "e9ece784-7755-423a-a96f-08ca488ed46f",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "Removes a (b) link — and ONLY a link: a regular file under a latest model scenarios folder is refused by name, never deleted.",
     "parameters": [
-      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/499ff4df-8d37-4a52-be6b-7e9f7aa764a0"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/499ff4df-8d37-4a52-be6b-7e9f7aa764a0"
     ],
     "returnType": "Promise<DefaultFile>",
     "body": [
@@ -24,10 +24,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/removeLink.e9ece784-7755-423a-a96f-08ca488ed46f.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/removeLink.e9ece784-7755-423a-a96f-08ca488ed46f.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/removeLink.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

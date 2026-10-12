@@ -18,8 +18,8 @@ export class M2ThingClassDefinition {
       name: 'M2ThingClass',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2ThingClass',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ThingClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

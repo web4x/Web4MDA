@@ -8,11 +8,11 @@ export class InternetProfile extends TaggedProfile {
   }
 
   static get namespace() {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static get component() {
-    return 'Web4MDA.Ior.InternetProfile';
+    return 'com.ceruleanCircle.Web4MDA.Ior.InternetProfile';
   }
 
   static get typeArguments() {

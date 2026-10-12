@@ -17,8 +17,8 @@ export class RadicalOopGateDefinition {
       name: 'RadicalOopGate',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.RadicalOopGate',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.RadicalOopGate',
       isEntry: true,
       typeArguments: { UcpComponent: ['RadicalOopGateModel'] },
       imports: [

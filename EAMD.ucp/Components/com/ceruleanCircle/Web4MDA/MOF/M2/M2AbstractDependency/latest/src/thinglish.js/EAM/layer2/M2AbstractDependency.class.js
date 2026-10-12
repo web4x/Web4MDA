@@ -9,11 +9,11 @@ export class M2AbstractDependency extends M2AbstractCollection {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2AbstractDependency';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractDependency';
   }
 
   over(catalog) {

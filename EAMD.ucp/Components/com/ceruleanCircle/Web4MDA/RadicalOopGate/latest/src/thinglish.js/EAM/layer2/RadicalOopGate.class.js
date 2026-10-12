@@ -7,11 +7,11 @@ export class RadicalOopGate extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.RadicalOopGate';
+    return 'com.ceruleanCircle.Web4MDA.RadicalOopGate';
   }
 
   static get typeArguments() {

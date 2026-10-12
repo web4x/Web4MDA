@@ -34,11 +34,11 @@ export class ClassModel extends ItemModel {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   /** The class this one extends — derived from its `generalization` relationship, bound (`Container<Unit>`); '' for a root. */

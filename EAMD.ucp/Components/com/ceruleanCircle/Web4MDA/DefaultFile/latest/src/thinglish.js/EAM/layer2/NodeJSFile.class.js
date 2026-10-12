@@ -8,11 +8,11 @@ export class NodeJSFile extends DefaultFile {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.DefaultFile';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFile';
   }
 
   static get typeArguments() {

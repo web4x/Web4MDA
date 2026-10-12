@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/a9a257dc-f396-4d60-a5ee-88c5fe439a5e",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/a9a257dc-f396-4d60-a5ee-88c5fe439a5e",
   "model": {
     "uuid": "a9a257dc-f396-4d60-a5ee-88c5fe439a5e",
     "references": [],
@@ -9,15 +9,15 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/dfce9f79-7bae-4768-be78-74a093ba1577",
-      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/c0993314-014a-485c-a1d1-fde400455b16"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/dfce9f79-7bae-4768-be78-74a093ba1577",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/c0993314-014a-485c-a1d1-fde400455b16"
     ],
     "returnType": "this",
     "body": [
       "this.packageNamed = catalog.packageModel().name; // the package NAME and its QUALIFIED NAME, both asked of the catalog (spec/eamd-ucp.md rule 6, AC9)",
       "this.packageQualified = catalog.packageQualifiedName();",
       "this.pkg = new Web4MDA().init();",
-      "Namespace.declare('com.ceruleanCircle', components).add(this.pkg);",
+      "Namespace.declare(catalog.packageModel().namespace, components).add(this.pkg); // the package's OWN namespace (D1: the root above it), derived — never a literal (P2b, plan row 1)",
       "this.latest = Version.latest(this.pkg);",
       "for (const c of catalog.classes()) this.models.set(c.name, c);",
       "this.refuseCycles();",
@@ -41,10 +41,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/populate.a9a257dc-f396-4d60-a5ee-88c5fe439a5e.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/populate.a9a257dc-f396-4d60-a5ee-88c5fe439a5e.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/MethodModel/populate.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
 }

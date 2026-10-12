@@ -27,11 +27,11 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2ES2020Class';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

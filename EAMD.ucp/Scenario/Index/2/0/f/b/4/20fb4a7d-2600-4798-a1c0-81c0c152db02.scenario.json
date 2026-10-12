@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/20fb4a7d-2600-4798-a1c0-81c0c152db02",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/20fb4a7d-2600-4798-a1c0-81c0c152db02",
   "model": {
     "uuid": "20fb4a7d-2600-4798-a1c0-81c0c152db02",
     "references": [],
@@ -10,8 +10,8 @@
     "description": "Abstract CORBA TaggedComponent `{tag, data}`: the extension slot. Its JSON is the raw `data` when held (an unknown tag, preserved), else `{tag}`; SecureTransport (I3) is the first known one. Spec 14 I1.",
     "level": "M1",
     "language": "",
-    "namespace": "Web4MDA.Ior",
-    "component": "Web4MDA.Ior",
+    "namespace": "com.ceruleanCircle.Web4MDA.Ior",
+    "component": "com.ceruleanCircle.Web4MDA.Ior",
     "version": "latest",
     "isAbstract": true,
     "isInterface": false,
@@ -25,20 +25,20 @@
       ]
     },
     "imports": [
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/4234f187-4499-4c9d-97d6-a8e5321d4f61",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/902b50c3-f36a-4159-b15f-365c8c7f4dfa"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/4234f187-4499-4c9d-97d6-a8e5321d4f61",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/902b50c3-f36a-4159-b15f-365c8c7f4dfa"
     ],
     "attributes": [],
     "methods": [
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/be609cad-e253-4256-af30-27d484855848"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/be609cad-e253-4256-af30-27d484855848"
     ],
     "relationships": [
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/e8cbf30b-36d6-4227-9d99-6316177c5bd6"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/e8cbf30b-36d6-4227-9d99-6316177c5bd6"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/TaggedComponent.20fb4a7d-2600-4798-a1c0-81c0c152db02.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/TaggedComponent.20fb4a7d-2600-4798-a1c0-81c0c152db02.scenario.json"
     ],
     "copies": []
   },

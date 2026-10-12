@@ -15,11 +15,11 @@ export class ScenarioIndexModel extends FileModel {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.ScenarioIndex';
+    return 'com.ceruleanCircle.Web4MDA.ScenarioIndex';
   }
 
   static get referenceEnds() {

@@ -13,11 +13,11 @@ export class ScenarioUnitModel extends ItemModel {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.ScenarioUnit';
+    return 'com.ceruleanCircle.Web4MDA.ScenarioUnit';
   }
 
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {

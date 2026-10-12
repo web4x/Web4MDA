@@ -9,11 +9,11 @@ export class OoshUnit extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.OoshUnit';
+    return 'com.ceruleanCircle.Web4MDA.OoshUnit';
   }
 
   static get typeArguments() {

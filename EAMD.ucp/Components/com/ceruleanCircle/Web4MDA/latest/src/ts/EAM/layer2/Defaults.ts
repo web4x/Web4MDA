@@ -8,11 +8,11 @@ export class Defaults {
   constructor() {}
 
   static get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   /** The attributes a central default applies to — a JSON may omit them (they are optional in `Init<M>`). */

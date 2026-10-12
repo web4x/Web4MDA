@@ -17,8 +17,8 @@ export class PackageDefinition {
       name: 'Package',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.Package',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.Package',
       isEntry: true,
       typeArguments: { UcpComponent: ['PackageModel'] },
       imports: [

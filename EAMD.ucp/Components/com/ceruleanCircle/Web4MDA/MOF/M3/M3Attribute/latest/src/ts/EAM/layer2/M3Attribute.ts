@@ -13,11 +13,11 @@ export class M3Attribute extends M3Element<AttributeModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M3';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M3.M3Attribute';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

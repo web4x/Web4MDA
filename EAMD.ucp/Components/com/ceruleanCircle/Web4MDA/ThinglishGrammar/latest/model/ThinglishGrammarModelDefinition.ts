@@ -17,8 +17,8 @@ export class ThinglishGrammarModelDefinition {
       description: 'The model generates the `ThinglishGrammarModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.ThinglishGrammar',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.ThinglishGrammar',
       imports: [
         new ImportModel().init({
           uuid: 'f8eb2092-0657-4479-a996-5557e3083ddc',

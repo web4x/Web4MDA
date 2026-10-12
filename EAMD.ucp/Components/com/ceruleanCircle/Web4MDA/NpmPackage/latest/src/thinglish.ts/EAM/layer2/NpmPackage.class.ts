@@ -11,11 +11,11 @@ export class NpmPackage extends UcpComponent<NpmPackageModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.NpmPackage';
+    return 'com.ceruleanCircle.Web4MDA.NpmPackage';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

@@ -16,8 +16,8 @@ export class M2AbstractAttributeDefinition {
       name: 'M2AbstractAttribute',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2AbstractAttribute',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute',
       isEntry: true,
       typeArguments: { UcpComponent: ['AttributeModel'] },
       imports: [

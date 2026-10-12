@@ -9,11 +9,11 @@ export class ObjectKeyModel extends ItemModel {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Ior.ObjectKey';
+    return 'com.ceruleanCircle.Web4MDA.Ior.ObjectKey';
   }
 
   static get referenceEnds(): Record<string, (abstract new () => { init(json?: unknown): unknown }) | string> {

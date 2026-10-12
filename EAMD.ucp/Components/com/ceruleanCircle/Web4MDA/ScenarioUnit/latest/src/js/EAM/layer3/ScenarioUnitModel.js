@@ -13,11 +13,11 @@ export class ScenarioUnitModel extends ItemModel {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.ScenarioUnit';
+    return 'com.ceruleanCircle.Web4MDA.ScenarioUnit';
   }
 
   static get referenceEnds() {

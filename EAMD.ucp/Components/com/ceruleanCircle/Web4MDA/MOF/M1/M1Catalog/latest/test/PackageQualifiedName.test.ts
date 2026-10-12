@@ -13,10 +13,12 @@ type SourceLine = { owner: string; line: number; text: string };
 class PackageRootReaders {
   private lines: SourceLine[] = [];
   private pkg = '';
+  private root = '';
   constructor() {}
 
   init(catalog: M1Catalog): this {
     this.pkg = catalog.packageModel().name;
+    this.root = catalog.packageQualifiedName(); // the guards are rooted at the QUALIFIED name (P2b, D1): the hand-literal hazard is '<root>.<package>.X'
     for (const c of catalog.classes()) for (const m of c.methods) m.body.forEach((text, i) => this.lines.push({ owner: `${c.name}.${m.name}`, line: i + 1, text }));
     const placed = catalog.placedModel().name;
     readFileSync(new URL(`../src/ts/EAM/layer2/${placed}.ts`, import.meta.url), 'utf8')
@@ -30,9 +32,18 @@ class PackageRootReaders {
     return this.lines;
   }
 
-  /** The package NAME the guards are rooted at — derived from the catalog, never typed. */
+  /** The package NAME — derived from the catalog, never typed (the name-literal guard). */
   get packageName(): string {
     return this.pkg;
+  }
+
+  /** The package QUALIFIED name the namespace guards are rooted at — derived from the catalog, never typed. */
+  get rootName(): string {
+    return this.root;
+  }
+
+  private get rootPattern(): string {
+    return this.root.replace(/\./g, '\\.');
   }
 
   /** Every hit, as `<guard> <owner>:<line>` — a reader that computes the package root some other way than packageQualifiedName(). */
@@ -52,13 +63,13 @@ class PackageRootReaders {
     const out: string[] = [];
     if (/\.split\('\.'\)\.slice\(1\)|\bsegments\.slice\(1\)/.test(text)) out.push('slice-root');
     if (/packageName/.test(text) && /\.namespace\b|\bnamespace\s*=|join\('\.'\)|\bsegments\b/.test(text)) out.push('name-as-namespace');
-    if (new RegExp(`['"\`]${this.pkg}\\.[A-Z]`).test(text)) out.push('literal-namespace'); // a namespace or class segment is PascalCase/UPPER; `Web4MDA.generate` in a message names a method
+    if (new RegExp(`['"\`]${this.rootPattern}\\.[A-Z]`).test(text)) out.push('literal-namespace'); // a namespace or class segment is PascalCase/UPPER; `Web4MDA.generate` in a message names a method
     if (new RegExp(`['"\`]${this.pkg}['"\`]`).test(text)) out.push('name-literal'); // the package NAME typed by hand: derived from the catalog instead
     return out;
   }
 
   private isOwnDeclaration(text: string): boolean {
-    return new RegExp(`^\\s*(return '${this.pkg}(\\.\\w+)+';|(namespace|component): '${this.pkg}(\\.\\w+)+',)$`).test(text);
+    return new RegExp(`^\\s*(return '${this.rootPattern}(\\.\\w+)+';|(namespace|component): '${this.rootPattern}(\\.\\w+)+',)$`).test(text);
   }
 }
 
@@ -66,11 +77,12 @@ describe('spec/eamd-ucp.md rule 6 + AC9 — the package root is asked of ONE der
   const catalog = new M1Catalog().init();
   const readers = new PackageRootReaders().init(catalog);
 
-  it('packageQualifiedName() is the package\'s own namespace (R1: until P2b the package roots its own namespace) and prefixes EVERY catalogued namespace, segment-wise', () => {
+  it('packageQualifiedName() is <namespace>.<name> of the package (D1, flipped in P2b with the data) and prefixes EVERY other catalogued namespace, segment-wise', () => {
     const qualified = catalog.packageQualifiedName();
-    expect(qualified).toBe(catalog.packageModel().namespace);
+    const pkg = catalog.packageModel();
+    expect(qualified).toBe(`${pkg.namespace}.${pkg.name}`);
     const root = qualified.split('.');
-    const off = catalog.classes().filter((c) => c.namespace.split('.').slice(0, root.length).join('.') !== qualified).map((c) => c.name);
+    const off = catalog.classes().filter((c) => c.name !== pkg.name && c.namespace.split('.').slice(0, root.length).join('.') !== qualified).map((c) => c.name);
     expect(off, 'classes whose namespace does not start with the package qualified name').toEqual([]);
   });
 
@@ -95,26 +107,27 @@ describe('spec/eamd-ucp.md rule 6 + AC9 — the package root is asked of ONE der
   });
 
   it('AC9 COVERS the former hand-typed Ior registry keys (oopPO Q2 condition 2): the sites are DERIVED from the code, and re-seeding the old literal at EACH one REDs by its name', () => {
-    const pkg = readers.packageName;
+    const rooted = readers.rootName;
     const sites = readers.all.filter((l) => /Mof\.loadedClassNamed\('Ior'\)|\bIor\.parse\(/.test(l.text));
     console.log(`AC9 Ior sites (derived from the code, never a hand list): ${sites.length} — ${sites.map((l) => `${l.owner}:${l.line}`).join(', ')}`);
     expect(sites.length, 'the derivation finds the sites that reach Ior').toBeGreaterThan(0);
     for (const site of sites) {
-      const seeded = site.text.replace(/Mof\.loadedClassNamed\('Ior'\)/g, `Mof.loadedClass('${pkg}.Ior')`).replace(/\bIor\.parse\(text\)/, `Reflect.get(Mof.loadedClass('${pkg}.Ior') ?? {}, 'parse').call(Mof.loadedClass('${pkg}.Ior'), text)`);
+      const seeded = site.text.replace(/Mof\.loadedClassNamed\('Ior'\)/g, `Mof.loadedClass('${rooted}.Ior')`).replace(/\bIor\.parse\(text\)/, `Reflect.get(Mof.loadedClass('${rooted}.Ior') ?? {}, 'parse').call(Mof.loadedClass('${rooted}.Ior'), text)`);
       expect(readers.hits([{ ...site, text: seeded }]), `${site.owner}:${site.line}`).toEqual([`literal-namespace ${site.owner}:${site.line}`]);
     }
   });
 
   it('AC9 seeds → RED BY GUARD NAME: each guard fires on its own seed and on nothing else', () => {
     const pkg = readers.packageName;
+    const rooted = readers.rootName;
     const seed = (text: string): string[] => readers.hits([{ owner: 'Seed', line: 1, text }]);
     expect(seed("return [...this.namespace.split('.').slice(1), this.name].join('/');")).toEqual(['slice-root Seed:1']);
     expect(seed("const expected = [this.packageName, ...rest].join('.');")).toEqual(['name-as-namespace Seed:1']);
-    expect(seed(`const mof = n.namespace === '${pkg}.MOF';`)).toEqual(['literal-namespace Seed:1']);
+    expect(seed(`const mof = n.namespace === '${rooted}.MOF';`)).toEqual(['literal-namespace Seed:1']);
     expect(seed(`get packageName(): string { return '${pkg}'; }`)).toEqual(['name-literal Seed:1']);
     expect(seed(`throw new Error(\`${pkg}.generate: \${step} exited\`);`), 'a message naming a method is not a namespace').toEqual([]);
     expect(seed("if (user === this.placed) return [this.packageName];"), 'an array of owner NAMES is not a namespace').toEqual([]);
     expect(seed('if (owner === this.packageName) return this.version;'), 'owner identity is not a namespace').toEqual([]);
-    expect(seed(`  return '${pkg}.MOF.M1';`), 'an own declaration is the counted allowance, not a hit').toEqual([]);
+    expect(seed(`  return '${rooted}.MOF.M1';`), 'an own declaration is the counted allowance, not a hit').toEqual([]);
   });
 });

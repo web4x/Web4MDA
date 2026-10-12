@@ -6,10 +6,10 @@ export class OoshUnitModel extends ItemModel {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.OoshUnit';
+    return 'com.ceruleanCircle.Web4MDA.OoshUnit';
   }
 }

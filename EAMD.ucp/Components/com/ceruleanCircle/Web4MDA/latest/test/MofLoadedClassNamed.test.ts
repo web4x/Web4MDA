@@ -3,6 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { Ior } from '../../Ior/latest/src/ts/EAM/layer2/Ior.js';
 import { Mof } from '../src/ts/EAM/layer2/Mof.js';
 import { UcpUnit } from '../src/ts/EAM/layer2/UcpUnit.js';
+import { InternetProfile } from '../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
+import { ScenarioIndex } from '../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
+import { ScenarioIndexModel } from '../../ScenarioIndex/latest/src/ts/EAM/layer3/ScenarioIndexModel.js';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { Loaded } from './Loaded.js';
 
 /** Mof's registry, reached only to SEED and REVERT (private static map) — the seeds never leak past their test. */
 class Registry {
@@ -55,5 +60,66 @@ describe('Mof.loadedClassNamed — asked by NAME, no namespace spelled; refused 
       registry.set(key, Ior);
     }
     expect(Mof.loadedClassNamed('Ior')).toBe(Ior);
+  });
+});
+
+describe('NO Ior loaded → ownIor (both calls) and toReference REFUSE BY NAME, never let undefined flow (P2b step 0, oopPO)', async () => {
+  const registry = new Registry().init();
+  const loaded = await new Loaded().init();
+  /** The ONE store this arm opens and closes itself — every ownIor precondition before the Ior check is satisfied. */
+  const store = (): ScenarioIndex =>
+    new ScenarioIndex().init(
+      new ScenarioIndexModel().init({
+        name: 'p2b-step0',
+        storeOutput: new M1Catalog().init().storeOutputTail(),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'p2b.example', port: 1, objectKey: undefined }),
+      }),
+    );
+  /** A loaded unit WITH its own uuid — derived from the loaded components, never a hand-picked class. */
+  const unitWithUuid = (): UcpUnit => {
+    for (const name of loaded.components) {
+      const unit = loaded.instance(name);
+      if (unit === undefined) continue;
+      unit.init();
+      if (unit.uuid !== '') return unit;
+    }
+    throw new Error('fixture: no loaded unit has a uuid');
+  };
+
+  it('a UNIT: GREEN with Ior; seed NO Ior → ownIor AND toReference RED naming the missing Ior; revert → GREEN', () => {
+    const unit = unitWithUuid();
+    const key = registry.keyOf(Ior);
+    Mof.open(store());
+    try {
+      expect(String(unit.ownIor).startsWith('ior:instance://p2b.example:1/')).toBe(true);
+      registry.delete(key);
+      try {
+        expect(Mof.loadedClassNamed('Ior')).toBeUndefined();
+        expect(() => unit.ownIor).toThrow('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');
+        expect(() => unit.toReference()).toThrow('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');
+      } finally {
+        registry.set(key, Ior);
+      }
+      expect(String(unit.ownIor).startsWith('ior:instance://p2b.example:1/')).toBe(true);
+    } finally {
+      Mof.close();
+    }
+  });
+
+  it('an Ior PART: class-tagged JSON with Ior; seed NO Ior → toReference cannot classify the part — MEASURE what it does', () => {
+    const part = new InternetProfile().init({ name: '', tag: 0, host: 'part.example', port: 2, objectKey: undefined });
+    const key = registry.keyOf(Ior);
+    Mof.open(store());
+    try {
+      expect(Reflect.get(Object(part.toReference()), 'class')).toBe(Mof.key(String(Reflect.get(InternetProfile, 'namespace')), 'InternetProfile'));
+      registry.delete(key);
+      try {
+        expect(() => part.toReference()).toThrow('UcpUnit.ownIor: the Ior class is not loaded (rule 8)');
+      } finally {
+        registry.set(key, Ior);
+      }
+    } finally {
+      Mof.close();
+    }
   });
 });

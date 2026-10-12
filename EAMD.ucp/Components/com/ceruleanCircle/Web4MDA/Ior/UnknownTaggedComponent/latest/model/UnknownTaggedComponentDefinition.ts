@@ -16,8 +16,8 @@ export class UnknownTaggedComponentDefinition {
       description: 'A TaggedComponent whose tag no class knows (rule 6, CORBA): PRESERVED, never dropped — its raw JSON is kept in `data` and re-emitted unchanged. Spec 14 I3.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.Ior',
-      component: 'Web4MDA.Ior.UnknownTaggedComponent',
+      namespace: 'com.ceruleanCircle.Web4MDA.Ior',
+      component: 'com.ceruleanCircle.Web4MDA.Ior.UnknownTaggedComponent',
       isEntry: true,
       typeArguments: { TaggedComponent: ['TaggedComponentModel'] },
       imports: [

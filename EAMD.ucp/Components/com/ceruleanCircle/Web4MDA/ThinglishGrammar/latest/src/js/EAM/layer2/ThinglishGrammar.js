@@ -13,11 +13,11 @@ export class ThinglishGrammar extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.ThinglishGrammar';
+    return 'com.ceruleanCircle.Web4MDA.ThinglishGrammar';
   }
 
   static get typeArguments() {

@@ -18,8 +18,8 @@ export class M2ES2020ClassDefinition {
       name: 'M2ES2020Class',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2ES2020Class',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [
