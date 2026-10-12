@@ -15,6 +15,9 @@ import { Loaded } from '../../../latest/test/Loaded.js';
 import { Scratch } from '../../../latest/test/Scratch.js';
 import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
+/** A class's QUALIFIED name as an IOR names it (ior.md rule 9): its MODEL namespace (DATA) + its name — never a hand-written root, never packageModel() (oopPO, P2b). */
+const qn = (name: string): string => `${new M1Catalog().init().classNamed(name)?.namespace ?? '<unloaded>'}.${name}`;
+
 const COMPONENT = 'ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest';
 const INSTANCE = 'ior:instance://prod.wo-da.de:1234/276e4981-4415-4e31-af3f-c19217322725';
 
@@ -252,8 +255,13 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
     expect([back.uuid, back.name]).toEqual([unit.uuid, unit.name]);
   });
 
+  it('P2b proof: a COMPONENT IOR under a seeded WRONG package root (the old bare root) is RED by name — the qualified name comes from the model namespace', async () => {
+    expect(qn('NodeJSFolder')).not.toBe('Web4MDA.NodeJSFolder');
+    await expect(resolve(Ior.parse('ior:component://r4.example:4713/Web4MDA.NodeJSFolder.latest/'))).rejects.toThrow("Ior.resolve: 'Web4MDA.NodeJSFolder' is not a loaded class");
+  });
+
   it('a COMPONENT IOR resolves to the loaded class itself', async () => {
-    const back = await resolve(Ior.parse('ior:component://r4.example:4713/Web4MDA.NodeJSFolder.latest/'));
+    const back = await resolve(Ior.parse(`ior:component://r4.example:4713/${qn('NodeJSFolder')}.latest/`));
     expect(back).toBe(loaded.ctor('NodeJSFolder'));
   });
 
@@ -262,7 +270,7 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
   });
 
   it('an ABSENT uuid throws a NAMED error (through ScenarioIndex.get) — never undefined', async () => {
-    await expect(resolve(Ior.parse('ior:instance://r4.example:4713/Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c2'))).rejects.toThrow(/00000000-0000-4000-8000-0000000000c2/);
+    await expect(resolve(Ior.parse(`ior:instance://r4.example:4713/${qn('NodeJSFolder')}.latest/00000000-0000-4000-8000-0000000000c2`))).rejects.toThrow(/00000000-0000-4000-8000-0000000000c2/);
   });
 
   it('an UNTYPED legacy instance IOR (rule 4) throws a NAMED error — its class cannot be known, so none is invented', async () => {
@@ -270,7 +278,7 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
   });
 
   it('NO store with get() open throws a NAMED error (oopPO ruling 8972bfa5, R6 finding 12) — a typed IOR of a LOADED class is never read from nowhere', async () => {
-    const ior = Ior.parse('ior:instance://r4.example:4713/Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c4'); // typed + loaded: every earlier refusal passes, so ONLY the store check can refuse
+    const ior = Ior.parse(`ior:instance://r4.example:4713/${qn('NodeJSFolder')}.latest/00000000-0000-4000-8000-0000000000c4`); // typed + loaded: every earlier refusal passes, so ONLY the store check can refuse
     Mof.close();
     try {
       expect(Mof.store).toBeUndefined(); // the precondition is real, not assumed
