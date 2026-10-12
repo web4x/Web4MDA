@@ -11,6 +11,7 @@ abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements 
   +description: string
   #defaultModel(): M
   +children: readonly UcpUnit[]
+  +qualifiedName: string
   +add(child: UcpUnit): this
   -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
   +scenario: ScenarioUnit
