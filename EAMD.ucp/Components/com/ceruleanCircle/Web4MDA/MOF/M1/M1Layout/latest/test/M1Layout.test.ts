@@ -91,16 +91,56 @@ class LayoutOracle {
     // files() at its own namespace folder. Only a directory that IS a class holds units.
     return home !== n && home !== 'Web4MDA' && this.ctors.has(home) ? home : '';
   }
+  private components(): string[] {
+    return [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.declared.get(k)?.isAbstract !== true && this.is(k, UcpComponent as unknown as Ctor) && this.unitHome(k) === '');
+  }
+  /** The concrete components whose RUNTIME `typeArguments.UcpComponent[0]` IS the class (its binders). */
+  bindersOf(n: string): string[] {
+    return this.components().filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
+  }
+  /** Whether a class's place comes from where its HELD source sits (a unit of another component) — the binding rule never applies to it. */
+  isHeldUnit(n: string): boolean {
+    return this.unitHome(n) !== '';
+  }
   owner(n: string): string {
     if (n === 'Web4MDA') return 'Web4MDA';
     if (this.unitHome(n) !== '') return this.unitHome(n);
-    const components = [...this.ctors.keys()].filter((k) => k !== 'Web4MDA' && this.declared.get(k)?.isAbstract !== true && this.is(k, UcpComponent as unknown as Ctor) && this.unitHome(k) === '');
+    const components = this.components();
     if (components.includes(n)) return n;
-    const binders = components.filter((k) => (this.ctors.get(k)?.typeArguments?.['UcpComponent']?.[0] as { name?: string } | undefined)?.name === n);
-    if (binders.length === 1 && binders[0] !== undefined) return binders[0];
+    const binders = this.bindersOf(n);
+    // eamd-ucp rule 6 (oopPO FORK 3 (a), 2026-10-12): a SOLE binder owns its model only when it is also the model's ONLY USER —
+    // a model used by several classes is shared and lives in the Package. Users come from the oracle's OWN facts (the CODE's imports),
+    // never M1Layout.ownsModel nor the catalog's declared imports (the generator's inputs).
+    if (binders.length === 1 && binders[0] !== undefined && this.users(n).join() === binders[0]) return binders[0];
     const realisers = [...this.ctors.keys()].filter((k) => Object.prototype.hasOwnProperty.call(this.ctors.get(k), 'implements') && (this.ctors.get(k)?.implements ?? []).some((i) => i.name === n));
     if (this.isInterface(n) && realisers.length === 1 && realisers[0] !== undefined && components.includes(realisers[0])) return realisers[0];
     return 'Web4MDA';
+  }
+  /**
+   * WHO USES a class, read from the CODE: every loaded class whose HELD source imports it (value or `import type`) from its own
+   * module (`…/<n>.js`). Independent of M1Layout and of the catalog's declared imports; a seeded user is added on top.
+   */
+  private usedBy: Map<string, string[]> | undefined = undefined;
+  private seeded: Map<string, string[]> = new Map();
+  users(n: string): string[] {
+    const seeded = this.seeded.get(n);
+    if (seeded !== undefined) return [...seeded].sort();
+    if (this.usedBy === undefined) {
+      const index = new Map<string, string[]>(); // ONE read per class: the reverse index of every import
+      for (const k of this.ctors.keys())
+        for (const m of readFileSync(new Source().init().of(k), 'utf8').matchAll(/^import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*'([^']+)';?/gm))
+          for (const s of (m[1] ?? '').split(',')) {
+            const name = s.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0] ?? '';
+            if (name !== '' && name !== k && (m[2] ?? '').endsWith(`/${name}.js`)) index.set(name, [...(index.get(name) ?? []), k]);
+          }
+      this.usedBy = index;
+    }
+    return [...new Set(this.usedBy.get(n) ?? [])].sort();
+  }
+  /** Failability seam: replace a model's users (the seed of "a sole binder with a SECOND user"). */
+  seedUsers(model: string, users: string[]): this {
+    this.seeded.set(model, users);
+    return this;
   }
   files(n: string, isInterface: boolean): string[] {
     const base = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the repository's component tree (spec 12 rule 6 (a)); a component sits BESIDE the Package's Version (rule 4)
@@ -205,6 +245,23 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(expected.length, 'derived, not vacuous: every class in every generated language + the placed unit (nothing inlined, plan 2026-10-03)').toBe(classes.length * perClass + placed.length);
     expect(skipped.every((f) => /\/latest\/src\/(puml|svg)\/Web4MDA-[\w-]+\.(puml|svg)$|\/latest\/src\/sample\/|\/latest\/src\/oosh\/EAM\/layer\d\/\w+$/.test(f)), skipped.join('\n')).toBe(true);
   }, 10000);
+
+  it('AC6 oracle — eamd-ucp rule 6 users condition (oopPO FORK 3 (a)): a SOLE binder owns its model ONLY as its ONLY user; a model with MANY users is shared → the Package (seed a second user → Package)', async () => {
+    const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()], catalog.packageQualifiedName());
+    const bound = classes.filter((c) => !oracle.isHeldUnit(c.name) && oracle.bindersOf(c.name).length === 1); // DERIVED: every model with a SOLE binder
+    expect(bound.length, 'sole-binder models exist — the rule is exercised, never vacuous').toBeGreaterThan(0);
+    const owned = bound.filter((c) => oracle.owner(c.name) !== 'Web4MDA');
+    const shared = bound.filter((c) => oracle.owner(c.name) === 'Web4MDA');
+    for (const c of owned) expect(oracle.users(c.name), `${c.name} is owned: its sole binder is its ONLY user`).toEqual(oracle.bindersOf(c.name));
+    for (const c of shared) expect(oracle.users(c.name).length, `${c.name} is shared: more than its binder uses it`).toBeGreaterThan(1);
+    // SEED by contrast on ONE real sole-binder model: the users condition DECIDES — sole user → its binder; + a SECOND user → the Package
+    const victim = bound[0]?.name ?? '';
+    const binder = oracle.bindersOf(victim)[0] ?? '';
+    const second = classes.find((c) => c.name !== victim && c.name !== binder)?.name ?? '';
+    expect(oracle.seedUsers(victim, [binder]).owner(victim), `seed: ${victim} used ONLY by its sole binder → owned by ${binder}`).toBe(binder);
+    expect(oracle.seedUsers(victim, [binder, second]).owner(victim), `seed: ${victim}'s sole binder ${binder} + a SECOND user ${second} → shared → Package`).toBe('Web4MDA');
+    console.log(`AC6 rule-6 users: ${bound.length} sole-binder models = ${owned.length} owned + ${shared.length} shared (${shared.map((c) => c.name).join(', ')})`);
+  });
 
   it('D1 — every concrete component CAN carry its own name (it has a model): probed with a DISTINCT name that must read back — none may fail', async () => {
     const modelless: string[] = [];
