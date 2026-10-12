@@ -45,6 +45,24 @@ class Placement {
   skippedUnder(root: string): string[] {
     return [...this.skipped].filter((d) => d.startsWith(`${root}/`)).map((d) => d.slice(root.length + 1)).sort();
   }
+  /** The folders found in a `<version>/<model>` folder that NO M1Layout element owns (oopPO F2 round 2) — RED by name. */
+  readonly unowned = new Set<string>();
+  /**
+   * OWNERSHIP (oopPO F2 round 2, 2026-10-12): every folder directly in a `<version>/<model>` folder must be an M1Layout
+   * element. M1Layout owns exactly one there — its store-output folder (`storeOutputFolder`) — so the model folder and
+   * the owned child are both DERIVED from the same tail (no literal). Any other child is unowned: recorded, still walked.
+   */
+  isUnowned(d: string): boolean {
+    if (this.tail === '') this.tail = new StoreOutputRoots().init(new M1Catalog().init()).tail;
+    const segments = this.tail.split('/');
+    const owned = segments.pop() ?? '';
+    const parts = d.split('/');
+    return parts.slice(-3, -1).join('/') === segments.join('/') && parts[parts.length - 1] !== owned;
+  }
+  /** The unowned folders under `root`, relative to it, sorted. */
+  unownedUnder(root: string): string[] {
+    return [...this.unowned].filter((d) => d.startsWith(`${root}/`)).map((d) => d.slice(root.length + 1)).sort();
+  }
   /**
    * Every HELD-SOURCE directory under `root`, descending INTO every folder (a nested `latest` must be visible) — but
    * never into STORE OUTPUT (layout B links, regenerated and pruned by the store, oopPO R1/R3): those are skipped and
@@ -58,6 +76,7 @@ class Placement {
         this.skipped.add(d);
         return [];
       }
+      if (this.isUnowned(d)) this.unowned.add(d);
       return [d, ...this.dirs(d)];
     });
   }
@@ -293,6 +312,7 @@ describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Versio
     console.log(`R3 anchors: CHECKED ${checked} / SKIPPED ${skipped} store-output folders / TOTAL ${checked + skipped}`);
     expect(skipped, 'the committed tree holds layout-B links: the skip is exercised, never vacuous').toBeGreaterThan(0);
     expect(PLACE.skippedUnder(p), 'F2: the SKIPPED folders are EXACTLY the derived store-output folders (one per component owning a part) — a stray one is RED by name').toEqual(new StoreOutputRoots().init(new M1Catalog().init()).relative);
+    expect(PLACE.unownedUnder('EAMD.ucp/Components'), 'F2 round 2: every folder in a <version>/<model> folder is owned by an M1Layout element — an unowned one is RED by name').toEqual([]);
   });
 
   it('F2 is failable on a SCRATCH tree (never the real one): a STRAY store-output folder is skipped and NAMED as not derived; a rogue folder in a model folder is CHECKED, never skipped', () => {
@@ -307,6 +327,7 @@ describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Versio
     expect(seeded.skippedUnder(s).filter((d) => !roots.relative.includes(d)), 'the stray folder, by name').toEqual([`StrayF2/${roots.tail}`]);
     expect(walked, 'the rogue model folder is walked: CHECKED, not skipped').toContain(`${s}/Ior/${versionModel}/RogueF2`);
     expect(seeded.skippedUnder(s), 'the rogue folder is NOT skipped').not.toContain(`Ior/${versionModel}/RogueF2`);
+    expect(seeded.unownedUnder(s), 'F2 round 2: the rogue model folder is UNOWNED — RED by name, exactly; the store-output folder is owned').toEqual([`Ior/${versionModel}/RogueF2`]);
   });
 
   it('the Package folder is found (exactly one) and holds its own Version `latest` as a direct child', () => {
