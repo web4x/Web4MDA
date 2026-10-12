@@ -31,6 +31,11 @@ export class M2AbstractImportDefinition {
           name: 'UcpComponent',
           declaredBy: 'UcpComponent',
         }),
+        new ImportModel().init({
+          uuid: '25d5b670-4fa6-4deb-b269-902b8219542d',
+          name: 'M3Import',
+          declaredBy: 'M3Import',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -52,6 +57,17 @@ export class M2AbstractImportDefinition {
           kind: 'generalization',
           source: '',
           target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'ca853394-d511-489e-89b2-572744de9c2e',
+          name: 'instanceOf M3Import',
+          description: 'instanceOf: M3Import is the M3 class binding ImportModel (M3Element<ImportModel>) — rule 2 holds by construction (spec/mof-self.md rule 2; plan 2026-10-11 FORK 1 (a), oopPO)',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Import',
           multiplicity: '1',
           redefines: '',
           initializer: '',

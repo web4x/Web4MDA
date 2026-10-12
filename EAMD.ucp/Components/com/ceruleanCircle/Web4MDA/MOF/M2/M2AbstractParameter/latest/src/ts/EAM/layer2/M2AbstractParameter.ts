@@ -1,9 +1,10 @@
 import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { M3Parameter } from '../../../../../../../M3/M3Parameter/latest/src/ts/EAM/layer2/M3Parameter.js';
 
 /**
  * M2 — a parameter, language-independent: the UcpComponent INCORPORATING a stored ParameterModel (plan 2026-10-11 ruling 4, Q1 A).
- * A stored ParameterModel unit's IOR is typed by THIS component. No M3 counterpart exists — none is invented.
+ * A stored ParameterModel unit's IOR is typed by THIS component. An instance of M3Parameter (rule 2, oopPO FORK 1 a).
  */
 export class M2AbstractParameter extends UcpComponent<ParameterModel> {
   constructor() {

@@ -1,5 +1,6 @@
 import { ParameterModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/ParameterModel.class.js';
 import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
+import { M3Parameter } from '../../../../../../../M3/M3Parameter/latest/src/thinglish.ts/EAM/layer2/M3Parameter.class.js';
 
 export class M2AbstractParameter extends UcpComponent<ParameterModel> {
   constructor() {

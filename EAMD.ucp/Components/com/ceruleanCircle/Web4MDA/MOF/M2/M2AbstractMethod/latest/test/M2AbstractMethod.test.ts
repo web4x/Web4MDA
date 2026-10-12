@@ -16,9 +16,10 @@ describe('M2AbstractMethod — incorporates MethodModel (P3, ruling 4)', () => {
 
   it('initialised from a stored MethodModel\'s JSON it carries that model, typed and JSON-equal — the shape P4 resolve rehydrates', () => {
     const uuid = crypto.randomUUID();
-    const component = new M2AbstractMethod().init({ uuid: uuid, name: 'seedName' });
-    expect(component.model).toBeInstanceOf(MethodModel);
+    const stored = JSON.parse(JSON.stringify({ uuid: uuid, name: 'seedName' })); // as the store reads a unit back: parsed JSON (ScenarioIndex.get)
+    const component = new M2AbstractMethod().init(stored);
+    expect(component.unit).toBeInstanceOf(MethodModel); // the PUBLIC model accessor is .unit (UcpUnit.model is protected)
     expect(component.uuid).toBe(uuid);
-    expect(Reflect.get(component.model, 'name')).toBe('seedName');
+    expect(Reflect.get(component.unit, 'name')).toBe('seedName');
   });
 });

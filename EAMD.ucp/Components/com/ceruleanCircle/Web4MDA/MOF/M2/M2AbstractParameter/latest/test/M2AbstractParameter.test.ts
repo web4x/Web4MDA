@@ -16,9 +16,10 @@ describe('M2AbstractParameter — incorporates ParameterModel (P3, ruling 4)', (
 
   it('initialised from a stored ParameterModel\'s JSON it carries that model, typed and JSON-equal — the shape P4 resolve rehydrates', () => {
     const uuid = crypto.randomUUID();
-    const component = new M2AbstractParameter().init({ uuid: uuid, name: 'seedName' });
-    expect(component.model).toBeInstanceOf(ParameterModel);
+    const stored = JSON.parse(JSON.stringify({ uuid: uuid, name: 'seedName' })); // as the store reads a unit back: parsed JSON (ScenarioIndex.get)
+    const component = new M2AbstractParameter().init(stored);
+    expect(component.unit).toBeInstanceOf(ParameterModel); // the PUBLIC model accessor is .unit (UcpUnit.model is protected)
     expect(component.uuid).toBe(uuid);
-    expect(Reflect.get(component.model, 'name')).toBe('seedName');
+    expect(Reflect.get(component.unit, 'name')).toBe('seedName');
   });
 });

@@ -2,8 +2,9 @@ namespace com.ceruleanCircle.Web4MDA.MOF.M2
 
 dependency com.ceruleanCircle.Web4MDA.TypeAliasModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3TypeAlias.latest
 
-class M2AbstractTypeAlias extends UcpComponent<TypeAliasModel> {
+class M2AbstractTypeAlias extends UcpComponent<TypeAliasModel> instanceOf M3TypeAlias {
 
   static property incorporates: typeof TypeAliasModel get {
     return TypeAliasModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Q1 A): a stored TypeAliasModel unit is typed by THIS component

@@ -1,0 +1,15 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M3
+
+dependency com.ceruleanCircle.Web4MDA.TypeAliasModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
+
+class M3TypeAlias extends M3Element<TypeAliasModel> {
+
+  protected override defaults(): Init<TypeAliasModel> {
+    return {
+      name: 'M3TypeAlias',
+      definition: '',
+    };
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/c219d8b9-286b-449a-8629-bc89c66a4b57",
+  "model": {
+    "uuid": "c219d8b9-286b-449a-8629-bc89c66a4b57",
+    "references": [],
+    "name": "defaults",
+    "displayName": "defaults",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Init<TypeAliasModel>",
+    "body": [
+      "return {",
+      "  name: 'M3TypeAlias',",
+      "  definition: '',",
+      "};"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/defaults.c219d8b9-286b-449a-8629-bc89c66a4b57.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3TypeAlias/latest/model/scenarios/M3TypeAlias/MethodModel/defaults.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/0266a828-adfa-41b5-bcbb-3b1d8d542090"
+}

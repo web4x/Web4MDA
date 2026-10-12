@@ -1,9 +1,10 @@
 import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
+import { M3Import } from '../../../../../../../M3/M3Import/latest/src/ts/EAM/layer2/M3Import.js';
 
 /**
  * M2 — an import, language-independent: the UcpComponent INCORPORATING a stored ImportModel (plan 2026-10-11 ruling 4, Q1 A).
- * A stored ImportModel unit's IOR is typed by THIS component. No M3 counterpart exists — none is invented.
+ * A stored ImportModel unit's IOR is typed by THIS component. An instance of M3Import (rule 2, oopPO FORK 1 a).
  */
 export class M2AbstractImport extends UcpComponent<ImportModel> {
   constructor() {

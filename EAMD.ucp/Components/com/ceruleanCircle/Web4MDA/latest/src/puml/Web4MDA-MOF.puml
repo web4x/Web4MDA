@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-MOF — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-MOF: 31 modelled classes, 36 edges
+title Web4MDA-MOF: 34 modelled classes, 42 edges
 class M1Catalog <<placed>>
 class M1Class
 class M1Graph
@@ -30,8 +30,11 @@ class M2TypescriptClass
 class M3Attribute
 class M3Class
 abstract class M3Element<M>
+class M3Import
 class M3Method
+class M3Parameter
 class M3Relationship
+class M3TypeAlias
 M2AbstractAttribute ..> M3Attribute : <<instanceOf>>
 M2TypescriptClass <|-- M2AbstractClass
 M2AbstractClass ..> M3Class : <<instanceOf>>
@@ -39,8 +42,11 @@ M2AbstractRelationship <|-- M2AbstractCollection
 M2AbstractCollection ..> M3Relationship : <<instanceOf>>
 M2AbstractCollection <|-- M2AbstractDependency
 M2AbstractDependency ..> M3Relationship : <<instanceOf>>
+M2AbstractImport ..> M3Import : <<instanceOf>>
 M2AbstractMethod ..> M3Method : <<instanceOf>>
+M2AbstractParameter ..> M3Parameter : <<instanceOf>>
 M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
+M2AbstractTypeAlias ..> M3TypeAlias : <<instanceOf>>
 M2AbstractAttribute <|-- M2ES2020Attribute
 M2ES2020Attribute ..> M3Attribute : <<instanceOf>>
 M2ES2020Class ..> M3Class : <<instanceOf>>
@@ -66,6 +72,9 @@ M2ES2020Class <|-- M2TypescriptClass
 M2TypescriptClass ..> M3Class : <<instanceOf>>
 M3Element <|-- M3Attribute : <AttributeModel>
 M3Element <|-- M3Class : <ClassModel>
+M3Element <|-- M3Import : <ImportModel>
 M3Element <|-- M3Method : <MethodModel>
+M3Element <|-- M3Parameter : <ParameterModel>
 M3Element <|-- M3Relationship : <RelationshipModel>
+M3Element <|-- M3TypeAlias : <TypeAliasModel>
 @enduml

@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 110 modelled classes, 131 edges
+title Web4MDA-graph: 113 modelled classes, 137 edges
 class AttributeModel
 interface Authority
 class BrowserFile
@@ -54,8 +54,11 @@ class M2TypescriptClass
 class M3Attribute
 class M3Class
 abstract class M3Element<M>
+class M3Import
 class M3Method
+class M3Parameter
 class M3Relationship
+class M3TypeAlias
 class MethodModel
 abstract class Model
 abstract class ModelUnit
@@ -150,12 +153,15 @@ M2AbstractCollection ..> M3Relationship : <<instanceOf>>
 M2AbstractCollection <|-- M2AbstractDependency
 M2AbstractDependency ..> M3Relationship : <<instanceOf>>
 UcpComponent <|-- M2AbstractImport : <ImportModel>
+M2AbstractImport ..> M3Import : <<instanceOf>>
 UcpComponent <|-- M2AbstractMethod : <MethodModel>
 M2AbstractMethod ..> M3Method : <<instanceOf>>
 UcpComponent <|-- M2AbstractParameter : <ParameterModel>
+M2AbstractParameter ..> M3Parameter : <<instanceOf>>
 UcpComponent <|-- M2AbstractRelationship : <RelationshipModel>
 M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
 UcpComponent <|-- M2AbstractTypeAlias : <TypeAliasModel>
+M2AbstractTypeAlias ..> M3TypeAlias : <<instanceOf>>
 M2AbstractAttribute <|-- M2ES2020Attribute
 M2ES2020Attribute ..> M3Attribute : <<instanceOf>>
 UcpComponent <|-- M2ES2020Class : <ClassModel>
@@ -183,8 +189,11 @@ M2TypescriptClass ..> M3Class : <<instanceOf>>
 M3Element <|-- M3Attribute : <AttributeModel>
 M3Element <|-- M3Class : <ClassModel>
 UcpComponent <|-- M3Element : <M>
+M3Element <|-- M3Import : <ImportModel>
 M3Element <|-- M3Method : <MethodModel>
+M3Element <|-- M3Parameter : <ParameterModel>
 M3Element <|-- M3Relationship : <RelationshipModel>
+M3Element <|-- M3TypeAlias : <TypeAliasModel>
 ItemModel <|-- MethodModel
 Unit <|-- Model
 Model <|-- ModelUnit

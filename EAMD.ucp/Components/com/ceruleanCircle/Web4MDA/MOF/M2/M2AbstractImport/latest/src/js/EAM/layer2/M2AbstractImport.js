@@ -1,5 +1,6 @@
 import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+import { M3Import } from '../../../../../../../M3/M3Import/latest/src/js/EAM/layer2/M3Import.js';
 
 export class M2AbstractImport extends UcpComponent {
   constructor() {

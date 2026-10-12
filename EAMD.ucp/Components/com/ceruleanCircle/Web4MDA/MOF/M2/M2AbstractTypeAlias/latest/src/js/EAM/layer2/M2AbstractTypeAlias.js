@@ -1,5 +1,6 @@
 import { TypeAliasModel } from '../../../../../../../../latest/src/js/EAM/layer3/TypeAliasModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+import { M3TypeAlias } from '../../../../../../../M3/M3TypeAlias/latest/src/js/EAM/layer2/M3TypeAlias.js';
 
 export class M2AbstractTypeAlias extends UcpComponent {
   constructor() {

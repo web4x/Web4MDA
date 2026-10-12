@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/2c60b392-bebb-4fe8-9fd2-b8399ad952b1",
+  "model": {
+    "uuid": "2c60b392-bebb-4fe8-9fd2-b8399ad952b1",
+    "references": [],
+    "name": "defaults",
+    "displayName": "defaults",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Init<ImportModel>",
+    "body": [
+      "return {",
+      "  name: 'M3Import',",
+      "  declaredBy: '',",
+      "};"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/defaults.2c60b392-bebb-4fe8-9fd2-b8399ad952b1.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Import/latest/model/scenarios/M3Import/MethodModel/defaults.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/a530f065-6907-48b4-9d1a-cb66890d0fa5"
+}

@@ -31,6 +31,11 @@ export class M2AbstractParameterDefinition {
           name: 'UcpComponent',
           declaredBy: 'UcpComponent',
         }),
+        new ImportModel().init({
+          uuid: 'b44245f9-6488-4692-a612-e56b705d1116',
+          name: 'M3Parameter',
+          declaredBy: 'M3Parameter',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -52,6 +57,17 @@ export class M2AbstractParameterDefinition {
           kind: 'generalization',
           source: '',
           target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'd5510c0b-f6e3-4ecc-8013-29a9773fbb29',
+          name: 'instanceOf M3Parameter',
+          description: 'instanceOf: M3Parameter is the M3 class binding ParameterModel (M3Element<ParameterModel>) — rule 2 holds by construction (spec/mof-self.md rule 2; plan 2026-10-11 FORK 1 (a), oopPO)',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3Parameter',
           multiplicity: '1',
           redefines: '',
           initializer: '',

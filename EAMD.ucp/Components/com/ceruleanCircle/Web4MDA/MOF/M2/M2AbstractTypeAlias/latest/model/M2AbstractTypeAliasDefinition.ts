@@ -31,6 +31,11 @@ export class M2AbstractTypeAliasDefinition {
           name: 'UcpComponent',
           declaredBy: 'UcpComponent',
         }),
+        new ImportModel().init({
+          uuid: '0f0928f2-2722-4aa3-b26a-34ff75e235ee',
+          name: 'M3TypeAlias',
+          declaredBy: 'M3TypeAlias',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -52,6 +57,17 @@ export class M2AbstractTypeAliasDefinition {
           kind: 'generalization',
           source: '',
           target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '6e4c0c07-0be0-4dd5-a06b-f1da1358c536',
+          name: 'instanceOf M3TypeAlias',
+          description: 'instanceOf: M3TypeAlias is the M3 class binding TypeAliasModel (M3Element<TypeAliasModel>) — rule 2 holds by construction (spec/mof-self.md rule 2; plan 2026-10-11 FORK 1 (a), oopPO)',
+          kind: 'instanceOf',
+          source: '',
+          target: 'M3TypeAlias',
           multiplicity: '1',
           redefines: '',
           initializer: '',

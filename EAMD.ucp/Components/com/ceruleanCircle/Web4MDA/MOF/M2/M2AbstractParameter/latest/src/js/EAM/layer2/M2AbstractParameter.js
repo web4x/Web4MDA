@@ -1,5 +1,6 @@
 import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+import { M3Parameter } from '../../../../../../../M3/M3Parameter/latest/src/js/EAM/layer2/M3Parameter.js';
 
 export class M2AbstractParameter extends UcpComponent {
   constructor() {
