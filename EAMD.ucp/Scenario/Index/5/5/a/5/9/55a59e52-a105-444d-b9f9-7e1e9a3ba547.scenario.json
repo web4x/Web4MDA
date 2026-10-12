@@ -43,6 +43,7 @@
     "methods": [
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/3c4d9372-1c57-4be7-9a23-3ef85f745893",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/01f4f118-58ea-475b-baa7-e55dcc90aaa7",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/cec0ce96-d57a-4d29-9707-ca5c1a993e5e",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/953d0ba6-4f77-4e43-9ba4-9de449856f0e",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/723d94da-224b-4304-bec7-9dafaf55b764",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/d463a3de-6ede-4caf-92a7-aa20eddbc2e6",

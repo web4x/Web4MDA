@@ -13,7 +13,7 @@
     ],
     "returnType": "Promise<DefaultFile>",
     "body": [
-      "if (!(file instanceof NodeJSFile) || !(await file.isLink())) throw new Error(`ScenarioIndex.prune: '${file.path}' is not a link — only links live in latest/model/scenarios; refusing to delete it`);",
+      "if (!(file instanceof NodeJSFile) || !(await file.isLink())) throw new Error(`ScenarioIndex.prune: '${file.path}' is not a link — only links live in the store-output folder; refusing to delete it`);",
       "return file.remove();"
     ],
     "visibility": "private",

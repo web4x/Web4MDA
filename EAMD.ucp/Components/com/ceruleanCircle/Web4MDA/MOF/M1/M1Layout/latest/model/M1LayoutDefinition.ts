@@ -762,6 +762,24 @@ export class M1LayoutDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: 'a5fe06b6-f51e-481d-a1cc-a2fad7839458',
+          name: 'storeOutputFolder',
+          description: 'The STORE-OUTPUT folder of a class: below its model folder, where the store writes its derived part links (S4b layout B). ONE owner of that folder name (oopPO F2 ruling A); everything else derives it from here.',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'f430a9c5-3abd-4e77-bfd2-b88d28fe8f33',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'UcpComponent',
+          body: [
+            "return this.plain(this.definitionFolder(name), 'scenarios');",
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: 'c447a062-8e61-451a-b7b8-2186ed27f3ad',
           name: 'walk',
           parameters: [

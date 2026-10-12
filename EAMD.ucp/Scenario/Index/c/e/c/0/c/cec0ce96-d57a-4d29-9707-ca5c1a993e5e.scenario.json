@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/cec0ce96-d57a-4d29-9707-ca5c1a993e5e",
+  "model": {
+    "uuid": "cec0ce96-d57a-4d29-9707-ca5c1a993e5e",
+    "references": [],
+    "name": "storeOutput",
+    "displayName": "store Output",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The store-output folder of a component, relative to the component folder — INJECTED through the model by the layout's owner (oopPO F2: the index cannot import the layout). Empty = not injected.",
+    "parameters": [],
+    "returnType": "string",
+    "body": [
+      "const m = this.model;",
+      "return m instanceof ScenarioIndexModel ? m.storeOutput : '';"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/storeOutput.cec0ce96-d57a-4d29-9707-ca5c1a993e5e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/storeOutput.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

@@ -304,6 +304,14 @@ export class M1Layout extends UcpComponent<FileModel> {
     return this.plain(this.homeOf(name, owner), 'model');
   }
 
+  /**
+   * The STORE-OUTPUT folder of a class: below its model folder, where the store writes its derived part links (S4b layout B).
+   * ONE owner of that folder name (oopPO F2 ruling A); everything else derives it from here.
+   */
+  storeOutputFolder(name: string): UcpComponent {
+    return this.plain(this.definitionFolder(name), 'scenarios');
+  }
+
   /** The relative walk between two BREADCRUMBS (rule 8), then `file`: `./X.js`, `../../layer3/X.js`, … */
   private walk(a: { name: string }[], b: { name: string }[], file: string): string {
     let common = 0;

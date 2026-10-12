@@ -18,7 +18,8 @@
       "const pkg = key.split('.')[0] ?? '';",
       "const parent = this.packages.get(pkg);",
       "if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);",
-      "return `${parent}/${key.split('.').join('/')}/latest/model/scenarios`;"
+      "if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);",
+      "return `${parent}/${key.split('.').join('/')}/${this.storeOutput}`;"
     ],
     "visibility": "public",
     "isStatic": false,

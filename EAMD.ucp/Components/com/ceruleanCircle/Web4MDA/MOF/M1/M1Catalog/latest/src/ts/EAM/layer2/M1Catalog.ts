@@ -37,6 +37,7 @@ import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependen
  */
 export class M1Catalog extends UcpComponent<ClassModel> {
   private ownerKeys: Record<string, string> | undefined = undefined;
+  private outputTail: string | undefined = undefined;
   constructor() {
     super();
   }
@@ -179,7 +180,23 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   liveIndex(home = ''): ScenarioIndex {
     return new ScenarioIndex().init({
       name: `${home}EAMD.ucp/Scenario/Index`,
-    }); // typed JSON init (oopPO R7a): the profile is the MODEL's default (ScenarioIndexModel.profile's initializer)
+      storeOutput: this.storeOutputTail(),
+    }); // typed JSON init (oopPO R7a): the profile is the MODEL's default (ScenarioIndexModel.profile's initializer); the store-output folder is INJECTED (F2: the index cannot import the layout)
+  }
+
+  /**
+   * oopPO F2 (ruling A): the store-output folder RELATIVE to a component folder — version / model folder / store-output folder —
+   * DERIVED from M1Layout, the ONE owner of those names (`storeOutputFolder`); injected into the index (liveIndex) and used by
+   * prune. Memoised like owners(): a layout per call is expensive.
+   */
+  storeOutputTail(): string {
+    if (this.outputTail === undefined) {
+      const layout = M1Layout.pathsOnly(this);
+      const any = this.classes()[0]?.name ?? '';
+      const name = (f: { path: string }): string => f.path.split('/').pop() ?? '';
+      this.outputTail = [layout.packageFolder(), layout.definitionFolder(any), layout.storeOutputFolder(any)].map(name).join('/');
+    }
+    return this.outputTail;
   }
 
   /**
@@ -414,7 +431,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     const version = /^(.*\/latest)(\/|$)/.exec(dir)?.[1] ?? dir;
     const component = this.folderAt(path.dirname(version));
     if (await component.exists()) {
-      await this.dropDerivedLinks(this.folderAt(`${version}/model/scenarios`));
+      await this.dropDerivedLinks(this.folderAt(`${path.dirname(version)}/${this.storeOutputTail()}`)); // F2: derived, never a literal
       await this.pruneBelow(component);
     }
     for (let d = component.path; d !== root && d.startsWith(root); d = path.dirname(d)) {
