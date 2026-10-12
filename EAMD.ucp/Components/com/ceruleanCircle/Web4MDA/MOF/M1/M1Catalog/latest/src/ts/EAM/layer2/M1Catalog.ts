@@ -228,10 +228,16 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   packageModel(): ClassModel {
     const all = this.classes();
     const qualified = (c: ClassModel): string => Mof.key(c.namespace, c.name);
-    const roots = all.filter((c) => all.every((o) => o === c || o.namespace === qualified(c) || o.namespace.startsWith(`${qualified(c)}.`)));
-    const [pkg] = roots;
-    if (roots.length !== 1 || pkg === undefined) throw new Error(`M1Catalog.packageModel: exactly ONE class's qualified name must prefix every other namespace (the package, D1) — found ${roots.length}: ${roots.map((c) => c.name).join(', ')}`);
-    return pkg;
+    const roots = (c: ClassModel, o: ClassModel): boolean => o === c || o.namespace === qualified(c) || o.namespace.startsWith(`${qualified(c)}.`);
+    const found = all.filter((c) => all.every((o) => roots(c, o)));
+    const [pkg] = found;
+    if (found.length === 1 && pkg !== undefined) return pkg;
+    // found 0 is refused BY NAME too, never anonymously: the would-be package (the class rooting the MOST namespaces, catalog order on a
+    // tie) and every class it does NOT root — an unrooted namespace can only surface HERE, since the root itself is derived from them (D1)
+    const reach = new Map(all.map((c) => [c, all.filter((o) => roots(c, o)).length]));
+    const best = [...all].sort((a, b) => (reach.get(b) ?? 0) - (reach.get(a) ?? 0))[0];
+    const named = found.length > 0 || best === undefined ? found.map((c) => c.name).join(', ') : `${best.name} (${qualified(best)}) does not root ${all.filter((o) => !roots(best, o)).map((o) => `${o.name} ('${o.namespace}')`).join(', ')}`;
+    throw new Error(`M1Catalog.packageModel: exactly ONE class's qualified name must prefix every other namespace (the package, D1) — found ${found.length}: ${named}`);
   }
 
   /**

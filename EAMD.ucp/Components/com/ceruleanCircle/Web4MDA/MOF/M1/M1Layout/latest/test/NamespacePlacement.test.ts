@@ -135,9 +135,10 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
   });
 
   it('the namespace IS the location (ONE fact): relative, rooted at the package, nested containers resolve; empty, unrooted or inconsistent is a named error', () => {
+    const qualified = new M1Catalog().init().packageQualifiedName(); // the root asked of the catalog (P2a, AC9) — never typed in the oracle
     const seeded = new Seeded().init().pack({ ...IOR_SET, Link: 'UnknownTaggedComponent' });
-    expect(seeded.classNamed('UnknownTaggedComponent').namespace).toBe('Web4MDA.Ior.RepositoryId');
-    expect(seeded.classNamed('Link').namespace).toBe('Web4MDA.Ior.RepositoryId.UnknownTaggedComponent'); // nested: the container's own namespace first
+    expect(seeded.classNamed('UnknownTaggedComponent').namespace).toBe(`${qualified}.Ior.RepositoryId`);
+    expect(seeded.classNamed('Link').namespace).toBe(`${qualified}.Ior.RepositoryId.UnknownTaggedComponent`); // nested: the container's own namespace first
     expect(M1Layout.pathsOnly(seeded).classFolder('Link', 'ts').path).toMatch(/\/Web4MDA\/Ior\/RepositoryId\/UnknownTaggedComponent\/Link\/latest\//);
     const broken = (ns: string): M1Catalog => {
       const c = new (class extends M1Catalog {
@@ -149,24 +150,28 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
       })();
       return c.init();
     };
-    const qualified = new M1Catalog().init().packageQualifiedName(); // the root asked of the catalog (P2a, AC9) — never typed in the oracle
-    expect(() => M1Layout.pathsOnly(broken(''))).toThrow(`rooted at the package qualified name '${qualified}', never empty`);
-    expect(() => M1Layout.pathsOnly(broken('com.ceruleanCircle.Web4MDA'))).toThrow('rooted at the package qualified name'); // not rooted at the qualified name (P2a, R1: until P2b the root is the package's own namespace)
-    expect(() => M1Layout.pathsOnly(broken('Web4MDA.MOF.Ior'))).toThrow(/component Ior is in 'Web4MDA', not 'Web4MDA.MOF'/); // a component segment must BE that component's place
-    expect(() => M1Layout.pathsOnly(broken('Ior'))).toThrow(`rooted at the package qualified name '${qualified}', never empty`); // oopTester I4c gate: the OLD relative form (no root) is the likeliest regression — a named error
-    expect(() => M1Layout.pathsOnly(broken('Web4MDA'))).not.toThrow(); // GREEN: the plain root
+    // P2b (D1): the root is DERIVED from the namespaces, so an UNROOTED one (empty, the old bare form, the old 'Web4MDA.' root) can only
+    // be refused by packageModel — BY NAME: the would-be package and the unit it does not root, never anonymously
+    const unrooted = (ns: string): RegExp => new RegExp(`found 0: \\w+ \\([^)]*\\) does not root UnknownTaggedComponent \\('${ns.replace(/\./g, '\\.')}'\\)`);
+    expect(() => M1Layout.pathsOnly(broken(''))).toThrow(unrooted('')); // never empty
+    expect(() => M1Layout.pathsOnly(broken('Web4MDA.Ior'))).toThrow(unrooted('Web4MDA.Ior')); // the PRE-P2b root (the package's bare name) — the likeliest P2b regression
+    expect(() => M1Layout.pathsOnly(broken('Ior'))).toThrow(unrooted('Ior')); // oopTester I4c gate: the OLD relative form (no root) is the likeliest regression — a named error
+    const q = qualified.replace(/\./g, '\\.');
+    expect(() => M1Layout.pathsOnly(broken(`${qualified}.MOF.Ior`))).toThrow(new RegExp(`component Ior is in '${q}', not '${q}\\.MOF'`)); // a component segment must BE that component's place
+    expect(() => M1Layout.pathsOnly(broken(qualified))).not.toThrow(); // GREEN: the plain root — the package's QUALIFIED name (P2b)
   });
 
   it('a namespace CYCLE is refused BY NAME — both units named, before any owner is derived or anything written (oopPO I5c 6); one-way nesting is GREEN', () => {
     // BOUNDED (oopPO ruling, oopTester S3): the placement runs ONLY in a child. Without the guard the layout loop is SYNCHRONOUS —
     // in-process it hangs the whole suite (measured: killed at 120s, no red). In a child a missing guard ends as a NAMED red.
-    const cycle = new CycleChild().init().place({ RepositoryId: 'Web4MDA.Ior.ObjectKey', ObjectKey: 'Web4MDA.Ior.RepositoryId' }); // the seed: each packaged in the other
+    const root = new M1Catalog().init().packageQualifiedName(); // P2b: the seeds sit UNDER the derived root — never the old 'Web4MDA.' (D1 would refuse them first, masking the cycle guard)
+    const cycle = new CycleChild().init().place({ RepositoryId: `${root}.Ior.ObjectKey`, ObjectKey: `${root}.Ior.RepositoryId` }); // the seed: each packaged in the other
     expect(cycle.hung, cycle.message).toBe(false);
     expect(cycle.message).toMatch(/a namespace CYCLE/);
     expect(cycle.message).toMatch(/\bRepositoryId\b/);
     expect(cycle.message).toMatch(/\bObjectKey\b/);
     expect(cycle.message, 'refused by NAME, never by a crash').not.toMatch(/RangeError|Invalid array length|Maximum call stack/);
-    const oneWay = new CycleChild().init().place({ RepositoryId: 'Web4MDA.Ior.ObjectKey' }); // GREEN: one-way nesting is no cycle
+    const oneWay = new CycleChild().init().place({ RepositoryId: `${root}.Ior.ObjectKey` }); // GREEN: one-way nesting is no cycle
     expect(oneWay.hung, oneWay.message).toBe(false);
     expect(oneWay.threw, oneWay.message).toBe(false);
   }, 50000); // budget = 2 children x BOUND 20000ms + tsx start-up margin (oopTester S3)
@@ -301,14 +306,16 @@ describe('I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE 
     const catalog = new M1Catalog().init();
     const nameUuid = catalog.classNamed('NameUuid');
     expect(catalog.dependants('NameUuid'), 'non-vacuous: it has exactly one user').toEqual(['M2OoshClass']);
-    expect(nameUuid.namespace, 'the model declares the Package namespace').toBe('Web4MDA');
-    expect(M1Layout.pathsOnly(catalog).ownerOf(nameUuid), 'owner = namespace, not the only user').toBe('Web4MDA');
+    const pkg = catalog.packageModel().name; // the package, DERIVED (D1) — its NAME is the owner key; its QUALIFIED name is the namespace (P2b)
+    const root = catalog.packageQualifiedName();
+    expect(nameUuid.namespace, 'the model declares the Package namespace').toBe(root);
+    expect(M1Layout.pathsOnly(catalog).ownerOf(nameUuid), 'owner = namespace, not the only user').toBe(pkg);
     const twoUsers = withSecondUser('Link');
     expect(twoUsers.dependants('NameUuid').sort(), 'seed took').toEqual(['Link', 'M2OoshClass']);
-    expect(M1Layout.pathsOnly(twoUsers).ownerOf(twoUsers.classNamed('NameUuid')), 'a second USER must not move it').toBe('Web4MDA');
-    const moved = withNamespace('Web4MDA.Ior');
-    expect(moved.classNamed('NameUuid').namespace, 'seed took').toBe('Web4MDA.Ior');
-    expect(M1Layout.pathsOnly(moved).ownerOf(moved.classNamed('NameUuid')), 'a seeded NAMESPACE must move it').not.toBe('Web4MDA');
+    expect(M1Layout.pathsOnly(twoUsers).ownerOf(twoUsers.classNamed('NameUuid')), 'a second USER must not move it').toBe(pkg);
+    const moved = withNamespace(`${root}.Ior`);
+    expect(moved.classNamed('NameUuid').namespace, 'seed took').toBe(`${root}.Ior`);
+    expect(M1Layout.pathsOnly(moved).ownerOf(moved.classNamed('NameUuid')), 'a seeded NAMESPACE must move it').not.toBe(pkg);
   });
 });
 

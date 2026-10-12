@@ -204,10 +204,14 @@ class M1Catalog extends UcpComponent {
   packageModel() {
     const all = this.classes();
     const qualified = (c) => Mof.key(c.namespace, c.name);
-    const roots = all.filter((c) => all.every((o) => o === c || o.namespace === qualified(c) || o.namespace.startsWith(`${qualified(c)}.`)));
-    const [pkg] = roots;
-    if (roots.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE class's qualified name must prefix every other namespace (the package, D1) \u2014 found ${roots.length}: ${roots.map((c) => c.name).join(", ")}`);
-    return pkg;
+    const roots = (c, o) => o === c || o.namespace === qualified(c) || o.namespace.startsWith(`${qualified(c)}.`);
+    const found = all.filter((c) => all.every((o) => roots(c, o)));
+    const [pkg] = found;
+    if (found.length === 1 && pkg !== void 0) return pkg;
+    const reach = new Map(all.map((c) => [c, all.filter((o) => roots(c, o)).length]));
+    const best = [...all].sort((a, b) => (reach.get(b) ?? 0) - (reach.get(a) ?? 0))[0];
+    const named = found.length > 0 || best === void 0 ? found.map((c) => c.name).join(", ") : `${best.name} (${qualified(best)}) does not root ${all.filter((o) => !roots(best, o)).map((o) => `${o.name} ('${o.namespace}')`).join(", ")}`;
+    throw new Error(`M1Catalog.packageModel: exactly ONE class's qualified name must prefix every other namespace (the package, D1) \u2014 found ${found.length}: ${named}`);
   }
   /**
    * The package's QUALIFIED NAME — `<namespace>.<name>`, the namespace ROOT every other catalogued namespace starts
