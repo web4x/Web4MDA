@@ -1,5 +1,7 @@
 # CURRENT PLAN — References BY REFERENCE (typed IOR), resolved through the ONE store
 
+> **SUPERSEDED IN PART 2026-10-12 (P1 of [2026-10-11-namespace-root-and-component-typed-iors.md](2026-10-11-namespace-root-and-component-typed-iors.md); Tron 2026-10-11 (verbatim): *"it always needs to be relative to EAMD.ucp/Components/. that the root for all namespaces."* · *"it shall not reference the model, but the UcpComponent class incorporating that model."*):** the IOR type part here names the MODEL with a package-relative namespace (e.g. `Web4MDA.ClassModel.latest`) — corrected: the incorporating UcpComponent, rooted at `EAMD.ucp/Components/` ([ior.md](../ior.md) rules 8 + 9 as corrected). The text below is the dated record.
+
 > **STATUS: CURRENT — ✅ APPROVED by Tron in plan mode, 2026-10-07** (verbatim: *"cleanup done, reference by ior plan to be started"* · *"use the planning tools of course"*). Plan-mode original: `/root/.claude/plans/toasty-knitting-token.md` (committed here at approval — the plan-mode file is a working copy only). Superseded queued text (2026-10-06): R1–R6 summary, now detailed below.
 
 
