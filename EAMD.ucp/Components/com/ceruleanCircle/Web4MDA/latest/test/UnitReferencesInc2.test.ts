@@ -71,8 +71,41 @@ class Code {
   }
 }
 
+/** The link/copy CALL names the held gate forbids — ONE list: REACH is built from it, and so is the alias resolution (FsBindings). */
+const LINK_CALLS = ['symlink', 'symlinkSync', 'link', 'linkSync', 'unlink', 'unlinkSync', 'readlink', 'readlinkSync', 'copy', 'copyTo', 'copyFile', 'copyFileSync', 'cp', 'cpSync'];
 /** The T5.2/3/5 mechanisms increment 2 must NOT reach for: fs link APIs, a shell `ln`, a store/synchroniser type, a sync call. */
-const REACH = /\b(symlink|symlinkSync|link|linkSync|unlink|unlinkSync|readlink|readlinkSync|copy|copyTo|copyFile|copyFileSync|cp|cpSync)\s*\(|\b\w*(Store|Synchroni[sz]er)\b|\b(sync|synchroni[sz]e)\s*\(/;
+const REACH = new RegExp(`\\b(${LINK_CALLS.join('|')})\\s*\\(|\\b\\w*(Store|Synchroni[sz]er)\\b|\\b(sync|synchroni[sz]e)\\s*\\(`);
+/**
+ * F1 (oopTester finding, alias evasion): REACH matches a call by its NAME, so `import { symlinkSync as s } from 'node:fs'` +
+ * `s(a, b)` carried no forbidden name and passed. FsBindings RESOLVES the bindings a file takes from node:fs (any spelling:
+ * `fs`, `node:fs`, `/promises`) — named imports with `as`, destructuring of a dynamic `import()`, destructuring of a namespace
+ * binding — and maps every LOCAL name to the fs API it is. A call through a local name whose API is a LINK_CALL is a reach.
+ */
+class FsBindings {
+  private aliases = new Map<string, string>();
+  constructor() {}
+  init(text: string): this {
+    const fs = String.raw`['"](?:node:)?fs(?:/promises)?['"]`;
+    const pairs = (list: string, sep: RegExp): void => {
+      for (const entry of list.split(',')) {
+        const [api, local] = entry.trim().replace(/^type\s+/, '').split(sep).map((s) => s.trim());
+        if (api !== undefined && api !== '' && LINK_CALLS.includes(api)) this.aliases.set(local === undefined || local === '' ? api : local, api);
+      }
+    };
+    for (const m of text.matchAll(new RegExp(String.raw`import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*${fs}`, 'g'))) pairs(m[1] ?? '', /\s+as\s+/);
+    for (const m of text.matchAll(new RegExp(String.raw`\{([^}]*)\}\s*=\s*(?:await\s+)?import\(\s*${fs}\s*\)`, 'g'))) pairs(m[1] ?? '', /\s*:\s*/);
+    const namespaces = [
+      ...[...text.matchAll(new RegExp(String.raw`import\s+(?:\*\s+as\s+)?(\w+)\s+from\s*${fs}`, 'g'))].map((m) => m[1] ?? ''),
+      ...[...text.matchAll(new RegExp(String.raw`(\w+)\s*=\s*(?:await\s+)?import\(\s*${fs}\s*\)`, 'g'))].map((m) => m[1] ?? ''),
+    ].filter((n) => n !== '');
+    for (const ns of namespaces) for (const m of text.matchAll(new RegExp(String.raw`\{([^}]*)\}\s*=\s*${ns}\b`, 'g'))) pairs(m[1] ?? '', /\s*:\s*/);
+    return this;
+  }
+  /** local name → fs API, ONLY where the local name differs from the API (an un-aliased call is REACH's by name). */
+  renamed(): Map<string, string> {
+    return new Map([...this.aliases].filter(([local, api]) => local !== api));
+  }
+}
 /** A shell `ln`: spawned by name, or an `ln -s` command string — scanned with strings KEPT, comments removed. */
 const SHELL_LN = /\b(spawn|exec)\w*\s*\(\s*['"`]ln['"`]|['"`]ln\s+-[sf]/;
 const MEMBER_REACH = /link|store|sync|resolve|attach|addReference|removeReference/i;
@@ -310,6 +343,7 @@ class ReachScan {
     const stripped = this.code.of(kept).split('\n');
     const raw = text.split('\n');
     const owner = this.owner(file);
+    const renamed = [...new FsBindings().init(text).renamed()].map(([local, api]) => ({ api, call: new RegExp(String.raw`(?<![\w.$])${local}\s*\(`), local }));
     const inside = new Set<number>(); // the lines of an IMPLEMENTED body that matched exactly — its own link calls are the implementation
     stripped.forEach((line, k) => {
       if (inside.has(k)) return;
@@ -336,6 +370,7 @@ class ReachScan {
           if (IMPLEMENTED[`${owner}.${member}`] !== undefined) for (let j = k + 1; j < raw.length && raw[j] !== `${indent}}`; j += 1) inside.add(j);
         }
       }
+      for (const r of renamed) if (r.call.test(line)) violations.push(`${file}: ${r.local}( = node:fs ${r.api} under another name (alias)`); // F1: resolved, never by name
     });
     const ln = SHELL_LN.exec(this.code.commentless(text));
     if (ln !== null) violations.push(`${file}: ${ln[0]}`);
@@ -412,6 +447,24 @@ describe('T5.2/3/5 HELD · ed15542 · properties ONLY: no store, no ln linking, 
     expect(REACH.test(code.of(doc)) || SHELL_LN.test(code.commentless(doc))).toBe(false); // the doc SENTENCE is not a mechanism
     expect(REACH.test(code.of('writeFileSync(p, t); renameSync(a, b);'))).toBe(false);
     expect(MEMBER_REACH.test('linkTo')).toBe(true);
+  });
+
+  it('F1 — a node:fs link API under ANOTHER NAME is RESOLVED, never matched by name: each alias form REDs by its local name and API; a non-link alias stays GREEN', () => {
+    const reach = new ReachScan().init();
+    const inClass = (head: string, call: string): string => `${head}\nexport class Seeded {\n  make(): void {\n    ${call}\n  }\n}\n`;
+    const forms: Array<[string, string, string]> = [
+      ["import { symlinkSync as seedLink } from 'node:fs';", "seedLink('a', 'b');", 'seedLink( = node:fs symlinkSync'], // oopTester FSLINK (was GREEN)
+      ["import { readFileSync, linkSync as hard } from 'fs';", "hard('a', 'b');", 'hard( = node:fs linkSync'],
+      ["const { symlink: x } = await import('node:fs/promises');", "await x('a', 'b');", 'x( = node:fs symlink'], // oopTester DYNALIAS (was unmeasured)
+      ["import * as nodeFs from 'node:fs';\nconst { cpSync: copyAll } = nodeFs;", "copyAll('a', 'b');", 'copyAll( = node:fs cpSync'],
+    ];
+    for (const [head, call, name] of forms) {
+      const v = reach.scan('x/Seeded.ts', inClass(head, call)).violations;
+      expect(v.filter((s) => s.includes(name)), `${head} + ${call}`).toEqual([`x/Seeded.ts: ${name} under another name (alias)`]);
+    }
+    expect(reach.scan('x/Seeded.ts', inClass("import { readFileSync as read } from 'node:fs';", "read('a');")).violations, 'a non-link alias is not a reach').toEqual([]);
+    expect(reach.scan('x/Seeded.ts', inClass("import { symlinkSync as seedLink } from 'node:fs';", 'this.seedLink();')).violations, 'a MEMBER of the same name is not the binding').toEqual([]);
+    expect([...new FsBindings().init("import { symlinkSync as a, linkSync } from 'node:fs';").renamed()]).toEqual([['a', 'symlinkSync']]); // the un-aliased one stays REACH's (by name)
   });
 });
 
