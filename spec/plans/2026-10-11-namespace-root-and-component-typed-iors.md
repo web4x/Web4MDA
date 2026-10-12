@@ -1,7 +1,10 @@
 # Plan — ONE namespace rooted at `EAMD.ucp/Components/`, and IORs typed by the UcpComponent, not the model (Web4MDA, 2026-10-11)
 
 > **Status: NEXT — ✅ APPROVED by Tron 2026-10-11** (verbatim: *"no work outside the project is the rule. so approved"*), committed unchanged but for this line. Q1–Q3 taken as RECOMMENDED (Q1 A, Q2 B — keeps Tron's `M2AbstractClass` as the IOR type, Q3 as proposed); Tron may override at any increment. **Starts when the CURRENT plan is DONE** (Tron 2026-10-11: *"do not mark the current plan as paused. add yours as next plan"*). Execution: P0–P1 (oopPO: plan, specs) → P2–P4 (oopExpert, oopBashExpert measures) → P5 (oopPO re-rules S4b) → P6 (oopTester) → Tron rules DONE.
-> **Follows** the CURRENT plan [2026-10-10 sub-scenarios by IOR](2026-10-10-subscenarios-by-ior.md), which runs to its end unchanged. Its S4b carrier and S4c are built on the ruling this plan reverses; P5 below reworks what they built (see "Effect on the CURRENT plan").
+> **Follows** the CURRENT plan [2026-10-10 sub-scenarios by IOR](2026-10-10-subscenarios-by-ior.md), ~~which runs to its end unchanged~~ **(2026-10-12: its S4c is DROPPED and its S5 merges with P6 into one end audit — see the ruling below)**. Its S4b carrier and S4c are built on the ruling this plan reverses; P5 below reworks what they built (see "Effect on the CURRENT plan").
+
+
+> **★ RULING 2026-10-12 (Tron, verbatim):** *"yes drop it. it was miscommunication"* — **S4c is DROPPED**, superseded by the next plan's P2 (the Components-rooted namespace carries the domain; S4c's package `domain` attribute and interim-root deletion would only be built to be removed in P5). Closure class: SUBSUME. **And (Tron, 2026-10-12): verification moves AFTER the progressive tasks of BOTH plans** — Phase 1 build: fix round 2 → P1 specs (parallel, no CPU) → P2 → P3 → P4 → P5; Phase 2 verify ONCE: one combined audit = S5 + P6 (incl. the round-2 re-gate) → F5 chain regression → oopPO re-run → Tron rules DONE on both plans. Non-negotiable throughout: every push is whole-suite green on a fresh clone by its author (main never red).
 
 ## Context
 
@@ -61,7 +64,7 @@ Stored unit types today (`EAMD.ucp/Scenario/type/Web4MDA/`): 7 models, 1865 link
 ## Effect on the CURRENT plan (2026-10-10 sub-scenarios)
 - **S4a** (done): unchanged in shape; its links move with the `type/` path change in P4.
 - **S4b** (built as planned): after this plan the carrier becomes trivial — a part's owner component is the owner class's component, whose namespace + name IS its folder below `Components/`. P5 removes the **P1 special case** (owner is the package), the **INTERIM root find** (if S4c has not already deleted it) and re-rules `ClassModel.component` as a second key.
-- **S4c** (built as planned): P5 removes the package `domain` attribute and the index's `package` reference end — they exist only to re-add a prefix that is now in the namespace; the no-`com.ceruleanCircle`-literal gate STAYS (P2 makes it true by the namespace).
+- ~~**S4c** (built as planned): P5 removes~~ **S4c DROPPED 2026-10-12 (Tron) — never built, nothing for P5 to remove; the struck text is kept as record:** P5 removes the package `domain` attribute and the index's `package` reference end — they exist only to re-add a prefix that is now in the namespace; the no-`com.ceruleanCircle`-literal gate STAYS (P2 makes it true by the namespace).
 - **S4 (b) `<PartType>` folder** = the incorporating component's name (`M2AbstractRelationship/…`), not the model's.
 - **S5** runs as planned; P6 re-runs its audit on the new base.
 

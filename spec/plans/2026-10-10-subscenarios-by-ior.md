@@ -2,6 +2,9 @@
 
 > **Status: CURRENT — ✅ APPROVED by Tron in plan mode 2026-10-10** (committed at approval, identical to the plan-mode file). Execution: S0 (oopPO, specs) → S1–S4 (oopExpert) → S5 (oopTester) → Tron rules DONE.
 
+
+> **★ RULING 2026-10-12 (Tron, verbatim):** *"yes drop it. it was miscommunication"* — **S4c is DROPPED**, superseded by the next plan's P2 (the Components-rooted namespace carries the domain; S4c's package `domain` attribute and interim-root deletion would only be built to be removed in P5). Closure class: SUBSUME. **And (Tron, 2026-10-12): verification moves AFTER the progressive tasks of BOTH plans** — Phase 1 build: fix round 2 → P1 specs (parallel, no CPU) → P2 → P3 → P4 → P5; Phase 2 verify ONCE: one combined audit = S5 + P6 (incl. the round-2 re-gate) → F5 chain regression → oopPO re-run → Tron rules DONE on both plans. Non-negotiable throughout: every push is whole-suite green on a fresh clone by its author (main never red).
+
 ## Context
 
 Tron reviewed `EAMD.ucp/Scenario/Index/1/9/4/2/0/19420b3c-…scenario.json` (the Web4MDA ClassModel) and ruled (verbatim): *"the scenario should reference sub scenarios as scenarioUnits via IOR so the collections becomes an array of iors and relationships an ior…plan that change"*; on placement: *"link them only in Web4MDA/latest/model/scenarios and each other corresponding UcpComponent model/scenario folder"*.
