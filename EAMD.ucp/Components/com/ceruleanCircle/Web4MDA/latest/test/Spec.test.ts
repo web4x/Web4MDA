@@ -1,6 +1,6 @@
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Child } from './Child.js';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -542,21 +542,34 @@ describe(`ARM6 — no live-normative top-level ${G} src/ test/ path in README + 
 /**
  * ARM7 (doc-rot over spec/plans, oopTester 2026-10-12 — oopPO F1, HISTORY RULING D+C): EVERY backticked repo-file citation in
  * every plan is checked, NONE skipped by date, against the RIGHT TIME: an OPEN plan (Status CURRENT/NEXT) resolves on TODAY's
- * tracked tree; a DATED plan resolves AT THE COMMIT THAT WROTE THE LINE (git blame) — a record must have been true WHEN WRITTEN.
+ * tracked tree; a DATED plan's citation resolves AT THE COMMIT THAT INTRODUCED IT (refined ruling below) — a record must have
+ * been true WHEN WRITTEN.
  * The open set is never self-declared: the plans whose Status says open must EQUAL spec/index.md's CURRENT/NEXT rows.
  * C: a citation whose first segment is not a top-level name of THAT tree is component-relative and resolves as a path suffix.
  * ARM5's own extraction (fileCitations) and markers (blockquote / struck) apply; reported per mode CHECKED / SKIPPED / TOTAL.
- * RULING (a) (oopPO 2026-10-12): a DATED citation unresolved at its blame commit is a PROMISE — KEPT (resolved, counted as
- * checked, printed) when the path existed at some commit AFTER the line; a path that NEVER existed after the line stays RED.
+ * RULING (a) (oopPO 2026-10-12): a DATED citation unresolved at its date is a PROMISE — KEPT (resolved, counted as
+ * checked, printed) when the path existed at some commit AFTER that date; a path that NEVER existed after it stays RED.
+ * REFINED RULING (oopPO 2026-10-12): a DATED citation is dated by the commit that INTRODUCED THAT CITATION in that file
+ * (earliest added line carrying it, plan history followed across renames) — NOT by line blame, because strike-in-place
+ * (house law) re-authors the whole line and would date its untouched SIBLINGS to today.
  */
 type PlanScan = { checked: number; skipped: number; total: number; violations: string[]; allowed: string[]; kept: string[] };
+/** A tree for one citation: one Set for the whole line, or a per-citation resolver (each citation at its own date). */
+type CitationTrees = Set<string> | ((path: string) => Set<string>);
 class PlanCitations {
   private docs = new Docs().init();
+  private cwd = '.';
   private trees = new Map<string, Set<string>>();
   private evers = new Map<string, Set<string>>();
+  private intros = new Map<string, Map<string, string>>();
   constructor() {}
-  init(): this {
+  /** `cwd` = the repository whose plans and history are read ('.' = this repo; a seed repo in a test). */
+  init(cwd = '.'): this {
+    this.cwd = cwd;
     return this;
+  }
+  private git(args: string[]): string {
+    return Child.execFileSync('git', args, { cwd: this.cwd, encoding: 'utf8', maxBuffer: 1 << 28 });
   }
   /** Plans whose own Status line declares them open. */
   openByStatus(files = this.docs.planFiles()): string[] {
@@ -589,7 +602,7 @@ class PlanCitations {
     const cached = this.trees.get(sha);
     if (cached) return cached;
     const args = sha === '' ? ['ls-files'] : ['ls-tree', '-r', '--name-only', sha];
-    const t = this.tree(Child.execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter(Boolean));
+    const t = this.tree(this.git(args).split('\n').filter(Boolean));
     this.trees.set(sha, t);
     return t;
   }
@@ -604,22 +617,39 @@ class PlanCitations {
     const touched =
       sha === ''
         ? []
-        : Child.execFileSync('git', ['log', '--relative', '--no-renames', '--format=', '--name-only', `${sha}..HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
+        : this.git(['log', '--relative', '--no-renames', '--format=', '--name-only', `${sha}..HEAD`])
             .split('\n')
             .filter(Boolean);
     const t = this.tree(touched);
     this.evers.set(sha, t);
     return t;
   }
-  /** The commit that wrote each line of a file (git blame); an uncommitted line answers '' (today). */
+  /**
+   * REFINED RULING: citation -> the commit that INTRODUCED it in `file` (the earliest added diff line carrying it; the plan's
+   * history followed across renames), cached per file. A citation in no commit (uncommitted) is absent -> dated '' (today).
+   * A strike-in-place rewrites the line but cannot move an introduction: the citation was already introduced earlier.
+   */
+  introduced(file: string): Map<string, string> {
+    const cached = this.intros.get(file);
+    if (cached) return cached;
+    const intro = new Map<string, string>();
+    let sha = '';
+    for (const l of this.git(['log', '--follow', '--reverse', '-p', '--format=%x00%H', '--', file]).split('\n')) {
+      if (l.startsWith('\0')) sha = l.slice(1);
+      else if (l.startsWith('+') && !l.startsWith('+++')) for (const p of this.docs.fileCitations(l.slice(1))) if (!intro.has(p)) intro.set(p, sha);
+    }
+    this.intros.set(file, intro);
+    return intro;
+  }
+  /** The commit that wrote each line of a file (git blame) — kept only as the REFUTED method the strike seed proves wrong. */
   blame(file: string): string[] {
-    return Child.execFileSync('git', ['blame', '-l', '-s', '--', file], { encoding: 'utf8', maxBuffer: 1 << 28 })
+    return this.git(['blame', '-l', '-s', '--', file])
       .split('\n')
       .filter(Boolean)
       .map((l) => {
         const raw = (l.match(/^\^?([0-9a-f]+)/) ?? [])[1] ?? '';
         if (/^0+$/.test(raw)) return '';
-        return raw.length === 40 ? raw : Child.execFileSync('git', ['rev-parse', raw], { encoding: 'utf8' }).trim();
+        return raw.length === 40 ? raw : this.git(['rev-parse', raw]).trim();
       });
   }
   /**
@@ -630,20 +660,22 @@ class PlanCitations {
     file: string,
     n: number,
     line: string,
-    tree: Set<string>,
+    trees: CitationTrees,
     nonFiles: Record<string, string>,
-    later: Set<string> = new Set(),
+    laters: CitationTrees = new Set(),
   ): { violations: string[]; allowed: string[]; kept: string[] } {
-    const dead = this.docs.fileCitations(line).filter((p) => !tree.has(p));
+    const at = (t: CitationTrees, p: string): Set<string> => (t instanceof Set ? t : t(p));
+    const resolves = (p: string): boolean => at(trees, p).has(p);
+    const dead = this.docs.fileCitations(line).filter((p) => !resolves(p));
     if (dead.length === 0) return { violations: [], allowed: [], kept: [] };
     if (/^\s*>/.test(line)) return { violations: [], allowed: dead.map((p) => `${file}:${n} ${p} [blockquote]`), kept: [] };
     const masked = line.replace(/~~[^~]*~~/g, (m) => ' '.repeat(m.length));
-    const unmarked = this.docs.fileCitations(masked).filter((p) => !tree.has(p));
+    const unmarked = this.docs.fileCitations(masked).filter((p) => !resolves(p));
     const named = unmarked.filter((p) => nonFiles[`${file} ${p}`] !== undefined);
     const promised = unmarked.filter((p) => !named.includes(p));
     return {
-      violations: promised.filter((p) => !later.has(p)).map((p) => `${file}:${n} ${p}`),
-      kept: promised.filter((p) => later.has(p)).map((p) => `${file}:${n} ${p} [kept]`),
+      violations: promised.filter((p) => !at(laters, p).has(p)).map((p) => `${file}:${n} ${p}`),
+      kept: promised.filter((p) => at(laters, p).has(p)).map((p) => `${file}:${n} ${p} [kept]`),
       allowed: [
         ...dead.filter((p) => !unmarked.includes(p)).map((p) => `${file}:${n} ${p} [struck]`),
         ...named.map((p) => `${file}:${n} ${p} [${nonFiles[`${file} ${p}`] ?? ''}]`),
@@ -656,15 +688,16 @@ class PlanCitations {
     const files = this.docs.planFiles().filter((f) => open.has(f) === (mode === 'open'));
     const r: PlanScan = { checked: 0, skipped: 0, total: 0, violations: [], allowed: [], kept: [] };
     for (const file of files) {
-      const shas = mode === 'dated' ? this.blame(file) : [];
+      const intro = mode === 'dated' ? this.introduced(file) : new Map<string, string>();
+      const date = (p: string): string => intro.get(p) ?? '';
+      const trees = (p: string): Set<string> => this.treeAt(date(p));
+      const laters = mode === 'dated' ? (p: string): Set<string> => this.everAfter(date(p)) : new Set<string>();
       readFileSync(file, 'utf8')
         .split('\n')
         .forEach((line, i) => {
           const cites = this.docs.fileCitations(line).length;
           if (cites === 0) return;
-          const sha = shas[i] ?? '';
-          const later = mode === 'dated' ? this.everAfter(sha) : new Set<string>();
-          const c = this.classify(file, i + 1, line, this.treeAt(sha), nonFiles, later);
+          const c = this.classify(file, i + 1, line, trees, nonFiles, laters);
           r.total += cites;
           r.skipped += c.allowed.length;
           r.violations.push(...c.violations);
@@ -691,7 +724,7 @@ const PLAN_NON_FILES: Record<string, string> = {
   'spec/plans/2026-10-06-references-by-ior.md C/latest/src/ts/EAM/layer3/Model.ts': 'placeholder',
 };
 
-describe('ARM7 — every plan citation resolves at its TIME: open plans today, dated plans at the commit that wrote the line (D+C)', () => {
+describe('ARM7 — every plan citation resolves at its TIME: open plans today, dated citations at the commit that introduced them (D+C)', () => {
   const report = (mode: string, r: PlanScan): string =>
     `ARM7 ${mode}: CHECKED ${r.checked} (of which KEPT promises ${r.kept.length}) / SKIPPED ${r.skipped} / TOTAL ${r.total}` +
     (r.allowed.length ? `\nSKIPPED (printed so none hides):\n${r.allowed.join('\n')}` : '') +
@@ -707,9 +740,9 @@ describe('ARM7 — every plan citation resolves at its TIME: open plans today, d
     expect(r.total).toBeGreaterThan(0);
     expect(r.violations).toEqual([]);
   });
-  it('ARM7 DATED mode: every citation in a dated plan resolved AT THE COMMIT THAT WROTE ITS LINE — CHECKED/SKIPPED/TOTAL', () => {
+  it('ARM7 DATED mode: every citation in a dated plan resolved AT THE COMMIT THAT INTRODUCED IT — CHECKED/SKIPPED/TOTAL', () => {
     const r = new PlanCitations().init().scan('dated', PLAN_NON_FILES);
-    console.log(report('DATED (at blame commit)', r));
+    console.log(report('DATED (at the commit that introduced each citation)', r));
     expect(r.total).toBeGreaterThan(0);
     expect(r.violations).toEqual([]);
     const used = new Set(r.allowed.map((a) => a.replace(/:\d+ /, ' ').replace(/ \[[^\]]+\]$/, '')));
@@ -746,5 +779,42 @@ describe('ARM7 — every plan citation resolves at its TIME: open plans today, d
     expect(p.everAfter('').size).toBe(0); // an uncommitted line has no later commits
     const head = Child.execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
     expect(p.everAfter(head).size).toBe(0); // nothing exists "after" HEAD
+  });
+  it('ARM7 refined ruling failable (oopPO strike seed): striking ONE citation on a multi-citation line moves no sibling verdict', () => {
+    const seed = `${dirname(new URL(import.meta.url).pathname)}/gen/arm7-strike-seed`; // scratch law: own latest/test/gen, fixed name, wiped
+    const git = (...a: string[]): string => Child.execFileSync('git', ['-c', 'user.name=seed', '-c', 'user.email=seed@local', ...a], { cwd: seed, encoding: 'utf8' });
+    const plan = 'spec/plans/p.md';
+    rmSync(seed, { recursive: true, force: true });
+    mkdirSync(`${seed}/spec/plans`, { recursive: true });
+    mkdirSync(`${seed}/src`, { recursive: true });
+    try {
+      git('init', '-q');
+      writeFileSync(`${seed}/src/Y.ts`, ''); // a citation needs a '/' (ARM5 fileCitations)
+      writeFileSync(`${seed}/${plan}`, 'see `src/X.ts`, `src/Y.ts` and `src/Z.ts`\n'); // c1: Y exists; X and Z never will
+      git('add', '-A');
+      git('commit', '-q', '-m', 'c1 write the line');
+      const c1 = git('rev-parse', 'HEAD').trim();
+      rmSync(`${seed}/src/Y.ts`);
+      git('add', '-A');
+      git('commit', '-q', '-m', 'c2 delete Y (it was true WHEN WRITTEN)');
+      writeFileSync(`${seed}/${plan}`, 'see ~~`src/X.ts`~~, `src/Y.ts` and `src/Z.ts`\n');
+      git('add', '-A');
+      git('commit', '-q', '-m', 'c3 strike X in place (house law)');
+      const p = new PlanCitations().init(seed);
+      const intro = p.introduced(plan);
+      expect([intro.get('src/X.ts'), intro.get('src/Y.ts'), intro.get('src/Z.ts')]).toEqual([c1, c1, c1]); // the strike dates nothing
+      const date = (q: string): string => intro.get(q) ?? '';
+      const line = readFileSync(`${seed}/${plan}`, 'utf8').split('\n')[0] ?? '';
+      expect(p.classify(plan, 1, line, (q) => p.treeAt(date(q)), {}, (q) => p.everAfter(date(q)))).toEqual({
+        violations: [`${plan}:1 src/Z.ts`], // dead WHEN WRITTEN: still RED — the refinement is not a pardon
+        allowed: [`${plan}:1 src/X.ts [struck]`],
+        kept: [],
+      }); // Y judged at c1, where it existed: no verdict for it at all
+      const blamed = p.blame(plan)[0] ?? '';
+      expect(blamed).not.toBe(c1); // line blame moved the WHOLE line to the strike commit ...
+      expect(p.classify(plan, 1, line, p.treeAt(blamed), {}, p.everAfter(blamed)).violations).toEqual([`${plan}:1 src/Y.ts`, `${plan}:1 src/Z.ts`]); // ... and false-REDs sibling Y (the refuted method)
+    } finally {
+      rmSync(seed, { recursive: true, force: true });
+    }
   });
 });
