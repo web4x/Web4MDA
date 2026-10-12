@@ -52,7 +52,7 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     const units = thing().createExisting(catalog);
     for (const u of units) {
       const text = u.toSource();
-      expect(text, u.name).toMatch(/^namespace com\.ceruleanCircle\.Web4MDA(\.[\w.]+)?\n/);
+      expect(text, u.name).toMatch(u.name === 'Web4MDA' ? /^namespace com\.ceruleanCircle\n/ : /^namespace com\.ceruleanCircle\.Web4MDA(\.[\w.]+)?\n/); // rule 7a: the PACKAGE declares the namespace one level above the root it defines
       const lines = text.split('\n');
       expect(lines.filter((l) => header.test(l)), u.name).toHaveLength(1);
       expect(lines.some((l) => /^(\w+ )*entry /.test(l)), `${u.name}: no entry (ruling 1)`).toBe(false);

@@ -1150,9 +1150,10 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(audit.violations([held]).oracleOff, 'own-namespace seed').toEqual([held.name]);
     expect(audit.violations([held]).authoredOff).toEqual([held.name]);
     const pkg = audit.packageName();
-    const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === pkg);
+    const qualified = new M1Catalog().init().packageQualifiedName(); // rule 7a: package-owned classes sit IN the qualified name
+    const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === qualified);
     if (owned === undefined) throw new Error('fixture: no package-owned class in the package namespace');
-    owned.component = Mof.key(pkg, pkg); // the Mof.key form P1 corrected ('Web4MDA.Web4MDA')
+    owned.component = Mof.key(qualified, pkg); // the doubled Mof.key form P1 corrected, on the 7a root ('<qualified>.Web4MDA')
     expect(audit.violations([owned]), 'Mof.key-form seed').toEqual({ authoredOff: [owned.name], oracleOff: [owned.name], codeOff: [owned.name], folderOff: [owned.name] });
     const [unit] = audit.stored();
     if (unit === undefined) throw new Error('fixture: an empty live store');
@@ -2095,6 +2096,7 @@ class CarrierAudit {
   /** The oracle key: a class the package owns keys as its OWN namespace (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
   oracle(c: ClassModel): string {
     const owner = this.ownerOf(c);
+    if (c.name === this.packageName()) return Mof.key(this.own(c.name, 'namespace'), c.name); // rule 7a: the PACKAGE keys at its qualified name (its namespace sits one level above it)
     return owner === this.packageName() ? this.own(c.name, 'namespace') : Mof.key(this.own(owner, 'namespace'), owner);
   }
   ownNamespaceDiffers(models: ClassModel[]): ClassModel[] {

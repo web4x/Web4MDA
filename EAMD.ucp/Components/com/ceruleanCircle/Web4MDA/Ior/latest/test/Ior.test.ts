@@ -253,16 +253,16 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
   });
 
   it('a COMPONENT IOR resolves to the loaded class itself', async () => {
-    const back = await resolve(Ior.parse('ior:component://r4.example:4713/Web4MDA.NodeJSFolder.latest/'));
+    const back = await resolve(Ior.parse('ior:component://r4.example:4713/com.ceruleanCircle.Web4MDA.NodeJSFolder.latest/'));
     expect(back).toBe(loaded.ctor('NodeJSFolder'));
   });
 
   it('an UNKNOWN <ns>.<Name> throws a NAMED error — never a guess, never a fallback to a declared class', async () => {
-    await expect(resolve(Ior.parse('ior:instance://r4.example:4713/Web4MDA.NoSuchClass.latest/00000000-0000-4000-8000-0000000000c1'))).rejects.toThrow(/Ior\.resolve: .*Web4MDA\.NoSuchClass/);
+    await expect(resolve(Ior.parse('ior:instance://r4.example:4713/com.ceruleanCircle.Web4MDA.NoSuchClass.latest/00000000-0000-4000-8000-0000000000c1'))).rejects.toThrow(/Ior\.resolve: .*Web4MDA\.NoSuchClass/);
   });
 
   it('an ABSENT uuid throws a NAMED error (through ScenarioIndex.get) — never undefined', async () => {
-    await expect(resolve(Ior.parse('ior:instance://r4.example:4713/Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c2'))).rejects.toThrow(/00000000-0000-4000-8000-0000000000c2/);
+    await expect(resolve(Ior.parse('ior:instance://r4.example:4713/com.ceruleanCircle.Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c2'))).rejects.toThrow(/00000000-0000-4000-8000-0000000000c2/);
   });
 
   it('an UNTYPED legacy instance IOR (rule 4) throws a NAMED error — its class cannot be known, so none is invented', async () => {
@@ -270,7 +270,7 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
   });
 
   it('NO store with get() open throws a NAMED error (oopPO ruling 8972bfa5, R6 finding 12) — a typed IOR of a LOADED class is never read from nowhere', async () => {
-    const ior = Ior.parse('ior:instance://r4.example:4713/Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c4'); // typed + loaded: every earlier refusal passes, so ONLY the store check can refuse
+    const ior = Ior.parse('ior:instance://r4.example:4713/com.ceruleanCircle.Web4MDA.NodeJSFolder.latest/00000000-0000-4000-8000-0000000000c4'); // typed + loaded: every earlier refusal passes, so ONLY the store check can refuse
     Mof.close();
     try {
       expect(Mof.store).toBeUndefined(); // the precondition is real, not assumed
