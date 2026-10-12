@@ -540,41 +540,159 @@ describe(`ARM6 — no live-normative top-level ${G} src/ test/ path in README + 
 });
 
 /**
- * ARM7 (doc-rot over spec/plans, oopTester 2026-10-12 — oopPO F1, gap measured by seed: a missing citation in a plan stayed
- * GREEN): ARM5's OWN scan (scanPaths — same extraction, same struck/blockquote markers, same tracked-tree resolution) over the
- * DERIVED plan list (planFiles walks spec/plans). Plans carry rulings, so their citations must not rot unseen.
- * Reported CHECKED / SKIPPED / TOTAL; every SKIPPED (marked) citation is printed so none hides.
+ * ARM7 (doc-rot over spec/plans, oopTester 2026-10-12 — oopPO F1, HISTORY RULING D+C): EVERY backticked repo-file citation in
+ * every plan is checked, NONE skipped by date, against the RIGHT TIME: an OPEN plan (Status CURRENT/NEXT) resolves on TODAY's
+ * tracked tree; a DATED plan resolves AT THE COMMIT THAT WROTE THE LINE (git blame) — a record must have been true WHEN WRITTEN.
+ * The open set is never self-declared: the plans whose Status says open must EQUAL spec/index.md's CURRENT/NEXT rows.
+ * C: a citation whose first segment is not a top-level name of THAT tree is component-relative and resolves as a path suffix.
+ * ARM5's own extraction (fileCitations) and markers (blockquote / struck) apply; reported per mode CHECKED / SKIPPED / TOTAL.
  */
-describe('ARM7 — every backticked repo-file citation in spec/plans/**/*.md RESOLVES (derived plan list)', () => {
-  it('ARM7: every plan citation resolves in the tracked tree — report CHECKED/SKIPPED/TOTAL', () => {
-    const docs = new Docs().init();
-    const files = docs.planFiles();
-    const all = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').flatMap((l) => docs.fileCitations(l)));
-    const r = docs.scanPaths(files);
-    console.log(
-      `ARM7 plan citations: CHECKED ${all.length - r.allowed.length} / SKIPPED ${r.allowed.length} marked / TOTAL ${all.length} in ${files.length} plan files` +
-        (r.allowed.length ? `\nSKIPPED (printed so none hides):\n${r.allowed.join('\n')}` : ''),
-    );
-    expect(files.length).toBeGreaterThan(0); // not a hollow green: real plan files
-    expect(all.length).toBeGreaterThan(0); // ... with real citations
+type PlanScan = { checked: number; skipped: number; total: number; violations: string[]; allowed: string[] };
+class PlanCitations {
+  private docs = new Docs().init();
+  private trees = new Map<string, Set<string>>();
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  /** Plans whose own Status line declares them open. */
+  openByStatus(files = this.docs.planFiles()): string[] {
+    return files.filter((f) => /\*\*Status:\s*(CURRENT|NEXT)\b/.test(readFileSync(f, 'utf8'))).sort();
+  }
+  /** Plans spec/index.md lists as **CURRENT** / **NEXT** — the independent witness of the open set. */
+  openByIndex(index = readFileSync('spec/index.md', 'utf8')): string[] {
+    return index
+      .split('\n')
+      .filter((l) => /\*\*(CURRENT|NEXT)\*\*/.test(l))
+      .flatMap((l) => [...l.matchAll(/\]\((plans\/[^)]+\.md)\)/g)].map((m) => `spec/${m[1] ?? ''}`))
+      .sort();
+  }
+  /** A tree as files + ancestors + (C) every suffix whose first segment is NOT a top-level name of the same tree. */
+  tree(files: string[]): Set<string> {
+    const top = new Set(files.map((f) => f.split('/')[0] ?? ''));
+    const out = new Set<string>();
+    for (const f of files) {
+      const parts = f.split('/');
+      out.add(f);
+      for (let i = 1; i < parts.length; i++) {
+        out.add(parts.slice(0, i).join('/'));
+        if (!top.has(parts[i] ?? '')) out.add(parts.slice(i).join('/'));
+      }
+    }
+    return out;
+  }
+  /** The tracked tree at a commit ('' = today's index), cached per commit. */
+  treeAt(sha: string): Set<string> {
+    const cached = this.trees.get(sha);
+    if (cached) return cached;
+    const args = sha === '' ? ['ls-files'] : ['ls-tree', '-r', '--name-only', sha];
+    const t = this.tree(Child.execFileSync('git', args, { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter(Boolean));
+    this.trees.set(sha, t);
+    return t;
+  }
+  /** The commit that wrote each line of a file (git blame); an uncommitted line answers '' (today). */
+  blame(file: string): string[] {
+    return Child.execFileSync('git', ['blame', '-l', '-s', '--', file], { encoding: 'utf8', maxBuffer: 1 << 28 })
+      .split('\n')
+      .filter(Boolean)
+      .map((l) => {
+        const raw = (l.match(/^\^?([0-9a-f]+)/) ?? [])[1] ?? '';
+        if (/^0+$/.test(raw)) return '';
+        return raw.length === 40 ? raw : Child.execFileSync('git', ['rev-parse', raw], { encoding: 'utf8' }).trim();
+      });
+  }
+  /** One line against one tree -> unresolved citations: VIOLATIONS (unmarked) vs ALLOWED (blockquote / struck / asserted non-file). */
+  classify(file: string, n: number, line: string, tree: Set<string>, nonFiles: Record<string, string>): { violations: string[]; allowed: string[] } {
+    const dead = this.docs.fileCitations(line).filter((p) => !tree.has(p));
+    if (dead.length === 0) return { violations: [], allowed: [] };
+    if (/^\s*>/.test(line)) return { violations: [], allowed: dead.map((p) => `${file}:${n} ${p} [blockquote]`) };
+    const masked = line.replace(/~~[^~]*~~/g, (m) => ' '.repeat(m.length));
+    const unmarked = this.docs.fileCitations(masked).filter((p) => !tree.has(p));
+    const named = unmarked.filter((p) => nonFiles[`${file} ${p}`] !== undefined);
+    return {
+      violations: unmarked.filter((p) => !named.includes(p)).map((p) => `${file}:${n} ${p}`),
+      allowed: [
+        ...dead.filter((p) => !unmarked.includes(p)).map((p) => `${file}:${n} ${p} [struck]`),
+        ...named.map((p) => `${file}:${n} ${p} [${nonFiles[`${file} ${p}`] ?? ''}]`),
+      ],
+    };
+  }
+  /** mode 'open' = the open plans on today's tree; 'dated' = every other plan, each line at its own commit. */
+  scan(mode: 'open' | 'dated', nonFiles: Record<string, string>): PlanScan {
+    const open = new Set(this.openByStatus());
+    const files = this.docs.planFiles().filter((f) => open.has(f) === (mode === 'open'));
+    const r: PlanScan = { checked: 0, skipped: 0, total: 0, violations: [], allowed: [] };
+    for (const file of files) {
+      const shas = mode === 'dated' ? this.blame(file) : [];
+      readFileSync(file, 'utf8')
+        .split('\n')
+        .forEach((line, i) => {
+          const cites = this.docs.fileCitations(line).length;
+          if (cites === 0) return;
+          const c = this.classify(file, i + 1, line, this.treeAt(shas[i] ?? ''), nonFiles);
+          r.total += cites;
+          r.skipped += c.allowed.length;
+          r.violations.push(...c.violations);
+          r.allowed.push(...c.allowed);
+        });
+    }
+    r.checked = r.total - r.skipped;
+    r.violations.sort();
+    r.allowed.sort();
+    return r;
+  }
+}
+/** Intentional non-files in plans, asserted exactly (ARM5's placeholder class); an unused entry is RED. */
+const PLAN_NON_FILES: Record<string, string> = {
+  'spec/plans/2026-09-29-spec10-eamd-ucp.md src/MOF/X.ts': 'placeholder',
+  'spec/plans/2026-09-29-spec10-eamd-ucp.md src/X.ts': 'placeholder',
+  'spec/plans/2026-09-30-component-model-files.md src/X.ts': 'placeholder',
+  'spec/plans/2026-10-01-typed-ior.md spec/plans/2026-10-0x-typed-ior.md': 'placeholder',
+  'spec/plans/2026-10-02-thinglish-target-and-spec-sweep.md MOF/M1/M1Catalog/.../M1Catalog.ts': 'placeholder',
+  'spec/plans/2026-10-02-thinglish-target-and-spec-sweep.md gen/js/X.js': 'placeholder',
+  'spec/plans/2026-10-06-references-by-ior.md C/latest/model/ModelDefinition.ts': 'placeholder',
+  'spec/plans/2026-10-06-references-by-ior.md C/latest/src/ts/EAM/layer3/Model.ts': 'placeholder',
+};
+
+describe('ARM7 — every plan citation resolves at its TIME: open plans today, dated plans at the commit that wrote the line (D+C)', () => {
+  const report = (mode: string, r: PlanScan): string =>
+    `ARM7 ${mode}: CHECKED ${r.checked} / SKIPPED ${r.skipped} / TOTAL ${r.total}` + (r.allowed.length ? `\nSKIPPED (printed so none hides):\n${r.allowed.join('\n')}` : '');
+  it('ARM7 open set is NOT self-declared: plans whose Status says CURRENT/NEXT == spec/index.md CURRENT/NEXT rows', () => {
+    const p = new PlanCitations().init();
+    expect(p.openByStatus().length).toBeGreaterThan(0);
+    expect(p.openByStatus()).toEqual(p.openByIndex());
+  });
+  it('ARM7 OPEN mode: every citation in an open plan resolves on TODAY tree — CHECKED/SKIPPED/TOTAL', () => {
+    const r = new PlanCitations().init().scan('open', PLAN_NON_FILES);
+    console.log(report('OPEN (today)', r));
+    expect(r.total).toBeGreaterThan(0);
     expect(r.violations).toEqual([]);
   });
+  it('ARM7 DATED mode: every citation in a dated plan resolved AT THE COMMIT THAT WROTE ITS LINE — CHECKED/SKIPPED/TOTAL', () => {
+    const r = new PlanCitations().init().scan('dated', PLAN_NON_FILES);
+    console.log(report('DATED (at blame commit)', r));
+    expect(r.total).toBeGreaterThan(0);
+    expect(r.violations).toEqual([]);
+    const used = new Set(r.allowed.map((a) => a.replace(/:\d+ /, ' ').replace(/ \[[^\]]+\]$/, '')));
+    expect(Object.keys(PLAN_NON_FILES).filter((k) => !used.has(k)), 'a PLAN_NON_FILES entry no citation uses is DEAD').toEqual([]);
+  });
   it('ARM7 scope is DERIVED and complete: every *.md under spec/plans is scanned; docFiles() still excludes plans (ARM5/ARM6 unchanged)', () => {
-    const docs = new Docs().init();
     const onDisk = readdirSync('spec/plans', { recursive: true, encoding: 'utf8' })
       .filter((f) => f.endsWith('.md'))
       .map((f) => `spec/plans/${f}`)
       .sort();
-    expect(docs.planFiles()).toEqual(onDisk);
-    expect(docs.docFiles().some((f) => f.startsWith('spec/plans/'))).toBe(false);
+    expect(new Docs().init().planFiles()).toEqual(onDisk);
+    expect(new Docs().init().docFiles().some((f) => f.startsWith('spec/plans/'))).toBe(false);
   });
-  it('ARM7 RED direction is failable: a missing plan citation is a VIOLATION; struck or blockquoted it is SKIPPED with its marker', () => {
-    const docs = new Docs().init();
-    const tracked = docs.trackedPaths();
+  it('ARM7 failable: an open-set mismatch differs; C resolves component-relative suffixes but never a stale top-level path', () => {
+    const p = new PlanCitations().init();
+    expect(p.openByIndex('| x | [**CURRENT** — a](plans/a.md) |')).not.toEqual(p.openByIndex('| x | [**CURRENT** — a](plans/a.md) |\n| y | [**NEXT** — b](plans/b.md) |'));
+    const t = p.tree(['src/a/X.ts', 'C/latest/src/Y.ts']);
+    expect(t.has('latest/src/Y.ts')).toBe(true); // component-relative: resolves (C)
+    expect(t.has('src/Y.ts')).toBe(false); // first segment IS top-level here: never a suffix
+    expect(t.has('src/a/X.ts')).toBe(true);
     const missing = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NoSuch/latest/src/ts/EAM/layer2/NoSuch.ts';
-    expect(docs.classifyPaths(`see \`${missing}\``, tracked)).toEqual({ violations: [missing], allowed: [] });
-    expect(docs.classifyPaths(`~~see \`${missing}\`~~`, tracked)).toEqual({ violations: [], allowed: [`${missing} [struck]`] });
-    expect(docs.classifyPaths(`> see \`${missing}\``, tracked)).toEqual({ violations: [], allowed: [`${missing} [blockquote]`] });
-    expect(docs.classifyPaths('see `spec/index.md`', tracked)).toEqual({ violations: [], allowed: [] }); // a real citation passes
+    expect(p.classify('spec/plans/x.md', 3, `see \`${missing}\``, t, {}).violations).toEqual([`spec/plans/x.md:3 ${missing}`]);
+    expect(p.classify('spec/plans/x.md', 3, `~~see \`${missing}\`~~`, t, {}).allowed).toEqual([`spec/plans/x.md:3 ${missing} [struck]`]);
   });
 });
