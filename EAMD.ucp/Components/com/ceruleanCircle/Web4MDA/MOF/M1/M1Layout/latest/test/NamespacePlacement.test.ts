@@ -1,6 +1,6 @@
 // test-subject: M1Layout — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
 // vitest-solo: spawns tsx child processes (the bounded namespace-CYCLE probe) — a CPU contention source AND victim (oopTester S3)
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
@@ -10,6 +10,7 @@ import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
 import { ThinglishGrammar } from '../../../../../ThinglishGrammar/latest/src/ts/EAM/layer2/ThinglishGrammar.js';
 import { Child } from '../../../../../latest/test/Child.js';
 import { Scratch } from '../../../../../latest/test/Scratch.js';
+import { StoreOutputRoots } from '../../../../../latest/test/StoreOutputRoots.js';
 
 /**
  * CycleChild — runs `M1Layout.pathsOnly` on a re-placed catalog in a CHILD process bounded by BOUND (oopTester S3, oopPO ruling).
@@ -79,32 +80,34 @@ class Seeded extends M1Catalog {
 /** The HELD files below a package folder (model/, src/ts/, test/) with their content — what a round trip must restore. */
 class Held {
   private files = new Map<string, string>();
-  /** Store-output folders SKIPPED by the walk — counted and reported, never a silent skip (oopPO R3 condition). */
-  skipped = 0;
-  private names: { version: string; model: string } | undefined = undefined;
+  /** Store-output folders SKIPPED by the walk, relative to the walk root — compared to the DERIVED set, exactly (oopPO F2). */
+  private skippedPaths: string[] = [];
+  private tail = '';
   constructor() {}
   init(dir: string): this {
+    this.tail = new StoreOutputRoots().init(new M1Catalog().init()).tail;
     this.walk(dir, dir);
     return this;
   }
   get snapshot(): Map<string, string> {
     return this.files;
   }
-  /** Located by names DERIVED from the layout (no path literal): a folder directly inside a `<Version>/<model>` folder. */
+  get skipped(): number {
+    return this.skippedPaths.length;
+  }
+  /** The skipped store-output folders, relative to the walk root, sorted. */
+  get skippedRelative(): string[] {
+    return [...this.skippedPaths].sort();
+  }
+  /** EXACT (oopPO F2): ONLY `<version>/<model>/<store-output>` (M1Layout.storeOutputFolder, the one owner) — any OTHER folder in a model folder is a held source, CHECKED. */
   private isStoreOutput(p: string): boolean {
-    if (this.names === undefined) {
-      const layout = new M1Catalog().init().homeLayout();
-      const name = (f: { path: string }): string => f.path.split('/').pop() ?? '';
-      this.names = { version: name(layout.packageFolder()), model: name(layout.definitionFolder(new M1Layout().init().packageName)) };
-    }
-    const parts = p.split('/');
-    return parts.at(-2) === this.names.model && parts.at(-3) === this.names.version;
+    return p.split('/').slice(-3).join('/') === this.tail;
   }
   private walk(root: string, dir: string): void {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, e.name);
       if (e.isDirectory() && this.isStoreOutput(p)) {
-        this.skipped += 1; // store OUTPUT (layout B links), never a held source — realise drops it, the store regenerates it (oopPO R1/R3)
+        this.skippedPaths.push(p.slice(root.length + 1)); // store OUTPUT (layout B links), never a held source — realise drops it, the store regenerates it (oopPO R1/R3)
         continue;
       }
       if (e.isDirectory() && !new M1Catalog().isScratch(p)) this.walk(root, p);
@@ -186,6 +189,24 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
     const before = held.snapshot;
     console.log(`Held tree: CHECKED ${before.size} held files / SKIPPED ${held.skipped} store-output folders / TOTAL ${before.size + held.skipped}`);
     expect(held.skipped, 'the copied tree holds layout-B links: the skip is exercised, never vacuous').toBeGreaterThan(0);
+    expect(held.skippedRelative, 'F2: the SKIPPED folders are EXACTLY the derived store-output folders (one per component owning a part) — a stray one is RED by name').toEqual(new StoreOutputRoots().init(new M1Catalog().init()).relative);
+
+    it('F2 is failable: a STRAY store-output folder (a component that owns no part) is RED BY NAME; a rogue folder in a model folder is CHECKED, never skipped', () => {
+      const stray = join(pkg, 'StrayF2', new StoreOutputRoots().init(new M1Catalog().init()).tail);
+      const rogue = join(pkg, 'Ior/latest/model/RogueF2');
+      mkdirSync(stray, { recursive: true });
+      mkdirSync(rogue, { recursive: true });
+      writeFileSync(join(rogue, 'Rogue.ts'), 'export const rogue = 1;\n');
+      try {
+        const seeded = new Held().init(pkg);
+        const derived = new StoreOutputRoots().init(new M1Catalog().init()).relative;
+        expect(seeded.skippedRelative.filter((p) => !derived.includes(p)), 'the stray folder, by name').toEqual([stray.slice(pkg.length + 1)]);
+        expect([...seeded.snapshot.keys()].filter((k) => k.includes('RogueF2')), 'the rogue model folder is walked: its file is a CHECKED held file').toEqual(['/Ior/latest/model/RogueF2/Rogue.ts']);
+      } finally {
+        rmSync(join(pkg, 'StrayF2'), { recursive: true, force: true });
+        rmSync(rogue, { recursive: true, force: true });
+      }
+    });
 
     it('moves the held sources, removes the emptied folder, re-points moved + dependant import lines (bodies untouched); a second run is a no-move; the round trip restores every held file', async () => {
       const seeded = new Seeded().init().pack(IOR_SET);
