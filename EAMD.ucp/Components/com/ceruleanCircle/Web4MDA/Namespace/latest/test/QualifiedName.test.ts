@@ -62,4 +62,25 @@ describe('qualifiedName — a Namespace (Folder) READS its namespace from the fo
     expect(seeded.qualifiedName).not.toBe('com.ceruleanCircle.Web4MDA.Link');
     expect(seeded.qualifiedName).toBe('com.ceruleanCircle.Web4MDA');
   });
+
+  it('reads the NEAREST enclosing EAMD.ucp (oopPO 2026-10-12): a checkout nested inside another root reads its own root — and a FIRST-match reader is SEEN', () => {
+    const outer = new OneRoot().init(); // an enclosing checkout, with a second checkout nested somewhere below it
+    const clone = Namespace.declare('org.outer.work.clone', outer.components);
+    const inner = new OneRoot().init();
+    clone.add(inner.components.parent as DefaultFolder); // the clone's own EAMD.ucp
+    const link = new Package().init({ name: 'Link' });
+    const web4mda = Namespace.declare('com.ceruleanCircle.Web4MDA', inner.components);
+    web4mda.add(link);
+    expect(link.path).toBe('EAMD.ucp/Components/org/outer/work/clone/EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Link'); // two roots on the walk
+    expect(link.qualifiedName).toBe('com.ceruleanCircle.Web4MDA.Link'); // the nearest one
+    class FirstMatch extends Package {
+      override get qualifiedName(): string {
+        return this.path.split('/').slice(2).join('.'); // the seed: the old FIRST-match scan from the outer end
+      }
+    }
+    const seeded = new FirstMatch().init({ name: 'Seeded' });
+    web4mda.add(seeded);
+    expect(seeded.qualifiedName).not.toBe('com.ceruleanCircle.Web4MDA.Seeded'); // RED by name: the nearest-root value is what the first-match scan misses
+    expect(seeded.qualifiedName).toContain('EAMD.ucp.Components'); // it walked through the inner root
+  });
 });
