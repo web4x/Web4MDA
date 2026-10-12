@@ -1210,7 +1210,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
     // the counts LAST — they can only confirm what the named checks already proved
     expect(links.length, 'one link per Index unit (classes + parts)').toBe(live().files().length);
-    expect(links.filter((l) => l.startsWith('EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/')).length, 'the class links').toBe(catalog.classes().length);
+    const classType = catalog.classNamed('ClassModel'); // the class units' TYPE: its namespace folders DERIVED from the catalog (P2b) — never the old 'Web4MDA' root literal
+    const classLinks = `EAMD.ucp/Scenario/type/${[...classType.namespace.split('.'), classType.name].filter((f) => f !== '').join('/')}/latest/`;
+    expect(links.filter((l) => l.startsWith(classLinks)).length, `the class links under ${classLinks}`).toBe(catalog.classes().length);
     expect(recorded.size).toBe(links.length);
     expect(new Set(links).size).toBe(links.length);
   });
