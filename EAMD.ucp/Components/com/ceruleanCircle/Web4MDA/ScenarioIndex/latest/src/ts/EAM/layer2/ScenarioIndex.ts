@@ -39,6 +39,12 @@ export class ScenarioIndex extends DefaultFolder {
     return m instanceof ScenarioIndexModel ? m.profile : undefined;
   }
 
+  /** The store-output folder of a component, relative to the component folder — INJECTED through the model by the layout's owner (oopPO F2: the index cannot import the layout). Empty = not injected. */
+  get storeOutput(): string {
+    const m = this.model;
+    return m instanceof ScenarioIndexModel ? m.storeOutput : '';
+  }
+
   /**
    * S4b projection (b): a class unit's `<Component>/latest/model/scenarios` root, repo-relative — from the unit's OWN data
    * (oopExpert C2): its `component` key (`Web4MDA.MOF.M1.M1Catalog`, a NAME) joined by '/' below the folder holding its
@@ -50,7 +56,8 @@ export class ScenarioIndex extends DefaultFolder {
     const pkg = key.split('.')[0] ?? '';
     const parent = this.packages.get(pkg);
     if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);
-    return `${parent}/${key.split('.').join('/')}/latest/model/scenarios`;
+    if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
+    return `${parent}/${key.split('.').join('/')}/${this.storeOutput}`;
   }
 
   /**
@@ -248,19 +255,24 @@ export class ScenarioIndex extends DefaultFolder {
    * The walk descends package folders only — inside a version (`latest`) it looks at `model/scenarios` and nothing else.
    */
   private async scenarioRootsUnder(folder: DefaultFolder): Promise<DefaultFolder[]> {
+    const [version, ...below] = this.storeOutput.split('/');
+    if (version === undefined || version === '' || below.length === 0) throw new Error('ScenarioIndex: no store-output folder was injected — nothing below a version folder is guessed to be store output (oopPO F2)');
     if (!(await folder.exists())) return [];
     const roots = [];
     for (const entry of await folder.list()) {
       if (!(entry instanceof DefaultFolder)) continue;
-      if (entry.path.split('/').pop() !== 'latest') roots.push(...(await this.scenarioRootsUnder(entry)));
-      else if (await entry.folder('model').folder('scenarios').exists()) roots.push(entry.folder('model').folder('scenarios'));
+      if (entry.path.split('/').pop() !== version) roots.push(...(await this.scenarioRootsUnder(entry)));
+      else {
+        const output = below.reduce((f, s) => f.folder(s), entry);
+        if (await output.exists()) roots.push(output);
+      }
     }
     return roots;
   }
 
   /** Removes a (b) link — and ONLY a link: a regular file under latest/model/scenarios is refused by name, never deleted. */
   private async removeLink(file: DefaultFile): Promise<DefaultFile> {
-    if (!(file instanceof NodeJSFile) || !(await file.isLink())) throw new Error(`ScenarioIndex.prune: '${file.path}' is not a link — only links live in latest/model/scenarios; refusing to delete it`);
+    if (!(file instanceof NodeJSFile) || !(await file.isLink())) throw new Error(`ScenarioIndex.prune: '${file.path}' is not a link — only links live in the store-output folder; refusing to delete it`);
     return file.remove();
   }
 

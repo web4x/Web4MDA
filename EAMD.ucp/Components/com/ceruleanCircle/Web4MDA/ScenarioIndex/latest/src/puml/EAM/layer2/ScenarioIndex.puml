@@ -6,6 +6,7 @@ class ScenarioIndex extends DefaultFolder {
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
   +profile: InternetProfile | undefined
+  +storeOutput: string
   +scenariosOf(unit: Model): string
   -locate(units: Model[]): Promise<void>
   +pathOf(uuid: string): string

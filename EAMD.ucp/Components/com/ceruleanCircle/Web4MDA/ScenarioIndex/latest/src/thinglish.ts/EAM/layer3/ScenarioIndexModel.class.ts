@@ -2,6 +2,7 @@ import { InternetProfile } from '../../../../../../Ior/InternetProfile/latest/sr
 import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/FileModel.class.js';
 
 export class ScenarioIndexModel extends FileModel {
+  storeOutput: string = '';
   profile: InternetProfile | undefined = new InternetProfile().init({
     name: 'default',
     tag: 0,

@@ -29,6 +29,7 @@ import { DefinitionSource } from "../../../../../../../../latest/src/js/EAM/laye
 import { M2AbstractDependency } from "../../../../../../../M2/M2AbstractDependency/latest/src/js/EAM/layer2/M2AbstractDependency.js";
 class M1Catalog extends UcpComponent {
   ownerKeys = void 0;
+  outputTail = void 0;
   constructor() {
     super();
   }
@@ -157,8 +158,23 @@ class M1Catalog extends UcpComponent {
    */
   liveIndex(home = "") {
     return new ScenarioIndex().init({
-      name: `${home}EAMD.ucp/Scenario/Index`
+      name: `${home}EAMD.ucp/Scenario/Index`,
+      storeOutput: this.storeOutputTail()
     });
+  }
+  /**
+   * oopPO F2 (ruling A): the store-output folder RELATIVE to a component folder — version / model folder / store-output folder —
+   * DERIVED from M1Layout, the ONE owner of those names (`storeOutputFolder`); injected into the index (liveIndex) and used by
+   * prune. Memoised like owners(): a layout per call is expensive.
+   */
+  storeOutputTail() {
+    if (this.outputTail === void 0) {
+      const layout = M1Layout.pathsOnly(this);
+      const any = this.classes()[0]?.name ?? "";
+      const name = (f) => f.path.split("/").pop() ?? "";
+      this.outputTail = [layout.packageFolder(), layout.definitionFolder(any), layout.storeOutputFolder(any)].map(name).join("/");
+    }
+    return this.outputTail;
   }
   /**
    * S4b carrier (oopExpert C2, the R2 namespace precedent): each catalogued class's OWNER component key —
@@ -371,7 +387,7 @@ class M1Catalog extends UcpComponent {
     const version = /^(.*\/latest)(\/|$)/.exec(dir)?.[1] ?? dir;
     const component = this.folderAt(path.dirname(version));
     if (await component.exists()) {
-      await this.dropDerivedLinks(this.folderAt(`${version}/model/scenarios`));
+      await this.dropDerivedLinks(this.folderAt(`${path.dirname(version)}/${this.storeOutputTail()}`));
       await this.pruneBelow(component);
     }
     for (let d = component.path; d !== root && d.startsWith(root); d = path.dirname(d)) {

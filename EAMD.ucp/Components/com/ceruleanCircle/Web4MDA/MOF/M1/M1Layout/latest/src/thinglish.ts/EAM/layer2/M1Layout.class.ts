@@ -238,6 +238,10 @@ export class M1Layout extends UcpComponent<FileModel> {
     return this.plain(this.homeOf(name, owner), 'model');
   }
 
+  storeOutputFolder(name: string): UcpComponent {
+    return this.plain(this.definitionFolder(name), 'scenarios');
+  }
+
   private walk(a: { name: string }[], b: { name: string }[], file: string): string {
     let common = 0;
     while (common < a.length && common < b.length && a[common] === b[common]) common += 1;

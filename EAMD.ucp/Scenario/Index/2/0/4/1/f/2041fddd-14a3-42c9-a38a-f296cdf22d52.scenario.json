@@ -22,7 +22,9 @@
       "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/a0447ef0-85bd-4969-bc77-9bb06cc6ad90",
       "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/bbaf6d6d-af54-44f6-b439-673f3b55c7af"
     ],
-    "attributes": [],
+    "attributes": [
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/c7c19892-7f2a-4bd7-b62b-3bef61072f25"
+    ],
     "methods": [],
     "relationships": [
       "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/0b6322af-23b1-4a7b-932f-2b97710ca4e6",

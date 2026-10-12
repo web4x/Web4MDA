@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/c7c19892-7f2a-4bd7-b62b-3bef61072f25",
+  "model": {
+    "uuid": "c7c19892-7f2a-4bd7-b62b-3bef61072f25",
+    "references": [],
+    "name": "storeOutput",
+    "displayName": "store Output",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The store-output folder of a component, RELATIVE to the component folder (version, model folder, store-output folder) — INJECTED by the owner of the layout (M1Catalog.liveIndex, from M1Layout.storeOutputFolder), never written here: the index cannot import the layout (cycle). Empty = nothing injected: a part link is REFUSED by name, never guessed (oopPO F2).",
+    "type": "string",
+    "visibility": "public",
+    "initializer": "''",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/AttributeModel/latest/storeOutput.c7c19892-7f2a-4bd7-b62b-3bef61072f25.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndexModel/AttributeModel/storeOutput.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/2041fddd-14a3-42c9-a38a-f296cdf22d52"
+}

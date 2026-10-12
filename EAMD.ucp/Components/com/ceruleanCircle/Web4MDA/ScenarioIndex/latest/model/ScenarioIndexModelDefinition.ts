@@ -1,5 +1,6 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -28,6 +29,16 @@ export class ScenarioIndexModelDefinition {
           uuid: 'bbaf6d6d-af54-44f6-b439-673f3b55c7af',
           name: 'FileModel',
           declaredBy: 'FileModel',
+        }),
+      ],
+      attributes: [
+        new AttributeModel().init({
+          uuid: 'c7c19892-7f2a-4bd7-b62b-3bef61072f25',
+          name: 'storeOutput',
+          description: 'The store-output folder of a component, RELATIVE to the component folder (version, model folder, store-output folder) — INJECTED by the owner of the layout (M1Catalog.liveIndex, from M1Layout.storeOutputFolder), never written here: the index cannot import the layout (cycle). Empty = nothing injected: a part link is REFUSED by name, never guessed (oopPO F2).',
+          type: 'string',
+          visibility: 'public',
+          initializer: "''",
         }),
       ],
       relationships: [
