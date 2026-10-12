@@ -135,6 +135,29 @@ class ArmCoverage {
   }
 }
 
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+/** The package root, from the catalog's model DATA (memoized; computed on first use, after the store is loaded). */
+let rootMemo = '';
+const root = (): string => (rootMemo !== '' ? rootMemo : (rootMemo = new PackageRoot().init(new M1Catalog().init().classes()).qualified));
+
 describe('M3Class', () => {
   it('has the radical-OOP shape (spec §3)', () => {
     expect(new RadicalOopGate().init().check(M3Class)).toEqual([]);
@@ -260,7 +283,7 @@ describe('M3Class', () => {
       expect(files.length, level).toBeGreaterThan(0);
       for (const name of files) {
         if (exempt.includes(`MOF/${level}/${name}`)) continue;
-        const entry = catalog.classes().find((c) => c.name === name && c.namespace === `Web4MDA.MOF.${level}`);
+        const entry = catalog.classes().find((c) => c.name === name && c.namespace === `${root()}.MOF.${level}`);
         expect(entry, `${level}/${name} has no MOF.${level} catalog entry`).toBeDefined();
         if (entry === undefined) continue;
         expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${level}/${name}`).toBe(new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString());
@@ -423,7 +446,7 @@ describe('M3Class', () => {
   });
 
   it('the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED)', () => {
-    for (const level of ['Web4MDA.MOF.M1', 'Web4MDA.MOF.M2']) {
+    for (const level of [`${root()}.MOF.M1`, `${root()}.MOF.M2`]) {
       const entry = new M1Catalog().init().classes().find((c) => c.namespace === level && c.methods.some((m) => m.body.length > 0));
       if (entry === undefined) throw new Error(`fixture: no ${level} entry with a method body`);
       const src = new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString();
@@ -446,5 +469,15 @@ describe('M3Class', () => {
     expect(new M2ES2020Class().init()).not.toBeInstanceOf(M2TypescriptClass);
     expect(new M2PlantUmlClass().init().language).toBe('PlantUML');
     expect(new M2MermaidClass().init().language).toBe('Mermaid');
+  });
+});
+
+describe('P2b proof (oopPO): the MOF level namespaces are rooted at the DERIVED package root — a seeded WRONG root finds nothing and is RED by name', () => {
+  it('the derived root agrees with the implementation; the old bare root names no MOF level; a stray class makes PackageRoot RED by name', () => {
+    const catalog = new M1Catalog().init();
+    expect(root()).toBe(catalog.packageQualifiedName()); // two INDEPENDENT derivations agree — not x==x
+    expect(catalog.classes().some((c) => c.namespace === `${root()}.MOF.M1`)).toBe(true);
+    expect(catalog.classes().some((c) => c.namespace === 'Web4MDA.MOF.M1')).toBe(false); // the seeded wrong (old bare) root
+    expect(() => new PackageRoot().init([...catalog.classes(), { name: 'Stray', namespace: 'org.elsewhere' }])).toThrow("PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found 0");
   });
 });
