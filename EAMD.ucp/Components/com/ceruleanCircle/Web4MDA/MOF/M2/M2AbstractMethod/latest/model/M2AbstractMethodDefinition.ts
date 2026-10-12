@@ -64,7 +64,7 @@ export class M2AbstractMethodDefinition {
         new RelationshipModel().init({
           uuid: 'c973786f-7db5-4d08-afe5-84fa1e47191b',
           name: 'instanceOf M3Method',
-          description: 'instanceOf: M3Method is the M3 class of methods (M3Method extends M3Element<MethodModel>) — the M2 method concept is its instance, as M2AbstractAttribute is M3Attribute\'s (spec/mof-self.md rule 2; plan 2026-10-11 Q1 A)',
+          description: "instanceOf: M3Method is the M3 class of methods (M3Method extends M3Element<MethodModel>) — the M2 method concept is its instance, as M2AbstractAttribute is M3Attribute's (spec/mof-self.md rule 2; plan 2026-10-11 Q1 A)",
           kind: 'instanceOf',
           source: '',
           target: 'M3Method',

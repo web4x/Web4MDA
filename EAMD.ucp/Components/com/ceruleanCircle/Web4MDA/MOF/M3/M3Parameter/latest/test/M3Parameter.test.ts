@@ -11,7 +11,7 @@ describe('M3Parameter — the M3 element binding ParameterModel (rule 2)', () =>
 
   it('initialised with no model it answers its own defaults: named M3Parameter', () => {
     const element = new M3Parameter().init();
-    expect(element.model).toBeInstanceOf(ParameterModel);
-    expect(Reflect.get(element.model, 'name')).toBe('M3Parameter');
+    expect(element.unit).toBeInstanceOf(ParameterModel);
+    expect(Reflect.get(element.unit, 'name')).toBe('M3Parameter');
   });
 });

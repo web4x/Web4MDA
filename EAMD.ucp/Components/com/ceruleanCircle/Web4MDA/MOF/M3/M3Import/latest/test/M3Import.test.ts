@@ -11,7 +11,7 @@ describe('M3Import — the M3 element binding ImportModel (rule 2)', () => {
 
   it('initialised with no model it answers its own defaults: named M3Import', () => {
     const element = new M3Import().init();
-    expect(element.model).toBeInstanceOf(ImportModel);
-    expect(Reflect.get(element.model, 'name')).toBe('M3Import');
+    expect(element.unit).toBeInstanceOf(ImportModel);
+    expect(Reflect.get(element.unit, 'name')).toBe('M3Import');
   });
 });

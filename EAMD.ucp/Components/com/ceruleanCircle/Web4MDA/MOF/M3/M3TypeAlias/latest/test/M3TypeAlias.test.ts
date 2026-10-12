@@ -11,7 +11,7 @@ describe('M3TypeAlias — the M3 element binding TypeAliasModel (rule 2)', () =>
 
   it('initialised with no model it answers its own defaults: named M3TypeAlias', () => {
     const element = new M3TypeAlias().init();
-    expect(element.model).toBeInstanceOf(TypeAliasModel);
-    expect(Reflect.get(element.model, 'name')).toBe('M3TypeAlias');
+    expect(element.unit).toBeInstanceOf(TypeAliasModel);
+    expect(Reflect.get(element.unit, 'name')).toBe('M3TypeAlias');
   });
 });
