@@ -1559,20 +1559,29 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(classLinks.map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort()).toEqual([a.uuid, b.uuid].sort()); // each resolves to its OWN unit
   }, 25000);
 
-  it('ruling D — every committed Index file IS its ClassModel as itself: ior names Web4MDA.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
+  it('ruling D — every committed Index file IS its ClassModel as itself: ior names <ClassModel qualified name>.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const files = live().files();
     expect([live().missing(catalog), live().strays(catalog)], 'named BEFORE the owner count (F-E)').toEqual([[], []]);
     expect(live().classFiles().length).toBe(catalog.classes().length); // non-vacuous: every catalogued class (S3: owner files; parts are checked below too)
+    // the IOR prefixes DERIVED from the catalog (P2b): a model class's qualified name, never the old 'Web4MDA.' root literal
+    const iorOf = (c: ClassModel): string => `ior:instance://localhost:8080/${Mof.key(c.namespace, c.name)}.latest/`;
+    const classIor = iorOf(catalog.classNamed('ClassModel'));
+    const modelIors = catalog.classes().filter((c) => c.name.endsWith('Model')).map(iorOf);
+    const idAfterModel = (ior: unknown): string | undefined => {
+      const s = String(ior);
+      const prefix = modelIors.find((p) => s.startsWith(p));
+      return prefix === undefined ? undefined : s.slice(prefix.length);
+    };
     const wrong = files.flatMap((f) => {
       const uuid = (f.split('/').pop() ?? '').replace(/\.scenario\.json$/, '');
       const stored = JSON.parse(readFileSync(f, 'utf8'));
       const problems = [];
       const owner = stored.ownerIor === '';
-      if (owner && stored.ior !== `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`);
-      if (!owner && !new RegExp(`^ior:instance://localhost:8080/Web4MDA\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
-      if (!owner && !/^ior:instance:\/\/localhost:8080\/Web4MDA\.\w+Model\.latest\/[0-9a-f-]{36}$/.test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`);
+      if (owner && stored.ior !== `${classIor}${uuid}`) problems.push(`ior ${stored.ior}`);
+      if (!owner && idAfterModel(stored.ior) !== uuid) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
+      if (!owner && !/^[0-9a-f-]{36}$/.test(idAfterModel(stored.ownerIor) ?? '')) problems.push(`ownerIor ${stored.ownerIor}`);
       if ('model' in stored.model) problems.push('model.model nesting');
       if (stored.model.uuid !== uuid) problems.push(`model.uuid ${stored.model.uuid}`);
       if (!Array.isArray(stored.model.links) || !Array.isArray(stored.model.copies)) problems.push('links/copies');
@@ -1796,7 +1805,8 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     if (victim === undefined) throw new Error('fixture: empty catalog');
     const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
     writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.GhostModel.latest/')); // the seed
-    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow("ScenarioIndex.get: 'Web4MDA.GhostModel' is not a loaded unit class (ior.md rule 9)");
+    const ghost = Mof.key(catalog.classNamed('ClassModel').namespace, 'GhostModel'); // the seed renames the class INSIDE ClassModel's namespace: DERIVED (P2b), never the old 'Web4MDA.' root
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`ScenarioIndex.get: '${ghost}' is not a loaded unit class (ior.md rule 9)`);
   }, 13000);
 });
 
