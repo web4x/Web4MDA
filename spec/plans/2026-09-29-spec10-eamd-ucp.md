@@ -6,7 +6,7 @@
 
 ## Context
 
-Tron (2026-09-29) found `src/MOF/OoshUnit.ts` beside `src/AttributeModel.ts` and asked why. Measured answer: it is a **standards violation that escaped a gate hole**. `spec/mof.md:17` says `MOF/` holds ONLY `M3/M2/M1`, and every other class is a catalogued M1 class in `src/`. OoshUnit (`2cb2283`) was committed as "src/MOF tooling, not catalogued". The catalog gate (`test/MOF/M1/M1Catalog.test.ts:48-55`) reads `readdirSync('src')` non-recursively, so any loose `src/MOF/*.ts` passes unseen.
+Tron (2026-09-29) found ~~`src/MOF/OoshUnit.ts`~~ *(dead when written — deleted 09-29 in 8ff6e1805, this line written after; OoshUnit moved to its component; struck 2026-10-12, oopPO, measured by oopTester's ARM7 under the strict rule (kept only if the path existed at a commit AFTER the line); the dated text is kept as record)* beside `src/AttributeModel.ts` and asked why. Measured answer: it is a **standards violation that escaped a gate hole**. `spec/mof.md:17` says `MOF/` holds ONLY `M3/M2/M1`, and every other class is a catalogued M1 class in `src/`. OoshUnit (`2cb2283`) was committed as "src/MOF tooling, not catalogued". The catalog gate (`test/MOF/M1/M1Catalog.test.ts:48-55`) reads `readdirSync('src')` non-recursively, so any loose `src/MOF/*.ts` passes unseen.
 
 Tron: "we need to start to set standards". The standard is the **EAMD.ucp repository layout**. It was already the recorded direction (`spec/bootstrap.md:58-62`, 09-24: gen/ heads to `gen/EAMD.ucp/`), where "Namespaces · UcpComponentFolders · VersionFolders · Unit storage" were explicitly DEFERRED to their own spec. **This plan is that spec plus its increments.** Tron: "add it to the spec".
 
@@ -84,7 +84,7 @@ gen/EAMD.ucp/
 | # | What | Critical files |
 |---|---|---|
 | 0 | **Spec** `spec/eamd-ucp.md` + in-place amendments. Run the doc gates BEFORE push (my law, `6a12c215`). | `spec/*.md` (oopPO) |
-| 1 | **Standards fix:** move OoshUnit to `src/` and catalogue it; make the catalog gate recursive (seed a loose `src/MOF/X.ts` → RED). | `src/MOF/OoshUnit.ts`, `src/MOF/M1/M1Catalog.ts`, `test/MOF/M1/M1Catalog.test.ts:48-55` |
+| 1 | **Standards fix:** move OoshUnit to `src/` and catalogue it; make the catalog gate recursive (seed a loose `src/MOF/X.ts` → RED). | ~~`src/MOF/OoshUnit.ts`~~ *(dead when written — see line 9; struck 2026-10-12, oopPO)*, `src/MOF/M1/M1Catalog.ts`, `test/MOF/M1/M1Catalog.test.ts:48-55` |
 | 2 | **Folder model:** derived `path`/`breadcrumb` (drop `FileModel.path`); `Namespace` + `Namespace.declare`; `Version` (`latest`). All catalogued Thinglish classes. | `src/Folder.ts`, `src/File.ts`, `src/FileModel.ts`, `src/UcpComponent.ts`, `src/DefaultFolder.ts`, `src/DefaultFile.ts`, new `src/Namespace.ts`, `src/Version.ts`, `src/Package.ts` |
 | 3 | **Generate into the layout, replacing the flat dirs in one go.** Details below. | `src/MOF/M1/M1Catalog.ts:63-66`, `src/MOF/M1/M1Class.ts:43-49`, `src/MOF/M1/M1Graph.ts`, `src/MOF/M1/M1Sample.ts`, `src/MOF/M2/M2OoshClass.ts:118-132,271`, `src/Web4MDA.ts:79-99`; tests: `M1Catalog.test.ts:77-133`, `Pipeline.test.ts`, `M1Graph*.test.ts`, `M1Sample.test.ts`, `M2OoshGate.test.ts`, `ModelJson.test.ts:115`, `ModelStyle.test.ts:54`, `Folder.test.ts:145`, `Node22.test.ts:37-70` |
 | 4 | DEFERRED, spec'd only: version from branch/hash/tag; external EAMD.ucp lookup; Scenarios contents (held store); generated `test/` contents (tests are not units yet, so `test/<lang>/` is created per layout and stays empty); M3/M2/M1 as components (MOF machinery is not catalogued). | — |

@@ -106,7 +106,7 @@ Container                              RETIRED (its job = Tree's child type para
 
 ## Verification
 
-Full suite on an **isolated clone of the exact sha** (guarded checkout), generated TS == `src/`, `gen/thinglish.ts` type-checks. New failable gates:
+Full suite on an **isolated clone of the exact sha** (guarded checkout), generated TS == `src/`, ~~`gen/thinglish.ts`~~ *(dead at its line, nothing created under it after; struck 2026-10-12, oopPO, measured by oopTester's ARM7 under the strict rule (kept only if the path existed at a commit AFTER the line); the dated text is kept as record)* type-checks. New failable gates:
 - **Leaf:** a File's `children` is empty and frozen, and File has no `add`. Seeding an `add` on File, or a child pushed into a File → RED.
 - **Not a unit:** `File` does not reach `Unit` in its chain or its `implements`. `UcpUnit` is `instanceof File` and realises `Unit`. Seeding `File extends Unit` → RED.
 - **Containers:** Folder and UcpComponent `add` and narrow children. A non-UcpUnit File as a UcpComponent child is refused (a type check plus a runtime guard, seeded).

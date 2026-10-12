@@ -22,7 +22,7 @@ Member order inside every class/interface, one per line: **attributes → proper
 
 ## Measured baseline (`44080bb`)
 - 102 `.thing` = 94 class + 8 interface; interfaces already in layer3; 33 `XModel` files.
-- Grammar (`MOF/M2/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts`): `class = ["abstract"], ["entry"], "class", …`; `interface = "interface", Name, …`; `member = attribute | property | relationship | collection | method` (unordered).
+- Grammar (~~`MOF/M2/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts`~~ *(that path never existed — only the basename matched; the real file is* `EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/ThinglishGrammarModelDefinition.ts` *— struck-and-corrected 2026-10-12, oopPO, measured by oopTester's ARM7 under the strict rule (kept only if the path existed at a commit AFTER the line); the dated text is kept as record)*): `class = ["abstract"], ["entry"], "class", …`; `interface = "interface", Name, …`; `member = attribute | property | relationship | collection | method` (unordered).
 - Renderer: `M2ThingClass` (`MOF/M2/M2ThingClass/latest/…`); gate `MOF/M2/M2ThingClass/latest/test/ThinglishTarget.test.ts` (TH1–TH5, DERIVED list of 5 incl. F6).
 - Shared-model owners' headers measured: all `extends UcpComponent<XModel>` or `M3Element<XModel>` — siblings.
 
