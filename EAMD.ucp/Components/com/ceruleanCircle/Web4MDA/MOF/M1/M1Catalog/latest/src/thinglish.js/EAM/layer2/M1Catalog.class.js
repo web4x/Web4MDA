@@ -187,10 +187,11 @@ class M1Catalog extends UcpComponent {
     if (this.ownerKeys === void 0) {
       const layout = M1Layout.pathsOnly(this);
       const pkg = this.packageModel();
+      const root = this.packageQualifiedName();
       const keys = {};
       for (const c of this.classes()) {
         const owner = this.classNamed(layout.ownerOf(c));
-        keys[c.name] = owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name);
+        keys[c.name] = c.name === pkg.name ? root : owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name);
       }
       this.ownerKeys = keys;
     }

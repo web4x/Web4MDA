@@ -1142,7 +1142,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(audit.stored().length, 'every catalogued class is stored').toBe(models.length);
   }, 10000);
 
-  it('S4b CARRIER seeds -> RED BY CLASS NAME: a component-held class authored with its OWN namespace instead of its owner\'s; a package-owned class authored in the Mof.key form; a STORED unit with a stale component; a 2nd class that is the root of its own namespace (both named)', async () => {
+  it('S4b CARRIER seeds -> RED BY CLASS NAME: a component-held class authored with its OWN namespace instead of its owner\'s; a package-owned class authored in the Mof.key form; a STORED unit with a stale component; the PACKAGE keyed as its own namespace (pre-P2b rule, now its parent); a stray class rooting its own namespace refused by count (a 2nd package is unrepresentable under D1)', async () => {
     const audit = await new CarrierAudit().init();
     const held = audit.ownNamespaceDiffers(audit.classes).find((c) => audit.packageOwned([c]).length === 0);
     if (held === undefined) throw new Error('fixture: no component-held class whose own namespace differs from its owner\'s');
@@ -1150,8 +1150,13 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(audit.violations([held]).oracleOff, 'own-namespace seed').toEqual([held.name]);
     expect(audit.violations([held]).authoredOff).toEqual([held.name]);
     const pkg = audit.packageName();
-    const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === pkg);
+    const root = audit.packageRoot(); // DERIVED (P2b: the package sits AT the root) — never the package's bare name
+    const owned = audit.packageOwned(audit.classes).find((c) => c.name !== pkg && c.namespace === root);
     if (owned === undefined) throw new Error('fixture: no package-owned class in the package namespace');
+    const self = audit.classes.find((c) => c.name === pkg);
+    if (self === undefined) throw new Error('fixture: the package is not catalogued');
+    self.component = self.namespace; // the PRE-P2b rule: the package keyed as its own namespace — now the PARENT, so RED by the package's name
+    expect(audit.violations([self]), 'package-at-root seed').toEqual({ authoredOff: [pkg], oracleOff: [pkg], codeOff: [pkg], folderOff: [pkg] });
     owned.component = Mof.key(pkg, pkg); // the Mof.key form P1 corrected ('Web4MDA.Web4MDA')
     expect(audit.violations([owned]), 'Mof.key-form seed').toEqual({ authoredOff: [owned.name], oracleOff: [owned.name], codeOff: [owned.name], folderOff: [owned.name] });
     const [unit] = audit.stored();
@@ -1165,8 +1170,10 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
         return [...super.classes(), new ClassModel().init({ name: 'SecondRoot', level: 'M1', language: '', namespace: 'SecondRoot', component: 'SecondRoot' })];
       }
     }
-    expect(() => new TwoRoots().init().packageModel(), 'exactly ONE package is failable, not assumed').toThrow(/found 2/);
-    expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`${pkg}.*SecondRoot|SecondRoot.*${pkg}`));
+    // P2b (D1): a SECOND package is UNREPRESENTABLE — Mof.key makes a qualified name strictly longer than its own namespace, so two
+    // distinct classes can never each prefix the other's namespace. A stray class rooting its OWN namespace (the pre-P2b form) instead
+    // means the package no longer roots EVERY namespace: refused BY COUNT, never a guess.
+    expect(() => new TwoRoots().init().packageModel(), 'exactly ONE package is failable, not assumed').toThrow(/found 0/);
   });
 
   it('S4b INTERIM root refusals -> RED BY NAME (oopPO ruling, spec 3bf55984): the package folder found 0 times (no EAMD.ucp/Components at all), and found TWICE at its shallowest depth — both paths named', async () => {
@@ -2098,8 +2105,16 @@ class CarrierAudit {
     if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must root every loaded namespace (D1) — found ${roots.length}: ${roots.join(', ')}`);
     return roots[0] ?? '';
   }
-  /** The oracle key: a class the package owns keys as its OWN namespace (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
+  /** The package's qualified name, DERIVED from the LOADED package's own namespace getter (independent of the catalog's packageQualifiedName()):
+   *  P2b — the package sits AT the root, so its namespace is the PARENT and its own key is `<namespace>.<name>`. */
+  packageRoot(): string {
+    const pkg = this.packageName();
+    return Mof.key(this.own(pkg, 'namespace'), pkg);
+  }
+  /** The oracle key: the package ITSELF keys as its qualified name (it sits AT the root); a class the package owns keys as its OWN namespace
+   *  (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
   oracle(c: ClassModel): string {
+    if (c.name === this.packageName()) return this.packageRoot();
     const owner = this.ownerOf(c);
     return owner === this.packageName() ? this.own(c.name, 'namespace') : Mof.key(this.own(owner, 'namespace'), owner);
   }

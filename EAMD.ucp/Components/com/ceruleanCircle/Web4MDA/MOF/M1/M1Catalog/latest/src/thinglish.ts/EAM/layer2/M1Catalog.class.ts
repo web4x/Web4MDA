@@ -210,10 +210,11 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     if (this.ownerKeys === undefined) {
       const layout = M1Layout.pathsOnly(this);
       const pkg = this.packageModel();
+      const root = this.packageQualifiedName(); // P2b: the package sits AT the root — its namespace is the PARENT, so its own key is its qualified name (AC9: asked here, never composed)
       const keys: Record<string, string> = {};
       for (const c of this.classes()) {
         const owner = this.classNamed(layout.ownerOf(c));
-        keys[c.name] = owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name); // a class no component holds lives in its OWN namespace folder (the package is the root of its own; M1Layout.homeOf) — oopExpert P1, refined by the all-106 layout gate
+        keys[c.name] = c.name === pkg.name ? root : owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name); // a class no component holds lives in its OWN namespace folder (M1Layout.homeOf) — oopExpert P1, refined by the all-106 layout gate
       }
       this.ownerKeys = keys;
     }
