@@ -1,5 +1,6 @@
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Child } from './Child.js';
+import { Scratch } from './Scratch.js';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -781,10 +782,9 @@ describe('ARM7 — every plan citation resolves at its TIME: open plans today, d
     expect(p.everAfter(head).size).toBe(0); // nothing exists "after" HEAD
   });
   it('ARM7 refined ruling failable (oopPO strike seed): striking ONE citation on a multi-citation line moves no sibling verdict', () => {
-    const seed = `${dirname(new URL(import.meta.url).pathname)}/gen/arm7-strike-seed`; // scratch law: own latest/test/gen, fixed name, wiped
+    const seed = new Scratch().at(import.meta.url).fixture('arm7-strike-seed'); // the scratch law's owner: fixed name, wiped + recreated
     const git = (...a: string[]): string => Child.execFileSync('git', ['-c', 'user.name=seed', '-c', 'user.email=seed@local', ...a], { cwd: seed, encoding: 'utf8' });
     const plan = 'spec/plans/p.md';
-    rmSync(seed, { recursive: true, force: true });
     mkdirSync(`${seed}/spec/plans`, { recursive: true });
     mkdirSync(`${seed}/src`, { recursive: true });
     try {
@@ -814,7 +814,7 @@ describe('ARM7 — every plan citation resolves at its TIME: open plans today, d
       expect(blamed).not.toBe(c1); // line blame moved the WHOLE line to the strike commit ...
       expect(p.classify(plan, 1, line, p.treeAt(blamed), {}, p.everAfter(blamed)).violations).toEqual([`${plan}:1 src/Y.ts`, `${plan}:1 src/Z.ts`]); // ... and false-REDs sibling Y (the refuted method)
     } finally {
-      rmSync(seed, { recursive: true, force: true });
+      rmSync(seed, { recursive: true, force: true }); // a clone-shaped folder is never pruned by others: its owner removes it
     }
   });
 });
