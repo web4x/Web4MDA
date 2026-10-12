@@ -207,6 +207,15 @@ class M1Catalog extends UcpComponent {
     return pkg;
   }
   /**
+   * The package's QUALIFIED NAME — the namespace ROOT every catalogued namespace starts with (spec/eamd-ucp.md rule 6,
+   * P2a, oopPO R1 2026-10-12). Every reader of the package root asks HERE: none computes it from the package's name,
+   * by dropping one segment, or from a literal (AC9). Until P2b the package roots its own namespace, so this is that
+   * namespace; P2b flips `packageModel()` to D1 and this to `<namespace>.<name>` in the same commit as the migration.
+   */
+  packageQualifiedName() {
+    return this.packageModel().namespace;
+  }
+  /**
    * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
    * class's stable uuid: a second run rewrites the same bytes). Answers the written Index paths.
    */

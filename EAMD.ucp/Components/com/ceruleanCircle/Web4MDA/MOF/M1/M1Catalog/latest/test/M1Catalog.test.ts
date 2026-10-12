@@ -1535,9 +1535,13 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     if (a === undefined || b === undefined) throw new Error('fixture');
     const kept: ClassModel = a;
     const renamed = new ClassModel().init({ ...b, name: a.name }); // the seed: b renamed to a's name (typed spread: its parts stay typed units — S3)
+    const realPackage = new M1Catalog().init().packageModel();
     class Colliding extends M1Catalog {
       override classes(): ClassModel[] {
         return [kept, renamed];
+      }
+      override packageModel(): ClassModel {
+        return realPackage; // a PARTIAL catalog (the two colliding classes only) still names its package — the layout asks the catalog, never a literal (P2a, AC9)
       }
     }
     await new Colliding().init().store(home);

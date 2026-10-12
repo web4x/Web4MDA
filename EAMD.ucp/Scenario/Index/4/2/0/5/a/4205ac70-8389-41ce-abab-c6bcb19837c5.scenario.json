@@ -8,17 +8,22 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "parameters": [],
+    "parameters": [
+      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/15495fd1-bb90-4739-883f-4f9efe4a50d5"
+    ],
     "returnType": "string",
     "body": [
-      "return [...this.namespace.split('.').slice(1), this.name].join('/'); // the namespace is RELATIVE: its root segment IS the package (I4c)"
+      "const root = packageQualifiedName.split('.'); // the package QUALIFIED name (M1Catalog.packageQualifiedName) — ALL its segments are dropped, never one by assumption (P2a)",
+      "const segments = this.namespace.split('.');",
+      "if (segments.slice(0, root.length).join('.') !== packageQualifiedName) throw new Error(`ClassModel.sourceUnit: ${this.name}'s namespace '${this.namespace}' is not rooted at the package '${packageQualifiedName}'`);",
+      "return [...segments.slice(root.length), this.name].join('/');"
     ],
     "visibility": "public",
     "isStatic": false,
     "isOverride": false,
     "isAbstract": false,
     "isAsync": false,
-    "isGetter": true,
+    "isGetter": false,
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/sourceUnit.4205ac70-8389-41ce-abab-c6bcb19837c5.scenario.json",

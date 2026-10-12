@@ -3,6 +3,7 @@ import { Mof } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Mof.cl
 import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
 import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
 import { UcpUnit } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpUnit.class.js';
+import { Ior } from '../../../../../../Ior/latest/src/thinglish.js/EAM/layer2/Ior.class.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.class.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/DefaultFolder.class.js';
 import { ScenarioUnit } from '../../../../../../ScenarioUnit/latest/src/thinglish.js/EAM/layer2/ScenarioUnit.class.js';
@@ -124,7 +125,7 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   ior(text) {
-    return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);
+    return Ior.parse(text); // a TYPED reference to the Ior class (no import cycle: nothing in Ior's chain imports ScenarioIndex) — beats any name lookup (oopPO, P2a Q2)
   }
 
   async has(uuid) {

@@ -13,7 +13,7 @@
     ],
     "returnType": "",
     "body": [
-      "return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);"
+      "return Ior.parse(text); // a TYPED reference to the Ior class (no import cycle: nothing in Ior's chain imports ScenarioIndex) — beats any name lookup (oopPO, P2a Q2)"
     ],
     "visibility": "private",
     "isStatic": false,

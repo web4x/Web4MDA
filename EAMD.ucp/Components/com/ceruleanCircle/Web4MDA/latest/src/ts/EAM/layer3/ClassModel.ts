@@ -59,8 +59,11 @@ export class ClassModel extends ItemModel {
   }
 
   /** Where this class's source unit is below `src/`, DERIVED from its namespace (`MOF.M3` → `MOF/M3/M3Class`) — never stored. */
-  get sourceUnit(): string {
-    return [...this.namespace.split('.').slice(1), this.name].join('/'); // the namespace is RELATIVE: its root segment IS the package (I4c)
+  sourceUnit(packageQualifiedName: string): string {
+    const root = packageQualifiedName.split('.'); // the package QUALIFIED name (M1Catalog.packageQualifiedName) — ALL its segments are dropped, never one by assumption (P2a)
+    const segments = this.namespace.split('.');
+    if (segments.slice(0, root.length).join('.') !== packageQualifiedName) throw new Error(`ClassModel.sourceUnit: ${this.name}'s namespace '${this.namespace}' is not rooted at the package '${packageQualifiedName}'`);
+    return [...segments.slice(root.length), this.name].join('/');
   }
 
   /** A target with the type arguments this class binds it to, as TypeScript writes it. */

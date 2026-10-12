@@ -22,7 +22,7 @@
       "    folder = Namespace.declare(segment, folder);",
       "    return;",
       "  }",
-      "  const expected = [this.packageName, ...segments.slice(0, i)].join('.');",
+      "  const expected = [this.packageQualified, ...segments.slice(0, i)].join('.');",
       "  const actual = this.models.get(segment)?.namespace ?? '';",
       "  if (actual !== expected) throw new Error(`M1Layout: ${name} is in '${model.namespace}', but component ${segment} is in '${actual}', not '${expected}'`);",
       "  folder = this.folderOf(segment);",

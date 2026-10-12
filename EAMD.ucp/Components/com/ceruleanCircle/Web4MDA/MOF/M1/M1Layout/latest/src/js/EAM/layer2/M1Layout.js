@@ -15,6 +15,8 @@ export class M1Layout extends UcpComponent {
   layers = new Map();
   users = undefined;
   placed = '';
+  packageNamed = '';
+  packageQualified = '';
   visiting = new Set();
   decided = new Map();
   cuts = 0;
@@ -36,7 +38,11 @@ export class M1Layout extends UcpComponent {
   }
 
   get packageName() {
-    return 'Web4MDA';
+    return this.packageNamed; // DERIVED from the catalog in populate (AC9: the package name is never typed) — the OWNER identity inside the layout, never a namespace
+  }
+
+  get packageQualifiedName() {
+    return this.packageQualified; // the catalog's packageQualifiedName(), held by the layout for its renderers (spec/eamd-ucp.md rule 6, AC9)
   }
 
   layOutHome(catalog, base = '') {
@@ -47,6 +53,8 @@ export class M1Layout extends UcpComponent {
   }
 
   populate(catalog, components) {
+    this.packageNamed = catalog.packageModel().name; // the package NAME and its QUALIFIED NAME, both asked of the catalog (spec/eamd-ucp.md rule 6, AC9)
+    this.packageQualified = catalog.packageQualifiedName();
     this.pkg = new Web4MDA().init();
     Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
     this.latest = Version.latest(this.pkg);
@@ -178,8 +186,9 @@ export class M1Layout extends UcpComponent {
 
   segmentsOf(c) {
     const segments = c.namespace.split('.');
-    if (segments[0] !== this.packageName || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is RELATIVE to the package, rooted at '${this.packageName}', never empty (Tron, I4c)`);
-    return segments.slice(1);
+    const root = this.packageQualified.split('.'); // the package QUALIFIED name, all its segments (P2a) — never one segment by assumption
+    if (segments.slice(0, root.length).join('.') !== this.packageQualified || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is rooted at the package qualified name '${this.packageQualified}', never empty (Tron, I4c; P2a)`);
+    return segments.slice(root.length);
   }
 
   isPackage(name) {
@@ -299,7 +308,8 @@ export class M1Layout extends UcpComponent {
     let i = segments.length - 1;
     while (i > 0 && !this.isPackageSegment(segments[i] ?? '')) i -= 1;
     const owner = this.ownerOf(c);
-    const base = owner === this.packageName ? this.packageName : `${this.models.get(owner)?.namespace ?? ''}.${owner}`;
+    const ownedByPackage = owner === this.packageName; // OWNER identity (a name) …
+    const base = ownedByPackage ? this.packageQualified : `${this.models.get(owner)?.namespace ?? ''}.${owner}`; // … the namespace ROOT is the qualified name (P2a)
     return [base, ...segments.slice(i + 1)].join('.');
   }
 
@@ -317,7 +327,7 @@ export class M1Layout extends UcpComponent {
         folder = Namespace.declare(segment, folder);
         return;
       }
-      const expected = [this.packageName, ...segments.slice(0, i)].join('.');
+      const expected = [this.packageQualified, ...segments.slice(0, i)].join('.');
       const actual = this.models.get(segment)?.namespace ?? '';
       if (actual !== expected) throw new Error(`M1Layout: ${name} is in '${model.namespace}', but component ${segment} is in '${actual}', not '${expected}'`);
       folder = this.folderOf(segment);

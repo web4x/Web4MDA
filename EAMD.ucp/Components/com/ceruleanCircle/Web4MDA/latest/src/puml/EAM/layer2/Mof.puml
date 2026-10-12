@@ -14,6 +14,7 @@ class Mof {
   +{static} key(namespace: string, name: string): string
   -{static} namespaceOf(ctor: object): string
   +{static} loadedClass(name: string): object | undefined
+  +{static} loadedClassNamed(name: string): object | undefined
   +{static} open(store: Authority): void
   +{static} store: Authority | undefined
   +{static} close(): void

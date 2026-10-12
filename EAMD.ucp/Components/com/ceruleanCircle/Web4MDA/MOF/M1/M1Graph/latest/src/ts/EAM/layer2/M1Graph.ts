@@ -71,7 +71,8 @@ export class M1Graph extends UcpComponent<ClassModel> {
    */
   mof(catalog: M1Catalog = new M1Catalog().init()): this {
     const placed = catalog.placedModel();
-    this.nodes = [...this.nodes.filter((n) => n.namespace === 'Web4MDA.MOF' || n.namespace.startsWith('Web4MDA.MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
+    const mof = placed.namespace.split('.').slice(0, -1).join('.'); // the MOF namespace DERIVED: the placed MOF unit's level namespace minus its level (P2a, no literal)
+    this.nodes = [...this.nodes.filter((n) => n.namespace === mof || n.namespace.startsWith(`${mof}.`)), placed].sort((a, b) => a.name.localeCompare(b.name));
     this.placed = [placed.name];
     return this;
   }
@@ -188,7 +189,7 @@ export class M1Graph extends UcpComponent<ClassModel> {
         component: '',
       })
       .fromModel()
-      .focus('Web4MDA');
+      .focus(new M1Catalog().init().packageModel().name); // the package, by its NAME asked of the catalog (AC9: never typed)
   }
 
   /** Constructor-of-the-process: `npm run generate:graph` → the model's graph + the focused interface graph into the Package's latest/src/puml|svg. No-op on import. */

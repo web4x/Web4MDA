@@ -50,6 +50,11 @@ export class ScenarioIndexDefinition {
           declaredBy: 'UcpUnit',
         }),
         new ImportModel().init({
+          uuid: '5bca4b33-79da-448f-9613-40b91c160878',
+          name: 'Ior',
+          declaredBy: 'Ior',
+        }),
+        new ImportModel().init({
           uuid: '26284c17-cbcf-4d34-ae98-17a94c873544',
           name: 'ScenarioIndexModel',
           declaredBy: 'ScenarioIndexModel',
@@ -344,7 +349,7 @@ export class ScenarioIndexDefinition {
           ],
           returnType: '',
           body: [
-            "return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);",
+            "return Ior.parse(text); // a TYPED reference to the Ior class (no import cycle: nothing in Ior's chain imports ScenarioIndex) — beats any name lookup (oopPO, P2a Q2)",
           ],
           visibility: 'private',
         }),

@@ -100,7 +100,7 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
     const catalog = new M1Catalog().init();
     const oldRule = (layout: M1Layout, c: ClassModel): UcpComponent => (layout.heldBy(c) === '' ? layout.packageUnitFolder(c, 'ts') : layout.classFolder(c.name, 'ts'));
     const layout = catalog.homeLayout('');
-    const deep = catalog.classes().filter((c) => layout.heldBy(c) === '' && c.namespace !== layout.packageName).map((c) => c.name).sort(); // derived
+    const deep = catalog.classes().filter((c) => layout.heldBy(c) === '' && c.namespace !== catalog.packageQualifiedName()).map((c) => c.name).sort(); // derived
     expect(deep).toContain('M3Element');
     expect(new FolderLaw().init(catalog, oldRule).folderMismatches).toEqual(deep);
   });

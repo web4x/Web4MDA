@@ -34,12 +34,14 @@ class LayoutOracle {
   private ctors: Map<string, Ctor> = new Map();
   constructor() {}
   private declared: Map<string, { unit: string; namespace: string; isAbstract: boolean }> = new Map();
-  async init(classes: Array<{ name: string; sourceUnit: string; namespace: string; isAbstract: boolean }>): Promise<this> {
+  private qualified = '';
+  async init(classes: Array<{ name: string; sourceUnit(packageQualifiedName: string): string; namespace: string; isAbstract: boolean }>, packageQualifiedName: string): Promise<this> {
+    this.qualified = packageQualifiedName;
     for (const c of classes) {
       const ctor = ((await import(pathToFileURL(new Source().init().of(c.name)).href)) as Record<string, Ctor | undefined>)[c.name];
       if (ctor === undefined) throw new Error(`LayoutOracle: ${new Source().init().of(c.name)} exports no ${c.name}`);
       this.ctors.set(c.name, ctor);
-      this.declared.set(c.name, { unit: c.sourceUnit, namespace: c.namespace, isAbstract: c.isAbstract }); // DECLARED data, not layout logic
+      this.declared.set(c.name, { unit: c.sourceUnit(packageQualifiedName), namespace: c.namespace, isAbstract: c.isAbstract }); // DECLARED data, not layout logic
     }
     return this;
   }
@@ -106,7 +108,7 @@ class LayoutOracle {
     // eamd-ucp rule 2 (Tron 2026-10-05, "every namespace maps to a folder"): a Package unit sits in its OWN namespace folder (its
     // Version there), a held unit in its holder's — the old "Package unit at the Package root" rule is retired (class (a))
     const home = owner === 'Web4MDA' ? n : owner;
-    const ns = new RelativeNamespace().init(this.declared.get(home)?.namespace ?? '', home).below.map((x) => `${x}/`).join('');
+    const ns = new RelativeNamespace().init(this.declared.get(home)?.namespace ?? '', this.qualified, home).below.map((x) => `${x}/`).join('');
     const at = (dir: string, file: string): string => `${base}/${owner === 'Web4MDA' ? `${ns}latest/` : `${ns}${owner}/latest/`}src/${dir}/EAM/${this.layer(n)}/${file}`;
     const kind = isInterface ? 'interface' : 'class';
     return [at('ts', `${n}.ts`), at('js', `${n}.js`), at('thinglish.ts', `${n}.${kind}.ts`), at('thinglish.js', `${n}.${kind}.js`), at('puml', `${n}.puml`), at('svg', `${n}.svg`), at('mmd', `${n}.mmd`), ...thing(n, isInterface).map((f) => at('thinglish', f))];
@@ -146,15 +148,16 @@ class Imports {
   }
 }
 
-/** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at 'Web4MDA', never empty. The independent oracle
- *  derives folder segments BELOW the Package from it by this rule (the root segment IS the Package, never a child of it). */
+/** I4c (Tron, DRY) + P2a: `ClassModel.namespace` is rooted at the package QUALIFIED name (`M1Catalog.packageQualifiedName()`),
+ *  never empty. The independent oracle derives folder segments BELOW the Package by dropping ALL that root's segments — never one by assumption. */
 class RelativeNamespace {
   private segments: string[] = [];
   constructor() {}
-  init(namespace: string, of: string = ''): this {
+  init(namespace: string, root: string, of: string = ''): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== 'Web4MDA') throw new Error(`oracle: namespace '${namespace}' of '${of}' is not rooted at 'Web4MDA' (I4c)`);
-    this.segments = s.slice(1);
+    const r = root.split('.');
+    if (namespace === '' || s.slice(0, r.length).join('.') !== root) throw new Error(`oracle: namespace '${namespace}' of '${of}' is not rooted at '${root}' (I4c, P2a)`);
+    this.segments = s.slice(r.length);
     return this;
   }
   /** The folder segments below the Package: ['MOF', 'M3'] for 'Web4MDA.MOF.M3'; [] for the package root itself. */
@@ -178,7 +181,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
-    const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()]); // the placed unit's folder is derived like any component's
+    const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()], catalog.packageQualifiedName()); // the placed unit's folder is derived like any component's
     // + the ONE placed MOF unit (design (a)): the oracle derives its folder like any component's; placed in the CODE languages only
     const notHeld = (f: string): boolean => !f.includes(`/src/${held}/`); // the held language is the components' own src, never a generated file
     const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f)).filter(notHeld);
@@ -225,7 +228,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
       const namespace = classes.find((c) => c.name === owner)?.namespace ?? '';
       // BESIDE the Version (rule 4): a component hangs on the Package itself, under its Namespace (Web4MDA.MOF.M3 → Web4MDA/MOF/M3)
       let parent = layout.packageFolder().parent;
-      for (const segment of new RelativeNamespace().init(namespace).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
+      for (const segment of new RelativeNamespace().init(namespace, catalog.packageQualifiedName()).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
       expect(parent, owner).toBeInstanceOf(UcpComponent);
       const folder = parent instanceof UcpComponent ? parent.children.find((f) => f instanceof UcpComponent && f.name === owner) : undefined;
       expect(folder?.constructor.name, owner).toBe(owner);
@@ -233,7 +236,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
-    const oracle = await new LayoutOracle().init(classes);
+    const oracle = await new LayoutOracle().init(classes, catalog.packageQualifiedName());
     const expected = new Set(classes.flatMap((c) => oracle.files(c.name, c.isInterface)));
     const right = oracle.files('NpmPackageModel', false)[0] ?? '';
     expect(expected.has(right)).toBe(true);

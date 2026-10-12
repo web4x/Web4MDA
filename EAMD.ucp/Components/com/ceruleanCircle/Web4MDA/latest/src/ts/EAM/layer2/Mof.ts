@@ -73,6 +73,16 @@ export class Mof {
   static loadedClass(name: string): object | undefined {
     return Mof.loaded.get(name);
   }
+  /**
+   * The ONE loaded class with that NAME, whatever its namespace (P2a, oopPO L2): a caller that cannot import the class
+   * (an import cycle) asks by name and never spells a namespace. Twins → the named error listing both namespaces, never
+   * a guess; none loaded → `undefined` (a state, not an error) — the caller names its own refusal.
+   */
+  static loadedClassNamed(name: string): object | undefined {
+    const keys = [...Mof.loaded.keys()].filter((key) => key === name || key.endsWith(`.${name}`)); // asked by NAME: no namespace is spelled by the caller (P2a, oopPO L2)
+    if (keys.length > 1) throw new Error(`Mof.loadedClassNamed: '${name}' is ambiguous — loaded in ${keys.map((key) => (key === name ? '(root)' : key.slice(0, -name.length - 1))).join(' and ')} (twins, rule 9): never guessed`);
+    return keys.length === 1 ? Mof.loaded.get(keys[0] ?? '') : undefined; // absence is a state (not loaded yet): the CALLER names its refusal
+  }
 
   /**
    * OPENS the ONE store (spec/ior.md rule 8): the store registers itself, as a class does. The SAME store again is a

@@ -14,6 +14,7 @@ classDiagram
     +key(namespace, name)$ string
     -namespaceOf(ctor)$ string
     +loadedClass(name)$ object | undefined
+    +loadedClassNamed(name)$ object | undefined
     +open(store)$ void
     +store$ Authority | undefined
     +close()$ void

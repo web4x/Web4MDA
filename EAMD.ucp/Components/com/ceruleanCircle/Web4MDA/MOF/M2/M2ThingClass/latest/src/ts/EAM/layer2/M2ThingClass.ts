@@ -150,8 +150,10 @@ export class M2ThingClass extends M2ES2020Class {
 
   /** `com.ceruleanCircle.<namespace>` — the system folders above the package read from the layout, the RELATIVE namespace from the model (I4c). */
   protected namespaceOf(c: ClassModel): string {
-    const above = this.packageName(c).split('.').slice(0, -1); // the system folders ABOVE the package: never in the model (I4c)
-    return [...above, ...(c.namespace === '' ? [this.layoutOf().packageName] : c.namespace.split('.'))].join('.');
+    const rooted = this.packageFolderNamespace(c).split('.'); // the package FOLDER's place below Components (com.ceruleanCircle.Web4MDA)
+    const qualified = this.layoutOf().packageQualifiedName.split('.'); // what the MODEL's namespaces carry (P2a: asked of the catalog via the layout)
+    const above = rooted.slice(0, rooted.length - qualified.length); // the system folders ABOVE what the model carries — empty once P2b roots namespaces at Components
+    return [...above, ...(c.namespace === '' ? qualified : c.namespace.split('.'))].join('.');
   }
 
   /** `<namespace of the declaring class>.<Name>.<version>` — the version is the declaring class's Version folder. */
@@ -269,10 +271,11 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   /** The package root, read from the layout: the folder names below `Components` down to the Package's own folder. */
-  private packageName(c: ClassModel): string {
+  private packageFolderNamespace(c: ClassModel): string {
     const names = this.trail(c);
     const start = names.indexOf('Components') + 1;
-    return names.slice(start, names.indexOf(this.layoutOf().packageName, start) + 1).join('.');
+    const pkgFolder = names.indexOf(this.layoutOf().packageName, start); // the package FOLDER, found by its NAME (identity) …
+    return names.slice(start, pkgFolder + 1).join('.'); // … its place below Components, as a dotted namespace
   }
 
   /** The Version folder a class lives in: the folder right above its `src`. */

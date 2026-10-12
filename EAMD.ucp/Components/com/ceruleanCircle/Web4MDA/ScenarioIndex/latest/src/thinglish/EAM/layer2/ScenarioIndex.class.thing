@@ -5,6 +5,7 @@ dependency com.ceruleanCircle.Web4MDA.Mof.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFile.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
+dependency com.ceruleanCircle.Web4MDA.Ior.latest
 dependency com.ceruleanCircle.Web4MDA.ScenarioIndexModel.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
@@ -129,7 +130,7 @@ class ScenarioIndex extends DefaultFolder {
   }
 
   private ior(text: string) {
-    return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);
+    return Ior.parse(text); // a TYPED reference to the Ior class (no import cycle: nothing in Ior's chain imports ScenarioIndex) — beats any name lookup (oopPO, P2a Q2)
   }
 
   async has(uuid: string): Promise<boolean> {

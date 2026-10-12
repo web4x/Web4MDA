@@ -3,6 +3,7 @@ import { Mof } from '../../../../../../latest/src/js/EAM/layer2/Mof.js';
 import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/js/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { UcpUnit } from '../../../../../../latest/src/js/EAM/layer2/UcpUnit.js';
+import { Ior } from '../../../../../../Ior/latest/src/js/EAM/layer2/Ior.js';
 import { ScenarioIndexModel } from '../layer3/ScenarioIndexModel.js';
 import { DefaultFolder } from '../../../../../../DefaultFolder/latest/src/js/EAM/layer2/DefaultFolder.js';
 import { ScenarioUnit } from '../../../../../../ScenarioUnit/latest/src/js/EAM/layer2/ScenarioUnit.js';
@@ -124,7 +125,7 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   ior(text) {
-    return Reflect.get(Mof.loadedClass('Web4MDA.Ior') ?? {}, 'parse').call(Mof.loadedClass('Web4MDA.Ior'), text);
+    return Ior.parse(text); // a TYPED reference to the Ior class (no import cycle: nothing in Ior's chain imports ScenarioIndex) — beats any name lookup (oopPO, P2a Q2)
   }
 
   async has(uuid) {

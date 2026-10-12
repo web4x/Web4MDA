@@ -10,12 +10,15 @@ classDiagram
     -Map~string, string~ layers
     -Map~string, string~~~ | undefined users
     -string placed
+    -string packageNamed
+    -string packageQualified
     -Set~string~ visiting
     -Map~string, string~ decided
     -number cuts
     -standIn
     +constructor()
     +packageName string
+    +packageQualifiedName string
     +layOutHome(catalog, base) this
     -populate(catalog, components) this
     -refuseCycles() void

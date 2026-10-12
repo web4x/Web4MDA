@@ -149,10 +149,11 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
       })();
       return c.init();
     };
-    expect(() => M1Layout.pathsOnly(broken(''))).toThrow(/RELATIVE to the package, rooted at 'Web4MDA', never empty/);
-    expect(() => M1Layout.pathsOnly(broken('com.ceruleanCircle.Web4MDA'))).toThrow(/RELATIVE to the package/); // no system prefix
+    const qualified = new M1Catalog().init().packageQualifiedName(); // the root asked of the catalog (P2a, AC9) — never typed in the oracle
+    expect(() => M1Layout.pathsOnly(broken(''))).toThrow(`rooted at the package qualified name '${qualified}', never empty`);
+    expect(() => M1Layout.pathsOnly(broken('com.ceruleanCircle.Web4MDA'))).toThrow('rooted at the package qualified name'); // not rooted at the qualified name (P2a, R1: until P2b the root is the package's own namespace)
     expect(() => M1Layout.pathsOnly(broken('Web4MDA.MOF.Ior'))).toThrow(/component Ior is in 'Web4MDA', not 'Web4MDA.MOF'/); // a component segment must BE that component's place
-    expect(() => M1Layout.pathsOnly(broken('Ior'))).toThrow(/RELATIVE to the package, rooted at 'Web4MDA', never empty/); // oopTester I4c gate: the OLD relative form (no root) is the likeliest regression — a named error
+    expect(() => M1Layout.pathsOnly(broken('Ior'))).toThrow(`rooted at the package qualified name '${qualified}', never empty`); // oopTester I4c gate: the OLD relative form (no root) is the likeliest regression — a named error
     expect(() => M1Layout.pathsOnly(broken('Web4MDA'))).not.toThrow(); // GREEN: the plain root
   });
 
@@ -239,7 +240,7 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
 
     it('ATOMIC: a model the layout rejects (an unrooted namespace) THROWS before any relocation; a valid seed renders', () => {
       const invalid = new Seeded().init().pack({ ...IOR_SET, UnknownTaggedComponent: 'Nowhere' });
-      expect(() => invalid.preflight(M1Layout.pathsOnly(invalid, base))).toThrow(/RELATIVE to the package|is not a catalogued|Nowhere/);
+      expect(() => invalid.preflight(M1Layout.pathsOnly(invalid, base))).toThrow(/rooted at the package qualified name|is not a catalogued|Nowhere/);
       const valid = new Seeded().init().pack(IOR_SET);
       expect(() => valid.preflight(M1Layout.pathsOnly(valid, base))).not.toThrow(); // GREEN direction: a valid seed renders
     }, 120000);

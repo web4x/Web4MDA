@@ -48,7 +48,8 @@ export class M1Graph extends UcpComponent {
 
   mof(catalog = new M1Catalog().init()) {
     const placed = catalog.placedModel();
-    this.nodes = [...this.nodes.filter((n) => n.namespace === 'Web4MDA.MOF' || n.namespace.startsWith('Web4MDA.MOF.')), placed].sort((a, b) => a.name.localeCompare(b.name));
+    const mof = placed.namespace.split('.').slice(0, -1).join('.'); // the MOF namespace DERIVED: the placed MOF unit's level namespace minus its level (P2a, no literal)
+    this.nodes = [...this.nodes.filter((n) => n.namespace === mof || n.namespace.startsWith(`${mof}.`)), placed].sort((a, b) => a.name.localeCompare(b.name));
     this.placed = [placed.name];
     return this;
   }
@@ -154,7 +155,7 @@ export class M1Graph extends UcpComponent {
         component: '',
       })
       .fromModel()
-      .focus('Web4MDA');
+      .focus(new M1Catalog().init().packageModel().name); // the package, by its NAME asked of the catalog (AC9: never typed)
   }
 
   static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {

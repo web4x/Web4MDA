@@ -3,8 +3,8 @@
   "model": {
     "uuid": "cae2458d-28c4-4207-b4d5-1224660fa1ef",
     "references": [],
-    "name": "packageName",
-    "displayName": "package Name",
+    "name": "packageFolderNamespace",
+    "displayName": "package Folder Namespace",
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
@@ -15,7 +15,8 @@
     "body": [
       "const names = this.trail(c);",
       "const start = names.indexOf('Components') + 1;",
-      "return names.slice(start, names.indexOf(this.layoutOf().packageName, start) + 1).join('.');"
+      "const pkgFolder = names.indexOf(this.layoutOf().packageName, start); // the package FOLDER, found by its NAME (identity) …",
+      "return names.slice(start, pkgFolder + 1).join('.'); // … its place below Components, as a dotted namespace"
     ],
     "visibility": "private",
     "isStatic": false,
@@ -25,8 +26,8 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/packageName.cae2458d-28c4-4207-b4d5-1224660fa1ef.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/scenarios/M2ThingClass/MethodModel/packageName.scenario.json"
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/packageFolderNamespace.cae2458d-28c4-4207-b4d5-1224660fa1ef.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThingClass/latest/model/scenarios/M2ThingClass/MethodModel/packageFolderNamespace.scenario.json"
     ],
     "copies": []
   },

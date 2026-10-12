@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/686ef429-b1e4-4d5c-96bc-37ea60bb1821",
+  "model": {
+    "uuid": "686ef429-b1e4-4d5c-96bc-37ea60bb1821",
+    "references": [],
+    "name": "packageQualifiedName",
+    "displayName": "package Qualified Name",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "string",
+    "body": [
+      "return this.packageQualified; // the catalog's packageQualifiedName(), held by the layout for its renderers (spec/eamd-ucp.md rule 6, AC9)"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/packageQualifiedName.686ef429-b1e4-4d5c-96bc-37ea60bb1821.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Layout/latest/model/scenarios/M1Layout/MethodModel/packageQualifiedName.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/45401807-dd4d-4f7d-b6b6-c7cb6410c7b6"
+}

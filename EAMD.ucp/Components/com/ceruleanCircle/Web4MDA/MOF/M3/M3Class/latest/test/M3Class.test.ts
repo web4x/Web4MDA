@@ -253,7 +253,7 @@ describe('M3Class', () => {
   it('spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)', () => {
     const catalog = new M1Catalog().init();
     const ts = new M2TypescriptClass().init();
-    const exempt = [catalog.placedModel().sourceUnit]; // the ONE placed, uncatalogued MOF unit — DERIVED from its model, by exact path
+    const exempt = [catalog.placedModel().sourceUnit(catalog.packageQualifiedName())]; // the ONE placed, uncatalogued MOF unit — DERIVED from its model, by exact path
     let reproduced = 0;
     for (const level of ['M1', 'M2', 'M3'] as const) {
       const files = new Source().init().atLevel(level); // by META-LEVEL over the whole tree, not by folder (L1): M3Element included // derived from disk

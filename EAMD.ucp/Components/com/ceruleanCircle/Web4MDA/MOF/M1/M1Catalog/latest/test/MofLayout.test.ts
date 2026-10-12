@@ -109,7 +109,7 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     const relaid = shadow.homeLayout();
     expect(relaid.classFolder('M2AbstractClass', 'ts').path).toContain('/Web4MDA/MOF/M9/M2AbstractClass/latest/');
     expect(mof.version(relaid, 'M2AbstractClass').namespace).toBe('com.ceruleanCircle.Web4MDA.MOF.M9.M2AbstractClass.latest');
-    expect(moved.sourceUnit).toBe('MOF/M9/M2AbstractClass'); // derived from the model too — nothing read the file's real location
+    expect(moved.sourceUnit(seeded.packageQualifiedName())).toBe('MOF/M9/M2AbstractClass'); // derived from the model too — nothing read the file's real location
     // and the gate above REDs on it: the seeded layout no longer matches the expectation the real model derives
     expect(relaid.classFolder('M2AbstractClass', 'ts').path).not.toContain('/Web4MDA/MOF/M2/M2AbstractClass/latest/');
   });

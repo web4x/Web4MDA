@@ -352,8 +352,10 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "const above = this.packageName(c).split('.').slice(0, -1); // the system folders ABOVE the package: never in the model (I4c)",
-            "return [...above, ...(c.namespace === '' ? [this.layoutOf().packageName] : c.namespace.split('.'))].join('.');",
+            "const rooted = this.packageFolderNamespace(c).split('.'); // the package FOLDER's place below Components (com.ceruleanCircle.Web4MDA)",
+            "const qualified = this.layoutOf().packageQualifiedName.split('.'); // what the MODEL's namespaces carry (P2a: asked of the catalog via the layout)",
+            'const above = rooted.slice(0, rooted.length - qualified.length); // the system folders ABOVE what the model carries — empty once P2b roots namespaces at Components',
+            "return [...above, ...(c.namespace === '' ? qualified : c.namespace.split('.'))].join('.');",
           ],
           visibility: 'protected',
         }),
@@ -687,7 +689,7 @@ export class M2ThingClassDefinition {
         }),
         new MethodModel().init({
           uuid: 'cae2458d-28c4-4207-b4d5-1224660fa1ef',
-          name: 'packageName',
+          name: 'packageFolderNamespace',
           parameters: [
             new ParameterModel().init({
               uuid: 'fcce672a-5f56-450b-8d82-5b59c46672f0',
@@ -700,7 +702,8 @@ export class M2ThingClassDefinition {
           body: [
             'const names = this.trail(c);',
             "const start = names.indexOf('Components') + 1;",
-            "return names.slice(start, names.indexOf(this.layoutOf().packageName, start) + 1).join('.');",
+            'const pkgFolder = names.indexOf(this.layoutOf().packageName, start); // the package FOLDER, found by its NAME (identity) …',
+            "return names.slice(start, pkgFolder + 1).join('.'); // … its place below Components, as a dotted namespace",
           ],
           visibility: 'private',
         }),

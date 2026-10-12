@@ -112,7 +112,7 @@ class Placement {
       }
       return false;
     };
-    const components = models.filter((m) => !m.isAbstract && !m.isInterface && m.name !== packageName && isComponent(m)).map((m) => `${m.sourceUnit}/latest`);
+    const components = models.filter((m) => !m.isAbstract && !m.isInterface && m.name !== packageName && isComponent(m)).map((m) => `${m.sourceUnit(catalog.packageQualifiedName())}/latest`);
     // a home whose namespace folder IS a component (e.g. Web4MDA.Ior -> Ior/latest for the abstract TaggedProfile/TaggedComponent)
     // is that component's OWN Version (rule 4), already a placement — never a second, ruling-4 home (oopTester I5: my I4d oracle
     // double-counted it). Ruling-4 homes are only the PLAIN-Namespace ones; derived from the components, not a hand list.
@@ -294,7 +294,7 @@ describe('T4 + T6 · 7a7304c · the GENERATED JS executes the same rulings (oopT
 });
 
 describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Version (the committed component tree, model-derived oracle)', () => {
-  const packageName = new M1Layout().init().packageName;
+  const packageName = new M1Catalog().init().packageModel().name; // the package NAME, asked of the catalog (P2a: an un-populated layout knows none)
   const anchors = PLACE.anchors('EAMD.ucp/Components', packageName);
   const p = anchors[0] ?? '';
 

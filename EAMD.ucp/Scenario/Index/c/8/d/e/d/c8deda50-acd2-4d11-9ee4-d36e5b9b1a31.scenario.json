@@ -11,7 +11,7 @@
     "parameters": [],
     "returnType": "string",
     "body": [
-      "return 'Web4MDA';"
+      "return this.packageNamed; // DERIVED from the catalog in populate (AC9: the package name is never typed) — the OWNER identity inside the layout, never a namespace"
     ],
     "visibility": "public",
     "isStatic": false,

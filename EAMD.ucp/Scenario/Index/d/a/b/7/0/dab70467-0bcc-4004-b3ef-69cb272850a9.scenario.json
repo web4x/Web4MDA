@@ -20,7 +20,7 @@
       "    component: '',",
       "  })",
       "  .fromModel()",
-      "  .focus('Web4MDA');"
+      "  .focus(new M1Catalog().init().packageModel().name); // the package, by its NAME asked of the catalog (AC9: never typed)"
     ],
     "visibility": "public",
     "isStatic": true,

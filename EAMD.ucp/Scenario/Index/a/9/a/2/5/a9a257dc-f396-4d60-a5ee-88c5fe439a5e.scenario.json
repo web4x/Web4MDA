@@ -14,6 +14,8 @@
     ],
     "returnType": "this",
     "body": [
+      "this.packageNamed = catalog.packageModel().name; // the package NAME and its QUALIFIED NAME, both asked of the catalog (spec/eamd-ucp.md rule 6, AC9)",
+      "this.packageQualified = catalog.packageQualifiedName();",
       "this.pkg = new Web4MDA().init();",
       "Namespace.declare('com.ceruleanCircle', components).add(this.pkg);",
       "this.latest = Version.latest(this.pkg);",

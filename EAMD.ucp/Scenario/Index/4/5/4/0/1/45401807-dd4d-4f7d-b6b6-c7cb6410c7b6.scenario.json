@@ -42,6 +42,8 @@
       "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/a9d9add4-178d-4879-bf59-8ee73d3f3fff",
       "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/13de7c28-ae55-4024-9189-36b855c89402",
       "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/40d2eb30-b104-4bdb-a404-7e27b4c95b93",
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/c83fff77-7c89-4826-87ac-3126e5eb5336",
+      "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/5c2c886e-38f1-4e10-b3ac-78b307b2c6a1",
       "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/7805ea0c-7e26-4963-a1bf-d2b5fd64fed7",
       "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/884f087d-63c9-4e9f-8969-f022eb0fd274",
       "ior:instance://localhost:8080/Web4MDA.AttributeModel.latest/5cdbd672-f24d-4baf-85cc-6c559982e471",
@@ -49,6 +51,7 @@
     ],
     "methods": [
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/c8deda50-acd2-4d11-9ee4-d36e5b9b1a31",
+      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/686ef429-b1e4-4d5c-96bc-37ea60bb1821",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/063f9354-fee5-424c-9b8c-25d0f2331e97",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/a9a257dc-f396-4d60-a5ee-88c5fe439a5e",
       "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/281bde6b-2656-41b8-bbd0-e5860860afcb",

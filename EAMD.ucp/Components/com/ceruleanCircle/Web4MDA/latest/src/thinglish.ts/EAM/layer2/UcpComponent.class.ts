@@ -94,7 +94,7 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
       const located = catalog.classNamed(d).imports.filter((i) => /[/.]/.test(i.declaredBy));
       if (located.length > 0) throw new Error(`${name}.move: ${d} names a location in a dependency fact (${located.map((i) => i.declaredBy).join(', ')}) — rule 8`);
     }
-    model.namespace = target === '' ? layout.packageName : `${catalog.classNamed(target).namespace}.${target}`; // ONE value, relative, never empty (Tron, DRY: I4c)
+    model.namespace = target === '' ? catalog.packageQualifiedName() : `${catalog.classNamed(target).namespace}.${target}`; // ONE value, never empty; the root is the package QUALIFIED name (Tron, DRY: I4c; P2a)
     const written = [await catalog.persist(model)];
     for (const unit of this.rehome(catalog, [], 0)) written.push(await catalog.persist(unit)); // SAME mutation (I5 rulings A + 1)
     return written;

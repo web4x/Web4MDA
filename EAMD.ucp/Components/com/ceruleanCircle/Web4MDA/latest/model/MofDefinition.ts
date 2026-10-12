@@ -203,6 +203,26 @@ export class MofDefinition {
           isStatic: true,
         }),
         new MethodModel().init({
+          uuid: '8ede85bd-e40c-4e2b-8cbd-47819cd2244c',
+          name: 'loadedClassNamed',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e7d67f8f-d5c9-4bda-a661-eed0e0958444',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'object | undefined',
+          body: [
+            'const keys = [...Mof.loaded.keys()].filter((key) => key === name || key.endsWith(`.${name}`)); // asked by NAME: no namespace is spelled by the caller (P2a, oopPO L2)',
+            "if (keys.length > 1) throw new Error(`Mof.loadedClassNamed: '${name}' is ambiguous — loaded in ${keys.map((key) => (key === name ? '(root)' : key.slice(0, -name.length - 1))).join(' and ')} (twins, rule 9): never guessed`);",
+            "return keys.length === 1 ? Mof.loaded.get(keys[0] ?? '') : undefined; // absence is a state (not loaded yet): the CALLER names its refusal",
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
           uuid: 'c05e42df-bf04-4702-a295-7b04965f7b1a',
           name: 'open',
           parameters: [

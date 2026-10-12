@@ -190,12 +190,22 @@ export class ClassModelDefinition {
         new MethodModel().init({
           uuid: '4205ac70-8389-41ce-abab-c6bcb19837c5',
           name: 'sourceUnit',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '15495fd1-bb90-4739-883f-4f9efe4a50d5',
+              name: 'packageQualifiedName',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
           returnType: 'string',
           body: [
-            "return [...this.namespace.split('.').slice(1), this.name].join('/'); // the namespace is RELATIVE: its root segment IS the package (I4c)",
+            "const root = packageQualifiedName.split('.'); // the package QUALIFIED name (M1Catalog.packageQualifiedName) — ALL its segments are dropped, never one by assumption (P2a)",
+            "const segments = this.namespace.split('.');",
+            "if (segments.slice(0, root.length).join('.') !== packageQualifiedName) throw new Error(`ClassModel.sourceUnit: ${this.name}'s namespace '${this.namespace}' is not rooted at the package '${packageQualifiedName}'`);",
+            "return [...segments.slice(root.length), this.name].join('/');",
           ],
           visibility: 'public',
-          isGetter: true,
         }),
         new MethodModel().init({
           uuid: '126f9e78-1cc5-49ec-8fba-8e6204d7e80e',
