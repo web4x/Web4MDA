@@ -217,19 +217,23 @@ class M1Catalog extends UcpComponent {
    * reader of the package root asks HERE (AC9). Refused by name with no `Components` above or no package below it.
    */
   packageQualifiedName() {
-    if (this.packageKey === void 0) {
-      const dir = decodeURIComponent(new URL(".", import.meta.url).pathname).replace(/\/$/, "");
-      const [top = "", ...below] = dir.split("/").slice(1);
-      const leaf = below.reduce((at, segment) => at.folder(segment), new NodeJSFolder().init({ name: `/${top}` }));
-      const chain = leaf.breadcrumb.filter((f) => f instanceof DefaultFolder);
-      const components = chain.reduce((at, f, i) => M1Catalog.refusesQualifiedName(f) ? i : at, -1);
-      const root = chain[components];
-      if (root === void 0 || root.name !== "Components") throw new Error(`M1Catalog.packageQualifiedName: '${dir}' is not below EAMD.ucp/Components \u2014 there is no package root to read`);
-      const pkg = chain.slice(components + 1).find((f) => f.folder("latest").existsSync());
-      if (pkg === void 0) throw new Error(`M1Catalog.packageQualifiedName: no folder below '${root.path}' on '${dir}' holds a latest/ \u2014 there is no package`);
-      this.packageKey = pkg.qualifiedName;
-    }
+    if (this.packageKey === void 0) this.packageKey = this.packageQualifiedNameOf(decodeURIComponent(new URL(".", import.meta.url).pathname));
     return this.packageKey;
+  }
+  /**
+   * The package qualified name seen from ANY directory `dir` (absolute) — the reader `packageQualifiedName()` applies to
+   * this module's own folder, open so a gate can seed a missing `latest/` or a path outside `EAMD.ucp/Components`.
+   */
+  packageQualifiedNameOf(dir) {
+    const [top = "", ...below] = dir.replace(/\/$/, "").split("/").slice(1);
+    const leaf = below.reduce((at, segment) => at.folder(segment), new NodeJSFolder().init({ name: `/${top}` }));
+    const chain = leaf.breadcrumb.filter((f) => f instanceof DefaultFolder);
+    const components = chain.reduce((at, f, i) => M1Catalog.refusesQualifiedName(f) ? i : at, -1);
+    const root = chain[components];
+    if (root === void 0 || root.name !== "Components") throw new Error(`M1Catalog.packageQualifiedName: '${dir}' is not below EAMD.ucp/Components \u2014 there is no package root to read`);
+    const pkg = chain.slice(components + 1).find((f) => f.folder("latest").existsSync());
+    if (pkg === void 0) throw new Error(`M1Catalog.packageQualifiedName: no folder below '${root.path}' on '${dir}' holds a latest/ \u2014 there is no package`);
+    return pkg.qualifiedName;
   }
   /**
    * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
