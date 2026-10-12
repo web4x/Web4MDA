@@ -214,7 +214,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       const keys: Record<string, string> = {};
       for (const c of this.classes()) {
         const owner = this.classNamed(layout.ownerOf(c));
-        keys[c.name] = owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name); // a class no component holds lives in its OWN namespace folder (the package is the root of its own; M1Layout.homeOf) — oopExpert P1, refined by the all-106 layout gate
+        keys[c.name] = owner.name === pkg.name ? (c.name === pkg.name ? Mof.key(c.namespace, c.name) : c.namespace) : Mof.key(owner.namespace, owner.name); // the PACKAGE keys as its qualified name (rule 7a: its namespace sits one level above it); a class no component holds lives in its OWN namespace folder (the package is the root of its own; M1Layout.homeOf) — oopExpert P1, refined by the all-106 layout gate
       }
       this.ownerKeys = keys;
     }
