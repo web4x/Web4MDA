@@ -13,6 +13,7 @@ import { ScenarioIndexModel } from '../../../ScenarioIndex/latest/src/ts/EAM/lay
 import { Mof } from '../../../latest/src/ts/EAM/layer2/Mof.js';
 import { Loaded } from '../../../latest/test/Loaded.js';
 import { Scratch } from '../../../latest/test/Scratch.js';
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 const COMPONENT = 'ior:component://prod.wo-da.de:1234/com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest';
 const INSTANCE = 'ior:instance://prod.wo-da.de:1234/276e4981-4415-4e31-af3f-c19217322725';
@@ -228,6 +229,7 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
     index = new ScenarioIndex().init(
       new ScenarioIndexModel().init({
         name: new Scratch().at(import.meta.url).fixture('resolve-store'),
+        storeOutput: new M1Catalog().init().storeOutputTail(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
         profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: undefined }),
       }),
     );

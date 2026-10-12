@@ -1107,7 +1107,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       for (const [a, b] of [[first.name, first.name.toUpperCase()], ['a/b', 'a_b']]) {
         first.name = a ?? '';
         second.name = b ?? '';
-        const index = new ScenarioIndex().init({ name: `${home}EAMD.ucp/Scenario/Index` });
+        const index = new M1Catalog().init().liveIndex(home);
         const own = Mof.store === undefined;
         if (own) Mof.open(index);
         try {
@@ -1174,7 +1174,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     for (const [fixture, folders, count] of [['s4b-root-none', [], 0], ['s4b-root-twice', ['A', 'B'], 2]] as const) {
       const home = `${new Scratch().at(import.meta.url).fixture(fixture)}/`;
       for (const f of folders) await new NodeJSFolder().init({ name: `${home}EAMD.ucp/Components/${f}/${pkg}` }).create();
-      const index = new ScenarioIndex().init({ name: `${home}EAMD.ucp/Scenario/Index` });
+      const index = new M1Catalog().init().liveIndex(home);
       const own = Mof.store === undefined;
       if (own) Mof.open(index);
       try {

@@ -7,6 +7,7 @@ import { ScenarioIndexModel } from '../../ScenarioIndex/latest/src/ts/EAM/layer3
 import { OoshUnit } from '../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Loaded } from './Loaded.js';
 import { Scratch } from './Scratch.js';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * R3 gate (plan references-by-IOR, AMENDED 09d2982c; spec/model-json.md "Storage form: BY REFERENCE", AC12) — written
@@ -78,6 +79,7 @@ const stored = (end: End): { model: Model; value: unknown; json: Record<string, 
 const store = new ScenarioIndex().init(
   new ScenarioIndexModel().init({
     name: 'r3-store',
+    storeOutput: new M1Catalog().init().storeOutputTail(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
     profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: undefined }),
   }),
 );
@@ -202,6 +204,7 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     const scratch = new ScenarioIndex().init(
       new ScenarioIndexModel().init({
         name: new Scratch().at(import.meta.url).fixture('c-read-store'),
+        storeOutput: new M1Catalog().init().storeOutputTail(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
         profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: undefined }),
       }),
     );

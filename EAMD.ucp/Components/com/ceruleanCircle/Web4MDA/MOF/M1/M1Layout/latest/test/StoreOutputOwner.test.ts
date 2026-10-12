@@ -1,3 +1,4 @@
+// test-subject: M1Layout — its assertions check M1Layout.storeOutputFolder, the ONE owner of the store-output name (oopPO F2)
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';

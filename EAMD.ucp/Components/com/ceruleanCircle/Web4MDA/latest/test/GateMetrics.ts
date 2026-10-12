@@ -10,9 +10,9 @@ export type GateReading = { id: string; gate: string } & Record<string, unknown>
  * (CLAUDECODE hides prints, and a passing chain run printed nothing at all). One JSON line per reading; the gate asserts
  * its OWN line came back, so a dead instrument is RED, never a silent gap.
  * WHERE (scratch-location law, AC20 — nothing writes outside the repo): the CALLING TEST passes its OWN Scratch fixture
- * (`new Scratch().at(import.meta.url).fixture('gate-metrics')` — Scratch refuses any other component's gen), so the reading
- * lands in that test's component `latest/test/gen/<TestFile>/gate-metrics/` by construction. GATE_METRICS_FILE overrides it
- * for a measurement batch (one file per run under the fixed tool tmp `Web4MDA/latest/test/gen/tmp`). No OS-temp default.
+ * (`new Scratch().at(import.meta.url).fixture('gate-metrics')` — Scratch refuses any other component's scratch folder), so
+ * the reading lands in that test's OWN component scratch fixture by construction. GATE_METRICS_FILE overrides it for a
+ * measurement batch (one file per run, in the fixed tool-tmp entry of the Web4MDA scratch folder). No OS-temp default.
  */
 export class GateMetrics {
   private file = '';

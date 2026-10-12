@@ -6,6 +6,7 @@ import { InternetProfile } from '../../../Ior/InternetProfile/latest/src/ts/EAM/
 import { Mof } from '../../../latest/src/ts/EAM/layer2/Mof.js';
 import { Loaded } from '../../../latest/test/Loaded.js';
 import { Scratch } from '../../../latest/test/Scratch.js';
+import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 
 describe('ScenarioIndex — EAMD.ucp/Scenario/Index (spec/scenario.md §4, spec 13 S3)', () => {
@@ -45,6 +46,7 @@ describe('R4 — ScenarioIndex put / get / has (RED-first in s0, FLIPPED in s1)'
     index = new ScenarioIndex().init(
       new ScenarioIndexModel().init({
         name: root,
+        storeOutput: new M1Catalog().init().storeOutputTail(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
         profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: undefined }),
       }),
     );

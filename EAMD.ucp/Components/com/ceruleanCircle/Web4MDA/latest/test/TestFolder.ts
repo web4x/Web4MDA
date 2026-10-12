@@ -29,7 +29,7 @@ export class TestFolder {
     return {
       'latest/test/CatalogOracle.ts': '7ad3d37108c17735c9075b8e896f7a1554714caeb4b997c0ad9b73ff371868e2',
       'latest/test/Child.ts': 'ad76fd9a5f8f5d3237f22781496ff74671c32ed84c2c0885009d113f0602d300',
-      'latest/test/GateMetrics.ts': '7c5bc34a3e83b9a659c538b74446fc9fbdff426996f1e9b3ee0e0919ff45c408',
+      'latest/test/GateMetrics.ts': 'e7b02808ab59019781f2c1453504c2a8bbb618f4b424c14cc8bc28c32644b121',
       'latest/test/Generated.ts': 'e9959252c27caf497f77ef4ae856b112ecc99db4312ba892ec826b16e4041c30',
       'latest/test/Loaded.ts': '20f7a4920655c39ab142478d4b5ab11bf888f551fc58d22b65bb362767d38fb2',
       'latest/test/LayoutSetup.ts': 'c505bcbd1c0ece1c81dc0ec7f90b057663bd291de23253001c52016648decd92',
@@ -37,7 +37,8 @@ export class TestFolder {
       'latest/test/Scratch.ts': '24b02261cce254da38f319e407bc20fde068cf94259a979a2e78a58048b6d512',
       'latest/test/Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
       'latest/test/SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
-      'latest/test/TestFolder.ts': '85b11bac78649b550621a3cd276ae2fd1eff1539fb49cbb78559af69debcf6dc',
+      'latest/test/StoreOutputRoots.ts': 'dace45beecef9a8fe7c9d1618fec19d6d76984ed716e98b63bd87a8f5764b1bf',
+      'latest/test/TestFolder.ts': '0a1e5f4b64a6f3bd45e2a5186d925c15d624eaaf716906bfc3666d3a0ad32316',
       'latest/test/TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'latest/test/fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
       'latest/test/fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',

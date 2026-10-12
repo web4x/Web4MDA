@@ -15,6 +15,7 @@ import { UcpComponent } from '../../../latest/src/ts/EAM/layer2/UcpComponent.js'
 import { Version } from '../../../Version/latest/src/ts/EAM/layer2/Version.js';
 import { Source } from '../../../latest/test/Source.js';
 import { Scratch } from '../../../latest/test/Scratch.js';
+import { StoreOutputRoots } from '../../../latest/test/StoreOutputRoots.js';
 
 /**
  * spec/ucp.md T4 + T6 and spec/eamd-ucp.md rule 4, as RULED by Tron 2026-09-30 and built at 7a7304c — oopTester gate.
@@ -30,19 +31,19 @@ class Placement {
   }
   /** The store-output folders this oracle SKIPPED (deduplicated, counted and reported — never a silent skip). */
   readonly skipped = new Set<string>();
-  private names: { version: string; model: string } | undefined = undefined;
+  private tail = '';
   /**
-   * STORE OUTPUT, located by names DERIVED from the layout (oopPO R3 condition, no path literal): any folder directly
-   * inside a component's `<Version>/<model>` folder — the layout lays out none there; the store's layout-B links live there.
+   * STORE OUTPUT, EXACT (oopPO F2 ruling A): ONLY `<version>/<model>/<store-output>` — the tail DERIVED through
+   * StoreOutputRoots from M1Layout.storeOutputFolder, the ONE owner of the name (no path literal). Any OTHER folder in a
+   * model folder is a held source and is CHECKED — the old rule skipped every folder there, a rogue one included.
    */
   isStoreOutput(d: string): boolean {
-    if (this.names === undefined) {
-      const layout = new M1Catalog().init().homeLayout();
-      const name = (f: { path: string }): string => f.path.split('/').pop() ?? '';
-      this.names = { version: name(layout.packageFolder()), model: name(layout.definitionFolder(new M1Layout().init().packageName)) };
-    }
-    const parts = d.split('/');
-    return parts.at(-2) === this.names.model && parts.at(-3) === this.names.version;
+    if (this.tail === '') this.tail = new StoreOutputRoots().init(new M1Catalog().init()).tail;
+    return d.split('/').slice(-3).join('/') === this.tail;
+  }
+  /** The skipped store-output folders under `root`, relative to it, sorted — compared to the DERIVED set, exactly (oopPO F2). */
+  skippedUnder(root: string): string[] {
+    return [...this.skipped].filter((d) => d.startsWith(`${root}/`)).map((d) => d.slice(root.length + 1)).sort();
   }
   /**
    * Every HELD-SOURCE directory under `root`, descending INTO every folder (a nested `latest` must be visible) — but
@@ -291,6 +292,21 @@ describe('eamd-ucp.md rule 4 · 7a7304c · sub-components live BESIDE the Versio
     const skipped = [...PLACE.skipped].filter((d) => d.startsWith('EAMD.ucp/Components/')).length;
     console.log(`R3 anchors: CHECKED ${checked} / SKIPPED ${skipped} store-output folders / TOTAL ${checked + skipped}`);
     expect(skipped, 'the committed tree holds layout-B links: the skip is exercised, never vacuous').toBeGreaterThan(0);
+    expect(PLACE.skippedUnder(p), 'F2: the SKIPPED folders are EXACTLY the derived store-output folders (one per component owning a part) — a stray one is RED by name').toEqual(new StoreOutputRoots().init(new M1Catalog().init()).relative);
+  });
+
+  it('F2 is failable on a SCRATCH tree (never the real one): a STRAY store-output folder is skipped and NAMED as not derived; a rogue folder in a model folder is CHECKED, never skipped', () => {
+    const s = new Scratch().at(import.meta.url).fixture('f2-store-output');
+    const roots = new StoreOutputRoots().init(new M1Catalog().init());
+    const versionModel = roots.tail.split('/').slice(0, -1).join('/'); // derived: the folder that HOLDS the store output
+    mkdirSync(`${s}/StrayF2/${roots.tail}`, { recursive: true }); // a component that owns NO part
+    mkdirSync(`${s}/Ior/${versionModel}/RogueF2`, { recursive: true }); // a rogue folder in a model folder
+    writeFileSync(`${s}/Ior/${versionModel}/RogueF2/Rogue.ts`, 'export const rogue = 1;\n');
+    const seeded = new Placement().init();
+    const walked = seeded.dirs(s);
+    expect(seeded.skippedUnder(s).filter((d) => !roots.relative.includes(d)), 'the stray folder, by name').toEqual([`StrayF2/${roots.tail}`]);
+    expect(walked, 'the rogue model folder is walked: CHECKED, not skipped').toContain(`${s}/Ior/${versionModel}/RogueF2`);
+    expect(seeded.skippedUnder(s), 'the rogue folder is NOT skipped').not.toContain(`Ior/${versionModel}/RogueF2`);
   });
 
   it('the Package folder is found (exactly one) and holds its own Version `latest` as a direct child', () => {
