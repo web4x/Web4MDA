@@ -252,7 +252,10 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    */
   packageQualifiedNameOf(dir: string): string {
     const [top = '', ...below] = dir.replace(/\/$/, '').split('/').slice(1); // the chain's root is named '/<top>' so path (names joined by '/') IS the absolute directory — an empty name would default to the class name
-    const leaf = below.reduce((at: DefaultFolder, segment) => at.folder(segment), new NodeJSFolder().init({ name: `/${top}` }));
+    const rootFolder = new NodeJSFolder().init({
+      name: `/${top}`,
+    });
+    const leaf = below.reduce((at: DefaultFolder, segment) => at.folder(segment), rootFolder);
     const chain = leaf.breadcrumb.filter((f): f is DefaultFolder => f instanceof DefaultFolder);
     const components = chain.reduce((at, f, i) => (M1Catalog.refusesQualifiedName(f) ? i : at), -1);
     const root = chain[components];

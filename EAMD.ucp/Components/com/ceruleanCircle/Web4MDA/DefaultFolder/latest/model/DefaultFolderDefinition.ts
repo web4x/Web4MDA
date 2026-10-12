@@ -68,7 +68,6 @@ export class DefaultFolderDefinition {
             "return this.refuse('existsSync');",
           ],
           visibility: 'public',
-          isAsync: false,
         }),
         new MethodModel().init({
           uuid: '08d27a8f-3b6c-484d-95b6-61378e556fab',

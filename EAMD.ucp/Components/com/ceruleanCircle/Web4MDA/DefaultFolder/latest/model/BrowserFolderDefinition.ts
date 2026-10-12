@@ -79,7 +79,6 @@ export class BrowserFolderDefinition {
           ],
           visibility: 'public',
           isOverride: true,
-          isAsync: false,
         }),
         new MethodModel().init({
           uuid: '36f2d8b8-f373-4c0e-8a00-ea8c03f88d0c',

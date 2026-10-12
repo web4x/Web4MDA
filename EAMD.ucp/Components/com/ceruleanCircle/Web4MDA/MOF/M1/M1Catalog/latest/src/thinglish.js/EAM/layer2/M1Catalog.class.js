@@ -226,7 +226,10 @@ class M1Catalog extends UcpComponent {
    */
   packageQualifiedNameOf(dir) {
     const [top = "", ...below] = dir.replace(/\/$/, "").split("/").slice(1);
-    const leaf = below.reduce((at, segment) => at.folder(segment), new NodeJSFolder().init({ name: `/${top}` }));
+    const rootFolder = new NodeJSFolder().init({
+      name: `/${top}`
+    });
+    const leaf = below.reduce((at, segment) => at.folder(segment), rootFolder);
     const chain = leaf.breadcrumb.filter((f) => f instanceof DefaultFolder);
     const components = chain.reduce((at, f, i) => M1Catalog.refusesQualifiedName(f) ? i : at, -1);
     const root = chain[components];

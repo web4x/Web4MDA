@@ -152,6 +152,17 @@ async function errorsSurface(Folder: FolderKind): Promise<void> {
   });
 }
 
+/** The ONE ruled sync member (oopPO ruling 2026-10-12, P2b′): NodeJSFolder.existsSync — a reader's SYNCHRONOUS existence check. NAMED and COUNTED: cut from the scan EXACTLY once, so any OTHER sync call still REDs. */
+class RuledSync {
+  private static readonly member = /\n {2}(override )?existsSync\(\)(: boolean)? \{\n[\s\S]*?\n {2}\}\n/g;
+  constructor() {}
+  without(text: string, file: string): string {
+    const hits = text.match(RuledSync.member) ?? [];
+    if (hits.length !== 1) throw new Error(`RuledSync: ${file} must hold EXACTLY ONE ruled existsSync — found ${hits.length}`);
+    return text.replace(RuledSync.member, '\n');
+  }
+}
+
 describe('spec 12 AC1 · 51eb30b · NodeJS file units do I/O through methods on their DERIVED path (oopTester)', () => {
   it('round trip on a temp root: create / write / read / exists / writeAtomic / list / remove — production classes', async () => {
     await roundTrip(NodeJSFolder as unknown as FolderKind);
@@ -190,7 +201,8 @@ describe('spec 12 AC1 · 51eb30b · no SYNC fallback, browser purity (oopTester)
   it('the NodeJS units (src + generated JS) make NO sync fs call and import only node:fs/promises — dynamically, never statically', () => {
     for (const name of nodeUnits)
       for (const f of sources(name)) {
-        const text = readFileSync(f, 'utf8');
+        const raw = readFileSync(f, 'utf8');
+        const text = name === 'NodeJSFolder' ? new RuledSync().without(raw, f) : raw;
         expect(SYNC_CALL.exec(CODE.of(text))?.[0] ?? null, f).toBeNull();
         expect(NON_PROMISES_FS.exec(CODE.commentless(text))?.[0] ?? null, f).toBeNull();
         expect(STATIC_NODE_IMPORT.exec(CODE.commentless(text))?.[0] ?? null, f).toBeNull();

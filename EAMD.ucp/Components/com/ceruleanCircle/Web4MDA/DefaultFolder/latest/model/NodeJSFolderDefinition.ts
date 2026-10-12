@@ -69,11 +69,10 @@ export class NodeJSFolderDefinition {
           body: [
             "const fs = globalThis.process?.getBuiltinModule?.('node:fs');",
             "if (fs === undefined) return this.refuse('existsSync');",
-            "return fs.statSync(this.path, { throwIfNoEntry: false })?.isDirectory() === true;",
+            'return fs.statSync(this.path, { throwIfNoEntry: false })?.isDirectory() === true;',
           ],
           visibility: 'public',
           isOverride: true,
-          isAsync: false,
         }),
         new MethodModel().init({
           uuid: 'a4edc998-1d8b-468f-b391-e60872ae088d',
