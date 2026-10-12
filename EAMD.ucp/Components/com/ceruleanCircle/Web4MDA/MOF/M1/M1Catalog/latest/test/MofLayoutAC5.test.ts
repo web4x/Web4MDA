@@ -25,18 +25,44 @@ import { Scratch } from '../../../../../latest/test/Scratch.js';
  */
 const PKG = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
 const DOT = 'com.ceruleanCircle.Web4MDA';
-/** The package root segment every I4c namespace is rooted at (Tron, I4c: relative to the package, rooted, never empty). */
-const ROOT = DOT.split('.').pop() ?? '';
 
-/** I4c (Tron, DRY): `ClassModel.namespace` is the ONE location fact — RELATIVE to the package, rooted at ROOT, never empty.
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+/** The package root, from the catalog's model DATA (memoized; computed on first use, after the store is loaded). */
+let rootMemo = '';
+const root = (): string => (rootMemo !== '' ? rootMemo : (rootMemo = new PackageRoot().init(new M1Catalog().init().classes()).qualified));
+
+/** I4c (Tron, DRY): `ClassModel.namespace` is the ONE location fact — RELATIVE to the package, rooted at root(), never empty.
  *  The oracle reads it by that RULE (never by asking the producer); an unrooted or empty namespace throws, so no arm can misderive silently. */
 class RelativeNamespace {
   private segments: string[] = [];
   constructor() {}
   init(namespace: string): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
-    this.segments = s.slice(1);
+    const r = root().split('.');
+    if (namespace === r.slice(0, -1).join('.')) {
+      this.segments = []; // the PACKAGE itself sits AT the root (P2b, D1): the one class NOT under the root — its namespace is the root's parent
+      return this;
+    }
+    if (namespace === '' || s.slice(0, r.length).join('.') !== root()) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${root()}' (I4c, P2b)`);
+    this.segments = s.slice(r.length);
     return this;
   }
   /** The path below the package root: 'MOF.M1' for 'Web4MDA.MOF.M1'. */
@@ -530,7 +556,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   it('is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction', async () => {
     const lineage = await new RuntimeLineage().init(expected);
     const abstracts = expected.packageUnits.map((m) => m.name);
-    const flips: Array<[string, string]> = [['M2AbstractClass', `${ROOT}.MOF.M1`], ['M1Graph', `${ROOT}.MOF.M2`], ['M3Class', `${ROOT}.MOF.M2`], ['M2ES2020Attribute', `${ROOT}.MOF.M3`]];
+    const flips: Array<[string, string]> = [['M2AbstractClass', `${root()}.MOF.M1`], ['M1Graph', `${root()}.MOF.M2`], ['M3Class', `${root()}.MOF.M2`], ['M2ES2020Attribute', `${root()}.MOF.M3`]];
     for (const [name, wrong] of flips) {
       const seeded = new ExpectedSet().init();
       const m = seeded.all.find((x) => x.name === name);
@@ -651,7 +677,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   }, 13000);
 
   it('G2b (+ failable): placement FOLLOWS THE MODEL FIELD — change one namespace, file untouched on disk -> the component moves with the model', () => {
-    const r = new PlacementRun().init().run({ renamespace: ['M1Graph', `${ROOT}.MOF.M2`] });
+    const r = new PlacementRun().init().run({ renamespace: ['M1Graph', `${root()}.MOF.M2`] });
     expect(r.error).toBe('');
     expect(r.sourceReads).toEqual([]);
     const g = r.placed.find((p) => p.name === 'M1Graph');

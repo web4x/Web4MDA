@@ -39,6 +39,29 @@ class DefinitionRoots {
   }
 }
 
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+/** The package root, from the catalog's model DATA (memoized; computed on first use, after the store is loaded). */
+let rootMemo = '';
+const root = (): string => (rootMemo !== '' ? rootMemo : (rootMemo = new PackageRoot().init(new M1Catalog().init().classes()).qualified));
+
 /** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at 'Web4MDA', never empty. The oracle derives the MOF
  *  level from it by this RULE — never by matching a literal full namespace string, which silently empties on a form change. */
 class MofLevel {
@@ -46,8 +69,13 @@ class MofLevel {
   constructor() {}
   init(namespace: string): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== 'Web4MDA') throw new Error(`oracle: namespace '${namespace}' is not rooted at 'Web4MDA' (I4c)`);
-    this.segments = s.slice(1);
+    const r = root().split('.');
+    if (namespace === r.slice(0, -1).join('.')) {
+      this.segments = []; // the PACKAGE itself sits AT the root (P2b, D1): the one class NOT under the root — its namespace is the root's parent
+      return this;
+    }
+    if (namespace === '' || s.slice(0, r.length).join('.') !== root()) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${root()}' (I4c, P2b)`);
+    this.segments = s.slice(r.length);
     return this;
   }
   /** 'M2' for 'Web4MDA.MOF.M2'; '' when the class is not under MOF. */

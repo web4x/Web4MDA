@@ -43,15 +43,42 @@ class MofComponents {
   }
 }
 
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+/** The package root, from the catalog's model DATA (memoized; computed on first use, after the store is loaded). */
+let rootMemo = '';
+const root = (): string => (rootMemo !== '' ? rootMemo : (rootMemo = new PackageRoot().init(new M1Catalog().init().classes()).qualified));
+
 /** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at the package segment, never empty — read by RULE. */
-const ROOT = 'Web4MDA';
 class RelativeNamespace {
   private segments: string[] = [];
   constructor() {}
   init(namespace: string): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
-    this.segments = s.slice(1);
+    const r = root().split('.');
+    if (namespace === r.slice(0, -1).join('.')) {
+      this.segments = []; // the PACKAGE itself sits AT the root (P2b, D1): the one class NOT under the root — its namespace is the root's parent
+      return this;
+    }
+    if (namespace === '' || s.slice(0, r.length).join('.') !== root()) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${root()}' (I4c, P2b)`);
+    this.segments = s.slice(r.length);
     return this;
   }
   /** 'MOF.M2' for 'Web4MDA.MOF.M2'; '' for the package root itself. */
@@ -67,6 +94,13 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
   const catalog = new M1Catalog().init();
   const layout = catalog.homeLayout();
   const mof = new MofComponents().init(catalog);
+
+  it('the oracle ROOT is derived from RULE + DATA, never from packageModel() — it agrees with the implementation, and a seeded WRONG package root is RED by name', () => {
+    expect(root()).toBe(catalog.packageQualifiedName()); // two INDEPENDENT derivations agree — not x==x
+    const seeded = [...catalog.classes(), { name: 'Stray', namespace: 'org.elsewhere' }]; // a class OUTSIDE every candidate root
+    expect(() => new PackageRoot().init(seeded)).toThrow("PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found 0");
+    expect(() => new RelativeNamespace().init('org.wrong.Web4MDA.MOF.M3')).toThrow(`oracle: namespace 'org.wrong.Web4MDA.MOF.M3' is not rooted at '${root()}' (I4c, P2b)`);
+  });
 
   it('every MOF component sits at Web4MDA/MOF/<Mx>/<Component>/latest/src/… and its dotted name is EXACT', () => {
     const models = mof.models(layout);
@@ -103,7 +137,7 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
     const entries = seeded.classes();
     const original = entries.find((c) => c.name === 'M2AbstractClass');
     if (original === undefined) throw new Error('fixture: no M2AbstractClass entry');
-    const moved = new ClassModel().init({ ...original.toJSON(), namespace: `${ROOT}.MOF.M9` }); // the seed: the MODEL field only (rooted, I4c)
+    const moved = new ClassModel().init({ ...original.toJSON(), namespace: `${root()}.MOF.M9` }); // the seed: the MODEL field only (rooted, I4c)
     const shadow = Object.create(seeded) as M1Catalog;
     shadow.classes = (): ClassModel[] => entries.map((c) => (c === original ? moved : c));
     const relaid = shadow.homeLayout();
@@ -115,7 +149,7 @@ describe('spec/mof-self.md AC5 — MOF in the layout, placed by the MODEL namesp
   });
 
   it('rule 5 — the namespace is a MODEL field: a namespace that IS the package root places the class in the package, never under MOF (I4c: never empty, so the root replaces the old empty form)', () => {
-    const plain = catalog.classes().find((c) => c.namespace === ROOT && layout.ownerOf(c) === c.name);
+    const plain = catalog.classes().find((c) => c.namespace === root() && layout.ownerOf(c) === c.name);
     if (plain === undefined) throw new Error('fixture: no top-level component');
     expect(layout.classFolder(plain.name, 'ts').path).not.toContain('/MOF/');
   });
