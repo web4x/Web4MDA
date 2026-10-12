@@ -195,7 +195,7 @@ class FactInventory {
     const ns = lines[0] ?? '';
     const name = c.name;
     const isInterface = L.isInterfaceType(c);
-    need(/^namespace \S+$/.test(ns) && (c.namespace === '' || ns.endsWith(`.${c.namespace}`)), 'namespace');
+    need(/^namespace \S+$/.test(ns) && (c.namespace === '' || ns === `namespace ${c.namespace}`), 'namespace'); // rule 7a: the model namespace IS fully qualified — the .thing states it verbatim, nothing prefixed
     for (const d of this.dependencies()) need(lines.some((l) => new RegExp(`^dependency \\S*\\.${esc(d)}\\.(${this.versions.map(esc).join('|')})$`).test(l)), `dependency ${d}`);
     need(new RegExp(`^${isInterface ? '' : '(?:abstract )?'}${isInterface ? 'interface' : 'class'} ${esc(name)}[ <]`).test(header), `kind (${isInterface ? 'interface' : 'class'} ${name})`);
     if (!isInterface) need(!c.isAbstract || header.startsWith('abstract '), 'isAbstract');

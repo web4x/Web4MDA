@@ -1787,7 +1787,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     if (victim === undefined) throw new Error('fixture: empty catalog');
     const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
     writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.GhostModel.latest/')); // the seed
-    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow("ScenarioIndex.get: 'Web4MDA.GhostModel' is not a loaded unit class (ior.md rule 9)");
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`ScenarioIndex.get: '${new M1Catalog().init().packageQualifiedName()}.GhostModel' is not a loaded unit class (ior.md rule 9)`);
   }, 13000);
 });
 
