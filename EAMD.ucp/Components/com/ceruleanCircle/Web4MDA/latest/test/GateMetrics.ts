@@ -1,5 +1,4 @@
 import { appendFileSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
 
 /** One reading a CPU gate left on disk: its id (gate#pid#time), the gate name and its measured numbers. */
 export type GateReading = { id: string; gate: string } & Record<string, unknown>;
@@ -10,16 +9,19 @@ export type GateReading = { id: string; gate: string } & Record<string, unknown>
  * runs) is only diagnosable if EVERY run leaves its reading behind — green or red. A console print is not that evidence
  * (CLAUDECODE hides prints, and a passing chain run printed nothing at all). One JSON line per reading; the gate asserts
  * its OWN line came back, so a dead instrument is RED, never a silent gap.
- * The file is GATE_METRICS_FILE (a measurement batch sets one per run) or an OS-temp default — never inside the repo
- * tree, which the placement gates walk.
+ * WHERE (scratch-location law, AC20 — nothing writes outside the repo): the CALLING TEST passes its OWN Scratch fixture
+ * (`new Scratch().at(import.meta.url).fixture('gate-metrics')` — Scratch refuses any other component's gen), so the reading
+ * lands in that test's component `latest/test/gen/<TestFile>/gate-metrics/` by construction. GATE_METRICS_FILE overrides it
+ * for a measurement batch (one file per run under the fixed tool tmp `Web4MDA/latest/test/gen/tmp`). No OS-temp default.
  */
 export class GateMetrics {
   private file = '';
 
   constructor() {}
 
-  init(file: string = process.env['GATE_METRICS_FILE'] ?? `${tmpdir()}/web4mda-gate-metrics.jsonl`): this {
-    this.file = file;
+  /** `folder` = the calling test's own Scratch fixture; GATE_METRICS_FILE (a batch) wins over it. */
+  init(folder: string): this {
+    this.file = process.env['GATE_METRICS_FILE'] ?? `${folder}/readings.jsonl`;
     return this;
   }
 

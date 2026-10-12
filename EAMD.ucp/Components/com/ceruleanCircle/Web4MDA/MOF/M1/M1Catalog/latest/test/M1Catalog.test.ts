@@ -1415,7 +1415,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     let roots = new HeldRoots();
     let speed: string[] = [];
     let ratioReading = '';
-    const metrics = new GateMetrics().init(); // F4 (oopPO 2026-10-12 (4)): EVERY run leaves its ratio reading on disk
+    const metrics = new GateMetrics().init(new Scratch().at(import.meta.url).fixture('gate-metrics')); // F4 (oopPO 2026-10-12 (4)): EVERY run leaves its ratio reading on disk
     try {
       const store = new OwnCpu().init('STORE FIRST store() of the whole catalog', Infinity, FIRST_STORE_CPU_FLOOR);
       await new M1Catalog().init().store(home);
