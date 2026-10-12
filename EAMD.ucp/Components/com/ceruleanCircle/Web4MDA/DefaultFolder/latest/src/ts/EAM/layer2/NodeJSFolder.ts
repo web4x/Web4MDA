@@ -36,6 +36,12 @@ export class NodeJSFolder extends DefaultFolder {
     }
   }
 
+  override existsSync(): boolean {
+    const fs = globalThis.process?.getBuiltinModule?.('node:fs');
+    if (fs === undefined) return this.refuse('existsSync');
+    return fs.statSync(this.path, { throwIfNoEntry: false })?.isDirectory() === true;
+  }
+
   override async remove(): Promise<this> {
     const fs = await import('node:fs/promises');
     await fs.rm(this.path, {

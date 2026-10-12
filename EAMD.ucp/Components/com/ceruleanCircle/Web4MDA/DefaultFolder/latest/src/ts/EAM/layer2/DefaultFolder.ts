@@ -40,6 +40,10 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
     return this.refuse('exists');
   }
 
+  existsSync(): boolean {
+    return this.refuse('existsSync');
+  }
+
   /** Removes the folder and everything below it. */
   async remove(): Promise<this> {
     return this.refuse('remove');

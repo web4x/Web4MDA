@@ -36,6 +36,10 @@ export class BrowserFolder extends DefaultFolder implements Process {
     return (await FileServer.ask(this, 'folder.exists')) === true;
   }
 
+  override existsSync(): boolean {
+    return this.refuse('existsSync');
+  }
+
   override async remove(): Promise<this> {
     await FileServer.ask(this, 'folder.remove');
     return this;
