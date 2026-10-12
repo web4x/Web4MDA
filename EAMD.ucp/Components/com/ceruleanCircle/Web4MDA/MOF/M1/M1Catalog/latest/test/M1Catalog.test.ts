@@ -1163,11 +1163,12 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
         super();
       }
       override classes(): ClassModel[] {
-        return [...super.classes(), new ClassModel().init({ name: 'SecondRoot', level: 'M1', language: '', namespace: 'SecondRoot', component: 'SecondRoot' })];
+        const at = super.classes().find((c) => c.name === pkg)?.namespace ?? ''; // rule 7a: a SECOND class AT the package qualified name (<ns>.<name>), marked by its component
+        return [...super.classes(), new ClassModel().init({ name: pkg, level: 'M1', language: '', namespace: at, component: 'SecondRoot' })];
       }
     }
     expect(() => new TwoRoots().init().packageModel(), 'exactly ONE package is failable, not assumed').toThrow(/found 2/);
-    expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`${pkg}.*SecondRoot|SecondRoot.*${pkg}`));
+    expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`found 2: ${pkg}, ${pkg}`));
   });
 
   it('S4b INTERIM root refusals -> RED BY NAME (oopPO ruling, spec 3bf55984): the package folder found 0 times (no EAMD.ucp/Components at all), and found TWICE at its shallowest depth — both paths named', async () => {
@@ -1204,7 +1205,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
     // the counts LAST — they can only confirm what the named checks already proved
     expect(links.length, 'one link per Index unit (classes + parts)').toBe(live().files().length);
-    expect(links.filter((l) => l.startsWith('EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/')).length, 'the class links').toBe(catalog.classes().length);
+    expect(links.filter((l) => l.startsWith(`EAMD.ucp/Scenario/type/${catalog.packageQualifiedName().split('.').join('/')}/ClassModel/latest/`)).length, 'the class links').toBe(catalog.classes().length);
     expect(recorded.size).toBe(links.length);
     expect(new Set(links).size).toBe(links.length);
   });
@@ -1563,7 +1564,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       const problems = [];
       const owner = stored.ownerIor === '';
       if (owner && stored.ior !== `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`);
-      if (!owner && !new RegExp(`^ior:instance://localhost:8080/Web4MDA\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
+      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
       if (!owner && !/^ior:instance:\/\/localhost:8080\/Web4MDA\.\w+Model\.latest\/[0-9a-f-]{36}$/.test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`);
       if ('model' in stored.model) problems.push('model.model nesting');
       if (stored.model.uuid !== uuid) problems.push(`model.uuid ${stored.model.uuid}`);
