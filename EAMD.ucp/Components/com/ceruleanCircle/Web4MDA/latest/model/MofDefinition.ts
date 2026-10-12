@@ -223,6 +223,31 @@ export class MofDefinition {
           isStatic: true,
         }),
         new MethodModel().init({
+          uuid: '1c94de86-8fcc-48de-a779-12b859cd126b',
+          name: 'incorporating',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '0687020c-5e13-47ea-a475-8e33dd6533fb',
+              name: 'model',
+              type: 'object',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'object',
+          body: [
+            "const marked = [...Mof.loaded.values()].filter((c) => Mof.of(c).own(c, 'incorporates') === model); // the OWN typed mark only (plan 2026-10-11 ruling 4): an inherited copy is no second binder, a NAME never decides",
+            "const name = String(Reflect.get(model, 'name') ?? '');",
+            "if (marked.length === 0) throw new Error(`Mof.incorporating: no loaded component incorporates '${name}' — ONE authored mark per model (ruling 4), never a name convention`);",
+            "if (marked.length > 1) throw new Error(`Mof.incorporating: '${name}' is incorporated by ${marked.length} components (${marked.map((c) => String(Reflect.get(c, 'name') ?? '')).join(', ')}) — ONE authored mark per model (ruling 4)`);",
+            'const component = marked[0] ?? {};',
+            'const bound = Mof.of(component).modelClass;',
+            "if (bound !== model) throw new Error(`Mof.incorporating: ${String(Reflect.get(component, 'name') ?? '')} marks '${name}' but binds '${String(Reflect.get(bound ?? {}, 'name') ?? '')}' — the mark must equal the binding (ruling 4)`);",
+            'return component;',
+          ],
+          visibility: 'public',
+          isStatic: true,
+        }),
+        new MethodModel().init({
           uuid: 'c05e42df-bf04-4702-a295-7b04965f7b1a',
           name: 'open',
           parameters: [

@@ -4,5 +4,6 @@ class M2AbstractAttribute extends UcpComponent {
   +constructor()
   +attribute: AttributeModel
   +toSource(): string
+  +{static} incorporates: typeof AttributeModel
 }
 @enduml

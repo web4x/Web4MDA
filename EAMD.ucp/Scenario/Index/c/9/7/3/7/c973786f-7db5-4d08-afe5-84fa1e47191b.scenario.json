@@ -1,0 +1,24 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/c973786f-7db5-4d08-afe5-84fa1e47191b",
+  "model": {
+    "uuid": "c973786f-7db5-4d08-afe5-84fa1e47191b",
+    "references": [],
+    "name": "instanceOf M3Method",
+    "displayName": "instance Of M3 Method",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "instanceOf: M3Method is the M3 class of methods (M3Method extends M3Element<MethodModel>) — the M2 method concept is its instance, as M2AbstractAttribute is M3Attribute's (spec/mof-self.md rule 2; plan 2026-10-11 Q1 A)",
+    "kind": "instanceOf",
+    "source": "",
+    "target": "M3Method",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/RelationshipModel/latest/instanceOf_M3Method.c973786f-7db5-4d08-afe5-84fa1e47191b.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/model/scenarios/M2AbstractMethod/RelationshipModel/instanceOf_M3Method.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/73d591af-3caa-4f20-afab-c1b14d5e8922"
+}

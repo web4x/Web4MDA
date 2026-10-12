@@ -28,6 +28,10 @@ export class M2AbstractAttribute extends UcpComponent {
     const a = this.attribute;
     return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
   }
+
+  static get incorporates() {
+    return AttributeModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored AttributeModel unit is typed by THIS component
+  }
 }
 
 M2AbstractAttribute.start();

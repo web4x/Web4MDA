@@ -11,6 +11,10 @@ class M2AbstractAttribute extends UcpComponent<AttributeModel> instanceOf M3Attr
     return this.model instanceof AttributeModel ? this.model : new AttributeModel();
   }
 
+  static property incorporates: typeof AttributeModel get {
+    return AttributeModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored AttributeModel unit is typed by THIS component
+  }
+
   toSource(): string {
     const a = this.attribute;
     return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;

@@ -43,6 +43,10 @@ class M2AbstractRelationship extends UcpComponent<RelationshipModel> instanceOf 
     return this.multiplicity.startsWith('0');
   }
 
+  static property incorporates: typeof RelationshipModel get {
+    return RelationshipModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored RelationshipModel unit is typed by THIS component; M2AbstractCollection/Dependency inherit it, own none
+  }
+
   toSource(): string {
     return `${this.name}: ${this.target} ${this.multiplicity}`;
   }

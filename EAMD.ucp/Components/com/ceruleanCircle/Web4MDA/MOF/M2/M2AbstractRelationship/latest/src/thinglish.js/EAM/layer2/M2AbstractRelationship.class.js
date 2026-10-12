@@ -71,6 +71,10 @@ export class M2AbstractRelationship extends UcpComponent {
       initializer: '',
     };
   }
+
+  static get incorporates() {
+    return RelationshipModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored RelationshipModel unit is typed by THIS component; M2AbstractCollection/Dependency inherit it, own none
+  }
 }
 
 M2AbstractRelationship.start();

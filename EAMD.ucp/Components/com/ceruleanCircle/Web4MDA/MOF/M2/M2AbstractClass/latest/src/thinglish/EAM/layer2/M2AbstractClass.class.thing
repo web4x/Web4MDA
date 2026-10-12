@@ -9,6 +9,10 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 
 class M2AbstractClass extends M2TypescriptClass instanceOf M3Class {
 
+  static property incorporates: typeof ClassModel get {
+    return ClassModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Tron Q2 A): a stored ClassModel unit is typed by THIS component
+  }
+
   override create(classModel: ClassModel): M1Class {
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),

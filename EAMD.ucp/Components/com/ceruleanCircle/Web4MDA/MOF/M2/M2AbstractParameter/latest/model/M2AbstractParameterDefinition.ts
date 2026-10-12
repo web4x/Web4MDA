@@ -1,0 +1,62 @@
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `M2AbstractParameter` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
+ */
+export class M2AbstractParameterDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: 'c950f1b9-3fde-482b-8311-5fbc7e8ccb31',
+      name: 'M2AbstractParameter',
+      level: 'M2',
+      language: '',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['ParameterModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: '2bb55e64-a164-427a-9422-6b16fb58ad04',
+          name: 'ParameterModel',
+          declaredBy: 'ParameterModel',
+        }),
+        new ImportModel().init({
+          uuid: '58b8572c-79ef-4d3c-90d6-5c754f1b5c6e',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'fc84582d-d511-4560-a361-4bf6831ae33e',
+          name: 'incorporates',
+          returnType: 'typeof ParameterModel',
+          body: [
+            'return ParameterModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Q1 A): a stored ParameterModel unit is typed by THIS component',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'e642bc5d-5e81-4054-95e0-848744554d27',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+      ],
+    });
+  }
+}

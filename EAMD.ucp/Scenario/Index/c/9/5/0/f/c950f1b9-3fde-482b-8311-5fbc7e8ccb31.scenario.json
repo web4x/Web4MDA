@@ -1,0 +1,43 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/c950f1b9-3fde-482b-8311-5fbc7e8ccb31",
+  "model": {
+    "uuid": "c950f1b9-3fde-482b-8311-5fbc7e8ccb31",
+    "references": [],
+    "name": "M2AbstractParameter",
+    "displayName": "M2 Abstract Parameter",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "level": "M2",
+    "language": "",
+    "namespace": "com.ceruleanCircle.Web4MDA.MOF.M2",
+    "component": "com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "UcpComponent": [
+        "ParameterModel"
+      ]
+    },
+    "imports": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/2bb55e64-a164-427a-9422-6b16fb58ad04",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/58b8572c-79ef-4d3c-90d6-5c754f1b5c6e"
+    ],
+    "attributes": [],
+    "methods": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/fc84582d-d511-4560-a361-4bf6831ae33e"
+    ],
+    "relationships": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/e642bc5d-5e81-4054-95e0-848744554d27"
+    ],
+    "typeAliases": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/M2AbstractParameter.c950f1b9-3fde-482b-8311-5fbc7e8ccb31.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": ""
+}

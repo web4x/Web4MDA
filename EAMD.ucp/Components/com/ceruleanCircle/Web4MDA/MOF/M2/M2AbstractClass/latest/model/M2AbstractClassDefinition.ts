@@ -110,6 +110,17 @@ export class M2AbstractClassDefinition {
           visibility: 'protected',
           isOverride: true,
         }),
+        new MethodModel().init({
+          uuid: '4c8fcdda-1d51-49d6-933b-bdc9c8ebbc8a',
+          name: 'incorporates',
+          returnType: 'typeof ClassModel',
+          body: [
+            'return ClassModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Tron Q2 A): a stored ClassModel unit is typed by THIS component',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

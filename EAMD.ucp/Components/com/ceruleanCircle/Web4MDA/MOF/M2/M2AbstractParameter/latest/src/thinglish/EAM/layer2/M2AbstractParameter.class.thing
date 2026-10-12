@@ -1,0 +1,11 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ParameterModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+class M2AbstractParameter extends UcpComponent<ParameterModel> {
+
+  static property incorporates: typeof ParameterModel get {
+    return ParameterModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Q1 A): a stored ParameterModel unit is typed by THIS component
+  }
+}

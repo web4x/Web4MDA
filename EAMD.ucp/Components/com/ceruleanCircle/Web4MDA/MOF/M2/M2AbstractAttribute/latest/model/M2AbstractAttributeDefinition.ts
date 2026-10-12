@@ -63,6 +63,17 @@ export class M2AbstractAttributeDefinition {
           ],
           visibility: 'public',
         }),
+        new MethodModel().init({
+          uuid: 'c9c65a66-f96a-4ac3-ae37-3b1656896e98',
+          name: 'incorporates',
+          returnType: 'typeof AttributeModel',
+          body: [
+            'return AttributeModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored AttributeModel unit is typed by THIS component',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

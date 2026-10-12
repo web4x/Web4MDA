@@ -36,6 +36,10 @@ export class M2AbstractClass extends M2TypescriptClass {
       isAbstract: true,
     };
   }
+
+  static get incorporates() {
+    return ClassModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Tron Q2 A): a stored ClassModel unit is typed by THIS component
+  }
 }
 
 M2AbstractClass.start();

@@ -1,0 +1,62 @@
+import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
+import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+
+/**
+ * The model source of `M2AbstractTypeAlias` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
+ * The model generates the class's `src/`; `M1Catalog.load()` collects it (rule 5).
+ */
+export class M2AbstractTypeAliasDefinition {
+  constructor() {}
+
+  get model(): ClassModel {
+    return new ClassModel().init({
+      uuid: '37a39057-c4b3-4744-a05f-592ab74cea67',
+      name: 'M2AbstractTypeAlias',
+      level: 'M2',
+      language: '',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractTypeAlias',
+      isEntry: true,
+      typeArguments: { UcpComponent: ['TypeAliasModel'] },
+      imports: [
+        new ImportModel().init({
+          uuid: 'c103d327-9207-40c0-bb78-b9527d8a1fd9',
+          name: 'TypeAliasModel',
+          declaredBy: 'TypeAliasModel',
+        }),
+        new ImportModel().init({
+          uuid: '7595951c-9506-47a1-a170-338a17f6ff85',
+          name: 'UcpComponent',
+          declaredBy: 'UcpComponent',
+        }),
+      ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'cdc21ba5-2397-4044-8697-83f631c23ec4',
+          name: 'incorporates',
+          returnType: 'typeof TypeAliasModel',
+          body: [
+            'return TypeAliasModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Q1 A): a stored TypeAliasModel unit is typed by THIS component',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '0ff71094-0d13-4423-b717-d933d5885ac8',
+          name: 'extends UcpComponent',
+          kind: 'generalization',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+      ],
+    });
+  }
+}
