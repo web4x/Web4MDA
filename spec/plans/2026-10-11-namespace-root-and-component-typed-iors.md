@@ -8,7 +8,7 @@
 
 ## Context
 
-Tron, 2026-10-11, reviewing `EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/Folder.64e8e121-9b4b-4f2a-871a-07c3bdeecd9d.scenario.json`, whose IOR is `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/64e8e121-…`:
+Tron, 2026-10-11, reviewing `EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/Folder.64e8e121-9b4b-4f2a-871a-07c3bdeecd9d.scenario.json`, whose IOR is `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/64e8e121-…`:
 
 > *"I was once asked by the oopPO how i want the iors to be relative to. i answered wrongly."* · *"it always needs to be relative to EAMD.ucp/Components/. that the root for all namespaces."*
 > *"it shall not reference the model, but the UcpComponent class incorporating that model. so instead of ClassModel, M2AbstractClass and instead of RelationshipModel it then would be…"*

@@ -26,7 +26,7 @@ describe('Folder.existsSync — the SYNC existence check a reader may ask (oopPO
   });
 
   it('NodeJSFolder answers FALSE for a directory that does not exist — never throws for a missing path', () => {
-    expect(new AbsoluteFolder().init(NodeJSFolder, `${here}gen/zzExistsSyncSeedAbsent`).leaf.existsSync()).toBe(false);
+    expect(new AbsoluteFolder().init(NodeJSFolder, `${here}zzExistsSyncSeedAbsent`).leaf.existsSync()).toBe(false);
   });
 
   it('NodeJSFolder answers FALSE for a FILE (a directory check, not a path check)', () => {
