@@ -14,11 +14,11 @@ export class NodeJSFolder extends DefaultFolder {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {
@@ -34,6 +34,12 @@ export class NodeJSFolder extends DefaultFolder {
       if (NodeJSFile.isMissing(error)) return false;
       throw error;
     }
+  }
+
+  override existsSync(): boolean {
+    const fs = globalThis.process?.getBuiltinModule?.('node:fs');
+    if (fs === undefined) return this.refuse('existsSync');
+    return fs.statSync(this.path, { throwIfNoEntry: false })?.isDirectory() === true;
   }
 
   override async remove(): Promise<this> {

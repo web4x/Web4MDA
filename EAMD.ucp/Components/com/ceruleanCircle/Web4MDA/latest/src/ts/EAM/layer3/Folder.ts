@@ -11,11 +11,11 @@ export abstract class Folder extends File {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   abstract override get children(): readonly File[];

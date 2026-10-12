@@ -13,11 +13,11 @@ export class DefinitionSource {
   constructor() {}
 
   static get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   /** The whole Definition file: the model types the literal constructs (ClassModel first), the doc, the class, the literal. */

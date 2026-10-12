@@ -9,11 +9,11 @@ export class NameUuid {
   constructor() {}
 
   static get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   /** The uuid derived from `seed` — stable across runs and processes. */

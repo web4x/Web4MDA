@@ -10,7 +10,7 @@ dependency com.ceruleanCircle.Web4MDA.PlantUmlServer.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
-dependency com.ceruleanCircle.Web4MDA.Web4MDA.latest
+dependency com.ceruleanCircle.Web4MDA.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest

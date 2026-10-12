@@ -7,11 +7,11 @@ export class Namespace extends DefaultFolder {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.Namespace';
+    return 'com.ceruleanCircle.Web4MDA.Namespace';
   }
 
   get namespace() {

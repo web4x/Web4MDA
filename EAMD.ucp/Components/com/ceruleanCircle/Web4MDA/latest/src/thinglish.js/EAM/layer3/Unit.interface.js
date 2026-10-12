@@ -6,11 +6,11 @@ export class Unit extends Interface {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   get uuid() {

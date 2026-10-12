@@ -9,11 +9,11 @@ export class M2AbstractClass extends M2TypescriptClass {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2AbstractClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass';
   }
 
   create(classModel) {

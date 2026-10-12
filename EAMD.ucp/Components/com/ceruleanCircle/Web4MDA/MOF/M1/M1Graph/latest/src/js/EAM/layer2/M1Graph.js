@@ -15,11 +15,11 @@ export class M1Graph extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M1.M1Graph';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Graph';
   }
 
   static get typeArguments() {

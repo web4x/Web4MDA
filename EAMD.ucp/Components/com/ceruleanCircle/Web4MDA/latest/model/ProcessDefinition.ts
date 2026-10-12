@@ -15,8 +15,8 @@ export class ProcessDefinition {
       name: 'Process',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
       imports: [

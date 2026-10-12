@@ -12,11 +12,11 @@ export class Web4MDA extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle';
   }
 
   static get component() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get typeArguments() {

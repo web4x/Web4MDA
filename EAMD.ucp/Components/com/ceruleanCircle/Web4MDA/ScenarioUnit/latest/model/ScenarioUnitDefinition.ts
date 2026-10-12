@@ -18,8 +18,8 @@ export class ScenarioUnitDefinition {
       description: 'The model generates the `ScenarioUnit` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.ScenarioUnit',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.ScenarioUnit',
       isEntry: true,
       typeArguments: { UcpComponent: ['ScenarioUnitModel'] },
       imports: [

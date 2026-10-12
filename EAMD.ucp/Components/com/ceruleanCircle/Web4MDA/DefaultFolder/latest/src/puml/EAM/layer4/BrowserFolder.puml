@@ -3,6 +3,7 @@
 class BrowserFolder extends DefaultFolder implements Process {
   +constructor()
   +exists(): Promise<boolean>
+  +existsSync(): boolean
   +remove(): Promise<this>
   +create(): Promise<this>
   +list(): Promise<Array<DefaultFile | DefaultFolder>>

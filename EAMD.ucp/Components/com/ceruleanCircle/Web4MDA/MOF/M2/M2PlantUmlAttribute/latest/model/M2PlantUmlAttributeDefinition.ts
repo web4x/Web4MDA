@@ -16,8 +16,8 @@ export class M2PlantUmlAttributeDefinition {
       name: 'M2PlantUmlAttribute',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2PlantUmlAttribute',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlAttribute',
       isEntry: true,
       imports: [
         new ImportModel().init({

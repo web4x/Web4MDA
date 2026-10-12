@@ -11,11 +11,11 @@ export class NpmPackage extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.NpmPackage';
+    return 'com.ceruleanCircle.Web4MDA.NpmPackage';
   }
 
   static get typeArguments() {

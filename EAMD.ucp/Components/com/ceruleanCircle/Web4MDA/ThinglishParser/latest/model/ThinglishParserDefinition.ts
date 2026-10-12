@@ -18,8 +18,8 @@ export class ThinglishParserDefinition {
       description: 'The model generates the `ThinglishParser` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S2.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.ThinglishParser',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.ThinglishParser',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishParserModel'] },
       imports: [

@@ -3,6 +3,7 @@
 import { Child } from '../../../../../latest/test/Child.js';
 import { rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { Scratch as ScratchRoot } from '../../../../../latest/test/Scratch.js'; // aliased: this file declares its own local Scratch
 
 /**
@@ -98,8 +99,9 @@ describe('ONE STORE (I5b): the persisted mirror never outlives the disk — load
   afterAll(() => scratch.drop());
 
   it('a Definition changed ON DISK outside persist() is what the next load() serves — never the stale mirror', () => {
-    const { stored, persisted, disk, served } = scratch.probe('NameUuid', 'Web4MDA.Ior');
-    expect(persisted, 'non-vacuous: persist() wrote the foreign namespace to disk').toBe('Web4MDA.Ior');
+    const foreign = `${new M1Catalog().init().packageQualifiedName()}.Ior`; // rule 7a: a FOREIGN but ROOTED namespace — the root asked of the reader
+    const { stored, persisted, disk, served } = scratch.probe('NameUuid', foreign);
+    expect(persisted, 'non-vacuous: persist() wrote the foreign namespace to disk').toBe(foreign);
     expect(disk, 'non-vacuous: the checkout restored the disk to the stored value').toBe(stored);
     expect(served, 'load() must answer the DISK, not the persisted mirror').toBe(disk);
   });

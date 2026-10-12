@@ -16,8 +16,8 @@ export class NpmDependencyDefinition {
       name: 'NpmDependency',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.NpmDependency',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.NpmDependency',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmDependencyModel'] },
       imports: [

@@ -15,8 +15,8 @@ export class DefaultsDefinition {
       name: 'Defaults',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       methods: [
         new MethodModel().init({
           uuid: '2d45661d-4f66-4f4d-be44-e4d0ba2dccc3',

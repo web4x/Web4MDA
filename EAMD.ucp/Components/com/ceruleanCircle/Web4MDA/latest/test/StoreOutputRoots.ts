@@ -19,7 +19,7 @@ export class StoreOutputRoots {
     const keys = new Set(catalog.classes().filter(holdsParts).map((c) => owners[c.name] ?? ''));
     this.paths = [...keys]
       .filter((k) => k !== '')
-      .map((k) => [...k.split('.').slice(1), this.tailPath].join('/'))
+      .map((k) => [...k.split('.').slice(catalog.packageQualifiedName().split('.').length), this.tailPath].join('/')) // rule 7a: drop ALL the package qualified name's segments, never one by assumption
       .sort();
     return this;
   }

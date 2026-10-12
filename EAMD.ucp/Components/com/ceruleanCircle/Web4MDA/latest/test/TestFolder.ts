@@ -37,7 +37,7 @@ export class TestFolder {
       'latest/test/Scratch.ts': '24b02261cce254da38f319e407bc20fde068cf94259a979a2e78a58048b6d512',
       'latest/test/Source.ts': '42656137e7fafe2d1cf04615da461a030d80bbaed27c3b3c505e6487c95fe7cf',
       'latest/test/SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
-      'latest/test/StoreOutputRoots.ts': 'dace45beecef9a8fe7c9d1618fec19d6d76984ed716e98b63bd87a8f5764b1bf',
+      'latest/test/StoreOutputRoots.ts': 'c40e589c300fa5d131c41fa5dcd665f0ac34a82d878d6f8f47e0a8b71a990109',
       'latest/test/TestFolder.ts': '0a1e5f4b64a6f3bd45e2a5186d925c15d624eaaf716906bfc3666d3a0ad32316',
       'latest/test/TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
       'latest/test/fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',

@@ -18,8 +18,8 @@ export class ClassModelDefinition {
       name: 'ClassModel',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '84445119-8257-45a3-bfe7-eb9eba307a24',
@@ -202,6 +202,7 @@ export class ClassModelDefinition {
           body: [
             "const root = packageQualifiedName.split('.'); // the package QUALIFIED name (M1Catalog.packageQualifiedName) — ALL its segments are dropped, never one by assumption (P2a)",
             "const segments = this.namespace.split('.');",
+            "if (`${this.namespace}.${this.name}` === packageQualifiedName) return this.name; // the PACKAGE sits AT the root it defines (rule 7a: its namespace is one level above its qualified name) — its unit is the root's own",
             "if (segments.slice(0, root.length).join('.') !== packageQualifiedName) throw new Error(`ClassModel.sourceUnit: ${this.name}'s namespace '${this.namespace}' is not rooted at the package '${packageQualifiedName}'`);",
             "return [...segments.slice(root.length), this.name].join('/');",
           ],

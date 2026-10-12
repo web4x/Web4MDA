@@ -18,8 +18,8 @@ export class SpecIterationDefinition {
       description: 'The model generates the `SpecIteration` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpUnit: ['SpecIterationModel'] },
       imports: [

@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/e04f60e5-3e14-46bf-92e1-8fe95427d948",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/e04f60e5-3e14-46bf-92e1-8fe95427d948",
   "model": {
     "uuid": "e04f60e5-3e14-46bf-92e1-8fe95427d948",
     "references": [],
@@ -15,10 +15,10 @@
     "redefines": "",
     "initializer": "",
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/RelationshipModel/latest/children.e04f60e5-3e14-46bf-92e1-8fe95427d948.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/RelationshipModel/latest/children.e04f60e5-3e14-46bf-92e1-8fe95427d948.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Tree/RelationshipModel/children.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/9fa9afa2-dd64-40b5-bbff-c67ca12c3ef6"
 }

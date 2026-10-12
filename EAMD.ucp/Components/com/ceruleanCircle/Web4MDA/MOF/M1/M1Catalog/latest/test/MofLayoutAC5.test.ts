@@ -25,8 +25,8 @@ import { Scratch } from '../../../../../latest/test/Scratch.js';
  */
 const PKG = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA'; // the PACKAGE: its Version `latest` and, BESIDE it, its components (rule 4, Tron 2026-09-30)
 const DOT = 'com.ceruleanCircle.Web4MDA';
-/** The package root segment every I4c namespace is rooted at (Tron, I4c: relative to the package, rooted, never empty). */
-const ROOT = DOT.split('.').pop() ?? '';
+/** The package root every I4c namespace is rooted at — rule 7a: the WHOLE qualified name (the package sits one level above it), never one popped segment. */
+const ROOT = DOT;
 
 /** I4c (Tron, DRY): `ClassModel.namespace` is the ONE location fact — RELATIVE to the package, rooted at ROOT, never empty.
  *  The oracle reads it by that RULE (never by asking the producer); an unrooted or empty namespace throws, so no arm can misderive silently. */
@@ -35,8 +35,13 @@ class RelativeNamespace {
   constructor() {}
   init(namespace: string): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
-    this.segments = s.slice(1);
+    const root = ROOT.split('.');
+    if (namespace === root.slice(0, -1).join('.')) {
+      this.segments = []; // rule 7a: the PACKAGE's own namespace sits one level above the root it defines — relative '' like the root itself
+      return this;
+    }
+    if (namespace === '' || s.slice(0, root.length).join('.') !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
+    this.segments = s.slice(root.length);
     return this;
   }
   /** The path below the package root: 'MOF.M1' for 'Web4MDA.MOF.M1'. */

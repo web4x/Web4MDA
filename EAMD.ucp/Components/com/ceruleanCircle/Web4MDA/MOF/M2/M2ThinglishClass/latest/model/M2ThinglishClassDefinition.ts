@@ -17,8 +17,8 @@ export class M2ThinglishClassDefinition {
       name: 'M2ThinglishClass',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2ThinglishClass',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ThinglishClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

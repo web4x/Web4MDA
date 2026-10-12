@@ -33,11 +33,11 @@ export abstract class UcpUnit<M extends Model = Model> extends File implements U
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get implements(): Array<typeof Interface> {

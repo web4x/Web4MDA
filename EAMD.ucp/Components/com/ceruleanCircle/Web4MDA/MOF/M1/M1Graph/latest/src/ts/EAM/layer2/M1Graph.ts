@@ -27,11 +27,11 @@ export class M1Graph extends UcpComponent<ClassModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M1.M1Graph';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Graph';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

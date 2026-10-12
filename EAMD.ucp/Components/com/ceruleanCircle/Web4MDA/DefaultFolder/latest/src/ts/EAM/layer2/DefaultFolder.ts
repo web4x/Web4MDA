@@ -20,11 +20,11 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static override get implements(): Array<typeof Interface> {
@@ -38,6 +38,10 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
   /** Whether the folder is there. */
   async exists(): Promise<boolean> {
     return this.refuse('exists');
+  }
+
+  existsSync(): boolean {
+    return this.refuse('existsSync');
   }
 
   /** Removes the folder and everything below it. */

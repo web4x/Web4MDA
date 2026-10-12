@@ -30,12 +30,13 @@ import { M2AbstractDependency } from "../../../../../../../M2/M2AbstractDependen
 class M1Catalog extends UcpComponent {
   ownerKeys = void 0;
   outputTail = void 0;
+  packageKey = void 0;
   constructor() {
     super();
   }
-  /** The placed unit declares its namespace like every generated class (spec/ior.md rule 9): it registers as Web4MDA.MOF.M1.M1Catalog. */
+  /** The placed unit declares its namespace like every generated class (spec/ior.md rule 9): it registers as com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog (rule 7a: below the package qualified name). */
   static get namespace() {
-    return "Web4MDA.MOF.M1";
+    return "com.ceruleanCircle.Web4MDA.MOF.M1";
   }
   static get typeArguments() {
     return { UcpComponent: [ClassModel] };
@@ -190,30 +191,52 @@ class M1Catalog extends UcpComponent {
       const keys = {};
       for (const c of this.classes()) {
         const owner = this.classNamed(layout.ownerOf(c));
-        keys[c.name] = owner.name === pkg.name ? c.namespace : Mof.key(owner.namespace, owner.name);
+        keys[c.name] = owner.name === pkg.name ? c.name === pkg.name ? Mof.key(c.namespace, c.name) : c.namespace : Mof.key(owner.namespace, owner.name);
       }
       this.ownerKeys = keys;
     }
     return this.ownerKeys;
   }
   /**
-   * The PACKAGE — DERIVED, never named (oopExpert P1): the one catalogued class that is the ROOT of its own namespace
-   * (`namespace === name`). Exactly one; anything else is refused by name.
+   * The PACKAGE — DERIVED, never named (oopExpert P1): the one catalogued class whose `Mof.key(namespace, name)` IS the
+   * package's qualified name read from the folders (spec/eamd-ucp.md rule 7a, P2b′). Exactly one; anything else is
+   * refused by name.
    */
   packageModel() {
-    const roots = this.classes().filter((c) => c.namespace === c.name);
-    const [pkg] = roots;
-    if (roots.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE class must be the root of its own namespace (the package) \u2014 found ${roots.length}: ${roots.map((c) => c.name).join(", ")}`);
+    const key = this.packageQualifiedName();
+    const found = this.classes().filter((c) => Mof.key(c.namespace, c.name) === key);
+    const [pkg] = found;
+    if (found.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE catalogued class must be the package '${key}' (Mof.key(namespace, name)) \u2014 found ${found.length}: ${found.map((c) => c.name).join(", ")}`);
     return pkg;
   }
   /**
-   * The package's QUALIFIED NAME — the namespace ROOT every catalogued namespace starts with (spec/eamd-ucp.md rule 6,
-   * P2a, oopPO R1 2026-10-12). Every reader of the package root asks HERE: none computes it from the package's name,
-   * by dropping one segment, or from a literal (AC9). Until P2b the package roots its own namespace, so this is that
-   * namespace; P2b flips `packageModel()` to D1 and this to `<namespace>.<name>` in the same commit as the migration.
+   * The package's QUALIFIED NAME — READ, never stored, from THIS module's own folder chain through the ONE reader
+   * (`UcpComponent.qualifiedName`; spec/eamd-ucp.md rule 7a, P2b′, oopPO rulings 2026-10-12). The NEAREST `Components`
+   * is the LAST folder on the chain whose qualifiedName is refused; the package is the first folder below it that holds
+   * a `latest/` (`NodeJSFolder.existsSync` — never raw fs in a reader). Resolved ONCE per catalog (memoized). Every
+   * reader of the package root asks HERE (AC9). Refused by name with no `Components` above or no package below it.
    */
   packageQualifiedName() {
-    return this.packageModel().namespace;
+    if (this.packageKey === void 0) this.packageKey = this.packageQualifiedNameOf(decodeURIComponent(new URL(".", import.meta.url).pathname));
+    return this.packageKey;
+  }
+  /**
+   * The package qualified name seen from ANY directory `dir` (absolute) — the reader `packageQualifiedName()` applies to
+   * this module's own folder, open so a gate can seed a missing `latest/` or a path outside `EAMD.ucp/Components`.
+   */
+  packageQualifiedNameOf(dir) {
+    const [top = "", ...below] = dir.replace(/\/$/, "").split("/").slice(1);
+    const rootFolder = new NodeJSFolder().init({
+      name: `/${top}`
+    });
+    const leaf = below.reduce((at, segment) => at.folder(segment), rootFolder);
+    const chain = leaf.breadcrumb.filter((f) => f instanceof DefaultFolder);
+    const components = chain.reduce((at, f, i) => M1Catalog.refusesQualifiedName(f) ? i : at, -1);
+    const root = chain[components];
+    if (root === void 0 || root.name !== "Components") throw new Error(`M1Catalog.packageQualifiedName: '${dir}' is not below EAMD.ucp/Components \u2014 there is no package root to read`);
+    const pkg = chain.slice(components + 1).find((f) => f.folder("latest").existsSync());
+    if (pkg === void 0) throw new Error(`M1Catalog.packageQualifiedName: no folder below '${root.path}' on '${dir}' holds a latest/ \u2014 there is no package`);
+    return pkg.qualifiedName;
   }
   /**
    * R7a: puts EVERY catalogued class's scenario into the live store — idempotent by construction (`put` addresses by the
@@ -300,6 +323,14 @@ class M1Catalog extends UcpComponent {
       if (to !== void 0) M1Catalog.places.set(name, to);
     }
     return [...moves.values()];
+  }
+  /** Is this folder's qualifiedName REFUSED (not strictly below an EAMD.ucp/Components)? The reader answers by throwing. */
+  static refusesQualifiedName(folder) {
+    try {
+      return folder.qualifiedName === "";
+    } catch {
+      return true;
+    }
   }
   folderAt(dir) {
     return new NodeJSFolder().init({
@@ -445,8 +476,8 @@ class M1Catalog extends UcpComponent {
       name: "M1Catalog",
       level: "M1",
       language: "",
-      namespace: "Web4MDA.MOF.M1",
-      component: "Web4MDA.MOF.M1.M1Catalog",
+      namespace: "com.ceruleanCircle.Web4MDA.MOF.M1",
+      component: "com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog",
       // the 21 classes this unit imports — DECLARED as model facts like every Definition's (oopPO ruling: never parsed
       // from the source; the gate's independent oracle checks model == code). Keeps dependants(X) complete for move().
       imports: [

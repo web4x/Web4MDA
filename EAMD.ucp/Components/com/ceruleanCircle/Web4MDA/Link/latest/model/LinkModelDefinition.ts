@@ -16,8 +16,8 @@ export class LinkModelDefinition {
       description: 'A link of a scenario unit: a remote `ior` end, OR a local ln link = a `folder` end + its file `name`; its relative path is DERIVED, never stored (eamd-ucp.md AC2). Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.Link',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.Link',
       imports: [
         new ImportModel().init({
           uuid: '8bc79bed-6d63-4c5f-b6c6-5f54b612601e',

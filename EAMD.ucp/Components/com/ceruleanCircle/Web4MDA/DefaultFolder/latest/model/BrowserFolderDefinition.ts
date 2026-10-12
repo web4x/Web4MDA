@@ -16,8 +16,8 @@ export class BrowserFolderDefinition {
       name: 'BrowserFolder',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.DefaultFolder',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.DefaultFolder',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -69,6 +69,16 @@ export class BrowserFolderDefinition {
           visibility: 'public',
           isOverride: true,
           isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: '1c5253a0-2229-44d7-9f23-87b17c0191bf',
+          name: 'existsSync',
+          returnType: 'boolean',
+          body: [
+            "return this.refuse('existsSync');",
+          ],
+          visibility: 'public',
+          isOverride: true,
         }),
         new MethodModel().init({
           uuid: '36f2d8b8-f373-4c0e-8a00-ea8c03f88d0c',

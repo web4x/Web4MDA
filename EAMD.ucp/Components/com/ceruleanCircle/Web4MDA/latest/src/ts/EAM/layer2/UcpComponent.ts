@@ -28,11 +28,11 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get implements(): Array<typeof Interface> {
@@ -83,6 +83,13 @@ export abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> i
    */
   override get children(): readonly UcpUnit[] {
     return Object.freeze([...this.heldUnits]);
+  }
+
+  get qualifiedName(): string {
+    const crumb = this.breadcrumb; // rule 1: walk parent up, root → self (eamd-ucp rule 7a: EAMD.ucp is the ONLY root)
+    const components = crumb.reduce((at, f, i) => (f.name === 'Components' && crumb[i - 1]?.name === 'EAMD.ucp' ? i : at), -1); // the NEAREST enclosing EAMD.ucp is the one root seen from here (oopPO 2026-10-12): a checkout nested in another root reads its own
+    if (components < 0 || components === crumb.length - 1) throw new Error(`${this.constructor.name} '${this.path}': not below EAMD.ucp/Components — a namespace is READ from its folder path below Components, there is no other root`);
+    return crumb.slice(components + 1).map((f) => f.name).join('.'); // every folder below Components is a namespace segment, the UcpComponent folder included
   }
 
   /** Holds `child`: it becomes a child AND this becomes its parent, so its path is derived from here. A raw File is refused. */

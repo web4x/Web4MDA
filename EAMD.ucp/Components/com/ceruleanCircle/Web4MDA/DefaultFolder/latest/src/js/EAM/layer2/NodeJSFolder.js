@@ -9,11 +9,11 @@ export class NodeJSFolder extends DefaultFolder {
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static get typeArguments() {
@@ -29,6 +29,12 @@ export class NodeJSFolder extends DefaultFolder {
       if (NodeJSFile.isMissing(error)) return false;
       throw error;
     }
+  }
+
+  existsSync() {
+    const fs = globalThis.process?.getBuiltinModule?.('node:fs');
+    if (fs === undefined) return this.refuse('existsSync');
+    return fs.statSync(this.path, { throwIfNoEntry: false })?.isDirectory() === true;
   }
 
   async remove() {

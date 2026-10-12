@@ -17,8 +17,8 @@ export class InternetProfileDefinition {
       description: 'TAG_INTERNET_IOP: the IIOP profile — `<host>:<port>` and the object key. Spec 14 I1.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.Ior',
-      component: 'Web4MDA.Ior.InternetProfile',
+      namespace: 'com.ceruleanCircle.Web4MDA.Ior',
+      component: 'com.ceruleanCircle.Web4MDA.Ior.InternetProfile',
       isEntry: true,
       typeArguments: { TaggedProfile: ['InternetProfileModel'] },
       imports: [

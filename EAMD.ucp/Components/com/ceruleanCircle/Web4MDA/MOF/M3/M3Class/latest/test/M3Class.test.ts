@@ -260,7 +260,7 @@ describe('M3Class', () => {
       expect(files.length, level).toBeGreaterThan(0);
       for (const name of files) {
         if (exempt.includes(`MOF/${level}/${name}`)) continue;
-        const entry = catalog.classes().find((c) => c.name === name && c.namespace === `Web4MDA.MOF.${level}`);
+        const entry = catalog.classes().find((c) => c.name === name && c.namespace === `${catalog.packageQualifiedName()}.MOF.${level}`); // rule 7a: the root is ASKED of the reader
         expect(entry, `${level}/${name} has no MOF.${level} catalog entry`).toBeDefined();
         if (entry === undefined) continue;
         expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${level}/${name}`).toBe(new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString());
@@ -423,7 +423,7 @@ describe('M3Class', () => {
   });
 
   it('the MOF reproduce gate is failable at M1 AND M2 too: a DRIFT seeded into one method body of an M1 and an M2 entry no longer matches its src file (seed -> RED)', () => {
-    for (const level of ['Web4MDA.MOF.M1', 'Web4MDA.MOF.M2']) {
+    for (const level of ['M1', 'M2'].map((l) => `${new M1Catalog().init().packageQualifiedName()}.MOF.${l}`)) { // rule 7a: rooted at the reader's qualified name
       const entry = new M1Catalog().init().classes().find((c) => c.namespace === level && c.methods.some((m) => m.body.length > 0));
       if (entry === undefined) throw new Error(`fixture: no ${level} entry with a method body`);
       const src = new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString();

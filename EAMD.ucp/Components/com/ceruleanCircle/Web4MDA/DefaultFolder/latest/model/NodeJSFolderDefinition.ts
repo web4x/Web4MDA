@@ -17,8 +17,8 @@ export class NodeJSFolderDefinition {
       name: 'NodeJSFolder',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.DefaultFolder',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.DefaultFolder',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -61,6 +61,18 @@ export class NodeJSFolderDefinition {
           visibility: 'public',
           isOverride: true,
           isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'ad008cb0-71e6-4d60-9ca2-db693eccada7',
+          name: 'existsSync',
+          returnType: 'boolean',
+          body: [
+            "const fs = globalThis.process?.getBuiltinModule?.('node:fs');",
+            "if (fs === undefined) return this.refuse('existsSync');",
+            'return fs.statSync(this.path, { throwIfNoEntry: false })?.isDirectory() === true;',
+          ],
+          visibility: 'public',
+          isOverride: true,
         }),
         new MethodModel().init({
           uuid: 'a4edc998-1d8b-468f-b391-e60872ae088d',

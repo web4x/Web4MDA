@@ -19,11 +19,11 @@ export class M1Sample extends UcpComponent {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M1';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M1.M1Sample';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Sample';
   }
 
   static get typeArguments() {

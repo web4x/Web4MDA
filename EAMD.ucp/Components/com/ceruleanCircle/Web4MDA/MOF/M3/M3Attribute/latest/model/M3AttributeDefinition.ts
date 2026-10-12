@@ -16,8 +16,8 @@ export class M3AttributeDefinition {
       name: 'M3Attribute',
       level: 'M3',
       language: '',
-      namespace: 'Web4MDA.MOF.M3',
-      component: 'Web4MDA.MOF.M3.M3Attribute',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute',
       isEntry: true,
       typeArguments: { M3Element: ['AttributeModel'] },
       imports: [

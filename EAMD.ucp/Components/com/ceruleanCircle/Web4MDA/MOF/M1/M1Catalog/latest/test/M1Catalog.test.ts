@@ -1150,9 +1150,10 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(audit.violations([held]).oracleOff, 'own-namespace seed').toEqual([held.name]);
     expect(audit.violations([held]).authoredOff).toEqual([held.name]);
     const pkg = audit.packageName();
-    const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === pkg);
+    const qualified = new M1Catalog().init().packageQualifiedName(); // rule 7a: package-owned classes sit IN the qualified name
+    const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === qualified);
     if (owned === undefined) throw new Error('fixture: no package-owned class in the package namespace');
-    owned.component = Mof.key(pkg, pkg); // the Mof.key form P1 corrected ('Web4MDA.Web4MDA')
+    owned.component = Mof.key(qualified, pkg); // the doubled Mof.key form P1 corrected, on the 7a root ('<qualified>.Web4MDA')
     expect(audit.violations([owned]), 'Mof.key-form seed').toEqual({ authoredOff: [owned.name], oracleOff: [owned.name], codeOff: [owned.name], folderOff: [owned.name] });
     const [unit] = audit.stored();
     if (unit === undefined) throw new Error('fixture: an empty live store');
@@ -1162,11 +1163,12 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
         super();
       }
       override classes(): ClassModel[] {
-        return [...super.classes(), new ClassModel().init({ name: 'SecondRoot', level: 'M1', language: '', namespace: 'SecondRoot', component: 'SecondRoot' })];
+        const at = super.classes().find((c) => c.name === pkg)?.namespace ?? ''; // rule 7a: a SECOND class AT the package qualified name (<ns>.<name>), marked by its component
+        return [...super.classes(), new ClassModel().init({ name: pkg, level: 'M1', language: '', namespace: at, component: 'SecondRoot' })];
       }
     }
     expect(() => new TwoRoots().init().packageModel(), 'exactly ONE package is failable, not assumed').toThrow(/found 2/);
-    expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`${pkg}.*SecondRoot|SecondRoot.*${pkg}`));
+    expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`found 2: ${pkg}, ${pkg}`));
   });
 
   it('S4b INTERIM root refusals -> RED BY NAME (oopPO ruling, spec 3bf55984): the package folder found 0 times (no EAMD.ucp/Components at all), and found TWICE at its shallowest depth — both paths named', async () => {
@@ -1203,7 +1205,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
     // the counts LAST — they can only confirm what the named checks already proved
     expect(links.length, 'one link per Index unit (classes + parts)').toBe(live().files().length);
-    expect(links.filter((l) => l.startsWith('EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/')).length, 'the class links').toBe(catalog.classes().length);
+    expect(links.filter((l) => l.startsWith(`EAMD.ucp/Scenario/type/${catalog.packageQualifiedName().split('.').join('/')}/ClassModel/latest/`)).length, 'the class links').toBe(catalog.classes().length);
     expect(recorded.size).toBe(links.length);
     expect(new Set(links).size).toBe(links.length);
   });
@@ -1550,7 +1552,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(classLinks.map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort()).toEqual([a.uuid, b.uuid].sort()); // each resolves to its OWN unit
   }, 25000);
 
-  it('ruling D — every committed Index file IS its ClassModel as itself: ior names Web4MDA.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
+  it('ruling D — every committed Index file IS its ClassModel as itself: ior names <package qualified name>.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const files = live().files();
@@ -1561,9 +1563,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       const stored = JSON.parse(readFileSync(f, 'utf8'));
       const problems = [];
       const owner = stored.ownerIor === '';
-      if (owner && stored.ior !== `ior:instance://localhost:8080/Web4MDA.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`);
-      if (!owner && !new RegExp(`^ior:instance://localhost:8080/Web4MDA\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
-      if (!owner && !/^ior:instance:\/\/localhost:8080\/Web4MDA\.\w+Model\.latest\/[0-9a-f-]{36}$/.test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`);
+      if (owner && stored.ior !== `ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName()}.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`); // spec/eamd-ucp.md:72 @985e23841 (rule 7a): the class key is rooted at the package QUALIFIED name
+      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
+      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.\\w+Model\\.latest/[0-9a-f-]{36}$`).test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`);
       if ('model' in stored.model) problems.push('model.model nesting');
       if (stored.model.uuid !== uuid) problems.push(`model.uuid ${stored.model.uuid}`);
       if (!Array.isArray(stored.model.links) || !Array.isArray(stored.model.copies)) problems.push('links/copies');
@@ -1787,7 +1789,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     if (victim === undefined) throw new Error('fixture: empty catalog');
     const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
     writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.GhostModel.latest/')); // the seed
-    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow("ScenarioIndex.get: 'Web4MDA.GhostModel' is not a loaded unit class (ior.md rule 9)");
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`ScenarioIndex.get: '${new M1Catalog().init().packageQualifiedName()}.GhostModel' is not a loaded unit class (ior.md rule 9)`);
   }, 13000);
 });
 
@@ -2085,15 +2087,17 @@ class CarrierAudit {
   private own(name: string, key: string): string {
     return String(Reflect.get(this.loaded.ctor(name) as object, key) ?? '');
   }
-  /** The package, DERIVED from the LOADED classes: the one whose own namespace getter IS its name — exactly one. */
+  /** The package, DERIVED from the LOADED classes: the one whose own `<namespace>.<name>` IS the package qualified name the catalog READS from the folders (rule 7a, AC9) — exactly one. */
   packageName(): string {
-    const roots = this.classes.filter((c) => this.own(c.name, 'namespace') === c.name).map((c) => c.name);
-    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must be the root of its own namespace — found ${roots.join(', ')}`);
+    const qualified = this.catalog.packageQualifiedName();
+    const roots = this.classes.filter((c) => `${this.own(c.name, 'namespace')}.${c.name}` === qualified).map((c) => c.name);
+    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must BE the package '${qualified}' (<own namespace>.<name>) — found ${roots.join(', ')}`);
     return roots[0] ?? '';
   }
   /** The oracle key: a class the package owns keys as its OWN namespace (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
   oracle(c: ClassModel): string {
     const owner = this.ownerOf(c);
+    if (c.name === this.packageName()) return Mof.key(this.own(c.name, 'namespace'), c.name); // rule 7a: the PACKAGE keys at its qualified name (its namespace sits one level above it)
     return owner === this.packageName() ? this.own(c.name, 'namespace') : Mof.key(this.own(owner, 'namespace'), owner);
   }
   ownNamespaceDiffers(models: ClassModel[]): ClassModel[] {

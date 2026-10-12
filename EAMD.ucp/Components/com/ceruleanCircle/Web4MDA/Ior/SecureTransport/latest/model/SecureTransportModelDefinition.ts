@@ -17,8 +17,8 @@ export class SecureTransportModelDefinition {
       description: 'TAG_SSL_SEC_TRANS (tag 20): TLS required, and the TLS port. Spec 14 I3.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.Ior',
-      component: 'Web4MDA.Ior.SecureTransport',
+      namespace: 'com.ceruleanCircle.Web4MDA.Ior',
+      component: 'com.ceruleanCircle.Web4MDA.Ior.SecureTransport',
       imports: [
         new ImportModel().init({
           uuid: '8a3d00ef-5975-477e-83fe-c6db91b480e2',

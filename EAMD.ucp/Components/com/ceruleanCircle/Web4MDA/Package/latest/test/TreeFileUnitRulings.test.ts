@@ -124,7 +124,8 @@ class Placement {
    * `<namespace below the Package>/latest` (M3Element, Web4MDA.MOF.M3 -> MOF/M3/latest). An underived `latest` stays RED both ways.
    */
   homes(models: ClassModel[], packageName: string): string[] {
-    const below = (ns: string): string[] => (ns.split('.')[0] === packageName ? ns.split('.').slice(1) : []);
+    const root = new M1Catalog().init().packageQualifiedName().split('.'); // spec/eamd-ucp.md:72 @985e23841 (rule 7a, ONE ROOT): namespaces are rooted at the package QUALIFIED name — never its first bare segment
+    const below = (ns: string): string[] => (ns.split('.').slice(0, root.length).join('.') === root.join('.') ? ns.split('.').slice(root.length) : []);
     return [...new Set(models.filter((m) => m.isAbstract && below(m.namespace).length > 0).map((m) => `${below(m.namespace).join('/')}/latest`))];
   }
 }

@@ -44,14 +44,19 @@ class MofComponents {
 }
 
 /** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at the package segment, never empty — read by RULE. */
-const ROOT = 'Web4MDA';
+const ROOT = new M1Catalog().init().packageQualifiedName(); // AC9 + rule 7a: the package root is ASKED of the one reader (it reads the folders), never typed
 class RelativeNamespace {
   private segments: string[] = [];
   constructor() {}
   init(namespace: string): this {
     const s = namespace.split('.');
-    if (namespace === '' || s[0] !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
-    this.segments = s.slice(1);
+    const root = ROOT.split('.');
+    if (namespace === root.slice(0, -1).join('.')) {
+      this.segments = []; // rule 7a: the PACKAGE's own namespace sits one level above the root it defines — relative '' like the root itself
+      return this;
+    }
+    if (namespace === '' || s.slice(0, root.length).join('.') !== ROOT) throw new Error(`oracle: namespace '${namespace}' is not rooted at '${ROOT}' (I4c)`);
+    this.segments = s.slice(root.length);
     return this;
   }
   /** 'MOF.M2' for 'Web4MDA.MOF.M2'; '' for the package root itself. */

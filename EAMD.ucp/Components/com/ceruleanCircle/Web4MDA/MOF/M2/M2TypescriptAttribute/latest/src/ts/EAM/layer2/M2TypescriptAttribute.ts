@@ -9,11 +9,11 @@ export class M2TypescriptAttribute extends M2AbstractAttribute {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2TypescriptAttribute';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptAttribute';
   }
 
   override toSource(): string {

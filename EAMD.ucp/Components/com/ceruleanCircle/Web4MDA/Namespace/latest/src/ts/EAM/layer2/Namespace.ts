@@ -13,11 +13,11 @@ export class Namespace extends DefaultFolder {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Namespace';
+    return 'com.ceruleanCircle.Web4MDA.Namespace';
   }
 
   /**

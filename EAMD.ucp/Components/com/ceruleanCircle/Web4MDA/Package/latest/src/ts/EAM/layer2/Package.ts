@@ -14,11 +14,11 @@ export class Package extends UcpComponent<PackageModel> {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Package';
+    return 'com.ceruleanCircle.Web4MDA.Package';
   }
 
   static override get typeArguments(): Record<string, Array<abstract new () => object>> {

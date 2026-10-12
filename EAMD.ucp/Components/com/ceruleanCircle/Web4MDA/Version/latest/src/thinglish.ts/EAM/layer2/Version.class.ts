@@ -7,11 +7,11 @@ export class Version extends Namespace {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.Version';
+    return 'com.ceruleanCircle.Web4MDA.Version';
   }
 
   static latest(component: UcpComponent): Version {

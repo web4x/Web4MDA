@@ -156,6 +156,10 @@ class RelativeNamespace {
   init(namespace: string, root: string, of: string = ''): this {
     const s = namespace.split('.');
     const r = root.split('.');
+    if (of !== '' && `${namespace}.${of}` === root) {
+      this.segments = []; // rule 7a: the PACKAGE sits AT the root it defines — no segments below it
+      return this;
+    }
     if (namespace === '' || s.slice(0, r.length).join('.') !== root) throw new Error(`oracle: namespace '${namespace}' of '${of}' is not rooted at '${root}' (I4c, P2a)`);
     this.segments = s.slice(r.length);
     return this;

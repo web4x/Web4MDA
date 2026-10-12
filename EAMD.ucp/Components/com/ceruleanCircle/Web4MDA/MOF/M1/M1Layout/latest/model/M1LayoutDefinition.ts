@@ -18,8 +18,8 @@ export class M1LayoutDefinition {
       name: 'M1Layout',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA.MOF.M1',
-      component: 'Web4MDA.MOF.M1.M1Layout',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -543,6 +543,7 @@ export class M1LayoutDefinition {
           ],
           returnType: 'string[]',
           body: [
+            'if (c.name === this.packageName) return []; // the PACKAGE sits AT the root it defines (rule 7a: its namespace is one level above its qualified name) — no segments below it',
             "const segments = c.namespace.split('.');",
             "const root = this.packageQualified.split('.'); // the package QUALIFIED name, all its segments (P2a) — never one segment by assumption",
             "if (segments.slice(0, root.length).join('.') !== this.packageQualified || segments.some((s) => s === '')) throw new Error(`M1Layout: ${c.name} has namespace '${c.namespace}' — a namespace is rooted at the package qualified name '${this.packageQualified}', never empty (Tron, I4c; P2a)`);",

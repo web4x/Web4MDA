@@ -17,8 +17,8 @@ export class ScenarioIndexModelDefinition {
       description: 'The model generates the `ScenarioIndexModel` class; `M1Catalog.load()` collects it (rule 5). Spec 13 S3.',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.ScenarioIndex',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.ScenarioIndex',
       imports: [
         new ImportModel().init({
           uuid: 'a0447ef0-85bd-4969-bc77-9bb06cc6ad90',

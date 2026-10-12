@@ -102,7 +102,8 @@ describe('OWNED MODEL PLACEMENT · scrutiny 1 (oopTester): ownership is NOT an a
   });
 
   it('a ROOT owner\'s model placed in a NON-EMPTY container still follows its owner — never the container', () => {
-    const seed = { PackageModel: 'Web4MDA.Ior', LinkModel: 'Web4MDA.Ior' };
+    const ior = `${new M1Catalog().init().packageQualifiedName()}.Ior`; // rule 7a: rooted at the reader's qualified name
+    const seed = { PackageModel: ior, LinkModel: ior };
     const { catalog, layout } = new Replaced().init(seed).layout();
     const owners = Object.keys(seed).map((name) => `${name} -> ${layout.ownerOf(catalog.classNamed(name))} (container ${layout.containerOf(catalog.classNamed(name))})`);
     expect(owners).toEqual(['PackageModel -> Package (container Ior)', 'LinkModel -> Link (container Ior)']);

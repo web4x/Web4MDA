@@ -18,8 +18,8 @@ export class M3ClassDefinition {
       name: 'M3Class',
       level: 'M3',
       language: '',
-      namespace: 'Web4MDA.MOF.M3',
-      component: 'Web4MDA.MOF.M3.M3Class',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Class',
       isEntry: true,
       typeArguments: { M3Element: ['ClassModel'] },
       imports: [

@@ -11,11 +11,11 @@ export class M2AbstractClass extends M2TypescriptClass {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static override get component(): string {
-    return 'Web4MDA.MOF.M2.M2AbstractClass';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass';
   }
 
   override create(classModel: ClassModel): M1Class {

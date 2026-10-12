@@ -28,10 +28,10 @@ version           = "latest" | "prod" | tag ;`;
   }
 
   static get namespace() {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static get component() {
-    return 'Web4MDA.ThinglishGrammar';
+    return 'com.ceruleanCircle.Web4MDA.ThinglishGrammar';
   }
 }

@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8133c3e0-dffb-4466-afb6-ce2bfbe50f73",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/8133c3e0-dffb-4466-afb6-ce2bfbe50f73",
   "model": {
     "uuid": "8133c3e0-dffb-4466-afb6-ce2bfbe50f73",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "Every file below a folder, depth first (a link counts as a file); none when the folder does not exist.",
     "parameters": [
-      "ior:instance://localhost:8080/Web4MDA.ParameterModel.latest/d8a44058-634e-475c-9d72-da7f55bf5be8"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/d8a44058-634e-475c-9d72-da7f55bf5be8"
     ],
     "returnType": "Promise<DefaultFile[]>",
     "body": [
@@ -29,10 +29,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/MethodModel/latest/filesUnder.8133c3e0-dffb-4466-afb6-ce2bfbe50f73.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/filesUnder.8133c3e0-dffb-4466-afb6-ce2bfbe50f73.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/filesUnder.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

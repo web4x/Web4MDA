@@ -88,7 +88,8 @@ describe('plan d729ecd I4 — UcpComponent.move(target): a PURE STATE CHANGE of 
         expect(start + count - 1, `${file}: hunk inside the literal`).toBeLessThan(close);
       }
       const changed = scratch.git('diff', '-U0', '--', file).split('\n').filter((l) => /^[-+] /.test(l)); // I4c: the diff is ONE value
-      expect(changed, file).toEqual(["-      namespace: 'Web4MDA.Ior',", "+      namespace: 'Web4MDA',"]);
+      const root = new M1Catalog().init().packageQualifiedName(); // rule 7a: the root is ASKED of the reader, never typed
+      expect(changed, file).toEqual([`-      namespace: '${root}.Ior',`, `+      namespace: '${root}',`]);
     }
   }, 120000);
 
@@ -129,7 +130,7 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
       for (const target of ['', 'Ior']) await expect(unit.move(target, catalog), `${ctor.name} -> '${target}'`).rejects.toThrow(new RegExp(`the subject '${ctor.name}' is not a component`));
     }
     const packaged = catalog.classNamed('Ior'); // the seed: Ior is packaged IN RepositoryId (its ONE location fact), so RepositoryId -> Ior is a cycle
-    packaged.namespace = `Web4MDA.${MOVED}`;
+    packaged.namespace = `${catalog.packageQualifiedName()}.${MOVED}`;
     await expect(new RepositoryId().move('Ior', seeded([], { Ior: packaged }))).rejects.toThrow(/a cycle/);
     await expect(new RepositoryId().move('Ior', seeded([], {}))).rejects.toThrow(/persist reached/); // GREEN without the seed
   });

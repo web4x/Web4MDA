@@ -83,6 +83,17 @@ class Propagates {
   }
 }
 
+/** The ONE ruled sync member (oopPO ruling 2026-10-12, P2b′): NodeJSFolder.existsSync — a reader's SYNCHRONOUS existence check. NAMED and COUNTED: cut from the scan EXACTLY once, so any OTHER sync call still REDs. */
+class RuledSync {
+  private static readonly member = /\n {2}(override )?existsSync\(\)(: boolean)? \{\n[\s\S]*?\n {2}\}\n/g;
+  constructor() {}
+  without(text: string, file: string): string {
+    const hits = text.match(RuledSync.member) ?? [];
+    if (hits.length !== 1) throw new Error(`RuledSync: ${file} must hold EXACTLY ONE ruled existsSync — found ${hits.length}`);
+    return text.replace(RuledSync.member, '\n');
+  }
+}
+
 describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = the layer-2 contract; NodeJSFile/NodeJSFolder implement it over fs/promises', () => {
   const tmp = new Scratch().at(import.meta.url).fixture('web4mda-nodejs');
   afterAll(() => rmSync(tmp, { recursive: true, force: true }));
@@ -143,7 +154,7 @@ describe('spec/component-model.md AC1 (inc 1) — DefaultFile/DefaultFolder = th
     const rule = new SyncFallback().init();
     for (const f of [new Source().init().of('NodeJSFile'), new Source().init().of('NodeJSFolder')]) {
       const text = readFileSync(f, 'utf8');
-      expect(rule.in(text), f).toEqual([]);
+      expect(rule.in(f.endsWith('/NodeJSFolder.ts') ? new RuledSync().without(text, f) : text), f).toEqual([]);
       expect(text, f).toMatch(/await import\('node:fs\/promises'\)/);
     }
     expect(rule.in("const fs = await import('node:fs');\nfs.readFileSync(this.path, 'utf8');")).toEqual(['sync call readFileSync']); // the seed: a sync fallback

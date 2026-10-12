@@ -18,8 +18,8 @@ export class NpmPackageDefinition {
       name: 'NpmPackage',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.NpmPackage',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.NpmPackage',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmPackageModel'] },
       imports: [

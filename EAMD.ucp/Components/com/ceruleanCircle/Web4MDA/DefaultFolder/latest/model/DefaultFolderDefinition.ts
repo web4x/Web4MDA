@@ -17,8 +17,8 @@ export class DefaultFolderDefinition {
       name: 'DefaultFolder',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.DefaultFolder',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.DefaultFolder',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -59,6 +59,15 @@ export class DefaultFolderDefinition {
           ],
           visibility: 'public',
           isAsync: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e2891e55-7c26-460b-8790-021b05e5aeca',
+          name: 'existsSync',
+          returnType: 'boolean',
+          body: [
+            "return this.refuse('existsSync');",
+          ],
+          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: '08d27a8f-3b6c-484d-95b6-61378e556fab',

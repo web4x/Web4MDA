@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/Web4MDA.ClassModel.latest/6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2",
   "model": {
     "uuid": "6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2",
     "references": [],
@@ -10,8 +10,8 @@
     "description": "a Web4MDA unit",
     "level": "M1",
     "language": "",
-    "namespace": "Web4MDA",
-    "component": "Web4MDA.DefaultFile",
+    "namespace": "com.ceruleanCircle.Web4MDA",
+    "component": "com.ceruleanCircle.Web4MDA.DefaultFile",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,
@@ -23,28 +23,28 @@
       ]
     },
     "imports": [
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/c70620b9-16cc-4020-a680-ba4d762c2502",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/2f05aa45-dd66-4006-84c4-0e22c9a4ec3a",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/3eb36dc8-e8ec-4bc2-9650-9459cf92d374",
-      "ior:instance://localhost:8080/Web4MDA.ImportModel.latest/f7932d85-a217-4cc4-8619-cf90ea56a0c3"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/c70620b9-16cc-4020-a680-ba4d762c2502",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/2f05aa45-dd66-4006-84c4-0e22c9a4ec3a",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/3eb36dc8-e8ec-4bc2-9650-9459cf92d374",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/f7932d85-a217-4cc4-8619-cf90ea56a0c3"
     ],
     "attributes": [],
     "methods": [
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b603d15d-9216-4df4-b80b-29b07bbbe2e6",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/b79e02e5-107e-469e-a288-e683d0b8d76f",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/5a09b116-d7c6-435e-9db2-553324f22a56",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/c9d07819-82ed-4515-8e4f-39867e9ee64e",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/4cb80ae1-c2af-4e63-9618-7286c7baf25e",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/188e5113-c972-43f1-a868-4be452b8a3e5",
-      "ior:instance://localhost:8080/Web4MDA.MethodModel.latest/8adaf1e1-7c2c-4d26-96cb-afb817583eae"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/b603d15d-9216-4df4-b80b-29b07bbbe2e6",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/b79e02e5-107e-469e-a288-e683d0b8d76f",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/5a09b116-d7c6-435e-9db2-553324f22a56",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/c9d07819-82ed-4515-8e4f-39867e9ee64e",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/4cb80ae1-c2af-4e63-9618-7286c7baf25e",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/188e5113-c972-43f1-a868-4be452b8a3e5",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/8adaf1e1-7c2c-4d26-96cb-afb817583eae"
     ],
     "relationships": [
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/7e28cd4c-dc4e-4d80-9012-2ecb388edb37",
-      "ior:instance://localhost:8080/Web4MDA.RelationshipModel.latest/b46607c9-226a-4793-b4f1-77c8c943e2e4"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/7e28cd4c-dc4e-4d80-9012-2ecb388edb37",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/b46607c9-226a-4793-b4f1-77c8c943e2e4"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/Web4MDA/ClassModel/latest/DefaultFile.6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/DefaultFile.6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2.scenario.json"
     ],
     "copies": []
   },

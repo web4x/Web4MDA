@@ -16,8 +16,8 @@ export class M2ES2020AttributeDefinition {
       name: 'M2ES2020Attribute',
       level: 'M2',
       language: '',
-      namespace: 'Web4MDA.MOF.M2',
-      component: 'Web4MDA.MOF.M2.M2ES2020Attribute',
+      namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
+      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Attribute',
       isEntry: true,
       imports: [
         new ImportModel().init({

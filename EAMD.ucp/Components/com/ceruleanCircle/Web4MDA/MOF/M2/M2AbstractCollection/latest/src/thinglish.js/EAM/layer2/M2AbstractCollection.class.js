@@ -9,11 +9,11 @@ export class M2AbstractCollection extends M2AbstractRelationship {
   }
 
   static get namespace() {
-    return 'Web4MDA.MOF.M2';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2';
   }
 
   static get component() {
-    return 'Web4MDA.MOF.M2.M2AbstractCollection';
+    return 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractCollection';
   }
 
   get multiplicity() {

@@ -17,11 +17,11 @@ export class BrowserFolder extends DefaultFolder implements Process {
   }
 
   static override get namespace(): string {
-    return 'Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA';
   }
 
   static override get component(): string {
-    return 'Web4MDA.DefaultFolder';
+    return 'com.ceruleanCircle.Web4MDA.DefaultFolder';
   }
 
   static override get implements(): Array<typeof Interface> {
@@ -34,6 +34,10 @@ export class BrowserFolder extends DefaultFolder implements Process {
 
   override async exists(): Promise<boolean> {
     return (await FileServer.ask(this, 'folder.exists')) === true;
+  }
+
+  override existsSync(): boolean {
+    return this.refuse('existsSync');
   }
 
   override async remove(): Promise<this> {

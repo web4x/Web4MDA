@@ -53,12 +53,12 @@ class FolderLaw {
     const layout = this.catalog.homeLayout('');
     const pkg = layout.packageName;
     const root = this.folderNamespace(layout.classFolder(pkg, 'ts'));
-    expect(root.endsWith(`.${pkg}.latest`), root).toBe(true);
-    const prefix = root.slice(0, -`.${pkg}.latest`.length);
+    expect(root, 'the package folder IS its qualified name (rule 7a)').toBe(`${this.catalog.packageQualifiedName()}.latest`);
     return [...this.catalog.classes(), this.catalog.placedModel()]
       .filter((c) => {
         const held = layout.heldBy(c);
-        return this.folderNamespace(this.place(layout, c)) !== `${prefix}.${c.namespace}${held === '' ? '' : `.${held}`}.latest`;
+        const expected = c.name === pkg ? `${c.namespace}.${c.name}.latest` : `${c.namespace}${held === '' ? '' : `.${held}`}.latest`; // rule 7a: the stored namespace IS the folder path below Components (no deployment prefix); the PACKAGE sits one level above its own folder
+        return this.folderNamespace(this.place(layout, c)) !== expected;
       })
       .map((c) => c.name)
       .sort();
@@ -69,7 +69,7 @@ class FolderLaw {
     return this.catalog
       .classes()
       .filter((c) => layout.heldBy(c) === '')
-      .filter((c) => [...c.namespace.split('.')].reverse().find((s) => layout.isPackageSegment(s)) !== layout.ownerOf(c))
+      .filter((c) => [...c.namespace.split('.'), ...(c.name === layout.packageName ? [c.name] : [])].reverse().find((s) => layout.isPackageSegment(s)) !== layout.ownerOf(c)) // rule 7a: the PACKAGE sits one level above its own segment — its key carries it
       .map((c) => c.name)
       .sort();
   }
@@ -91,7 +91,8 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
     const layout = catalog.homeLayout('');
     expect(layout).toBeInstanceOf(M1Layout); // the subject is REACHED, not only typed (H5m re-gate: a type-only import is no reach)
     const ns = (n: string): string => catalog.classes().find((c) => c.name === n)?.namespace ?? '';
-    expect([ns('M3Element'), ns('NameUuid')]).toEqual(['Web4MDA.MOF.M3', 'Web4MDA']);
+    const q = new M1Catalog().init().packageQualifiedName(); // rule 7a: rooted at the qualified name, asked of the reader
+    expect([ns('M3Element'), ns('NameUuid')]).toEqual([`${q}.MOF.M3`, q]);
     expect(layout.classFolder('M3Element', 'ts').path).toMatch(/\/Web4MDA\/MOF\/M3\/latest\/src\/ts\/EAM\/layer2$/);
     expect(layout.classFolder('NameUuid', 'ts').path).toMatch(/\/Web4MDA\/latest\/src\/ts\/EAM\/layer2$/);
   });
@@ -100,7 +101,7 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
     const catalog = new M1Catalog().init();
     const oldRule = (layout: M1Layout, c: ClassModel): UcpComponent => (layout.heldBy(c) === '' ? layout.packageUnitFolder(c, 'ts') : layout.classFolder(c.name, 'ts'));
     const layout = catalog.homeLayout('');
-    const deep = catalog.classes().filter((c) => layout.heldBy(c) === '' && c.namespace !== catalog.packageQualifiedName()).map((c) => c.name).sort(); // derived
+    const deep = catalog.classes().filter((c) => layout.heldBy(c) === '' && c.name !== layout.packageName && c.namespace !== catalog.packageQualifiedName()).map((c) => c.name).sort(); // derived
     expect(deep).toContain('M3Element');
     expect(new FolderLaw().init(catalog, oldRule).folderMismatches).toEqual(deep);
   });
@@ -108,12 +109,13 @@ describe('I4d (Tron 2026-10-05): EVERY namespace maps to a folder — placement 
   it('is failable: a model LEFT BEHIND by its moving component (the I5 hole: ObjectKey moves OUT of Ior, ObjectKeyModel still Web4MDA.Ior) is RED', () => {
     // RESTORED to its I4d biting form (oopTester's seed, oopPO I5c): FIXED names, never a pair derived from the current placement
     // (a derived pair agrees with the regression it should catch). Post-I5 both sit in Web4MDA.Ior, so the owner moves OUT.
-    const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA' });
+    const seeded = new Seeded().init().seed({ ObjectKey: new M1Catalog().init().packageQualifiedName() });
     expect(new FolderLaw().init(seeded).folderMismatches).toEqual(['ObjectKeyModel']);
   });
 
   it('is failable: a shared unit whose rule-6 Package CHANGES but whose namespace keeps the old Package segment is RED (seed: ObjectKey + its model moved INTO M2OoshClass, which thereby becomes a Package — the sole user of NameUuid)', () => {
-    const seeded = new Seeded().init().seed({ ObjectKey: 'Web4MDA.MOF.M2.M2OoshClass', ObjectKeyModel: 'Web4MDA.MOF.M2.M2OoshClass' });
+    const away = `${new M1Catalog().init().packageQualifiedName()}.MOF.M2.M2OoshClass`;
+    const seeded = new Seeded().init().seed({ ObjectKey: away, ObjectKeyModel: away });
     expect(new FolderLaw().init(seeded).folderMismatches).toEqual([]); // every folder still follows its namespace
     expect(new FolderLaw().init(seeded).packageMismatches).toEqual(['NameUuid']); // rule 6 now selects M2OoshClass for it; its namespace still says Web4MDA — the segment a move() must rewrite
   });

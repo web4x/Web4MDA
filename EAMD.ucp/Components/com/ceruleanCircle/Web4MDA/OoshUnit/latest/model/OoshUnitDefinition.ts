@@ -17,8 +17,8 @@ export class OoshUnitDefinition {
       name: 'OoshUnit',
       level: 'M1',
       language: '',
-      namespace: 'Web4MDA',
-      component: 'Web4MDA.OoshUnit',
+      namespace: 'com.ceruleanCircle.Web4MDA',
+      component: 'com.ceruleanCircle.Web4MDA.OoshUnit',
       isEntry: true,
       typeArguments: { UcpComponent: ['OoshUnitModel'] },
       imports: [

@@ -8,10 +8,10 @@ export class TaggedComponentModel extends ItemModel {
   }
 
   static get namespace() {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 
   static get component() {
-    return 'Web4MDA.Ior';
+    return 'com.ceruleanCircle.Web4MDA.Ior';
   }
 }
