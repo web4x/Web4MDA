@@ -575,6 +575,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   // max = a false RED 1 run in 6. Every run RECORDS its reading (GateMetrics, asserted present). Smaller slowdowns are NOT a
   // claimed catch; ~10% regressions (held root reverted, every segment folder rebuilt per link) stay GREEN under it — N1 catches those.
   const FIRST_STORE_CPU_RATIO = 11.8; // separation-derived (F4): whole-suite clean max 10.431 < 11.8 < seed x3 min 13.152 (n=11 / 6)
+  const REFERENCE_SAMPLES = 9; // MEASUREMENT k (F4 round 2): the campaign records 9 samples so the FINAL k is derived from them, offline, as the first k of 9
   const REFERENCE_CPU_FLOOR = 0.1; // 0.25 x min reference reading 0.51 CPU-s (over the 18 F1 runs above) = 0.13, rounded DOWN to a 0.05 step = 0.10; re-checked whole-suite (F4, 18 runs): min 0.411 -> 0.25 x = 0.103, the floor holds
   const STORE_CPU_BUDGET = 5; // O3 (oopPO decision 2026-10-10): 1.5 x max of 2.33 / 2.85 / 2.82 CPU-s (OwnCpu, final O3 code: full suite + 2 isolated) = 4.3, rounded up. RE-DERIVED, not raised: the 2nd store() now PRUNES and prune lists the WHOLE store by design (derive ~0.25 CPU-s, listing dominates, profiled); was 1.5 x 1.16 = 2 before O3. A recursive NodeJSFolder listing (Folder interface) is ranked after S4
   // FLOORS (F-B, oopTester 11ae877d): a guard with no lower bound passes on a ZERO reading (wrong field, a span that misses
@@ -638,14 +639,17 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
    */
   class ReferenceWork {
     private home = '';
+    private sample = 0;
     constructor() {}
-    init(home: string): this {
+    /** `sample` = which of the k reference samples (F4 round 2): each writes its OWN folder, so every sample does the SAME work. */
+    init(home: string, sample: number): this {
       this.home = home;
+      this.sample = sample;
       return this;
     }
     async run(): Promise<void> {
       const root = new NodeJSFolder().init({
-        name: `${this.home}reference`,
+        name: `${this.home}reference-${this.sample}`,
       });
       for (let f = 0; f < 40; f += 1) {
         const folder = root.folder(`f${f}`);
@@ -657,6 +661,33 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
         }
         await folder.list();
       }
+    }
+  }
+  /**
+   * F4 round 2 (oopPO 2026-10-12, verdict 7c602fd5): the same-run REFERENCE is the MEDIAN of k spans, never ONE — a single
+   * reference span read LOW under whole-suite load (0.368 CPU-s) and turned a clean store into a false RED (ratio 12.136).
+   * A median ignores up to (k-1)/2 such samples. Every sample keeps its ZERO FLOOR (F-B): one span that measured nothing
+   * is RED by name. All k readings are recorded, never just the median.
+   */
+  class MedianCpu {
+    private spans: Array<{ readonly cpu: number; verdict(): string[] }> = [];
+    constructor() {}
+    init(spans: Array<{ readonly cpu: number; verdict(): string[] }>): this {
+      this.spans = spans;
+      return this;
+    }
+    /** Every sample, in the order taken. */
+    get samples(): number[] {
+      return this.spans.map((s) => s.cpu);
+    }
+    /** The median sample (k odd: the middle one). */
+    get cpu(): number {
+      const sorted = [...this.samples].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      return sorted.length % 2 === 1 ? (sorted[mid] ?? 0) : ((sorted[mid - 1] ?? 0) + (sorted[mid] ?? 0)) / 2;
+    }
+    verdict(): string[] {
+      return this.spans.length === 0 ? ['REFERENCE MEDIAN: no samples'] : this.spans.flatMap((s) => s.verdict());
     }
   }
   /**
@@ -697,9 +728,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   class CpuRatio {
     private label = '';
     private threshold = 0;
-    private spans: OwnCpu[] = [];
+    private spans: Array<{ readonly cpu: number; verdict(): string[] }> = [];
     constructor() {}
-    init(label: string, threshold: number, reference: OwnCpu, target: OwnCpu): this {
+    init(label: string, threshold: number, reference: { readonly cpu: number; verdict(): string[] }, target: { readonly cpu: number; verdict(): string[] }): this {
       this.label = label;
       this.threshold = threshold;
       this.spans = [reference, target];
@@ -769,6 +800,16 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     target.stop();
     expect(new CpuRatio().init('STORE FIRST store() of the whole catalog', -1, ref, target).verdict()).toEqual([expect.stringContaining('STORE FIRST store() of the whole catalog SPEED RATIO:')]); // the first-store guard (a RATIO since S4b N1), named
     expect(new CpuRatio().init('STORE FIRST store() of the whole catalog', 1e6, ref, target).verdict()).toEqual([]);
+  });
+
+  it('F4 round 2: the REFERENCE is a MEDIAN — one LOW sample (the 0.368 false RED) cannot move it; a sample that measured NOTHING is RED by name', () => {
+    const span = (cpu: number): { readonly cpu: number; verdict(): string[] } => ({ cpu, verdict: () => [] });
+    expect(new MedianCpu().init([span(0.368), span(0.5), span(0.52)]).cpu, 'one low sample of 3: the median is a normal one').toBe(0.5);
+    expect(new MedianCpu().init([span(0.5), span(0.368), span(0.52), span(0.49), span(0.51)]).cpu, 'one low sample of 5').toBe(0.5);
+    expect(new MedianCpu().init([span(0.368)]).cpu, 'k = 1 is the OLD instrument: the low sample IS the reference').toBe(0.368);
+    const zeroed = new OwnCpu().init('STORE same-run REFERENCE sample 1/3', Infinity, 1e6).stop(); // floor above any real span: it "measured nothing"
+    expect(new MedianCpu().init([zeroed, span(0.5), span(0.52)]).verdict(), 'a zero-floor sample is named even when the median is fine').toEqual([expect.stringContaining('REFERENCE sample 1/3 SPEED INSTRUMENT')]);
+    expect(new MedianCpu().init([]).verdict()).toEqual(['REFERENCE MEDIAN: no samples']);
   });
 
   it('F-B: the STORE SPEED GUARD has a FLOOR — every guard with its instrument ZEROED is RED by name; the REAL instrument reads real work', () => {
@@ -1410,9 +1451,13 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     await M1Catalog.load();
     const home = await packageHome('f1-relative');
     const loadAtStart = loadavg()[0] ?? 0;
-    const reference = new OwnCpu().init('STORE same-run REFERENCE workload', Infinity, REFERENCE_CPU_FLOOR); // BEFORE the link spy: its links are not the store's calls
-    await new ReferenceWork().init(home).run();
-    reference.stop();
+    const spans: OwnCpu[] = []; // BEFORE the link spy: the reference's links are not the store's calls
+    for (let sample = 1; sample <= REFERENCE_SAMPLES; sample += 1) {
+      const span = new OwnCpu().init(`STORE same-run REFERENCE sample ${sample}/${REFERENCE_SAMPLES}`, Infinity, REFERENCE_CPU_FLOOR);
+      await new ReferenceWork().init(home, sample).run();
+      spans.push(span.stop());
+    }
+    const reference = new MedianCpu().init(spans); // F4 round 2: the MEDIAN of k, never one span
     const loadAtReference = loadavg()[0] ?? 0;
     const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs — type/ AND the (b) part links (oopPO R2: both through link())
     let calls = 0;
@@ -1427,7 +1472,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       store.stop();
       speed = new CpuRatio().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_RATIO, reference, store).verdict(); // asserted AFTER the N1 mechanism: the deterministic gate names its defect first
       console.log(`F1 RATIO REPORT: reference ${reference.cpu.toFixed(3)} / store ${store.cpu.toFixed(3)} CPU-s = ratio ${(store.cpu / reference.cpu).toFixed(3)} (threshold ${FIRST_STORE_CPU_RATIO}) · load1 start ${loadAtStart.toFixed(2)} / after reference ${loadAtReference.toFixed(2)} / after store ${(loadavg()[0] ?? 0).toFixed(2)}`); // F4: every run reports its numbers, never a silent pass
-      ratioReading = metrics.record('FIRST_STORE_RATIO', { reference: reference.cpu, store: store.cpu, ratio: store.cpu / reference.cpu, threshold: FIRST_STORE_CPU_RATIO, load1Start: loadAtStart, load1Reference: loadAtReference, load1Store: loadavg()[0] ?? 0 });
+      ratioReading = metrics.record('FIRST_STORE_RATIO', { reference: reference.cpu, store: store.cpu, ratio: store.cpu / reference.cpu, threshold: FIRST_STORE_CPU_RATIO, k: REFERENCE_SAMPLES, ...Object.fromEntries(reference.samples.map((cpu, i) => [`ref${i + 1}`, cpu])), load1Start: loadAtStart, load1Reference: loadAtReference, load1Store: loadavg()[0] ?? 0 });
       calls = spy.mock.calls.length;
       called = spy.mock.contexts.map((f) => (f as NodeJSFile).path); // the type path each link CALL wrote — kept even when the prune removes it again
       roots = new HeldRoots().init([...spy.mock.contexts]); // the file object each link CALL wrote through
