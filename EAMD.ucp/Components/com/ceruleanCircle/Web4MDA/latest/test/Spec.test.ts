@@ -34,6 +34,15 @@ class Docs {
   docFiles(): string[] {
     return ['README.md', ...readdirSync('spec').filter((f) => f.endsWith('.md')).map((f) => `spec/${f}`)];
   }
+  /**
+   * ARM7 scope (oopPO 2026-10-12, gap measured by seed: a bad plan citation stayed GREEN): every *.md under spec/plans/,
+   * DERIVED by walking the folder (recursive, never a hand list) — plans carry rulings, so their citations must not rot.
+   */
+  planFiles(dir = 'spec/plans'): string[] {
+    return readdirSync(dir, { withFileTypes: true })
+      .flatMap((e) => (e.isDirectory() ? this.planFiles(`${dir}/${e.name}`) : e.name.endsWith('.md') ? [`${dir}/${e.name}`] : []))
+      .sort();
+  }
   private tokens(text: string): string[] {
     const names: string[] = [];
     for (const m of text.matchAll(/npm run ([\w:-]+)/g)) names.push(m[1] ?? '');
@@ -527,5 +536,45 @@ describe(`ARM6 — no live-normative top-level ${G} src/ test/ path in README + 
     expect(files.some((f) => f.startsWith('spec/plans/'))).toBe(false);
     expect(readdirSync('spec/plans').filter((f) => f.endsWith('.md')).length).toBeGreaterThan(0);
     expect(files).toContain('README.md');
+  });
+});
+
+/**
+ * ARM7 (doc-rot over spec/plans, oopTester 2026-10-12 — oopPO F1, gap measured by seed: a missing citation in a plan stayed
+ * GREEN): ARM5's OWN scan (scanPaths — same extraction, same struck/blockquote markers, same tracked-tree resolution) over the
+ * DERIVED plan list (planFiles walks spec/plans). Plans carry rulings, so their citations must not rot unseen.
+ * Reported CHECKED / SKIPPED / TOTAL; every SKIPPED (marked) citation is printed so none hides.
+ */
+describe('ARM7 — every backticked repo-file citation in spec/plans/**/*.md RESOLVES (derived plan list)', () => {
+  it('ARM7: every plan citation resolves in the tracked tree — report CHECKED/SKIPPED/TOTAL', () => {
+    const docs = new Docs().init();
+    const files = docs.planFiles();
+    const all = files.flatMap((f) => readFileSync(f, 'utf8').split('\n').flatMap((l) => docs.fileCitations(l)));
+    const r = docs.scanPaths(files);
+    console.log(
+      `ARM7 plan citations: CHECKED ${all.length - r.allowed.length} / SKIPPED ${r.allowed.length} marked / TOTAL ${all.length} in ${files.length} plan files` +
+        (r.allowed.length ? `\nSKIPPED (printed so none hides):\n${r.allowed.join('\n')}` : ''),
+    );
+    expect(files.length).toBeGreaterThan(0); // not a hollow green: real plan files
+    expect(all.length).toBeGreaterThan(0); // ... with real citations
+    expect(r.violations).toEqual([]);
+  });
+  it('ARM7 scope is DERIVED and complete: every *.md under spec/plans is scanned; docFiles() still excludes plans (ARM5/ARM6 unchanged)', () => {
+    const docs = new Docs().init();
+    const onDisk = readdirSync('spec/plans', { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => `spec/plans/${f}`)
+      .sort();
+    expect(docs.planFiles()).toEqual(onDisk);
+    expect(docs.docFiles().some((f) => f.startsWith('spec/plans/'))).toBe(false);
+  });
+  it('ARM7 RED direction is failable: a missing plan citation is a VIOLATION; struck or blockquoted it is SKIPPED with its marker', () => {
+    const docs = new Docs().init();
+    const tracked = docs.trackedPaths();
+    const missing = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NoSuch/latest/src/ts/EAM/layer2/NoSuch.ts';
+    expect(docs.classifyPaths(`see \`${missing}\``, tracked)).toEqual({ violations: [missing], allowed: [] });
+    expect(docs.classifyPaths(`~~see \`${missing}\`~~`, tracked)).toEqual({ violations: [], allowed: [`${missing} [struck]`] });
+    expect(docs.classifyPaths(`> see \`${missing}\``, tracked)).toEqual({ violations: [], allowed: [`${missing} [blockquote]`] });
+    expect(docs.classifyPaths('see `spec/index.md`', tracked)).toEqual({ violations: [], allowed: [] }); // a real citation passes
   });
 });
