@@ -566,12 +566,16 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   // regressions. It does NOT catch the held-root regression (one fresh root folder per link): in vitest that adds ~10%, below
   // the ~20% run-to-run noise (F1 solo, store/ref: fixed 7.23 / 6.40 / 7.55 vs held-root reverted 7.66 / 7.91 / 9.62) — that
   // regression is caught by the N1 MECHANISM gate in the F1 arm below (HeldRoots over the REAL store), deterministically.
-  // A LOAD GUARD for GROSS regressions only. Resolution, MEASURED (F1 solo, store/ref): fixed 6.40 / 7.14 / 7.23 / 7.55 / 7.59 /
-  // 8.00 / 8.31 / 8.61 (8 runs) · seed "put loop run THREE times" in M1Catalog.store (~+80% store CPU) 12.71 / 13.52 / 14.21 =
-  // RED by name, its own failability seed · seed "put loop twice" 9.53 - 11.66 (7 runs) STRADDLES it = NOT reliably caught ·
-  // ~10% regressions (held root reverted, every segment folder rebuilt per link) stay GREEN under it.
-  const FIRST_STORE_CPU_RATIO = 10.5; // 1.2 x max fixed 8.61 = 10.3, rounded up to 0.5: ~18% over the fixed max, ~21% under the x3 seed's min // 1.2 x max fixed ratio 7.55 (spread 6.40 - 7.55) = 9.06, rounded to 9 (oopPO: "about 9")
-  const REFERENCE_CPU_FLOOR = 0.1; // 0.25 x min reference reading 0.51 CPU-s (over the 18 F1 runs above) = 0.13, rounded down to 0.05
+  // A LOAD GUARD for GROSS regressions only. THRESHOLD DERIVED BY SEPARATION (F4, oopPO ruling 2026-10-12: valid only if
+  // seeded-slowdown MIN > threshold > clean MAX), measured in the condition the gate RUNS in — the WHOLE suite, fresh clone per
+  // run, clean and seeded runs ALTERNATING (box drift hits both): clean n=11 (5 interleaved + 6 base) max 10.431, mean 9.134,
+  // sd 0.821 · seed "put loop run THREE times" in M1Catalog.store n=6 min 13.152, mean 14.339, sd 0.765 = RED by name, its own
+  // failability seed · GAP 2.721 · threshold = the equal-z point 11.83 -> 11.8 (3.3 sd over the clean mean, 3.3 sd under the
+  // seed mean). The old 10.5 came from F1-SOLO runs (fixed max 8.61, x3 seed min 12.71) and sat 0.07 over the whole-suite clean
+  // max = a false RED 1 run in 6. Every run RECORDS its reading (GateMetrics, asserted present). Smaller slowdowns are NOT a
+  // claimed catch; ~10% regressions (held root reverted, every segment folder rebuilt per link) stay GREEN under it — N1 catches those.
+  const FIRST_STORE_CPU_RATIO = 11.8; // separation-derived (F4): whole-suite clean max 10.431 < 11.8 < seed x3 min 13.152 (n=11 / 6)
+  const REFERENCE_CPU_FLOOR = 0.1; // 0.25 x min reference reading 0.51 CPU-s (over the 18 F1 runs above) = 0.13, rounded DOWN to a 0.05 step = 0.10; re-checked whole-suite (F4, 18 runs): min 0.411 -> 0.25 x = 0.103, the floor holds
   const STORE_CPU_BUDGET = 5; // O3 (oopPO decision 2026-10-10): 1.5 x max of 2.33 / 2.85 / 2.82 CPU-s (OwnCpu, final O3 code: full suite + 2 isolated) = 4.3, rounded up. RE-DERIVED, not raised: the 2nd store() now PRUNES and prune lists the WHOLE store by design (derive ~0.25 CPU-s, listing dominates, profiled); was 1.5 x 1.16 = 2 before O3. A recursive NodeJSFolder listing (Folder interface) is ranked after S4
   // FLOORS (F-B, oopTester 11ae877d): a guard with no lower bound passes on a ZERO reading (wrong field, a span that misses
   // the work, work moved where the instrument cannot see). Floor = 0.25 x the MIN of the same measurements, rounded DOWN to 0.05.
@@ -685,8 +689,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
   }
   /**
-   * The FIRST-store guard as a RATIO to its same-run reference (oopPO ruling N1 corrected): an absolute budget wide enough for
-   * box load cannot see the held-root regression (fixed ~1.16 vs unfixed ~1.34 in oopTester's measurement); a ratio can.
+   * The FIRST-store guard as a RATIO to its same-run reference (oopPO ruling N1 corrected): load-robust, so it catches a GROSS
+   * store slowdown (the x3 put seed, ~+80% store CPU) without an absolute budget wide enough for box load. It does NOT catch
+   * the held-root regression (~10%, inside the run-to-run noise) — the N1 MECHANISM gate (HeldRoots over the REAL store) does.
    * Both spans keep their ZERO FLOOR (F-B): a reference or a store that measured nothing is RED by name, never a pass.
    */
   class CpuRatio {
