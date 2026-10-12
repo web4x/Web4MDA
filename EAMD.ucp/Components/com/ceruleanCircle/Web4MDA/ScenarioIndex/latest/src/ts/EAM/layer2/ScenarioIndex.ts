@@ -105,7 +105,7 @@ export class ScenarioIndex extends DefaultFolder {
     return this;
   }
 
-  async get(uuid: string): Promise<UcpUnit | Model> {
+  async get(uuid: string): Promise<UcpUnit> {
     const file = this.fileOf(uuid);
     if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);
     const stored = JSON.parse(await file.read());
@@ -113,27 +113,29 @@ export class ScenarioIndex extends DefaultFolder {
     if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);
     const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');
     const type = Mof.loadedClass(key);
-    if (Model.isModelClass(type)) return this.modelOf(type, stored.model); // ruling D: a Model class named by the IOR (rule 9 admits it)
+    if (Model.isModelClass(type)) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' names the MODEL '${key}', not the component incorporating it — a legacy model-typed IOR is refused by name, never re-typed (ior.md rule 9, plan 2026-10-11 ruling 6)`);
     if (!UcpUnit.isUnitClass(type)) throw new Error(`ScenarioIndex.get: '${key}' is not a loaded unit class (ior.md rule 9) — never a fallback to a declared class`);
-    return new type().init(stored.model);
+    const modelClass = Mof.of(type).modelClass;
+    return new type().init(modelClass === undefined ? stored.model : await this.modelOf(modelClass, stored.model)); // ruling 5: the COMPONENT the IOR names, rehydrated around its model (parts EAGER)
   }
 
-  /** The IOR of a Model stored as itself (ruling D): the rule-8 form, asked of ITS class's ClassModel with this store's profile. */
+  /** The IOR of a stored Model (plan 2026-10-11 rulings 3 + 4, P4; ruling D STRUCK): the rule-8 form, asked of the ClassModel of the ONE component INCORPORATING it (Mof.incorporating), with this store's profile and the MODEL's own uuid. */
   private iorOf(model: Model): string {
     const profile = this.profile;
     if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
-    const type = Mof.of(model.constructor).classModel;
-    if (type === undefined) throw new Error(`ScenarioIndex.put: ${model.constructor.name} has no ClassModel attached (rule 8)`);
-    return type.instanceIor(profile.address, model.uuid);
+    const component = Mof.incorporating(model.constructor); // rulings 3 + 4: a stored model is typed by the ONE component INCORPORATING it, never by itself
+    const type = Mof.of(component).classModel;
+    if (type === undefined) throw new Error(`ScenarioIndex.put: ${String(Reflect.get(component, 'name') ?? '')} (incorporating ${model.constructor.name}) has no ClassModel attached (rule 8)`);
+    return type.instanceIor(profile.address, model.uuid); // the MODEL's uuid: identity and Index file names unchanged (ruling 3)
   }
 
-  /** A stored Model back as its IOR's class, initialised from its OWN model — the store's links/copies are not model fields. */
+  /** A stored Model rebuilt from its OWN JSON (the store's links/copies are not model fields), every part IOR resolved EAGERLY to its component and held as that component's model (.unit) — P4 ruling 5. */
   private async modelOf(type: new () => Model, stored: unknown): Promise<Model> {
     const { links: _links, copies: _copies, ...model } = Object(stored);
     for (const end of Object.keys(Reflect.get(type, 'partEnds') ?? {})) {
       if (!Array.isArray(model[end])) continue;
       const parts = [];
-      for (const text of model[end]) parts.push(await this.get(this.ior(String(text)).objectKey?.toString() ?? '')); // ruling 5: EAGER — every part IOR back into its typed instance
+      for (const text of model[end]) parts.push((await this.get(this.ior(String(text)).objectKey?.toString() ?? '')).unit); // ruling 5: EAGER — every part IOR back into its COMPONENT, whose model the owner's part end holds
       model[end] = parts;
     }
     return new type().init(model);

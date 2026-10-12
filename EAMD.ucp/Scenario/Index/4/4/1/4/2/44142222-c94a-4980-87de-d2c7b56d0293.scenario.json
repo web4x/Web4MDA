@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/44142222-c94a-4980-87de-d2c7b56d0293",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/44142222-c94a-4980-87de-d2c7b56d0293",
   "model": {
     "uuid": "44142222-c94a-4980-87de-d2c7b56d0293",
     "references": [],
@@ -9,8 +9,8 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/49cbc254-5709-472a-96f7-c4a483ab5b2a",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/86bd1180-1879-49a9-b052-ca7d6cff9bd7"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/49cbc254-5709-472a-96f7-c4a483ab5b2a",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/86bd1180-1879-49a9-b052-ca7d6cff9bd7"
     ],
     "returnType": "Promise<Model>",
     "body": [
@@ -18,7 +18,7 @@
       "for (const end of Object.keys(Reflect.get(type, 'partEnds') ?? {})) {",
       "  if (!Array.isArray(model[end])) continue;",
       "  const parts = [];",
-      "  for (const text of model[end]) parts.push(await this.get(this.ior(String(text)).objectKey?.toString() ?? '')); // ruling 5: EAGER — every part IOR back into its typed instance",
+      "  for (const text of model[end]) parts.push((await this.get(this.ior(String(text)).objectKey?.toString() ?? '')).unit); // ruling 5: EAGER — every part IOR back into its COMPONENT, whose model the owner's part end holds",
       "  model[end] = parts;",
       "}",
       "return new type().init(model);"
@@ -31,10 +31,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/modelOf.44142222-c94a-4980-87de-d2c7b56d0293.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/modelOf.44142222-c94a-4980-87de-d2c7b56d0293.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/modelOf.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

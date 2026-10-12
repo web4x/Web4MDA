@@ -1,0 +1,21 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/0f5c4d30-58fb-49a9-a16e-e313f1f0e5c3",
+  "model": {
+    "uuid": "0f5c4d30-58fb-49a9-a16e-e313f1f0e5c3",
+    "references": [],
+    "name": "Model",
+    "displayName": "Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "declaredBy": "Model",
+    "isInterface": false,
+    "isTypeOnly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/Model.0f5c4d30-58fb-49a9-a16e-e313f1f0e5c3.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/scenarios/Ior/ImportModel/Model.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+}

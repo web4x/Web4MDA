@@ -271,6 +271,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    */
   async store(home = ''): Promise<string[]> {
     const classes = this.classes(); // derived ONCE: the puts and the prune see the same derivation (a re-deriving catalog must not prune what it just stored)
+    await M1Layout.load(this); // P4: a stored model's IOR names the component INCORPORATING it — every component LOADED explicitly, never an incidental import
     this.attach(); // a unit's own IOR names its class through the attached ClassModel (ior.md rule 8)
     const index = this.liveIndex(home);
     const own = Mof.store === undefined;
@@ -284,16 +285,18 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return classes.map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
   }
 
-  /** The TYPED ClassModel stored under `uuid` (ruling D): get(uuid) answers the class its stored IOR names — here a ClassModel. */
+  /** The ClassModel stored under `uuid` (P4, plan 2026-10-11 ruling 5; ruling D STRUCK): get(uuid) answers the COMPONENT its stored IOR names (M2AbstractClass), whose model is the ClassModel. */
   async storedClass(uuid: string, home = ''): Promise<ClassModel> {
+    await M1Layout.load(this); // P4: the incorporating components LOADED explicitly before anything is resolved
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === undefined;
     if (own) Mof.open(index);
     try {
-      const stored = await index.get(uuid); // ruling D: the IOR names the class, get() answers it typed
-      if (!(stored instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name}, not a ClassModel (its IOR names the class — ior.md rule 9)`);
-      return stored;
+      const stored = await index.get(uuid); // P4 ruling 5: the IOR names the incorporating COMPONENT; its model (.unit) is the ClassModel
+      const model = stored.unit;
+      if (!(model instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name} incorporating a ${String(Reflect.get(Object(model), 'constructor')?.name ?? '')}, not a ClassModel (its IOR names the component — ior.md rule 9)`);
+      return model;
     } finally {
       if (own) Mof.close();
     }

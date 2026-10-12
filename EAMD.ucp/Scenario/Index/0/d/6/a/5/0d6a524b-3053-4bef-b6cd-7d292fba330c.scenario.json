@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/0d6a524b-3053-4bef-b6cd-7d292fba330c",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/0d6a524b-3053-4bef-b6cd-7d292fba330c",
   "model": {
     "uuid": "0d6a524b-3053-4bef-b6cd-7d292fba330c",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "EVERY component's latest model scenarios folder below a folder (oopExpert (ii)): a vanished component's links are found too. The walk descends package folders only — inside a version (`latest`) it looks at the model scenarios folder and nothing else.",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/e414a7a7-ab33-42ce-91f1-365d4600647d"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/e414a7a7-ab33-42ce-91f1-365d4600647d"
     ],
     "returnType": "Promise<DefaultFolder[]>",
     "body": [
@@ -35,10 +35,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/scenarioRootsUnder.0d6a524b-3053-4bef-b6cd-7d292fba330c.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/scenarioRootsUnder.0d6a524b-3053-4bef-b6cd-7d292fba330c.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/scenarioRootsUnder.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/723d94da-224b-4304-bec7-9dafaf55b764",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/723d94da-224b-4304-bec7-9dafaf55b764",
   "model": {
     "uuid": "723d94da-224b-4304-bec7-9dafaf55b764",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "INTERIM root (oopExpert ruling; follow-up = the package DOMAIN on the package's model): the repo-relative folder holding each package the units' component keys name — found ONCE under the EAMD.ucp Components folder, shallowest depth first, never inside a version folder (`latest`); refuses a package found 0 or more than once at that depth, by name.",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/3d9a29ee-3cdc-4da3-bb6e-3fbac8c37b1a"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/3d9a29ee-3cdc-4da3-bb6e-3fbac8c37b1a"
     ],
     "returnType": "Promise<void>",
     "body": [
@@ -44,10 +44,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/locate.723d94da-224b-4304-bec7-9dafaf55b764.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/locate.723d94da-224b-4304-bec7-9dafaf55b764.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/locate.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

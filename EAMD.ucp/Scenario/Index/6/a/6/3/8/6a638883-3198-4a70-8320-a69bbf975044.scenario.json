@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/6a638883-3198-4a70-8320-a69bbf975044",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/6a638883-3198-4a70-8320-a69bbf975044",
   "model": {
     "uuid": "6a638883-3198-4a70-8320-a69bbf975044",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "One link-name segment (scenario.md): a slash and a space each become '_'; an empty name -> the unit's uuid, the chain kept (oopExpert (i)).",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/2a561bbc-f726-4cd5-82b7-1aee5b94f99d"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/2a561bbc-f726-4cd5-82b7-1aee5b94f99d"
     ],
     "returnType": "string",
     "body": [
@@ -24,10 +24,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/segmentOf.6a638883-3198-4a70-8320-a69bbf975044.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/segmentOf.6a638883-3198-4a70-8320-a69bbf975044.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/segmentOf.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

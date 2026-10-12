@@ -74,7 +74,7 @@ export class ClassModel extends ItemModel {
     return `${target}<${args.join(', ')}>`;
   }
 
-  /** The instance IOR of a unit of THIS class (spec/ior.md rule 8): the ONE place the form is spelled — UcpUnit.ownIor and a Model stored as itself (ruling D) both ask here. */
+  /** The instance IOR of a unit of THIS class (spec/ior.md rule 8): the ONE place the form is spelled — UcpUnit.ownIor asks its own class here; the store asks the class of the component INCORPORATING a stored model (plan 2026-10-11 rulings 3 + 4, P4; ruling D STRUCK). */
   instanceIor(address: string, uuid: string): string {
     const type = this.namespace === '' ? this.name : `${this.namespace}.${this.name}`;
     return `ior:instance://${address}/${type}.${this.version}/${uuid}`;

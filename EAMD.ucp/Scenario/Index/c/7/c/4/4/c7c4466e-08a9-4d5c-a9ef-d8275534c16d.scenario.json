@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/c7c4466e-08a9-4d5c-a9ef-d8275534c16d",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/c7c4466e-08a9-4d5c-a9ef-d8275534c16d",
   "model": {
     "uuid": "c7c4466e-08a9-4d5c-a9ef-d8275534c16d",
     "references": [],
@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/6a122b3e-ec39-460e-aedc-588a3079b944",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/7c4e4102-ca01-4513-b4fe-24f0e8d9eccf",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/c0c5610b-99c0-43c7-9ea6-28e1aae36be3"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/6a122b3e-ec39-460e-aedc-588a3079b944",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/7c4e4102-ca01-4513-b4fe-24f0e8d9eccf",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/c0c5610b-99c0-43c7-9ea6-28e1aae36be3"
     ],
     "returnType": "NpmDependency",
     "body": [
@@ -30,10 +30,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/dependency.c7c4466e-08a9-4d5c-a9ef-d8275534c16d.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/dependency.c7c4466e-08a9-4d5c-a9ef-d8275534c16d.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackage/MethodModel/dependency.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/ed3f1811-a247-4ef9-b2fc-745a6cadd865"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/ed3f1811-a247-4ef9-b2fc-745a6cadd865"
 }

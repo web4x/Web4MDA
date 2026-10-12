@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/836a89b6-daf8-436b-bd66-ed616f7f06dc",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/836a89b6-daf8-436b-bd66-ed616f7f06dc",
   "model": {
     "uuid": "836a89b6-daf8-436b-bd66-ed616f7f06dc",
     "references": [],
@@ -19,20 +19,20 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/185376b0-cbb0-4184-9461-dbb72325540a",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/b93eb46b-5a78-455a-a692-fab3c19087f6"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/185376b0-cbb0-4184-9461-dbb72325540a",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/b93eb46b-5a78-455a-a692-fab3c19087f6"
     ],
     "attributes": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.AttributeModel.latest/b7e44c6d-30d6-4430-ac80-2a75f6266a44"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/b7e44c6d-30d6-4430-ac80-2a75f6266a44"
     ],
     "methods": [],
     "relationships": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/8befc5de-5192-40ca-8516-b164b3fc6eb9",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/d19b9cea-30e6-40c0-b8d2-b24fb4b95f81"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/8befc5de-5192-40ca-8516-b164b3fc6eb9",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/d19b9cea-30e6-40c0-b8d2-b24fb4b95f81"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/ObjectKeyModel.836a89b6-daf8-436b-bd66-ed616f7f06dc.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/ObjectKeyModel.836a89b6-daf8-436b-bd66-ed616f7f06dc.scenario.json"
     ],
     "copies": []
   },

@@ -244,6 +244,7 @@ class M1Catalog extends UcpComponent {
    */
   async store(home = "") {
     const classes = this.classes();
+    await M1Layout.load(this);
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === void 0;
@@ -256,16 +257,18 @@ class M1Catalog extends UcpComponent {
     }
     return classes.map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
   }
-  /** The TYPED ClassModel stored under `uuid` (ruling D): get(uuid) answers the class its stored IOR names — here a ClassModel. */
+  /** The ClassModel stored under `uuid` (P4, plan 2026-10-11 ruling 5; ruling D STRUCK): get(uuid) answers the COMPONENT its stored IOR names (M2AbstractClass), whose model is the ClassModel. */
   async storedClass(uuid, home = "") {
+    await M1Layout.load(this);
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === void 0;
     if (own) Mof.open(index);
     try {
       const stored = await index.get(uuid);
-      if (!(stored instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name}, not a ClassModel (its IOR names the class \u2014 ior.md rule 9)`);
-      return stored;
+      const model = stored.unit;
+      if (!(model instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name} incorporating a ${String(Reflect.get(Object(model), "constructor")?.name ?? "")}, not a ClassModel (its IOR names the component \u2014 ior.md rule 9)`);
+      return model;
     } finally {
       if (own) Mof.close();
     }

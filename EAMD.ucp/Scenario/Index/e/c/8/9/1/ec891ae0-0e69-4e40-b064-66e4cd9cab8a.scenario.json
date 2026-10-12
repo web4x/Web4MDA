@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/ec891ae0-0e69-4e40-b064-66e4cd9cab8a",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/ec891ae0-0e69-4e40-b064-66e4cd9cab8a",
   "model": {
     "uuid": "ec891ae0-0e69-4e40-b064-66e4cd9cab8a",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "The folder holding a unit: the 5 one-hex-char shards of pathOf(uuid) under this store — derived, check-before-create.",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/fafd9216-3008-49df-bbfc-e3a4fb03e7f3"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/fafd9216-3008-49df-bbfc-e3a4fb03e7f3"
     ],
     "returnType": "DefaultFolder",
     "body": [
@@ -23,10 +23,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/shardOf.ec891ae0-0e69-4e40-b064-66e4cd9cab8a.scenario.json",
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/shardOf.ec891ae0-0e69-4e40-b064-66e4cd9cab8a.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/shardOf.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }
