@@ -202,6 +202,7 @@ export class ClassModelDefinition {
           body: [
             "const root = packageQualifiedName.split('.'); // the package QUALIFIED name (M1Catalog.packageQualifiedName) — ALL its segments are dropped, never one by assumption (P2a)",
             "const segments = this.namespace.split('.');",
+            "if (`${this.namespace}.${this.name}` === packageQualifiedName) return this.name; // the PACKAGE itself sits AT the root (P2b, as segmentsOf → []): derived — its own qualified name IS the package's",
             "if (segments.slice(0, root.length).join('.') !== packageQualifiedName) throw new Error(`ClassModel.sourceUnit: ${this.name}'s namespace '${this.namespace}' is not rooted at the package '${packageQualifiedName}'`);",
             "return [...segments.slice(root.length), this.name].join('/');",
           ],

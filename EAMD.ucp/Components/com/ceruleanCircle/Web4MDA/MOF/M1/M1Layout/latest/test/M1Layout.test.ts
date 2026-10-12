@@ -148,6 +148,26 @@ class Imports {
   }
 }
 
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+
 /** I4c (Tron, DRY) + P2a: `ClassModel.namespace` is rooted at the package QUALIFIED name (`M1Catalog.packageQualifiedName()`),
  *  never empty. The independent oracle derives folder segments BELOW the Package by dropping ALL that root's segments — never one by assumption. */
 class RelativeNamespace {
@@ -156,6 +176,10 @@ class RelativeNamespace {
   init(namespace: string, root: string, of: string = ''): this {
     const s = namespace.split('.');
     const r = root.split('.');
+    if (of !== '' && `${namespace}.${of}` === root) {
+      this.segments = []; // the PACKAGE itself sits AT the root (P2b): its own qualified name IS the root
+      return this;
+    }
     if (namespace === '' || s.slice(0, r.length).join('.') !== root) throw new Error(`oracle: namespace '${namespace}' of '${of}' is not rooted at '${root}' (I4c, P2a)`);
     this.segments = s.slice(r.length);
     return this;
@@ -180,8 +204,15 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(new RadicalOopGate().init().check(M1Layout)).toEqual([]);
   });
 
+  it('the oracle ROOT is derived from RULE + DATA, never from packageModel() — it agrees with the implementation, and a seeded WRONG package root is RED by name', () => {
+    expect(new PackageRoot().init(classes).qualified).toBe(catalog.packageQualifiedName()); // two INDEPENDENT derivations agree — not x==x
+    const seeded = [...classes, { name: 'Stray', namespace: 'org.elsewhere' }]; // a class OUTSIDE every candidate root
+    expect(() => new PackageRoot().init(seeded)).toThrow("PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found 0");
+    expect(() => new RelativeNamespace().init('com.ceruleanCircle.Web4MDA.MOF', 'org.wrong.Web4MDA', 'M3Class')).toThrow("oracle: namespace 'com.ceruleanCircle.Web4MDA.MOF' of 'M3Class' is not rooted at 'org.wrong.Web4MDA'");
+  });
+
   it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
-    const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()], catalog.packageQualifiedName()); // the placed unit's folder is derived like any component's
+    const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()], new PackageRoot().init(classes).qualified); // the placed unit's folder is derived like any component's
     // + the ONE placed MOF unit (design (a)): the oracle derives its folder like any component's; placed in the CODE languages only
     const notHeld = (f: string): boolean => !f.includes(`/src/${held}/`); // the held language is the components' own src, never a generated file
     const placed = oracle.files('M1Catalog', false).filter((f) => /\/src\/(ts|js|thinglish\.ts|thinglish\.js)\//.test(f)).filter(notHeld);
@@ -228,7 +259,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
       const namespace = classes.find((c) => c.name === owner)?.namespace ?? '';
       // BESIDE the Version (rule 4): a component hangs on the Package itself, under its Namespace (Web4MDA.MOF.M3 → Web4MDA/MOF/M3)
       let parent = layout.packageFolder().parent;
-      for (const segment of new RelativeNamespace().init(namespace, catalog.packageQualifiedName()).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
+      for (const segment of new RelativeNamespace().init(namespace, new PackageRoot().init(classes).qualified, owner).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
       expect(parent, owner).toBeInstanceOf(UcpComponent);
       const folder = parent instanceof UcpComponent ? parent.children.find((f) => f instanceof UcpComponent && f.name === owner) : undefined;
       expect(folder?.constructor.name, owner).toBe(owner);
@@ -236,7 +267,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
   });
 
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
-    const oracle = await new LayoutOracle().init(classes, catalog.packageQualifiedName());
+    const oracle = await new LayoutOracle().init(classes, new PackageRoot().init(classes).qualified);
     const expected = new Set(classes.flatMap((c) => oracle.files(c.name, c.isInterface)));
     const right = oracle.files('NpmPackageModel', false)[0] ?? '';
     expect(expected.has(right)).toBe(true);
