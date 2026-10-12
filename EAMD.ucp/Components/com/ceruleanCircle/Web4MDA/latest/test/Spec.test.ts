@@ -546,11 +546,14 @@ describe(`ARM6 — no live-normative top-level ${G} src/ test/ path in README + 
  * The open set is never self-declared: the plans whose Status says open must EQUAL spec/index.md's CURRENT/NEXT rows.
  * C: a citation whose first segment is not a top-level name of THAT tree is component-relative and resolves as a path suffix.
  * ARM5's own extraction (fileCitations) and markers (blockquote / struck) apply; reported per mode CHECKED / SKIPPED / TOTAL.
+ * RULING (a) (oopPO 2026-10-12): a DATED citation unresolved at its blame commit is a PROMISE — KEPT (resolved, counted as
+ * checked, printed) when the path existed at some commit AFTER the line; a path that NEVER existed after the line stays RED.
  */
-type PlanScan = { checked: number; skipped: number; total: number; violations: string[]; allowed: string[] };
+type PlanScan = { checked: number; skipped: number; total: number; violations: string[]; allowed: string[]; kept: string[] };
 class PlanCitations {
   private docs = new Docs().init();
   private trees = new Map<string, Set<string>>();
+  private evers = new Map<string, Set<string>>();
   constructor() {}
   init(): this {
     return this;
@@ -590,6 +593,24 @@ class PlanCitations {
     this.trees.set(sha, t);
     return t;
   }
+  /**
+   * RULING (a): every path that EXISTED at some commit after `sha` — any path touched in sha..HEAD (a path present at sha
+   * already resolved there) — as the same tree() as treeAt (C suffixes + ancestors, cwd-relative like ls-tree), cached per commit.
+   * '' (an uncommitted line, already judged on today's tree) has no later commits.
+   */
+  everAfter(sha: string): Set<string> {
+    const cached = this.evers.get(sha);
+    if (cached) return cached;
+    const touched =
+      sha === ''
+        ? []
+        : Child.execFileSync('git', ['log', '--relative', '--no-renames', '--format=', '--name-only', `${sha}..HEAD`], { encoding: 'utf8', maxBuffer: 1 << 28 })
+            .split('\n')
+            .filter(Boolean);
+    const t = this.tree(touched);
+    this.evers.set(sha, t);
+    return t;
+  }
   /** The commit that wrote each line of a file (git blame); an uncommitted line answers '' (today). */
   blame(file: string): string[] {
     return Child.execFileSync('git', ['blame', '-l', '-s', '--', file], { encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -601,16 +622,28 @@ class PlanCitations {
         return raw.length === 40 ? raw : Child.execFileSync('git', ['rev-parse', raw], { encoding: 'utf8' }).trim();
       });
   }
-  /** One line against one tree -> unresolved citations: VIOLATIONS (unmarked) vs ALLOWED (blockquote / struck / asserted non-file). */
-  classify(file: string, n: number, line: string, tree: Set<string>, nonFiles: Record<string, string>): { violations: string[]; allowed: string[] } {
+  /**
+   * One line against one tree -> unresolved citations: VIOLATIONS (unmarked) vs ALLOWED (blockquote / struck / asserted non-file)
+   * vs KEPT (ruling a: an unmarked promise whose path is in `later`, the paths that existed after the line; DATED mode only).
+   */
+  classify(
+    file: string,
+    n: number,
+    line: string,
+    tree: Set<string>,
+    nonFiles: Record<string, string>,
+    later: Set<string> = new Set(),
+  ): { violations: string[]; allowed: string[]; kept: string[] } {
     const dead = this.docs.fileCitations(line).filter((p) => !tree.has(p));
-    if (dead.length === 0) return { violations: [], allowed: [] };
-    if (/^\s*>/.test(line)) return { violations: [], allowed: dead.map((p) => `${file}:${n} ${p} [blockquote]`) };
+    if (dead.length === 0) return { violations: [], allowed: [], kept: [] };
+    if (/^\s*>/.test(line)) return { violations: [], allowed: dead.map((p) => `${file}:${n} ${p} [blockquote]`), kept: [] };
     const masked = line.replace(/~~[^~]*~~/g, (m) => ' '.repeat(m.length));
     const unmarked = this.docs.fileCitations(masked).filter((p) => !tree.has(p));
     const named = unmarked.filter((p) => nonFiles[`${file} ${p}`] !== undefined);
+    const promised = unmarked.filter((p) => !named.includes(p));
     return {
-      violations: unmarked.filter((p) => !named.includes(p)).map((p) => `${file}:${n} ${p}`),
+      violations: promised.filter((p) => !later.has(p)).map((p) => `${file}:${n} ${p}`),
+      kept: promised.filter((p) => later.has(p)).map((p) => `${file}:${n} ${p} [kept]`),
       allowed: [
         ...dead.filter((p) => !unmarked.includes(p)).map((p) => `${file}:${n} ${p} [struck]`),
         ...named.map((p) => `${file}:${n} ${p} [${nonFiles[`${file} ${p}`] ?? ''}]`),
@@ -621,7 +654,7 @@ class PlanCitations {
   scan(mode: 'open' | 'dated', nonFiles: Record<string, string>): PlanScan {
     const open = new Set(this.openByStatus());
     const files = this.docs.planFiles().filter((f) => open.has(f) === (mode === 'open'));
-    const r: PlanScan = { checked: 0, skipped: 0, total: 0, violations: [], allowed: [] };
+    const r: PlanScan = { checked: 0, skipped: 0, total: 0, violations: [], allowed: [], kept: [] };
     for (const file of files) {
       const shas = mode === 'dated' ? this.blame(file) : [];
       readFileSync(file, 'utf8')
@@ -629,16 +662,20 @@ class PlanCitations {
         .forEach((line, i) => {
           const cites = this.docs.fileCitations(line).length;
           if (cites === 0) return;
-          const c = this.classify(file, i + 1, line, this.treeAt(shas[i] ?? ''), nonFiles);
+          const sha = shas[i] ?? '';
+          const later = mode === 'dated' ? this.everAfter(sha) : new Set<string>();
+          const c = this.classify(file, i + 1, line, this.treeAt(sha), nonFiles, later);
           r.total += cites;
           r.skipped += c.allowed.length;
           r.violations.push(...c.violations);
           r.allowed.push(...c.allowed);
+          r.kept.push(...c.kept);
         });
     }
     r.checked = r.total - r.skipped;
     r.violations.sort();
     r.allowed.sort();
+    r.kept.sort();
     return r;
   }
 }
@@ -656,7 +693,9 @@ const PLAN_NON_FILES: Record<string, string> = {
 
 describe('ARM7 — every plan citation resolves at its TIME: open plans today, dated plans at the commit that wrote the line (D+C)', () => {
   const report = (mode: string, r: PlanScan): string =>
-    `ARM7 ${mode}: CHECKED ${r.checked} / SKIPPED ${r.skipped} / TOTAL ${r.total}` + (r.allowed.length ? `\nSKIPPED (printed so none hides):\n${r.allowed.join('\n')}` : '');
+    `ARM7 ${mode}: CHECKED ${r.checked} (of which KEPT promises ${r.kept.length}) / SKIPPED ${r.skipped} / TOTAL ${r.total}` +
+    (r.allowed.length ? `\nSKIPPED (printed so none hides):\n${r.allowed.join('\n')}` : '') +
+    (r.kept.length ? `\nKEPT (ruling a, printed so none hides):\n${r.kept.join('\n')}` : '');
   it('ARM7 open set is NOT self-declared: plans whose Status says CURRENT/NEXT == spec/index.md CURRENT/NEXT rows', () => {
     const p = new PlanCitations().init();
     expect(p.openByStatus().length).toBeGreaterThan(0);
@@ -694,5 +733,18 @@ describe('ARM7 — every plan citation resolves at its TIME: open plans today, d
     const missing = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NoSuch/latest/src/ts/EAM/layer2/NoSuch.ts';
     expect(p.classify('spec/plans/x.md', 3, `see \`${missing}\``, t, {}).violations).toEqual([`spec/plans/x.md:3 ${missing}`]);
     expect(p.classify('spec/plans/x.md', 3, `~~see \`${missing}\`~~`, t, {}).allowed).toEqual([`spec/plans/x.md:3 ${missing} [struck]`]);
+  });
+  it('ARM7 ruling (a) failable: a promise is KEPT only if its path existed AFTER the line; never-existed stays RED; markers still win', () => {
+    const p = new PlanCitations().init();
+    const t = p.tree(['src/a/X.ts']);
+    const line = 'creates `src/Later.ts`';
+    const later = p.tree(['src/Later.ts']);
+    expect(p.classify('spec/plans/x.md', 4, line, t, {}, later)).toEqual({ violations: [], allowed: [], kept: ['spec/plans/x.md:4 src/Later.ts [kept]'] });
+    expect(p.classify('spec/plans/x.md', 4, line, t, {}, p.tree(['src/Other.ts'])).violations).toEqual(['spec/plans/x.md:4 src/Later.ts']);
+    expect(p.classify('spec/plans/x.md', 4, line, t, {}).violations).toEqual(['spec/plans/x.md:4 src/Later.ts']); // OPEN mode: no promise
+    expect(p.classify('spec/plans/x.md', 4, `~~${line}~~`, t, {}, later)).toEqual({ violations: [], allowed: ['spec/plans/x.md:4 src/Later.ts [struck]'], kept: [] });
+    expect(p.everAfter('').size).toBe(0); // an uncommitted line has no later commits
+    const head = Child.execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    expect(p.everAfter(head).size).toBe(0); // nothing exists "after" HEAD
   });
 });
