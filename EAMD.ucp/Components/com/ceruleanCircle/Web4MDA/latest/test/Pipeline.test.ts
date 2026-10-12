@@ -7,6 +7,7 @@ import { Scratch } from './Scratch.js';
 import { afterAll, describe, expect, it } from 'vitest';
 import { PlantUmlServer } from '../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { Generated } from './Generated.js';
+import { GateMetrics } from './GateMetrics.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 
 /** What the pipeline GENERATES (spec 12 rule 6 a) — derived from the generator, never a directory list. */
@@ -227,6 +228,9 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   it('CHAIN SPEED GUARD — one real `npm start` stays within its CPU budget (CPU, not wall: load-robust) — a SLOWER pipeline is caught HERE, by name', (ctx) => {
     const run = PRISTINE.get(SURFACE.committed()); // the root gate's ONE run — no second chain
     if (run.cpu === undefined) ctx.skip(); // no /proc: nothing measured — a VISIBLE skip, never a silent pass
+    const metrics = new GateMetrics().init(); // F4 (oopPO 2026-10-12 (4)): EVERY run leaves its chain-CPU reading on disk
+    const chainReading = metrics.record('CHAIN_CPU', { cpu: run.cpu ?? 0, budget: SPEED.cpuBudget });
+    expect(metrics.recorded(chainReading), `F4 instrument: the chain CPU reading is ON DISK (${metrics.path})`).toHaveLength(1);
     expect(SPEED.verdict(run.cpu ?? 0)).toEqual([]);
   }, 40000); // shared run: ~0 ms after the root gate; 40s only when run alone (copy + the chain)
 

@@ -16,6 +16,7 @@ import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { NodeJSFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import { Web4MDA } from '../../../../../latest/src/ts/EAM/layer2/Web4MDA.js';
+import { GateMetrics } from '../../../../../latest/test/GateMetrics.js';
 import { PlantUmlServer as PlantUmlServerTs } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
@@ -1413,12 +1414,15 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     let called: string[] = [];
     let roots = new HeldRoots();
     let speed: string[] = [];
+    let ratioReading = '';
+    const metrics = new GateMetrics().init(); // F4 (oopPO 2026-10-12 (4)): EVERY run leaves its ratio reading on disk
     try {
       const store = new OwnCpu().init('STORE FIRST store() of the whole catalog', Infinity, FIRST_STORE_CPU_FLOOR);
       await new M1Catalog().init().store(home);
       store.stop();
       speed = new CpuRatio().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_RATIO, reference, store).verdict(); // asserted AFTER the N1 mechanism: the deterministic gate names its defect first
       console.log(`F1 RATIO REPORT: reference ${reference.cpu.toFixed(3)} / store ${store.cpu.toFixed(3)} CPU-s = ratio ${(store.cpu / reference.cpu).toFixed(3)} (threshold ${FIRST_STORE_CPU_RATIO}) · load1 start ${loadAtStart.toFixed(2)} / after reference ${loadAtReference.toFixed(2)} / after store ${(loadavg()[0] ?? 0).toFixed(2)}`); // F4: every run reports its numbers, never a silent pass
+      ratioReading = metrics.record('FIRST_STORE_RATIO', { reference: reference.cpu, store: store.cpu, ratio: store.cpu / reference.cpu, threshold: FIRST_STORE_CPU_RATIO, load1Start: loadAtStart, load1Reference: loadAtReference, load1Store: loadavg()[0] ?? 0 });
       calls = spy.mock.calls.length;
       called = spy.mock.contexts.map((f) => (f as NodeJSFile).path); // the type path each link CALL wrote — kept even when the prune removes it again
       roots = new HeldRoots().init([...spy.mock.contexts]); // the file object each link CALL wrote through
@@ -1427,6 +1431,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
     expect(roots.busy(100), 'N1 MECHANISM non-vacuous: BOTH roots (repo home, Scenario root) asked for over MANY links').toEqual([home.slice(0, -1), `${home}EAMD.ucp/Scenario`].sort());
     expect(roots.violations(), 'N1 MECHANISM: ONE held root folder object per root path across every link').toEqual([]);
+    expect(metrics.recorded(ratioReading), `F4 instrument: the FIRST-store ratio reading is ON DISK (${metrics.path})`).toHaveLength(1);
     expect(speed, 'FIRST store coarse LOAD ratio (gross regressions only)').toEqual([]);
     // F-E: the named checks run BEFORE any count. The battery names what is ON DISK after the prune (dangling/absolute/misnamed …);
     // F-E'': a link the put path WROTE and the prune REMOVED again is not on disk, so ghosts() names it from the call record, by path.
