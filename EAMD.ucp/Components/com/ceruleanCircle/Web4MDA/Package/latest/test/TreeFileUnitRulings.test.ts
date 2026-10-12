@@ -116,15 +116,16 @@ class Placement {
     // a home whose namespace folder IS a component (e.g. Web4MDA.Ior -> Ior/latest for the abstract TaggedProfile/TaggedComponent)
     // is that component's OWN Version (rule 4), already a placement — never a second, ruling-4 home (oopTester I5: my I4d oracle
     // double-counted it). Ruling-4 homes are only the PLAIN-Namespace ones; derived from the components, not a hand list.
-    return [...components, ...this.homes(models, packageName).filter((h) => !components.includes(h))].sort();
+    return [...components, ...this.homes(models, catalog.packageQualifiedName()).filter((h) => !components.includes(h))].sort();
   }
   /**
    * Ruling 4 (Tron 2026-10-05, eamd-ucp rule 3's ONE exception): a Version inside a plain Namespace is the HOME of Package units,
    * NOT a component — DERIVED from the MODEL: each ABSTRACT class whose namespace reaches BELOW the Package yields
-   * `<namespace below the Package>/latest` (M3Element, Web4MDA.MOF.M3 -> MOF/M3/latest). An underived `latest` stays RED both ways.
+   * `<namespace below the Package>/latest` (M3Element, <root>.MOF.M3 -> MOF/M3/latest). An underived `latest` stays RED both ways.
+   * "Below" is measured against the package's QUALIFIED name (P2b: the root is no longer the namespace's first segment).
    */
-  homes(models: ClassModel[], packageName: string): string[] {
-    const below = (ns: string): string[] => (ns.split('.')[0] === packageName ? ns.split('.').slice(1) : []);
+  homes(models: ClassModel[], root: string): string[] {
+    const below = (ns: string): string[] => (ns.startsWith(`${root}.`) ? ns.slice(root.length + 1).split('.') : []);
     return [...new Set(models.filter((m) => m.isAbstract && below(m.namespace).length > 0).map((m) => `${below(m.namespace).join('/')}/latest`))];
   }
 }
