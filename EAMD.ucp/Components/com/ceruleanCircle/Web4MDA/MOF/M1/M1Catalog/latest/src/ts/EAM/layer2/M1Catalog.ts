@@ -242,19 +242,24 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * reader of the package root asks HERE (AC9). Refused by name with no `Components` above or no package below it.
    */
   packageQualifiedName(): string {
-    if (this.packageKey === undefined) {
-      const dir = decodeURIComponent(new URL('.', import.meta.url).pathname).replace(/\/$/, '');
-      const [top = '', ...below] = dir.split('/').slice(1); // the chain's root is named '/<top>' so path (names joined by '/') IS the absolute directory — an empty name would default to the class name
-      const leaf = below.reduce((at: DefaultFolder, segment) => at.folder(segment), new NodeJSFolder().init({ name: `/${top}` }));
-      const chain = leaf.breadcrumb.filter((f): f is DefaultFolder => f instanceof DefaultFolder);
-      const components = chain.reduce((at, f, i) => (M1Catalog.refusesQualifiedName(f) ? i : at), -1);
-      const root = chain[components];
-      if (root === undefined || root.name !== 'Components') throw new Error(`M1Catalog.packageQualifiedName: '${dir}' is not below EAMD.ucp/Components — there is no package root to read`);
-      const pkg = chain.slice(components + 1).find((f) => f.folder('latest').existsSync());
-      if (pkg === undefined) throw new Error(`M1Catalog.packageQualifiedName: no folder below '${root.path}' on '${dir}' holds a latest/ — there is no package`);
-      this.packageKey = pkg.qualifiedName;
-    }
+    if (this.packageKey === undefined) this.packageKey = this.packageQualifiedNameOf(decodeURIComponent(new URL('.', import.meta.url).pathname));
     return this.packageKey;
+  }
+
+  /**
+   * The package qualified name seen from ANY directory `dir` (absolute) — the reader `packageQualifiedName()` applies to
+   * this module's own folder, open so a gate can seed a missing `latest/` or a path outside `EAMD.ucp/Components`.
+   */
+  packageQualifiedNameOf(dir: string): string {
+    const [top = '', ...below] = dir.replace(/\/$/, '').split('/').slice(1); // the chain's root is named '/<top>' so path (names joined by '/') IS the absolute directory — an empty name would default to the class name
+    const leaf = below.reduce((at: DefaultFolder, segment) => at.folder(segment), new NodeJSFolder().init({ name: `/${top}` }));
+    const chain = leaf.breadcrumb.filter((f): f is DefaultFolder => f instanceof DefaultFolder);
+    const components = chain.reduce((at, f, i) => (M1Catalog.refusesQualifiedName(f) ? i : at), -1);
+    const root = chain[components];
+    if (root === undefined || root.name !== 'Components') throw new Error(`M1Catalog.packageQualifiedName: '${dir}' is not below EAMD.ucp/Components — there is no package root to read`);
+    const pkg = chain.slice(components + 1).find((f) => f.folder('latest').existsSync());
+    if (pkg === undefined) throw new Error(`M1Catalog.packageQualifiedName: no folder below '${root.path}' on '${dir}' holds a latest/ — there is no package`);
+    return pkg.qualifiedName;
   }
 
   /**

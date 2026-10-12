@@ -2085,10 +2085,11 @@ class CarrierAudit {
   private own(name: string, key: string): string {
     return String(Reflect.get(this.loaded.ctor(name) as object, key) ?? '');
   }
-  /** The package, DERIVED from the LOADED classes: the one whose own namespace getter IS its name — exactly one. */
+  /** The package, DERIVED from the LOADED classes: the one whose own `<namespace>.<name>` IS the package qualified name the catalog READS from the folders (rule 7a, AC9) — exactly one. */
   packageName(): string {
-    const roots = this.classes.filter((c) => this.own(c.name, 'namespace') === c.name).map((c) => c.name);
-    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must be the root of its own namespace — found ${roots.join(', ')}`);
+    const qualified = this.catalog.packageQualifiedName();
+    const roots = this.classes.filter((c) => `${this.own(c.name, 'namespace')}.${c.name}` === qualified).map((c) => c.name);
+    if (roots.length !== 1) throw new Error(`CarrierAudit: exactly ONE loaded class must BE the package '${qualified}' (<own namespace>.<name>) — found ${roots.join(', ')}`);
     return roots[0] ?? '';
   }
   /** The oracle key: a class the package owns keys as its OWN namespace (M1Layout.homeOf for unheld classes); else Mof.key(owner's namespace, owner). */
