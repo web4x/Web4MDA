@@ -4,6 +4,7 @@ import { Child } from '../../../../../latest/test/Child.js';
 import { rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Scratch as ScratchRoot } from '../../../../../latest/test/Scratch.js'; // aliased: this file declares its own local Scratch
+import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 
 /**
  * oopTester I5b gate (oopPO order): the I5b fix keeps a PERSISTED MIRROR in memory (`M1Catalog.persisted`) that load() never
@@ -11,6 +12,29 @@ import { Scratch as ScratchRoot } from '../../../../../latest/test/Scratch.js'; 
  * (a `git checkout` of the Definition), the next load() must answer the DISK, not the mirror; serving the mirror is a second
  * store again. Runs in a SCRATCH clone of the committed tree, in a CHILD process (a gate never writes the served tree).
  */
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+/** The package root, from the catalog's model DATA (memoized; computed on first use, after the store is loaded). */
+let rootMemo = '';
+const root = (): string => (rootMemo !== '' ? rootMemo : (rootMemo = new PackageRoot().init(new M1Catalog().init().classes()).qualified));
+
 class Scratch {
   private root = '';
   constructor() {}
@@ -92,16 +116,24 @@ class Scratch {
 
 describe('ONE STORE (I5b): the persisted mirror never outlives the disk — load() answers the DISK', () => {
   const scratch = new Scratch();
-  beforeAll(() => {
+  beforeAll(async () => {
+    await M1Catalog.load(); // the model DATA the derived root reads (never packageModel)
     scratch.init();
   });
   afterAll(() => scratch.drop());
 
   it('a Definition changed ON DISK outside persist() is what the next load() serves — never the stale mirror', () => {
-    const { stored, persisted, disk, served } = scratch.probe('NameUuid', 'Web4MDA.Ior');
-    expect(persisted, 'non-vacuous: persist() wrote the foreign namespace to disk').toBe('Web4MDA.Ior');
+    const foreign = `${root()}.Ior`; // a FOREIGN namespace that is still rooted at the package (P2b: from RULE + DATA)
+    const { stored, persisted, disk, served } = scratch.probe('NameUuid', foreign);
+    expect(persisted, 'non-vacuous: persist() wrote the foreign namespace to disk').toBe(foreign);
     expect(disk, 'non-vacuous: the checkout restored the disk to the stored value').toBe(stored);
     expect(served, 'load() must answer the DISK, not the persisted mirror').toBe(disk);
+  });
+
+  it('P2b proof (oopPO): the OLD bare-root foreign namespace is RED by name — it roots no package (rule 2, D1)', () => {
+    expect(root()).toBe(new M1Catalog().init().packageQualifiedName()); // two INDEPENDENT derivations agree — not x==x
+    const seeded = new M1Catalog().init().classes().map((c) => ({ name: c.name, namespace: c.name === 'NameUuid' ? 'Web4MDA.Ior' : c.namespace })); // a COPY: the store stays untouched
+    expect(() => new PackageRoot().init(seeded)).toThrow("PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found 0");
   });
 
   it('S2b INVERTED CANARY (oopPO ruling on 3b374004): load() re-reads a persisted model by EXECUTING its code module afresh — one never-evicted module per persist->load cycle (KNOWN, DISCLOSED residual)', () => {

@@ -13,6 +13,29 @@ import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
  * `Ior/<Owner>/latest`). The ORACLE reads only the committed TEXT — `git ls-files` + each Definition's ImportModel facts — never
  * the layout code it judges (an oracle must not embody the mechanism). Whole tree, every model: scan the hazard, not the actors.
  */
+/** eamd-ucp rule 2 + D1, derived INDEPENDENTLY of M1Catalog.packageModel() (oopPO: an oracle never asks the code under test):
+ *  the package is the ONE class whose qualified name (`namespace.name`) roots EVERY other class's namespace. RULE + DATA only. */
+class PackageRoot {
+  private name = '';
+  constructor() {}
+  init(classes: Array<{ name: string; namespace: string }>): this {
+    const roots = classes.filter((p) => {
+      const q = `${p.namespace}.${p.name}`;
+      return classes.every((c) => c === p || c.namespace === q || c.namespace.startsWith(`${q}.`));
+    });
+    if (roots.length !== 1) throw new Error(`PackageRoot: exactly ONE class's qualified name must root every namespace (rule 2, D1) — found ${roots.length}`);
+    const pkg = roots[0];
+    this.name = pkg === undefined ? '' : `${pkg.namespace}.${pkg.name}`;
+    return this;
+  }
+  get qualified(): string {
+    return this.name;
+  }
+}
+/** The package root, from the catalog's model DATA (memoized; computed on first use, after the store is loaded). */
+let rootMemo = '';
+const root = (): string => (rootMemo !== '' ? rootMemo : (rootMemo = new PackageRoot().init(new M1Catalog().init().classes()).qualified));
+
 class OwnedModels {
   private files: string[] = [];
   constructor() {}
@@ -102,9 +125,14 @@ describe('OWNED MODEL PLACEMENT · scrutiny 1 (oopTester): ownership is NOT an a
   });
 
   it('a ROOT owner\'s model placed in a NON-EMPTY container still follows its owner — never the container', () => {
-    const seed = { PackageModel: 'Web4MDA.Ior', LinkModel: 'Web4MDA.Ior' };
+    const seed = { PackageModel: `${root()}.Ior`, LinkModel: `${root()}.Ior` }; // rooted at the package from RULE + DATA (P2b)
     const { catalog, layout } = new Replaced().init(seed).layout();
     const owners = Object.keys(seed).map((name) => `${name} -> ${layout.ownerOf(catalog.classNamed(name))} (container ${layout.containerOf(catalog.classNamed(name))})`);
     expect(owners).toEqual(['PackageModel -> Package (container Ior)', 'LinkModel -> Link (container Ior)']);
+  });
+
+  it('P2b proof (oopPO): the same seed under the OLD bare root is RED by name — the D1 guard, never a silent placement', () => {
+    expect(root()).toBe(new M1Catalog().init().packageQualifiedName()); // two INDEPENDENT derivations agree — not x==x
+    expect(() => new Replaced().init({ PackageModel: 'Web4MDA.Ior', LinkModel: 'Web4MDA.Ior' }).layout()).toThrow("M1Catalog.packageModel: exactly ONE class's qualified name must prefix every other namespace (the package, D1) — found 0");
   });
 });
