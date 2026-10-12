@@ -1,6 +1,7 @@
 // vitest-solo: renders EVERY catalogued class to TypeScript — contention-sensitive (oopTester timeout-class-c41c2a8)
 import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, resolve } from 'node:path';
+import { loadavg } from 'node:os';
 import { transformSync } from 'esbuild';
 import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -1402,9 +1403,11 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('F1 MECHANISM — a FRESH store written through the REAL put path (store -> ScenarioIndex.put -> NodeJSFile.link) yields ONLY RELATIVE type/ links, one per UNIT (S4: classes and parts), all resolving', async () => {
     await M1Catalog.load();
     const home = await packageHome('f1-relative');
+    const loadAtStart = loadavg()[0] ?? 0;
     const reference = new OwnCpu().init('STORE same-run REFERENCE workload', Infinity, REFERENCE_CPU_FLOOR); // BEFORE the link spy: its links are not the store's calls
     await new ReferenceWork().init(home).run();
     reference.stop();
+    const loadAtReference = loadavg()[0] ?? 0;
     const spy = vi.spyOn(NodeJSFile.prototype, 'link'); // observes, never replaces: the REAL link runs — type/ AND the (b) part links (oopPO R2: both through link())
     let calls = 0;
     let called: string[] = [];
@@ -1415,6 +1418,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       await new M1Catalog().init().store(home);
       store.stop();
       speed = new CpuRatio().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_RATIO, reference, store).verdict(); // asserted AFTER the N1 mechanism: the deterministic gate names its defect first
+      console.log(`F1 RATIO REPORT: reference ${reference.cpu.toFixed(3)} / store ${store.cpu.toFixed(3)} CPU-s = ratio ${(store.cpu / reference.cpu).toFixed(3)} (threshold ${FIRST_STORE_CPU_RATIO}) · load1 start ${loadAtStart.toFixed(2)} / after reference ${loadAtReference.toFixed(2)} / after store ${(loadavg()[0] ?? 0).toFixed(2)}`); // F4: every run reports its numbers, never a silent pass
       calls = spy.mock.calls.length;
       called = spy.mock.contexts.map((f) => (f as NodeJSFile).path); // the type path each link CALL wrote — kept even when the prune removes it again
       roots = new HeldRoots().init([...spy.mock.contexts]); // the file object each link CALL wrote through
