@@ -562,20 +562,20 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
 
   const live = (): StoreAudit => new StoreAudit().init('EAMD.ucp/Scenario/Index');
   const GET_CPU_BUDGET = 5; // 1.5 x max of 2.93 / 3.07 / 3.04 CPU-s (OwnCpu, @798a5ad0 incl. S3.3, box load 8-10) = 4.6, rounded up
-  // FIRST store = a COARSE RATIO to its same-run REFERENCE (oopPO ruling N1, 2026-10-11): load-robust, catches only GROSS
-  // regressions. It does NOT catch the held-root regression (one fresh root folder per link): in vitest that adds ~10%, below
-  // the ~20% run-to-run noise (F1 solo, store/ref: fixed 7.23 / 6.40 / 7.55 vs held-root reverted 7.66 / 7.91 / 9.62) — that
-  // regression is caught by the N1 MECHANISM gate in the F1 arm below (HeldRoots over the REAL store), deterministically.
-  // A LOAD GUARD for GROSS regressions only. THRESHOLD DERIVED BY SEPARATION (F4, oopPO ruling 2026-10-12: valid only if
-  // seeded-slowdown MIN > threshold > clean MAX), measured in the condition the gate RUNS in — the WHOLE suite, fresh clone per
-  // run, clean and seeded runs ALTERNATING (box drift hits both): clean n=11 (5 interleaved + 6 base) max 10.431, mean 9.134,
-  // sd 0.821 · seed "put loop run THREE times" in M1Catalog.store n=6 min 13.152, mean 14.339, sd 0.765 = RED by name, its own
-  // failability seed · GAP 2.721 · threshold = the equal-z point 11.83 -> 11.8 (3.3 sd over the clean mean, 3.3 sd under the
-  // seed mean). The old 10.5 came from F1-SOLO runs (fixed max 8.61, x3 seed min 12.71) and sat 0.07 over the whole-suite clean
-  // max = a false RED 1 run in 6. Every run RECORDS its reading (GateMetrics, asserted present). Smaller slowdowns are NOT a
-  // claimed catch; ~10% regressions (held root reverted, every segment folder rebuilt per link) stay GREEN under it — N1 catches those.
-  const FIRST_STORE_CPU_RATIO = 11.8; // separation-derived (F4): whole-suite clean max 10.431 < 11.8 < seed x3 min 13.152 (n=11 / 6)
-  const REFERENCE_SAMPLES = 9; // MEASUREMENT k (F4 round 2): the campaign records 9 samples so the FINAL k is derived from them, offline, as the first k of 9
+  // FIRST store: its CPU as a RATIO to a same-run REFERENCE is a REPORTED METRIC, NOT A GATE (oopPO F4 round 2, 2026-10-12, its
+  // explicit rule: "if the clean/seed band is still narrow, demote the ratio to a reported metric and rely on N1"). Every run
+  // RECORDS it (GateMetrics, asserted present) and prints it; nothing asserts it under a threshold. MEASURED, the condition the
+  // gate would run in — 14 WHOLE-SUITE runs, fresh clone each, clean and seeded INTERLEAVED (tmp/f4r2-campaign.sh @ eeb63c80/b3a83b45),
+  // 9 reference samples recorded per run, the ratio re-computed offline for a k-sample median (= the first k of the 9):
+  //   k=1 clean max 13.526 / seed min 12.326 (OVERLAP) · k=3 13.458 / 12.762 (OVERLAP) · k=5 13.358 / 12.762 (OVERLAP)
+  //   k=7 12.908 / 13.756 (gap 0.848) · k=9 12.149 / 14.107 (gap 1.958, equal-z 12.88 = 2.5 sd) — n = 8 clean / 6 seed.
+  // The old threshold 11.8 (claimed "whole-suite clean max 10.431", 3.3 sd) false-REDs clean run 4 even at k=9 (12.149): the
+  // noise is LOAD DRIFT INSIDE a run (run 4: six low reference samples in a row, 0.397-0.457, then 0.533-0.6), which a median
+  // cannot remove; only a time-average over 9x the reference work separates, and narrower than the derivation that already broke.
+  // So no separating threshold is sound. The held-root regression stays caught by the N1 MECHANISM gate (deterministic, F1 arm).
+  const REFERENCE_SAMPLES = 3; // DERIVED (F4 round 2): ISOLATED low samples (< 0.8 x their run's median-of-9) = 5 of 126 = p 0.040; the
+  // smallest odd k whose median is wrong (>= (k+1)/2 low samples) under 1%: k=3 -> 3p^2 - 2p^3 = 0.47%. Larger k removes no more
+  // (k=5 clean max 13.358 vs k=3 13.458: drift, not outliers). The median of 3 steadies the REPORTED number; it gates nothing.
   const REFERENCE_CPU_FLOOR = 0.1; // 0.25 x min reference reading 0.51 CPU-s (over the 18 F1 runs above) = 0.13, rounded DOWN to a 0.05 step = 0.10; re-checked whole-suite (F4, 18 runs): min 0.411 -> 0.25 x = 0.103, the floor holds
   const STORE_CPU_BUDGET = 5; // O3 (oopPO decision 2026-10-10): 1.5 x max of 2.33 / 2.85 / 2.82 CPU-s (OwnCpu, final O3 code: full suite + 2 isolated) = 4.3, rounded up. RE-DERIVED, not raised: the 2nd store() now PRUNES and prune lists the WHOLE store by design (derive ~0.25 CPU-s, listing dominates, profiled); was 1.5 x 1.16 = 2 before O3. A recursive NodeJSFolder listing (Folder interface) is ranked after S4
   // FLOORS (F-B, oopTester 11ae877d): a guard with no lower bound passes on a ZERO reading (wrong field, a span that misses
@@ -719,32 +719,6 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       return [...this.objects].filter(([, held]) => held.size > 1).map(([path, held]) => `ScenarioIndex root '${path}' came back as ${held.size} DIFFERENT folder objects over ${this.counts.get(path) ?? 0} links — ONE held root per path (N1)`);
     }
   }
-  /**
-   * The FIRST-store guard as a RATIO to its same-run reference (oopPO ruling N1 corrected): load-robust, so it catches a GROSS
-   * store slowdown (the x3 put seed, ~+80% store CPU) without an absolute budget wide enough for box load. It does NOT catch
-   * the held-root regression (~10%, inside the run-to-run noise) — the N1 MECHANISM gate (HeldRoots over the REAL store) does.
-   * Both spans keep their ZERO FLOOR (F-B): a reference or a store that measured nothing is RED by name, never a pass.
-   */
-  class CpuRatio {
-    private label = '';
-    private threshold = 0;
-    private spans: Array<{ readonly cpu: number; verdict(): string[] }> = [];
-    constructor() {}
-    init(label: string, threshold: number, reference: { readonly cpu: number; verdict(): string[] }, target: { readonly cpu: number; verdict(): string[] }): this {
-      this.label = label;
-      this.threshold = threshold;
-      this.spans = [reference, target];
-      return this;
-    }
-    verdict(): string[] {
-      const [reference, target] = this.spans;
-      if (reference === undefined || target === undefined) return [`${this.label} SPEED RATIO: no spans`];
-      const floors = [...reference.verdict(), ...target.verdict()];
-      if (floors.length > 0) return floors;
-      const ratio = target.cpu / reference.cpu;
-      return ratio <= this.threshold ? [] : [`${this.label} SPEED RATIO: ${ratio.toFixed(2)} x its same-run reference (${target.cpu.toFixed(2)} / ${reference.cpu.toFixed(2)} CPU-s) > threshold ${this.threshold} — it got SLOWER (profile it; never just raise this threshold)`];
-    }
-  }
 
   it('count == catalog: the committed Index holds exactly one OWNER scenario per catalogued class — none missing, none extra (derived; S3: parts are their own units, ownerIor set)', async () => {
     await M1Catalog.load();
@@ -788,18 +762,6 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   it('the STORE SPEED GUARD is FAILABLE (seed by injection): a span over its budget is NAMED', () => {
     expect(new OwnCpu().init('STORE seed', -1, 0).verdict()).toEqual([expect.stringContaining('STORE seed SPEED: burned')]);
     expect(new OwnCpu().init('STORE seed', 1e6, 0).verdict()).toEqual([]);
-    const spin = (): void => {
-      const until = Date.now() + 60;
-      while (Date.now() < until);
-    };
-    const ref = new OwnCpu().init('STORE seed reference', Infinity, 0);
-    spin();
-    ref.stop();
-    const target = new OwnCpu().init('STORE FIRST store() of the whole catalog', Infinity, 0);
-    spin();
-    target.stop();
-    expect(new CpuRatio().init('STORE FIRST store() of the whole catalog', -1, ref, target).verdict()).toEqual([expect.stringContaining('STORE FIRST store() of the whole catalog SPEED RATIO:')]); // the first-store guard (a RATIO since S4b N1), named
-    expect(new CpuRatio().init('STORE FIRST store() of the whole catalog', 1e6, ref, target).verdict()).toEqual([]);
   });
 
   it('F4 round 2: the REFERENCE is a MEDIAN — one LOW sample (the 0.368 false RED) cannot move it; a sample that measured NOTHING is RED by name', () => {
@@ -1470,9 +1432,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       const store = new OwnCpu().init('STORE FIRST store() of the whole catalog', Infinity, FIRST_STORE_CPU_FLOOR);
       await new M1Catalog().init().store(home);
       store.stop();
-      speed = new CpuRatio().init('STORE FIRST store() of the whole catalog', FIRST_STORE_CPU_RATIO, reference, store).verdict(); // asserted AFTER the N1 mechanism: the deterministic gate names its defect first
-      console.log(`F1 RATIO REPORT: reference ${reference.cpu.toFixed(3)} / store ${store.cpu.toFixed(3)} CPU-s = ratio ${(store.cpu / reference.cpu).toFixed(3)} (threshold ${FIRST_STORE_CPU_RATIO}) · load1 start ${loadAtStart.toFixed(2)} / after reference ${loadAtReference.toFixed(2)} / after store ${(loadavg()[0] ?? 0).toFixed(2)}`); // F4: every run reports its numbers, never a silent pass
-      ratioReading = metrics.record('FIRST_STORE_RATIO', { reference: reference.cpu, store: store.cpu, ratio: store.cpu / reference.cpu, threshold: FIRST_STORE_CPU_RATIO, k: REFERENCE_SAMPLES, ...Object.fromEntries(reference.samples.map((cpu, i) => [`ref${i + 1}`, cpu])), load1Start: loadAtStart, load1Reference: loadAtReference, load1Store: loadavg()[0] ?? 0 });
+      speed = [...reference.verdict(), ...store.verdict()]; // F4 round 2: only the ZERO FLOORS gate (a span that measured nothing is RED by name, F-B); the RATIO is REPORTED, never asserted
+      console.log(`F1 RATIO REPORT: reference ${reference.cpu.toFixed(3)} / store ${store.cpu.toFixed(3)} CPU-s = ratio ${(store.cpu / reference.cpu).toFixed(3)} (REPORTED, not a gate; median of ${REFERENCE_SAMPLES} reference samples ${reference.samples.map((x) => x.toFixed(3)).join('/')}) · load1 start ${loadAtStart.toFixed(2)} / after reference ${loadAtReference.toFixed(2)} / after store ${(loadavg()[0] ?? 0).toFixed(2)}`); // F4: every run reports its numbers, never a silent pass
+      ratioReading = metrics.record('FIRST_STORE_RATIO', { reference: reference.cpu, store: store.cpu, ratio: store.cpu / reference.cpu, k: REFERENCE_SAMPLES, ...Object.fromEntries(reference.samples.map((cpu, i) => [`ref${i + 1}`, cpu])), load1Start: loadAtStart, load1Reference: loadAtReference, load1Store: loadavg()[0] ?? 0 });
       calls = spy.mock.calls.length;
       called = spy.mock.contexts.map((f) => (f as NodeJSFile).path); // the type path each link CALL wrote — kept even when the prune removes it again
       roots = new HeldRoots().init([...spy.mock.contexts]); // the file object each link CALL wrote through
@@ -1482,7 +1444,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(roots.busy(100), 'N1 MECHANISM non-vacuous: BOTH roots (repo home, Scenario root) asked for over MANY links').toEqual([home.slice(0, -1), `${home}EAMD.ucp/Scenario`].sort());
     expect(roots.violations(), 'N1 MECHANISM: ONE held root folder object per root path across every link').toEqual([]);
     expect(metrics.recorded(ratioReading), `F4 instrument: the FIRST-store ratio reading is ON DISK (${metrics.path})`).toHaveLength(1);
-    expect(speed, 'FIRST store coarse LOAD ratio (gross regressions only)').toEqual([]);
+    expect(speed, 'FIRST store + its reference spans measured REAL work (zero floors, F-B) — the ratio itself is a REPORTED metric (F4 round 2)').toEqual([]);
     // F-E: the named checks run BEFORE any count. The battery names what is ON DISK after the prune (dangling/absolute/misnamed …);
     // F-E'': a link the put path WROTE and the prune REMOVED again is not on disk, so ghosts() names it from the call record, by path.
     expect(new TypeAudit().init(home).violations(new StoreAudit().init(`${home}EAMD.ucp/Scenario/Index`)), 'links written by the put path').toEqual({});
@@ -1494,7 +1456,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(calls, 'the put path links through NodeJSFile.link, once per unit (type) + once per part (component)').toBe(units + componentLinks);
     const types = new TypeAudit().init(home);
     expect(types.links().length).toBe(units);
-  }, 22000); // WALL (S4a, every unit linked): full-load max 8.71s (F1 MECHANISM timed out at the 8.5s default @63f07b7e; S4a seeds 5.49/6.42s in 2 clean full runs) -> 2.5 x 8.71s, rounded up. Speed: the FIRST-store CPU guard (F1 MECHANISM)
+  }, 44000); // WALL (F4 round 2, A3 rule: 2.5 x the measured FULL-LOAD max, rounded up to 1000 ms): max 17299 ms over 14 fresh-clone whole-suite runs (tmp/f4r2-campaign.sh, uncensored: timeout lifted) WITH 9 reference samples — more work than the shipped k=3, so an upper bound; was 22000 for k=1
 
   it('F-E\'\' is failable without touching src: ghosts() names a link CALL that is not on disk (written then pruned) by its path, and passes the real links (seed -> RED)', () => {
     const home = `${new Scratch().at(import.meta.url).fixture('fe2-ghosts')}/`;

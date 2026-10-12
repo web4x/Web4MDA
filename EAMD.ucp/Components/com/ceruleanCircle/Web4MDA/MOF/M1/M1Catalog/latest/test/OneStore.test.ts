@@ -54,5 +54,5 @@ describe('ONE STORE (spec: one store, no second store) — an in-hand model edit
     const mine = written.filter((p) => p.endsWith(`/${SUBJECT}.class.ts`));
     expect(mine.length, `non-vacuous: ${SUBJECT}.class.ts is rendered`).toBe(1);
     expect(mine.filter((p) => p.includes('/Ior/')), 'the in-hand edit must NOT be rendered').toEqual([]);
-  }, 11500); // budget = own max IN-SUITE 7586ms x 1.5, rounded up to 500 (oopPO rule 2026-10-06)
+  }, 20000); // budget (F4 round 2, A3 rule: 2.5 x the measured FULL-LOAD max, rounded up to 1000 ms): max 7604 ms over 14 fresh-clone whole-suite runs (tmp/f4r2-campaign.sh, uncensored: timeout lifted); the hand-picked 11500 (in-suite 7586 x 1.5) TIMED OUT under whole-suite load (verdict 7c602fd5)
 });
