@@ -1,0 +1,7 @@
+@startuml
+' M3TypeAlias — M1 class 0266a828-adfa-41b5-bcbb-3b1d8d542090
+class M3TypeAlias extends M3Element {
+  +constructor()
+  #defaults(): Init<TypeAliasModel>
+}
+@enduml

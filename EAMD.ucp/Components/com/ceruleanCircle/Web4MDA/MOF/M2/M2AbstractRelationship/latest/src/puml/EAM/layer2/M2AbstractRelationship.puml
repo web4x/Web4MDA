@@ -13,5 +13,6 @@ class M2AbstractRelationship extends UcpComponent {
   +isOptional: boolean
   +toSource(): string
   #defaults(): Init<RelationshipModel>
+  +{static} incorporates: typeof RelationshipModel
 }
 @enduml

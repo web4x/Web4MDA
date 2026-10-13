@@ -1,0 +1,12 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Method.latest
+
+class M2AbstractMethod extends UcpComponent<MethodModel> instanceOf M3Method {
+
+  static property incorporates: typeof MethodModel get {
+    return MethodModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Q1 A): a stored MethodModel unit is typed by THIS component
+  }
+}

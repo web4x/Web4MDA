@@ -1,0 +1,15 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M3
+
+dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
+
+class M3Import extends M3Element<ImportModel> {
+
+  protected override defaults(): Init<ImportModel> {
+    return {
+      name: 'M3Import',
+      declaredBy: '',
+    };
+  }
+}

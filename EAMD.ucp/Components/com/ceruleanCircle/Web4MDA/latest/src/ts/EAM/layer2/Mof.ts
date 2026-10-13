@@ -85,6 +85,23 @@ export class Mof {
   }
 
   /**
+   * The ONE component INCORPORATING a model (plan 2026-10-11-namespace-root-and-component-typed-iors.md ruling 4) — DERIVED
+   * here only, from each loaded class's OWN `static get incorporates()` mark: a typed class reference, never a name built
+   * from the model's name; an inherited copy is no second binder. None or more than one → the named error; a mark that
+   * disagrees with the class's own `UcpComponent<X>` binding → the named error. The answer types a stored model's IOR (P4).
+   */
+  static incorporating(model: object): object {
+    const marked = [...Mof.loaded.values()].filter((c) => Mof.of(c).own(c, 'incorporates') === model); // the OWN typed mark only (plan 2026-10-11 ruling 4): an inherited copy is no second binder, a NAME never decides
+    const name = String(Reflect.get(model, 'name') ?? '');
+    if (marked.length === 0) throw new Error(`Mof.incorporating: no loaded component incorporates '${name}' — ONE authored mark per model (ruling 4), never a name convention`);
+    if (marked.length > 1) throw new Error(`Mof.incorporating: '${name}' is incorporated by ${marked.length} components (${marked.map((c) => String(Reflect.get(c, 'name') ?? '')).join(', ')}) — ONE authored mark per model (ruling 4)`);
+    const component = marked[0] ?? {};
+    const bound = Mof.of(component).modelClass;
+    if (bound !== model) throw new Error(`Mof.incorporating: ${String(Reflect.get(component, 'name') ?? '')} marks '${name}' but binds '${String(Reflect.get(bound ?? {}, 'name') ?? '')}' — the mark must equal the binding (ruling 4)`);
+    return component;
+  }
+
+  /**
    * OPENS the ONE store (spec/ior.md rule 8): the store registers itself, as a class does. The SAME store again is a
    * no-op; a DIFFERENT store while one is open is the named error — never two.
    */

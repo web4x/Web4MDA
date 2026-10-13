@@ -166,6 +166,17 @@ export class M2AbstractRelationshipDefinition {
           visibility: 'protected',
           isOverride: true,
         }),
+        new MethodModel().init({
+          uuid: '7c23de27-ff83-4122-a5c1-0b1bd0e6c905',
+          name: 'incorporates',
+          returnType: 'typeof RelationshipModel',
+          body: [
+            'return RelationshipModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored RelationshipModel unit is typed by THIS component; M2AbstractCollection/Dependency inherit it, own none',
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
       ],
       relationships: [
         new RelationshipModel().init({

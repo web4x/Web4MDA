@@ -1,0 +1,12 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Import.latest
+
+class M2AbstractImport extends UcpComponent<ImportModel> instanceOf M3Import {
+
+  static property incorporates: typeof ImportModel get {
+    return ImportModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Q1 A): a stored ImportModel unit is typed by THIS component
+  }
+}

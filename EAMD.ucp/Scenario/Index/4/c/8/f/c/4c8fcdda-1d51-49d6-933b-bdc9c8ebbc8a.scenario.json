@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/4c8fcdda-1d51-49d6-933b-bdc9c8ebbc8a",
+  "model": {
+    "uuid": "4c8fcdda-1d51-49d6-933b-bdc9c8ebbc8a",
+    "references": [],
+    "name": "incorporates",
+    "displayName": "incorporates",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "typeof ClassModel",
+    "body": [
+      "return ClassModel; // the ONE authored mark (plan 2026-10-11 ruling 4, Tron Q2 A): a stored ClassModel unit is typed by THIS component"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/incorporates.4c8fcdda-1d51-49d6-933b-bdc9c8ebbc8a.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/scenarios/M2AbstractClass/MethodModel/incorporates.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/464ba3b0-bb38-4966-baba-f6d15fde48d2"
+}

@@ -1,0 +1,16 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M3
+
+dependency com.ceruleanCircle.Web4MDA.ParameterModel.latest
+dependency com.ceruleanCircle.Web4MDA.Model.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Element.latest
+
+class M3Parameter extends M3Element<ParameterModel> {
+
+  protected override defaults(): Init<ParameterModel> {
+    return {
+      name: 'M3Parameter',
+      type: '',
+      defaultValue: '',
+    };
+  }
+}
