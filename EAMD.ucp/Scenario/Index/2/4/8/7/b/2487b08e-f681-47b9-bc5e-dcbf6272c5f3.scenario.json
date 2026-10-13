@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2487b08e-f681-47b9-bc5e-dcbf6272c5f3",
+  "model": {
+    "uuid": "2487b08e-f681-47b9-bc5e-dcbf6272c5f3",
+    "references": [],
+    "name": "boxLines",
+    "displayName": "box Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/f586b9b4-1faa-4edf-987e-f10fb5251c98",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/710c34b6-7e03-447d-9218-93d1de706ad9"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "return [`${this.nodeHeader(c)}${stereotype} {`, ...this.bodyLines(c), '}']; // ONE box: the bare node header + the U2 sections body (ruling 3)"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/boxLines.2487b08e-f681-47b9-bc5e-dcbf6272c5f3.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/M2AbstractMethod/boxLines.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/56f0c3f8-cabc-44cd-bb72-4947f62fb459"
+}

@@ -47,6 +47,7 @@ class M1Layout extends UcpComponent {
   +homeComponentOf(name: string): string
   +packageUnitFolder(model: ClassModel, directory: string): UcpComponent
   +packageFolder(segments: string[]): UcpComponent
+  +componentFolder(name: string, segments: string[]): UcpComponent
   -descend(folder: UcpComponent, segments: string[]): UcpComponent
   +folders(): UcpComponent[]
   -collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]
@@ -61,7 +62,7 @@ class M1Layout extends UcpComponent {
   -unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent
   -plain(parent: UcpComponent, name: string): UcpComponent
   +derivedNamespace(c: ClassModel): string
-  -isComponent(name: string): boolean
+  +isComponent(name: string): boolean
   -parentOf(name: string): UcpComponent
   -boundModel(name: string): string
   -ownsModel(component: string, model: string): boolean

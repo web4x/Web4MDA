@@ -289,6 +289,11 @@ export class M1Layout extends UcpComponent<FileModel> {
     return this.descend(this.version, segments);
   }
 
+  /** A COMPONENT's own `latest/<segments>` (U3 ruling 4: `<Component>/latest/src/puml`) — the Package answers its own Version. */
+  componentFolder(name: string, ...segments: string[]): UcpComponent {
+    return this.descend(this.versionOf(name), segments); // the own latest of a COMPONENT (U3: <Component>/latest/src/puml); the Package answers its own Version
+  }
+
   /** One structural folder per segment, each under the last — check-before-create all the way down. */
   private descend(folder: UcpComponent, segments: string[]): UcpComponent {
     const [first, ...rest] = segments;
@@ -411,7 +416,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder. */
-  private isComponent(name: string): boolean {
+  isComponent(name: string): boolean {
     const known = this.componentFacts.get(name);
     if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)
     const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);

@@ -44,6 +44,27 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return lines.join('\n') + '\n';
   }
 
+  componentSource(centre: ClassModel, layers: Record<string, ClassModel[]>, above: ClassModel[], left: ClassModel[], right: ClassModel[], below: ClassModel[]): string {
+    const units = Object.values(layers).flat();
+    const lines = ['@startuml', `' ${centre.name}.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source`, `title ${centre.name} component: ${units.length} units, ${above.length} above, ${left.length} left, ${right.length} right, ${below.length} below`];
+    const declared = new Set(units.map((u) => u.name));
+    lines.push(`package "${centre.name} component" {`); // CENTRE: the component boundary, its units grouped by layer (ruling 4)
+    for (const [layer, members] of Object.entries(layers)) lines.push(`package "${layer}" {`, ...members.flatMap((u) => this.boxLines(u, '')), '}');
+    lines.push('}');
+    for (const n of above) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));
+    for (const n of above) declared.add(n.name);
+    for (const n of [...left, ...right]) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ' <<component>>'));
+    for (const n of [...left, ...right]) declared.add(n.name);
+    for (const n of below) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));
+    const tree = [centre, ...above]; // ABOVE: the modelled generalization / realization edges of the inheritance tree, pointing up
+    for (const n of tree) for (const r of n.relationships) if ((r.kind === 'generalization' || r.kind === 'realization') && tree.some((t) => t.name === this.bare(r.target))) lines.push(`${n.name} ${r.kind === 'realization' ? '.up.|>' : '-up-|>'} ${this.bare(r.target)}`);
+    for (const n of left) lines.push(`${centre.name} -left-> ${n.name}`); // LEFT: the components we depend on
+    for (const n of right) lines.push(`${centre.name} <-right- ${n.name}`); // RIGHT: the components depending on us (edge from them to us)
+    for (const n of below) lines.push(`${n.name} -up-|> ${centre.name}`); // BELOW: the direct subclasses, exactly one level
+    lines.push('@enduml');
+    return lines.join('\n') + '\n';
+  }
+
   private edgeLine(e: RelationshipModel, nodes: ClassModel[]): string {
     const args = nodes.find((n) => n.name === e.source)?.typeArguments[this.bare(e.target)];
     const label = args === undefined || args.length === 0 ? '' : ` : <${args.join(', ')}>`;
@@ -97,6 +118,10 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const kind = c.isInterface ? 'interface' : c.isAbstract ? 'abstract class' : 'class';
     const bare = c.typeParameters.map((t) => t.split(' ')[0] ?? t);
     return `${kind} ${c.name}${bare.length === 0 ? '' : `<${bare.join(', ')}>`}`;
+  }
+
+  private boxLines(c: ClassModel, stereotype: string): string[] {
+    return [`${this.nodeHeader(c)}${stereotype} {`, ...this.bodyLines(c), '}']; // ONE box: the bare node header + the U2 sections body (ruling 3)
   }
 
   private bodyLines(c: ClassModel): string[] {
