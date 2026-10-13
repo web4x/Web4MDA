@@ -14,7 +14,7 @@
     "isRest": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractParameter/latest/nodes.90211ebf-97a0-4afb-a931-cd404b4fcb95.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/ParameterModel/edgeLine.nodes.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/model/scenarios/M2PlantUmlClass/M2AbstractParameter/edgeLine.nodes.scenario.json"
     ],
     "copies": []
   },

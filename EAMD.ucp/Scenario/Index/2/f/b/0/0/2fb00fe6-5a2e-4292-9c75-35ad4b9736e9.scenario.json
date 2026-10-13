@@ -15,7 +15,7 @@
     "definition": "K extends DefaultedKey ? K : M[K] extends boolean | readonly unknown[] | Record<string, readonly unknown[]> ? K : never",
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractTypeAlias/latest/Optional.2fb00fe6-5a2e-4292-9c75-35ad4b9736e9.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/TypeAliasModel/Optional.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/M2AbstractTypeAlias/Optional.scenario.json"
     ],
     "copies": []
   },

@@ -27,7 +27,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/exists.f15dd66d-49da-43eb-a4e8-2104668f9b14.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/MethodModel/exists.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/M2AbstractMethod/exists.scenario.json"
     ],
     "copies": []
   },

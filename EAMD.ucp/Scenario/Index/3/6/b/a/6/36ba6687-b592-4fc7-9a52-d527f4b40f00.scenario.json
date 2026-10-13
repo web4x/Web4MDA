@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/isOptional.36ba6687-b592-4fc7-9a52-d527f4b40f00.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/ParameterModel/AttributeModel/isOptional.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/ParameterModel/M2AbstractAttribute/isOptional.scenario.json"
     ],
     "copies": []
   },

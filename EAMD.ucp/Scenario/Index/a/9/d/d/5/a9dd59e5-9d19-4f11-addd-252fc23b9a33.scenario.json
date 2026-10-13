@@ -32,7 +32,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/mofOfWeb4MDA.a9dd59e5-9d19-4f11-addd-252fc23b9a33.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/MethodModel/mofOfWeb4MDA.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1Graph/latest/model/scenarios/M1Graph/M2AbstractMethod/mofOfWeb4MDA.scenario.json"
     ],
     "copies": []
   },

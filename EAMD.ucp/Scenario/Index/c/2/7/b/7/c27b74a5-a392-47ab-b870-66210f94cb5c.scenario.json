@@ -22,7 +22,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/installed.c27b74a5-a392-47ab-b870-66210f94cb5c.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/MethodModel/installed.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/M2AbstractMethod/installed.scenario.json"
     ],
     "copies": []
   },

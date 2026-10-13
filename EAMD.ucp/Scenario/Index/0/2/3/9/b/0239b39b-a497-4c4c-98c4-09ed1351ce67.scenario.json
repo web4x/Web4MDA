@@ -53,7 +53,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/parseDeclaration.0239b39b-a497-4c4c-98c4-09ed1351ce67.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/MethodModel/parseDeclaration.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/M2AbstractMethod/parseDeclaration.scenario.json"
     ],
     "copies": []
   },

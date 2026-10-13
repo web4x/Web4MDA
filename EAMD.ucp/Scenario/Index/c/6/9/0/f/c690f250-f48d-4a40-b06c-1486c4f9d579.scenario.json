@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/elements.c690f250-f48d-4a40-b06c-1486c4f9d579.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammarModel/AttributeModel/elements.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammarModel/M2AbstractAttribute/elements.scenario.json"
     ],
     "copies": []
   },

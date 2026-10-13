@@ -26,7 +26,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/write.6f9ad07b-b438-4afc-87df-b9a6cc385930.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/NodeJSFile/MethodModel/write.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/NodeJSFile/M2AbstractMethod/write.scenario.json"
     ],
     "copies": []
   },

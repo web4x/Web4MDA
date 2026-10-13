@@ -32,7 +32,7 @@
     ],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/parseFile.f99e63e0-df8f-42c8-92a2-b3f90642bdc7.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/MethodModel/parseFile.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/M2AbstractMethod/parseFile.scenario.json"
     ],
     "copies": []
   },

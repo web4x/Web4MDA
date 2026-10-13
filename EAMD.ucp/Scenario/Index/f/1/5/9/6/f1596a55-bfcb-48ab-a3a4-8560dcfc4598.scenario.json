@@ -22,7 +22,7 @@
       "  if (!Array.isArray(members)) continue;",
       "  for (const part of members) {",
       "    const path = [...chain, this.segmentOf(part)];",
-      "    const key = `${part.constructor.name}/${path.join('.')}`;",
+      "    const key = `${String(Reflect.get(Mof.incorporating(part.constructor), 'name') ?? '')}/${path.join('.')}`; // <PartType> = the INCORPORATING component (plan 2026-10-11 'S4 (b)' effect): the SAME fact the part's IOR type names",
       "    const other = seen.get(key.toLowerCase());",
       "    if (other !== undefined) throw new Error(`ScenarioIndex.put: ${folder}/${key} collides (case-folded, after '/' and space -> '_') with ${other.constructor.name} '${String(Reflect.get(other, 'name') ?? '')}' ${other.uuid} — part '${String(Reflect.get(part, 'name') ?? '')}' ${part.uuid}: two parts would share one link`);",
       "    seen.set(key.toLowerCase(), part);",
@@ -40,7 +40,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/partLinksBelow.f1596a55-bfcb-48ab-a3a4-8560dcfc4598.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/partLinksBelow.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/M2AbstractMethod/partLinksBelow.scenario.json"
     ],
     "copies": []
   },

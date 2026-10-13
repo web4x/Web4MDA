@@ -24,7 +24,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/quote.1e9e70db-f501-43a1-a3b3-92ec4966dec7.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/MethodModel/quote.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/OoshUnit/latest/model/scenarios/OoshUnit/M2AbstractMethod/quote.scenario.json"
     ],
     "copies": []
   },

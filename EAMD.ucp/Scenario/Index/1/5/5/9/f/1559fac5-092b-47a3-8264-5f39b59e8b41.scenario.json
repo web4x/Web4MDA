@@ -22,7 +22,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isNode.1559fac5-092b-47a3-8264-5f39b59e8b41.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/MethodModel/isNode.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/NodeShell/M2AbstractMethod/isNode.scenario.json"
     ],
     "copies": []
   },

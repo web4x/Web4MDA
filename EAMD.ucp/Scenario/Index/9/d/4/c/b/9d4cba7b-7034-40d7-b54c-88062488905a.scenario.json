@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/icon.9d4cba7b-7034-40d7-b54c-88062488905a.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Web4MDAModel/AttributeModel/icon.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Web4MDAModel/M2AbstractAttribute/icon.scenario.json"
     ],
     "copies": []
   },

@@ -22,7 +22,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isTlsRequired.58e8de01-9b91-47a7-ad34-bcc6ca1cad87.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/SecureTransport/latest/model/scenarios/SecureTransport/MethodModel/isTlsRequired.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/SecureTransport/latest/model/scenarios/SecureTransport/M2AbstractMethod/isTlsRequired.scenario.json"
     ],
     "copies": []
   },

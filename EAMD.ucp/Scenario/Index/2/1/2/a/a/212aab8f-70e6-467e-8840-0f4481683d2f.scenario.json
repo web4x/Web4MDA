@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/M2TypescriptClass.212aab8f-70e6-467e-8840-0f4481683d2f.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/scenarios/M2AbstractClass/ImportModel/M2TypescriptClass.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/model/scenarios/M2AbstractClass/M2AbstractImport/M2TypescriptClass.scenario.json"
     ],
     "copies": []
   },

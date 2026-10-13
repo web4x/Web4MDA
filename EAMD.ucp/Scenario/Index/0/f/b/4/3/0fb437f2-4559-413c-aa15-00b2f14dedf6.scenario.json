@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/RelationshipModel.0fb437f2-4559-413c-aa15-00b2f14dedf6.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/scenarios/M2AbstractRelationship/ImportModel/RelationshipModel.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/scenarios/M2AbstractRelationship/M2AbstractImport/RelationshipModel.scenario.json"
     ],
     "copies": []
   },

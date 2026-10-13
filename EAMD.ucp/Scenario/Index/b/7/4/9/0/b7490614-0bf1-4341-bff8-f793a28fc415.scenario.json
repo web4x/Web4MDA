@@ -23,7 +23,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/modifiers.b7490614-0bf1-4341-bff8-f793a28fc415.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/MethodModel/modifiers.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/M2AbstractMethod/modifiers.scenario.json"
     ],
     "copies": []
   },

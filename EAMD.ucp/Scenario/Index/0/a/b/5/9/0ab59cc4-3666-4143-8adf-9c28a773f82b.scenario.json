@@ -22,7 +22,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/redefines.0ab59cc4-3666-4143-8adf-9c28a773f82b.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/scenarios/M2AbstractRelationship/MethodModel/redefines.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/model/scenarios/M2AbstractRelationship/M2AbstractMethod/redefines.scenario.json"
     ],
     "copies": []
   },

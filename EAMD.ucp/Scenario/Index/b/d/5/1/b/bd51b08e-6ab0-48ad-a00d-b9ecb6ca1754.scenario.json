@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/Namespace.bd51b08e-6ab0-48ad-a00d-b9ecb6ca1754.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/scenarios/RepositoryIdModel/ImportModel/Namespace.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/RepositoryId/latest/model/scenarios/RepositoryIdModel/M2AbstractImport/Namespace.scenario.json"
     ],
     "copies": []
   },

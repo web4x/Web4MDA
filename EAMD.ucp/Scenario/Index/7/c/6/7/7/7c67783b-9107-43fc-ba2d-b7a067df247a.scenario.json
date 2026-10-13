@@ -16,7 +16,7 @@
     "initializer": "",
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/extends_DefaultFile.7c67783b-9107-43fc-ba2d-b7a067df247a.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/BrowserFile/RelationshipModel/extends_DefaultFile.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/BrowserFile/M2AbstractRelationship/extends_DefaultFile.scenario.json"
     ],
     "copies": []
   },

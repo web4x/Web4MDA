@@ -22,7 +22,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/partsReturnType.0d4f8260-ab73-4ada-b967-2a39abd86aaf.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/MethodModel/partsReturnType.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2TypescriptClass/latest/model/scenarios/M2TypescriptClass/M2AbstractMethod/partsReturnType.scenario.json"
     ],
     "copies": []
   },

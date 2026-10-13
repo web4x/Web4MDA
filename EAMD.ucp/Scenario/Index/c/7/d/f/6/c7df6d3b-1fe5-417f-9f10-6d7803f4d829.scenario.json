@@ -28,7 +28,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/defaults.c7df6d3b-1fe5-417f-9f10-6d7803f4d829.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/scenarios/M3Class/MethodModel/defaults.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/scenarios/M3Class/M2AbstractMethod/defaults.scenario.json"
     ],
     "copies": []
   },

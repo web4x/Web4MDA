@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/url.330377f2-75a7-4153-939f-22a41845a3f1.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServerModel/AttributeModel/url.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServerModel/M2AbstractAttribute/url.scenario.json"
     ],
     "copies": []
   },

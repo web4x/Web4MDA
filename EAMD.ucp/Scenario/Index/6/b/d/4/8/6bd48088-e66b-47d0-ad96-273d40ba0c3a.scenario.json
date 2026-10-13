@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/multiplicity.6bd48088-e66b-47d0-ad96-273d40ba0c3a.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/RelationshipModel/AttributeModel/multiplicity.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/RelationshipModel/M2AbstractAttribute/multiplicity.scenario.json"
     ],
     "copies": []
   },

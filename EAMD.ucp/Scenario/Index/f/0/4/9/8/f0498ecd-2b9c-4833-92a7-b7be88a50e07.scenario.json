@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/M3Method.f0498ecd-2b9c-4833-92a7-b7be88a50e07.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/scenarios/M3Class/ImportModel/M3Method.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Class/latest/model/scenarios/M3Class/M2AbstractImport/M3Method.scenario.json"
     ],
     "copies": []
   },

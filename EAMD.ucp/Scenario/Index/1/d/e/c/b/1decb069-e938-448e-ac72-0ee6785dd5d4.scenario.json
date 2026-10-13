@@ -12,7 +12,7 @@
     "definition": "new () => Model",
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractTypeAlias/latest/ModelClass.1decb069-e938-448e-ac72-0ee6785dd5d4.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/TypeAliasModel/ModelClass.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/M2AbstractTypeAlias/ModelClass.scenario.json"
     ],
     "copies": []
   },

@@ -31,7 +31,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/dependency.c7c4466e-08a9-4d5c-a9ef-d8275534c16d.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackage/MethodModel/dependency.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackage/M2AbstractMethod/dependency.scenario.json"
     ],
     "copies": []
   },

@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/UcpComponent.7d7cb5f5-0f8f-455a-b515-916763ebd334.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/scenarios/Version/ImportModel/UcpComponent.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/scenarios/Version/M2AbstractImport/UcpComponent.scenario.json"
     ],
     "copies": []
   },

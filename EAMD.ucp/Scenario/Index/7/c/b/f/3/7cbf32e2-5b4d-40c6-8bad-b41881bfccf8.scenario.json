@@ -32,7 +32,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/opposite.7cbf32e2-5b4d-40c6-8bad-b41881bfccf8.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/scenarios/M3Relationship/MethodModel/opposite.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M3/M3Relationship/latest/model/scenarios/M3Relationship/M2AbstractMethod/opposite.scenario.json"
     ],
     "copies": []
   },

@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/M3Attribute.ec486a04-438a-4e7e-8fec-e2c82e78d479.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/ImportModel/M3Attribute.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/M2AbstractImport/M3Attribute.scenario.json"
     ],
     "copies": []
   },

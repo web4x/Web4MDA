@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/version.e09bfd0e-8ab7-4bb8-b4d9-1651090c4f18.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackageModel/AttributeModel/version.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackageModel/M2AbstractAttribute/version.scenario.json"
     ],
     "copies": []
   },

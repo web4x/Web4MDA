@@ -60,7 +60,7 @@ export class Ior extends UcpComponent<IorModel> {
     const store = Mof.store;
     const get = store === undefined ? undefined : Reflect.get(store, 'get');
     if (typeof get !== 'function') throw new Error(`Ior.resolve: no store with get() is open (ior.md rule 9) — '${this}' cannot be read back`);
-    const unit: object = await get.call(store, String(this.objectKey));
+    const unit = await get.call(store, String(this.objectKey)); // a body is copied VERBATIM into every JS target: no TypeScript annotation here
     if (unit.constructor !== type) throw new Error(`Ior.resolve: '${this}' names ${key}, but the store answers a ${unit.constructor.name} (ior.md rule 9) — exactly the named class, never another`);
     return unit;
   }

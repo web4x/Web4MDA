@@ -14,7 +14,7 @@
     "isRest": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractParameter/latest/bytes.3c90b70e-564d-4046-b844-9d3e8e3d6e5a.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/ParameterModel/deflate.bytes.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/M2AbstractParameter/deflate.bytes.scenario.json"
     ],
     "copies": []
   },

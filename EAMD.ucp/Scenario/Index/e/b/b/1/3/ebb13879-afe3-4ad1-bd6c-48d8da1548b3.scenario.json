@@ -32,7 +32,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/check.ebb13879-afe3-4ad1-bd6c-48d8da1548b3.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGate/MethodModel/check.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGate/M2AbstractMethod/check.scenario.json"
     ],
     "copies": []
   },

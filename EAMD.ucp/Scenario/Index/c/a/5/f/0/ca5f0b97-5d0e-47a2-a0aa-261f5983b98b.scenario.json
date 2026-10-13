@@ -14,7 +14,7 @@
     "isRest": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractParameter/latest/argv.ca5f0b97-5d0e-47a2-a0aa-261f5983b98b.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/scenarios/Namespace/ParameterModel/start.argv.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Namespace/latest/model/scenarios/Namespace/M2AbstractParameter/start.argv.scenario.json"
     ],
     "copies": []
   },

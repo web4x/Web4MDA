@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/NpmDependencyModel.b458e97d-256e-4fdb-81b7-79ac9dd637df.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/scenarios/NpmDependency/ImportModel/NpmDependencyModel.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/scenarios/NpmDependency/M2AbstractImport/NpmDependencyModel.scenario.json"
     ],
     "copies": []
   },

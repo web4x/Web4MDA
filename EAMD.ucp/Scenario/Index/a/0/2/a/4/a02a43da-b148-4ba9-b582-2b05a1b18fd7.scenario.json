@@ -12,7 +12,7 @@
     "definition": "Record<string, Array<abstract new () => object>>",
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractTypeAlias/latest/Bindings.a02a43da-b148-4ba9-b582-2b05a1b18fd7.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/TypeAliasModel/Bindings.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Mof/M2AbstractTypeAlias/Bindings.scenario.json"
     ],
     "copies": []
   },

@@ -13,7 +13,7 @@
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/RadicalOopGateModel.1bd455ab-80bc-41d8-a1ff-01b3ec9df35b.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGate/ImportModel/RadicalOopGateModel.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGate/M2AbstractImport/RadicalOopGateModel.scenario.json"
     ],
     "copies": []
   },

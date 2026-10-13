@@ -14,7 +14,7 @@
     "isRest": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractParameter/latest/tag.d063bfc6-ac40-4199-812e-832376daa30b.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/scenarios/Version/ParameterModel/named.tag.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Version/latest/model/scenarios/Version/M2AbstractParameter/named.tag.scenario.json"
     ],
     "copies": []
   },

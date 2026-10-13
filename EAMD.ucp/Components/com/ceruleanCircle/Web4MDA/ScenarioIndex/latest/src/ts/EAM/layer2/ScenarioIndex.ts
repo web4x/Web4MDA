@@ -217,7 +217,7 @@ export class ScenarioIndex extends DefaultFolder {
       if (!Array.isArray(members)) continue;
       for (const part of members) {
         const path = [...chain, this.segmentOf(part)];
-        const key = `${part.constructor.name}/${path.join('.')}`;
+        const key = `${String(Reflect.get(Mof.incorporating(part.constructor), 'name') ?? '')}/${path.join('.')}`; // <PartType> = the INCORPORATING component (plan 2026-10-11 'S4 (b)' effect): the SAME fact the part's IOR type names
         const other = seen.get(key.toLowerCase());
         if (other !== undefined) throw new Error(`ScenarioIndex.put: ${folder}/${key} collides (case-folded, after '/' and space -> '_') with ${other.constructor.name} '${String(Reflect.get(other, 'name') ?? '')}' ${other.uuid} — part '${String(Reflect.get(part, 'name') ?? '')}' ${part.uuid}: two parts would share one link`);
         seen.set(key.toLowerCase(), part);

@@ -17,7 +17,7 @@
     "isReadonly": true,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/leafChildren.e353a0b8-8906-4386-9ffa-1447665d3dab.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/AttributeModel/leafChildren.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/M2AbstractAttribute/leafChildren.scenario.json"
     ],
     "copies": []
   },

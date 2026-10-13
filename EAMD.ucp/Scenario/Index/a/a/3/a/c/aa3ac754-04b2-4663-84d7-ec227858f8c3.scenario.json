@@ -17,7 +17,7 @@
     "isReadonly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/range.aa3ac754-04b2-4663-84d7-ec227858f8c3.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/scenarios/NpmDependencyModel/AttributeModel/range.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/scenarios/NpmDependencyModel/M2AbstractAttribute/range.scenario.json"
     ],
     "copies": []
   },
