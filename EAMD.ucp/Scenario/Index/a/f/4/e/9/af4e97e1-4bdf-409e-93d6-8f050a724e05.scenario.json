@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/af4e97e1-4bdf-409e-93d6-8f050a724e05",
+  "model": {
+    "uuid": "af4e97e1-4bdf-409e-93d6-8f050a724e05",
+    "references": [],
+    "name": "importsOf",
+    "displayName": "imports Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/f32666bc-a62a-4fc5-beaf-3c2ca12a4440"
+    ],
+    "returnType": "ImportModel[]",
+    "body": [
+      "if (this.catalog === undefined) return classModel.imports; // no catalog handed: a hand-made model carries its own import facts",
+      "if (this.dependencyImports === undefined) this.dependencyImports = new M2AbstractDependency().init().over(this.catalog).derivedImportsOfAll(); // ONE pass, cached like the reference ends",
+      "return this.dependencyImports.get(classModel.name) ?? classModel.imports; // a unit the catalog does not hold (a parsed OOSH script) carries its own"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/importsOf.af4e97e1-4bdf-409e-93d6-8f050a724e05.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/M2AbstractMethod/importsOf.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

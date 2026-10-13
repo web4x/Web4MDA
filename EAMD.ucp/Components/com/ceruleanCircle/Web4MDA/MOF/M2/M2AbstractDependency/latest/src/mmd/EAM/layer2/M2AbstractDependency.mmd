@@ -10,8 +10,10 @@ classDiagram
     +dependants(name) string[]
     +dependantsOfAll() Map<string, string[]>
     +derivedImports(name) ImportModel[]
+    +derivedImportsOfAll() Map<string, ImportModel[]>
     #defaults() Init<RelationshipModel>
-    -dependenciesIn(units, name) string[]
+    -dependenciesIn(units, name, declarers) string[]
+    -declarersOf(units) Map<string, string>
     -importOf(units, r) ImportModel
     -units() ClassModel[]
   }

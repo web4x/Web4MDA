@@ -142,12 +142,17 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
       level: 'M1',
       language: '',
       namespace: '',
-      imports: [
-        new ImportModel().init({
-          name: 'RepositoryId',
-          declaredBy: 'RepositoryId/latest/src/ts/EAM/layer2/RepositoryId',
+      relationships: [
+        new RelationshipModel().init({
+          name: 'uses RepositoryId',
+          kind: 'dependency',
+          source: '',
+          target: 'RepositoryId/latest/src/ts/EAM/layer2/RepositoryId',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
         }),
-      ],
+      ], // U1 S2: the dependency fact is the STORED relationship — the guard reads it, never the authored imports
     });
     await expect(new RepositoryId().move('Ior', seeded(['Bad'], { Bad: bad }))).rejects.toThrow(/names a location .* rule 8/);
     const good = new ClassModel().init({
@@ -155,12 +160,17 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
       level: 'M1',
       language: '',
       namespace: '',
-      imports: [
-        new ImportModel().init({
-          name: 'RepositoryId',
-          declaredBy: 'RepositoryId',
+      relationships: [
+        new RelationshipModel().init({
+          name: 'uses RepositoryId',
+          kind: 'dependency',
+          source: '',
+          target: 'RepositoryId',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
         }),
-      ],
+      ], // U1 S2: the dependency fact is the STORED relationship — the guard reads it, never the authored imports
     });
     await expect(new RepositoryId().move('Ior', seeded(['Good'], { Good: good }))).rejects.toThrow(/persist reached/); // passed every check
   });

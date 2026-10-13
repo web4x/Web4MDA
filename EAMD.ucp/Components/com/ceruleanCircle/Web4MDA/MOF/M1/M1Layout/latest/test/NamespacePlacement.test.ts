@@ -253,15 +253,15 @@ describe('I3 (plan d729ecd) + I4c: the RELATIVE namespace is the ONE location fa
 describe('I4c gate (oopTester, plan d729ecd + spec 94d2ad8): packagedIn is GONE from the MODEL; NameUuid lives at its NAMESPACE (amended I4d, rule 2)', () => {
   /** The quoted values of a modelled string-union type: "'a' | 'b' | ''" -> ['a', 'b', '']. */
   const unionOf = (type: string): string[] => [...type.matchAll(/'([^']*)'/g)].map((m) => m[1] ?? '');
-  /** A catalog whose class `user` additionally IMPORTS NameUuid (copied from M2OoshClass's own import) — a SECOND user, seeded in the MODEL. */
+  /** A catalog whose class `user` additionally DEPENDS on NameUuid (M2OoshClass's own STORED dependency relationship, copied — U1 S2: the fact users are read from) — a SECOND user, seeded in the MODEL. */
   const withSecondUser = (user: string): M1Catalog =>
     new (class extends M1Catalog {
       override classes(): ClassModel[] {
         const fresh = super.classes();
-        const own = fresh.find((k) => k.name === 'M2OoshClass')?.imports.find((i) => i.declaredBy === 'NameUuid');
+        const own = fresh.find((k) => k.name === 'M2OoshClass')?.relationships.find((r) => r.kind === 'dependency' && r.target === 'NameUuid');
         const target = fresh.find((k) => k.name === user);
-        if (own === undefined || target === undefined) throw new Error('fixture: no NameUuid import on M2OoshClass, or no ' + user);
-        target.imports = [...target.imports, own];
+        if (own === undefined || target === undefined) throw new Error('fixture: no NameUuid dependency on M2OoshClass, or no ' + user);
+        target.relationships = [...target.relationships, own];
         return fresh;
       }
     })().init();
@@ -348,21 +348,21 @@ describe('I4b F2 gate (oopTester, eamd-ucp rule 6): a SHARED unit lives in the S
     const layout = M1Layout.pathsOnly(catalog);
     expect([...catalog.classes()].filter((c) => c.name !== 'M1Catalog' && layout.ownerOf(c) === 'M1Catalog').map((c) => c.name)).toEqual([]);
     const seeded = new (class extends M1Catalog {
-      /** M2OoshClass's NameUuid import — the seed moves THIS fact to the placed unit. */
-      private nameUuidImport(): ClassModel['imports'][number] {
-        const own = super.classes().find((k) => k.name === 'M2OoshClass')?.imports.find((i) => i.declaredBy === 'NameUuid');
-        if (own === undefined) throw new Error('fixture: M2OoshClass imports no NameUuid');
+      /** M2OoshClass's STORED NameUuid dependency relationship — the seed moves THIS fact to the placed unit (U1 S2). */
+      private nameUuidDependency(): ClassModel['relationships'][number] {
+        const own = super.classes().find((k) => k.name === 'M2OoshClass')?.relationships.find((r) => r.kind === 'dependency' && r.target === 'NameUuid');
+        if (own === undefined) throw new Error('fixture: M2OoshClass stores no NameUuid dependency');
         return own;
       }
       override classes(): ClassModel[] {
         const fresh = super.classes();
         const ooshClass = fresh.find((k) => k.name === 'M2OoshClass');
-        if (ooshClass !== undefined) ooshClass.imports = ooshClass.imports.filter((i) => i.declaredBy !== 'NameUuid');
+        if (ooshClass !== undefined) ooshClass.relationships = ooshClass.relationships.filter((r) => !(r.kind === 'dependency' && r.target === 'NameUuid'));
         return fresh;
       }
       override placedModel(): ClassModel {
         const placed = super.placedModel(); // the placed unit is NOT in classes(): its model is answered here, fresh per call
-        placed.imports = [...placed.imports, this.nameUuidImport()];
+        placed.relationships = [...placed.relationships, this.nameUuidDependency()];
         return placed;
       }
     })().init();

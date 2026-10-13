@@ -13,7 +13,8 @@
     ],
     "returnType": "string[]",
     "body": [
-      "return this.dependenciesIn(this.units(), name);"
+      "const units = this.units();",
+      "return this.dependenciesIn(units, name, this.declarersOf(units));"
     ],
     "visibility": "public",
     "isStatic": false,

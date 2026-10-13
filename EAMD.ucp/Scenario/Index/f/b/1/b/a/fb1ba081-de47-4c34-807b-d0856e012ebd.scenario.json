@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/fb1ba081-de47-4c34-807b-d0856e012ebd",
+  "model": {
+    "uuid": "fb1ba081-de47-4c34-807b-d0856e012ebd",
+    "references": [],
+    "name": "declarersOf",
+    "displayName": "declarers Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9bade62f-dfb5-421b-ba16-c4fee6c4764b"
+    ],
+    "returnType": "Map<string, string>",
+    "body": [
+      "const declarers = new Map();",
+      "for (const u of units) for (const t of u.typeAliases) declarers.set(t.name, u.name);",
+      "for (const u of units) declarers.set(u.name, u.name); // a unit name wins over an alias of the same name, as importOf finds it first",
+      "return declarers;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/declarersOf.fb1ba081-de47-4c34-807b-d0856e012ebd.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/model/scenarios/M2AbstractDependency/M2AbstractMethod/declarersOf.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/75b4bf5d-5646-4d29-ba13-7baf88926f9a"
+}

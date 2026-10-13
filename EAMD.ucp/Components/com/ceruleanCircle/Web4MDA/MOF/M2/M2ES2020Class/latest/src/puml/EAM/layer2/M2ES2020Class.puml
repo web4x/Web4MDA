@@ -7,6 +7,7 @@ class M2ES2020Class extends UcpComponent {
   -reflectedOwners: Record<string, string> | undefined = undefined
   -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
   -referenceHeirs: Set<string> | undefined = undefined
+  -dependencyImports: Map<string, ImportModel[]> | undefined = undefined
   -partEnds: Map<string, Record<string, string>> | undefined = undefined
   -partHeirs: Set<string> | undefined = undefined
   == Properties ==
@@ -23,6 +24,7 @@ class M2ES2020Class extends UcpComponent {
   +importFileOf(i: ImportModel): string
   +specifier(c: ClassModel, i: ImportModel): string
   +create(classModel: ClassModel): M1Class
+  -importsOf(classModel: ClassModel): ImportModel[]
   +createExisting(catalog: M1Catalog): M1Class[]
   +derived(_m1: M1Class, _layout: M1Layout): Promise<string[]>
   +sourceOf(c: ClassModel): string

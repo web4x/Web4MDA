@@ -15,6 +15,7 @@ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer
 import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/latest/src/ts/EAM/layer2/M2AbstractCollection.js';
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
 import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.js';
+import { M2AbstractDependency } from '../../../../../../M2AbstractDependency/latest/src/ts/EAM/layer2/M2AbstractDependency.js';
 
 /**
  * M2 — the ES2020 class concept: a metaclass whose instances are M1 classes rendered as
@@ -27,6 +28,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   private reflectedOwners: Record<string, string> | undefined = undefined;
   private referenceEnds: Map<string, Record<string, string>> | undefined = undefined;
   private referenceHeirs: Set<string> | undefined = undefined;
+  private dependencyImports: Map<string, ImportModel[]> | undefined = undefined;
   private partEnds: Map<string, Record<string, string>> | undefined = undefined;
   private partHeirs: Set<string> | undefined = undefined;
 
@@ -76,6 +78,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     this.catalog = catalog;
     this.referenceEnds = undefined;
     this.referenceHeirs = undefined;
+    this.dependencyImports = undefined;
     this.partEnds = undefined;
     this.partHeirs = undefined;
     return this;
@@ -111,11 +114,12 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     if (!this.rendersDefaultChains && chained.length > 0) throw new Error(`${this.directory}: ${classModel.name} has attributes with a default chain (${chained.join(', ')}) this language cannot render - refused, never dropped (I6.2)`);
     const named = this.ends(classModel).filter((r) => r.kind === 'contains').map((r) => r.name);
     if (this.rendersReferenceEnds && this.catalog === undefined && !classModel.isInterface && !classModel.isAbstract && named.length > 0) throw new Error(`${this.directory}: ${classModel.name} has reference ends (${named.join(', ')}) and was not given the catalog - its static get referenceEnds() is resolved by the catalog at generation time; refused, never silently omitted (spec/model-json.md AC12)`);
-    const derived = this.rendersReferenceEnds ? Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\w*$/.test(n) && !classModel.imports.some((i) => i.name === n)) : [];
+    const imports = this.importsOf(classModel);
+    const derived = this.rendersReferenceEnds ? Object.values(this.endsOf(classModel.name)).filter((n) => /^[A-Za-z_]\w*$/.test(n) && !imports.some((i) => i.name === n)) : [];
     const m1 = new ClassModel().init({
       ...classModel.toJSON(),
       imports: [
-        ...classModel.imports,
+        ...imports,
         ...derived.map((n) =>
           new ImportModel().init({
             name: n,
@@ -127,6 +131,17 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
       language: this.language,
     });
     return new M1Class().init(m1, this);
+  }
+
+  /**
+   * The imports a class is rendered with (U1 S2, plan 2026-10-13 ruling 2): DERIVED from its STORED dependency
+   * relationships (M2AbstractDependency, one pass over the catalog, cached like the reference ends) — never the authored
+   * list. A model the catalog does not hold (hand-made, or a parsed OOSH script) carries its own import facts.
+   */
+  private importsOf(classModel: ClassModel): ImportModel[] {
+    if (this.catalog === undefined) return classModel.imports; // no catalog handed: a hand-made model carries its own import facts
+    if (this.dependencyImports === undefined) this.dependencyImports = new M2AbstractDependency().init().over(this.catalog).derivedImportsOfAll(); // ONE pass, cached like the reference ends
+    return this.dependencyImports.get(classModel.name) ?? classModel.imports; // a unit the catalog does not hold (a parsed OOSH script) carries its own
   }
 
   /** Creates the classes that currently exist at M1 in this repository. */

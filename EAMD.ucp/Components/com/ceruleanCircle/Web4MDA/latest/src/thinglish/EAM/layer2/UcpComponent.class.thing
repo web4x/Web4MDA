@@ -82,8 +82,8 @@ abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implemen
       for (let c = target; c !== ''; c = layout.containerOf(catalog.classNamed(c))) if (c === name) throw new Error(`${name}.move: '${target}' is packaged in ${name} — a cycle`);
     }
     for (const d of catalog.dependants(name)) {
-      const located = catalog.classNamed(d).imports.filter((i) => /[/.]/.test(i.declaredBy));
-      if (located.length > 0) throw new Error(`${name}.move: ${d} names a location in a dependency fact (${located.map((i) => i.declaredBy).join(', ')}) — rule 8`);
+      const located = catalog.classNamed(d).relationships.filter((r) => r.kind === 'dependency' && /[/.]/.test(r.target));
+      if (located.length > 0) throw new Error(`${name}.move: ${d} names a location in a dependency fact (${located.map((r) => r.target).join(', ')}) — rule 8`);
     }
     model.namespace = target === '' ? catalog.packageQualifiedName() : `${catalog.classNamed(target).namespace}.${target}`; // ONE value, never empty; the root is the package QUALIFIED name (Tron, DRY: I4c; P2a)
     const written = [await catalog.persist(model)];

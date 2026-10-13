@@ -14,7 +14,7 @@ import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/
 describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional relationship', () => {
   const catalog = new M1Catalog().init();
   const dependency = (): M2AbstractDependency => new M2AbstractDependency().init().over(catalog);
-  /** A tiny model of two classes, A imports B — a fixture catalog (classes() is all a relationship navigates). */
+  /** A tiny model of two classes, A depends on B — its ONE stored fact is a `dependency` relationship (U1 S2: the end is read from it, never from the imports). */
   const tiny = (aImportsB: boolean): M1Catalog => {
     const b = new ClassModel().init({
       name: 'B',
@@ -27,11 +27,16 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
       level: 'M1',
       language: '',
       namespace: '',
-      imports: aImportsB
+      relationships: aImportsB
         ? [
-            new ImportModel().init({
-              name: 'B',
-              declaredBy: 'B',
+            new RelationshipModel().init({
+              name: 'uses B',
+              kind: 'dependency',
+              source: '',
+              target: 'B',
+              multiplicity: '1',
+              redefines: '',
+              initializer: '',
             }),
           ]
         : [],
@@ -64,7 +69,7 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
     expect(own?.relationships.filter((r) => r.kind === 'instanceOf').map((r) => r.target)).toEqual(['M3Relationship']);
   });
 
-  it('the dependency end IS the stored fact: per class, the declaring classes of its imports, each once, never itself', () => {
+  it('the dependency end IS the stored fact: per class, the declarers of its STORED dependency relationships, each once, never itself — checked against the authored imports (an independent oracle until U1 S3 removes them)', () => {
     const d = dependency();
     let checked = 0;
     for (const c of catalog.classes()) {
@@ -115,7 +120,7 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
   it('is failable: removing the ONE stored fact removes BOTH navigations (seed -> RED); a stale reverse pair is SEEN', () => {
     const linked = new M2AbstractDependency().init().over(tiny(true));
     expect([linked.dependencies('A'), linked.dependants('B')]).toEqual([['B'], ['A']]);
-    const cut = new M2AbstractDependency().init().over(tiny(false)); // the seed: the import is gone
+    const cut = new M2AbstractDependency().init().over(tiny(false)); // the seed: the stored relationship is gone
     expect([cut.dependencies('A'), cut.dependants('B')]).toEqual([[], []]);
     const { stored } = pairs(dependency());
     expect([...stored, 'Ghost -> Ior'].sort()).not.toEqual(stored); // a dependant held anywhere but the facts would break the reverse equality
@@ -132,11 +137,23 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
     expect([...index.keys()].some((k) => (index.get(k) ?? []).length > 1)).toBe(true); // shared classes exist and were indexed
   });
 
-  it('dependantsOfAll() is failable: a seeded import is SEEN as a new user, exactly like dependants() sees it (seed -> SEEN)', () => {
+  it('dependantsOfAll() is failable: a seeded dependency relationship is SEEN as a new user, exactly like dependants() sees it (seed -> SEEN)', () => {
     const seed = catalog.classes();
     const user = seed.find((c) => c.name === 'Version');
     if (user === undefined) throw new Error('fixture: Version');
-    user.imports.push(new ImportModel().init({ name: 'NameUuid', declaredBy: 'NameUuid' }));
+    user.relationships.push(
+      new RelationshipModel().init({
+        name: 'uses NameUuid',
+        kind: 'dependency',
+        source: '',
+        target: 'NameUuid',
+        multiplicity: '1',
+        redefines: '',
+        initializer: '',
+      }),
+    ); // the seed: a STORED fact (an authored import alone is no longer read by anyone)
+    user.imports.push(new ImportModel().init({ name: 'NameUuid', declaredBy: 'NameUuid' })); // ...and the import alone moves nothing:
+    expect(new M2AbstractDependency().init().over({ classes: () => seed, placedModel: () => catalog.placedModel() } as unknown as M1Catalog).dependencies('Version')).toContain('NameUuid');
     const relationship = new M2AbstractDependency().init().over({ classes: () => seed, placedModel: () => catalog.placedModel() } as unknown as M1Catalog);
     expect(relationship.dependantsOfAll().get('NameUuid')).toContain('Version');
     expect(relationship.dependants('NameUuid')).toContain('Version');
@@ -180,6 +197,72 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
     typeOnly.isTypeOnly = !typeOnly.isTypeOnly; // the second seed
     expect(drift(new M2AbstractDependency().init().over(over), [user])).toHaveLength(1);
     expect(() => new M2AbstractDependency().init().over(over).derivedImports('Nobody')).toThrow(/'Nobody' is not a unit/);
+  });
+
+  /**
+   * U1 S2 (plan 2026-10-13 ruling 2): EVERY producer reads the DERIVED imports — `create()` (the one seam every language and
+   * the generator go through) takes them from the stored relationships. Per language, per unit: the class rendered as the
+   * producers render it MUST be byte-identical to the same class rendered with its AUTHORED import list (the reference-end
+   * imports `create()` appends after them kept as they are). Returns every drifting `<language dir>: <class>`.
+   */
+  const renderDrift = (over: M1Catalog, units: ClassModel[]): { drift: string[]; compared: number; languages: number } => {
+    const derived = new M2AbstractDependency().init().over(over).derivedImportsOfAll();
+    const drift = [];
+    let compared = 0;
+    const languages = catalog.languages();
+    const layout = catalog.homeLayout(''); // every language renders WITHIN the home layout, exactly as generate() hands it (spec 12 rule 6)
+    for (const language of languages) {
+      const created = language.within(layout).createExisting(over); // the producers' own path: generate() asks every language exactly this
+      for (const c of units) {
+        const m1 = created.find((m) => m.name === c.name);
+        if (m1 === undefined) {
+          drift.push(`${language.directory}: ${c.name} (not created)`);
+          continue;
+        }
+        const n = (derived.get(c.name) ?? []).length;
+        const twin = new ClassModel().init({
+          ...m1.classModel.toJSON(),
+          imports: [...c.imports, ...m1.classModel.imports.slice(n)],
+        });
+        if (language.sourceOf(twin) !== m1.toSource()) drift.push(`${language.directory}: ${c.name}`);
+        compared += 1;
+      }
+    }
+    return { drift, compared, languages: languages.length };
+  };
+
+  it('U1 S2: every rendered source in ALL languages is byte-identical with the DERIVED imports vs the AUTHORED ones — the producers read the stored relationships', () => {
+    const units = catalog.classes();
+    const { drift, compared, languages } = renderDrift(catalog, units);
+    expect(drift).toEqual([]);
+    expect(languages).toBeGreaterThanOrEqual(5); // guard: the comparison ran in every language the generator writes
+    expect(compared).toBe(languages * units.length); // ...over every unit — derived, never a pinned count
+    const ts = catalog.languages()[0];
+    if (ts === undefined) throw new Error('fixture: a language');
+    ts.within(catalog.homeLayout('')).resolving(catalog);
+    const m1 = ts.create(units.find((c) => c.name === 'UcpUnit') ?? units[0] ?? new ClassModel());
+    expect(m1.classModel.imports.map((i) => i.uuid)).toEqual(new M2AbstractDependency().init().over(catalog).derivedImports('UcpUnit').map((i) => i.uuid)); // the producer's imports ARE the derived ones (relationship uuids), not the authored list
+  });
+
+  it('U1 S2 is failable: a DROPPED stored dependency relationship makes its import VANISH from the rendered source -> RED by language and class', () => {
+    const seed = catalog.classes();
+    const user = seed.find((c) => c.name === 'UcpUnit');
+    if (user === undefined) throw new Error('fixture: UcpUnit');
+    const over = new Proxy(catalog, {
+      get: (target, key) => (key === 'classes' ? () => seed : ((v) => (typeof v === 'function' ? v.bind(target) : v))(Reflect.get(target, key))),
+    });
+    expect(renderDrift(over, [user]).drift).toEqual([]);
+    const dropped = user.relationships.find((r) => r.kind === 'dependency' && r.target === 'Init');
+    if (dropped === undefined) throw new Error('fixture: UcpUnit uses Init');
+    user.relationships.splice(user.relationships.indexOf(dropped), 1); // the seed
+    const { drift, languages } = renderDrift(over, [user]);
+    expect(drift.length).toBeGreaterThan(0);
+    expect(drift.every((d) => d.endsWith(': UcpUnit'))).toBe(true); // named: the class whose import vanished
+    expect(drift.length).toBeLessThanOrEqual(languages);
+    const ts = catalog.languages()[0];
+    if (ts === undefined) throw new Error('fixture: a language');
+    ts.within(catalog.homeLayout('')).resolving(over);
+    expect(ts.create(user).toSource()).not.toMatch(/import type \{ Init \}/); // the import line itself is gone
   });
 
 });

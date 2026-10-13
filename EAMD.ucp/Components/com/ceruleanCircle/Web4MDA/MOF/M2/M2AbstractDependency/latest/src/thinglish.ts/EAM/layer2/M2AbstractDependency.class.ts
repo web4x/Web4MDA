@@ -34,19 +34,22 @@ export class M2AbstractDependency extends M2AbstractCollection {
   }
 
   dependencies(name: string): string[] {
-    return this.dependenciesIn(this.units(), name);
+    const units = this.units();
+    return this.dependenciesIn(units, name, this.declarersOf(units));
   }
 
   dependants(name: string): string[] {
     const units = this.units();
-    return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name).includes(name)).map((c) => c.name);
+    const declarers = this.declarersOf(units);
+    return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name, declarers).includes(name)).map((c) => c.name);
   }
 
   dependantsOfAll(): Map<string, string[]> {
     const units = this.units();
+    const declarers = this.declarersOf(units);
     const index = new Map();
     for (const c of units) {
-      for (const d of this.dependenciesIn(units, c.name)) {
+      for (const d of this.dependenciesIn(units, c.name, declarers)) {
         const users = index.get(d) ?? [];
         users.push(c.name);
         index.set(d, users);
@@ -62,6 +65,13 @@ export class M2AbstractDependency extends M2AbstractCollection {
     return c.relationships.filter((r) => r.kind === 'dependency').map((r) => this.importOf(units, r));
   }
 
+  derivedImportsOfAll(): Map<string, ImportModel[]> {
+    const units = this.units();
+    const index = new Map();
+    for (const c of units) index.set(c.name, c.relationships.filter((r) => r.kind === 'dependency').map((r) => this.importOf(units, r)));
+    return index;
+  }
+
   protected override defaults(): Init<RelationshipModel> {
     return {
       ...super.defaults(),
@@ -71,9 +81,17 @@ export class M2AbstractDependency extends M2AbstractCollection {
     };
   }
 
-  private dependenciesIn(units: ClassModel[], name: string): string[] {
-    const declared = units.find((c) => c.name === name)?.imports.map((i) => i.declaredBy).filter((d) => d !== name) ?? [];
+  private dependenciesIn(units: ClassModel[], name: string, declarers: Map<string, string>): string[] {
+    const c = units.find((u) => u.name === name);
+    const declared = c === undefined ? [] : c.relationships.filter((r) => r.kind === 'dependency').map((r) => declarers.get(r.target) ?? r.target).filter((d) => d !== name);
     return declared.filter((d, k) => declared.indexOf(d) === k);
+  }
+
+  private declarersOf(units: ClassModel[]): Map<string, string> {
+    const declarers = new Map();
+    for (const u of units) for (const t of u.typeAliases) declarers.set(t.name, u.name);
+    for (const u of units) declarers.set(u.name, u.name); // a unit name wins over an alias of the same name, as importOf finds it first
+    return declarers;
   }
 
   private importOf(units: ClassModel[], r: RelationshipModel): ImportModel {

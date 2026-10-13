@@ -14,7 +14,8 @@
     "returnType": "string[]",
     "body": [
       "const units = this.units();",
-      "return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name).includes(name)).map((c) => c.name);"
+      "const declarers = this.declarersOf(units);",
+      "return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name, declarers).includes(name)).map((c) => c.name);"
     ],
     "visibility": "public",
     "isStatic": false,

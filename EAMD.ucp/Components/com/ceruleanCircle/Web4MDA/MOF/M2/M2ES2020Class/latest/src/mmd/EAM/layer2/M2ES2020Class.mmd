@@ -6,6 +6,7 @@ classDiagram
     -Record~string, string~ | undefined reflectedOwners
     -Map~string, Record~string, string~~ | undefined referenceEnds
     -Set~string~ | undefined referenceHeirs
+    -Map~string, ImportModel~~~ | undefined dependencyImports
     -Map~string, Record~string, string~~ | undefined partEnds
     -Set~string~ | undefined partHeirs
     +constructor()
@@ -20,6 +21,7 @@ classDiagram
     +rendersDefaultChains boolean
     +rendersReferenceEnds boolean
     +create(classModel) M1Class
+    -importsOf(classModel) ImportModel[]
     +createExisting(catalog) M1Class[]
     +derived(_m1, _layout) Promise<string[]>
     +sourceOf(c) string

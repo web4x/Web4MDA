@@ -45,21 +45,24 @@ export class M2AbstractDependency extends M2AbstractCollection {
 
   /** The dependency end of class `name`: the classes its imports are declared by, each once, never itself. */
   dependencies(name: string): string[] {
-    return this.dependenciesIn(this.units(), name);
+    const units = this.units();
+    return this.dependenciesIn(units, name, this.declarersOf(units));
   }
 
   /** The opposite end, DERIVED: every unit whose dependency end holds `name` — the reverse of the stored facts. */
   dependants(name: string): string[] {
     const units = this.units();
-    return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name).includes(name)).map((c) => c.name);
+    const declarers = this.declarersOf(units);
+    return units.filter((c) => c.name !== name && this.dependenciesIn(units, c.name, declarers).includes(name)).map((c) => c.name);
   }
 
   /** The opposite end for EVERY unit at once — one pass over the stored facts, in dependants() order (rule 6's layout asks it per class). */
   dependantsOfAll(): Map<string, string[]> {
     const units = this.units();
+    const declarers = this.declarersOf(units);
     const index = new Map();
     for (const c of units) {
-      for (const d of this.dependenciesIn(units, c.name)) {
+      for (const d of this.dependenciesIn(units, c.name, declarers)) {
         const users = index.get(d) ?? [];
         users.push(c.name);
         index.set(d, users);
@@ -75,6 +78,14 @@ export class M2AbstractDependency extends M2AbstractCollection {
     return c.relationships.filter((r) => r.kind === 'dependency').map((r) => this.importOf(units, r));
   }
 
+  /** The derived imports of EVERY unit at once — one pass over the stored dependency relationships (the producers ask it per class). */
+  derivedImportsOfAll(): Map<string, ImportModel[]> {
+    const units = this.units();
+    const index = new Map();
+    for (const c of units) index.set(c.name, c.relationships.filter((r) => r.kind === 'dependency').map((r) => this.importOf(units, r)));
+    return index;
+  }
+
   protected override defaults(): Init<RelationshipModel> {
     return {
       ...super.defaults(),
@@ -84,10 +95,19 @@ export class M2AbstractDependency extends M2AbstractCollection {
     };
   }
 
-  /** The dependency end of `name` read from ONE list of units (the catalog builds its models per call — read them once). */
-  private dependenciesIn(units: ClassModel[], name: string): string[] {
-    const declared = units.find((c) => c.name === name)?.imports.map((i) => i.declaredBy).filter((d) => d !== name) ?? [];
+  /** The dependency end of `name` read from ONE list of units — its STORED dependency relationships, each target's declarer once (U1 S2). */
+  private dependenciesIn(units: ClassModel[], name: string, declarers: Map<string, string>): string[] {
+    const c = units.find((u) => u.name === name);
+    const declared = c === undefined ? [] : c.relationships.filter((r) => r.kind === 'dependency').map((r) => declarers.get(r.target) ?? r.target).filter((d) => d !== name);
     return declared.filter((d, k) => declared.indexOf(d) === k);
+  }
+
+  /** Who DECLARES each name a dependency may target — every unit itself, and every type alias its declaring unit — built ONCE per pass. */
+  private declarersOf(units: ClassModel[]): Map<string, string> {
+    const declarers = new Map();
+    for (const u of units) for (const t of u.typeAliases) declarers.set(t.name, u.name);
+    for (const u of units) declarers.set(u.name, u.name); // a unit name wins over an alias of the same name, as importOf finds it first
+    return declarers;
   }
 
   private importOf(units: ClassModel[], r: RelationshipModel): ImportModel {

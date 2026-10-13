@@ -13,8 +13,10 @@ class M2AbstractDependency extends M2AbstractCollection {
   +dependants(name: string): string[]
   +dependantsOfAll(): Map<string, string[]>
   +derivedImports(name: string): ImportModel[]
+  +derivedImportsOfAll(): Map<string, ImportModel[]>
   #defaults(): Init<RelationshipModel>
-  -dependenciesIn(units: ClassModel[], name: string): string[]
+  -dependenciesIn(units: ClassModel[], name: string, declarers: Map<string, string>): string[]
+  -declarersOf(units: ClassModel[]): Map<string, string>
   -importOf(units: ClassModel[], r: RelationshipModel): ImportModel
   -units(): ClassModel[]
 }
