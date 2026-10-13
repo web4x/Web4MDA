@@ -59,6 +59,11 @@ export class DefaultFolder extends UcpComponent<FileModel> implements Folder {
     return this.refuse('list');
   }
 
+  /** Every file BELOW this folder, at any depth, as its path — depth first, by name (a link counts as a file); none when the folder is not there. ONE listing owned by the folder (P6). */
+  async filePaths(): Promise<string[]> {
+    return this.refuse('filePaths');
+  }
+
   /** The held file called `name` — created as this folder's file kind and attached through `add` when absent. */
   file(name: string): DefaultFile {
     const held = this.children.find((c) => c.name === name);

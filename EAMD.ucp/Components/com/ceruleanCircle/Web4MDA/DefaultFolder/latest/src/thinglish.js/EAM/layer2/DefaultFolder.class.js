@@ -45,6 +45,10 @@ export class DefaultFolder extends UcpComponent {
     return this.refuse('list');
   }
 
+  async filePaths() {
+    return this.refuse('filePaths');
+  }
+
   file(name) {
     const held = this.children.find((c) => c.name === name);
     if (held instanceof DefaultFile) return held;

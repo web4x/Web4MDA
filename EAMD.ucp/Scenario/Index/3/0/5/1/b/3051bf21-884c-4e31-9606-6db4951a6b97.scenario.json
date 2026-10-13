@@ -1,0 +1,50 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/3051bf21-884c-4e31-9606-6db4951a6b97",
+  "model": {
+    "uuid": "3051bf21-884c-4e31-9606-6db4951a6b97",
+    "references": [],
+    "name": "filePaths",
+    "displayName": "file Paths",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "Every file below this folder as its path, from ONE recursive readdir — sorted segment by segment by name, the same depth-first order list() walks; ENOENT answers none, any other error propagates.",
+    "parameters": [],
+    "returnType": "Promise<string[]>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "const nodePath = await import('node:path');",
+      "let entries;",
+      "try {",
+      "  entries = await fs.readdir(this.path, {",
+      "    recursive: true,",
+      "    withFileTypes: true,",
+      "  });",
+      "} catch (error) {",
+      "  if (NodeJSFile.isMissing(error)) return [];",
+      "  throw error;",
+      "}",
+      "return entries",
+      "  .filter((e) => !e.isDirectory())",
+      "  .map((e) => [this.path, nodePath.relative(this.path, e.parentPath), e.name].filter((s) => s !== '').join('/')) // the folder's OWN path as prefix: readdir NORMALIZES parentPath ('./x' -> 'x'), a derived unit path never is",
+      "  .sort((a, b) => {",
+      "    const x = a.split('/');",
+      "    const y = b.split('/');",
+      "    for (let i = 0; i < Math.min(x.length, y.length); i += 1) if (x[i] !== y[i]) return (x[i] ?? '').localeCompare(y[i] ?? '');",
+      "    return x.length - y.length;",
+      "  });"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/filePaths.3051bf21-884c-4e31-9606-6db4951a6b97.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/NodeJSFolder/M2AbstractMethod/filePaths.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/ff69e191-0a79-4e8e-9082-5ccff418106b"
+}

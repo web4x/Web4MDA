@@ -266,32 +266,27 @@ export class ScenarioIndex extends DefaultFolder {
     const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));
     const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));
     const partLinks = new Set(units.flatMap((u) => [...this.partLinksOf(u).values()].map((p) => this.homeFile(p).path))); // S4b (b): the SAME derivation storeModel() links
-    const index = new NodeJSFolder().init({
-      name: this.path,
-    });
+    const index = this.root(this.path);
+    const types = this.scenarioRoot.folder('type');
     const removed = [];
-    for (const file of await this.filesUnder(index)) if (this.isUnitFile(file) && !files.has(file.path)) removed.push((await file.remove()).path);
-    for (const file of await this.filesUnder(this.scenarioRoot.folder('type'))) if (this.isUnitFile(file) && !links.has(file.path)) removed.push((await file.remove()).path);
+    for (const path of await index.filePaths()) if (this.isUnitPath(path) && !files.has(path)) removed.push((await this.entryAt(index, path).remove()).path); // P6: ONE recursive listing of PATHS, owned by the folder — a unit is built only for what is removed
+    for (const path of await types.filePaths()) if (this.isUnitPath(path) && !links.has(path)) removed.push((await this.entryAt(types, path).remove()).path);
     for (const root of await this.scenarioRootsUnder(this.homeRoot.folder('EAMD.ucp').folder('Components'))) {
-      for (const file of await this.filesUnder(root)) if (this.isUnitFile(file) && !partLinks.has(file.path)) removed.push((await this.removeLink(file)).path);
+      for (const path of await root.filePaths()) if (this.isUnitPath(path) && !partLinks.has(path)) removed.push((await this.removeLink(this.entryAt(root, path))).path);
     }
     return removed;
   }
 
-  /** Every file below a folder, depth first (a link counts as a file); none when the folder does not exist. */
-  private async filesUnder(folder: DefaultFolder): Promise<DefaultFile[]> {
-    if (!(await folder.exists())) return [];
-    const files = [];
-    for (const entry of await folder.list()) {
-      if (entry instanceof DefaultFolder) files.push(...(await this.filesUnder(entry)));
-      else files.push(entry);
-    }
-    return files;
+  /** The file unit at a path below a root folder, reached through the held folder chain — built ONLY for a path prune() removes (P6). */
+  private entryAt(root: DefaultFolder, path: string): DefaultFile {
+    const segments = path.slice(root.path.length + 1).split('/');
+    const name = segments.pop() ?? '';
+    return this.descend(root, segments).file(name);
   }
 
-  /** Whether a file is store content — a scenario unit or a type link (*.scenario.json); a .gitkeep is never pruned. */
-  private isUnitFile(file: DefaultFile): boolean {
-    return file.path.endsWith('.scenario.json');
+  /** Whether a path is store content — a scenario unit or a type link (*.scenario.json); a .gitkeep is never pruned. */
+  private isUnitPath(path: string): boolean {
+    return path.endsWith('.scenario.json');
   }
 
   /** The Scenario root this store hangs in — its parent: Index/ and type/ are siblings there (scenario.md layout). */

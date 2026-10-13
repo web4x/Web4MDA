@@ -13,7 +13,11 @@
     ],
     "returnType": "boolean",
     "body": [
-      "return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);"
+      "const known = this.componentFacts.get(name);",
+      "if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)",
+      "const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);",
+      "this.componentFacts.set(name, component);",
+      "return component;"
     ],
     "visibility": "private",
     "isStatic": false,

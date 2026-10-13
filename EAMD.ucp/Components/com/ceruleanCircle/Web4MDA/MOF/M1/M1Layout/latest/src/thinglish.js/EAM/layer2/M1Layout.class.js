@@ -19,6 +19,8 @@ export class M1Layout extends UcpComponent {
   packageQualified = '';
   visiting = new Set();
   decided = new Map();
+  componentFacts = new Map();
+  places = new Map();
   cuts = 0;
   standIn = false;
   constructor() {
@@ -169,9 +171,14 @@ export class M1Layout extends UcpComponent {
   }
 
   containerOf(c) {
+    if (c.name === this.packageName) return ''; // the PACKAGE sits AT its root: no segments, no container
+    const known = this.places.get(c.namespace);
+    if (known !== undefined) return known; // memoised by the NAMESPACE itself — the ONE location fact move() changes: a moved class asks under its NEW namespace and re-derives, by construction (P6)
     const segments = this.segmentsOf(c);
-    for (let i = segments.length - 1; i >= 0; i -= 1) if (this.isComponent(segments[i] ?? '')) return segments[i] ?? '';
-    return '';
+    let container = '';
+    for (let i = segments.length - 1; i >= 0 && container === ''; i -= 1) if (this.isComponent(segments[i] ?? '')) container = segments[i] ?? '';
+    this.places.set(c.namespace, container);
+    return container;
   }
 
   heldBy(c) {
@@ -323,7 +330,11 @@ export class M1Layout extends UcpComponent {
   }
 
   isComponent(name) {
-    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    const known = this.componentFacts.get(name);
+    if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)
+    const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    this.componentFacts.set(name, component);
+    return component;
   }
 
   parentOf(name) {

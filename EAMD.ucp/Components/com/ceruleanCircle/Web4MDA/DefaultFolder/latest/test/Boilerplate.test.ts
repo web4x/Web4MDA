@@ -117,7 +117,7 @@ describe('spec/model-json.md R1–R5 — the framework carries the boilerplate (
     const catalog = new M1Catalog().init();
     const contract: Record<string, string[]> = {
       'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/src/ts/EAM/layer2/DefaultFile.ts': ['read', 'write', 'exists', 'remove', 'link', 'copyTo', 'refuse'], // spec 13 §4 adds link/copyTo to the contract (oopTester ruling 2026-10-01)
-      'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts': ['exists', 'existsSync', 'remove', 'create', 'list', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'], // existsSync: the SYNC check a reader may ask (oopPO ruling 2026-10-12, P2b′)
+      'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.ts': ['exists', 'existsSync', 'remove', 'create', 'list', 'filePaths', 'file', 'folder', 'fileKind', 'folderKind', 'refuse'], // filePaths: ONE recursive listing of paths owned by the folder (oopPO GO P6 (1), 2026-10-13) — prune() compares paths, builds no unit per entry; existsSync: the SYNC check a reader may ask (oopPO ruling 2026-10-12, P2b′)
     };
     for (const f of leaves) {
       const methods = catalog.classes().find((c) => new Source().init().of(c.name) === f)?.methods.map((m) => m.name) ?? [];
