@@ -3,6 +3,7 @@
 class M2ES2020Class extends UcpComponent {
   -layout: M1Layout | undefined = undefined
   -catalog: M1Catalog | undefined = undefined
+  -reflectedOwners: Record<string, string> | undefined = undefined
   -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
   -referenceHeirs: Set<string> | undefined = undefined
   -partEnds: Map<string, Record<string, string>> | undefined = undefined
@@ -35,6 +36,7 @@ class M2ES2020Class extends UcpComponent {
   #implementsLines(c: ClassModel): string[]
   #namespaceLines(c: ClassModel): string[]
   #componentLines(c: ClassModel): string[]
+  #owners(): Record<string, string>
   #namespaceReturnType(): string
   #overrideKeyword(_c: ClassModel): string
   #implementsReturnType(): string

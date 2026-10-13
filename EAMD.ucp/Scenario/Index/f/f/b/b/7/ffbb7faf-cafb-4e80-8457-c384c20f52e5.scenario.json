@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/ffbb7faf-cafb-4e80-8457-c384c20f52e5",
+  "model": {
+    "uuid": "ffbb7faf-cafb-4e80-8457-c384c20f52e5",
+    "references": [],
+    "name": "reflectedOwners",
+    "displayName": "reflected Owners",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "Record<string, string> | undefined",
+    "visibility": "private",
+    "initializer": "undefined",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/reflectedOwners.ffbb7faf-cafb-4e80-8457-c384c20f52e5.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/M2AbstractAttribute/reflectedOwners.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

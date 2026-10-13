@@ -1,0 +1,42 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/3cf8524b-4927-4d6e-a868-e7cc76beba4c",
+  "model": {
+    "uuid": "3cf8524b-4927-4d6e-a868-e7cc76beba4c",
+    "references": [],
+    "name": "owners",
+    "displayName": "owners",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "The derived owner keys (oopPO P5 ruling A — a class's component is part of its MOF reflection of itself): the handed catalog's, else the ONE M1Catalog reached through the Mof registry (memoised); none loaded, or its sources not loaded, REFUSES BY NAME — never rendered without the line.",
+    "parameters": [],
+    "returnType": "Record<string, string>",
+    "body": [
+      "if (this.catalog !== undefined) return this.catalog.owners();",
+      "if (this.reflectedOwners !== undefined) return this.reflectedOwners;",
+      "const ctor = Mof.loadedClassNamed('M1Catalog');",
+      "if (typeof ctor !== 'function') throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);",
+      "try {",
+      "  const fresh = Reflect.construct(ctor, []);",
+      "  const catalog = Object(Reflect.apply(Reflect.get(fresh, 'init'), fresh, []));",
+      "  const owners = Object(Reflect.apply(Reflect.get(catalog, 'owners'), catalog, []));",
+      "  this.reflectedOwners = owners;",
+      "  return owners;",
+      "} catch (e) {",
+      "  throw new Error(`${this.directory}: the loaded M1Catalog answers no owner keys (${String(e)}) — static get component() is DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);",
+      "}"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/owners.3cf8524b-4927-4d6e-a868-e7cc76beba4c.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/M2AbstractMethod/owners.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

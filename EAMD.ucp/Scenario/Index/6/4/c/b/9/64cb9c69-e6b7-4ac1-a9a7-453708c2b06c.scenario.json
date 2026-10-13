@@ -13,7 +13,7 @@
     ],
     "returnType": "string[]",
     "body": [
-      "const component = this.catalog?.owners()[c.name] ?? '';",
+      "const component = this.owners()[c.name] ?? '';",
       "if (component === '') return [];",
       "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];"
     ],

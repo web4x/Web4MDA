@@ -3,6 +3,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
+import { Mof } from '../../../../../../../../latest/src/js/EAM/layer2/Mof.js';
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
@@ -15,6 +16,7 @@ import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/sr
 export class M2ES2020Class extends UcpComponent {
   layout = undefined;
   catalog = undefined;
+  reflectedOwners = undefined;
   referenceEnds = undefined;
   referenceHeirs = undefined;
   partEnds = undefined;
@@ -191,9 +193,25 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   componentLines(c) {
-    const component = this.catalog?.owners()[c.name] ?? '';
+    const component = this.owners()[c.name] ?? '';
     if (component === '') return [];
     return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];
+  }
+
+  owners() {
+    if (this.catalog !== undefined) return this.catalog.owners();
+    if (this.reflectedOwners !== undefined) return this.reflectedOwners;
+    const ctor = Mof.loadedClassNamed('M1Catalog');
+    if (typeof ctor !== 'function') throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    try {
+      const fresh = Reflect.construct(ctor, []);
+      const catalog = Object(Reflect.apply(Reflect.get(fresh, 'init'), fresh, []));
+      const owners = Object(Reflect.apply(Reflect.get(catalog, 'owners'), catalog, []));
+      this.reflectedOwners = owners;
+      return owners;
+    } catch (e) {
+      throw new Error(`${this.directory}: the loaded M1Catalog answers no owner keys (${String(e)}) — static get component() is DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    }
   }
 
   namespaceReturnType() {

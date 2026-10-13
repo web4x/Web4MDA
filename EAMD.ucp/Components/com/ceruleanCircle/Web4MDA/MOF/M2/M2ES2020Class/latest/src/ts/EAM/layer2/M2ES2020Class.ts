@@ -6,6 +6,7 @@ import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/Im
 import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import type { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/ts/EAM/layer2/M1Class.js';
+import { Mof } from '../../../../../../../../latest/src/ts/EAM/layer2/Mof.js';
 import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -23,6 +24,7 @@ import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/sr
 export class M2ES2020Class extends UcpComponent<ClassModel> {
   private layout: M1Layout | undefined = undefined;
   private catalog: M1Catalog | undefined = undefined;
+  private reflectedOwners: Record<string, string> | undefined = undefined;
   private referenceEnds: Map<string, Record<string, string>> | undefined = undefined;
   private referenceHeirs: Set<string> | undefined = undefined;
   private partEnds: Map<string, Record<string, string>> | undefined = undefined;
@@ -236,12 +238,33 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   /**
    * Every class's OWN static component getter (S4b carrier): the OWNER component's qualified key, DERIVED by the
    * catalog (`M1Catalog.owners()`, oopPO P5 Q2=A — there is no authored copy) — a NAME, never a path. Resolved like the
-   * reference ends (`resolving`); none without a catalog, and a class the catalog does not own (a diagram model) gets no getter.
+   * reference ends (`resolving`) or, none handed, through the Mof registry (`owners`); a class the catalog does not own (a diagram model) gets no getter.
    */
   protected componentLines(c: ClassModel): string[] {
-    const component = this.catalog?.owners()[c.name] ?? '';
+    const component = this.owners()[c.name] ?? '';
     if (component === '') return [];
     return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];
+  }
+
+  /**
+   * The derived owner keys (oopPO P5 ruling A — a class's component is part of its MOF reflection of itself): the handed
+   * catalog's, else the ONE M1Catalog reached through the Mof registry (memoised; no static import — a cycle); none loaded,
+   * or its sources not loaded, REFUSES BY NAME — never rendered without the line.
+   */
+  protected owners(): Record<string, string> {
+    if (this.catalog !== undefined) return this.catalog.owners();
+    if (this.reflectedOwners !== undefined) return this.reflectedOwners;
+    const ctor = Mof.loadedClassNamed('M1Catalog');
+    if (typeof ctor !== 'function') throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    try {
+      const fresh = Reflect.construct(ctor, []);
+      const catalog = Object(Reflect.apply(Reflect.get(fresh, 'init'), fresh, []));
+      const owners = Object(Reflect.apply(Reflect.get(catalog, 'owners'), catalog, []));
+      this.reflectedOwners = owners;
+      return owners;
+    } catch (e) {
+      throw new Error(`${this.directory}: the loaded M1Catalog answers no owner keys (${String(e)}) — static get component() is DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    }
   }
 
   protected namespaceReturnType(): string {
