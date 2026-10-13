@@ -16,7 +16,6 @@ export class TreeDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
       typeParameters: ['C extends Tree<any> = Tree<any>'],

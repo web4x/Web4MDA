@@ -18,7 +18,6 @@ export class M2PlantUmlClassDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2PlantUmlClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

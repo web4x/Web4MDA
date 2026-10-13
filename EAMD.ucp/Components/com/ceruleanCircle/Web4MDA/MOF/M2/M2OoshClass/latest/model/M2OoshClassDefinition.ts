@@ -19,7 +19,6 @@ export class M2OoshClassDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2OoshClass',
       isEntry: true,
       imports: [
         new ImportModel().init({
@@ -244,7 +243,6 @@ export class M2OoshClassDefinition {
             "  level: 'M1',",
             "  language: 'OOSH',",
             "  namespace: '',",
-            "  component: '',",
             '});',
             "const lines = source.split('\\n');",
             'let seenFunction = false;',

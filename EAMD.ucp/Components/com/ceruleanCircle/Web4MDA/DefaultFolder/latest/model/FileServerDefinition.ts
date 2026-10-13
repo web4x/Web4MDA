@@ -19,7 +19,6 @@ export class FileServerDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.DefaultFolder',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileServerModel'] },
       imports: [

@@ -18,7 +18,6 @@ export class VersionDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.Version',
       isEntry: true,
       imports: [
         new ImportModel().init({

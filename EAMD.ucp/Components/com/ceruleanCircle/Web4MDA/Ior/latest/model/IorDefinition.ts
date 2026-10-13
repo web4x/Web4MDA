@@ -19,7 +19,6 @@ export class IorDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.Ior',
       isEntry: true,
       typeArguments: { UcpComponent: ['IorModel'] },
       imports: [

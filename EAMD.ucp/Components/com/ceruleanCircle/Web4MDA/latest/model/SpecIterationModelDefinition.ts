@@ -17,7 +17,6 @@ export class SpecIterationModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'be5d1765-6343-4f05-b16b-1d0d78581913',

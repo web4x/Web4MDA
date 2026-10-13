@@ -16,7 +16,6 @@ export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
   language = '';
   namespace = '';
-  component = '';
   version = Defaults.version;
   isAbstract = false;
   isInterface = false;

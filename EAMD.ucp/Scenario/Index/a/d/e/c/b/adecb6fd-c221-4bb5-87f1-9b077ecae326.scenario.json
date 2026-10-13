@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/adecb6fd-c221-4bb5-87f1-9b077ecae326",
+  "model": {
+    "uuid": "adecb6fd-c221-4bb5-87f1-9b077ecae326",
+    "references": [],
+    "name": "owners",
+    "displayName": "owners",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "Each catalogued class unit's OWNER component key, by the class unit's uuid (oopPO P5 Q2=A: derived by M1Catalog.owners(), never authored) — INJECTED by the owner of the layout (M1Catalog.liveIndex), never written here: the index cannot import the catalog (cycle). A unit the map does not name projects nowhere; keyed by uuid, never by name — an import or a part is NAMED like the class it points at.",
+    "type": "Record<string, string>",
+    "visibility": "public",
+    "initializer": "{}",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/owners.adecb6fd-c221-4bb5-87f1-9b077ecae326.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndexModel/M2AbstractAttribute/owners.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/2041fddd-14a3-42c9-a38a-f296cdf22d52"
+}

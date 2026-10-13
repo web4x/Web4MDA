@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/828c918b-a169-4816-9cba-405fe2ed5ba5",
+  "model": {
+    "uuid": "828c918b-a169-4816-9cba-405fe2ed5ba5",
+    "references": [],
+    "name": "owners",
+    "displayName": "owners",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "Each class unit's owner component key by uuid — INJECTED through the model by the catalog (M1Catalog.liveIndex; oopPO P5 Q2=A). Empty = not injected: no unit projects.",
+    "parameters": [],
+    "returnType": "Record<string, string>",
+    "body": [
+      "const m = this.model;",
+      "return m instanceof ScenarioIndexModel ? m.owners : {};"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/owners.828c918b-a169-4816-9cba-405fe2ed5ba5.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/M2AbstractMethod/owners.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+}

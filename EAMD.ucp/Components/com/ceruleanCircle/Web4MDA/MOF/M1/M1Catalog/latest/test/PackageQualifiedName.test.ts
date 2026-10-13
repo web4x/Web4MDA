@@ -89,8 +89,8 @@ describe('spec/eamd-ucp.md rule 6 + AC9 — the package root is asked of ONE der
     expect(readers.hits()).toEqual([]);
   });
 
-  it("AC9 — a class's OWN namespace/component declaration is the ONE allowance: NAMED and COUNTED (the placed M1Catalog's namespace getter + its model's namespace and component)", () => {
-    expect(readers.ownDeclarations().map((l) => `${l.owner}:${l.line}`)).toHaveLength(3);
+  it("AC9 — a class's OWN namespace declaration is the ONE allowance: NAMED and COUNTED (the placed M1Catalog's namespace getter + its model's namespace; its component is DERIVED, never declared — oopPO P5 Q2=A)", () => {
+    expect(readers.ownDeclarations().map((l) => `${l.owner}:${l.line}`)).toHaveLength(2);
     expect(readers.ownDeclarations().every((l) => l.owner === catalog.placedModel().name)).toBe(true);
   });
 

@@ -13,7 +13,6 @@
     ],
     "returnType": "Promise<this>",
     "body": [
-      "await this.locate([unit]);",
       "await this.storeModel(unit, '', this.partLinksOf(unit));",
       "return this;"
     ],

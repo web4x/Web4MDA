@@ -58,7 +58,7 @@ describe('ThinglishParser — STUBS of spec 13 S2 (parse, toPIM, compile)', () =
     const parser = new ThinglishParser().init();
     const calls: Record<string, () => unknown> = {
       parse: () => parser.parse('namespace x'),
-      toPIM: () => parser.toPIM(new ClassModel().init({ name: 'Demo', level: 'M1', language: '', namespace: '' , component: ''})),
+      toPIM: () => parser.toPIM(new ClassModel().init({ name: 'Demo', level: 'M1', language: '', namespace: '' })),
       compile: () => parser.compile(new M2TypescriptClass().init()),
     };
     for (const [member, call] of Object.entries(calls)) {

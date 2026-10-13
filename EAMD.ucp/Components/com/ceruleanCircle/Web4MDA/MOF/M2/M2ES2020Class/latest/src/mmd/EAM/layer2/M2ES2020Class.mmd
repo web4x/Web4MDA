@@ -3,6 +3,7 @@ classDiagram
   class M2ES2020Class {
     -M1Layout | undefined layout
     -M1Catalog | undefined catalog
+    -Record~string, string~ | undefined reflectedOwners
     -Map~string, Record~string, string~~ | undefined referenceEnds
     -Set~string~ | undefined referenceHeirs
     -Map~string, Record~string, string~~ | undefined partEnds
@@ -35,6 +36,7 @@ classDiagram
     #implementsLines(c) string[]
     #namespaceLines(c) string[]
     #componentLines(c) string[]
+    #owners() Record<string, string>
     #namespaceReturnType() string
     #overrideKeyword(_c) string
     #implementsReturnType() string

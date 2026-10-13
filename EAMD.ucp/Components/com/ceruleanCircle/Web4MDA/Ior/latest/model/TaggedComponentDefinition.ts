@@ -18,7 +18,6 @@ export class TaggedComponentDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior',
       isAbstract: true,
       typeParameters: ['M extends TaggedComponentModel = TaggedComponentModel'],
       typeArguments: { UcpComponent: ['M'] },

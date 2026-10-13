@@ -7,6 +7,7 @@ dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Class.latest
+dependency com.ceruleanCircle.Web4MDA.Mof.latest
 dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
 dependency com.ceruleanCircle.Web4MDA.ParameterModel.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
@@ -19,6 +20,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Attribute.latest
 class M2ES2020Class extends UcpComponent<ClassModel> instanceOf M3Class {
   private attribute layout: M1Layout | undefined = undefined
   private attribute catalog: M1Catalog | undefined = undefined
+  private attribute reflectedOwners: Record<string, string> | undefined = undefined
   private attribute referenceEnds: Map<string, Record<string, string>> | undefined = undefined
   private attribute referenceHeirs: Set<string> | undefined = undefined
   private attribute partEnds: Map<string, Record<string, string>> | undefined = undefined
@@ -130,7 +132,6 @@ class M2ES2020Class extends UcpComponent<ClassModel> instanceOf M3Class {
       level: 'M2',
       language: 'ES2020',
       namespace: '',
-      component: '',
     };
   }
 
@@ -181,8 +182,24 @@ class M2ES2020Class extends UcpComponent<ClassModel> instanceOf M3Class {
   }
 
   protected componentLines(c: ClassModel): string[] {
-    if (c.component === '') return [];
-    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];
+    const component = this.owners()[c.name] ?? '';
+    if (component === '') return [];
+    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];
+  }
+
+  protected owners(): Record<string, string> {
+    if (this.catalog !== undefined) return this.catalog.owners();
+    if (this.reflectedOwners !== undefined) return this.reflectedOwners;
+    const catalog = Mof.loadedClassNamed('M1Catalog');
+    if (catalog === undefined) throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    const derived = Reflect.get(catalog, 'derivedOwners');
+    try {
+      const owners = Object(derived.call(catalog));
+      this.reflectedOwners = owners;
+      return owners;
+    } catch (e) {
+      throw new Error(`${this.directory}: the loaded M1Catalog answers no owner keys (${String(e)}) — static get component() is DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    }
   }
 
   protected namespaceReturnType(): string {

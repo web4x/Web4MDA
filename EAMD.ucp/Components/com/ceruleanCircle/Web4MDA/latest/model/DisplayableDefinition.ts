@@ -17,7 +17,6 @@ export class DisplayableDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
       imports: [

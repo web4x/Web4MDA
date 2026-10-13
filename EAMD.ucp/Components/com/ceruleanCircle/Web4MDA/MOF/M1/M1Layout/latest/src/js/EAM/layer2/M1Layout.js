@@ -209,6 +209,14 @@ export class M1Layout extends UcpComponent {
     return holder === '' ? Version.latest(this.parentOf(name)) : this.versionOf(holder);
   }
 
+  homeComponentOf(name) {
+    const owner = this.owners.get(name);
+    if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no home is guessed for it`);
+    const home = this.homeOf(name, owner).parent;
+    if (!(home instanceof UcpComponent)) throw new Error(`M1Layout: the home Version of '${name}' sits in no component folder`);
+    return home.qualifiedName;
+  }
+
   packageUnitFolder(model, directory) {
     return this.unitFolder(this.version, directory, this.layerOf(model));
   }

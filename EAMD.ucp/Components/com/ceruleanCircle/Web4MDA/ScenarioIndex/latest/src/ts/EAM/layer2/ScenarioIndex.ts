@@ -14,7 +14,6 @@ import { Model } from '../../../../../../latest/src/ts/EAM/layer3/Model.js';
 
 export class ScenarioIndex extends DefaultFolder {
   private roots: Map<string, NodeJSFolder> = new Map();
-  private packages: Map<string, string> = new Map();
   constructor() {
     super();
   }
@@ -46,49 +45,22 @@ export class ScenarioIndex extends DefaultFolder {
     return m instanceof ScenarioIndexModel ? m.storeOutput : '';
   }
 
-  /**
-   * S4b projection (b): a class unit's `<Component>/latest/model/scenarios` root, repo-relative — from the unit's OWN data
-   * (oopExpert C2): its `component` key (`Web4MDA.MOF.M1.M1Catalog`, a NAME) joined by '/' below the folder holding its
-   * package (located once, `locate`). '' = the unit carries no component key — no projection.
-   */
-  scenariosOf(unit: Model): string {
-    const key = String(Reflect.get(unit, 'component') ?? '');
-    if (key === '') return '';
-    const pkg = key.split('.')[0] ?? '';
-    const parent = this.packages.get(pkg);
-    if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);
-    if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
-    return `${parent}/${key.split('.').join('/')}/${this.storeOutput}`;
+  /** Each class unit's owner component key by uuid — INJECTED through the model by the catalog (M1Catalog.liveIndex; oopPO P5 Q2=A). Empty = not injected: no unit projects. */
+  get owners(): Record<string, string> {
+    const m = this.model;
+    return m instanceof ScenarioIndexModel ? m.owners : {};
   }
 
   /**
-   * INTERIM root (oopExpert ruling, follow-up = the package DOMAIN on the package's model): the repo-relative folder
-   * holding each package the units' component keys name — found ONCE under `EAMD.ucp/Components`, shallowest depth
-   * first, never inside a version folder (`latest`); refuses a package found 0 or more than once at that depth, by name.
+   * S4b projection (b): a class unit's `<Component>/latest/model/scenarios` root, repo-relative — its owner key (INJECTED,
+   * `owners`, by the unit's uuid; oopPO P5) segment by segment below the EAMD.ucp Components folder, the one root (its segments, never a stored path — AC2). '' = the map
+   * names no owner for this unit — no projection.
    */
-  private async locate(units: Model[]): Promise<void> {
-    for (const unit of units) {
-      const pkg = String(Reflect.get(unit, 'component') ?? '').split('.')[0] ?? '';
-      if (pkg === '' || this.packages.has(pkg)) continue;
-      let level = [['EAMD.ucp', 'Components']];
-      let hits = level.slice(0, 0);
-      while (level.length > 0 && hits.length === 0) {
-        const next = level.slice(0, 0);
-        for (const segments of level) {
-          const folder = this.descend(this.homeRoot, segments);
-          if (!(await folder.exists())) continue; // an absent EAMD.ucp/Components finds 0 — the named refusal fires, never an ENOENT
-          for (const entry of await folder.list()) {
-            const name = entry.path.split('/').pop() ?? '';
-            if (!(entry instanceof DefaultFolder) || name === 'latest') continue;
-            if (name === pkg) hits.push(segments);
-            else next.push([...segments, name]);
-          }
-        }
-        level = next;
-      }
-      if (hits.length !== 1) throw new Error(`ScenarioIndex: package '${pkg}' found ${hits.length} times under EAMD.ucp/Components at its shallowest depth${hits.length === 0 ? '' : ` (${hits.map((h) => h.join('/')).join(', ')})`} — its folder must be unique`);
-      this.packages.set(pkg, (hits[0] ?? []).join('/'));
-    }
+  scenariosOf(unit: Model): string {
+    const key = this.owners[unit.uuid] ?? '';
+    if (key === '') return '';
+    if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
+    return ['EAMD.ucp', 'Components', ...key.split('.'), this.storeOutput].join('/');
   }
 
   pathOf(uuid: string): string {
@@ -156,7 +128,6 @@ export class ScenarioIndex extends DefaultFolder {
 
   /** ruling D + R7b: a Model is stored AS ITSELF, linked under its unit's typePath, which its links record. */
   private async putModel(unit: Model): Promise<this> {
-    await this.locate([unit]);
     await this.storeModel(unit, '', this.partLinksOf(unit));
     return this;
   }
@@ -291,7 +262,6 @@ export class ScenarioIndex extends DefaultFolder {
 
   /** O3: the store EQUALS the derivation — removes every Index unit and type/ link the given models (and parts) do not derive; answers the removed paths. */
   async prune(units: Model[]): Promise<string[]> {
-    await this.locate(units);
     const keep = units.flatMap((u) => this.unitsOf(u));
     const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));
     const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));

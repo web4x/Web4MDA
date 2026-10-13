@@ -20,7 +20,6 @@
       "  level: 'M1',",
       "  language: 'OOSH',",
       "  namespace: '',",
-      "  component: '',",
       "});",
       "const lines = source.split('\\n');",
       "let seenFunction = false;",

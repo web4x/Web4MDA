@@ -19,7 +19,6 @@ export class PlantUmlServerDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.PlantUmlServer',
       isEntry: true,
       typeArguments: { UcpComponent: ['PlantUmlServerModel'] },
       imports: [

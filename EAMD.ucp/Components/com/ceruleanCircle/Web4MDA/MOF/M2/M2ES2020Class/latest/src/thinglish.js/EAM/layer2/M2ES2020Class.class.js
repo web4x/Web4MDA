@@ -3,6 +3,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/thinglish.js/
 import { ClassModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ClassModel.class.js';
 import { ImportModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ImportModel.class.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/thinglish.js/EAM/layer2/M1Class.class.js';
+import { Mof } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/Mof.class.js';
 import { MethodModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/MethodModel.class.js';
 import { ParameterModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/ParameterModel.class.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/RelationshipModel.class.js';
@@ -15,6 +16,7 @@ import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/sr
 export class M2ES2020Class extends UcpComponent {
   layout = undefined;
   catalog = undefined;
+  reflectedOwners = undefined;
   referenceEnds = undefined;
   referenceHeirs = undefined;
   partEnds = undefined;
@@ -141,7 +143,6 @@ export class M2ES2020Class extends UcpComponent {
       level: 'M2',
       language: 'ES2020',
       namespace: '',
-      component: '',
     };
   }
 
@@ -192,8 +193,24 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   componentLines(c) {
-    if (c.component === '') return [];
-    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];
+    const component = this.owners()[c.name] ?? '';
+    if (component === '') return [];
+    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];
+  }
+
+  owners() {
+    if (this.catalog !== undefined) return this.catalog.owners();
+    if (this.reflectedOwners !== undefined) return this.reflectedOwners;
+    const catalog = Mof.loadedClassNamed('M1Catalog');
+    if (catalog === undefined) throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    const derived = Reflect.get(catalog, 'derivedOwners');
+    try {
+      const owners = Object(derived.call(catalog));
+      this.reflectedOwners = owners;
+      return owners;
+    } catch (e) {
+      throw new Error(`${this.directory}: the loaded M1Catalog answers no owner keys (${String(e)}) — static get component() is DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    }
   }
 
   namespaceReturnType() {

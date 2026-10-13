@@ -102,6 +102,7 @@ describe('P4 — a stored model\'s IOR is typed by the COMPONENT incorporating i
       new ScenarioIndexModel().init({
         name: root,
         storeOutput: catalog.storeOutputTail(),
+        owners: Object.fromEntries(Object.entries(catalog.ownersByUuid()).filter(([uuid]) => uuid !== catalog.classNamed('M2AbstractAttribute').uuid)), // the SUBJECT's owner key is NOT injected (oopPO P5: uuid-keyed) — scenariosOf answers '' for it
         profile: new InternetProfile().init({ name: '', tag: 0, host: 'p4.example', port: 4714, objectKey: undefined }),
       }),
     );
@@ -111,15 +112,16 @@ describe('P4 — a stored model\'s IOR is typed by the COMPONENT incorporating i
 
   let subjectModel: ClassModel | undefined = undefined;
   /**
-   * A COPY of a catalogued class WITH import/method/relationship parts, its `component` EMPTIED: ScenarioIndex.scenariosOf
-   * answers '' for it, so put() writes NO (b) part links — this scratch store's home root is the repo it sits in, and a gate
+   * A COPY of a catalogued class WITH import/method/relationship parts, its owner key NOT injected into this scratch index
+   * (beforeAll; oopPO P5 — the key is uuid-keyed, derived, never authored): ScenarioIndex.scenariosOf answers '' for it, so
+   * put() writes NO (b) part links — this scratch store's home root is the repo it sits in, and a gate
    * never real-writes into a served component tree (measured: the uncopied class re-pointed 9 real model/scenarios links).
    */
   const subject = (): ClassModel => {
     if (subjectModel !== undefined) return subjectModel;
     const c = catalog.classes().find((x) => x.name === 'M2AbstractAttribute');
     if (c === undefined) throw new Error('fixture: M2AbstractAttribute not catalogued');
-    subjectModel = new ClassModel().init({ ...c.toJSON(), component: '' });
+    subjectModel = new ClassModel().init({ ...c.toJSON() });
     return subjectModel;
   };
 

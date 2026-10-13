@@ -17,7 +17,6 @@ export class FileDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.DefaultFile',
       isAbstract: true,
       isInterface: true,
       imports: [

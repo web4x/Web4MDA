@@ -19,7 +19,6 @@ export class Web4MDADefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle',
-      component: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['Web4MDAModel'] },
       imports: [

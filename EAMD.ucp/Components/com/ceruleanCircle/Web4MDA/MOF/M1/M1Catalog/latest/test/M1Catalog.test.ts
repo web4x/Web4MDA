@@ -512,9 +512,8 @@ describe('M1Catalog holds NO model data and NO literal list (spec 12 inc 5b B2; 
  */
 describe('R7a — the live store holds EVERY catalogued class, once, idempotently (EAMD.ucp/Scenario/Index)', () => {
   /**
-   * A SCRATCH store home WITH its package folder (S4b INTERIM root, spec): `locate` finds the package under
-   * EAMD.ucp Components by its key's first segment and REFUSES 0 hits by name — a bare scratch home has none. The
-   * package folder MIRRORS the real one: its path comes from the LAYOUT (the Package's own `latest`), never a
+   * A SCRATCH store home WITH its package folder: part links project below EAMD.ucp/Components, the ONE root (oopPO P5 —
+   * no search; the interim `locate` is gone). The package folder MIRRORS the real one: its path comes from the LAYOUT (the Package's own `latest`), never a
    * hand-written domain (oopPO R4) — so every link the store writes sits exactly where the link audits derive it.
    */
   const packageHome = async (fixture: string): Promise<string> => {
@@ -1105,7 +1104,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     if (victim === undefined || first === undefined || second === undefined) throw new Error('fixture: no class with 2 methods');
     const names = [first.name, second.name];
     const home = `${new Scratch().at(import.meta.url).fixture('s4b-collision')}/`;
-    await new NodeJSFolder().init({ name: `${home}EAMD.ucp/Components/X/${victim.component.split('.')[0] ?? ''}` }).create(); // the victim's PACKAGE folder: the index locates it (S4b carrier, interim root) — no path handed to the index
+    await new NodeJSFolder().init({ name: `${home}EAMD.ucp/Components/${(catalog.owners()[victim.name] ?? '').split('.').join('/')}` }).create(); // the victim's HOME component folder, from the DERIVED owner key (oopPO P5) — no path handed to the index
     try {
       for (const [a, b] of [[first.name, first.name.toUpperCase()], ['a/b', 'a_b']]) {
         first.name = a ?? '';
@@ -1130,66 +1129,58 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     }
   });
 
-  it("S4b CARRIER — every Definition AUTHORS its owner component key (oopExpert ruling A + P1): authored == owners() == a key COMPOSED from the LOADED classes' own namespace getters (the package = the ONE class that is the root of its own namespace; a class no component holds keys as its OWN namespace) == the LOADED class's generated static component == the STORED unit's component — and it names the folder M1Layout lays out", async () => {
+  it("S4b CARRIER — ONE source (oopPO P5 Q2=A): the owner key is DERIVED (owners() = the qualified name of each class's HOME folder, Q1=A) and RENDERED, never authored — the LOADED class's generated static component == owners() == a key COMPOSED from the LOADED classes' own namespace getters; it names the folder M1Layout lays out; ClassModel cannot author it and no stored class unit carries it", async () => {
     const audit = await new CarrierAudit().init();
     const models = audit.classes;
     // every NAMED check BEFORE any count — a defect is reported by its class, never as an off-by-one total
-    expect(audit.violations(models), 'the named checks (authoredOff, oracleOff, codeOff, folderOff)').toEqual({});
-    expect(audit.storedOff(audit.stored()), 'storedOff: the live store\'s class units carry the authored key').toEqual([]);
+    expect(audit.violations(models), 'the named checks (codeOff = rendered != derived, oracleOff, folderOff)').toEqual({});
+    expect('component' in new ClassModel(), 'UNREPRESENTABLE: ClassModel has no authored component field').toBe(false);
+    expect(audit.storedOff(audit.stored()), "storedOff: no stored class unit carries a component key (Q2: derived, never stored)").toEqual([]);
     // the counts LAST: non-vacuous over every case the rule distinguishes
     expect(audit.ownNamespaceDiffers(models).length, "NON-VACUITY: >=1 class whose own namespace differs from its owner's").toBeGreaterThan(0);
     expect(audit.packageOwned(models).length, 'NON-VACUITY: >=1 class the package owns (keyed by its OWN namespace)').toBeGreaterThan(0);
     expect(audit.stored().length, 'every catalogued class is stored').toBe(models.length);
   }, 10000);
 
-  it('S4b CARRIER seeds -> RED BY CLASS NAME: a component-held class authored with its OWN namespace instead of its owner\'s; a package-owned class authored in the Mof.key form; a STORED unit with a stale component; a 2nd class that is the root of its own namespace (both named)', async () => {
+  it('S4b CARRIER seeds -> RED BY CLASS NAME: a DERIVED key gone stale (a component-held class keyed by its OWN namespace; a package-owned class in the Mof.key form) reds rendered/oracle/folder by name; a STORED unit that carries a component; a 2nd class that is the root of its own namespace (both named)', async () => {
     const audit = await new CarrierAudit().init();
     const held = audit.ownNamespaceDiffers(audit.classes).find((c) => audit.packageOwned([c]).length === 0);
     if (held === undefined) throw new Error('fixture: no component-held class whose own namespace differs from its owner\'s');
-    held.component = Mof.key(held.namespace, audit.ownerOf(held)); // its OWN namespace instead of its owner's
-    expect(audit.violations([held]).oracleOff, 'own-namespace seed').toEqual([held.name]);
-    expect(audit.violations([held]).authoredOff).toEqual([held.name]);
+    const stale = { ...audit.derived(), [held.name]: Mof.key(held.namespace, audit.ownerOf(held)) }; // its OWN namespace instead of its owner's
+    expect(audit.violations([held], stale), 'own-namespace seed').toEqual({ codeOff: [held.name], oracleOff: [held.name], folderOff: [held.name] });
     const pkg = audit.packageName();
     const qualified = new M1Catalog().init().packageQualifiedName(); // rule 7a: package-owned classes sit IN the qualified name
     const owned = audit.packageOwned(audit.classes).find((c) => c.namespace === qualified);
     if (owned === undefined) throw new Error('fixture: no package-owned class in the package namespace');
-    owned.component = Mof.key(qualified, pkg); // the doubled Mof.key form P1 corrected, on the 7a root ('<qualified>.Web4MDA')
-    expect(audit.violations([owned]), 'Mof.key-form seed').toEqual({ authoredOff: [owned.name], oracleOff: [owned.name], codeOff: [owned.name], folderOff: [owned.name] });
+    const doubled = { ...audit.derived(), [owned.name]: Mof.key(qualified, pkg) }; // the doubled Mof.key form P1 corrected, on the 7a root ('<qualified>.Web4MDA')
+    expect(audit.violations([owned], doubled), 'Mof.key-form seed').toEqual({ codeOff: [owned.name], oracleOff: [owned.name], folderOff: [owned.name] });
     const [unit] = audit.stored();
     if (unit === undefined) throw new Error('fixture: an empty live store');
-    expect(audit.storedOff([{ ...unit, component: `${unit.component}.Stale` }]), 'stale stored component').toEqual([unit.name]);
+    expect(audit.storedOff([{ ...unit, component: 'com.Stale' }]), 'a stored unit that carries a component').toEqual([unit.name]);
     class TwoRoots extends M1Catalog {
       constructor() {
         super();
       }
       override classes(): ClassModel[] {
-        const at = super.classes().find((c) => c.name === pkg)?.namespace ?? ''; // rule 7a: a SECOND class AT the package qualified name (<ns>.<name>), marked by its component
-        return [...super.classes(), new ClassModel().init({ name: pkg, level: 'M1', language: '', namespace: at, component: 'SecondRoot' })];
+        const at = super.classes().find((c) => c.name === pkg)?.namespace ?? ''; // rule 7a: a SECOND class AT the package qualified name (<ns>.<name>)
+        return [...super.classes(), new ClassModel().init({ name: pkg, level: 'M1', language: '', namespace: at })];
       }
     }
     expect(() => new TwoRoots().init().packageModel(), 'exactly ONE package is failable, not assumed').toThrow(/found 2/);
     expect(() => new TwoRoots().init().packageModel()).toThrow(new RegExp(`found 2: ${pkg}, ${pkg}`));
   });
 
-  it('S4b INTERIM root refusals -> RED BY NAME (oopPO ruling, spec 3bf55984): the package folder found 0 times (no EAMD.ucp/Components at all), and found TWICE at its shallowest depth — both paths named', async () => {
+  it('S4b ONE root (oopPO P5, locate DELETED): a class unit projects to EAMD.ucp/Components/<derived owner key>/<store output>, keyed by its UUID — an ImportModel NAMED like the class projects nowhere; an index with no injected owners projects nothing; a missing store-output folder is refused by name', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const victim = catalog.classNamed('ClassModel');
-    const pkg = victim.component.split('.')[0] ?? '';
-    for (const [fixture, folders, count] of [['s4b-root-none', [], 0], ['s4b-root-twice', ['A', 'B'], 2]] as const) {
-      const home = `${new Scratch().at(import.meta.url).fixture(fixture)}/`;
-      for (const f of folders) await new NodeJSFolder().init({ name: `${home}EAMD.ucp/Components/${f}/${pkg}` }).create();
-      const index = new M1Catalog().init().liveIndex(home);
-      const own = Mof.store === undefined;
-      if (own) Mof.open(index);
-      try {
-        catalog.attach();
-        await expect(index.put(victim), fixture).rejects.toThrow(`package '${pkg}' found ${count} times`);
-        for (const f of folders) await expect(index.put(victim), `${fixture} names ${f}`).rejects.toThrow(`EAMD.ucp/Components/${f}`);
-      } finally {
-        if (own) Mof.close();
-      }
-    }
+    const key = catalog.owners()[victim.name] ?? '';
+    const index = catalog.liveIndex();
+    expect(index.scenariosOf(victim), 'the derived root').toBe(`EAMD.ucp/Components/${key.split('.').join('/')}/${catalog.storeOutputTail()}`);
+    const alias = new ImportModel().init({ ...new ImportModel().toJSON(), name: victim.name }); // NAMED like the class (an import of it): a name-keyed map would project it
+    expect(index.scenariosOf(alias), 'uuid-keyed: a same-NAMED import is no class unit').toBe('');
+    expect(new ScenarioIndex().init({ name: 'x', storeOutput: catalog.storeOutputTail(), owners: {} }).scenariosOf(victim), 'nothing injected: no projection').toBe('');
+    expect(() => new ScenarioIndex().init({ name: 'x', storeOutput: '', owners: catalog.ownersByUuid() }).scenariosOf(victim), 'F2 refusal by name').toThrow(/no store-output folder was injected/);
   });
 
   it('R7b + S4 (a) — EVERY unit (class AND part) has ONE type/ link <name>.<uuid>.scenario.json: RELATIVE, resolving, 0 dangling, named by its TARGET uuid; the Index<->type BIJECTION holds BOTH ways', async () => {
@@ -2062,9 +2053,9 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
 });
 
 /**
- * S4b carrier gate (oopExpert ruling A + P1): every class's AUTHORED component against owners(), against a key COMPOSED from
- * the LOADED classes' own namespace getters (never ClassModel fields, never a layout PATH — the package derived from the loaded
- * classes too), against the LOADED class's generated `static get component()`, and against the folder M1Layout lays out.
+ * S4b carrier gate, ONE source (oopPO P5 Q2=A): the DERIVED owner key (owners() = the class's HOME folder qualified name, Q1=A)
+ * against what is RENDERED (the LOADED class's generated `static get component()`), against a key COMPOSED from the LOADED
+ * classes' own namespace getters (never ClassModel fields, never a layout PATH), and against the folder M1Layout lays out.
  * Ownership itself is M1Layout.ownerOf (rule 6) — the one owner derivation, never re-implemented here.
  */
 class CarrierAudit {
@@ -2081,6 +2072,10 @@ class CarrierAudit {
   }
   get classes(): ClassModel[] {
     return this.catalog.classes();
+  }
+  /** The ONE source: each class's derived owner key. */
+  derived(): Record<string, string> {
+    return { ...this.catalog.owners() };
   }
   ownerOf(c: ClassModel): string {
     if (this.layout === undefined) throw new Error('CarrierAudit: init() first');
@@ -2110,21 +2105,20 @@ class CarrierAudit {
     const pkg = this.packageName();
     return models.filter((c) => this.ownerOf(c) === pkg);
   }
-  /** The named checks over `models` — each a list of class names; only the failing ones are reported. */
-  violations(models: ClassModel[]): Record<string, string[]> {
+  /** The named checks over `models` against a DERIVED map (default: the catalog's) — each a list of class names; only the failing ones are reported. */
+  violations(models: ClassModel[], derived: Record<string, string> = this.derived()): Record<string, string[]> {
     if (this.layout === undefined) throw new Error('CarrierAudit: init() first');
-    const owners = this.catalog.owners();
-    const out: Record<string, string[]> = { authoredOff: [], oracleOff: [], codeOff: [], folderOff: [] };
+    const out: Record<string, string[]> = { codeOff: [], oracleOff: [], folderOff: [] };
     for (const c of models) {
-      if (c.component !== owners[c.name]) out['authoredOff']?.push(c.name);
-      if (c.component !== this.oracle(c)) out['oracleOff']?.push(c.name);
-      if (this.own(c.name, 'component') !== c.component) out['codeOff']?.push(c.name);
+      const key = derived[c.name] ?? '';
+      if (this.own(c.name, 'component') !== key) out['codeOff']?.push(c.name); // RENDERED == DERIVED
+      if (key !== this.oracle(c)) out['oracleOff']?.push(c.name);
       const folder = this.layout.definitionFolder(c.name).path;
-      if (!folder.endsWith(`/${c.component.split('.').join('/')}/latest/model`) || !existsSync(folder)) out['folderOff']?.push(c.name);
+      if (!folder.endsWith(`/${key.split('.').join('/')}/latest/model`) || !existsSync(folder)) out['folderOff']?.push(c.name);
     }
     return Object.fromEntries(Object.entries(out).filter(([, names]) => names.length > 0));
   }
-  /** Every catalogued class's STORED unit in the live store: its name and the component it carries. */
+  /** Every catalogued class's STORED unit in the live store: its name and the component it carries ('' = none). */
   stored(): { name: string; component: string }[] {
     const index = this.catalog.liveIndex();
     return this.classes.map((c) => {
@@ -2132,9 +2126,8 @@ class CarrierAudit {
       return { name: c.name, component: String(model.component ?? '') };
     });
   }
-  /** The stored units whose component is not the owners() key. */
+  /** The stored units that still CARRY a component key (Q2: derived, never stored). */
   storedOff(units: { name: string; component: string }[]): string[] {
-    const owners = this.catalog.owners();
-    return units.filter((u) => u.component !== owners[u.name]).map((u) => u.name);
+    return units.filter((u) => u.component !== '').map((u) => u.name);
   }
 }

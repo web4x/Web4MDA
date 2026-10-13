@@ -7,19 +7,16 @@
     "displayName": "scenarios Of",
     "icon": "symbol-misc",
     "badge": "M1",
-    "description": "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative — from the unit's OWN data (oopExpert C2): its `component` key (a NAME), segment by segment below the folder holding its package (located once, `locate`). '' = no component key, no projection.",
+    "description": "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative: its owner key (INJECTED, `owners`, by the unit's uuid; oopPO P5) segment by segment below the EAMD.ucp Components folder, the one root (its segments, never a stored path — AC2). '' = the map names no owner for this unit, no projection.",
     "parameters": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9d13856b-d4d6-4beb-906e-782cda1cd610"
     ],
     "returnType": "string",
     "body": [
-      "const key = String(Reflect.get(unit, 'component') ?? '');",
+      "const key = this.owners[unit.uuid] ?? '';",
       "if (key === '') return '';",
-      "const pkg = key.split('.')[0] ?? '';",
-      "const parent = this.packages.get(pkg);",
-      "if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);",
       "if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);",
-      "return `${parent}/${key.split('.').join('/')}/${this.storeOutput}`;"
+      "return ['EAMD.ucp', 'Components', ...key.split('.'), this.storeOutput].join('/');"
     ],
     "visibility": "public",
     "isStatic": false,

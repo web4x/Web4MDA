@@ -126,7 +126,6 @@ export class M1Graph extends UcpComponent {
         level: '',
         language: '',
         namespace: '',
-        component: '',
       })
       .fromModel(catalog)
       .mof(catalog);
@@ -139,7 +138,6 @@ export class M1Graph extends UcpComponent {
         level: '',
         language: '',
         namespace: '',
-        component: '',
       })
       .fromModel()
       .chain('M2AbstractClass', 'UcpComponent');
@@ -152,7 +150,6 @@ export class M1Graph extends UcpComponent {
         level: '',
         language: '',
         namespace: '',
-        component: '',
       })
       .fromModel()
       .focus(new M1Catalog().init().packageModel().name); // the package, by its NAME asked of the catalog (AC9: never typed)
@@ -178,7 +175,6 @@ export class M1Graph extends UcpComponent {
       level: '',
       language: '',
       namespace: '',
-      component: '',
     };
   }
 

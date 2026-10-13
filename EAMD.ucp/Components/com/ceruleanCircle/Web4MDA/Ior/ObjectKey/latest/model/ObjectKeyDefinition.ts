@@ -18,7 +18,6 @@ export class ObjectKeyDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.ObjectKey',
       isEntry: true,
       typeArguments: { UcpComponent: ['ObjectKeyModel'] },
       imports: [

@@ -19,7 +19,6 @@ export class M1LayoutDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
       imports: [
@@ -618,6 +617,27 @@ export class M1LayoutDefinition {
             "return holder === '' ? Version.latest(this.parentOf(name)) : this.versionOf(holder);",
           ],
           visibility: 'private',
+        }),
+        new MethodModel().init({
+          uuid: '2725c5e6-b263-4e67-8f54-2c0b7372eba8',
+          name: 'homeComponentOf',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'bb5ef4bb-a212-47dc-b007-4f4cda8f5994',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string',
+          body: [
+            'const owner = this.owners.get(name);',
+            "if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no home is guessed for it`);",
+            'const home = this.homeOf(name, owner).parent;',
+            "if (!(home instanceof UcpComponent)) throw new Error(`M1Layout: the home Version of '${name}' sits in no component folder`);",
+            'return home.qualifiedName;',
+          ],
+          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: 'a89ea456-bc9d-419b-94cc-b210467f997d',

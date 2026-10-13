@@ -1,3 +1,6 @@
+import { writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { transformSync } from 'esbuild';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -5,8 +8,37 @@ import { RadicalOopGate } from '../../../../../RadicalOopGate/latest/src/ts/EAM/
 import { M2ES2020Class } from '../src/ts/EAM/layer2/M2ES2020Class.js';
 import { M2TypescriptClass } from '../../../M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.js';
 import { CatalogOracle } from '../../../../../latest/test/CatalogOracle.js';
+import { Child } from '../../../../../latest/test/Child.js';
+import { Scratch } from '../../../../../latest/test/Scratch.js';
 
 describe('M2ES2020Class', () => {
+
+  it("P5 ruling A — static get component() is the class's MOF reflection: rendered WITHOUT a handed catalog through the Mof registry; NO catalog loaded (or its sources not loaded) REFUSES BY NAME — never rendered without the line (a REAL child process per arm, nothing mocked)", () => {
+    const dir = new Scratch().at(import.meta.url).fixture('p5-registry');
+    const url = (rel: string): string => pathToFileURL(resolve(import.meta.dirname, rel)).href;
+    const driver = `${dir}/render.mts`;
+    writeFileSync(driver, [
+      `const arm = process.argv[2];`,
+      `const { ClassModel } = await import('${url('../../../../../latest/src/ts/EAM/layer3/ClassModel.ts')}');`,
+      `const { M2TypescriptClass } = await import('${url('../../../M2TypescriptClass/latest/src/ts/EAM/layer2/M2TypescriptClass.ts')}');`,
+      `if (arm !== 'none') { const { M1Catalog } = await import('${url('../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.ts')}'); if (arm === 'loaded') await M1Catalog.load(); }`,
+      `const c = new ClassModel().init({ ...new ClassModel().toJSON(), name: 'Model', level: 'M1', namespace: 'com.ceruleanCircle.Web4MDA' });`,
+      `try { console.log(JSON.stringify({ source: new M2TypescriptClass().init().create(c).toSource() })); } catch (e) { console.log(JSON.stringify({ refused: String(e) })); }`,
+    ].join('\n'));
+    const run = (arm: string): { source?: string; refused?: string } => {
+      const r = Child.spawnSync(process.execPath, ['--import', 'tsx', driver, arm], { cwd: process.cwd(), encoding: 'utf8', env: { ...process.env, NODE_NO_WARNINGS: '1' } });
+      return JSON.parse(String(r.stdout).trim().split('\n').pop() ?? '{}');
+    };
+    const none = run('none');
+    expect(none.source, 'NOTHING loaded: never rendered without the line').toBeUndefined();
+    expect(none.refused, 'NOTHING loaded: refused BY NAME').toMatch(/ts: no M1Catalog is loaded/);
+    const unloaded = run('unloaded');
+    expect(unloaded.source, 'M1Catalog imported, sources NOT loaded: never rendered without the line').toBeUndefined();
+    expect(unloaded.refused, 'sources not loaded: refused BY NAME').toMatch(/ts: the loaded M1Catalog answers no owner keys/);
+    const loaded = run('loaded');
+    expect(loaded.refused, 'catalog loaded: no refusal').toBeUndefined();
+    expect(loaded.source, 'catalog loaded, NONE handed: the line comes from the registry').toMatch(/ {2}static (override )?get component\(\): string \{\n {4}return 'com\.ceruleanCircle\.Web4MDA';\n {2}\}/);
+  }, 60000);
   it('has the radical-OOP shape (spec §3)', () => {
     expect(new RadicalOopGate().init().check(M2ES2020Class)).toEqual([]);
     expect(new M2ES2020Class().init().language).toBe('ES2020');

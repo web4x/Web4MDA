@@ -13,8 +13,9 @@
     ],
     "returnType": "string[]",
     "body": [
-      "if (c.component === '') return [];",
-      "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];"
+      "const component = this.owners()[c.name] ?? '';",
+      "if (component === '') return [];",
+      "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];"
     ],
     "visibility": "protected",
     "isStatic": false,

@@ -17,7 +17,6 @@ export class M2AbstractMethodDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod',
       isEntry: true,
       typeArguments: { UcpComponent: ['MethodModel'] },
       imports: [

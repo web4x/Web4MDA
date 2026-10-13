@@ -17,7 +17,6 @@ export class ParameterModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '0812b76f-135b-4416-9477-c4a4fd0518e7',

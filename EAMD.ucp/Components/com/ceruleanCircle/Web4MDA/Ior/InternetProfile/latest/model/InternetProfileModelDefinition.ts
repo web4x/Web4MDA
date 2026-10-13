@@ -18,7 +18,6 @@ export class InternetProfileModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.InternetProfile',
       imports: [
         new ImportModel().init({
           uuid: 'e9239ec6-a717-4933-9fb9-28950d8e5a26',

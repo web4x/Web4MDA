@@ -17,7 +17,6 @@ export class M2AbstractTypeAliasDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractTypeAlias',
       isEntry: true,
       typeArguments: { UcpComponent: ['TypeAliasModel'] },
       imports: [

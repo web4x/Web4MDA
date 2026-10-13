@@ -20,7 +20,6 @@ export class ScenarioIndexDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.ScenarioIndex',
       isEntry: true,
       typeArguments: { UcpComponent: ['ScenarioIndexModel'] },
       imports: [
@@ -100,13 +99,6 @@ export class ScenarioIndexDefinition {
           visibility: 'private',
           initializer: 'new Map()',
         }),
-        new AttributeModel().init({
-          uuid: '0d5cdd71-1d28-4126-b722-eac6790eb46c',
-          name: 'packages',
-          type: 'Map<string, string>',
-          visibility: 'private',
-          initializer: 'new Map()',
-        }),
       ],
       methods: [
         new MethodModel().init({
@@ -152,9 +144,21 @@ export class ScenarioIndexDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '828c918b-a169-4816-9cba-405fe2ed5ba5',
+          name: 'owners',
+          description: "Each class unit's owner component key by uuid — INJECTED through the model by the catalog (M1Catalog.liveIndex; oopPO P5 Q2=A). Empty = not injected: no unit projects.",
+          returnType: 'Record<string, string>',
+          body: [
+            'const m = this.model;',
+            'return m instanceof ScenarioIndexModel ? m.owners : {};',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '953d0ba6-4f77-4e43-9ba4-9de449856f0e',
           name: 'scenariosOf',
-          description: "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative — from the unit's OWN data (oopExpert C2): its `component` key (a NAME), segment by segment below the folder holding its package (located once, `locate`). '' = no component key, no projection.",
+          description: "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative: its owner key (INJECTED, `owners`, by the unit's uuid; oopPO P5) segment by segment below the EAMD.ucp Components folder, the one root (its segments, never a stored path — AC2). '' = the map names no owner for this unit, no projection.",
           parameters: [
             new ParameterModel().init({
               uuid: '9d13856b-d4d6-4beb-906e-782cda1cd610',
@@ -165,55 +169,12 @@ export class ScenarioIndexDefinition {
           ],
           returnType: 'string',
           body: [
-            "const key = String(Reflect.get(unit, 'component') ?? '');",
+            "const key = this.owners[unit.uuid] ?? '';",
             "if (key === '') return '';",
-            "const pkg = key.split('.')[0] ?? '';",
-            'const parent = this.packages.get(pkg);',
-            "if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);",
             "if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);",
-            "return `${parent}/${key.split('.').join('/')}/${this.storeOutput}`;",
+            "return ['EAMD.ucp', 'Components', ...key.split('.'), this.storeOutput].join('/');",
           ],
           visibility: 'public',
-        }),
-        new MethodModel().init({
-          uuid: '723d94da-224b-4304-bec7-9dafaf55b764',
-          name: 'locate',
-          description: "INTERIM root (oopExpert ruling; follow-up = the package DOMAIN on the package's model): the repo-relative folder holding each package the units' component keys name — found ONCE under the EAMD.ucp Components folder, shallowest depth first, never inside a version folder (`latest`); refuses a package found 0 or more than once at that depth, by name.",
-          parameters: [
-            new ParameterModel().init({
-              uuid: '3d9a29ee-3cdc-4da3-bb6e-3fbac8c37b1a',
-              name: 'units',
-              type: 'Model[]',
-              defaultValue: '',
-            }),
-          ],
-          returnType: 'Promise<void>',
-          body: [
-            'for (const unit of units) {',
-            "  const pkg = String(Reflect.get(unit, 'component') ?? '').split('.')[0] ?? '';",
-            "  if (pkg === '' || this.packages.has(pkg)) continue;",
-            "  let level = [['EAMD.ucp', 'Components']];",
-            '  let hits = level.slice(0, 0);',
-            '  while (level.length > 0 && hits.length === 0) {',
-            '    const next = level.slice(0, 0);',
-            '    for (const segments of level) {',
-            '      const folder = this.descend(this.homeRoot, segments);',
-            '      if (!(await folder.exists())) continue; // an absent EAMD.ucp/Components finds 0 — the named refusal fires, never an ENOENT',
-            '      for (const entry of await folder.list()) {',
-            "        const name = entry.path.split('/').pop() ?? '';",
-            "        if (!(entry instanceof DefaultFolder) || name === 'latest') continue;",
-            '        if (name === pkg) hits.push(segments);',
-            '        else next.push([...segments, name]);',
-            '      }',
-            '    }',
-            '    level = next;',
-            '  }',
-            "  if (hits.length !== 1) throw new Error(`ScenarioIndex: package '${pkg}' found ${hits.length} times under EAMD.ucp/Components at its shallowest depth${hits.length === 0 ? '' : ` (${hits.map((h) => h.join('/')).join(', ')})`} — its folder must be unique`);",
-            "  this.packages.set(pkg, (hits[0] ?? []).join('/'));",
-            '}',
-          ],
-          visibility: 'private',
-          isAsync: true,
         }),
         new MethodModel().init({
           uuid: 'd463a3de-6ede-4caf-92a7-aa20eddbc2e6',
@@ -405,7 +366,6 @@ export class ScenarioIndexDefinition {
           ],
           returnType: 'Promise<this>',
           body: [
-            'await this.locate([unit]);',
             "await this.storeModel(unit, '', this.partLinksOf(unit));",
             'return this;',
           ],
@@ -721,7 +681,6 @@ export class ScenarioIndexDefinition {
           ],
           returnType: 'Promise<string[]>',
           body: [
-            'await this.locate(units);',
             'const keep = units.flatMap((u) => this.unitsOf(u));',
             'const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));',
             'const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));',

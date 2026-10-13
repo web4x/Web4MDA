@@ -18,7 +18,6 @@ export class SecureTransportDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.SecureTransport',
       isEntry: true,
       typeArguments: { TaggedComponent: ['SecureTransportModel'] },
       imports: [

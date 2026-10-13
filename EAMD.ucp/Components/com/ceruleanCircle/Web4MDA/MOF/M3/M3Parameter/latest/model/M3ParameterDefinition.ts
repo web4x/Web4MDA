@@ -17,7 +17,6 @@ export class M3ParameterDefinition {
       level: 'M3',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M3.M3Parameter',
       isEntry: true,
       typeArguments: { M3Element: ['ParameterModel'] },
       imports: [
