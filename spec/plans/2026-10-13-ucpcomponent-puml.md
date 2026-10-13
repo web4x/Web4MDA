@@ -1,6 +1,6 @@
 # Plan — the UcpComponent PUML, and dependencies as TWO-WAY relationships that the imports are DERIVED from (Web4MDA, 2026-10-13)
 
-> **Status: PROPOSED — awaiting Tron's approval.** Comes BEFORE ONCE (index F2), per Tron.
+> **Status: ~~PROPOSED — awaiting Tron's approval~~ APPROVED by Tron 2026-10-13 (plan tool, no override) — Q1–Q3 resolved AS PROPOSED: Q1 units grouped by LAYER inside the boundary around the centre; Q2 all three headers ALWAYS shown, even when empty; Q3 type-only dependencies drawn like every dependency (no stereotype).** Comes BEFORE ONCE (index F2), per Tron. Next: U1 (oopExpert) ‖ U2 (oopBashExpert), then U3, then U4.
 
 ## Tron's directive (verbatim, 2026-10-13)
 
