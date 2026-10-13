@@ -19,7 +19,7 @@
       "this.componentFacts.set(name, component);",
       "return component;"
     ],
-    "visibility": "private",
+    "visibility": "public",
     "isStatic": false,
     "isOverride": false,
     "isAbstract": false,

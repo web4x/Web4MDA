@@ -5,6 +5,7 @@ classDiagram
     +extension string
     +sourceOf(c) string
     +graphSource(title, nodes, edges, placed) string
+    +componentSource(centre, layers, above, left, right, below) string
     -edgeLine(e, nodes) string
     -alias(units, uuid) string
     +objectSource(title, units, links) string
@@ -12,6 +13,7 @@ classDiagram
     #defaults() Init<ClassModel>
     #classHeader(c) string
     -nodeHeader(c) string
+    -boxLines(c, stereotype) string[]
     -bodyLines(c) string[]
     #attributeLine(a) string
     #relationshipMemberLines(end, _c) string[]

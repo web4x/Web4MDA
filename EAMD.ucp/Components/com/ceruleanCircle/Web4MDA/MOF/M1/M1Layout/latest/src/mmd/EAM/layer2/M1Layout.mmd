@@ -42,6 +42,7 @@ classDiagram
     +homeComponentOf(name) string
     +packageUnitFolder(model, directory) UcpComponent
     +packageFolder(segments) UcpComponent
+    +componentFolder(name, segments) UcpComponent
     -descend(folder, segments) UcpComponent
     +folders() UcpComponent[]
     -collect(f, all) UcpComponent[]
@@ -57,7 +58,7 @@ classDiagram
     -unitFolder(version, directory, layer) UcpComponent
     -plain(parent, name) UcpComponent
     +derivedNamespace(c) string
-    -isComponent(name) boolean
+    +isComponent(name) boolean
     -parentOf(name) UcpComponent
     -owningPackage UcpComponent
     -boundModel(name) string

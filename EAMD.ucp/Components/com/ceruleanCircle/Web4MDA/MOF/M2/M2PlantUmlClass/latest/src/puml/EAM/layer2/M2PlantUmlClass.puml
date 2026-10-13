@@ -8,6 +8,7 @@ class M2PlantUmlClass extends M2ES2020Class {
   +constructor()
   +sourceOf(c: ClassModel): string
   +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[]): string
+  +componentSource(centre: ClassModel, layers: Record<string, ClassModel[]>, above: ClassModel[], left: ClassModel[], right: ClassModel[], below: ClassModel[]): string
   -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
   -alias(units: UcpUnit[], uuid: string): string
   +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string
@@ -15,6 +16,7 @@ class M2PlantUmlClass extends M2ES2020Class {
   #defaults(): Init<ClassModel>
   #classHeader(c: ClassModel): string
   -nodeHeader(c: ClassModel): string
+  -boxLines(c: ClassModel, stereotype: string): string[]
   -bodyLines(c: ClassModel): string[]
   #attributeLine(a: AttributeModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]

@@ -700,6 +700,30 @@ export class M1LayoutDefinition {
           visibility: 'public',
         }),
         new MethodModel().init({
+          uuid: '6ecf1f57-b834-44a2-8306-1350d588edeb',
+          name: 'componentFolder',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '335d6279-03de-4a2a-89ff-b421b86b9775',
+              name: 'name',
+              type: 'string',
+              defaultValue: '',
+            }),
+            new ParameterModel().init({
+              uuid: '72f1f5b7-5dda-4a53-8a25-bb86dcef4897',
+              name: 'segments',
+              type: 'string[]',
+              defaultValue: '',
+              isRest: true,
+            }),
+          ],
+          returnType: 'UcpComponent',
+          body: [
+            'return this.descend(this.versionOf(name), segments); // the own latest of a COMPONENT (U3: <Component>/latest/src/puml); the Package answers its own Version',
+          ],
+          visibility: 'public',
+        }),
+        new MethodModel().init({
           uuid: '6a7003a0-882a-4f1e-86e1-af91bfb63bc9',
           name: 'descend',
           parameters: [
@@ -1056,7 +1080,7 @@ export class M1LayoutDefinition {
             'this.componentFacts.set(name, component);',
             'return component;',
           ],
-          visibility: 'private',
+          visibility: 'public',
         }),
         new MethodModel().init({
           uuid: 'e0a80321-1a6a-4582-b28b-158bb25a6ef5',

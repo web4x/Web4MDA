@@ -234,6 +234,10 @@ export class M1Layout extends UcpComponent<FileModel> {
     return this.descend(this.version, segments);
   }
 
+  componentFolder(name: string, ...segments: string[]): UcpComponent {
+    return this.descend(this.versionOf(name), segments); // the own latest of a COMPONENT (U3: <Component>/latest/src/puml); the Package answers its own Version
+  }
+
   private descend(folder: UcpComponent, segments: string[]): UcpComponent {
     const [first, ...rest] = segments;
     return first === undefined ? folder : this.descend(this.plain(folder, first), rest);
@@ -331,7 +335,7 @@ export class M1Layout extends UcpComponent<FileModel> {
     return [base, ...segments.slice(i + 1)].join('.');
   }
 
-  private isComponent(name: string): boolean {
+  isComponent(name: string): boolean {
     const known = this.componentFacts.get(name);
     if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)
     const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);

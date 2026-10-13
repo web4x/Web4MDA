@@ -232,6 +232,10 @@ export class M1Layout extends UcpComponent {
     return this.descend(this.version, segments);
   }
 
+  componentFolder(name, ...segments) {
+    return this.descend(this.versionOf(name), segments); // the own latest of a COMPONENT (U3: <Component>/latest/src/puml); the Package answers its own Version
+  }
+
   descend(folder, segments) {
     const [first, ...rest] = segments;
     return first === undefined ? folder : this.descend(this.plain(folder, first), rest);
