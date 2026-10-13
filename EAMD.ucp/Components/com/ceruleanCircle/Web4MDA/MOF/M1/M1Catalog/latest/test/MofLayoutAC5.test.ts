@@ -1,10 +1,11 @@
 // test-subject: M1Catalog — H5m-3 rev 3: subject by ASSERTIONS
 import { Child } from '../../../../../latest/test/Child.js';
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { M1Class } from '../../../M1Class/latest/src/ts/EAM/layer2/M1Class.js';
@@ -188,14 +189,56 @@ class RuntimeLineage {
   private witnessed = new Set<string>();
   private ctors = new Map<string, unknown>();
   constructor() {}
-  async init(expected: ExpectedSet): Promise<this> {
+  async init(expected: ExpectedSet, resolves = true): Promise<this> {
     for (const m of expected.all) {
       const file = this.fileOf(m.name);
       const mod = (await import(pathToFileURL(`${process.cwd()}/${file.replace(/\.ts$/, '.js')}`).href)) as Record<string, unknown>; // AC4b: absolute, independent of where this test sits
       this.ctors.set(m.name, mod[m.name]);
     }
     this.observe();
+    if (resolves) await this.observeResolves();
     return this;
+  }
+  /**
+   * M2 ALSO = what a RESOLVE instantiates on its M2 side (oopPO FORK 2 ruling, after P4): every stored unit on DISK
+   * (EAMD.ucp/Scenario/Index/…/<uuid>.scenario.json) is read back through the REAL store; a MOF class is witnessed when it is
+   * INSTANTIATED (its init observed with a Model) during that get AND is the instance the get answers. OBSERVED, never ASKED:
+   * this oracle never consults Mof.incorporating (the code under test would be judging itself).
+   */
+  private resolved = new Set<string>();
+  resolvedUnits = 0;
+  storedUnits = 0;
+  private async observeResolves(): Promise<void> {
+    const index = 'EAMD.ucp/Scenario/Index';
+    const uuids = (readdirSync(index, { recursive: true }) as string[]).filter((f) => f.endsWith('.scenario.json')).map((f) => f.split('/').pop()?.replace(/\.scenario\.json$/, '') ?? '');
+    this.storedUnits = uuids.length;
+    const store = new M1Catalog().init().liveIndex(); // the repository's LIVE store (EAMD.ucp/Scenario/Index) — read only (get), never written
+    const restore: Array<() => void> = [];
+    let initialised: string[] = [];
+    for (const k of this.ctors.values()) {
+      const proto = (k as { prototype: { init?: (...a: unknown[]) => unknown } }).prototype;
+      const orig = proto.init;
+      if (typeof orig !== 'function') continue;
+      proto.init = function (this: object, ...a: unknown[]) {
+        if (a[0] instanceof Model) initialised.push(this.constructor.name);
+        return orig.apply(this, a);
+      };
+      restore.push(() => (proto.init = orig));
+    }
+    try {
+      for (const uuid of uuids) {
+        initialised = [];
+        const unit = await store.get(uuid);
+        this.resolvedUnits += 1;
+        if (initialised.includes(unit.constructor.name)) this.resolved.add(unit.constructor.name);
+      }
+    } finally {
+      for (const r of restore) r();
+    }
+    for (const n of this.resolved) this.witnessed.add(n);
+  }
+  get resolveWitnessed(): string[] {
+    return [...this.resolved].sort();
   }
   /** M2 = what the pipeline uses as an M1Class's metaclass, or constructs to render an M1 attribute/relationship unit. */
   private observe(): void {
@@ -526,10 +569,28 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
     const lineage = await new RuntimeLineage().init(expected);
     const abstracts = expected.packageUnits.map((m) => m.name);
     expect(lineage.witnessCount, 'the render really ran and witnessed metaclasses').toBeGreaterThan(5);
+    // FORK 2 (behavioural, P4): EVERY stored unit was read back through the real store, and the resolve witnessed its M2 side
+    expect(lineage.storedUnits, 'the store on DISK holds units to resolve — never vacuous').toBeGreaterThan(100);
+    expect(lineage.resolvedUnits, 'every stored unit resolved (none skipped)').toBe(lineage.storedUnits);
+    expect(lineage.resolveWitnessed.length, 'a resolve instantiated at least one MOF class on its M2 side').toBeGreaterThan(0);
+    console.log(`AC5 E resolve witness: ${lineage.resolvedUnits}/${lineage.storedUnits} stored units resolved; witnessed M2: ${lineage.resolveWitnessed.join(', ')}`);
     const bad = expected.all
       .map((m) => ({ name: m.name, model: new RelativeNamespace().init(m.namespace).mx, runtime: lineage.lineageOf(m.name, abstracts) }))
       .filter((r) => r.model !== r.runtime);
     expect(bad).toEqual([]);
+  });
+
+  it('is failable (E, FORK 2): WITHOUT the resolve witness the typing components fall back to M1 — the behaviour is what makes them M2; the oracle imports no Mof (observed, never asked)', async () => {
+    const abstracts = expected.packageUnits.map((m) => m.name);
+    const withWitness = await new RuntimeLineage().init(expected);
+    const renderOnly = await new RuntimeLineage().init(expected, false);
+    const flipped = expected.all.filter((m) => withWitness.lineageOf(m.name, abstracts) === 'M2' && renderOnly.lineageOf(m.name, abstracts) === 'M1').map((m) => m.name).sort();
+    expect(flipped.length, 'some class is M2 ONLY because a resolve instantiated it — the witness is not hollow').toBeGreaterThan(0);
+    const resolveOnly = withWitness.resolveWitnessed.filter((n) => renderOnly.lineageOf(n, abstracts) === 'M1'); // INSTANTIATED by a resolve, never by the render
+    expect(resolveOnly.length, 'a class is witnessed ONLY by a resolve').toBeGreaterThan(0);
+    expect(resolveOnly.filter((n) => !flipped.includes(n)), 'every resolve-only witness flips M1 → M2').toEqual([]);
+    expect(readFileSync(fileURLToPath(import.meta.url), 'utf8'), 'the oracle never imports Mof — it cannot ask Mof.incorporating').not.toMatch(/^import[^\n]*\bMof\b/m);
+    console.log(`AC5 E FORK 2: M2 only by resolve witness: ${flipped.join(', ')}`);
   });
 
   it('is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction', async () => {
