@@ -70,15 +70,35 @@ class ZeroedChildCpu extends ChildCpu {
  * rounded up to 20: catches a +50% chain. (bash `time` read 10.6-11.1 CPU-s for the same chain — a budget is derived
  * from the instrument that enforces it, never another.) The chain grew +30% from 0137520c (7.2s) to c03a203d (9.4s)
  * unseen, because the only speed signal was a wall budget.
+ *
+ * P6 DE-NOISE (oopPO 2026-10-13: the budget stays 20, only the MEASUREMENT is made honest): even CPU time is inflated by
+ * contention — shared caches, SMT siblings, frequency — so ONE reading under the full parallel suite read 20.72 for the
+ * chain that reads 12.7-13.1 alone. Contention only ever ADDS CPU, it never removes any: the MINIMUM of N real readings is
+ * the honest one. `readings()` is BEST-OF-N, LAZY — the shared pristine reading first, a further FRESH chain only while
+ * every reading so far is over the budget, up to N. A green costs nothing extra; a RED needs N readings ALL over budget,
+ * and a genuinely slower chain raises every one of them — it stays RED (seeded below with real CPU, and by hand on the
+ * real chain). A reading under the floor stops sampling at once and is the floor's RED.
  */
 class ChainSpeed {
   private budget = 0;
   private floor = 0;
+  private count = 1;
   constructor() {}
-  init(budget: number, floor: number): this {
+  init(budget: number, floor: number, count: number): this {
     this.budget = budget;
     this.floor = floor;
+    this.count = count;
     return this;
+  }
+  /** Best-of-N, lazy: `first`, then `again()` while EVERY reading so far is over the budget, up to N readings. */
+  readings(first: number, again: () => number): number[] {
+    const taken = [first];
+    while (taken.length < this.count && Math.min(...taken) > this.budget) taken.push(again());
+    return taken;
+  }
+  /** The verdict of the BEST (minimum) reading, each sentence naming every reading taken. */
+  verdictOf(readings: number[]): string[] {
+    return this.verdict(Math.min(...readings)).map((v) => `${v} [best of ${readings.length}: ${readings.map((r) => r.toFixed(2)).join(' / ')} CPU-s]`);
   }
   get cpuFloor(): number {
     return this.floor;
@@ -92,7 +112,7 @@ class ChainSpeed {
     return cpu <= this.budget ? [] : [`CHAIN SPEED: one bare npm start burned ${cpu.toFixed(2)} CPU-s > budget ${this.budget} CPU-s — the pipeline got SLOWER (profile it; never just raise this budget)`];
   }
 }
-const SPEED = new ChainSpeed().init(20, 3); // floor (F-B, oopTester 11ae877d) = 0.25 x min 12.73 CPU-s = 3.18, rounded DOWN: a zero reading is RED, not green
+const SPEED = new ChainSpeed().init(20, 3, 3); // floor (F-B, oopTester 11ae877d) = 0.25 x min 12.73 CPU-s = 3.18, rounded DOWN: a zero reading is RED, not green; best of 3 (P6)
 
 class Pipeline {
   private root = '';
@@ -135,6 +155,28 @@ class Pipeline {
     const h = createHash('sha256');
     for (const f of this.files()) h.update(f).update(readFileSync(`${this.root}/${f}`));
     return h.digest('hex');
+  }
+}
+
+/**
+ * ONE MORE real chain for the CHAIN SPEED GUARD's best-of-N (P6): a bare `npm start` on a FRESH copy in the fixed fixture
+ * `chain-speed`, dropped after — never a second run on the warm pristine tree, whose already-generated output would read
+ * LOW and hide a slowdown. Answers its CPU seconds; 0 where /proc is absent, which is the floor's RED, never a pass.
+ */
+class FreshChain {
+  constructor() {}
+  init(): this {
+    return this;
+  }
+  cpu(): number {
+    const scratch = new Scratch().at(import.meta.url).init('chain-speed');
+    try {
+      const pipeline = new Pipeline().init(scratch.root);
+      pipeline.run();
+      return pipeline.cpu ?? 0;
+    } finally {
+      scratch.drop();
+    }
   }
 }
 
@@ -228,15 +270,41 @@ describe('ROOT GATE — the committed generated files (every language, in its co
   it('CHAIN SPEED GUARD — one real `npm start` stays within its CPU budget (CPU, not wall: load-robust) — a SLOWER pipeline is caught HERE, by name', (ctx) => {
     const run = PRISTINE.get(SURFACE.committed()); // the root gate's ONE run — no second chain
     if (run.cpu === undefined) ctx.skip(); // no /proc: nothing measured — a VISIBLE skip, never a silent pass
+    const readings = SPEED.readings(run.cpu ?? 0, () => new FreshChain().init().cpu()); // P6: best of 3, lazy — a further fresh chain ONLY while every reading is over budget
     const metrics = new GateMetrics().init(new Scratch().at(import.meta.url).fixture('gate-metrics')); // F4 (oopPO 2026-10-12 (4)): EVERY run leaves its chain-CPU reading on disk
-    const chainReading = metrics.record('CHAIN_CPU', { cpu: run.cpu ?? 0, budget: SPEED.cpuBudget });
+    const chainReading = metrics.record('CHAIN_CPU', { cpu: Math.min(...readings), budget: SPEED.cpuBudget, samples: readings.length, worst: Math.max(...readings) });
     expect(metrics.recorded(chainReading), `F4 instrument: the chain CPU reading is ON DISK (${metrics.path})`).toHaveLength(1);
-    expect(SPEED.verdict(run.cpu ?? 0)).toEqual([]);
-  }, 40000); // shared run: ~0 ms after the root gate; 40s only when run alone (copy + the chain)
+    expect(SPEED.verdictOf(readings)).toEqual([]);
+  }, 120000); // shared run: ~0 ms after the root gate; 40s when run alone; up to 2 more fresh chains (~20-30s wall each under load) ONLY when a reading is over budget — wall is flake protection, the CPU budget is the bar
 
   it('the CHAIN SPEED GUARD is FAILABLE (seed by injection): a chain over its budget is NAMED, one at its budget is green', () => {
     expect(SPEED.verdict(SPEED.cpuBudget * 1.6)).toEqual([expect.stringContaining('CHAIN SPEED: one bare npm start burned')]);
     expect(SPEED.verdict(SPEED.cpuBudget)).toEqual([]);
+  });
+
+  it('P6: BEST-OF-N cannot hide a genuinely SLOWER chain — real CPU over the budget EVERY time is RED after N readings, all named; a noisy first reading then a fast chain is GREEN at once', (ctx) => {
+    if (new ChildCpu().init().now() === undefined) ctx.skip(); // no /proc: nothing to measure — a VISIBLE skip
+    const chain = (iterations: number) => (): number =>
+      new ChildCpu().init().around(() => {
+        Child.execFileSync(process.execPath, ['-e', `let x = 0; for (let i = 0; i < ${iterations}; i++) x += Math.sqrt(i); if (x < 0) console.log(x);`], { stdio: 'pipe' }); // fixed WORK, not wall: contention can only ADD CPU to it
+      }) ?? 0;
+    const scaled = new ChainSpeed().init(0.3, 0.01, 3); // the SAME class and sampler at a child-sized budget (measured 2026-10-13: 6e7 ~0.75 CPU-s, 1e7 ~0.12)
+    const slow = scaled.readings(chain(6e7)(), chain(6e7)); // a genuinely slower chain: every reading over the budget
+    expect(slow, `kept sampling to N while every reading was over: ${slow.join(' / ')}`).toHaveLength(3);
+    expect(scaled.verdictOf(slow)).toEqual([expect.stringMatching(/^CHAIN SPEED: one bare npm start burned .* > budget 0\.3 CPU-s .*\[best of 3: [\d.]+ \/ [\d.]+ \/ [\d.]+ CPU-s\]$/)]);
+    let taken = 0;
+    const fast = chain(1e7);
+    const noisy = scaled.readings(1.0, () => {
+      taken++;
+      return fast();
+    }); // a contended first reading (1.0 > 0.3), then the real fast chain
+    expect(taken, 'stopped at the first under-budget reading').toBe(1);
+    expect(scaled.verdictOf(noisy)).toEqual([]);
+    expect(scaled.readings(0.1, () => {
+      taken++;
+      return fast();
+    }), 'an under-budget first reading takes NO further sample').toEqual([0.1]);
+    expect(taken).toBe(1);
   });
 
   it('F-B: the CHAIN SPEED GUARD has a FLOOR — with its instrument ZEROED a real child is RED by name; the REAL instrument reads real child work', (ctx) => {
