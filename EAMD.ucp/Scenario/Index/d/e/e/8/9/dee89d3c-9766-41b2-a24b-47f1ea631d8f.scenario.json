@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/dee89d3c-9766-41b2-a24b-47f1ea631d8f",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/dee89d3c-9766-41b2-a24b-47f1ea631d8f",
   "model": {
     "uuid": "dee89d3c-9766-41b2-a24b-47f1ea631d8f",
     "references": [],
@@ -13,10 +13,10 @@
     "isOptional": false,
     "isRest": false,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ParameterModel/latest/json.dee89d3c-9766-41b2-a24b-47f1ea631d8f.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackage/ParameterModel/missingSeed.json.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractParameter/latest/json.dee89d3c-9766-41b2-a24b-47f1ea631d8f.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmPackage/latest/model/scenarios/NpmPackage/M2AbstractParameter/missingSeed.json.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/a3b044e3-6639-43af-ab48-006ecad818a7"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/a3b044e3-6639-43af-ab48-006ecad818a7"
 }

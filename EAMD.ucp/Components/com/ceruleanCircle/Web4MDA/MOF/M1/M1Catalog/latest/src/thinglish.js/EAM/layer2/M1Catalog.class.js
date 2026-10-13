@@ -244,6 +244,7 @@ class M1Catalog extends UcpComponent {
    */
   async store(home = "") {
     const classes = this.classes();
+    await M1Catalog.loadComponents();
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === void 0;
@@ -256,16 +257,30 @@ class M1Catalog extends UcpComponent {
     }
     return classes.map((c) => `${index.name}/${index.pathOf(c.uuid)}`);
   }
-  /** The TYPED ClassModel stored under `uuid` (ruling D): get(uuid) answers the class its stored IOR names — here a ClassModel. */
+  /** The ONE load of every component's real class (P4) — memoised per process: a component set is a property of the CODE, not of a store run. */
+  static components = void 0;
+  /**
+   * LOADS every component's real class ONCE per process (P4: the store types a stored model by the component incorporating it,
+   * so those classes must be registered in Mof) — through the FULL catalog, never the caller's: a PARTIAL catalog (a seed's
+   * subclass storing two classes) still has every component, and M1Layout.load builds its whole layout probe per call (measured:
+   * 113 calls burned 12.34 CPU-s against the 5 CPU-s get(uuid) budget).
+   */
+  static async loadComponents() {
+    M1Catalog.components ??= M1Layout.load(new M1Catalog().init());
+    await M1Catalog.components;
+  }
+  /** The ClassModel stored under `uuid` (P4, plan 2026-10-11 ruling 5; ruling D STRUCK): get(uuid) answers the COMPONENT its stored IOR names (M2AbstractClass), whose model is the ClassModel. */
   async storedClass(uuid, home = "") {
+    await M1Catalog.loadComponents();
     this.attach();
     const index = this.liveIndex(home);
     const own = Mof.store === void 0;
     if (own) Mof.open(index);
     try {
       const stored = await index.get(uuid);
-      if (!(stored instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name}, not a ClassModel (its IOR names the class \u2014 ior.md rule 9)`);
-      return stored;
+      const model = stored.unit;
+      if (!(model instanceof ClassModel)) throw new Error(`M1Catalog.storedClass: '${uuid}' is a ${stored.constructor.name} incorporating a ${String(Reflect.get(Object(model), "constructor")?.name ?? "")}, not a ClassModel (its IOR names the component \u2014 ior.md rule 9)`);
+      return model;
     } finally {
       if (own) Mof.close();
     }

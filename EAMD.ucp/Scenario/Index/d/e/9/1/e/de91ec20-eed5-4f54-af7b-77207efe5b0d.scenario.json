@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/de91ec20-eed5-4f54-af7b-77207efe5b0d",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/de91ec20-eed5-4f54-af7b-77207efe5b0d",
   "model": {
     "uuid": "de91ec20-eed5-4f54-af7b-77207efe5b0d",
     "references": [],
@@ -12,10 +12,10 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ImportModel/latest/UcpComponent.de91ec20-eed5-4f54-af7b-77207efe5b0d.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/ImportModel/UcpComponent.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/UcpComponent.de91ec20-eed5-4f54-af7b-77207efe5b0d.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ThinglishGrammar/latest/model/scenarios/ThinglishGrammar/M2AbstractImport/UcpComponent.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/f1818ced-0a11-4688-926d-34dd6456dd91"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/f1818ced-0a11-4688-926d-34dd6456dd91"
 }

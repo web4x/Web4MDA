@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/376129e3-9ce0-4af3-b7f8-d4549a90ee41",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/376129e3-9ce0-4af3-b7f8-d4549a90ee41",
   "model": {
     "uuid": "376129e3-9ce0-4af3-b7f8-d4549a90ee41",
     "references": [],
@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/0cbaf788-1e4f-44dc-9256-369b04cf35f7",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/5b9b2308-6b2e-43b8-b7d2-3134f6047e20",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/9f4e2bbb-832b-4d8f-9ed9-5dd3311223ca"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/0cbaf788-1e4f-44dc-9256-369b04cf35f7",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/5b9b2308-6b2e-43b8-b7d2-3134f6047e20",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9f4e2bbb-832b-4d8f-9ed9-5dd3311223ca"
     ],
     "returnType": "InternetProfile",
     "body": [
@@ -41,10 +41,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/profile.376129e3-9ce0-4af3-b7f8-d4549a90ee41.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/scenarios/Ior/MethodModel/profile.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/profile.376129e3-9ce0-4af3-b7f8-d4549a90ee41.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/latest/model/scenarios/Ior/M2AbstractMethod/profile.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e16c2ca7-5be0-48f3-b72c-a9b2d5507db6"
 }

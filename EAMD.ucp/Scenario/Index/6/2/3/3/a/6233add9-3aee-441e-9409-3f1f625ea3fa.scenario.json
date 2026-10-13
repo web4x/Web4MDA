@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/6233add9-3aee-441e-9409-3f1f625ea3fa",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/6233add9-3aee-441e-9409-3f1f625ea3fa",
   "model": {
     "uuid": "6233add9-3aee-441e-9409-3f1f625ea3fa",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "The type path of one stored unit (S4 projection a): asked of the unit's ScenarioUnit from its IOR + name only — never the whole model through the reader. The ONE derivation storeModel() links and prune() keeps.",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/9732bd87-41f9-4788-906a-b5eca0d15e4a"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9732bd87-41f9-4788-906a-b5eca0d15e4a"
     ],
     "returnType": "string",
     "body": [
@@ -23,10 +23,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/typePathOf.6233add9-3aee-441e-9409-3f1f625ea3fa.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/typePathOf.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/typePathOf.6233add9-3aee-441e-9409-3f1f625ea3fa.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/M2AbstractMethod/typePathOf.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

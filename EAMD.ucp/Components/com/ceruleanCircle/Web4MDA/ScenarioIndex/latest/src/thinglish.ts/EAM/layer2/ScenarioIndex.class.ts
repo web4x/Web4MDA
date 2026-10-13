@@ -94,7 +94,7 @@ export class ScenarioIndex extends DefaultFolder {
     return this;
   }
 
-  async get(uuid: string): Promise<UcpUnit | Model> {
+  async get(uuid: string): Promise<UcpUnit> {
     const file = this.fileOf(uuid);
     if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);
     const stored = JSON.parse(await file.read());
@@ -102,17 +102,19 @@ export class ScenarioIndex extends DefaultFolder {
     if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);
     const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');
     const type = Mof.loadedClass(key);
-    if (Model.isModelClass(type)) return this.modelOf(type, stored.model); // ruling D: a Model class named by the IOR (rule 9 admits it)
+    if (Model.isModelClass(type)) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' names the MODEL '${key}', not the component incorporating it — a legacy model-typed IOR is refused by name, never re-typed (ior.md rule 9, plan 2026-10-11 ruling 6)`);
     if (!UcpUnit.isUnitClass(type)) throw new Error(`ScenarioIndex.get: '${key}' is not a loaded unit class (ior.md rule 9) — never a fallback to a declared class`);
-    return new type().init(stored.model);
+    const modelClass = Mof.of(type).modelClass;
+    return new type().init(modelClass === undefined ? stored.model : await this.modelOf(modelClass, stored.model)); // ruling 5: the COMPONENT the IOR names, rehydrated around its model (parts EAGER)
   }
 
   private iorOf(model: Model): string {
     const profile = this.profile;
     if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
-    const type = Mof.of(model.constructor).classModel;
-    if (type === undefined) throw new Error(`ScenarioIndex.put: ${model.constructor.name} has no ClassModel attached (rule 8)`);
-    return type.instanceIor(profile.address, model.uuid);
+    const component = Mof.incorporating(model.constructor); // rulings 3 + 4: a stored model is typed by the ONE component INCORPORATING it, never by itself
+    const type = Mof.of(component).classModel;
+    if (type === undefined) throw new Error(`ScenarioIndex.put: ${String(Reflect.get(component, 'name') ?? '')} (incorporating ${model.constructor.name}) has no ClassModel attached (rule 8)`);
+    return type.instanceIor(profile.address, model.uuid); // the MODEL's uuid: identity and Index file names unchanged (ruling 3)
   }
 
   private async modelOf(type: new () => Model, stored: unknown): Promise<Model> {
@@ -120,7 +122,7 @@ export class ScenarioIndex extends DefaultFolder {
     for (const end of Object.keys(Reflect.get(type, 'partEnds') ?? {})) {
       if (!Array.isArray(model[end])) continue;
       const parts = [];
-      for (const text of model[end]) parts.push(await this.get(this.ior(String(text)).objectKey?.toString() ?? '')); // ruling 5: EAGER — every part IOR back into its typed instance
+      for (const text of model[end]) parts.push((await this.get(this.ior(String(text)).objectKey?.toString() ?? '')).unit); // ruling 5: EAGER — every part IOR back into its COMPONENT, whose model the owner's part end holds
       model[end] = parts;
     }
     return new type().init(model);
@@ -191,7 +193,7 @@ export class ScenarioIndex extends DefaultFolder {
       if (!Array.isArray(members)) continue;
       for (const part of members) {
         const path = [...chain, this.segmentOf(part)];
-        const key = `${part.constructor.name}/${path.join('.')}`;
+        const key = `${String(Reflect.get(Mof.incorporating(part.constructor), 'name') ?? '')}/${path.join('.')}`; // <PartType> = the INCORPORATING component (plan 2026-10-11 'S4 (b)' effect): the SAME fact the part's IOR type names
         const other = seen.get(key.toLowerCase());
         if (other !== undefined) throw new Error(`ScenarioIndex.put: ${folder}/${key} collides (case-folded, after '/' and space -> '_') with ${other.constructor.name} '${String(Reflect.get(other, 'name') ?? '')}' ${other.uuid} — part '${String(Reflect.get(part, 'name') ?? '')}' ${part.uuid}: two parts would share one link`);
         seen.set(key.toLowerCase(), part);

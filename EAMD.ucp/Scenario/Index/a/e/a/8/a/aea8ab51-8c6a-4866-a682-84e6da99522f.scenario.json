@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/aea8ab51-8c6a-4866-a682-84e6da99522f",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/aea8ab51-8c6a-4866-a682-84e6da99522f",
   "model": {
     "uuid": "aea8ab51-8c6a-4866-a682-84e6da99522f",
     "references": [],
@@ -21,10 +21,10 @@
     "isGetter": true,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/multiplicity.aea8ab51-8c6a-4866-a682-84e6da99522f.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/scenarios/M2AbstractCollection/MethodModel/multiplicity.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/multiplicity.aea8ab51-8c6a-4866-a682-84e6da99522f.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractCollection/latest/model/scenarios/M2AbstractCollection/M2AbstractMethod/multiplicity.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/a9e91279-65c9-4406-90f3-c34e8472053f"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/a9e91279-65c9-4406-90f3-c34e8472053f"
 }

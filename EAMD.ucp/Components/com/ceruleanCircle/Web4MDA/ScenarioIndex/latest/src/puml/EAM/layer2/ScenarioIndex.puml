@@ -11,7 +11,7 @@ class ScenarioIndex extends DefaultFolder {
   -locate(units: Model[]): Promise<void>
   +pathOf(uuid: string): string
   +put(unit: UcpUnit | Model): Promise<this>
-  +get(uuid: string): Promise<UcpUnit | Model>
+  +get(uuid: string): Promise<UcpUnit>
   -iorOf(model: Model): string
   -modelOf(type: new () => Model, stored: unknown): Promise<Model>
   -ior(text: string): 

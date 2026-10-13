@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/76071a09-6712-4612-831b-ff73ae614373",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/76071a09-6712-4612-831b-ff73ae614373",
   "model": {
     "uuid": "76071a09-6712-4612-831b-ff73ae614373",
     "references": [],
@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "Rule C (subscenarios by IOR, S3): a Model is stored AS UNITS — every part (its class's derived partEnds) FIRST, each its own unit with its own IOR and ownerIor = this unit's IOR; the owner keeps the parts' IOR strings in place. Returns the stored IOR.",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/bd41a826-6744-4f60-9251-e37b693d2b74",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/a5434fb3-4a0a-415c-b88c-d5d4155b9529",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/10f789c4-b53e-4345-a558-25c1f8063415"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/bd41a826-6744-4f60-9251-e37b693d2b74",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/a5434fb3-4a0a-415c-b88c-d5d4155b9529",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/10f789c4-b53e-4345-a558-25c1f8063415"
     ],
     "returnType": "Promise<string>",
     "body": [
@@ -51,10 +51,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/storeModel.76071a09-6712-4612-831b-ff73ae614373.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/storeModel.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/storeModel.76071a09-6712-4612-831b-ff73ae614373.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/M2AbstractMethod/storeModel.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

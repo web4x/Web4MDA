@@ -1,4 +1,5 @@
 import { Mof } from '../../../../../../latest/src/thinglish.js/EAM/layer2/Mof.class.js';
+import { Model } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Model.class.js';
 import { InternetProfile } from '../../../../../InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js';
 import { IorModel } from '../layer3/IorModel.class.js';
 import { Namespace } from '../../../../../../Namespace/latest/src/thinglish.js/EAM/layer2/Namespace.class.js';
@@ -53,11 +54,15 @@ export class Ior extends UcpComponent {
       return type;
     }
     if (!this.isTyped) throw new Error(`Ior.resolve: '${this}' is an untyped legacy instance IOR (ior.md rule 4) — its class is never invented`);
-    if (Mof.loadedClass(key) === undefined) throw new Error(`Ior.resolve: '${key}' is not a loaded class (ior.md rule 9) — never a guess, never a declared-class fallback`);
+    const type = Mof.loadedClass(key);
+    if (type === undefined) throw new Error(`Ior.resolve: '${key}' is not a loaded class (ior.md rule 9) — never a guess, never a declared-class fallback`);
+    if (Model.isModelClass(type)) throw new Error(`Ior.resolve: '${key}' names a MODEL, not the component incorporating it — a legacy model-typed IOR is refused by name, never re-typed (ior.md rule 9, plan 2026-10-11 ruling 6)`);
     const store = Mof.store;
     const get = store === undefined ? undefined : Reflect.get(store, 'get');
     if (typeof get !== 'function') throw new Error(`Ior.resolve: no store with get() is open (ior.md rule 9) — '${this}' cannot be read back`);
-    return get.call(store, String(this.objectKey));
+    const unit = await get.call(store, String(this.objectKey)); // a body is copied VERBATIM into every JS target: no TypeScript annotation here
+    if (unit.constructor !== type) throw new Error(`Ior.resolve: '${this}' names ${key}, but the store answers a ${unit.constructor.name} (ior.md rule 9) — exactly the named class, never another`);
+    return unit;
   }
 
   toString() {

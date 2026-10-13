@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/8adaf1e1-7c2c-4d26-96cb-afb817583eae",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/8adaf1e1-7c2c-4d26-96cb-afb817583eae",
   "model": {
     "uuid": "8adaf1e1-7c2c-4d26-96cb-afb817583eae",
     "references": [],
@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/a438d4f3-5d83-4fc7-8942-6c77bf9e28d2"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/a438d4f3-5d83-4fc7-8942-6c77bf9e28d2"
     ],
     "returnType": "never",
     "body": [
@@ -23,10 +23,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/refuse.8adaf1e1-7c2c-4d26-96cb-afb817583eae.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/DefaultFile/MethodModel/refuse.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/refuse.8adaf1e1-7c2c-4d26-96cb-afb817583eae.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/DefaultFile/M2AbstractMethod/refuse.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2"
 }

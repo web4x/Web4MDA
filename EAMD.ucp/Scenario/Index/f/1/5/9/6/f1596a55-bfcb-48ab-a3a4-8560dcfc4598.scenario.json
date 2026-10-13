@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/f1596a55-bfcb-48ab-a3a4-8560dcfc4598",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/f1596a55-bfcb-48ab-a3a4-8560dcfc4598",
   "model": {
     "uuid": "f1596a55-bfcb-48ab-a3a4-8560dcfc4598",
     "references": [],
@@ -9,11 +9,11 @@
     "badge": "M1",
     "description": "partLinksOf()'s walk: every part below `holder` (owner chain `chain`) into `links`, refusing a case-folded collision of its SANITIZED key under `folder`.",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/57fecb97-0403-4d9a-abfc-f83ecf1c7894",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/10c3600a-2b18-407d-925a-e80d1be4c594",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/0d8bf953-9d86-42bd-82b2-ac70acde4822",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/9ab0ead8-5c08-4ddb-a470-8287824f1365",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/d25a225d-60dc-4c64-a6c3-2d70cea2f2c8"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/57fecb97-0403-4d9a-abfc-f83ecf1c7894",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/10c3600a-2b18-407d-925a-e80d1be4c594",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/0d8bf953-9d86-42bd-82b2-ac70acde4822",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9ab0ead8-5c08-4ddb-a470-8287824f1365",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/d25a225d-60dc-4c64-a6c3-2d70cea2f2c8"
     ],
     "returnType": "void",
     "body": [
@@ -22,7 +22,7 @@
       "  if (!Array.isArray(members)) continue;",
       "  for (const part of members) {",
       "    const path = [...chain, this.segmentOf(part)];",
-      "    const key = `${part.constructor.name}/${path.join('.')}`;",
+      "    const key = `${String(Reflect.get(Mof.incorporating(part.constructor), 'name') ?? '')}/${path.join('.')}`; // <PartType> = the INCORPORATING component (plan 2026-10-11 'S4 (b)' effect): the SAME fact the part's IOR type names",
       "    const other = seen.get(key.toLowerCase());",
       "    if (other !== undefined) throw new Error(`ScenarioIndex.put: ${folder}/${key} collides (case-folded, after '/' and space -> '_') with ${other.constructor.name} '${String(Reflect.get(other, 'name') ?? '')}' ${other.uuid} — part '${String(Reflect.get(part, 'name') ?? '')}' ${part.uuid}: two parts would share one link`);",
       "    seen.set(key.toLowerCase(), part);",
@@ -39,10 +39,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/partLinksBelow.f1596a55-bfcb-48ab-a3a4-8560dcfc4598.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/partLinksBelow.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/partLinksBelow.f1596a55-bfcb-48ab-a3a4-8560dcfc4598.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/M2AbstractMethod/partLinksBelow.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }

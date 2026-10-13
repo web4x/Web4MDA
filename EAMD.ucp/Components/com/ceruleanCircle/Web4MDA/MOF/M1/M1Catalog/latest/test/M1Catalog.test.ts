@@ -1205,7 +1205,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     for (const [file, paths] of recorded) for (const p of paths) expect(realpathSync(p), `${file} records ${p}`).toBe(file); // Index -> type -> the same Index file
     // the counts LAST — they can only confirm what the named checks already proved
     expect(links.length, 'one link per Index unit (classes + parts)').toBe(live().files().length);
-    expect(links.filter((l) => l.startsWith(`EAMD.ucp/Scenario/type/${catalog.packageQualifiedName().split('.').join('/')}/ClassModel/latest/`)).length, 'the class links').toBe(catalog.classes().length);
+    expect(links.filter((l) => l.startsWith(`EAMD.ucp/Scenario/type/${catalog.packageQualifiedName().split('.').join('/')}/MOF/M2/M2AbstractClass/latest/`)).length, 'the class links').toBe(catalog.classes().length); // P4 class B (plan 2026-10-11 ruling 3; scenario.md §1/§2 + ior.md canonical example as corrected by P1): a stored ClassModel unit is typed by its incorporating component M2AbstractClass — the SPEC's literal, never asked of the code under test
     expect(recorded.size).toBe(links.length);
     expect(new Set(links).size).toBe(links.length);
   });
@@ -1249,7 +1249,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect([types.unlinkedFiles(index), types.withoutTargetUuid()], 'GREEN before the seeds').toEqual([[], []]);
     const partFile = index.files().find((f) => !index.classFiles().includes(f));
     if (partFile === undefined) throw new Error('fixture: no part unit stored');
-    const [dropped, renamed] = types.links().filter((l) => realpathSync(l) === realpathSync(partFile)).concat(types.links().filter((l) => l.includes('/ClassModel/')));
+    const [dropped, renamed] = types.links().filter((l) => realpathSync(l) === realpathSync(partFile)).concat(types.links().filter((l) => l.includes('/M2AbstractClass/'))); // P4 class B (plan 2026-10-11 ruling 3; scenario.md §1/§2 + ior.md canonical example as corrected by P1): a stored ClassModel unit is typed by its incorporating component M2AbstractClass — the SPEC's literal, never asked of the code under test
     if (dropped === undefined || renamed === undefined) throw new Error('fixture: no links to seed');
     rmSync(dropped); // seed 1: the part's (a) link is dropped
     expect(types.unlinkedFiles(index)).toEqual([partFile]);
@@ -1518,7 +1518,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       new TypeAudit()
         .init(home)
         .links()
-        .filter((l) => l.includes('/ClassModel/'))
+        .filter((l) => l.includes('/M2AbstractClass/')) // P4 class B (plan 2026-10-11 ruling 3; scenario.md §1/§2 + ior.md canonical example as corrected by P1): a stored ClassModel unit is typed by its incorporating component M2AbstractClass — the SPEC's literal, never asked of the code under test
         .map((l) => /^(.*)\.([0-9a-f-]{36})\.scenario\.json$/.exec(l.split('/').pop() ?? '') ?? [])
         .map(([, name, uuid]) => [name ?? '', uuid ?? '']);
     await new Reminting().init().store(home);
@@ -1547,12 +1547,12 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       }
     }
     await new Colliding().init().store(home);
-    const classLinks = new TypeAudit().init(home).links().filter((l) => l.includes('/ClassModel/')).sort();
+    const classLinks = new TypeAudit().init(home).links().filter((l) => l.includes('/M2AbstractClass/')).sort(); // P4 class B (plan 2026-10-11 ruling 3; scenario.md §1/§2 + ior.md canonical example as corrected by P1): a stored ClassModel unit is typed by its incorporating component M2AbstractClass — the SPEC's literal, never asked of the code under test
     expect(classLinks.map((l) => l.split('/').pop())).toEqual([`${a.name}.${a.uuid}.scenario.json`, `${a.name}.${b.uuid}.scenario.json`].sort());
     expect(classLinks.map((l) => (realpathSync(l).split('/').pop() ?? '').replace(/\.scenario\.json$/, '')).sort()).toEqual([a.uuid, b.uuid].sort()); // each resolves to its OWN unit
   }, 25000);
 
-  it('ruling D — every committed Index file IS its ClassModel as itself: ior names <package qualified name>.ClassModel.latest/<its uuid> on the model profile, model = the ClassModel JSON + links + copies, NO model.model nesting', async () => {
+  it('P4 (rulings 3 + 5; ruling D STRUCK for the IOR type) — every committed Index file holds its model AS ITSELF (model = the model JSON + links + copies, NO model.model nesting) and its ior names the INCORPORATING component: a class <package qualified name>.MOF.M2.M2AbstractClass.latest/<its uuid>, a part <...>.MOF.M2.M2Abstract<X>.latest/<its uuid>', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const files = live().files();
@@ -1563,9 +1563,9 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
       const stored = JSON.parse(readFileSync(f, 'utf8'));
       const problems = [];
       const owner = stored.ownerIor === '';
-      if (owner && stored.ior !== `ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName()}.ClassModel.latest/${uuid}`) problems.push(`ior ${stored.ior}`); // spec/eamd-ucp.md:72 @985e23841 (rule 7a): the class key is rooted at the package QUALIFIED name
-      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.\\w+Model\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // S3: a PART names its OWN model class
-      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.\\w+Model\\.latest/[0-9a-f-]{36}$`).test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`);
+      if (owner && stored.ior !== `ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName()}.MOF.M2.M2AbstractClass.latest/${uuid}`) problems.push(`ior ${stored.ior}`); // spec/eamd-ucp.md:72 @985e23841 (rule 7a) + P4 class B (plan 2026-10-11 ruling 3; scenario.md §1/§2 + ior.md canonical example as corrected by P1): a stored ClassModel unit is typed by its incorporating component M2AbstractClass — the SPEC's literal, never asked of the code under test
+      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.MOF\\.M2\\.M2Abstract\\w+\\.latest/${uuid}$`).test(String(stored.ior))) problems.push(`part ior ${stored.ior}`); // P4 class B (ruling 3): a PART names the component INCORPORATING its model (S3's 'its OWN model class' struck)
+      if (!owner && !new RegExp(`^ior:instance://localhost:8080/${new M1Catalog().init().packageQualifiedName().replace(/\./g, '\\.')}\\.MOF\\.M2\\.M2Abstract\\w+\\.latest/[0-9a-f-]{36}$`).test(String(stored.ownerIor))) problems.push(`ownerIor ${stored.ownerIor}`); // P4 class B (ruling 3): the owner's IOR is component-typed too
       if ('model' in stored.model) problems.push('model.model nesting');
       if (stored.model.uuid !== uuid) problems.push(`model.uuid ${stored.model.uuid}`);
       if (!Array.isArray(stored.model.links) || !Array.isArray(stored.model.copies)) problems.push('links/copies');
@@ -1764,7 +1764,7 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(new UnitGraph().init(self).wrongOwners(), 'self-owner -> RED by name').toEqual([`${part}: ownerIor ${stored?.ior}`]);
   });
 
-  it('seed IOR-TYPE != MODEL CLASS -> RED by name: a stored ClassModel whose IOR names another Model class comes back as THAT class and storedClass refuses it, naming it', async () => {
+  it('seed IOR-TYPE != STORED MODEL -> RED by name: a stored ClassModel whose IOR names ANOTHER component comes back as THAT component and storedClass refuses it, naming it (P4 class B, ruling 5: the IOR decides, never the content)', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
     const home = await packageHome('r7a-d-iortype');
@@ -1775,9 +1775,10 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     if (victim === undefined || other === undefined || self === undefined || other.namespace !== self.namespace) throw new Error('fixture: AttributeModel and ClassModel share a namespace');
     const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
     expect(await catalog.storedClass(victim.uuid, home)).toBeInstanceOf(ClassModel); // GREEN before the seed
-    UcpUnit.start.call(AttributeModel, [], ''); // a LOADED Model class other than the stored model's (through the ONE entry point)
-    writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.AttributeModel.latest/')); // the seed
-    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`M1Catalog.storedClass: '${victim.uuid}' is a AttributeModel, not a ClassModel`);
+    const text = readFileSync(file, 'utf8');
+    expect(text, 'the stored IOR is component-typed before the seed').toContain('.MOF.M2.M2AbstractClass.latest/');
+    writeFileSync(file, text.replace('.MOF.M2.M2AbstractClass.latest/', '.MOF.M2.M2AbstractAttribute.latest/')); // the seed: another LOADED component (P4: the IOR names a component, never a model)
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`M1Catalog.storedClass: '${victim.uuid}' is a M2AbstractAttribute`);
   }, 15000);
 
   it('seed UNLOADED Model-class IOR -> RED by name: an IOR naming a class nobody loaded is a named error, never a guessed class', async () => {
@@ -1788,8 +1789,10 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     const victim = catalog.classes()[0];
     if (victim === undefined) throw new Error('fixture: empty catalog');
     const file = `${home}EAMD.ucp/Scenario/Index/${new M1Catalog().init().liveIndex(home).pathOf(victim.uuid)}`;
-    writeFileSync(file, readFileSync(file, 'utf8').replace('.ClassModel.latest/', '.GhostModel.latest/')); // the seed
-    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`ScenarioIndex.get: '${new M1Catalog().init().packageQualifiedName()}.GhostModel' is not a loaded unit class (ior.md rule 9)`);
+    const text = readFileSync(file, 'utf8');
+    expect(text, 'the stored IOR is component-typed before the seed').toContain('.MOF.M2.M2AbstractClass.latest/');
+    writeFileSync(file, text.replace('.MOF.M2.M2AbstractClass.latest/', '.MOF.M2.GhostComponent.latest/')); // the seed (P4 class B: the old '.ClassModel.latest/' replace became a silent no-op once IORs name the component)
+    await expect(catalog.storedClass(victim.uuid, home)).rejects.toThrow(`ScenarioIndex.get: '${new M1Catalog().init().packageQualifiedName()}.MOF.M2.GhostComponent' is not a loaded unit class (ior.md rule 9)`);
   }, 13000);
 });
 

@@ -11,7 +11,7 @@ classDiagram
     -locate(units) Promise<void>
     +pathOf(uuid) string
     +put(unit) Promise<this>
-    +get(uuid) Promise<UcpUnit | Model>
+    +get(uuid) Promise<UcpUnit>
     -iorOf(model) string
     -modelOf(type, stored) Promise<Model>
     -ior(text) 

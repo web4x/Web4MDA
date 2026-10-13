@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/1bd455ab-80bc-41d8-a1ff-01b3ec9df35b",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/1bd455ab-80bc-41d8-a1ff-01b3ec9df35b",
   "model": {
     "uuid": "1bd455ab-80bc-41d8-a1ff-01b3ec9df35b",
     "references": [],
@@ -12,10 +12,10 @@
     "isInterface": false,
     "isTypeOnly": false,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ImportModel/latest/RadicalOopGateModel.1bd455ab-80bc-41d8-a1ff-01b3ec9df35b.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGate/ImportModel/RadicalOopGateModel.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractImport/latest/RadicalOopGateModel.1bd455ab-80bc-41d8-a1ff-01b3ec9df35b.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGate/M2AbstractImport/RadicalOopGateModel.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/8c23ef7a-99c9-486f-9464-a5a44070abd0"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/8c23ef7a-99c9-486f-9464-a5a44070abd0"
 }

@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/f5269286-0935-406f-bafc-4b5445e6a8e7",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/f5269286-0935-406f-bafc-4b5445e6a8e7",
   "model": {
     "uuid": "f5269286-0935-406f-bafc-4b5445e6a8e7",
     "references": [],
@@ -19,20 +19,20 @@
     "typeParameters": [],
     "typeArguments": {},
     "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/bf4d1463-346c-492c-b95e-3945f7b71bc5",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/bd51b08e-6ab0-48ad-a00d-b9ecb6ca1754",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ImportModel.latest/5cc1a7f4-ebb0-430a-9d1e-80c5ae5bfd0a"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/bf4d1463-346c-492c-b95e-3945f7b71bc5",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/bd51b08e-6ab0-48ad-a00d-b9ecb6ca1754",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/5cc1a7f4-ebb0-430a-9d1e-80c5ae5bfd0a"
     ],
     "attributes": [],
     "methods": [],
     "relationships": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/9fa726c5-bbce-4e86-981f-2f8a6fbb97c9",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/6f04a452-1d3a-4917-ab39-cebc21da4a6b",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.RelationshipModel.latest/91a2fb11-ef6f-478d-8892-24ba514fedb3"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/9fa726c5-bbce-4e86-981f-2f8a6fbb97c9",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/6f04a452-1d3a-4917-ab39-cebc21da4a6b",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/91a2fb11-ef6f-478d-8892-24ba514fedb3"
     ],
     "typeAliases": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/ClassModel/latest/RepositoryIdModel.f5269286-0935-406f-bafc-4b5445e6a8e7.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/RepositoryIdModel.f5269286-0935-406f-bafc-4b5445e6a8e7.scenario.json"
     ],
     "copies": []
   },

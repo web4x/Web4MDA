@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MethodModel.latest/6d5b2ab1-9bac-446d-b80b-e8e5e144c015",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/6d5b2ab1-9bac-446d-b80b-e8e5e144c015",
   "model": {
     "uuid": "6d5b2ab1-9bac-446d-b80b-e8e5e144c015",
     "references": [],
@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ParameterModel.latest/b0aaa1b0-65e1-49bc-a910-2ce0645a5694"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/b0aaa1b0-65e1-49bc-a910-2ce0645a5694"
     ],
-    "returnType": "Promise<UcpUnit | Model>",
+    "returnType": "Promise<UcpUnit>",
     "body": [
       "const file = this.fileOf(uuid);",
       "if (!(await file.exists())) throw new Error(`ScenarioIndex.get: no unit '${uuid}' in the store (${file.path})`);",
@@ -20,9 +20,10 @@
       "if (!ior.isTyped) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' is untyped (ior.md rule 4) — its class is never guessed`);",
       "const key = Mof.key(ior.typeId?.namespace?.path ?? '', ior.typeId?.name ?? '');",
       "const type = Mof.loadedClass(key);",
-      "if (Model.isModelClass(type)) return this.modelOf(type, stored.model); // ruling D: a Model class named by the IOR (rule 9 admits it)",
+      "if (Model.isModelClass(type)) throw new Error(`ScenarioIndex.get: the stored IOR of '${uuid}' names the MODEL '${key}', not the component incorporating it — a legacy model-typed IOR is refused by name, never re-typed (ior.md rule 9, plan 2026-10-11 ruling 6)`);",
       "if (!UcpUnit.isUnitClass(type)) throw new Error(`ScenarioIndex.get: '${key}' is not a loaded unit class (ior.md rule 9) — never a fallback to a declared class`);",
-      "return new type().init(stored.model);"
+      "const modelClass = Mof.of(type).modelClass;",
+      "return new type().init(modelClass === undefined ? stored.model : await this.modelOf(modelClass, stored.model)); // ruling 5: the COMPONENT the IOR names, rehydrated around its model (parts EAGER)"
     ],
     "visibility": "public",
     "isStatic": false,
@@ -32,10 +33,10 @@
     "isGetter": false,
     "typeParameters": [],
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MethodModel/latest/get.6d5b2ab1-9bac-446d-b80b-e8e5e144c015.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/MethodModel/get.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/get.6d5b2ab1-9bac-446d-b80b-e8e5e144c015.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/ScenarioIndex/latest/model/scenarios/ScenarioIndex/M2AbstractMethod/get.scenario.json"
     ],
     "copies": []
   },
-  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.ClassModel.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/55a59e52-a105-444d-b9f9-7e1e9a3ba547"
 }
