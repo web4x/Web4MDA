@@ -13,9 +13,14 @@
     ],
     "returnType": "string",
     "body": [
+      "if (c.name === this.packageName) return ''; // the PACKAGE sits AT its root: no segments, no container",
+      "const known = this.places.get(c.namespace);",
+      "if (known !== undefined) return known; // memoised by the NAMESPACE itself — the ONE location fact move() changes: a moved class asks under its NEW namespace and re-derives, by construction (P6)",
       "const segments = this.segmentsOf(c);",
-      "for (let i = segments.length - 1; i >= 0; i -= 1) if (this.isComponent(segments[i] ?? '')) return segments[i] ?? '';",
-      "return '';"
+      "let container = '';",
+      "for (let i = segments.length - 1; i >= 0 && container === ''; i -= 1) if (this.isComponent(segments[i] ?? '')) container = segments[i] ?? '';",
+      "this.places.set(c.namespace, container);",
+      "return container;"
     ],
     "visibility": "public",
     "isStatic": false,

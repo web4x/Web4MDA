@@ -29,8 +29,8 @@ class ScenarioIndex extends DefaultFolder {
   -removeLink(file: DefaultFile): Promise<DefaultFile>
   -unitsOf(unit: Model): Model[]
   +prune(units: Model[]): Promise<string[]>
-  -filesUnder(folder: DefaultFolder): Promise<DefaultFile[]>
-  -isUnitFile(file: DefaultFile): boolean
+  -entryAt(root: DefaultFolder, path: string): DefaultFile
+  -isUnitPath(path: string): boolean
   -scenarioRoot: NodeJSFolder
   -root(name: string): NodeJSFolder
   -typeFile(typePath: string): DefaultFile

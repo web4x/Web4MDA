@@ -99,6 +99,17 @@ export class DefaultFolderDefinition {
           isAsync: true,
         }),
         new MethodModel().init({
+          uuid: 'ca6e37ab-2800-4a0a-b5d2-a258f49e0009',
+          name: 'filePaths',
+          description: 'Every file BELOW this folder, at any depth, as its path — depth first, by name (a link counts as a file); none when the folder is not there. ONE listing owned by the folder (P6), so a caller that only compares paths builds no unit per entry.',
+          returnType: 'Promise<string[]>',
+          body: [
+            "return this.refuse('filePaths');",
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
           uuid: '5e59233a-f55e-4fbe-83cb-500b83b33e5e',
           name: 'file',
           parameters: [

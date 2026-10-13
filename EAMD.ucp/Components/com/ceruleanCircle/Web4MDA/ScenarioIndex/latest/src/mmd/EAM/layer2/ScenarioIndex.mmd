@@ -29,8 +29,8 @@ classDiagram
     -removeLink(file) Promise<DefaultFile>
     -unitsOf(unit) Model[]
     +prune(units) Promise<string[]>
-    -filesUnder(folder) Promise<DefaultFile[]>
-    -isUnitFile(file) boolean
+    -entryAt(root, path) DefaultFile
+    -isUnitPath(path) boolean
     -scenarioRoot NodeJSFolder
     -root(name) NodeJSFolder
     -typeFile(typePath) DefaultFile

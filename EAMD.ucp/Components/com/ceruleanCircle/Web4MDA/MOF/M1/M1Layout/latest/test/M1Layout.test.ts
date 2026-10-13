@@ -224,6 +224,22 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(new RadicalOopGate().init().check(M1Layout)).toEqual([]);
   });
 
+  it('P6 — the containerOf memo is correct BY CONSTRUCTION under move(): a moved class asks under its NEW namespace and the SAME layout re-derives its place (namespace-keyed, never name-keyed — seeded name-keyed: RED)', () => {
+    const layout = catalog.homeLayout('');
+    const subject = classes.find((c) => layout.containerOf(c) !== '');
+    expect(subject, 'a class packaged in a component exists').toBeDefined();
+    if (subject === undefined) return;
+    const before = layout.containerOf(subject); // memoised under the OLD namespace
+    const target = classes.find((c) => layout.ownerOf(c) === c.name && c.name !== layout.packageName && c.name !== subject.name && c.name !== before);
+    expect(target, 'another component to move into exists').toBeDefined();
+    if (target === undefined) return;
+    const moved = catalog.classes().find((c) => c.name === subject.name); // a FRESH derived copy — nothing persisted
+    if (moved === undefined) throw new Error(`no fresh copy of ${subject.name}`);
+    moved.namespace = `${target.namespace}.${target.name}`; // move()'s ONE location fact (UcpComponent.move)
+    expect(layout.containerOf(moved), `the SAME layout re-derives the moved ${subject.name}: packaged in ${target.name}, not the memoised ${before}`).toBe(target.name);
+    expect(layout.containerOf(subject), 'the unmoved model still answers its own place').toBe(before);
+  });
+
   it('AC6 — layout conformance: the class files generated == the set an INDEPENDENT oracle derives from rules 4–6; CHECKED/SKIPPED/TOTAL reported', async () => {
     const oracle = await new LayoutOracle().init([...classes, catalog.placedModel()], catalog.packageQualifiedName()); // the placed unit's folder is derived like any component's
     // + the ONE placed MOF unit (design (a)): the oracle derives its folder like any component's; placed in the CODE languages only

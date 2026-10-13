@@ -21,6 +21,8 @@ export class M1Layout extends UcpComponent<FileModel> {
   private packageQualified: string = '';
   private visiting: Set<string> = new Set();
   private decided: Map<string, string> = new Map();
+  private componentFacts: Map<string, boolean> = new Map();
+  private places: Map<string, string> = new Map();
   private cuts: number = 0;
   private standIn = false;
   constructor() {
@@ -171,9 +173,14 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   containerOf(c: ClassModel): string {
+    if (c.name === this.packageName) return ''; // the PACKAGE sits AT its root: no segments, no container
+    const known = this.places.get(c.namespace);
+    if (known !== undefined) return known; // memoised by the NAMESPACE itself — the ONE location fact move() changes: a moved class asks under its NEW namespace and re-derives, by construction (P6)
     const segments = this.segmentsOf(c);
-    for (let i = segments.length - 1; i >= 0; i -= 1) if (this.isComponent(segments[i] ?? '')) return segments[i] ?? '';
-    return '';
+    let container = '';
+    for (let i = segments.length - 1; i >= 0 && container === ''; i -= 1) if (this.isComponent(segments[i] ?? '')) container = segments[i] ?? '';
+    this.places.set(c.namespace, container);
+    return container;
   }
 
   heldBy(c: ClassModel): string {
@@ -325,7 +332,11 @@ export class M1Layout extends UcpComponent<FileModel> {
   }
 
   private isComponent(name: string): boolean {
-    return name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    const known = this.componentFacts.get(name);
+    if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)
+    const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    this.componentFacts.set(name, component);
+    return component;
   }
 
   private parentOf(name: string): UcpComponent {

@@ -67,6 +67,31 @@ export class NodeJSFolder extends DefaultFolder {
     return entries.sort((a, b) => a.name.localeCompare(b.name)).map((e) => (e.isDirectory() ? this.folder(e.name) : this.file(e.name)));
   }
 
+  /** Every file below this folder as its path, from ONE recursive readdir — sorted segment by segment by name (list()'s depth-first order); ENOENT answers none. */
+  override async filePaths(): Promise<string[]> {
+    const fs = await import('node:fs/promises');
+    const nodePath = await import('node:path');
+    let entries;
+    try {
+      entries = await fs.readdir(this.path, {
+        recursive: true,
+        withFileTypes: true,
+      });
+    } catch (error) {
+      if (NodeJSFile.isMissing(error)) return [];
+      throw error;
+    }
+    return entries
+      .filter((e) => !e.isDirectory())
+      .map((e) => [this.path, nodePath.relative(this.path, e.parentPath), e.name].filter((s) => s !== '').join('/')) // the folder's OWN path as prefix: readdir NORMALIZES parentPath ('./x' -> 'x'), a derived unit path never is
+      .sort((a, b) => {
+        const x = a.split('/');
+        const y = b.split('/');
+        for (let i = 0; i < Math.min(x.length, y.length); i += 1) if (x[i] !== y[i]) return (x[i] ?? '').localeCompare(y[i] ?? '');
+        return x.length - y.length;
+      });
+  }
+
   /** A file of THIS folder, typed as what it is — a NodeJSFile — so a writer can reach `writeAtomic` (AC2b). */
   override file(name: string): NodeJSFile {
     const file = super.file(name);
