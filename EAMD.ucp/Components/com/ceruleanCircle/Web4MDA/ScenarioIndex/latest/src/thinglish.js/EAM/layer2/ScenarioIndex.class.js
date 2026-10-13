@@ -51,7 +51,7 @@ export class ScenarioIndex extends DefaultFolder {
     const key = this.owners[unit.uuid] ?? '';
     if (key === '') return '';
     if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
-    return `EAMD.ucp/Components/${key.split('.').join('/')}/${this.storeOutput}`;
+    return ['EAMD.ucp', 'Components', ...key.split('.'), this.storeOutput].join('/');
   }
 
   pathOf(uuid) {

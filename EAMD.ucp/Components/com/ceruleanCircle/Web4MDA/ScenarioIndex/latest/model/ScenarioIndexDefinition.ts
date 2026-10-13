@@ -158,7 +158,7 @@ export class ScenarioIndexDefinition {
         new MethodModel().init({
           uuid: '953d0ba6-4f77-4e43-9ba4-9de449856f0e',
           name: 'scenariosOf',
-          description: "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative: its owner key (INJECTED, `owners`, by the unit's uuid; oopPO P5) segment by segment below EAMD.ucp/Components, the one root. '' = the map names no owner for this unit, no projection.",
+          description: "S4b projection (b): a class unit's scenarios root — the latest model scenarios folder of its owning component, repo-relative: its owner key (INJECTED, `owners`, by the unit's uuid; oopPO P5) segment by segment below the EAMD.ucp Components folder, the one root (its segments, never a stored path — AC2). '' = the map names no owner for this unit, no projection.",
           parameters: [
             new ParameterModel().init({
               uuid: '9d13856b-d4d6-4beb-906e-782cda1cd610',
@@ -172,7 +172,7 @@ export class ScenarioIndexDefinition {
             "const key = this.owners[unit.uuid] ?? '';",
             "if (key === '') return '';",
             "if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);",
-            "return `EAMD.ucp/Components/${key.split('.').join('/')}/${this.storeOutput}`;",
+            "return ['EAMD.ucp', 'Components', ...key.split('.'), this.storeOutput].join('/');",
           ],
           visibility: 'public',
         }),

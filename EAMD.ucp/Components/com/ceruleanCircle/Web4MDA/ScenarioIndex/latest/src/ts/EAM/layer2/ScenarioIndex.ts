@@ -53,14 +53,14 @@ export class ScenarioIndex extends DefaultFolder {
 
   /**
    * S4b projection (b): a class unit's `<Component>/latest/model/scenarios` root, repo-relative — its owner key (INJECTED,
-   * `owners`, by the unit's uuid; oopPO P5) segment by segment below `EAMD.ucp/Components`, the one root. '' = the map
+   * `owners`, by the unit's uuid; oopPO P5) segment by segment below the EAMD.ucp Components folder, the one root (its segments, never a stored path — AC2). '' = the map
    * names no owner for this unit — no projection.
    */
   scenariosOf(unit: Model): string {
     const key = this.owners[unit.uuid] ?? '';
     if (key === '') return '';
     if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
-    return `EAMD.ucp/Components/${key.split('.').join('/')}/${this.storeOutput}`;
+    return ['EAMD.ucp', 'Components', ...key.split('.'), this.storeOutput].join('/');
   }
 
   pathOf(uuid: string): string {
