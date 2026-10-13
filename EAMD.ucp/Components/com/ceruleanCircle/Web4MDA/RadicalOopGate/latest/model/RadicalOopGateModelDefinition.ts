@@ -16,7 +16,6 @@ export class RadicalOopGateModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.RadicalOopGate',
       imports: [
         new ImportModel().init({
           uuid: 'f442e3d6-9bdb-49d4-b545-b72eeab745c9',

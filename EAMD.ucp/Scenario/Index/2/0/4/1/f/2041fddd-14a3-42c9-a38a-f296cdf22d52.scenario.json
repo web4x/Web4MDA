@@ -11,7 +11,6 @@
     "level": "M1",
     "language": "",
     "namespace": "com.ceruleanCircle.Web4MDA",
-    "component": "com.ceruleanCircle.Web4MDA.ScenarioIndex",
     "version": "latest",
     "isAbstract": false,
     "isInterface": false,
@@ -23,7 +22,8 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/bbaf6d6d-af54-44f6-b439-673f3b55c7af"
     ],
     "attributes": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/c7c19892-7f2a-4bd7-b62b-3bef61072f25"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/c7c19892-7f2a-4bd7-b62b-3bef61072f25",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/adecb6fd-c221-4bb5-87f1-9b077ecae326"
     ],
     "methods": [],
     "relationships": [

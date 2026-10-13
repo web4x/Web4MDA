@@ -13,7 +13,6 @@
     ],
     "returnType": "Promise<string[]>",
     "body": [
-      "await this.locate(units);",
       "const keep = units.flatMap((u) => this.unitsOf(u));",
       "const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));",
       "const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));",

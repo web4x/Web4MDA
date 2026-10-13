@@ -18,7 +18,6 @@ export class ObjectKeyModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.ObjectKey',
       imports: [
         new ImportModel().init({
           uuid: '185376b0-cbb0-4184-9461-dbb72325540a',

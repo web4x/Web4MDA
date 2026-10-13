@@ -182,7 +182,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
     return new ScenarioIndex().init({
       name: `${home}EAMD.ucp/Scenario/Index`,
       storeOutput: this.storeOutputTail(),
-    }); // typed JSON init (oopPO R7a): the profile is the MODEL's default (ScenarioIndexModel.profile's initializer); the store-output folder is INJECTED (F2: the index cannot import the layout)
+      owners: this.ownersByUuid(),
+    }); // typed JSON init (oopPO R7a): the profile is the MODEL's default (ScenarioIndexModel.profile's initializer); the store-output folder AND each class unit's owner key (by uuid, oopPO P5 Q2=A) are INJECTED (F2: the index cannot import the layout or the catalog)
   }
 
   /**
@@ -201,24 +202,29 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   }
 
   /**
-   * S4b carrier (oopExpert C2, the R2 namespace precedent): each catalogued class's OWNER component key —
-   * `Mof.key(owner namespace, owner name)`, a NAME never a path — derived from ONE layout and memoised (a layout per
-   * call burned 6.5 CPU-s over 106 gets). The SOURCE every Definition's AUTHORED `component` is checked against
-   * (oopExpert ruling A, namespace-exact): the generator renders the authored field into `static get component()`, the
-   * store reads it; a component MOVE leaves them stale until the Definitions are regenerated — the gate REDs, by design.
+   * Each catalogued class's OWNER component key — the qualified name of its HOME component folder (oopPO P5 Q1=A:
+   * `M1Layout.homeComponentOf`, the parent of the Version its files sit in), a NAME never a path. ONE derivation, no
+   * branch: the package, a class held by a component and a class no component holds all read their key from the folder
+   * they live in. Derived from ONE layout and memoised (a layout per call burned 6.5 CPU-s over 106 gets). The generator
+   * renders it into `static get component()` and the store reads it (Q2=A: there is no authored copy to drift).
    */
   owners(): Record<string, string> {
     if (this.ownerKeys === undefined) {
       const layout = M1Layout.pathsOnly(this);
-      const pkg = this.packageModel();
       const keys: Record<string, string> = {};
-      for (const c of this.classes()) {
-        const owner = this.classNamed(layout.ownerOf(c));
-        keys[c.name] = owner.name === pkg.name ? (c.name === pkg.name ? Mof.key(c.namespace, c.name) : c.namespace) : Mof.key(owner.namespace, owner.name); // the PACKAGE keys as its qualified name (rule 7a: its namespace sits one level above it); a class no component holds lives in its OWN namespace folder (the package is the root of its own; M1Layout.homeOf) — oopExpert P1, refined by the all-106 layout gate
-      }
+      for (const c of this.classes()) keys[c.name] = layout.homeComponentOf(c.name);
       this.ownerKeys = keys;
     }
     return this.ownerKeys;
+  }
+
+  /**
+   * Each catalogued class UNIT's owner key by the unit's uuid — what the store is INJECTED with (liveIndex; oopPO P5 Q2=A).
+   * Keyed by uuid, never by name: an import or a part is NAMED like the class it points at.
+   */
+  ownersByUuid(): Record<string, string> {
+    const owners = this.owners();
+    return Object.fromEntries(this.classes().map((c) => [c.uuid, owners[c.name] ?? '']));
   }
 
   /**
@@ -546,7 +552,6 @@ export class M1Catalog extends UcpComponent<ClassModel> {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog',
       // the 21 classes this unit imports — DECLARED as model facts like every Definition's (oopPO ruling: never parsed
       // from the source; the gate's independent oracle checks model == code). Keeps dependants(X) complete for move().
       imports: [

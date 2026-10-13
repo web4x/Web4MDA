@@ -17,7 +17,6 @@ export class RepositoryIdModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.RepositoryId',
       imports: [
         new ImportModel().init({
           uuid: 'bf4d1463-346c-492c-b95e-3945f7b71bc5',

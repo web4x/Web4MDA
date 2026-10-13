@@ -18,7 +18,6 @@ export class RepositoryIdDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.RepositoryId',
       isEntry: true,
       typeArguments: { UcpComponent: ['RepositoryIdModel'] },
       imports: [

@@ -19,7 +19,6 @@ export class M2ES2020ClassDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       imports: [
@@ -422,7 +421,6 @@ export class M2ES2020ClassDefinition {
             "  level: 'M2',",
             "  language: 'ES2020',",
             "  namespace: '',",
-            "  component: '',",
             '};',
           ],
           visibility: 'protected',
@@ -642,8 +640,9 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "if (c.component === '') return [];",
-            "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];",
+            "const component = this.catalog?.owners()[c.name] ?? '';",
+            "if (component === '') return [];",
+            "return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];",
           ],
           visibility: 'protected',
         }),

@@ -229,7 +229,7 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
     index = new ScenarioIndex().init(
       new ScenarioIndexModel().init({
         name: new Scratch().at(import.meta.url).fixture('resolve-store'),
-        storeOutput: new M1Catalog().init().storeOutputTail(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
+        storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
         profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: undefined }),
       }),
     );

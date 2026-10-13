@@ -136,7 +136,6 @@ export class M1Sample extends UcpComponent {
       level: '',
       language: '',
       namespace: '',
-      component: '',
     };
   }
 

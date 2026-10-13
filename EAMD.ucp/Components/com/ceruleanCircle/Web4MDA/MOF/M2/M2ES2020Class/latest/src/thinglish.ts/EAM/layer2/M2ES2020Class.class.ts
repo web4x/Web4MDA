@@ -144,7 +144,6 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
       level: 'M2',
       language: 'ES2020',
       namespace: '',
-      component: '',
     };
   }
 
@@ -195,8 +194,9 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   protected componentLines(c: ClassModel): string[] {
-    if (c.component === '') return [];
-    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];
+    const component = this.catalog?.owners()[c.name] ?? '';
+    if (component === '') return [];
+    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];
   }
 
   protected namespaceReturnType(): string {

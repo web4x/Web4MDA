@@ -142,7 +142,6 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
       level: 'M1',
       language: '',
       namespace: '',
-      component: '',
       imports: [
         new ImportModel().init({
           name: 'RepositoryId',
@@ -156,7 +155,6 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
       level: 'M1',
       language: '',
       namespace: '',
-      component: '',
       imports: [
         new ImportModel().init({
           name: 'RepositoryId',

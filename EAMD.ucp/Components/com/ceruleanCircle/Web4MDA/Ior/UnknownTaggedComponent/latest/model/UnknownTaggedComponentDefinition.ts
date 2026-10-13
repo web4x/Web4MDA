@@ -17,7 +17,6 @@ export class UnknownTaggedComponentDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior.UnknownTaggedComponent',
       isEntry: true,
       typeArguments: { TaggedComponent: ['TaggedComponentModel'] },
       imports: [

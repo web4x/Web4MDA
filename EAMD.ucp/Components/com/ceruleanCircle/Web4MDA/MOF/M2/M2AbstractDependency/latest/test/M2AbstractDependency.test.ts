@@ -21,14 +21,12 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
       level: 'M1',
       language: '',
       namespace: '',
-      component: '',
     });
     const a = new ClassModel().init({
       name: 'A',
       level: 'M1',
       language: '',
       namespace: '',
-      component: '',
       imports: aImportsB
         ? [
             new ImportModel().init({
@@ -43,7 +41,6 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
       level: 'M1',
       language: '',
       namespace: '',
-      component: '',
     });
     return { classes: () => [a, b], placedModel: () => placed } as unknown as M1Catalog;
   };

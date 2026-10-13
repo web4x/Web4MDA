@@ -17,7 +17,6 @@
       "    level: '',",
       "    language: '',",
       "    namespace: '',",
-      "    component: '',",
       "  })",
       "  .fromModel()",
       "  .chain('M2AbstractClass', 'UcpComponent');"

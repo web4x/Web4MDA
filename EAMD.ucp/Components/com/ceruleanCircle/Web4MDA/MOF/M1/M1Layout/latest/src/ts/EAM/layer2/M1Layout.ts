@@ -260,6 +260,15 @@ export class M1Layout extends UcpComponent<FileModel> {
     return holder === '' ? Version.latest(this.parentOf(name)) : this.versionOf(holder);
   }
 
+  /** The qualified name of the component FOLDER a class's files sit in (oopPO P5 Q1=A): the parent of homeOf()'s Version — the class's owner key, one derivation, no branch. */
+  homeComponentOf(name: string): string {
+    const owner = this.owners.get(name);
+    if (owner === undefined) throw new Error(`M1Layout: '${name}' is not a catalogued class — no home is guessed for it`);
+    const home = this.homeOf(name, owner).parent;
+    if (!(home instanceof UcpComponent)) throw new Error(`M1Layout: the home Version of '${name}' sits in no component folder`);
+    return home.qualifiedName;
+  }
+
   /**
    * The Folder of a unit that is NOT a catalogued class but still belongs to the Package (the OOSH target's parsed
    * scripts): the Package's own `latest/src/<dir>/EAM/<layer>`, the layer derived from the unit's model (rule 5).

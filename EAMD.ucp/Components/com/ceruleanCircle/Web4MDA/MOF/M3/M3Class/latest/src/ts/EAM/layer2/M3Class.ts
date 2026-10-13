@@ -58,7 +58,6 @@ export class M3Class extends M3Element<ClassModel> {
       level: 'M3',
       language: '',
       namespace: '',
-      component: '',
     };
   }
 }

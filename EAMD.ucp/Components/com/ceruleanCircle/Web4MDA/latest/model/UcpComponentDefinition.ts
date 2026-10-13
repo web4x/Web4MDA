@@ -19,7 +19,6 @@ export class UcpComponentDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
       typeArguments: { UcpUnit: ['M'] },

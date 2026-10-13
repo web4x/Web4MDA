@@ -10,7 +10,6 @@ export class ClassModel extends ItemModel {
   level = '';
   language = '';
   namespace = '';
-  component = '';
   version = Defaults.version;
   isAbstract = false;
   isInterface = false;

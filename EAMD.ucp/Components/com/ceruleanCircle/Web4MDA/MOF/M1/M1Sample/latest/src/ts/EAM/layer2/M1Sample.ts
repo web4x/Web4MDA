@@ -151,7 +151,6 @@ export class M1Sample extends UcpComponent<ClassModel> {
       level: '',
       language: '',
       namespace: '',
-      component: '',
     };
   }
 

@@ -3,6 +3,7 @@ import { FileModel } from '../../../../../../latest/src/js/EAM/layer3/FileModel.
 
 export class ScenarioIndexModel extends FileModel {
   storeOutput = '';
+  owners = {};
   profile = new InternetProfile().init({
     name: 'default',
     tag: 0,

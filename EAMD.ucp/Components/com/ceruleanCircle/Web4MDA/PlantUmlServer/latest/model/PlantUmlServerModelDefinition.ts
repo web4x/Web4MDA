@@ -17,7 +17,6 @@ export class PlantUmlServerModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.PlantUmlServer',
       imports: [
         new ImportModel().init({
           uuid: '02509a37-81d1-4053-bdd2-ed5a61bbad77',

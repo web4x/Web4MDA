@@ -16,7 +16,6 @@ export class M3ElementDefinition {
       level: 'M3',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M3',
       isAbstract: true,
       isEntry: true,
       typeParameters: ['M extends Model = Model'],

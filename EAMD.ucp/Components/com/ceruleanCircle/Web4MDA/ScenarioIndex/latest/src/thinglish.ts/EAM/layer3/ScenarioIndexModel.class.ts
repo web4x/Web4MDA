@@ -3,6 +3,7 @@ import { FileModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/
 
 export class ScenarioIndexModel extends FileModel {
   storeOutput: string = '';
+  owners: Record<string, string> = {};
   profile: InternetProfile | undefined = new InternetProfile().init({
     name: 'default',
     tag: 0,

@@ -16,7 +16,6 @@
       "  level: '',",
       "  language: '',",
       "  namespace: '',",
-      "  component: '',",
       "};"
     ],
     "visibility": "protected",

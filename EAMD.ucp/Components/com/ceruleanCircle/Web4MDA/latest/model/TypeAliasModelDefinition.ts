@@ -17,7 +17,6 @@ export class TypeAliasModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: '39e4cbbb-bfa8-4703-a3ea-6598b767652a',

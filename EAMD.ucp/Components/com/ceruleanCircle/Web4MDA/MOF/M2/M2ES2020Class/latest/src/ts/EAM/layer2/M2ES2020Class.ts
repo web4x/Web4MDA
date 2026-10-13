@@ -169,7 +169,6 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
       level: 'M2',
       language: 'ES2020',
       namespace: '',
-      component: '',
     };
   }
 
@@ -235,13 +234,14 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   }
 
   /**
-   * Every class's OWN static component getter (S4b carrier, oopExpert ruling A — namespace-exact): the OWNER
-   * component's qualified key, rendered from the AUTHORED model field (checked against `M1Catalog.owners()` by the
-   * gate) — a NAME, never a path. A model that authors no component (a diagram model) gets no getter.
+   * Every class's OWN static component getter (S4b carrier): the OWNER component's qualified key, DERIVED by the
+   * catalog (`M1Catalog.owners()`, oopPO P5 Q2=A — there is no authored copy) — a NAME, never a path. Resolved like the
+   * reference ends (`resolving`); none without a catalog, and a class the catalog does not own (a diagram model) gets no getter.
    */
   protected componentLines(c: ClassModel): string[] {
-    if (c.component === '') return [];
-    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${c.component}';`, '  }'];
+    const component = this.catalog?.owners()[c.name] ?? '';
+    if (component === '') return [];
+    return ['', `  static ${this.overrideKeyword(c)}get component()${this.namespaceReturnType()} {`, `    return '${component}';`, '  }'];
   }
 
   protected namespaceReturnType(): string {

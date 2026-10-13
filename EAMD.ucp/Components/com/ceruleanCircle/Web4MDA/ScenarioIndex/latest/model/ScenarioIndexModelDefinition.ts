@@ -18,7 +18,6 @@ export class ScenarioIndexModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.ScenarioIndex',
       imports: [
         new ImportModel().init({
           uuid: 'a0447ef0-85bd-4969-bc77-9bb06cc6ad90',
@@ -39,6 +38,14 @@ export class ScenarioIndexModelDefinition {
           type: 'string',
           visibility: 'public',
           initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'adecb6fd-c221-4bb5-87f1-9b077ecae326',
+          name: 'owners',
+          description: "Each catalogued class unit's OWNER component key, by the class unit's uuid (oopPO P5 Q2=A: derived by M1Catalog.owners(), never authored) — INJECTED by the owner of the layout (M1Catalog.liveIndex), never written here: the index cannot import the catalog (cycle). A unit the map does not name projects nowhere; keyed by uuid, never by name — an import or a part is NAMED like the class it points at.",
+          type: 'Record<string, string>',
+          visibility: 'public',
+          initializer: '{}',
         }),
       ],
       relationships: [

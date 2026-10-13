@@ -16,7 +16,6 @@
       "  level: 'M2',",
       "  language: 'ES2020',",
       "  namespace: '',",
-      "  component: '',",
       "};"
     ],
     "visibility": "protected",

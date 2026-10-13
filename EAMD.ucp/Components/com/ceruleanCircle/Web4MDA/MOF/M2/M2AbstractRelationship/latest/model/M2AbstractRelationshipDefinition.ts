@@ -17,7 +17,6 @@ export class M2AbstractRelationshipDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship',
       isEntry: true,
       typeArguments: { UcpComponent: ['RelationshipModel'] },
       imports: [

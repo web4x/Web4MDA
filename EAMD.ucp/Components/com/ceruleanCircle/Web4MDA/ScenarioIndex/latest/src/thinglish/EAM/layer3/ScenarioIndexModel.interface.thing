@@ -5,5 +5,6 @@ dependency com.ceruleanCircle.Web4MDA.FileModel.latest
 
 interface ScenarioIndexModel extends FileModel {
   attribute storeOutput: string = ''
+  attribute owners: Record<string, string> = {}
   relationship profile: InternetProfile contains = new InternetProfile().init({ name: 'default', tag: 0, host: 'localhost', port: 8080, objectKey: undefined, })
 }

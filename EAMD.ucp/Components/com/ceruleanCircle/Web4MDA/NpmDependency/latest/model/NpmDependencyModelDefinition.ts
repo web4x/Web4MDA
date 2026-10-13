@@ -17,7 +17,6 @@ export class NpmDependencyModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.NpmDependency',
       imports: [
         new ImportModel().init({
           uuid: 'b60c9d36-23d7-4b09-a4bd-76411233f78b',

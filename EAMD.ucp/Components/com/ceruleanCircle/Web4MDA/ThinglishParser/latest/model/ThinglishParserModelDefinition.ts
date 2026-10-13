@@ -17,7 +17,6 @@ export class ThinglishParserModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.ThinglishParser',
       imports: [
         new ImportModel().init({
           uuid: 'd96c32fd-fc5c-4446-882e-d42a7cb5781b',

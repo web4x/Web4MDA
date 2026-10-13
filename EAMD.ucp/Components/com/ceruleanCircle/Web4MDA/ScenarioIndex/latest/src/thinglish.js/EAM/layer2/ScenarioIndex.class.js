@@ -12,7 +12,6 @@ import { Model } from '../../../../../../latest/src/thinglish.js/EAM/layer3/Mode
 
 export class ScenarioIndex extends DefaultFolder {
   roots = new Map();
-  packages = new Map();
   constructor() {
     super();
   }
@@ -43,39 +42,16 @@ export class ScenarioIndex extends DefaultFolder {
     return m instanceof ScenarioIndexModel ? m.storeOutput : '';
   }
 
-  scenariosOf(unit) {
-    const key = String(Reflect.get(unit, 'component') ?? '');
-    if (key === '') return '';
-    const pkg = key.split('.')[0] ?? '';
-    const parent = this.packages.get(pkg);
-    if (parent === undefined) throw new Error(`ScenarioIndex: package '${pkg}' of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' was not located — locate() runs before any part link is derived`);
-    if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
-    return `${parent}/${key.split('.').join('/')}/${this.storeOutput}`;
+  get owners() {
+    const m = this.model;
+    return m instanceof ScenarioIndexModel ? m.owners : {};
   }
 
-  async locate(units) {
-    for (const unit of units) {
-      const pkg = String(Reflect.get(unit, 'component') ?? '').split('.')[0] ?? '';
-      if (pkg === '' || this.packages.has(pkg)) continue;
-      let level = [['EAMD.ucp', 'Components']];
-      let hits = level.slice(0, 0);
-      while (level.length > 0 && hits.length === 0) {
-        const next = level.slice(0, 0);
-        for (const segments of level) {
-          const folder = this.descend(this.homeRoot, segments);
-          if (!(await folder.exists())) continue; // an absent EAMD.ucp/Components finds 0 — the named refusal fires, never an ENOENT
-          for (const entry of await folder.list()) {
-            const name = entry.path.split('/').pop() ?? '';
-            if (!(entry instanceof DefaultFolder) || name === 'latest') continue;
-            if (name === pkg) hits.push(segments);
-            else next.push([...segments, name]);
-          }
-        }
-        level = next;
-      }
-      if (hits.length !== 1) throw new Error(`ScenarioIndex: package '${pkg}' found ${hits.length} times under EAMD.ucp/Components at its shallowest depth${hits.length === 0 ? '' : ` (${hits.map((h) => h.join('/')).join(', ')})`} — its folder must be unique`);
-      this.packages.set(pkg, (hits[0] ?? []).join('/'));
-    }
+  scenariosOf(unit) {
+    const key = this.owners[unit.uuid] ?? '';
+    if (key === '') return '';
+    if (this.storeOutput === '') throw new Error(`ScenarioIndex: no store-output folder was injected (M1Catalog.liveIndex passes it from M1Layout.storeOutputFolder) — the part links of ${unit.constructor.name} '${String(Reflect.get(unit, 'name') ?? '')}' are refused, never guessed (oopPO F2)`);
+    return `EAMD.ucp/Components/${key.split('.').join('/')}/${this.storeOutput}`;
   }
 
   pathOf(uuid) {
@@ -139,7 +115,6 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   async putModel(unit) {
-    await this.locate([unit]);
     await this.storeModel(unit, '', this.partLinksOf(unit));
     return this;
   }
@@ -254,7 +229,6 @@ export class ScenarioIndex extends DefaultFolder {
   }
 
   async prune(units) {
-    await this.locate(units);
     const keep = units.flatMap((u) => this.unitsOf(u));
     const files = new Set(keep.map((u) => this.fileOf(u.uuid).path));
     const links = new Set(keep.map((u) => this.typeFile(this.typePathOf(u)).path));

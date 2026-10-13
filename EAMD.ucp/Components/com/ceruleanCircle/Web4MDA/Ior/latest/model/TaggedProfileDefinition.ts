@@ -18,7 +18,6 @@ export class TaggedProfileDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      component: 'com.ceruleanCircle.Web4MDA.Ior',
       isAbstract: true,
       typeParameters: ['M extends TaggedProfileModel = TaggedProfileModel'],
       typeArguments: { UcpComponent: ['M'] },

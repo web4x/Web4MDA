@@ -2,13 +2,12 @@
 ' ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
 class ScenarioIndex extends DefaultFolder {
   -roots: Map<string, NodeJSFolder> = new Map()
-  -packages: Map<string, string> = new Map()
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
   +profile: InternetProfile | undefined
   +storeOutput: string
+  +owners: Record<string, string>
   +scenariosOf(unit: Model): string
-  -locate(units: Model[]): Promise<void>
   +pathOf(uuid: string): string
   +put(unit: UcpUnit | Model): Promise<this>
   +get(uuid: string): Promise<UcpUnit>

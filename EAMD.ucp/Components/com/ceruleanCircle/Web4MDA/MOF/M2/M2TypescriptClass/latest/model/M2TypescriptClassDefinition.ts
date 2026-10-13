@@ -18,7 +18,6 @@ export class M2TypescriptClassDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass',
       isEntry: true,
       imports: [
         new ImportModel().init({
@@ -105,7 +104,6 @@ export class M2TypescriptClassDefinition {
             "    level: '',",
             "    language: '',",
             "    namespace: '',",
-            "    component: '',",
             '  });',
             '}',
             "const name = m[2] ?? '';",
@@ -122,7 +120,6 @@ export class M2TypescriptClassDefinition {
             "  level: '',",
             "  language: 'TypeScript',",
             "  namespace: '',",
-            "  component: '',",
             '  isAbstract: m[1] !== undefined,',
             "  typeParameters: (m[3] ?? '').split(',').map((t) => t.trim()).filter((t) => t !== ''),",
             '  typeArguments,',

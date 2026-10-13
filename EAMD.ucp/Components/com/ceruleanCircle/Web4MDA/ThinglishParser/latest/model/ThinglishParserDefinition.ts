@@ -19,7 +19,6 @@ export class ThinglishParserDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.ThinglishParser',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishParserModel'] },
       imports: [

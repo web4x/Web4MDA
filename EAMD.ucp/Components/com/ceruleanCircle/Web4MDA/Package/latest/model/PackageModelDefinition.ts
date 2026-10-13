@@ -16,7 +16,6 @@ export class PackageModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA.Package',
       imports: [
         new ImportModel().init({
           uuid: '6118b605-73e1-4c41-b384-651e91675b07',

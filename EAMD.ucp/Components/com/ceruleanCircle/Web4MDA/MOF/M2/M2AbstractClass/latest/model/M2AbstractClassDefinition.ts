@@ -18,7 +18,6 @@ export class M2AbstractClassDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass',
       isEntry: true,
       imports: [
         new ImportModel().init({

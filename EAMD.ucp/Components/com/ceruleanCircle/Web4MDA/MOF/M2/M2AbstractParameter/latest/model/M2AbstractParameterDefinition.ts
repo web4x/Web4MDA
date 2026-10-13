@@ -17,7 +17,6 @@ export class M2AbstractParameterDefinition {
       level: 'M2',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
-      component: 'com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter',
       isEntry: true,
       typeArguments: { UcpComponent: ['ParameterModel'] },
       imports: [

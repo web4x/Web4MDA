@@ -16,7 +16,6 @@ export class FileModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      component: 'com.ceruleanCircle.Web4MDA',
       imports: [
         new ImportModel().init({
           uuid: 'f36fc12e-0ea4-440d-a878-981c4eba1c81',
