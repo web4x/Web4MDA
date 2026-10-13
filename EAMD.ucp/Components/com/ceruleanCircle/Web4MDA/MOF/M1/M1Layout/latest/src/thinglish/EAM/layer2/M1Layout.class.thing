@@ -57,7 +57,7 @@ class M1Layout extends UcpComponent<FileModel> {
     this.packageNamed = catalog.packageModel().name; // the package NAME and its QUALIFIED NAME, both asked of the catalog (spec/eamd-ucp.md rule 6, AC9)
     this.packageQualified = catalog.packageQualifiedName();
     this.pkg = new Web4MDA().init();
-    Namespace.declare('com.ceruleanCircle', components).add(this.pkg);
+    Namespace.declare(this.packageQualified.split('.').slice(0, -1).join('.'), components).add(this.pkg); // P2: the root is DERIVED — the package's qualified name minus its own last segment (rule 7a), never a literal
     this.latest = Version.latest(this.pkg);
     for (const c of catalog.classes()) this.models.set(c.name, c);
     this.refuseCycles();
