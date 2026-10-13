@@ -1,20 +1,23 @@
 @startuml
 ' UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
 abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {
+  == Attributes ==
   #heldUnits: UcpUnit[] = []
-  +constructor()
   +children: UcpUnit [0..n]
+  == Properties ==
   +type: ClassModel | undefined
   +displayName: string
   +icon: string
   +badge: string
   +description: string
-  #defaultModel(): M
   +children: readonly UcpUnit[]
   +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
   +add(child: UcpUnit): this
   -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
-  +scenario: ScenarioUnit
   +move(target: string, catalog: M1Catalog): Promise<string[]>
   -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
   +initFromScenario(unit: ScenarioUnit): this

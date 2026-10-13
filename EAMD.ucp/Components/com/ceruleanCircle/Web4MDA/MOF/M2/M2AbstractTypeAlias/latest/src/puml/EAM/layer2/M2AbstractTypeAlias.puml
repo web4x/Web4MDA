@@ -1,7 +1,10 @@
 @startuml
 ' M2AbstractTypeAlias — M1 class 37a39057-c4b3-4744-a05f-592ab74cea67
 class M2AbstractTypeAlias extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +{static} incorporates: typeof TypeAliasModel
+  == Methods ==
+  +constructor()
 }
 @enduml

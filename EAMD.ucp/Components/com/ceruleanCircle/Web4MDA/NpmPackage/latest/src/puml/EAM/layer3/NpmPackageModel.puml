@@ -1,6 +1,7 @@
 @startuml
 ' NpmPackageModel — M1 class de31b584-1cd0-47d8-906a-2087f6956c08
 class NpmPackageModel extends ItemModel {
+  == Attributes ==
   +version = ''
   +isPrivate = true
   +license = ''
@@ -10,6 +11,8 @@ class NpmPackageModel extends ItemModel {
   +engineNode = ''
   +startCommand = ''
   +testCommand = ''
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

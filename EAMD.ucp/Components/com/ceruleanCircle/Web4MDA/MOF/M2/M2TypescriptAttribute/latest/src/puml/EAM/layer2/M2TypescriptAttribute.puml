@@ -1,6 +1,9 @@
 @startuml
 ' M2TypescriptAttribute — M1 class af39d0bc-832a-4b4d-b744-94a7015ae53e
 class M2TypescriptAttribute extends M2AbstractAttribute {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +toSource(): string
 }

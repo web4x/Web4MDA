@@ -1,16 +1,19 @@
 @startuml
 ' ThinglishGrammar — M1 class f1818ced-0a11-4688-926d-34dd6456dd91
 class ThinglishGrammar extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +ebnf: string
   +keywords: string[]
   +versionValues: string[]
   +elements: Record<string, string>
   +held: Record<string, string>
-  +elementOf(keyword: string): object | undefined
-  +versionOf(value: string): Version
   +instances: Record<string, string>
   +modifiers: Record<string, string[]>
+  == Methods ==
+  +constructor()
+  +elementOf(keyword: string): object | undefined
+  +versionOf(value: string): Version
   +namespaceOf(value: string): Namespace
 }
 @enduml

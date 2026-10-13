@@ -1,9 +1,12 @@
 @startuml
 ' ObjectKey — M1 class 9b34991c-be9a-48db-8f52-cdb208104efb
 class ObjectKey extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +repositoryId: RepositoryId | undefined
   +isInstance: boolean
+  == Methods ==
+  +constructor()
   +toString(): string
 }
 @enduml

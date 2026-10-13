@@ -1,6 +1,9 @@
 @startuml
 ' M2PlantUmlAttribute — M1 class 8b7dddd2-9774-4dd8-a859-a10450f19229
 class M2PlantUmlAttribute extends M2AbstractAttribute {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +toSource(): string
 }

@@ -1,10 +1,13 @@
 @startuml
 ' Displayable — M1 interface 58ef1bf3-87ea-4ea4-a63c-219958631dca
 interface Displayable extends Interface {
+  == Attributes ==
+  == Properties ==
   +{abstract} name: string
   +{abstract} displayName: string
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Methods ==
 }
 @enduml

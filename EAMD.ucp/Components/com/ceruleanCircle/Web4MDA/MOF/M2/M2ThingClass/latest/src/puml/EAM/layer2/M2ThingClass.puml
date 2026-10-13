@@ -1,15 +1,18 @@
 @startuml
 ' M2ThingClass — M1 class 2ac8ee08-390d-47bd-870e-119933f4afb5
 class M2ThingClass extends M2ES2020Class {
+  == Attributes ==
   -home: M1Layout | undefined = undefined
   -declared: Map<string, ClassModel> = new Map()
   -trails: Map<string, string[]> = new Map()
   -models: Set<string> = new Set()
-  +constructor()
+  == Properties ==
   +extension: string
-  +extensionOf(c: ClassModel): string
   +directory: string
   +rendersReferenceEnds: boolean
+  == Methods ==
+  +constructor()
+  +extensionOf(c: ClassModel): string
   +within(layout: M1Layout): this
   +createExisting(catalog: M1Catalog): M1Class[]
   +sourceOf(c: ClassModel): string

@@ -1,6 +1,9 @@
 @startuml
 ' ThinglishParser — M1 class 98ab9e46-e359-4cdf-b60d-3b21ad5fac10
 class ThinglishParser extends UcpComponent {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +parse(text: string): ClassModel
   +toPIM(unit: ClassModel): ClassModel

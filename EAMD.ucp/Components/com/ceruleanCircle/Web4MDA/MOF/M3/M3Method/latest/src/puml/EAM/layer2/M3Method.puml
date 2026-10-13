@@ -1,6 +1,9 @@
 @startuml
 ' M3Method — M1 class a327baa8-578b-4277-aa7b-8f4af74f0acb
 class M3Method extends M3Element {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   #defaults(): Init<MethodModel>
 }

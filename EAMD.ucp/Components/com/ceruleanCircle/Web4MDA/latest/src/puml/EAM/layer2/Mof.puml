@@ -1,6 +1,7 @@
 @startuml
 ' Mof — M1 class 457fee95-7e5c-4d8a-8396-461070215da4
 class Mof {
+  == Attributes ==
   -{static} cache: WeakMap<object, Mof> = new WeakMap()
   -{static} loaded: Map<string, object> = new Map()
   -{static} opened: Authority | undefined = undefined
@@ -8,6 +9,9 @@ class Mof {
   +typeArguments: Bindings = {}
   +modelClass: ModelClass | undefined = undefined
   +classModel: ClassModel | undefined = undefined
+  == Properties ==
+  +{static} store: Authority | undefined
+  == Methods ==
   +constructor()
   +{static} of(ctor: object): Mof
   +{static} register(ctor: object): void
@@ -17,7 +21,6 @@ class Mof {
   +{static} loadedClassNamed(name: string): object | undefined
   +{static} incorporating(model: object): object
   +{static} open(store: Authority): void
-  +{static} store: Authority | undefined
   +{static} close(): void
   +{static} attach(name: string, classModel: ClassModel): boolean
   +initialize(ctor: object): this

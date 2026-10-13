@@ -1,6 +1,7 @@
 @startuml
 ' MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
 class MethodModel extends ItemModel {
+  == Attributes ==
   +parameters: ParameterModel[] = []
   +returnType = ''
   +body: string[] = []
@@ -11,6 +12,8 @@ class MethodModel extends ItemModel {
   +isAsync = false
   +isGetter = false
   +typeParameters: string[] = []
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

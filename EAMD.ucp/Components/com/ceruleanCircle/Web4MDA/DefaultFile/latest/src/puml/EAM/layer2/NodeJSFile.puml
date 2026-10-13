@@ -1,6 +1,9 @@
 @startuml
 ' NodeJSFile — M1 class f32ea01b-e811-466b-a5f4-19264c628c2b
 class NodeJSFile extends DefaultFile {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +{static} isMissing(error: unknown): boolean
   +{static} whereIs(unit: DefaultFile | DefaultFolder): Promise<string>

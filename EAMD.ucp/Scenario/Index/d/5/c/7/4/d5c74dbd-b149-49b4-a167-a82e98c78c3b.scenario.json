@@ -13,7 +13,7 @@
     ],
     "returnType": "string",
     "body": [
-      "return `  ${new M2PlantUmlAttribute().init(a).toSource()}`;"
+      "return `  ${new M2PlantUmlAttribute().init(a).toSource().replace(/\\s*\\n\\s*/g, ' ')}`;"
     ],
     "visibility": "protected",
     "isStatic": false,

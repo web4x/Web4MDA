@@ -1,16 +1,19 @@
 @startuml
 ' Ior — M1 class e16c2ca7-5be0-48f3-b72c-a9b2d5507db6
 class Ior extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +typeId: RepositoryId | undefined
   +profiles: TaggedProfile[]
   +objectKey: ObjectKey | undefined
   +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
   +resolve(): Promise<object>
   +toString(): string
-  +{static} parts: Array<Function>
   +toReference(): unknown
-  +componentsJSON: Array<Record<string, unknown>>
   +withComponents(json: Array<Record<string, unknown>>): this
   +{static} parse(text: string): Ior
   +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile

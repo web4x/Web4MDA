@@ -1,6 +1,7 @@
 @startuml
 ' ClassModel — M1 class 8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d
 class ClassModel extends ItemModel {
+  == Attributes ==
   +level: 'M1' | 'M2' | 'M3' | '' = ''
   +language = ''
   +namespace = ''
@@ -15,9 +16,11 @@ class ClassModel extends ItemModel {
   +methods: MethodModel[] = []
   +relationships: RelationshipModel[] = []
   +typeAliases: TypeAliasModel[] = []
-  +constructor()
+  == Properties ==
   +superclass: string
   +interfaces: string[]
+  == Methods ==
+  +constructor()
   +sourceUnit(packageQualifiedName: string): string
   -bound(target: string): string
   +instanceIor(address: string, uuid: string): string

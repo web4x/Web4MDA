@@ -1,12 +1,19 @@
 @startuml
 ' ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
 class ScenarioIndex extends DefaultFolder {
+  == Attributes ==
   -roots: Map<string, NodeJSFolder> = new Map()
-  +constructor()
-  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
+  == Properties ==
   +profile: InternetProfile | undefined
   +storeOutput: string
   +owners: Record<string, string>
+  -homeRoot: NodeJSFolder
+  -scenarioRoot: NodeJSFolder
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
   +scenariosOf(unit: Model): string
   +pathOf(uuid: string): string
   +put(unit: UcpUnit | Model): Promise<this>
@@ -23,7 +30,6 @@ class ScenarioIndex extends DefaultFolder {
   -partLinksBelow(holder: Model, chain: string[], folder: string, seen: Map<string, Model>, links: Map<string, string>): void
   -segmentOf(unit: Model): string
   -partFile(path: string): NodeJSFile
-  -homeRoot: NodeJSFolder
   -homeFile(path: string): DefaultFile
   -scenarioRootsUnder(folder: DefaultFolder): Promise<DefaultFolder[]>
   -removeLink(file: DefaultFile): Promise<DefaultFile>
@@ -31,13 +37,10 @@ class ScenarioIndex extends DefaultFolder {
   +prune(units: Model[]): Promise<string[]>
   -entryAt(root: DefaultFolder, path: string): DefaultFile
   -isUnitPath(path: string): boolean
-  -scenarioRoot: NodeJSFolder
   -root(name: string): NodeJSFolder
   -typeFile(typePath: string): DefaultFile
   -descend(folder: DefaultFolder, segments: string[]): DefaultFolder
   -fileOf(uuid: string): DefaultFile
-  #fileKind: new () => DefaultFile
-  #folderKind: new () => DefaultFolder
   +remove(uuid: string): Promise<this>
   +list(): Promise<Array<DefaultFile | DefaultFolder>>
   +link(unit: ScenarioUnit, path: string): Promise<this>

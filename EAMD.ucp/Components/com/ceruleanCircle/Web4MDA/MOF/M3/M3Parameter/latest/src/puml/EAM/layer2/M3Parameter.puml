@@ -1,6 +1,9 @@
 @startuml
 ' M3Parameter — M1 class 57ffa5f1-50c5-4162-9d6f-cc869d01950d
 class M3Parameter extends M3Element {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   #defaults(): Init<ParameterModel>
 }

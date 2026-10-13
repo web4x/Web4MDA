@@ -1,6 +1,11 @@
 @startuml
 ' NodeJSFolder — M1 class ff69e191-0a79-4e8e-9082-5ccff418106b
 class NodeJSFolder extends DefaultFolder {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
   +constructor()
   +exists(): Promise<boolean>
   +existsSync(): boolean
@@ -9,7 +14,5 @@ class NodeJSFolder extends DefaultFolder {
   +list(): Promise<Array<DefaultFile | DefaultFolder>>
   +filePaths(): Promise<string[]>
   +file(name: string): NodeJSFile
-  #fileKind: new () => DefaultFile
-  #folderKind: new () => DefaultFolder
 }
 @enduml

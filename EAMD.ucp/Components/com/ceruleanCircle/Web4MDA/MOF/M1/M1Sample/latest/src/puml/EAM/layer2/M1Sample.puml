@@ -1,12 +1,15 @@
 @startuml
 ' M1Sample — M1 class ede1a9d3-3625-4802-aaa1-3401385c3fd8
 class M1Sample extends UcpComponent {
+  == Attributes ==
   -root: UcpComponent | undefined = undefined
+  == Properties ==
+  +units: UcpUnit[]
+  +links: RelationshipModel[]
+  == Methods ==
   +constructor()
   +fromModel(): this
-  +units: UcpUnit[]
   -collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[]
-  +links: RelationshipModel[]
   +toSource(): string
   +markdownOf(file: UcpComponent): string
   +generate(home): Promise<string[]>

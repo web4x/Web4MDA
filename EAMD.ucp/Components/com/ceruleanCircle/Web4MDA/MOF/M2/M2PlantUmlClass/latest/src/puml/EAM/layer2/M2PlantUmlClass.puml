@@ -1,8 +1,11 @@
 @startuml
 ' M2PlantUmlClass — M1 class 56f0c3f8-cabc-44cd-bb72-4947f62fb459
 class M2PlantUmlClass extends M2ES2020Class {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +extension: string
+  == Methods ==
+  +constructor()
   +sourceOf(c: ClassModel): string
   +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[]): string
   -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
@@ -12,7 +15,7 @@ class M2PlantUmlClass extends M2ES2020Class {
   #defaults(): Init<ClassModel>
   #classHeader(c: ClassModel): string
   -nodeHeader(c: ClassModel): string
-  #interfaceSource(c: ClassModel): string
+  -bodyLines(c: ClassModel): string[]
   #attributeLine(a: AttributeModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]

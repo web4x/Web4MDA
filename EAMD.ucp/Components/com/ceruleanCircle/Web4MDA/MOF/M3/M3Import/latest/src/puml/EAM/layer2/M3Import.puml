@@ -1,6 +1,9 @@
 @startuml
 ' M3Import — M1 class a530f065-6907-48b4-9d1a-cb66890d0fa5
 class M3Import extends M3Element {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   #defaults(): Init<ImportModel>
 }

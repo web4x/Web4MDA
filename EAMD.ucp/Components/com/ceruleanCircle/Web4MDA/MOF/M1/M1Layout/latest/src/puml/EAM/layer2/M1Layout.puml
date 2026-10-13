@@ -1,6 +1,7 @@
 @startuml
 ' M1Layout — M1 class 45401807-dd4d-4f7d-b6b6-c7cb6410c7b6
 class M1Layout extends UcpComponent {
+  == Attributes ==
   -{static} components: Map<string, new () => UcpComponent> = new Map()
   -root: DefaultFolder | undefined = undefined
   -pkg: UcpComponent | undefined = undefined
@@ -18,9 +19,13 @@ class M1Layout extends UcpComponent {
   -places: Map<string, string> = new Map()
   -cuts: number = 0
   -standIn = false
-  +constructor()
+  == Properties ==
   +packageName: string
   +packageQualifiedName: string
+  -version: Version
+  -owningPackage: UcpComponent
+  == Methods ==
+  +constructor()
   +layOutHome(catalog: M1Catalog, base): this
   -populate(catalog: M1Catalog, components: UcpComponent): this
   -refuseCycles(): void
@@ -50,7 +55,6 @@ class M1Layout extends UcpComponent {
   +definitionFolder(name: string): UcpComponent
   +storeOutputFolder(name: string): UcpComponent
   -walk(a: { name: string }[], b: { name: string }[], file: string): string
-  -version: Version
   -versionOf(owner: string): UcpComponent
   -folderOf(owner: string): UcpComponent
   -component(name: string): void
@@ -59,7 +63,6 @@ class M1Layout extends UcpComponent {
   +derivedNamespace(c: ClassModel): string
   -isComponent(name: string): boolean
   -parentOf(name: string): UcpComponent
-  -owningPackage: UcpComponent
   -boundModel(name: string): string
   -ownsModel(component: string, model: string): boolean
   -descends(name: string, ancestor: string): boolean

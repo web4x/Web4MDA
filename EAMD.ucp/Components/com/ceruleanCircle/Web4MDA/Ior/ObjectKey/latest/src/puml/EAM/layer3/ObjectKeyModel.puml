@@ -1,8 +1,11 @@
 @startuml
 ' ObjectKeyModel — M1 class 836a89b6-daf8-436b-bd66-ed616f7f06dc
 class ObjectKeyModel extends ItemModel {
+  == Attributes ==
   +instanceUuid = ''
-  +constructor()
   +repositoryId: RepositoryId [0..1]
+  == Properties ==
+  == Methods ==
+  +constructor()
 }
 @enduml

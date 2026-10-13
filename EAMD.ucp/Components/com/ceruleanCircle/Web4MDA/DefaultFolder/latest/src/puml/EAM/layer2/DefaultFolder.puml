@@ -1,6 +1,11 @@
 @startuml
 ' DefaultFolder — M1 class 673a629c-a6c6-4ddb-bd34-110bf2c1333a
 class DefaultFolder extends UcpComponent implements Folder {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
   +constructor()
   +exists(): Promise<boolean>
   +existsSync(): boolean
@@ -10,8 +15,6 @@ class DefaultFolder extends UcpComponent implements Folder {
   +filePaths(): Promise<string[]>
   +file(name: string): DefaultFile
   +folder(name: string): DefaultFolder
-  #fileKind: new () => DefaultFile
-  #folderKind: new () => DefaultFolder
   #refuse(operation: string): never
 }
 @enduml

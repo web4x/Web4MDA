@@ -1,11 +1,14 @@
 @startuml
 ' M2AbstractDependency — M1 class 75b4bf5d-5646-4d29-ba13-7baf88926f9a
 class M2AbstractDependency extends M2AbstractCollection {
+  == Attributes ==
   -catalog: M1Catalog | undefined = undefined
-  +constructor()
-  +over(catalog: M1Catalog): this
+  == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
+  == Methods ==
+  +constructor()
+  +over(catalog: M1Catalog): this
   +dependencies(name: string): string[]
   +dependants(name: string): string[]
   +dependantsOfAll(): Map<string, string[]>

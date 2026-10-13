@@ -1,6 +1,9 @@
 @startuml
 ' M2MermaidAttribute — M1 class 826f7e73-0872-4133-8454-301c9132eb44
 class M2MermaidAttribute extends M2AbstractAttribute {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +toSource(): string
 }

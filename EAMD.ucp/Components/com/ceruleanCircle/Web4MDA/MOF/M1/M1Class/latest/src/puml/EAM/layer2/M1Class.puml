@@ -1,11 +1,14 @@
 @startuml
 ' M1Class — M1 class d3370471-e449-4d82-bf9e-31178028987a
 class M1Class extends UcpComponent {
+  == Attributes ==
   -metaclass: M2ES2020Class | undefined = undefined
-  +constructor()
-  +init(model: Init<ClassModel> | ClassModel, metaclass: M2ES2020Class): this
+  == Properties ==
   +classModel: ClassModel
   +extension: string
+  == Methods ==
+  +constructor()
+  +init(model: Init<ClassModel> | ClassModel, metaclass: M2ES2020Class): this
   +toSource(): string
   +save(dir: string): Promise<string>
 }

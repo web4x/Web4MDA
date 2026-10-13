@@ -13,13 +13,7 @@
     ],
     "returnType": "string",
     "body": [
-      "if (c.isInterface) return this.interfaceSource(c);",
-      "const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];",
-      "for (const a of c.attributes) lines.push(this.attributeLine(a));",
-      "lines.push('  +constructor()');",
-      "for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));",
-      "for (const m of c.methods) lines.push(...this.methodLines(m, c));",
-      "lines.push('}', '@enduml');",
+      "const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', '@enduml'];",
       "return lines.join('\\n') + '\\n';"
     ],
     "visibility": "public",

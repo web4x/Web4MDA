@@ -1,18 +1,21 @@
 @startuml
 ' M1Graph — M1 class b09ecd95-6aa6-4df8-ba40-63e70cea6f1a
 class M1Graph extends UcpComponent {
+  == Attributes ==
   -nodes: ClassModel[] = []
   -placed: string[] = []
+  == Properties ==
+  +classes: ClassModel[]
+  +edges: RelationshipModel[]
+  +roots: ClassModel[]
+  == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog): this
   +focus(centre: string): this
   -visit(name: string, keep: Set<string>): void
   +mof(catalog: M1Catalog): this
   +chain(centre: string, top: string): this
-  +classes: ClassModel[]
-  +edges: RelationshipModel[]
   -isPresent(name: string): boolean
-  +roots: ClassModel[]
   +toSource(): string
   +generate(home): Promise<string[]>
   +{static} mofOfWeb4MDA(): M1Graph

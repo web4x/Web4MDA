@@ -1,6 +1,9 @@
 @startuml
 ' Authority — M1 interface cd1641c9-5093-4f2c-ae03-b7e5e7615c48
 interface Authority extends Interface {
+  == Attributes ==
+  == Properties ==
   +{abstract} profile: InternetProfile | undefined
+  == Methods ==
 }
 @enduml

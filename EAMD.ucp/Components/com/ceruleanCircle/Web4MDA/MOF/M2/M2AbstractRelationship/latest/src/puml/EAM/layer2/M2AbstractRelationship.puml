@@ -1,7 +1,8 @@
 @startuml
 ' M2AbstractRelationship — M1 class b6ffc2b0-44d5-426e-af90-95f1f8d28465
 class M2AbstractRelationship extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +relationship: RelationshipModel
   +kind: RelationshipModel['kind']
   +source: string
@@ -11,8 +12,10 @@ class M2AbstractRelationship extends UcpComponent {
   +multiplicity: RelationshipModel['multiplicity']
   +isMany: boolean
   +isOptional: boolean
+  +{static} incorporates: typeof RelationshipModel
+  == Methods ==
+  +constructor()
   +toSource(): string
   #defaults(): Init<RelationshipModel>
-  +{static} incorporates: typeof RelationshipModel
 }
 @enduml

@@ -36,13 +36,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   override sourceOf(c: ClassModel): string {
-    if (c.isInterface) return this.interfaceSource(c);
-    const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];
-    for (const a of c.attributes) lines.push(this.attributeLine(a));
-    lines.push('  +constructor()');
-    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
-    for (const m of c.methods) lines.push(...this.methodLines(m, c));
-    lines.push('}', '@enduml');
+    const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', '@enduml'];
     return lines.join('\n') + '\n';
   }
 
@@ -121,17 +115,25 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return `${kind} ${c.name}${bare.length === 0 ? '' : `<${bare.join(', ')}>`}`;
   }
 
-  /** An interface is an `interface` box: its members, no constructor. */
-  protected interfaceSource(c: ClassModel): string {
-    const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];
+  /**
+   * The box BODY — ONE renderer for every class AND interface box (plan 2026-10-13 ruling 3; Q2: all three headers, always):
+   * `== Attributes ==` fields + containment ends, `== Properties ==` getters, `== Methods ==` the constructor (a class only) + methods.
+   */
+  private bodyLines(c: ClassModel): string[] {
+    const lines = ['  == Attributes =='];
+    for (const a of c.attributes) lines.push(this.attributeLine(a));
     for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
-    for (const m of c.methods) lines.push(...this.methodLines(m, c));
-    lines.push('}', '@enduml');
-    return lines.join('\n') + '\n';
+    lines.push('  == Properties ==');
+    for (const g of c.methods.filter((m) => m.isGetter)) lines.push(...this.methodLines(g, c));
+    lines.push('  == Methods ==');
+    if (!c.isInterface) lines.push('  +constructor()');
+    for (const m of c.methods.filter((x) => !x.isGetter)) lines.push(...this.methodLines(m, c));
+    return lines;
   }
 
+  /** ONE box line per attribute: a multi-line initializer is folded (as the ends are) — never spilled as fake members (U2). */
   protected override attributeLine(a: AttributeModel): string {
-    return `  ${new M2PlantUmlAttribute().init(a).toSource()}`;
+    return `  ${new M2PlantUmlAttribute().init(a).toSource().replace(/\s*\n\s*/g, ' ')}`;
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {

@@ -1,8 +1,11 @@
 @startuml
 ' Package — M1 class 08fc43c4-9149-4351-a281-b95aa5fbf31b
 class Package extends UcpComponent {
+  == Attributes ==
+  == Properties ==
+  +components: UcpComponent[]
+  == Methods ==
   +constructor()
   +add(child: UcpComponent): this
-  +components: UcpComponent[]
 }
 @enduml

@@ -1,8 +1,11 @@
 @startuml
 ' M2TypescriptClass — M1 class 734e2013-c7fa-4f22-a1d2-8d02f36be893
 class M2TypescriptClass extends M2ES2020Class {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +extension: string
+  == Methods ==
+  +constructor()
   +parseDeclaration(source: string): ClassModel
   -hierarchy(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel
   #defaults(): Init<ClassModel>

@@ -1,6 +1,9 @@
 @startuml
 ' M3Element — M1 class 71982e01-9595-4124-bf11-a766f724a71a
 abstract class M3Element<M extends Model = Model> extends UcpComponent {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

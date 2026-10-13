@@ -1,6 +1,7 @@
 @startuml
 ' M2ES2020Class — M1 class bcfb1c93-fe8e-496a-a9ba-602554d1f936
 class M2ES2020Class extends UcpComponent {
+  == Attributes ==
   -layout: M1Layout | undefined = undefined
   -catalog: M1Catalog | undefined = undefined
   -reflectedOwners: Record<string, string> | undefined = undefined
@@ -8,17 +9,19 @@ class M2ES2020Class extends UcpComponent {
   -referenceHeirs: Set<string> | undefined = undefined
   -partEnds: Map<string, Record<string, string>> | undefined = undefined
   -partHeirs: Set<string> | undefined = undefined
-  +constructor()
+  == Properties ==
   +language: string
   +extension: string
-  +extensionOf(_c: ClassModel): string
   +directory: string
+  +rendersDefaultChains: boolean
+  +rendersReferenceEnds: boolean
+  == Methods ==
+  +constructor()
+  +extensionOf(_c: ClassModel): string
   +within(layout: M1Layout): this
   +resolving(catalog: M1Catalog): this
   +importFileOf(i: ImportModel): string
   +specifier(c: ClassModel, i: ImportModel): string
-  +rendersDefaultChains: boolean
-  +rendersReferenceEnds: boolean
   +create(classModel: ClassModel): M1Class
   +createExisting(catalog: M1Catalog): M1Class[]
   +derived(_m1: M1Class, _layout: M1Layout): Promise<string[]>

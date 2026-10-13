@@ -1,6 +1,9 @@
 @startuml
 ' OoshUnitModel — M1 class 23009bcc-93cc-423c-a38d-1979fa7ac18b
 class OoshUnitModel extends ItemModel {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

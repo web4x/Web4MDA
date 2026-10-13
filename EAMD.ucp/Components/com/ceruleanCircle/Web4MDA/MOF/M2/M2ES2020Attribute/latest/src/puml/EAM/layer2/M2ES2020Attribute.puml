@@ -1,6 +1,9 @@
 @startuml
 ' M2ES2020Attribute — M1 class 656e822b-e097-47c5-bc90-3f227422263b
 class M2ES2020Attribute extends M2AbstractAttribute {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +toSource(): string
 }

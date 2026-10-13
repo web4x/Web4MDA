@@ -1,7 +1,10 @@
 @startuml
 ' M2AbstractMethod — M1 class 73d591af-3caa-4f20-afab-c1b14d5e8922
 class M2AbstractMethod extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +{static} incorporates: typeof MethodModel
+  == Methods ==
+  +constructor()
 }
 @enduml

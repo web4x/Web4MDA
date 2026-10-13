@@ -1,6 +1,9 @@
 @startuml
 ' NodeShellModel — M1 class ff707994-9d1f-491e-ac02-5b8e062f9927
 class NodeShellModel extends ItemModel {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

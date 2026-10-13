@@ -1,8 +1,11 @@
 @startuml
 ' M2ThinglishClass — M1 class 8202e598-b04e-432a-bf3d-3da7a7f56ccb
 class M2ThinglishClass extends M2ES2020Class {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +directory: string
+  == Methods ==
+  +constructor()
   +extensionOf(c: ClassModel): string
   +importFileOf(i: ImportModel): string
   #renders(_m: MethodModel): boolean

@@ -30,13 +30,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   sourceOf(c) {
-    if (c.isInterface) return this.interfaceSource(c);
-    const lines = ['@startuml', `' ${c.name} — M1 class ${c.uuid}`, `${this.classHeader(c)} {`];
-    for (const a of c.attributes) lines.push(this.attributeLine(a));
-    lines.push('  +constructor()');
-    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
-    for (const m of c.methods) lines.push(...this.methodLines(m, c));
-    lines.push('}', '@enduml');
+    const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', '@enduml'];
     return lines.join('\n') + '\n';
   }
 
@@ -103,16 +97,20 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return `${kind} ${c.name}${bare.length === 0 ? '' : `<${bare.join(', ')}>`}`;
   }
 
-  interfaceSource(c) {
-    const lines = ['@startuml', `' ${c.name} — M1 interface ${c.uuid}`, `${this.classHeader(c)} {`];
+  bodyLines(c) {
+    const lines = ['  == Attributes =='];
+    for (const a of c.attributes) lines.push(this.attributeLine(a));
     for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
-    for (const m of c.methods) lines.push(...this.methodLines(m, c));
-    lines.push('}', '@enduml');
-    return lines.join('\n') + '\n';
+    lines.push('  == Properties ==');
+    for (const g of c.methods.filter((m) => m.isGetter)) lines.push(...this.methodLines(g, c));
+    lines.push('  == Methods ==');
+    if (!c.isInterface) lines.push('  +constructor()');
+    for (const m of c.methods.filter((x) => !x.isGetter)) lines.push(...this.methodLines(m, c));
+    return lines;
   }
 
   attributeLine(a) {
-    return `  ${new M2PlantUmlAttribute().init(a).toSource()}`;
+    return `  ${new M2PlantUmlAttribute().init(a).toSource().replace(/\s*\n\s*/g, ' ')}`;
   }
 
   relationshipMemberLines(end, _c) {

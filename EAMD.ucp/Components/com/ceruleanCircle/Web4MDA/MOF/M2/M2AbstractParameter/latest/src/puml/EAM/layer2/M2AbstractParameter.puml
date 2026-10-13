@@ -1,7 +1,10 @@
 @startuml
 ' M2AbstractParameter — M1 class c950f1b9-3fde-482b-8311-5fbc7e8ccb31
 class M2AbstractParameter extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +{static} incorporates: typeof ParameterModel
+  == Methods ==
+  +constructor()
 }
 @enduml

@@ -1,10 +1,13 @@
 @startuml
 ' M2AbstractClass — M1 class 464ba3b0-bb38-4966-baba-f6d15fde48d2
 class M2AbstractClass extends M2TypescriptClass {
+  == Attributes ==
+  == Properties ==
+  +{static} incorporates: typeof ClassModel
+  == Methods ==
   +constructor()
   +create(classModel: ClassModel): M1Class
   +createExisting(catalog: M1Catalog): M1Class[]
   #defaults(): Init<ClassModel>
-  +{static} incorporates: typeof ClassModel
 }
 @enduml

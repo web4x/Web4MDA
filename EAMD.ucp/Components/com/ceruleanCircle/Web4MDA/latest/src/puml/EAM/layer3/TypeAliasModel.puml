@@ -1,8 +1,11 @@
 @startuml
 ' TypeAliasModel — M1 class ce1f445d-6fda-4769-8d62-e938fe4c678e
 class TypeAliasModel extends ItemModel {
+  == Attributes ==
   +typeParameters: string[] = []
   +definition = ''
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

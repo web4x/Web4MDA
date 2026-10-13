@@ -1,6 +1,9 @@
 @startuml
 ' DefaultFile — M1 class 6b83f4f7-cfa2-44ec-b40b-2640e9ac16a2
 class DefaultFile extends UcpComponent implements File {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +read(): Promise<string>
   +write(_text: string): Promise<this>

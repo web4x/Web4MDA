@@ -1,6 +1,9 @@
 @startuml
 ' UnknownTaggedComponent — M1 class 90518c84-d154-455e-9e9a-6f825dabe0f5
 class UnknownTaggedComponent extends TaggedComponent {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
 }
 @enduml

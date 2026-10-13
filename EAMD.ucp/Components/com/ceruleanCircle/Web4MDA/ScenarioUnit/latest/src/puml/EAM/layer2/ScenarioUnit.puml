@@ -1,7 +1,8 @@
 @startuml
 ' ScenarioUnit — M1 class b5129948-929b-4683-b9ea-82c16d6567b0
 class ScenarioUnit extends UcpComponent {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +ior: Ior | undefined
   +ownerIor: Ior | undefined
   +uuid: string
@@ -9,6 +10,8 @@ class ScenarioUnit extends UcpComponent {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Methods ==
+  +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
   +save(): Promise<this>
   +load(): Promise<this>

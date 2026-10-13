@@ -1,8 +1,11 @@
 @startuml
 ' M2AbstractCollection — M1 class a9e91279-65c9-4406-90f3-c34e8472053f
 class M2AbstractCollection extends M2AbstractRelationship {
-  +constructor()
+  == Attributes ==
+  == Properties ==
   +multiplicity: RelationshipModel['multiplicity']
+  == Methods ==
+  +constructor()
   #defaults(): Init<RelationshipModel>
 }
 @enduml

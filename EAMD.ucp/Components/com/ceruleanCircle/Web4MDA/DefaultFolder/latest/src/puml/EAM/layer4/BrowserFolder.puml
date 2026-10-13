@@ -1,13 +1,16 @@
 @startuml
 ' BrowserFolder — M1 class b0961866-e6d4-430e-ab02-cc577916ebc4
 class BrowserFolder extends DefaultFolder implements Process {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
   +constructor()
   +exists(): Promise<boolean>
   +existsSync(): boolean
   +remove(): Promise<this>
   +create(): Promise<this>
   +list(): Promise<Array<DefaultFile | DefaultFolder>>
-  #fileKind: new () => DefaultFile
-  #folderKind: new () => DefaultFolder
 }
 @enduml

@@ -1,6 +1,9 @@
 @startuml
 ' NameUuid — M1 class ee93eb4c-8b17-4498-afbd-c11349724357
 class NameUuid {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
   +constructor()
   +of(seed: string): string
   -sha1(text: string): string
