@@ -201,12 +201,11 @@ export class M2ES2020Class extends UcpComponent {
   owners() {
     if (this.catalog !== undefined) return this.catalog.owners();
     if (this.reflectedOwners !== undefined) return this.reflectedOwners;
-    const ctor = Mof.loadedClassNamed('M1Catalog');
-    if (typeof ctor !== 'function') throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    const catalog = Mof.loadedClassNamed('M1Catalog');
+    if (catalog === undefined) throw new Error(`${this.directory}: no M1Catalog is loaded — every class's static get component() is its MOF reflection, DERIVED by the catalog (oopPO P5 ruling A); refused, never rendered without the line`);
+    const derived = Reflect.get(catalog, 'derivedOwners');
     try {
-      const fresh = Reflect.construct(ctor, []);
-      const catalog = Object(Reflect.apply(Reflect.get(fresh, 'init'), fresh, []));
-      const owners = Object(Reflect.apply(Reflect.get(catalog, 'owners'), catalog, []));
+      const owners = Object(derived.call(catalog));
       this.reflectedOwners = owners;
       return owners;
     } catch (e) {

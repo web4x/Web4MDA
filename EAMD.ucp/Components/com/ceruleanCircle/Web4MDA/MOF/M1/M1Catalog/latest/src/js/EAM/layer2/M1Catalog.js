@@ -195,6 +195,13 @@ class M1Catalog extends UcpComponent {
     return this.ownerKeys;
   }
   /**
+   * The owner keys of a FRESH catalog over the loaded sources (oopPO P5 ruling A): what a renderer handed NO catalog reflects,
+   * reached through the Mof registry (M2ES2020Class.owners) — never a static import (a cycle). Throws before load(), like classes().
+   */
+  static derivedOwners() {
+    return new M1Catalog().init().owners();
+  }
+  /**
    * Each catalogued class UNIT's owner key by the unit's uuid — what the store is INJECTED with (liveIndex; oopPO P5 Q2=A).
    * Keyed by uuid, never by name: an import or a part is NAMED like the class it points at.
    */
