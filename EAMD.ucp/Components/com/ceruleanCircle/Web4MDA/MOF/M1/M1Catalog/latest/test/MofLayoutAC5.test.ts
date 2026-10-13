@@ -522,8 +522,29 @@ class PlacementRun {
   }
 }
 
+/**
+ * The ONE resolving runtime-lineage observation of a file run (P6, oopTester). E, its FORK 2 and its namespace arm read the SAME
+ * committed tree and the SAME store, so they share one observation instead of reading every stored unit back three times.
+ * A RuntimeLineage is a read-only snapshot (observe/observeResolves restore every patched init in `finally`): sharing it changes
+ * nothing any arm asserts. Lazy: whichever arm runs first observes; an arm run alone (-t) still observes for itself.
+ */
+class SharedLineage {
+  private expected: ExpectedSet = new ExpectedSet();
+  private observation: Promise<RuntimeLineage> | undefined = undefined;
+  constructor() {}
+  init(expected: ExpectedSet): this {
+    this.expected = expected;
+    return this;
+  }
+  resolving(): Promise<RuntimeLineage> {
+    this.observation ??= new RuntimeLineage().init(this.expected);
+    return this.observation;
+  }
+}
+
 describe('AC5 · MOF in the layout — independent model-derived oracle (oopTester, spec-11 inc 5)', () => {
   const expected = new ExpectedSet().init();
+  const lineages = new SharedLineage().init(expected);
 
   it('A: the expected set comes from the MODEL — MOF classes + the placed M1Catalog; abstract classes are Package units', () => {
     expect(expected.components.length).toBeGreaterThan(20);
@@ -566,7 +587,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   }, 24000);
 
   it('E: every MOF class\'s model Mx equals its RUNTIME LINEAGE (no source parse); 0 or 2 lineages = CONFOUND', async () => {
-    const lineage = await new RuntimeLineage().init(expected);
+    const lineage = await lineages.resolving();
     const abstracts = expected.packageUnits.map((m) => m.name);
     expect(lineage.witnessCount, 'the render really ran and witnessed metaclasses').toBeGreaterThan(5);
     // FORK 2 (behavioural, P4): EVERY stored unit was read back through the real store, and the resolve witnessed its M2 side
@@ -578,11 +599,12 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
       .map((m) => ({ name: m.name, model: new RelativeNamespace().init(m.namespace).mx, runtime: lineage.lineageOf(m.name, abstracts) }))
       .filter((r) => r.model !== r.runtime);
     expect(bad).toEqual([]);
-  });
+  }, 9500); // NAMED budget (vitest.config.ts rule: own in-suite time x 1.5, up to 500 ms): E owns the ONE resolving observation —
+  // every stored unit read back through the REAL store (the AC: none skipped, never sampled) — measured in-suite at the fixed point 6316 ms -> 9500 (max seen 7825, 360a7a984, P6).
 
   it('is failable (E, FORK 2): WITHOUT the resolve witness the typing components fall back to M1 — the behaviour is what makes them M2; the oracle imports no Mof (observed, never asked)', async () => {
     const abstracts = expected.packageUnits.map((m) => m.name);
-    const withWitness = await new RuntimeLineage().init(expected);
+    const withWitness = await lineages.resolving();
     const renderOnly = await new RuntimeLineage().init(expected, false);
     const flipped = expected.all.filter((m) => withWitness.lineageOf(m.name, abstracts) === 'M2' && renderOnly.lineageOf(m.name, abstracts) === 'M1').map((m) => m.name).sort();
     expect(flipped.length, 'some class is M2 ONLY because a resolve instantiated it — the witness is not hollow').toBeGreaterThan(0);
@@ -594,7 +616,7 @@ describe('AC5 · MOF in the layout — independent model-derived oracle (oopTest
   });
 
   it('is failable (E): a wrong-but-self-consistent namespace is caught by lineage, in every direction', async () => {
-    const lineage = await new RuntimeLineage().init(expected);
+    const lineage = await lineages.resolving();
     const abstracts = expected.packageUnits.map((m) => m.name);
     const flips: Array<[string, string]> = [['M2AbstractClass', `${ROOT}.MOF.M1`], ['M1Graph', `${ROOT}.MOF.M2`], ['M3Class', `${ROOT}.MOF.M2`], ['M2ES2020Attribute', `${ROOT}.MOF.M3`]];
     for (const [name, wrong] of flips) {
