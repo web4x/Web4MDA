@@ -35,6 +35,16 @@ export class SpecIterationModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'a65d4069-3533-423b-8881-13116cabdcb8',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

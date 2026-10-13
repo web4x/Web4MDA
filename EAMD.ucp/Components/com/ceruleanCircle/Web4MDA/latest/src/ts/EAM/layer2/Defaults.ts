@@ -5,6 +5,8 @@
  * (an icon, a badge, a description that say what a unit is). Change a default here and every model relying on it changes.
  */
 export class Defaults {
+  private static readonly displayNames: Map<string, string> = new Map();
+
   constructor() {}
 
   static get namespace(): string {
@@ -22,7 +24,11 @@ export class Defaults {
 
   /** `Web4MDAModel` → `Web4 MDA Model`: the class name, words separated. */
   static displayNameOf(name: string): string {
-    return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+    const known = Defaults.displayNames.get(name);
+    if (known !== undefined) return known;
+    const display = name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+    Defaults.displayNames.set(name, display);
+    return display;
   }
 
   static get icon(): string {

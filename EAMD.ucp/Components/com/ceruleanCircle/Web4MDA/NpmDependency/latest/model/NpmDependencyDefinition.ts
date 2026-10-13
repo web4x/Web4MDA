@@ -64,6 +64,26 @@ export class NpmDependencyDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '16371a78-a7fb-48a1-8ec0-dc43fff659a1',
+          name: 'uses NpmDependencyModel',
+          kind: 'dependency',
+          source: '',
+          target: 'NpmDependencyModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '2337f0a2-8fd5-4f69-baec-fcefc92029da',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

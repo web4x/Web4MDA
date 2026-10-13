@@ -112,6 +112,26 @@ export class MethodModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '1c4930a9-832d-4bde-9d5e-eea86db71bfd',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '1c585864-b6f2-4a0e-83b5-911fc9d9f5a2',
+          name: 'uses ParameterModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ParameterModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

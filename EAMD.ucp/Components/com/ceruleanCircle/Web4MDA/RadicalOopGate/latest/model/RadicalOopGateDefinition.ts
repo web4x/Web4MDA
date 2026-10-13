@@ -70,6 +70,26 @@ export class RadicalOopGateDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '831a0224-c1a0-4122-af6a-ca4bccc5b84e',
+          name: 'uses RadicalOopGateModel',
+          kind: 'dependency',
+          source: '',
+          target: 'RadicalOopGateModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '569e9666-bc22-4b98-9873-5f01aac1ae2f',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

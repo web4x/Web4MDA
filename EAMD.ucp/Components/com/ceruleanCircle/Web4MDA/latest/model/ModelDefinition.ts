@@ -135,6 +135,16 @@ export class ModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '6df9133c-d04c-486f-bd4a-8f79fc595174',
+          name: 'uses Unit',
+          kind: 'dependency',
+          source: '',
+          target: 'Unit',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
       typeAliases: [
         new TypeAliasModel().init({

@@ -60,6 +60,16 @@ export class SecureTransportModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '2295d85f-7a93-41a0-abe5-be581f173eb8',
+          name: 'uses TaggedComponentModel',
+          kind: 'dependency',
+          source: '',
+          target: 'TaggedComponentModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

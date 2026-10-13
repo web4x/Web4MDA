@@ -14,6 +14,7 @@
     "multiplicity": "1",
     "redefines": "",
     "initializer": "",
+    "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/instanceOf_M3Class.0709795f-827d-44d0-b1be-6eca160b8285.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ThinglishClass/latest/model/scenarios/M2ThinglishClass/M2AbstractRelationship/instanceOf_M3Class.scenario.json"

@@ -76,6 +76,16 @@ export class Web4MDAModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '18fa1307-42d7-474d-8cac-11bce4b92578',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

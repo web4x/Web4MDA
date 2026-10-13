@@ -633,6 +633,236 @@ class M1Catalog extends UcpComponent {
           multiplicity: "1",
           redefines: "",
           initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "40b7e95a-8ae5-43d9-8b99-f4886cabf015",
+          name: "uses Mof",
+          kind: "dependency",
+          source: "",
+          target: "Mof",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "f8ecab2f-6da2-4805-a22f-59c1748acb9e",
+          name: "uses Model",
+          kind: "dependency",
+          source: "",
+          target: "Model",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "59d9d743-4d70-4b04-bbc0-fd290b12dd56",
+          name: "uses NodeJSFile",
+          kind: "dependency",
+          source: "",
+          target: "NodeJSFile",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "4c2231ba-d1d7-48ed-a75f-50e0cded73d8",
+          name: "uses NodeJSFolder",
+          kind: "dependency",
+          source: "",
+          target: "NodeJSFolder",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "a7973286-ad51-424c-bb83-d34f8f28ccf6",
+          name: "uses DefaultFolder",
+          kind: "dependency",
+          source: "",
+          target: "DefaultFolder",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "519f2339-6768-4b48-9878-891f6c028cc4",
+          name: "uses AttributeModel",
+          kind: "dependency",
+          source: "",
+          target: "AttributeModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "fc76c2d3-08b1-491e-8a8f-534d0a654100",
+          name: "uses ClassModel",
+          kind: "dependency",
+          source: "",
+          target: "ClassModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "f89b14a9-ce79-4963-84cc-d484d61afde4",
+          name: "uses M2ES2020Class",
+          kind: "dependency",
+          source: "",
+          target: "M2ES2020Class",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "955a9aa4-3bba-4b48-8e5d-b72093330a04",
+          name: "uses M1Layout",
+          kind: "dependency",
+          source: "",
+          target: "M1Layout",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "f7d0cfd7-ee5d-4cc8-844c-ad2821a0f78b",
+          name: "uses M2ThinglishClass",
+          kind: "dependency",
+          source: "",
+          target: "M2ThinglishClass",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "88b5ebb1-82da-447a-91f9-6ec10fda5847",
+          name: "uses M2ThinglishTypescriptClass",
+          kind: "dependency",
+          source: "",
+          target: "M2ThinglishTypescriptClass",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "96871083-9d08-4eeb-a57b-dbc878627c51",
+          name: "uses ImportModel",
+          kind: "dependency",
+          source: "",
+          target: "ImportModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "ca6c3c90-0c9f-416b-954e-a627e62b4a9a",
+          name: "uses M2MermaidClass",
+          kind: "dependency",
+          source: "",
+          target: "M2MermaidClass",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "f5db6a9c-137b-448b-b69c-8e1f66790ce0",
+          name: "uses M2ThingClass",
+          kind: "dependency",
+          source: "",
+          target: "M2ThingClass",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "a7172a6d-3902-47ad-84b8-fa7f2f121a78",
+          name: "uses M2PlantUmlClass",
+          kind: "dependency",
+          source: "",
+          target: "M2PlantUmlClass",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "5d169c4c-d0c4-414f-97ff-98071c5dac1e",
+          name: "uses M2TypescriptClass",
+          kind: "dependency",
+          source: "",
+          target: "M2TypescriptClass",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "5fc5b983-6f53-4da7-95d0-b4dff73590cd",
+          name: "uses MethodModel",
+          kind: "dependency",
+          source: "",
+          target: "MethodModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "0c3aedce-4808-409d-af72-659199ce1300",
+          name: "uses ParameterModel",
+          kind: "dependency",
+          source: "",
+          target: "ParameterModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "cae08e1b-17ab-45d0-854d-b72363cdd555",
+          name: "uses RelationshipModel",
+          kind: "dependency",
+          source: "",
+          target: "RelationshipModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "1e2fef35-68c9-4ace-be9e-03596293fa33",
+          name: "uses TypeAliasModel",
+          kind: "dependency",
+          source: "",
+          target: "TypeAliasModel",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "b1c17e73-d41f-43a4-a491-622a1f7a0b4f",
+          name: "uses UcpComponent",
+          kind: "dependency",
+          source: "",
+          target: "UcpComponent",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "4f57dbbc-f349-4533-8711-54aa85a0b1bf",
+          name: "uses DefinitionSource",
+          kind: "dependency",
+          source: "",
+          target: "DefinitionSource",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
+        }),
+        new RelationshipModel().init({
+          uuid: "55f7c684-917d-4157-ab43-5e1693a4b7be",
+          name: "uses M2AbstractDependency",
+          kind: "dependency",
+          source: "",
+          target: "M2AbstractDependency",
+          multiplicity: "1",
+          redefines: "",
+          initializer: ""
         })
       ]
     });

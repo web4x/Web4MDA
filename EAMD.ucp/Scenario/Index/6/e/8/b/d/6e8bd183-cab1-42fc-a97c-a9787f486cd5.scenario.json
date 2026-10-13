@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/6e8bd183-cab1-42fc-a97c-a9787f486cd5",
+  "model": {
+    "uuid": "6e8bd183-cab1-42fc-a97c-a9787f486cd5",
+    "references": [],
+    "name": "uses UcpComponent",
+    "displayName": "uses Ucp Component",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "dependency",
+    "source": "",
+    "target": "UcpComponent",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_UcpComponent.6e8bd183-cab1-42fc-a97c-a9787f486cd5.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Package/latest/model/scenarios/Package/M2AbstractRelationship/uses_UcpComponent.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/08fc43c4-9149-4351-a281-b95aa5fbf31b"
+}

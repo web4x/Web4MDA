@@ -111,6 +111,26 @@ export class VersionDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '5be6a3ea-8c2c-4cc7-b62d-f6a424855753',
+          name: 'uses Namespace',
+          kind: 'dependency',
+          source: '',
+          target: 'Namespace',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '27a60657-2ad9-4c4e-b6d3-1b83b246b9c1',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

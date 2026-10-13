@@ -67,6 +67,26 @@ export class TaggedComponentDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '27e4d13c-1bac-45e4-b0b7-1eb04d47f3f6',
+          name: 'uses TaggedComponentModel',
+          kind: 'dependency',
+          source: '',
+          target: 'TaggedComponentModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '0f011312-6ca5-49c3-839a-1ade13b1f0b8',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

@@ -61,6 +61,27 @@ export class UnitDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '3ffdef05-ee44-401c-96fe-f229ed291914',
+          name: 'uses Interface',
+          kind: 'dependency',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '043c6c1e-e0c9-4eeb-b42f-198bb5afd31c',
+          name: 'uses RelationshipModel',
+          kind: 'dependency',
+          source: '',
+          target: 'RelationshipModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+          isTypeOnly: true,
+        }),
       ],
     });
   }

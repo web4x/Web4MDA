@@ -66,6 +66,16 @@ export class FolderDefinition {
           redefines: 'children',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '6b073c59-66fe-4cc9-8234-51cf210bc974',
+          name: 'uses File',
+          kind: 'dependency',
+          source: '',
+          target: 'File',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

@@ -34,6 +34,16 @@ export class PackageModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '1ff23bc5-17f7-4ba8-aa65-d0977763b7d4',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

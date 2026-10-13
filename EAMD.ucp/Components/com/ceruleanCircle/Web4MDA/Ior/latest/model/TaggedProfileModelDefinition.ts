@@ -60,6 +60,26 @@ export class TaggedProfileModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '2d198f82-2311-481f-896a-6c9c825c52d7',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'fcc34386-0d31-477d-9127-ba2cfb1ba3c1',
+          name: 'uses TaggedComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'TaggedComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

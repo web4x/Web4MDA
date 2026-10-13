@@ -177,7 +177,7 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   classLevel(c, kind) {
-    const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === '')));
+    const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'dependency' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === '')));
     const strange = this.ends(c).filter((r) => !/^\w+$/.test(r.name));
     if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);
     if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits containedBy only)`);

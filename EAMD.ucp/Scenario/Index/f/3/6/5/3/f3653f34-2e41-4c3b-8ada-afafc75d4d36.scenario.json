@@ -27,7 +27,8 @@
     ],
     "methods": [],
     "relationships": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/7bd10bce-81f7-4c0c-a47f-131f9e92f28f"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/7bd10bce-81f7-4c0c-a47f-131f9e92f28f",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/19c27edc-6bc9-4cda-923c-5fa61e02a452"
     ],
     "typeAliases": [],
     "links": [

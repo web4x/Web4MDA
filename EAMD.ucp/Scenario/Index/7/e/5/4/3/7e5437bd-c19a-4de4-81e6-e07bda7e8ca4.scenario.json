@@ -1,0 +1,41 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/7e5437bd-c19a-4de4-81e6-e07bda7e8ca4",
+  "model": {
+    "uuid": "7e5437bd-c19a-4de4-81e6-e07bda7e8ca4",
+    "references": [],
+    "name": "importOf",
+    "displayName": "import Of",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/4461ab74-f6d7-4387-b577-7bd741b0cc16",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/e560db3a-d1ad-4679-9a2c-ce24689c7398"
+    ],
+    "returnType": "ImportModel",
+    "body": [
+      "const declarer = units.find((u) => u.name === r.target) ?? units.find((u) => u.typeAliases.some((t) => t.name === r.target));",
+      "if (declarer === undefined) throw new Error(`M2AbstractDependency: dependency target '${r.target}' is neither a unit nor a type alias declared by one`);",
+      "return new ImportModel().init({",
+      "  uuid: r.uuid,",
+      "  name: r.target,",
+      "  declaredBy: declarer.name,",
+      "  isInterface: declarer.isInterface,",
+      "  isTypeOnly: r.isTypeOnly,",
+      "});"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/importOf.7e5437bd-c19a-4de4-81e6-e07bda7e8ca4.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractDependency/latest/model/scenarios/M2AbstractDependency/M2AbstractMethod/importOf.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/75b4bf5d-5646-4d29-ba13-7baf88926f9a"
+}

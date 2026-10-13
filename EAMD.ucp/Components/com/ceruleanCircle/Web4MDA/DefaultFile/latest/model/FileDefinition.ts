@@ -48,6 +48,16 @@ export class FileDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '9f5fe8cb-d715-40c5-8d28-bc3e2fd0fa0f',
+          name: 'uses Tree',
+          kind: 'dependency',
+          source: '',
+          target: 'Tree',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

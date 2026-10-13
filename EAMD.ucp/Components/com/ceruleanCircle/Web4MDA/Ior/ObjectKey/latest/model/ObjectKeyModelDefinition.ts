@@ -60,6 +60,26 @@ export class ObjectKeyModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '30fd4785-3f8d-4db6-9027-049901fde844',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'ca7001cd-5a8f-4826-8875-f69c12c8a91a',
+          name: 'uses RepositoryId',
+          kind: 'dependency',
+          source: '',
+          target: 'RepositoryId',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

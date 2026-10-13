@@ -67,6 +67,26 @@ export class InternetProfileModelDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'b84a536f-d8ea-4e21-8188-7e4e46275eaf',
+          name: 'uses ObjectKey',
+          kind: 'dependency',
+          source: '',
+          target: 'ObjectKey',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '574f07d6-ad39-4cb0-8afb-6e561218d23f',
+          name: 'uses TaggedProfileModel',
+          kind: 'dependency',
+          source: '',
+          target: 'TaggedProfileModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

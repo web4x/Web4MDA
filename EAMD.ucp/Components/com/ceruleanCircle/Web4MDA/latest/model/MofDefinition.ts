@@ -3,6 +3,7 @@ import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
 import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 import { TypeAliasModel } from '../src/ts/EAM/layer3/TypeAliasModel.js';
 
 /**
@@ -369,6 +370,49 @@ export class MofDefinition {
             'return descriptor?.get === undefined ? undefined : descriptor.get.call(c);',
           ],
           visibility: 'private',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: '2cfd64df-59b8-4a97-a7a8-5c84496422ec',
+          name: 'uses Interface',
+          kind: 'dependency',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '4a800287-1c5c-442d-b535-54b6c782234e',
+          name: 'uses ClassModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ClassModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'a1dfdd77-a245-4b58-9681-1d612152d52d',
+          name: 'uses Model',
+          kind: 'dependency',
+          source: '',
+          target: 'Model',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '39a8ce83-84fd-4714-adeb-aaf4e1651f1d',
+          name: 'uses Authority',
+          kind: 'dependency',
+          source: '',
+          target: 'Authority',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+          isTypeOnly: true,
         }),
       ],
       typeAliases: [

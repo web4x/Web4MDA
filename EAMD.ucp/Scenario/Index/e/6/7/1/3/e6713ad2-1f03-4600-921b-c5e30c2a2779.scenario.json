@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/e6713ad2-1f03-4600-921b-c5e30c2a2779",
+  "model": {
+    "uuid": "e6713ad2-1f03-4600-921b-c5e30c2a2779",
+    "references": [],
+    "name": "uses NodeJSFolder",
+    "displayName": "uses Node JS Folder",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "dependency",
+    "source": "",
+    "target": "NodeJSFolder",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_NodeJSFolder.e6713ad2-1f03-4600-921b-c5e30c2a2779.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/FileServer/M2AbstractRelationship/uses_NodeJSFolder.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/6ac0088c-8b93-4b9b-bdde-7fe92db146e2"
+}

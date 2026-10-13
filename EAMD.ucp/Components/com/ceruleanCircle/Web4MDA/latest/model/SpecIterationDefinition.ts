@@ -74,6 +74,26 @@ export class SpecIterationDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'a47b1b44-3bb1-4603-9258-c6b9b93967c6',
+          name: 'uses SpecIterationModel',
+          kind: 'dependency',
+          source: '',
+          target: 'SpecIterationModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '5712e860-b8d4-4f9c-a455-b3f58a81d3bb',
+          name: 'uses UcpUnit',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpUnit',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

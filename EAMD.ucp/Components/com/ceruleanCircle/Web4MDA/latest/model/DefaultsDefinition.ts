@@ -1,4 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 
@@ -16,6 +17,17 @@ export class DefaultsDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
+      attributes: [
+        new AttributeModel().init({
+          uuid: '0db8f478-153d-4fc7-81e8-a7ff413ed928',
+          name: 'displayNames',
+          type: 'Map<string, string>',
+          visibility: 'private',
+          initializer: 'new Map()',
+          isStatic: true,
+          isReadonly: true,
+        }),
+      ],
       methods: [
         new MethodModel().init({
           uuid: '2d45661d-4f66-4f4d-be44-e4d0ba2dccc3',
@@ -41,7 +53,11 @@ export class DefaultsDefinition {
           ],
           returnType: 'string',
           body: [
-            "return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');",
+            'const known = Defaults.displayNames.get(name);',
+            'if (known !== undefined) return known;',
+            "const display = name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');",
+            'Defaults.displayNames.set(name, display);',
+            'return display;',
           ],
           visibility: 'public',
           isStatic: true,

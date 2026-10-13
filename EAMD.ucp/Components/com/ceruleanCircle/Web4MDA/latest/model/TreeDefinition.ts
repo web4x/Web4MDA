@@ -57,6 +57,16 @@ export class TreeDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '1f12b183-59fe-422f-9057-09a482d9b872',
+          name: 'uses Interface',
+          kind: 'dependency',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

@@ -180,6 +180,26 @@ export class PlantUmlServerDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'cad498cd-be6a-4452-ae59-a9f15d8dae40',
+          name: 'uses PlantUmlServerModel',
+          kind: 'dependency',
+          source: '',
+          target: 'PlantUmlServerModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '26d4c168-184f-404d-8616-41afb2d488e5',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

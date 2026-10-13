@@ -2,6 +2,7 @@
 ' Defaults — M1 class 45ac12ad-2428-425e-8402-b613669cc607
 class Defaults {
   == Attributes ==
+  -{static} displayNames: Map<string, string> = new Map()
   == Properties ==
   +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']
   +{static} icon: string

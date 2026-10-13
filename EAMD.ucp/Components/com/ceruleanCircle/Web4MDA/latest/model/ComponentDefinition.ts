@@ -70,6 +70,26 @@ export class ComponentDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'ea507b79-1101-4edc-abb9-b91fa2f4f9b9',
+          name: 'uses Model',
+          kind: 'dependency',
+          source: '',
+          target: 'Model',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: 'ec63130b-686b-427a-bf09-c1613bed134e',
+          name: 'uses Tree',
+          kind: 'dependency',
+          source: '',
+          target: 'Tree',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

@@ -32,7 +32,10 @@
     ],
     "relationships": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/e38ac13a-540f-4a88-b2e9-ec3aec340dad",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/ca853394-d511-489e-89b2-572744de9c2e"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/ca853394-d511-489e-89b2-572744de9c2e",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/16b715d9-4b65-4734-a6e1-4cb6539fa436",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/9559c042-00ca-480e-ae64-b4b6b136f5e0",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/6e1b87c8-434b-4c7a-91f2-99325fbd0aa5"
     ],
     "typeAliases": [],
     "links": [

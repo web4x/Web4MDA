@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/4197a33d-2ca1-4736-bd97-070f10e0cb37",
+  "model": {
+    "uuid": "4197a33d-2ca1-4736-bd97-070f10e0cb37",
+    "references": [],
+    "name": "uses SecureTransportModel",
+    "displayName": "uses Secure Transport Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "dependency",
+    "source": "",
+    "target": "SecureTransportModel",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_SecureTransportModel.4197a33d-2ca1-4736-bd97-070f10e0cb37.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/SecureTransport/latest/model/scenarios/SecureTransport/M2AbstractRelationship/uses_SecureTransportModel.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/b43d3654-8252-4010-827c-d99f15df567e"
+}

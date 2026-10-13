@@ -144,6 +144,26 @@ export class NamespaceDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '6d0d5830-2a73-4888-bd72-a5fa87ecaf0d',
+          name: 'uses DefaultFolder',
+          kind: 'dependency',
+          source: '',
+          target: 'DefaultFolder',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '193e9192-fdbf-4056-b703-1f2553ad1e7c',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

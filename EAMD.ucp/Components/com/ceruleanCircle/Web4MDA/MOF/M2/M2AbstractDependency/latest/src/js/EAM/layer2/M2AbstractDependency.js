@@ -1,3 +1,4 @@
+import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../../../../../../latest/src/js/EAM/layer3/RelationshipModel.js';
 import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/latest/src/js/EAM/layer2/M2AbstractCollection.js';
 import { M3Relationship } from '../../../../../../../M3/M3Relationship/latest/src/js/EAM/layer2/M3Relationship.js';
@@ -51,6 +52,13 @@ export class M2AbstractDependency extends M2AbstractCollection {
     return index;
   }
 
+  derivedImports(name) {
+    const units = this.units();
+    const c = units.find((u) => u.name === name);
+    if (c === undefined) throw new Error(`M2AbstractDependency: '${name}' is not a unit of the model`);
+    return c.relationships.filter((r) => r.kind === 'dependency').map((r) => this.importOf(units, r));
+  }
+
   defaults() {
     return {
       ...super.defaults(),
@@ -63,6 +71,18 @@ export class M2AbstractDependency extends M2AbstractCollection {
   dependenciesIn(units, name) {
     const declared = units.find((c) => c.name === name)?.imports.map((i) => i.declaredBy).filter((d) => d !== name) ?? [];
     return declared.filter((d, k) => declared.indexOf(d) === k);
+  }
+
+  importOf(units, r) {
+    const declarer = units.find((u) => u.name === r.target) ?? units.find((u) => u.typeAliases.some((t) => t.name === r.target));
+    if (declarer === undefined) throw new Error(`M2AbstractDependency: dependency target '${r.target}' is neither a unit nor a type alias declared by one`);
+    return new ImportModel().init({
+      uuid: r.uuid,
+      name: r.target,
+      declaredBy: declarer.name,
+      isInterface: declarer.isInterface,
+      isTypeOnly: r.isTypeOnly,
+    });
   }
 
   units() {

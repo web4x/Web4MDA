@@ -28,7 +28,8 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/22ff1c72-537f-4eec-9687-314341ec760a"
     ],
     "relationships": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/be78f747-40c7-4beb-bf50-834f4b234502"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/be78f747-40c7-4beb-bf50-834f4b234502",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/6df9133c-d04c-486f-bd4a-8f79fc595174"
     ],
     "typeAliases": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractTypeAlias.latest/b350cb65-7ba2-4f16-abd5-6f4c381b25a6",

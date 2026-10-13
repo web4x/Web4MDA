@@ -7,6 +7,7 @@ export class RelationshipModel extends ItemModel {
   multiplicity = '';
   redefines = '';
   initializer = '';
+  isTypeOnly = false;
   constructor() {
     super();
   }

@@ -79,6 +79,16 @@ export class DisplayableDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'ae003e04-893e-44a4-b5ba-4da181ef576f',
+          name: 'uses Interface',
+          kind: 'dependency',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

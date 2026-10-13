@@ -92,7 +92,9 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
   it('NEVER stored twice: no model field and no catalogued relationship holds the dependants end; M3 derives it', () => {
     expect(Object.keys(new RelationshipModel())).not.toContain('dependants');
     expect(Object.keys(new ImportModel())).not.toContain('dependants');
-    expect(catalog.classes().flatMap((c) => c.relationships).filter((r) => r.kind === 'dependency')).toEqual([]); // the dependency end is the imports
+    const stored = catalog.classes().flatMap((c) => c.relationships).filter((r) => r.kind === 'dependency');
+    expect(stored.length).toBeGreaterThan(0); // U1 (Tron ruling 1, 2026-10-13): the dependency END is STORED as relationships (was: the imports)
+    expect(stored.filter((r) => r.name !== `uses ${r.target}` || r.source !== '')).toEqual([]); // ...and ONLY that end: no dependants fact is ever stored
     const end = dependency().dependantsEnd;
     expect([end.name, end.kind, end.multiplicity]).toEqual(['dependants', 'dependency', '0..n']);
     const r = new M3Relationship().init(
@@ -138,6 +140,46 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
     const relationship = new M2AbstractDependency().init().over({ classes: () => seed, placedModel: () => catalog.placedModel() } as unknown as M1Catalog);
     expect(relationship.dependantsOfAll().get('NameUuid')).toContain('Version');
     expect(relationship.dependants('NameUuid')).toContain('Version');
+  });
+
+  /** An import as the four facts a rendered import line is made of — what "derived == authored" compares, in order. */
+  const facts = (imports: ImportModel[]): string[] => imports.map((i) => `${i.name} from ${i.declaredBy}${i.isInterface ? ' interface' : ''}${i.isTypeOnly ? ' type' : ''}`);
+  /** Every unit whose DERIVED imports differ from its AUTHORED ones, named with both lists. */
+  const drift = (relationship: M2AbstractDependency, units: ClassModel[]): string[] =>
+    units.filter((u) => JSON.stringify(facts(relationship.derivedImports(u.name))) !== JSON.stringify(facts(u.imports))).map((u) => `${u.name}: derived [${facts(relationship.derivedImports(u.name)).join(', ')}] vs authored [${facts(u.imports).join(', ')}]`);
+
+  it('U1 S1 (plan 2026-10-13 rulings 1-2): the stored `dependency` relationships DERIVE every unit\'s authored imports exactly — name, declaredBy, isInterface, isTypeOnly, in order', () => {
+    const relationship = new M2AbstractDependency().init().over(catalog);
+    const units = [...catalog.classes(), catalog.placedModel()];
+    expect(drift(relationship, units)).toEqual([]);
+    const stored = units.flatMap((u) => u.relationships.filter((r) => r.kind === 'dependency'));
+    expect(stored.length).toBe(units.flatMap((u) => u.imports).length); // one stored fact per authored import — derived, never a pinned count
+    expect(stored.length).toBeGreaterThan(400); // guard: the comparison ran over the real model, not an empty one
+    expect(units.flatMap((u) => u.imports).some((i) => i.name !== i.declaredBy)).toBe(true); // the alias path (Init from Model) was exercised
+    expect(new Set(stored.map((r) => r.uuid)).size).toBe(stored.length); // each fact is its own unit
+  });
+
+  it('U1 S1 is failable: a DROPPED dependency relationship drops its derived import -> RED by class and import; a flipped isTypeOnly -> RED', () => {
+    const seed = catalog.classes();
+    const user = seed.find((c) => c.name === 'UcpUnit');
+    if (user === undefined) throw new Error('fixture: UcpUnit');
+    const over = { classes: () => seed, placedModel: () => catalog.placedModel() } as unknown as M1Catalog;
+    expect(drift(new M2AbstractDependency().init().over(over), [user])).toEqual([]);
+    const dropped = user.relationships.find((r) => r.kind === 'dependency' && r.target === 'Init');
+    if (dropped === undefined) throw new Error('fixture: UcpUnit uses Init');
+    const at = user.relationships.indexOf(dropped);
+    user.relationships.splice(at, 1); // the seed
+    const red = drift(new M2AbstractDependency().init().over(over), [user]);
+    expect(red).toHaveLength(1);
+    const [, derived = '', authored = ''] = /^UcpUnit: derived \[(.*)\] vs authored \[(.*)\]$/.exec(red[0] ?? '') ?? [];
+    expect([derived.includes('Init from Model'), authored.includes('Init from Model type')]).toEqual([false, true]); // named: the class AND the vanished import
+    user.relationships.splice(at, 0, dropped);
+    expect(drift(new M2AbstractDependency().init().over(over), [user])).toEqual([]); // restored -> GREEN again
+    const typeOnly = user.relationships.find((r) => r.kind === 'dependency' && r.target === 'Model');
+    if (typeOnly === undefined) throw new Error('fixture: UcpUnit uses Model');
+    typeOnly.isTypeOnly = !typeOnly.isTypeOnly; // the second seed
+    expect(drift(new M2AbstractDependency().init().over(over), [user])).toHaveLength(1);
+    expect(() => new M2AbstractDependency().init().over(over).derivedImports('Nobody')).toThrow(/'Nobody' is not a unit/);
   });
 
 });

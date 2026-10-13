@@ -36,6 +36,16 @@ export class ProcessDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'fd3c3799-8200-4e12-8bc5-f7f08955c1a3',
+          name: 'uses Interface',
+          kind: 'dependency',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

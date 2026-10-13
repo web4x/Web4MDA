@@ -53,6 +53,27 @@ export class AuthorityDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: 'd47bf794-2cad-49ee-8894-5d9f085dc496',
+          name: 'uses Interface',
+          kind: 'dependency',
+          source: '',
+          target: 'Interface',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '649a64d4-96ea-47ed-93b7-eb9d1a418aa3',
+          name: 'uses InternetProfile',
+          kind: 'dependency',
+          source: '',
+          target: 'InternetProfile',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+          isTypeOnly: true,
+        }),
       ],
     });
   }

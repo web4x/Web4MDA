@@ -36,7 +36,13 @@
     ],
     "relationships": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/6b7aaa81-381c-4936-88d1-4f8ec0ab1e1d",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/fe4e07f7-bedf-4aa8-bdd0-c4be74d0af6a"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/fe4e07f7-bedf-4aa8-bdd0-c4be74d0af6a",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/5d70e15a-44cd-42ea-93ba-a5cc8a0bea09",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/5ed5176b-c873-437c-b549-811ae85a47b0",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/dfcd2b00-3774-4254-9e98-2ba6517334ed",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/858ae100-319d-43c1-a118-5aafcb6e89bd",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/5803b70a-8210-4f05-ae7c-5e9e1423fbd3",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/875df899-f181-4278-b057-f29cae7d4e1e"
     ],
     "typeAliases": [],
     "links": [

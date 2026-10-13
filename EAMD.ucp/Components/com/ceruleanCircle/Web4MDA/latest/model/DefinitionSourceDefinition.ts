@@ -2,6 +2,7 @@ import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
+import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
  * The model source of `DefinitionSource` (spec 12 rule 4, Tron Q1): one file per class, in its owning component's `model/`.
@@ -227,6 +228,39 @@ export class DefinitionSourceDefinition {
             "return /['\\u0000-\\u001f]/.test(text) ? JSON.stringify(text) : `'${text.replace(/\\\\/g, '\\\\\\\\')}'`;",
           ],
           visibility: 'private',
+        }),
+      ],
+      relationships: [
+        new RelationshipModel().init({
+          uuid: 'ff471fa9-3ce9-4593-a0d5-f8b9be85e6b1',
+          name: 'uses ClassModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ClassModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+          isTypeOnly: true,
+        }),
+        new RelationshipModel().init({
+          uuid: '14fb65e7-43d5-4aae-be52-8424d3bfa5f7',
+          name: 'uses ItemModel',
+          kind: 'dependency',
+          source: '',
+          target: 'ItemModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '636bbcd5-4967-490f-b1aa-417d621cbd44',
+          name: 'uses Defaults',
+          kind: 'dependency',
+          source: '',
+          target: 'Defaults',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
         }),
       ],
     });

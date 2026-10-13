@@ -43,6 +43,26 @@ export class M3ElementDefinition {
           redefines: '',
           initializer: '',
         }),
+        new RelationshipModel().init({
+          uuid: '67456e8e-24cc-42c2-bbd5-34afe6259cb8',
+          name: 'uses Model',
+          kind: 'dependency',
+          source: '',
+          target: 'Model',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '8940b319-5ac6-4d5e-b7dc-c160d83b4965',
+          name: 'uses UcpComponent',
+          kind: 'dependency',
+          source: '',
+          target: 'UcpComponent',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
       ],
     });
   }

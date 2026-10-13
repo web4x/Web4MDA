@@ -30,7 +30,9 @@
     "attributes": [],
     "methods": [],
     "relationships": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/536e6026-09cb-4749-bfde-25941d9cde5d"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/536e6026-09cb-4749-bfde-25941d9cde5d",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/67456e8e-24cc-42c2-bbd5-34afe6259cb8",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/8940b319-5ac6-4d5e-b7dc-c160d83b4965"
     ],
     "typeAliases": [],
     "links": [
