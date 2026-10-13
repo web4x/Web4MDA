@@ -457,3 +457,86 @@ describe('prune never deletes an orphan a LIVE process uses — /proc cwd + open
     expect(new Scratch().isInUse(`${plain.home}Moved.test`, null)).toBe(false);
   });
 });
+
+/**
+ * The RUN START also wipes the fixed tool tmp (`Scratch.run`) — and it must keep exactly what prune keeps (oopPO, 2026-10-13):
+ * a CLONE-SHAPED entry (it holds `.git`: its owner removes it) and an entry a LIVE process uses. Before this, the wipe removed
+ * EVERY tmp entry, so a working clone in the tool tmp died at the next outermost run. Real children, real wipe, a seed per guard.
+ */
+describe('the run start\'s tool-tmp WIPE keeps a clone (.git) and an entry a LIVE process uses — prune\'s two guards (oopPO, 2026-10-13)', () => {
+  /** A tool tmp holding a clone-shaped `Peer-clone`, a plain dead `Leftover`, and the child that may be inside the clone. */
+  class LiveTmp {
+    dir = '';
+    child: ReturnType<typeof Child.spawn> | undefined = undefined;
+    constructor() {}
+    init(name: string): this {
+      this.dir = `${new Scratch().at(import.meta.url).fixture(name)}/tmp`;
+      mkdirSync(`${this.dir}/Peer-clone/.git`, { recursive: true });
+      mkdirSync(`${this.dir}/Peer-clone/logs`, { recursive: true });
+      mkdirSync(`${this.dir}/Leftover`, { recursive: true });
+      return this;
+    }
+    get entry(): string {
+      return `${this.dir}/Peer-clone`;
+    }
+    start(): this {
+      this.child = Child.spawn('sleep', ['30'], { cwd: `${this.entry}/logs`, stdio: 'ignore' });
+      for (let i = 0; i < 100 && !new Scratch().isInUse(this.entry); i += 1) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+      return this;
+    }
+    stop(): void {
+      this.child?.kill('SIGKILL');
+      for (let i = 0; i < 100 && new Scratch().isInUse(this.entry); i += 1) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 20);
+    }
+    wipe(scratch: Scratch = new Scratch()): string[] {
+      return scratch.wipe(this.dir).sort();
+    }
+  }
+
+  it('(a) an IDLE clone (holds .git, no process inside) SURVIVES the run start\'s wipe; the plain leftover goes; a wipe without the clone rule deletes it (seed -> RED)', () => {
+    const idle = new LiveTmp().init('wipe-idle-clone');
+    expect([new Scratch().isClone(idle.entry), new Scratch().isInUse(idle.entry)]).toEqual([true, false]);
+    expect(idle.wipe(), 'kept: a clone is its owner\'s to remove').toEqual(['Leftover']);
+    expect(existsSync(idle.entry)).toBe(true);
+    class CloneBlind extends Scratch {
+      override isClone(): boolean {
+        return false;
+      }
+    }
+    expect(idle.wipe(new CloneBlind()), 'the seed: the clone rule taken out').toEqual(['Peer-clone']);
+    expect(existsSync(idle.entry), 'without the rule the idle clone is GONE').toBe(false);
+  });
+
+  it('(b) a NON-clone entry a running child has its CWD inside SURVIVES the wipe; a wipe without the liveness rule deletes it (seed -> RED)', () => {
+    const live = new LiveTmp().init('wipe-live-cwd');
+    rmSync(`${live.entry}/.git`, { recursive: true, force: true }); // only liveness can save it
+    live.start();
+    try {
+      expect(new Scratch().isInUse(live.entry), 'the live cwd is measured').toBe(true);
+      expect(live.wipe(), 'kept: a live process is inside').toEqual(['Leftover']);
+      expect(existsSync(live.entry)).toBe(true);
+      class LiveBlind extends Scratch {
+        override isInUse(): boolean {
+          return false;
+        }
+      }
+      expect(live.wipe(new LiveBlind()), 'the seed: the liveness rule taken out').toEqual(['Peer-clone']);
+      expect(existsSync(live.entry)).toBe(false);
+    } finally {
+      live.stop();
+    }
+  });
+
+  it('(c) a DEAD NON-CLONE entry is still WIPED — the run starts from nothing; a wipe that keeps everything fails here (seed -> RED)', () => {
+    const dead = new LiveTmp().init('wipe-dead');
+    rmSync(`${dead.entry}/.git`, { recursive: true, force: true });
+    class Hoarder extends Scratch {
+      override isInUse(): boolean {
+        return true;
+      }
+    }
+    expect(dead.wipe(new Hoarder()), 'the seed: nothing wiped').toEqual([]);
+    expect(dead.wipe(), 'the rule: dead plain entries go').toEqual(['Leftover', 'Peer-clone']);
+    expect(readdirSync(dead.dir)).toEqual([]);
+  });
+});

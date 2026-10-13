@@ -140,9 +140,26 @@ export class Scratch {
   prune(home: string): string[] {
     const gen = home.replace(/\/$/, '');
     const used = this.usedPaths();
-    const gone = this.orphans(home).filter((n) => !this.isClone(`${gen}/${n}`) && !this.isInUse(`${gen}/${n}`, used));
+    const gone = this.orphans(home).filter((n) => !this.keeps(`${gen}/${n}`, used));
     for (const n of gone) rmSync(`${gen}/${n}`, { recursive: true, force: true });
     return gone;
+  }
+
+  /**
+   * Empties `dir` — the run start's tool tmp (`Scratch.run`) — except what prune keeps: a CLONE-SHAPED entry and an entry a
+   * LIVE process uses (oopPO, 2026-10-13: the wipe had removed every entry, so a working clone in the tool tmp died at the
+   * next outermost run). Answers the entries it removed.
+   */
+  wipe(dir: string): string[] {
+    const used = this.usedPaths();
+    const gone = readdirSync(dir).filter((n) => !this.keeps(`${dir}/${n}`, used));
+    for (const n of gone) rmSync(`${dir}/${n}`, { recursive: true, force: true });
+    return gone;
+  }
+
+  /** The two guards every run-start removal obeys (prune and the tool-tmp wipe): a clone is its owner's; a used entry is a live process's. */
+  private keeps(path: string, used: string[] | null): boolean {
+    return this.isClone(path) || this.isInUse(path, used);
   }
 
   /** Whether `path` is CLONE-SHAPED — it holds `.git`: someone's working copy, removed only by its owner (step 1b). */
@@ -248,7 +265,7 @@ export class Scratch {
     if (!nested) {
       process.env.WEB4MDA_RUN = String(process.pid);
       scratch.lock(scratch.home);
-      for (const entry of readdirSync(scratch.tmp)) rmSync(`${scratch.tmp}/${entry}`, { recursive: true, force: true });
+      scratch.wipe(scratch.tmp);
     }
     process.env.TMPDIR = scratch.tmp;
     return () => {
