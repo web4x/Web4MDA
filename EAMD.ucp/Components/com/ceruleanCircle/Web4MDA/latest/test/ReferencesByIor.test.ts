@@ -41,6 +41,8 @@ const ends: End[] = []; // the REFERENCE ends (cases A / LINK / B, the toJSON pa
 const partEnds: End[] = [];
 const derivedEnds: End[] = [];
 const skipped: string[] = []; // unclassified ends, COUNTED and NAMED, never dropped silently
+let iterated = 0; // every relationship the loop VISITS, counted independently of the buckets (oopTester F1)
+let lines = 0; // relationships that are LINES (generalization, realization, instanceOf, dependency) — counted, never judged as ends
 /**
  * ONE scratch store for every store-path arm of this file (RUN B, measured): every store under this file's Scratch owner shares
  * ONE `type/` link tree, so a SECOND store holding a unit the first already stored is refused as a name collision (the (c) read
@@ -112,6 +114,11 @@ beforeAll(() => {
   for (const [name, M] of models) {
     const kinds = new EndKinds().init(M);
     for (const r of loaded.models.find((c) => c.name === name)?.relationships ?? []) {
+      iterated += 1;
+      if (!EndKinds.isEnd(String(r.kind))) {
+        lines += 1;
+        continue;
+      }
       const end = { model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n') };
       const kind = kinds.kindOf(r.name);
       if (kind === 'reference') all.push(end);
@@ -271,8 +278,22 @@ describe('RUN B — reference gates 3-case by DERIVED kind (plan 2026-10-14 l.68
     expect(counts.A + counts.LINK + counts.B, 'non-vacuous: reference ends present').toBeGreaterThan(0);
     const keys = [...ends, ...partEnds, ...derivedEnds].map((e) => `${e.model}.${e.name}`);
     expect(new Set([...keys, ...skipped]).size, 'DISJOINT: no end in two cases').toBe(keys.length + skipped.length);
+    expect(EndKinds.gaps(skipped, counts.A + counts.LINK + counts.B + counts.C + counts.derived + lines, iterated), `SKIPPED must be 0; ${JSON.stringify(counts)} + lines ${lines} of ${iterated} visited`).toEqual([]);
     expect(derivedEnds.filter((e) => e.family).map((e) => `${e.model}.${e.name}`), 'a DERIVED end leaked into toJSON (ruling 3 (ii)) - RED by name').toEqual([]);
     expect(ends.filter((e) => partEnds.some((p) => p.model === e.model && p.name === e.name)), 'a part end judged on the toJSON path').toEqual([]);
+  });
+
+  it('F1 is FAILABLE (seed by injection): an end with no derived kind REDs BY NAME, and a lost end REDs the count', () => {
+    class SeededModel {
+      toJSON(): object {
+        return {};
+      }
+    }
+    const kind = new EndKinds().init(SeededModel).kindOf('ghost'); // no partEnds, no derivedEnds, absent from toJSON
+    expect(kind).toBe('unclassified');
+    expect(EndKinds.gaps(kind === 'unclassified' ? ['SeededModel.ghost'] : [], 0, 0)).toEqual(['SeededModel.ghost: no derived kind (not in partEnds, not in derivedEnds, not a toJSON key)']);
+    expect(EndKinds.gaps([], 4, 5), 'SEED: one visited end lost from every bucket').toEqual(['1 visited end(s) in no bucket (bucketed 4 of 5)']);
+    expect(EndKinds.gaps([], 5, 5), 'unseeded: clean').toEqual([]);
   });
 
   it('(C) every PART end is stored BY REFERENCE on the STORE path (spec/model-json.md rule C): put → the owner keeps its parts as TYPED IOR strings, never by value', async () => {

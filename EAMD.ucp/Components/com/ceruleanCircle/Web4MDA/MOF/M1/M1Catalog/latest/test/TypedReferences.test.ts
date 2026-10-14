@@ -114,6 +114,11 @@ const concrete = new Map<string, Ctor>();
 const ends: End[] = []; // the REFERENCE ends (the toJSON path)
 /** RUN B (plan 2026-10-14 l.68): part ends are case C — judged on the STORE path (put → get), never as toJSON references. */
 const partEnds: End[] = [];
+/** F2 (oopTester review of 936ad0032): no end leaves the loop uncounted — derived ends and unclassified ends are COUNTED and NAMED. */
+const derivedNames: string[] = [];
+const unclassifiedNames: string[] = [];
+let visited = 0;
+let lines = 0; // LINES (generalization, realization, instanceOf, dependency): counted, never judged as ends
 
 const parts = new PartInstances().init(catalog.classes());
 
@@ -171,7 +176,14 @@ beforeAll(async () => {
   for (const [name, M] of models) {
     const kinds = new EndKinds().init(M);
     for (const r of catalog.classNamed(name).relationships) {
+      visited += 1;
+      if (!EndKinds.isEnd(String(r.kind))) {
+        lines += 1;
+        continue;
+      }
       const derivedKind = kinds.kindOf(r.name);
+      if (derivedKind === 'derived') derivedNames.push(`${name}.${r.name}`);
+      if (derivedKind === 'unclassified') unclassifiedNames.push(`${name}.${r.name}`);
       if (derivedKind === 'part') partEnds.push({ model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n'), kind: 'exact', subclasses: [] });
       if (derivedKind !== 'reference') continue;
       const target = (await live(r.target)) as Function;
@@ -195,6 +207,20 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     for (const n of KNOWN_REFUSING) expect(of('refuse'), `derived REFUSING ends must contain ${n}`).toContain(n);
     for (const n of KNOWN_RESIDUALS) expect(of('residual'), `derived DECLARED-CLASS residual ends must contain ${n}`).toContain(n);
     expect(of('derived').length, 'at least one abstract end with exactly one concrete subclass (IorModel.profiles)').toBeGreaterThan(0);
+    // F2: every visited relationship end is in exactly one derived-kind bucket; SKIPPED (unclassified) is 0, BY NAME
+    expect(EndKinds.gaps(unclassifiedNames, ends.length + partEnds.length + derivedNames.length + lines, visited), `SKIPPED must be 0: reference ${ends.length} + part ${partEnds.length} + derived ${derivedNames.length} + lines ${lines} of ${visited} visited`).toEqual([]);
+  });
+
+  it('F2 is FAILABLE (seed by injection): a derived or unclassified end dropped from the count REDs, an unclassified end REDs BY NAME', () => {
+    class SeededModel {
+      toJSON(): object {
+        return {};
+      }
+    }
+    expect(new EndKinds().init(SeededModel).kindOf('ghost'), 'an end in no partEnds / derivedEnds / toJSON').toBe('unclassified');
+    expect(EndKinds.gaps(['SeededModel.ghost'], 0, 1)).toEqual(['SeededModel.ghost: no derived kind (not in partEnds, not in derivedEnds, not a toJSON key)', '1 visited end(s) in no bucket (bucketed 0 of 1)']);
+    expect(EndKinds.gaps([], ends.length + partEnds.length + lines, ends.length + partEnds.length + derivedNames.length + lines + 1), 'SEED: the old `continue` - a derived end visited but never counted').not.toEqual([]);
+    expect(EndKinds.gaps([], 3, 3), 'unseeded: clean').toEqual([]);
   });
 
   it('UNSET references: every model round-trips on BOTH paths without a throw (failures named)', () => {

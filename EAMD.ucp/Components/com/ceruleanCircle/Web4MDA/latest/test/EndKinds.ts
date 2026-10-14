@@ -26,6 +26,28 @@ export class EndKinds {
     return this.stored.has(end) ? 'reference' : 'unclassified';
   }
 
+  /**
+   * Is a relationship of modelled `kind` an END (a field the model holds) — or a LINE between classes (inheritance,
+   * realization, instance-of, dependency: drawn, never stored, so never judged as an end)? Decided by the modelled
+   * RelationshipModel.kind, never by the relationship's name (measured on RUN B: 86 of 107 catalog relationships are lines
+   * such as 'extends ItemModel' / 'uses ItemModel' - the old toJSON-key filter dropped them SILENTLY; now they are a counted bucket).
+   */
+  static isEnd(kind: string): boolean {
+    return !['generalization', 'realization', 'instanceOf', 'dependency'].includes(kind);
+  }
+
+  /**
+   * The classification GAPS of a gate's loop (oopTester review of 936ad0032, F1 + F2): every unclassified end BY NAME, and a
+   * count mismatch when the buckets do not account for EVERY visited end (counted independently in the loop — a sum of the
+   * buckets alone is a tautology that cannot catch a lost end). [] = complete. ONE check, shared by both reference gates.
+   */
+  static gaps(unclassified: readonly string[], bucketed: number, visited: number): string[] {
+    return [
+      ...unclassified.map((n) => `${n}: no derived kind (not in partEnds, not in derivedEnds, not a toJSON key)`),
+      ...(bucketed === visited ? [] : [`${visited - bucketed} visited end(s) in no bucket (bucketed ${bucketed} of ${visited})`]),
+    ];
+  }
+
   /** Is `end` a key of the live toJSON — a derived end must never be (rule C amendment, ruling 3 (ii)). */
   isStored(end: string): boolean {
     return this.stored.has(end);
