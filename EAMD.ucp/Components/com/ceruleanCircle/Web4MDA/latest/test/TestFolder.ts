@@ -39,7 +39,7 @@ export class TestFolder {
       'latest/test/SlowReport.ts': '1f160ca6e53cc10e46b7c1ef4a3d60be3a04d41086172d4286736a2d44617213',
       'latest/test/StoreOutputRoots.ts': 'c40e589c300fa5d131c41fa5dcd665f0ac34a82d878d6f8f47e0a8b71a990109',
       'latest/test/TestFolder.ts': '0a1e5f4b64a6f3bd45e2a5186d925c15d624eaaf716906bfc3666d3a0ad32316',
-      'latest/test/TrackedTree.ts': 'b084f1c11a6cc521a4614683dec378d5b2041c7b06e72d28ac22633ddf2c83a1',
+      'latest/test/TrackedTree.ts': '9e8ddc1b6fc31862b5a52e7d757258961e9616f84b1503f6fc074627a6fffe6d',
       'latest/test/fixtures/budget/Slow.fixture.ts': 'a85e57320cb89ee62260f8d7f3d163cf2ebeae4e02f7a2ce079b747b533fcaa5',
       'latest/test/fixtures/budget/vitest.budget.config.ts': 'c28a5e4936de0191f1f68885071aa2a0742da9b71307ca6751d0d0c08334cdb6',
       'MOF/M2/M2OoshClass/latest/test/fixtures/oosh/greeter': '8efef6c3b0ed8a3ca1bd8cd0078a3a69576ecec87f7ac082d2a431a00dde69fe',
@@ -48,7 +48,7 @@ export class TestFolder {
       'latest/test/gates/NoEscapeProbe.ts': '958dc673ec835325ca5dadf142b9c35d54cb43964609bc123c8a1da3db571123',
       'latest/test/gates/NpmTestPorcelainProbe.ts': '9e064697c1e0f684cd32c55f1015c189582e42de717ad64db1e9bcc112b0b2c0',
       'latest/test/gates/ScratchClone.ts': '24ad6839e96d350ce72b040f1198bd7b4d90fad113c46dd34d00590103ece18b',
-      'latest/test/gates/SuiteTreeTouchProbe.ts': '81ba281641d14f695f337a4297802a6d7422315cc0cb3818c7ab9fde43a3c40a',
+      'latest/test/gates/SuiteTreeTouchProbe.ts': '4f680cdb2f7a7ecf89086a3e8f417f1a7412c5f7965576170557c9a1f6b79158',
       'latest/test/gates/WriteRecorder.cjs': 'fac9f86ff87da1dd0b80c20dce8cb206609298c98e3ca926ca5b3df7888fc659',
     };
   }
