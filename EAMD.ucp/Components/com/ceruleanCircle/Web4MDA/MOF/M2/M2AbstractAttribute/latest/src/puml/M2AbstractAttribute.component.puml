@@ -233,4 +233,8 @@ M2ES2020Attribute -up-|> M2AbstractAttribute
 M2MermaidAttribute -up-|> M2AbstractAttribute
 M2PlantUmlAttribute -up-|> M2AbstractAttribute
 M2TypescriptAttribute -up-|> M2AbstractAttribute
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

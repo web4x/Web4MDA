@@ -379,4 +379,12 @@ ScenarioUnit -left-> ScenarioIndex : uses
 ScenarioUnit -left-> Web4MDA : uses
 ScenarioUnit <-right- Web4MDA : usedBy
 ScenarioUnit <-right- ScenarioIndex : usedBy
+ScenarioUnitModel *-- "ior 1" Ior
+ScenarioUnitModel *-- "ownerIor 1" Ior
+ScenarioUnitModel *-- "links 0..n" Link
+ScenarioUnitModel *-- "copies 0..n" Ior
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

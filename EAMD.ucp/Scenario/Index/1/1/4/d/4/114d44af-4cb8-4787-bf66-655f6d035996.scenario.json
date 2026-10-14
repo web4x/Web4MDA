@@ -19,6 +19,7 @@
       "const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];",
       "for (const n of nodes) lines.push(`${this.nodeHeader(n)}${placed.includes(n.name) ? ' <<placed>>' : ''}`); // a PLACED unit: modelled, not catalogued",
       "for (const e of edges) lines.push(this.edgeLine(e, nodes));",
+      "lines.push(...this.relationshipLines(nodes)); // spec/puml.md rule 3",
       "lines.push('@enduml');",
       "return lines.join('\\n') + '\\n';"
     ],

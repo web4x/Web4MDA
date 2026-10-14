@@ -265,4 +265,10 @@ Link -left-> DefaultFolder : uses
 Link -left-> Ior : uses
 Link -left-> Web4MDA : uses
 Link <-right- ScenarioUnit : usedBy
+LinkModel *-- "folder 0..1" DefaultFolder
+LinkModel *-- "ior 0..1" Ior
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

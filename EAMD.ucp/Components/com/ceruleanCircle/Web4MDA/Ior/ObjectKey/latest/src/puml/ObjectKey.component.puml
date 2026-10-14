@@ -238,4 +238,9 @@ ObjectKey -left-> RepositoryId : uses
 ObjectKey -left-> Web4MDA : uses
 ObjectKey <-right- InternetProfile : usedBy
 ObjectKey <-right- Ior : usedBy
+ObjectKeyModel *-- "repositoryId 0..1" RepositoryId
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

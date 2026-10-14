@@ -9,4 +9,5 @@ interface Tree<C extends Tree<any> = Tree<any>> extends Interface {
   +children: C [0..n]
   == Methods ==
 }
+Tree --> "parent 0..1" Tree
 @enduml

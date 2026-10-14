@@ -30,4 +30,8 @@ Unit <|.. UcpUnit
 Interface <|-- Unit
 Interface <|-- View
 UcpComponent <|-- Web4MDA : <Web4MDAModel>
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
 @enduml

@@ -13,7 +13,7 @@
     ],
     "returnType": "string",
     "body": [
-      "const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', '@enduml'];",
+      "const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', ...this.relationshipLines([c]), '@enduml'];",
       "return lines.join('\\n') + '\\n';"
     ],
     "visibility": "public",

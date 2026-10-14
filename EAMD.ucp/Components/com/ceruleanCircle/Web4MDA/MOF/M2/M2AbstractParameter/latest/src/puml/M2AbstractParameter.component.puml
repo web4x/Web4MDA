@@ -186,4 +186,8 @@ Unit -up-|> Interface
 Tree -up-|> Interface
 M2AbstractParameter -left-> Web4MDA : uses
 M2AbstractParameter -left-> M3Parameter : uses
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

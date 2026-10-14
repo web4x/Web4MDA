@@ -325,4 +325,8 @@ M2AbstractClass -left-> M1Catalog : uses
 M2AbstractClass -left-> M1Class : uses
 M2AbstractClass -left-> M2TypescriptClass : uses
 M2AbstractClass -left-> M3Class : uses
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

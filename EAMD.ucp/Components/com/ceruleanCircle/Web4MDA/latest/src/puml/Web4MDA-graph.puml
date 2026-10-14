@@ -253,4 +253,22 @@ Namespace <|-- Version
 Interface <|-- View
 UcpComponent <|-- Web4MDA : <Web4MDAModel>
 ItemModel <|-- Web4MDAModel
+Folder *-- "children 0..n" File
+InternetProfileModel *-- "objectKey 1" ObjectKey
+IorModel *-- "typeId 0..1" RepositoryId
+IorModel *-- "profiles 1..n" TaggedProfile
+LinkModel *-- "folder 0..1" DefaultFolder
+LinkModel *-- "ior 0..1" Ior
+ObjectKeyModel *-- "repositoryId 0..1" RepositoryId
+RepositoryIdModel *-- "namespace 1" Namespace
+RepositoryIdModel *-- "version 1" Version
+ScenarioIndexModel *-- "profile 1" InternetProfile
+ScenarioUnitModel *-- "ior 1" Ior
+ScenarioUnitModel *-- "ownerIor 1" Ior
+ScenarioUnitModel *-- "links 0..n" Link
+ScenarioUnitModel *-- "copies 0..n" Ior
+TaggedProfileModel *-- "components 0..n" TaggedComponent
+Tree --> "parent 0..1" Tree
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
 @enduml

@@ -187,4 +187,8 @@ File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
 RadicalOopGate -left-> Web4MDA : uses
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

@@ -357,4 +357,8 @@ M2TypescriptClass <-right- M2ThinglishTypescriptClass : usedBy
 M2TypescriptClass <-right- M1Catalog : usedBy
 M2AbstractClass -up-|> M2TypescriptClass
 M2ThinglishTypescriptClass -up-|> M2TypescriptClass
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

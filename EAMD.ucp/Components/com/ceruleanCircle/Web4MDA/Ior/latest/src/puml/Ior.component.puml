@@ -477,4 +477,11 @@ Ior <-right- ScenarioUnit : usedBy
 Ior <-right- SecureTransport : usedBy
 Ior <-right- UnknownTaggedComponent : usedBy
 Ior <-right- InternetProfile : usedBy
+IorModel *-- "typeId 0..1" RepositoryId
+IorModel *-- "profiles 1..n" TaggedProfile
+TaggedProfileModel *-- "components 0..n" TaggedComponent
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml
