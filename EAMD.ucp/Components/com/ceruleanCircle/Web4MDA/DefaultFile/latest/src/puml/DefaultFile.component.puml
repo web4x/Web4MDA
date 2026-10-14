@@ -2,7 +2,33 @@
 ' DefaultFile.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title DefaultFile component: 4 units, 9 above, 2 left, 7 right, 2 below
 package "DefaultFile component" {
-package "layer2" {
+package "layer4" as layer4 {
+class BrowserFile {
+  == Attributes ==
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +read(): Promise<string>
+  +write(text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
+}
+}
+package "layer3" as layer3 {
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+}
+}
+package "layer2" as layer2 {
 class DefaultFile {
   == Attributes ==
   == Properties ==
@@ -37,33 +63,9 @@ class NodeJSFile {
   +copyTo(target: string): Promise<this>
 }
 }
-package "layer3" {
-interface File {
-  == Attributes ==
-  == Properties ==
-  +{abstract} path: string
-  == Relationships ==
-  == Collections ==
-  == Methods ==
 }
-}
-package "layer4" {
-class BrowserFile {
-  == Attributes ==
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
-  +read(): Promise<string>
-  +write(text: string): Promise<this>
-  +exists(): Promise<boolean>
-  +remove(): Promise<this>
-  +link(_target: string): Promise<this>
-  +copyTo(_target: string): Promise<this>
-}
-}
-}
+layer4 -[hidden]down- layer3
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]
@@ -416,6 +418,6 @@ DefaultFile <-right- M1Sample : usedBy
 DefaultFile <-right- M2OoshClass : usedBy
 DefaultFile <-right- OoshUnit : usedBy
 DefaultFile <-right- M1Catalog : usedBy
-BrowserFile -up-|> DefaultFile
+BrowserFile -[norank]-|> DefaultFile
 NodeJSFile -up-|> DefaultFile
 @enduml

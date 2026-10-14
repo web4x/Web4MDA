@@ -63,18 +63,22 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const lines = ['@startuml', `' ${centre.name}.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source`, `title ${centre.name} component: ${units.length} units, ${above.length} above, ${left.length} left, ${right.length} right, ${below.length} below`];
     const declared = new Set(units.map((u) => u.name));
     lines.push(`package "${centre.name} component" {`); // CENTRE: the component boundary, its units grouped by layer (ruling 4)
-    for (const [layer, members] of Object.entries(layers)) lines.push(`package "${layer}" {`, ...members.flatMap((u) => this.boxLines(u, '')), '}');
+    const stack = Object.entries(layers).sort(([a], [b]) => Number(b.replace(/\D/g, '')) - Number(a.replace(/\D/g, ''))); // spec/puml.md rule 5: layer 5 at the TOP, layer 1 at the BOTTOM
+    for (const [layer, members] of stack) lines.push(`package "${layer}" as ${layer} {`, ...members.flatMap((u) => this.boxLines(u, '')), '}');
     lines.push('}');
+    for (let i = 1; i < stack.length; i++) lines.push(`${stack[i - 1]?.[0] ?? ''} -[hidden]down- ${stack[i]?.[0] ?? ''}`); // rule 5: ONE layout-only link to the NEXT LOWER present layer (absent layers skipped, the chain unbroken)
+    const depth = new Map(); // rule 5 (oopPO ruling 2026-10-14): the MODEL's layer of every boundary unit; a subclass in a HIGHER layer than its base gets a layout-neutral [norank] edge, so the stack wins and the arrow is still drawn
+    for (const [layer, members] of stack) for (const u of members) depth.set(u.name, Number(layer.replace(/\D/g, '')));
     for (const n of above) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));
     for (const n of above) declared.add(n.name);
     for (const n of [...left, ...right]) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ' <<component>>'));
     for (const n of [...left, ...right]) declared.add(n.name);
     for (const n of below) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));
     const tree = [centre, ...above]; // ABOVE: the modelled generalization / realization edges of the inheritance tree, pointing up
-    for (const n of tree) for (const r of n.relationships) if ((r.kind === 'generalization' || r.kind === 'realization') && tree.some((t) => t.name === this.bare(r.target))) lines.push(`${n.name} ${r.kind === 'realization' ? '.up.|>' : '-up-|>'} ${this.bare(r.target)}`);
+    for (const n of tree) for (const r of n.relationships) if ((r.kind === 'generalization' || r.kind === 'realization') && tree.some((t) => t.name === this.bare(r.target))) lines.push(`${n.name} ${depth.get(n.name) > depth.get(this.bare(r.target)) ? (r.kind === 'realization' ? '.[norank].|>' : '-[norank]-|>') : (r.kind === 'realization' ? '.up.|>' : '-up-|>')} ${this.bare(r.target)}`);
     for (const n of left) lines.push(`${centre.name} -left-> ${n.name} : uses`); // LEFT: the components we depend on (spec/puml.md rule 4)
     for (const n of right) lines.push(`${centre.name} <-right- ${n.name} : usedBy`); // RIGHT: the components depending on us (edge from them to us; rule 4)
-    for (const n of below) lines.push(`${n.name} -up-|> ${centre.name}`); // BELOW: the direct subclasses, exactly one level
+    for (const n of below) lines.push(`${n.name} ${depth.get(n.name) > depth.get(centre.name) ? '-[norank]-|>' : '-up-|>'} ${centre.name}`); // BELOW: the direct subclasses, exactly one level
     lines.push('@enduml');
     return lines.join('\n') + '\n';
   }

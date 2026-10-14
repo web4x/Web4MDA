@@ -2,7 +2,7 @@
 ' M1Catalog.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M1Catalog component: 1 units, 9 above, 12 left, 10 right, 0 below
 package "M1Catalog component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M1Catalog {
   == Attributes ==
   == Properties ==

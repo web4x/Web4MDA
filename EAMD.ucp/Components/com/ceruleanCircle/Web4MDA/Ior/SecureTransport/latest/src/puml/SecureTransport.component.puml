@@ -2,20 +2,7 @@
 ' SecureTransport.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title SecureTransport component: 2 units, 10 above, 1 left, 1 right, 0 below
 package "SecureTransport component" {
-package "layer2" {
-class SecureTransport {
-  == Attributes ==
-  == Properties ==
-  +port: number
-  +isTlsRequired: boolean
-  +json: Record<string, unknown>
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
-}
-}
-package "layer3" {
+package "layer3" as layer3 {
 class SecureTransportModel {
   == Attributes ==
   +tag: number
@@ -28,7 +15,21 @@ class SecureTransportModel {
   +constructor()
 }
 }
+package "layer2" as layer2 {
+class SecureTransport {
+  == Attributes ==
+  == Properties ==
+  +port: number
+  +isTlsRequired: boolean
+  +json: Record<string, unknown>
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
 }
+}
+}
+layer3 -[hidden]down- layer2
 abstract class TaggedComponent<M> {
   == Attributes ==
   == Properties ==

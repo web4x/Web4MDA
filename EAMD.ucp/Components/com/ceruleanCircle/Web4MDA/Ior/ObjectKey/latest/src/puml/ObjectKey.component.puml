@@ -2,7 +2,19 @@
 ' ObjectKey.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title ObjectKey component: 2 units, 9 above, 2 left, 2 right, 0 below
 package "ObjectKey component" {
-package "layer2" {
+package "layer3" as layer3 {
+class ObjectKeyModel {
+  == Attributes ==
+  +instanceUuid: string
+  == Properties ==
+  == Relationships ==
+  +repositoryId: RepositoryId [0..1]
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class ObjectKey {
   == Attributes ==
   == Properties ==
@@ -15,19 +27,8 @@ class ObjectKey {
   +toString(): string
 }
 }
-package "layer3" {
-class ObjectKeyModel {
-  == Attributes ==
-  +instanceUuid: string
-  == Properties ==
-  == Relationships ==
-  +repositoryId: RepositoryId [0..1]
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

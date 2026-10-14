@@ -2,7 +2,7 @@
 ' M2AbstractCollection.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M2AbstractCollection component: 1 units, 10 above, 3 left, 2 right, 1 below
 package "M2AbstractCollection component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M2AbstractCollection {
   == Attributes ==
   == Properties ==

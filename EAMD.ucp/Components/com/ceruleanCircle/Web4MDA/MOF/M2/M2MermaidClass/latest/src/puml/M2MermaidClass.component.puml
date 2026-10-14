@@ -2,7 +2,7 @@
 ' M2MermaidClass.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M2MermaidClass component: 1 units, 10 above, 5 left, 1 right, 0 below
 package "M2MermaidClass component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M2MermaidClass {
   == Attributes ==
   == Properties ==

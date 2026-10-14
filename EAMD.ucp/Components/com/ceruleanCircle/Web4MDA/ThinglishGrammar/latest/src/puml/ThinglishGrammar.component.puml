@@ -2,7 +2,22 @@
 ' ThinglishGrammar.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title ThinglishGrammar component: 2 units, 9 above, 7 left, 0 right, 0 below
 package "ThinglishGrammar component" {
-package "layer2" {
+package "layer3" as layer3 {
+class ThinglishGrammarModel {
+  == Attributes ==
+  +ebnf: string
+  +elements: Record<string, string>
+  +held: Record<string, string>
+  +instances: Record<string, string>
+  +modifiers: Record<string, string[]>
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class ThinglishGrammar {
   == Attributes ==
   == Properties ==
@@ -22,22 +37,8 @@ class ThinglishGrammar {
   +namespaceOf(value: string): Namespace
 }
 }
-package "layer3" {
-class ThinglishGrammarModel {
-  == Attributes ==
-  +ebnf: string
-  +elements: Record<string, string>
-  +held: Record<string, string>
-  +instances: Record<string, string>
-  +modifiers: Record<string, string[]>
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

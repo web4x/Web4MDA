@@ -2,7 +2,7 @@
 ' M3Class.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M3Class component: 1 units, 10 above, 4 left, 10 right, 0 below
 package "M3Class component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M3Class {
   == Attributes ==
   -relationships: M3Relationship[]

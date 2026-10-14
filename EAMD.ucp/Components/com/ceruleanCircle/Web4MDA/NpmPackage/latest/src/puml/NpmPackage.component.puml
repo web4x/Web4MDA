@@ -2,7 +2,26 @@
 ' NpmPackage.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title NpmPackage component: 2 units, 9 above, 3 left, 1 right, 0 below
 package "NpmPackage component" {
-package "layer2" {
+package "layer3" as layer3 {
+class NpmPackageModel {
+  == Attributes ==
+  +version: string
+  +isPrivate: boolean
+  +license: string
+  +moduleType: string
+  +main: string
+  +types: string
+  +engineNode: string
+  +startCommand: string
+  +testCommand: string
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class NpmPackage {
   == Attributes ==
   -dependencyUnits: NpmDependency[]
@@ -23,26 +42,8 @@ class NpmPackage {
   +{static} start(argv: readonly string[], entry: string): boolean
 }
 }
-package "layer3" {
-class NpmPackageModel {
-  == Attributes ==
-  +version: string
-  +isPrivate: boolean
-  +license: string
-  +moduleType: string
-  +main: string
-  +types: string
-  +engineNode: string
-  +startCommand: string
-  +testCommand: string
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

@@ -2,7 +2,18 @@
 ' PlantUmlServer.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title PlantUmlServer component: 2 units, 9 above, 1 left, 4 right, 0 below
 package "PlantUmlServer component" {
-package "layer2" {
+package "layer3" as layer3 {
+class PlantUmlServerModel {
+  == Attributes ==
+  +url
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class PlantUmlServer {
   == Attributes ==
   -alphabet: string
@@ -20,18 +31,8 @@ class PlantUmlServer {
   -char(n: number): string
 }
 }
-package "layer3" {
-class PlantUmlServerModel {
-  == Attributes ==
-  +url
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

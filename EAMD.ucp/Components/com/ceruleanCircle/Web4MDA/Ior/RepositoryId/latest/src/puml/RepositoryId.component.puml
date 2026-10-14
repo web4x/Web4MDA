@@ -2,7 +2,19 @@
 ' RepositoryId.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title RepositoryId component: 2 units, 9 above, 3 left, 2 right, 0 below
 package "RepositoryId component" {
-package "layer2" {
+package "layer3" as layer3 {
+class RepositoryIdModel {
+  == Attributes ==
+  == Properties ==
+  == Relationships ==
+  +namespace: Namespace [1]
+  +version: Version [1]
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class RepositoryId {
   == Attributes ==
   == Properties ==
@@ -15,19 +27,8 @@ class RepositoryId {
   +toString(): string
 }
 }
-package "layer3" {
-class RepositoryIdModel {
-  == Attributes ==
-  == Properties ==
-  == Relationships ==
-  +namespace: Namespace [1]
-  +version: Version [1]
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

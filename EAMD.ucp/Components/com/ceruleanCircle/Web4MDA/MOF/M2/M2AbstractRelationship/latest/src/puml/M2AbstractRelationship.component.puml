@@ -2,7 +2,7 @@
 ' M2AbstractRelationship.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M2AbstractRelationship component: 1 units, 9 above, 2 left, 6 right, 1 below
 package "M2AbstractRelationship component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M2AbstractRelationship {
   == Attributes ==
   == Properties ==

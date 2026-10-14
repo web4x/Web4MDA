@@ -2,19 +2,7 @@
 ' NpmDependency.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title NpmDependency component: 2 units, 9 above, 1 left, 1 right, 0 below
 package "NpmDependency component" {
-package "layer2" {
-class NpmDependency {
-  == Attributes ==
-  == Properties ==
-  +range: string
-  +isDev: boolean
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
-}
-}
-package "layer3" {
+package "layer3" as layer3 {
 class NpmDependencyModel {
   == Attributes ==
   +range: string
@@ -26,7 +14,20 @@ class NpmDependencyModel {
   +constructor()
 }
 }
+package "layer2" as layer2 {
+class NpmDependency {
+  == Attributes ==
+  == Properties ==
+  +range: string
+  +isDev: boolean
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
 }
+}
+}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

@@ -2,7 +2,22 @@
 ' ScenarioUnit.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title ScenarioUnit component: 2 units, 9 above, 4 left, 2 right, 0 below
 package "ScenarioUnit component" {
-package "layer2" {
+package "layer3" as layer3 {
+class ScenarioUnitModel {
+  == Attributes ==
+  +model: { uuid?: string; name?: string; [key: string]: unknown }
+  == Properties ==
+  == Relationships ==
+  +ior: Ior [1]
+  +ownerIor: Ior [1]
+  == Collections ==
+  +links: Link [0..n]
+  +copies: Ior [0..n]
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class ScenarioUnit {
   == Attributes ==
   == Properties ==
@@ -28,22 +43,8 @@ class ScenarioUnit {
   +{static} from(json: { ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit
 }
 }
-package "layer3" {
-class ScenarioUnitModel {
-  == Attributes ==
-  +model: { uuid?: string; name?: string; [key: string]: unknown }
-  == Properties ==
-  == Relationships ==
-  +ior: Ior [1]
-  +ownerIor: Ior [1]
-  == Collections ==
-  +links: Link [0..n]
-  +copies: Ior [0..n]
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

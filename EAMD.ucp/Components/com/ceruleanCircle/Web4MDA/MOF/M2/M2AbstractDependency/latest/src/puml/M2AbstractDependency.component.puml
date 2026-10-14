@@ -2,7 +2,7 @@
 ' M2AbstractDependency.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M2AbstractDependency component: 1 units, 11 above, 5 left, 3 right, 0 below
 package "M2AbstractDependency component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M2AbstractDependency {
   == Attributes ==
   -catalog: M1Catalog | undefined
