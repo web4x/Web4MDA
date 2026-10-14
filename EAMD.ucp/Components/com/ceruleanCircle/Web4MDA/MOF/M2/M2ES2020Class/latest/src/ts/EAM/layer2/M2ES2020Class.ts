@@ -164,8 +164,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     if (lines.length > 0) lines.push('');
     lines.push(...this.typeAliasLines(c));
     lines.push(this.classHeader(c));
-    for (const a of c.attributes) lines.push(this.attributeLine(a));
-    if (!c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipFieldLines(this.end(r)));
+    lines.push(...this.fieldLines(c));
     lines.push(...this.constructorLines(c));
     if (c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     for (const m of c.methods.filter((m) => this.renders(m))) {
@@ -200,12 +199,22 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
 
   /** The containment ENDS of a class — the relationships that are members (parent, children); hierarchy relationships are not. */
   protected ends(c: ClassModel): RelationshipModel[] {
-    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy') && r.name !== '');
+    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part') && r.name !== '');
   }
 
   /** The ends rendered as MEMBERS: an end the class implements through its OWN accessor (a leaf's `get children()`) is that accessor. */
   protected fieldEnds(c: ClassModel): RelationshipModel[] {
     return this.ends(c).filter((r) => !c.methods.some((m) => m.name === r.name));
+  }
+
+  /** A class's own fields in DECLARED order (oopPO ruling A1): the attributes, each end placed at its `position` (-1 = after them). */
+  protected fieldLines(c: ClassModel): string[] {
+    const fields = c.attributes.map((a) => [this.attributeLine(a)]);
+    if (c.isInterface) return fields.flat();
+    const ends = this.fieldEnds(c);
+    for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));
+    for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));
+    return fields.flat();
   }
 
   /** The M2 relationship end an M1 relationship is an instance of: a collection when it is to many. */

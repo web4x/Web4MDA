@@ -15,7 +15,7 @@ export type Json<M> = { [K in keyof M as M[K] extends (...a: never[]) => unknown
 
 /**
  * Optional<M, K> — K when attribute K of M has a MEANINGFUL default and may be left out of a JSON: the centrally
- * defaulted keys (`Defaults.defaulted`: uuid, displayName, icon, badge, description, version), and every boolean, array or
+ * defaulted keys (`Defaults.defaulted`: uuid, displayName, icon, badge, description, version, position), and every boolean, array or
  * record (`false`, `[]`, `{}` mean "none"). A string attribute has no meaningful empty — a file without a path, a
  * class without a level — so it is required. (spec/model-json.md AC1 + AC7)
  */
@@ -28,7 +28,7 @@ export type Optional<M, K extends keyof M> = K extends DefaultedKey ? K : M[K] e
 export type Init<M> = { [K in keyof Json<M> as K extends Optional<M, K> ? never : K]: Json<M>[K] } & { [K in keyof Json<M> as K extends Optional<M, K> ? K : never]?: Json<M>[K] };
 
 /** The keys `Defaults` owns a default for (kept in step with `Defaults.defaulted` by the model-json gate). */
-export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version';
+export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version' | 'position';
 
 
 /**

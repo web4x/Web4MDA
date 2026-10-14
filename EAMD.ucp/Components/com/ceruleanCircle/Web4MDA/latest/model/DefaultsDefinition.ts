@@ -32,9 +32,9 @@ export class DefaultsDefinition {
         new MethodModel().init({
           uuid: '2d45661d-4f66-4f4d-be44-e4d0ba2dccc3',
           name: 'defaulted',
-          returnType: "readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']",
+          returnType: "readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position']",
           body: [
-            "return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];",
+            "return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];",
           ],
           visibility: 'public',
           isStatic: true,
@@ -101,6 +101,17 @@ export class DefaultsDefinition {
           returnType: 'string',
           body: [
             "return 'latest';",
+          ],
+          visibility: 'public',
+          isStatic: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '949b4d5e-b610-4080-b3e9-35a853698b08',
+          name: 'position',
+          returnType: 'number',
+          body: [
+            'return -1;',
           ],
           visibility: 'public',
           isStatic: true,

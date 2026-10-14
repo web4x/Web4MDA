@@ -26,13 +26,6 @@ export class ModelUnitDefinition {
           initializer: 'crypto.randomUUID()',
         }),
         new AttributeModel().init({
-          uuid: 'bf740fce-6994-431d-b7eb-5d58fa02211e',
-          name: 'references',
-          type: 'RelationshipModel[]',
-          visibility: 'public',
-          initializer: '[]',
-        }),
-        new AttributeModel().init({
           uuid: 'e383d6d6-d807-4d7e-9a40-82799ea380d9',
           name: 'name',
           type: 'string',
@@ -71,6 +64,17 @@ export class ModelUnitDefinition {
           redefines: '',
           initializer: '',
           isTypeOnly: true,
+        }),
+        new RelationshipModel().init({
+          uuid: 'bf740fce-6994-431d-b7eb-5d58fa02211e',
+          name: 'references',
+          kind: 'part',
+          source: 'ModelUnit',
+          target: 'RelationshipModel',
+          multiplicity: '0..n',
+          redefines: '',
+          initializer: '',
+          position: 1,
         }),
       ],
     });

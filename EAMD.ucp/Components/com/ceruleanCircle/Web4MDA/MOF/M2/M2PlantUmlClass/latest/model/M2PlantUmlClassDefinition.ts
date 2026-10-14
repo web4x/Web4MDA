@@ -196,7 +196,7 @@ export class M2PlantUmlClassDefinition {
           returnType: 'string[]',
           body: [
             'const shown = new Set(nodes.map((n) => n.name));',
-            "return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' ? '*--' : '-->'} \"${r.name} ${r.multiplicity}\" ${this.bare(r.target)}`));",
+            "return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' || r.kind === 'part' ? '*--' : '-->'} \"${r.name} ${r.multiplicity}\" ${this.bare(r.target)}`));",
           ],
           visibility: 'private',
         }),

@@ -1109,22 +1109,19 @@ export class M1Catalog extends UcpComponent<ClassModel> {
   }
 
   /**
-   * S2 (plan 2026-10-10 sub-scenarios by IOR; spec/model-json.md storage rule C): the PART ends of every MODEL class — an
-   * attribute whose type names a catalogued `ModelUnit` (a `UcpUnit` can never be one — the chains are disjoint, so it stays a reference, rule A2). Per model:
-   * member → its part class. DERIVED from the catalog, never a hand list; today ClassModel.imports/attributes/methods/
-   * relationships/typeAliases, MethodModel.parameters, ModelUnit.references. Rendered into each model as `static get partEnds()`.
+   * S2 (plan 2026-10-10 sub-scenarios by IOR; spec/model-json.md storage rule C): the PART ends of every MODEL class — its
+   * relationships of kind `part` (oopPO ruling 2: composition by value, stored as a sub-scenario; spec/thinglish.md §6).
+   * Per model: member → its part class. DERIVED from the catalog's modelled ends, never a hand list and never inferred from
+   * an attribute's type; today ClassModel.imports/attributes/methods/relationships/typeAliases, MethodModel.parameters,
+   * ModelUnit.references. Rendered into each model as `static get partEnds()`.
    */
   partEnds(): Map<string, Record<string, string>> {
     const all = this.view;
     const parent = new Map(all.map((c) => [c.name, c.superclass.replace(/<.*>$/, '')]));
-    const isUnit = (type: string): boolean => all.some((k) => k.name === type) && (type === ModelUnit.name || this.extendsClass(parent, type, ModelUnit.name));
     const found = new Map<string, Record<string, string>>();
     for (const c of all.filter((k) => this.extendsClass(parent, k.name, Model.name))) {
       const ends: Record<string, string> = {};
-      for (const a of c.attributes) {
-        const type = a.type.replace(/\[\]$/, '').replace(/<.*>$/, '');
-        if (isUnit(type)) ends[a.name] = type;
-      }
+      for (const r of c.relationships.filter((e) => e.kind === 'part' && e.name !== '')) ends[r.name] = r.target.replace(/<.*>$/, '');
       if (Object.keys(ends).length > 0) found.set(c.name, ends);
     }
     return found;

@@ -93,11 +93,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
 
   /**
    * spec/puml.md rule 3: every relationship END of a shown node whose TARGET box is also shown, as a LINE — the role name and
-   * multiplicity at the FAR end (`Source --> "parent 0..1" Target`); a containment (`contains`) end as composition (`*--`).
+   * multiplicity at the FAR end (`Source --> "parent 0..1" Target`); a containment (`contains`) or a `part` end (composition by value, spec/thinglish.md §6) as composition (`*--`).
    */
   private relationshipLines(nodes: ClassModel[]): string[] {
     const shown = new Set(nodes.map((n) => n.name));
-    return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' ? '*--' : '-->'} "${r.name} ${r.multiplicity}" ${this.bare(r.target)}`));
+    return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' || r.kind === 'part' ? '*--' : '-->'} "${r.name} ${r.multiplicity}" ${this.bare(r.target)}`));
   }
 
   /**
