@@ -32,6 +32,17 @@ export class M2ThingClassDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: 'a156e8cd-c292-4816-b2fa-5bbe89909d20',
+          name: 'isExecutable',
+          returnType: 'boolean',
+          body: [
+            'return false;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '3f5bfe1c-0711-4dcb-a83b-53e92d5937f8',
           name: 'extensionOf',
           parameters: [

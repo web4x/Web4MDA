@@ -31,6 +31,17 @@ export class M2PlantUmlClassDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '3230c4ff-2f33-446c-b7e9-56c5187762c3',
+          name: 'isExecutable',
+          returnType: 'boolean',
+          body: [
+            'return false;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: 'b3229737-d570-4773-ab6c-f1726b1a058f',
           name: 'sourceOf',
           parameters: [
