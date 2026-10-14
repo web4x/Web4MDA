@@ -3,22 +3,22 @@
   "model": {
     "uuid": "775925fd-9d00-44aa-99c7-479cd1389241",
     "references": [],
-    "name": "uses ItemModel",
-    "displayName": "uses Item Model",
+    "name": "uses FieldModel",
+    "displayName": "uses Field Model",
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
     "kind": "dependency",
     "source": "",
-    "target": "ItemModel",
+    "target": "FieldModel",
     "multiplicity": "1",
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
     "position": -1,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_ItemModel.775925fd-9d00-44aa-99c7-479cd1389241.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/AttributeModel/M2AbstractRelationship/uses_ItemModel.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_FieldModel.775925fd-9d00-44aa-99c7-479cd1389241.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/AttributeModel/M2AbstractRelationship/uses_FieldModel.scenario.json"
     ],
     "copies": []
   },

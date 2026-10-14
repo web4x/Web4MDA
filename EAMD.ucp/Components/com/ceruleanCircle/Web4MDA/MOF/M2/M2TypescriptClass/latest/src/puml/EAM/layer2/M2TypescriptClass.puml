@@ -27,7 +27,7 @@ class M2TypescriptClass extends M2ES2020Class {
   #typeArgumentsReturnType(): string
   #referencesReturnType(): string
   #partsReturnType(): string
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #parameterText(p: ParameterModel): string
   #methodTypeParametersText(m: MethodModel): string
   #returnTypeText(m: MethodModel): string

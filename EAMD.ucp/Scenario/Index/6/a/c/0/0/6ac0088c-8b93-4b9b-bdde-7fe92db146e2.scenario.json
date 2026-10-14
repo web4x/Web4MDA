@@ -23,7 +23,6 @@
     },
     "imports": [],
     "attributes": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/c71df0e6-0671-42dd-9320-94ba46eff044",
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/332700df-3b5e-4a23-8bcb-20e547f37d96"
     ],
     "methods": [
@@ -60,6 +59,9 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/68722ca3-e01a-44ca-9552-e426ef8be841"
     ],
     "typeAliases": [],
+    "states": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/c71df0e6-0671-42dd-9320-94ba46eff044"
+    ],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/FileServer.6ac0088c-8b93-4b9b-bdde-7fe92db146e2.scenario.json"
     ],

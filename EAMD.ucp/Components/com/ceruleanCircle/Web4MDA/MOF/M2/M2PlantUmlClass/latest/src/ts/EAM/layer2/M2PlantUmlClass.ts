@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
@@ -183,7 +184,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   /** ONE box line per attribute: `name: Type` only (spec/puml.md rule 1). */
-  protected override attributeLine(a: AttributeModel): string {
+  protected override attributeLine(a: FieldModel): string {
     return `  ${new M2PlantUmlAttribute().init(a).toSource()}`; // spec/puml.md rule 1: no initializer, so nothing to fold
   }
 

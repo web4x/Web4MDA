@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/js/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../../../../latest/src/js/EAM/layer3/ParameterModel.js';

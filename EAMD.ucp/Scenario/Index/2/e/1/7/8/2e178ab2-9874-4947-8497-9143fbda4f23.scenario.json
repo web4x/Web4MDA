@@ -31,9 +31,11 @@
     "methods": [],
     "relationships": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/a725846f-c5b2-4368-a63f-765b3e737a1d",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/73fef611-c359-4c85-ac53-f738e1ce3966",
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/cd0a24de-d6e3-4500-981b-e569300a6c21"
     ],
     "typeAliases": [],
+    "states": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/RelationshipModel.2e178ab2-9874-4947-8497-9143fbda4f23.scenario.json"
     ],

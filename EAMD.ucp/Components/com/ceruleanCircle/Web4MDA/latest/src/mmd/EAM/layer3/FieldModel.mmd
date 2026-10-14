@@ -1,0 +1,15 @@
+classDiagram
+  %% FieldModel — M1 class d6ebe9c9-f7a2-4b60-945b-878ff15f7336
+  class FieldModel {
+    <<abstract>>
+    +string type
+    +'public' | 'protected' | 'private' visibility
+    +string initializer
+    +string~~ fallbacks
+    +boolean isOverride
+    +boolean isStatic
+    +boolean isReadonly
+    +isState* boolean
+    +constructor()
+  }
+  ItemModel <|-- FieldModel

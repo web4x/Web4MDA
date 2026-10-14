@@ -1,0 +1,44 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e86a01ec-1f16-4cf7-88db-364372a2c0c6",
+  "model": {
+    "uuid": "e86a01ec-1f16-4cf7-88db-364372a2c0c6",
+    "references": [],
+    "name": "M2AbstractState",
+    "displayName": "M2 Abstract State",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "level": "M2",
+    "language": "",
+    "namespace": "com.ceruleanCircle.Web4MDA.MOF.M2",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": true,
+    "typeParameters": [],
+    "typeArguments": {
+      "UcpComponent": [
+        "StateModel"
+      ]
+    },
+    "imports": [],
+    "attributes": [],
+    "methods": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/f6db342c-ab7e-4865-a171-836b7a61269e",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2aba85da-1745-4710-8b13-9e86645a6cde",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/a190ef2e-ae10-43ef-8f07-420794e84fa3"
+    ],
+    "relationships": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/7c870a28-111e-4d63-b190-e728ade7c8fa",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/c2e09d17-c8b1-41df-908b-e4ccd8b9603b",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/ce2579a8-7fc6-4f5f-a8b8-81f338c802ce"
+    ],
+    "typeAliases": [],
+    "states": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/M2AbstractState.e86a01ec-1f16-4cf7-88db-364372a2c0c6.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": ""
+}

@@ -1,0 +1,26 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/0e4b9c7d-2f18-4a35-b6e2-9d7a1c3f5b08",
+  "model": {
+    "uuid": "0e4b9c7d-2f18-4a35-b6e2-9d7a1c3f5b08",
+    "references": [],
+    "name": "extends FieldModel",
+    "displayName": "extends Field Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "generalization",
+    "source": "",
+    "target": "FieldModel",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "position": -1,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/extends_FieldModel.0e4b9c7d-2f18-4a35-b6e2-9d7a1c3f5b08.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/StateModel/M2AbstractRelationship/extends_FieldModel.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/5b0e3d0a-7a4f-4c51-9d0e-2f7c8b6a1e93"
+}

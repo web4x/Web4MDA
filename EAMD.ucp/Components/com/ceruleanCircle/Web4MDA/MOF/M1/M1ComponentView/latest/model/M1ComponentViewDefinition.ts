@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,50 +20,6 @@ export class M1ComponentViewDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: 'a3110d96-6a5d-4187-95da-576b27b7e319',
-          name: 'centreModel',
-          type: 'ClassModel | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: 'ad1e8cf8-e71c-427f-ba34-12a971582cc3',
-          name: 'layered',
-          type: 'Record<string, ClassModel[]>',
-          visibility: 'private',
-          initializer: '{}',
-        }),
-        new AttributeModel().init({
-          uuid: 'c072743b-226d-4375-a0fd-c21375e2b205',
-          name: 'aboveNodes',
-          type: 'ClassModel[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
-        new AttributeModel().init({
-          uuid: 'a9aee32a-70fc-47c5-8cbc-423f928a61eb',
-          name: 'leftNodes',
-          type: 'ClassModel[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
-        new AttributeModel().init({
-          uuid: '7f873e9e-0b8c-445a-966e-8e9dbd841024',
-          name: 'rightNodes',
-          type: 'ClassModel[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
-        new AttributeModel().init({
-          uuid: '5a30c1d9-3f98-4ea3-9a2a-4af156ed3e46',
-          name: 'belowNodes',
-          type: 'ClassModel[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'a25e1612-278d-4240-b5b4-c3707dcebd66',
@@ -517,6 +473,56 @@ export class M1ComponentViewDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: 'a3110d96-6a5d-4187-95da-576b27b7e319',
+          name: 'centreModel',
+          type: 'ClassModel | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 0,
+        }),
+        new StateModel().init({
+          uuid: 'ad1e8cf8-e71c-427f-ba34-12a971582cc3',
+          name: 'layered',
+          type: 'Record<string, ClassModel[]>',
+          visibility: 'private',
+          initializer: '{}',
+          position: 1,
+        }),
+        new StateModel().init({
+          uuid: 'c072743b-226d-4375-a0fd-c21375e2b205',
+          name: 'aboveNodes',
+          type: 'ClassModel[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 2,
+        }),
+        new StateModel().init({
+          uuid: 'a9aee32a-70fc-47c5-8cbc-423f928a61eb',
+          name: 'leftNodes',
+          type: 'ClassModel[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 3,
+        }),
+        new StateModel().init({
+          uuid: '7f873e9e-0b8c-445a-966e-8e9dbd841024',
+          name: 'rightNodes',
+          type: 'ClassModel[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 4,
+        }),
+        new StateModel().init({
+          uuid: '5a30c1d9-3f98-4ea3-9a2a-4af156ed3e46',
+          name: 'belowNodes',
+          type: 'ClassModel[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 5,
         }),
       ],
     });

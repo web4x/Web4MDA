@@ -1,6 +1,7 @@
 import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -16,6 +17,7 @@ import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/lat
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
 import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.js';
 import { M2AbstractDependency } from '../../../../../../M2AbstractDependency/latest/src/ts/EAM/layer2/M2AbstractDependency.js';
+import { M2AbstractState } from '../../../../../../M2AbstractState/latest/src/ts/EAM/layer2/M2AbstractState.js';
 
 /**
  * M2 — the ES2020 class concept: a metaclass whose instances are M1 classes rendered as
@@ -207,13 +209,13 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.ends(c).filter((r) => !c.methods.some((m) => m.name === r.name));
   }
 
-  /** A class's own fields in DECLARED order (oopPO ruling A1): the attributes, each end placed at its `position` (-1 = after them). */
+  /** A class's own fields in DECLARED order (oopPO rulings A1 + 1): the attributes, each end and each STATE placed at its `position` (-1 = after them). */
   protected fieldLines(c: ClassModel): string[] {
     const fields = c.attributes.map((a) => [this.attributeLine(a)]);
     if (c.isInterface) return fields.flat();
-    const ends = this.fieldEnds(c);
-    for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));
-    for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));
+    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
+    for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);
+    for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);
     return fields.flat();
   }
 
@@ -397,7 +399,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.partHeirs.has(name);
   }
 
-  protected attributeLine(a: AttributeModel): string {
+  protected attributeLine(a: FieldModel): string {
     return `  ${new M2ES2020Attribute().init(a).toSource()}`;
   }
 

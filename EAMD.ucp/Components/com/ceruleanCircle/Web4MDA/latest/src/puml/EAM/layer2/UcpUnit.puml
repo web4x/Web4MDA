@@ -2,9 +2,7 @@
 ' UcpUnit — M1 class e994e082-88ea-4c95-8b53-3a149a8b1717
 abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof

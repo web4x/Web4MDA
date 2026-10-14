@@ -8,7 +8,6 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2TypescriptClass.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 
 class M2ThinglishTypescriptClass extends M2TypescriptClass instanceOf M3Class {
-  private attribute js: M2ThinglishClass = new M2ThinglishClass().init()
 
   override property directory: string get {
     return 'thinglish.ts';

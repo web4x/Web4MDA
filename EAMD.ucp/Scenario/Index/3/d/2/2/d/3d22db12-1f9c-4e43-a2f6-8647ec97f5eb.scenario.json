@@ -1,0 +1,26 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/3d22db12-1f9c-4e43-a2f6-8647ec97f5eb",
+  "model": {
+    "uuid": "3d22db12-1f9c-4e43-a2f6-8647ec97f5eb",
+    "references": [],
+    "name": "uses FieldModel",
+    "displayName": "uses Field Model",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "dependency",
+    "source": "",
+    "target": "FieldModel",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "position": -1,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_FieldModel.3d22db12-1f9c-4e43-a2f6-8647ec97f5eb.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/scenarios/M2MermaidClass/M2AbstractRelationship/uses_FieldModel.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/23aeee45-847c-4522-900f-71fee390ac1c"
+}

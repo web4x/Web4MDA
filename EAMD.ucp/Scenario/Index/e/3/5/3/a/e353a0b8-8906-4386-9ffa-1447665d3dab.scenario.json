@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/e353a0b8-8906-4386-9ffa-1447665d3dab",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/e353a0b8-8906-4386-9ffa-1447665d3dab",
   "model": {
     "uuid": "e353a0b8-8906-4386-9ffa-1447665d3dab",
     "references": [],
@@ -15,9 +15,10 @@
     "isOverride": false,
     "isStatic": true,
     "isReadonly": true,
+    "position": 2,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/leafChildren.e353a0b8-8906-4386-9ffa-1447665d3dab.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/M2AbstractAttribute/leafChildren.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractState/latest/leafChildren.e353a0b8-8906-4386-9ffa-1447665d3dab.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/UcpUnit/M2AbstractState/leafChildren.scenario.json"
     ],
     "copies": []
   },

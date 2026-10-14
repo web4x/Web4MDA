@@ -2,12 +2,6 @@
 ' M1ComponentView — M1 class e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc
 class M1ComponentView extends UcpComponent {
   == Attributes ==
-  -centreModel: ClassModel | undefined
-  -layered: Record<string, ClassModel[]>
-  -aboveNodes: ClassModel[]
-  -leftNodes: ClassModel[]
-  -rightNodes: ClassModel[]
-  -belowNodes: ClassModel[]
   == Properties ==
   +units: string[]
   +above: string[]

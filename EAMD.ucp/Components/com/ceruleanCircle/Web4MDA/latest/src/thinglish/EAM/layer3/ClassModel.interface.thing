@@ -6,6 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
 dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
 dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
+dependency com.ceruleanCircle.Web4MDA.StateModel.latest
 dependency com.ceruleanCircle.Web4MDA.TypeAliasModel.latest
 
 interface ClassModel extends ItemModel {
@@ -23,6 +24,7 @@ interface ClassModel extends ItemModel {
   collection methods?: MethodModel part
   collection relationships?: RelationshipModel part
   collection typeAliases?: TypeAliasModel part
+  collection states?: StateModel part
 
   property superclass: string get {
     const g = this.relationships.find((r) => r.kind === 'generalization');

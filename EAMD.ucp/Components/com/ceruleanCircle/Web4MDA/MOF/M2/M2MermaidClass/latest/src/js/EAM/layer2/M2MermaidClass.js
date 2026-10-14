@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/js/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
 import { MethodModel } from '../../../../../../../../latest/src/js/EAM/layer3/MethodModel.js';
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js';

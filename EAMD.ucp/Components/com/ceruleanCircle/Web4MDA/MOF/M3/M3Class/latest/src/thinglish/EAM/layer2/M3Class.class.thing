@@ -8,7 +8,6 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Method.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 
 class M3Class extends M3Element<ClassModel> {
-  private attribute relationships: M3Relationship[] = []
 
   property contained: M3Relationship[] get {
     return this.relationships;

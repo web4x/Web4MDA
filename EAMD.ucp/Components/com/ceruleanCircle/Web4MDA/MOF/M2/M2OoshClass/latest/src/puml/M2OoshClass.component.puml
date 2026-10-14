@@ -34,14 +34,6 @@ class M2OoshClass {
 }
 class M2ES2020Class {
   == Attributes ==
-  -layout: M1Layout | undefined
-  -catalog: M1Catalog | undefined
-  -reflectedOwners: Record<string, string> | undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined
-  -referenceHeirs: Set<string> | undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined
-  -partEnds: Map<string, Record<string, string>> | undefined
-  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
@@ -93,7 +85,7 @@ class M2ES2020Class {
   #partsReturnType(): string
   -partsOf(name: string): Record<string, string>
   -inheritsParts(name: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #constructorLines(c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
   #bodyLine(line: string): string
@@ -106,7 +98,6 @@ class M2ES2020Class {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -130,9 +121,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -228,7 +217,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -288,7 +276,6 @@ class DefaultFolder <<component>> {
 }
 class M3Class <<component>> {
   == Attributes ==
-  -relationships: M3Relationship[]
   == Properties ==
   +contained: M3Relationship[]
   == Relationships ==
@@ -309,21 +296,9 @@ class M1Catalog <<component>> {
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent>
-  -root: DefaultFolder | undefined
-  -pkg: UcpComponent | undefined
-  -latest: Version | undefined
-  -models: Map<string, ClassModel>
-  -owners: Map<string, string>
-  -layers: Map<string, string>
-  -users: Map<string, string[]> | undefined
   -placed: string
   -packageNamed: string
   -packageQualified: string
-  -visiting: Set<string>
-  -decided: Map<string, string>
-  -componentFacts: Map<string, boolean>
-  -places: Map<string, string>
   -cuts: number
   -standIn: boolean
   == Properties ==

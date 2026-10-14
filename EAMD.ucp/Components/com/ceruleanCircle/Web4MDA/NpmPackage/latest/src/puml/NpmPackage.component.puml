@@ -24,7 +24,6 @@ class NpmPackageModel {
 package "layer2" as layer2 {
 class NpmPackage {
   == Attributes ==
-  -dependencyUnits: NpmDependency[]
   == Properties ==
   +dependencies: NpmDependency[]
   +seed: string[]
@@ -46,7 +45,6 @@ class NpmPackage {
 layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -70,9 +68,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -168,7 +164,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -223,7 +218,6 @@ class NpmDependency <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]

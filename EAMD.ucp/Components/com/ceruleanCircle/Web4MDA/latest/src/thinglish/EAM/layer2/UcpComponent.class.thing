@@ -14,7 +14,6 @@ dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.UcpUnit.latest
 
 abstract class UcpComponent<M extends Model = Model> extends UcpUnit<M> implements Displayable, Component, Folder {
-  protected attribute heldUnits: UcpUnit[] = []
   collection children?: UcpUnit contains redefines children
 
   property type: ClassModel | undefined get {

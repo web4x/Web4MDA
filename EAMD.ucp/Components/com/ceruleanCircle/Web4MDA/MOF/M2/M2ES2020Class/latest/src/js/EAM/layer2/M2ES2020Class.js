@@ -1,5 +1,6 @@
 import { Model } from '../../../../../../../../latest/src/js/EAM/layer3/Model.js';
 import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/js/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../../../../latest/src/js/EAM/layer3/ImportModel.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';
@@ -13,6 +14,7 @@ import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/lat
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/js/EAM/layer2/M2AbstractRelationship.js';
 import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/src/js/EAM/layer2/M2ES2020Attribute.js';
 import { M2AbstractDependency } from '../../../../../../M2AbstractDependency/latest/src/js/EAM/layer2/M2AbstractDependency.js';
+import { M2AbstractState } from '../../../../../../M2AbstractState/latest/src/js/EAM/layer2/M2AbstractState.js';
 
 export class M2ES2020Class extends UcpComponent {
   layout = undefined;
@@ -174,9 +176,9 @@ export class M2ES2020Class extends UcpComponent {
   fieldLines(c) {
     const fields = c.attributes.map((a) => [this.attributeLine(a)]);
     if (c.isInterface) return fields.flat();
-    const ends = this.fieldEnds(c);
-    for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));
-    for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));
+    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
+    for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);
+    for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);
     return fields.flat();
   }
 

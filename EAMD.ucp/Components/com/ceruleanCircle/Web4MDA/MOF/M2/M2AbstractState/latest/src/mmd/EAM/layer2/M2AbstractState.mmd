@@ -1,0 +1,9 @@
+classDiagram
+  %% M2AbstractState — M1 class e86a01ec-1f16-4cf7-88db-364372a2c0c6
+  class M2AbstractState {
+    +state StateModel
+    +position number
+    +incorporates$ typeof StateModel
+    +constructor()
+  }
+  UcpComponent <|-- M2AbstractState

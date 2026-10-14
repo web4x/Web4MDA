@@ -21,6 +21,7 @@ class ClassModel extends ItemModel {
   +methods: MethodModel [0..n]
   +relationships: RelationshipModel [0..n]
   +typeAliases: TypeAliasModel [0..n]
+  +states: StateModel [0..n]
   == Methods ==
   +constructor()
   +sourceUnit(packageQualifiedName: string): string

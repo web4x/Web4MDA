@@ -28,6 +28,7 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/6861a85f-c12d-4c9a-b0c1-0f770e1240f2"
     ],
     "typeAliases": [],
+    "states": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/TypeAliasModel.ce1f445d-6fda-4769-8d62-e938fe4c678e.scenario.json"
     ],

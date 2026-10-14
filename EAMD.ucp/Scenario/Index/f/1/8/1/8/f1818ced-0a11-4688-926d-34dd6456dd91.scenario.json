@@ -48,6 +48,7 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/4dc6cba3-1f52-4f81-a7f2-28c6d1ac79e2"
     ],
     "typeAliases": [],
+    "states": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/ThinglishGrammar.f1818ced-0a11-4688-926d-34dd6456dd91.scenario.json"
     ],

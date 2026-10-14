@@ -11,12 +11,6 @@ dependency com.ceruleanCircle.Web4MDA.PlantUmlServer.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
 class M1ComponentView extends UcpComponent<ClassModel> {
-  private attribute centreModel: ClassModel | undefined = undefined
-  private attribute layered: Record<string, ClassModel[]> = {}
-  private attribute aboveNodes: ClassModel[] = []
-  private attribute leftNodes: ClassModel[] = []
-  private attribute rightNodes: ClassModel[] = []
-  private attribute belowNodes: ClassModel[] = []
 
   property units: string[] get {
     return Object.values(this.layered).flat().map((c) => c.name);

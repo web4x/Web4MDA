@@ -17,7 +17,7 @@ class M2TypescriptAttribute {
 class M2AbstractAttribute {
   == Attributes ==
   == Properties ==
-  +attribute: AttributeModel
+  +attribute: FieldModel
   +notationType: string
   +isPrimitive: boolean
   +{static} incorporates: typeof AttributeModel
@@ -30,7 +30,6 @@ class M2AbstractAttribute {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -54,9 +53,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -152,7 +149,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -212,7 +208,7 @@ class M2TypescriptClass <<component>> {
   #typeArgumentsReturnType(): string
   #referencesReturnType(): string
   #partsReturnType(): string
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #parameterText(p: ParameterModel): string
   #methodTypeParametersText(m: MethodModel): string
   #returnTypeText(m: MethodModel): string

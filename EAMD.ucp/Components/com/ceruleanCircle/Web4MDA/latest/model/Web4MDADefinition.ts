@@ -1,5 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,16 +20,6 @@ export class Web4MDADefinition {
       namespace: 'com.ceruleanCircle',
       isEntry: true,
       typeArguments: { UcpComponent: ['Web4MDAModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: 'a034d373-e400-4e08-903a-971fc024a253',
-          name: 'running',
-          type: 'Promise<boolean> | undefined',
-          visibility: 'public',
-          initializer: 'undefined',
-          isStatic: true,
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '9e1cb42c-844c-47a0-a4ca-2ce69ce1d140',
@@ -342,6 +332,17 @@ export class Web4MDADefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: 'a034d373-e400-4e08-903a-971fc024a253',
+          name: 'running',
+          type: 'Promise<boolean> | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+          isStatic: true,
+          position: 0,
         }),
       ],
     });

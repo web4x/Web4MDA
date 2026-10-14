@@ -10,21 +10,9 @@ dependency com.ceruleanCircle.Web4MDA.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 
 class M1Layout extends UcpComponent<FileModel> {
-  static private attribute components: Map<string, new () => UcpComponent> = new Map()
-  private attribute root: DefaultFolder | undefined = undefined
-  private attribute pkg: UcpComponent | undefined = undefined
-  private attribute latest: Version | undefined = undefined
-  private attribute models: Map<string, ClassModel> = new Map()
-  private attribute owners: Map<string, string> = new Map()
-  private attribute layers: Map<string, string> = new Map()
-  private attribute users: Map<string, string[]> | undefined = undefined
   private attribute placed: string = ''
   private attribute packageNamed: string = ''
   private attribute packageQualified: string = ''
-  private attribute visiting: Set<string> = new Set()
-  private attribute decided: Map<string, string> = new Map()
-  private attribute componentFacts: Map<string, boolean> = new Map()
-  private attribute places: Map<string, string> = new Map()
   private attribute cuts: number = 0
   private attribute standIn: boolean = false
 

@@ -1,0 +1,13 @@
+@startuml
+' StateModel — M1 class 5b0e3d0a-7a4f-4c51-9d0e-2f7c8b6a1e93
+class StateModel extends FieldModel {
+  == Attributes ==
+  +position: number
+  == Properties ==
+  +isState: true
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+@enduml

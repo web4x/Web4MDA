@@ -3,7 +3,7 @@
 class M2AbstractAttribute extends UcpComponent {
   == Attributes ==
   == Properties ==
-  +attribute: AttributeModel
+  +attribute: FieldModel
   +notationType: string
   +isPrimitive: boolean
   +{static} incorporates: typeof AttributeModel

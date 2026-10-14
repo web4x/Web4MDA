@@ -4,6 +4,7 @@ import { AttributeModel } from './AttributeModel.class.js';
 import { ImportModel } from './ImportModel.class.js';
 import { MethodModel } from './MethodModel.class.js';
 import { RelationshipModel } from './RelationshipModel.class.js';
+import { StateModel } from './StateModel.class.js';
 import { TypeAliasModel } from './TypeAliasModel.class.js';
 
 export class ClassModel extends ItemModel {
@@ -21,6 +22,7 @@ export class ClassModel extends ItemModel {
   methods: MethodModel[] = [];
   relationships: RelationshipModel[] = [];
   typeAliases: TypeAliasModel[] = [];
+  states: StateModel[] = [];
   constructor() {
     super();
   }
@@ -34,7 +36,7 @@ export class ClassModel extends ItemModel {
   }
 
   static override get partEnds(): Record<string, string> {
-    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel' };
+    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
   }
 
   get superclass(): string {

@@ -3,22 +3,22 @@
   "model": {
     "uuid": "3c8662f7-8ffa-4c98-b2b1-5d352632f9b7",
     "references": [],
-    "name": "extends ItemModel",
-    "displayName": "extends Item Model",
+    "name": "extends FieldModel",
+    "displayName": "extends Field Model",
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
     "kind": "generalization",
     "source": "",
-    "target": "ItemModel",
+    "target": "FieldModel",
     "multiplicity": "1",
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
     "position": -1,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/extends_ItemModel.3c8662f7-8ffa-4c98-b2b1-5d352632f9b7.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/AttributeModel/M2AbstractRelationship/extends_ItemModel.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/extends_FieldModel.3c8662f7-8ffa-4c98-b2b1-5d352632f9b7.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/AttributeModel/M2AbstractRelationship/extends_FieldModel.scenario.json"
     ],
     "copies": []
   },

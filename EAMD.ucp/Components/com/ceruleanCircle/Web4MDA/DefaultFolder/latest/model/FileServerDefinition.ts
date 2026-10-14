@@ -1,5 +1,6 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,13 +22,6 @@ export class FileServerDefinition {
       isEntry: true,
       typeArguments: { UcpComponent: ['FileServerModel'] },
       attributes: [
-        new AttributeModel().init({
-          uuid: 'c71df0e6-0671-42dd-9320-94ba46eff044',
-          name: 'listener',
-          type: '{ close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
         new AttributeModel().init({
           uuid: '332700df-3b5e-4a23-8bcb-20e547f37d96',
           name: 'boundPort',
@@ -550,6 +544,16 @@ export class FileServerDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: 'c71df0e6-0671-42dd-9320-94ba46eff044',
+          name: 'listener',
+          type: '{ close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 0,
         }),
       ],
     });

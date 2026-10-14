@@ -10,8 +10,6 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 
 class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationship {
-  private attribute catalog: M1Catalog | undefined = undefined
-  private attribute snapshot: ClassModel[] | undefined = undefined
 
   property dependantsName: string get {
     return 'dependants';

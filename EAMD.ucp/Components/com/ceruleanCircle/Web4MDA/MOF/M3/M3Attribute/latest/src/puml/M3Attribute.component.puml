@@ -24,7 +24,6 @@ abstract class M3Element<M> {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -48,9 +47,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -146,7 +143,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -173,7 +169,7 @@ class Web4MDA <<component>> {
 class M2AbstractAttribute <<component>> {
   == Attributes ==
   == Properties ==
-  +attribute: AttributeModel
+  +attribute: FieldModel
   +notationType: string
   +isPrimitive: boolean
   +{static} incorporates: typeof AttributeModel
@@ -222,7 +218,6 @@ class M2TypescriptAttribute <<component>> {
 }
 class M3Class <<component>> {
   == Attributes ==
-  -relationships: M3Relationship[]
   == Properties ==
   +contained: M3Relationship[]
   == Relationships ==

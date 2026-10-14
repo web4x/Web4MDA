@@ -2,13 +2,14 @@ namespace com.ceruleanCircle.Web4MDA.MOF.M2
 
 dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.FieldModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Attribute.latest
 
 class M2AbstractAttribute extends UcpComponent<AttributeModel> instanceOf M3Attribute {
 
-  property attribute: AttributeModel get {
-    return this.model instanceof AttributeModel ? this.model : new AttributeModel();
+  property attribute: FieldModel get {
+    return this.model instanceof FieldModel ? this.model : new AttributeModel();
   }
 
   property notationType: string get {

@@ -1,5 +1,6 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,13 +22,6 @@ export class M1GraphDefinition {
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
       attributes: [
-        new AttributeModel().init({
-          uuid: '8352ddf3-01a5-4957-901e-8dd1b7ee902c',
-          name: 'nodes',
-          type: 'ClassModel[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
         new AttributeModel().init({
           uuid: '36a8be4d-67b6-4416-bd51-7b28a42752de',
           name: 'placed',
@@ -517,6 +511,16 @@ export class M1GraphDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '8352ddf3-01a5-4957-901e-8dd1b7ee902c',
+          name: 'nodes',
+          type: 'ClassModel[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 0,
         }),
       ],
     });

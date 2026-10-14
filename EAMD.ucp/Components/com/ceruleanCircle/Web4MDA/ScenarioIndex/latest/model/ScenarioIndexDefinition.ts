@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,15 +21,6 @@ export class ScenarioIndexDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ScenarioIndexModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: '81d80ba5-43cb-4c82-bd70-9522805fd5e3',
-          name: 'roots',
-          type: 'Map<string, NodeJSFolder>',
-          visibility: 'private',
-          initializer: 'new Map()',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '3c4d9372-1c57-4be7-9a23-3ef85f745893',
@@ -1072,6 +1063,16 @@ export class ScenarioIndexDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '81d80ba5-43cb-4c82-bd70-9522805fd5e3',
+          name: 'roots',
+          type: 'Map<string, NodeJSFolder>',
+          visibility: 'private',
+          initializer: 'new Map()',
+          position: 0,
         }),
       ],
     });

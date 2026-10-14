@@ -68,7 +68,6 @@ layer4 -[hidden]down- layer3
 layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -92,9 +91,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -182,7 +179,6 @@ abstract class Interface {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -246,7 +242,6 @@ class DefaultFolder <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -272,7 +267,6 @@ class Web4MDA <<component>> {
 }
 class ScenarioIndex <<component>> {
   == Attributes ==
-  -roots: Map<string, NodeJSFolder>
   == Properties ==
   +profile: InternetProfile | null
   +storeOutput: string
@@ -323,7 +317,6 @@ class ScenarioIndex <<component>> {
 }
 class M1Sample <<component>> {
   == Attributes ==
-  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]

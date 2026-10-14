@@ -22,14 +22,7 @@
       ]
     },
     "imports": [],
-    "attributes": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/a3110d96-6a5d-4187-95da-576b27b7e319",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/ad1e8cf8-e71c-427f-ba34-12a971582cc3",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/c072743b-226d-4375-a0fd-c21375e2b205",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/a9aee32a-70fc-47c5-8cbc-423f928a61eb",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/7f873e9e-0b8c-445a-966e-8e9dbd841024",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/5a30c1d9-3f98-4ea3-9a2a-4af156ed3e46"
-    ],
+    "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/a25e1612-278d-4240-b5b4-c3707dcebd66",
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/1f87f0ac-60ea-4a7c-abfa-79fa40479c58",
@@ -60,6 +53,14 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/fa4c16da-0eae-494d-bd03-dc307f950c6e"
     ],
     "typeAliases": [],
+    "states": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/a3110d96-6a5d-4187-95da-576b27b7e319",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/ad1e8cf8-e71c-427f-ba34-12a971582cc3",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/c072743b-226d-4375-a0fd-c21375e2b205",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/a9aee32a-70fc-47c5-8cbc-423f928a61eb",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/7f873e9e-0b8c-445a-966e-8e9dbd841024",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/5a30c1d9-3f98-4ea3-9a2a-4af156ed3e46"
+    ],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/M1ComponentView.e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc.scenario.json"
     ],

@@ -23,9 +23,9 @@ export class M2AbstractAttributeDefinition {
         new MethodModel().init({
           uuid: 'c56eabf1-82a8-4549-9e86-ce4e81197ffb',
           name: 'attribute',
-          returnType: 'AttributeModel',
+          returnType: 'FieldModel',
           body: [
-            'return this.model instanceof AttributeModel ? this.model : new AttributeModel();',
+            'return this.model instanceof FieldModel ? this.model : new AttributeModel();',
           ],
           visibility: 'public',
           isGetter: true,
@@ -140,6 +140,16 @@ export class M2AbstractAttributeDefinition {
           kind: 'dependency',
           source: '',
           target: 'AttributeModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '1e0f2dee-d8dd-429e-b899-2c9f93a1232d',
+          name: 'uses FieldModel',
+          kind: 'dependency',
+          source: '',
+          target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
           initializer: '',

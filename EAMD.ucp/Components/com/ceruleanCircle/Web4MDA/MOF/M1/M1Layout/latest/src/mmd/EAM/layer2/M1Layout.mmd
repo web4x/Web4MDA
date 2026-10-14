@@ -1,21 +1,9 @@
 classDiagram
   %% M1Layout — M1 class 45401807-dd4d-4f7d-b6b6-c7cb6410c7b6
   class M1Layout {
-    -Map~string, new () => UcpComponent~ components$
-    -DefaultFolder | undefined root
-    -UcpComponent | undefined pkg
-    -Version | undefined latest
-    -Map~string, ClassModel~ models
-    -Map~string, string~ owners
-    -Map~string, string~ layers
-    -Map~string, string~~~ | undefined users
     -string placed
     -string packageNamed
     -string packageQualified
-    -Set~string~ visiting
-    -Map~string, string~ decided
-    -Map~string, boolean~ componentFacts
-    -Map~string, string~ places
     -number cuts
     -boolean standIn
     +packageName string

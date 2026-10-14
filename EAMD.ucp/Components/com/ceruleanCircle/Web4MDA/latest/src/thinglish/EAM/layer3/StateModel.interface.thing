@@ -1,0 +1,12 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.Defaults.latest
+dependency com.ceruleanCircle.Web4MDA.FieldModel.latest
+
+interface StateModel extends FieldModel {
+  attribute position: number = Defaults.position
+
+  property isState: true get {
+    return true;
+  }
+}

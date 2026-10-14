@@ -15,9 +15,9 @@
     "body": [
       "const fields = c.attributes.map((a) => [this.attributeLine(a)]);",
       "if (c.isInterface) return fields.flat();",
-      "const ends = this.fieldEnds(c);",
-      "for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));",
-      "for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));",
+      "const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];",
+      "for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);",
+      "for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);",
       "return fields.flat();"
     ],
     "visibility": "protected",

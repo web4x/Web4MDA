@@ -7,7 +7,6 @@ dependency com.ceruleanCircle.Web4MDA.NpmPackageModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
 class NpmPackage extends UcpComponent<NpmPackageModel> {
-  private attribute dependencyUnits: NpmDependency[] = []
 
   property dependencies: NpmDependency[] get {
     return this.dependencyUnits;

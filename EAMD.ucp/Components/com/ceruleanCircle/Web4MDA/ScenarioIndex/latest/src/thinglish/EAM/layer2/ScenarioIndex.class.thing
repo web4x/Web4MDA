@@ -14,7 +14,6 @@ dependency com.ceruleanCircle.Web4MDA.SpecIteration.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
 
 class ScenarioIndex extends DefaultFolder {
-  private attribute roots: Map<string, NodeJSFolder> = new Map()
 
   property profile: InternetProfile | null get {
     const m = this.model;

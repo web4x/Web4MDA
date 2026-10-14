@@ -1,6 +1,7 @@
 namespace com.ceruleanCircle.Web4MDA.MOF.M2
 
 dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.FieldModel.latest
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.MethodModel.latest
@@ -55,7 +56,7 @@ class M2MermaidClass extends M2ES2020Class instanceOf M3Class {
     };
   }
 
-  protected override attributeLine(a: AttributeModel): string {
+  protected override attributeLine(a: FieldModel): string {
     return `    ${new M2MermaidAttribute().init(a).toSource()}`;
   }
 

@@ -2,7 +2,6 @@
 ' NpmPackage — M1 class ed3f1811-a247-4ef9-b2fc-745a6cadd865
 class NpmPackage extends UcpComponent {
   == Attributes ==
-  -dependencyUnits: NpmDependency[]
   == Properties ==
   +dependencies: NpmDependency[]
   +seed: string[]

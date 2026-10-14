@@ -2,10 +2,6 @@
 ' M2ThingClass — M1 class 2ac8ee08-390d-47bd-870e-119933f4afb5
 class M2ThingClass extends M2ES2020Class {
   == Attributes ==
-  -home: M1Layout | undefined
-  -declared: Map<string, ClassModel>
-  -trails: Map<string, string[]>
-  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
@@ -31,7 +27,7 @@ class M2ThingClass extends M2ES2020Class {
   #supersOf(c: ClassModel): string[]
   -listed(keyword: string, types: string[]): string
   -descends(c: ClassModel, ancestor: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #classLevel(c: ClassModel, kind: string): RelationshipModel[]
   #endLine(r: RelationshipModel): string

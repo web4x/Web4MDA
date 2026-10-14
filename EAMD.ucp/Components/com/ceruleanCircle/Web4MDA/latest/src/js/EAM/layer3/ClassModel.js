@@ -4,6 +4,7 @@ import { AttributeModel } from './AttributeModel.js';
 import { ImportModel } from './ImportModel.js';
 import { MethodModel } from './MethodModel.js';
 import { RelationshipModel } from './RelationshipModel.js';
+import { StateModel } from './StateModel.js';
 import { TypeAliasModel } from './TypeAliasModel.js';
 
 export class ClassModel extends ItemModel {
@@ -21,6 +22,7 @@ export class ClassModel extends ItemModel {
   methods = [];
   relationships = [];
   typeAliases = [];
+  states = [];
   constructor() {
     super();
   }
@@ -34,7 +36,7 @@ export class ClassModel extends ItemModel {
   }
 
   static get partEnds() {
-    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel' };
+    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
   }
 
   get superclass() {

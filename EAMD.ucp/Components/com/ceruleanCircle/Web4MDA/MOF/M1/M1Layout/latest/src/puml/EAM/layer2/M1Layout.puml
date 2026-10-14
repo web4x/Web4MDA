@@ -2,21 +2,9 @@
 ' M1Layout — M1 class 45401807-dd4d-4f7d-b6b6-c7cb6410c7b6
 class M1Layout extends UcpComponent {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent>
-  -root: DefaultFolder | undefined
-  -pkg: UcpComponent | undefined
-  -latest: Version | undefined
-  -models: Map<string, ClassModel>
-  -owners: Map<string, string>
-  -layers: Map<string, string>
-  -users: Map<string, string[]> | undefined
   -placed: string
   -packageNamed: string
   -packageQualified: string
-  -visiting: Set<string>
-  -decided: Map<string, string>
-  -componentFacts: Map<string, boolean>
-  -places: Map<string, string>
   -cuts: number
   -standIn: boolean
   == Properties ==

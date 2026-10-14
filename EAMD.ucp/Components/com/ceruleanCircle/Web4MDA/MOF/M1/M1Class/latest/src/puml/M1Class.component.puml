@@ -5,7 +5,6 @@ package "M1Class component" {
 package "layer2" as layer2 {
 class M1Class {
   == Attributes ==
-  -metaclass: M2ES2020Class | undefined
   == Properties ==
   +classModel: ClassModel
   +extension: string
@@ -21,7 +20,6 @@ class M1Class {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -45,9 +43,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -143,7 +139,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -188,14 +183,6 @@ class DefaultFolder <<component>> {
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined
-  -catalog: M1Catalog | undefined
-  -reflectedOwners: Record<string, string> | undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined
-  -referenceHeirs: Set<string> | undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined
-  -partEnds: Map<string, Record<string, string>> | undefined
-  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
@@ -247,7 +234,7 @@ class M2ES2020Class <<component>> {
   #partsReturnType(): string
   -partsOf(name: string): Record<string, string>
   -inheritsParts(name: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #constructorLines(c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
   #bodyLine(line: string): string
@@ -272,14 +259,6 @@ class M2AbstractClass <<component>> {
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined
-  -catalog: M1Catalog | undefined
-  -reflectedOwners: Record<string, string> | undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined
-  -referenceHeirs: Set<string> | undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined
-  -partEnds: Map<string, Record<string, string>> | undefined
-  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
@@ -331,7 +310,7 @@ class M2ES2020Class <<component>> {
   #partsReturnType(): string
   -partsOf(name: string): Record<string, string>
   -inheritsParts(name: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #constructorLines(c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
   #bodyLine(line: string): string
@@ -363,16 +342,12 @@ class M2PlantUmlClass <<component>> {
   -nodeHeader(c: ClassModel): string
   -boxLines(c: ClassModel, stereotype: string): string[]
   -bodyLines(c: ClassModel): string[]
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
 }
 class M2ThingClass <<component>> {
   == Attributes ==
-  -home: M1Layout | undefined
-  -declared: Map<string, ClassModel>
-  -trails: Map<string, string[]>
-  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
@@ -398,7 +373,7 @@ class M2ThingClass <<component>> {
   #supersOf(c: ClassModel): string[]
   -listed(keyword: string, types: string[]): string
   -descends(c: ClassModel, ancestor: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #classLevel(c: ClassModel, kind: string): RelationshipModel[]
   #endLine(r: RelationshipModel): string

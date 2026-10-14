@@ -15,7 +15,6 @@ class M1Catalog {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -39,9 +38,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -137,7 +134,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -197,14 +193,6 @@ class DefaultFolder <<component>> {
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined
-  -catalog: M1Catalog | undefined
-  -reflectedOwners: Record<string, string> | undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined
-  -referenceHeirs: Set<string> | undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined
-  -partEnds: Map<string, Record<string, string>> | undefined
-  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
@@ -256,7 +244,7 @@ class M2ES2020Class <<component>> {
   #partsReturnType(): string
   -partsOf(name: string): Record<string, string>
   -inheritsParts(name: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #constructorLines(c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
   #bodyLine(line: string): string
@@ -269,21 +257,9 @@ class M2ES2020Class <<component>> {
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent>
-  -root: DefaultFolder | undefined
-  -pkg: UcpComponent | undefined
-  -latest: Version | undefined
-  -models: Map<string, ClassModel>
-  -owners: Map<string, string>
-  -layers: Map<string, string>
-  -users: Map<string, string[]> | undefined
   -placed: string
   -packageNamed: string
   -packageQualified: string
-  -visiting: Set<string>
-  -decided: Map<string, string>
-  -componentFacts: Map<string, boolean>
-  -places: Map<string, string>
   -cuts: number
   -standIn: boolean
   == Properties ==
@@ -356,7 +332,6 @@ class M2ThinglishClass <<component>> {
 }
 class M2ThinglishTypescriptClass <<component>> {
   == Attributes ==
-  -js: M2ThinglishClass
   == Properties ==
   +directory: string
   == Relationships ==
@@ -379,16 +354,12 @@ class M2MermaidClass <<component>> {
   #interfaceSource(c: ClassModel): string
   -memberLines(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
 }
 class M2ThingClass <<component>> {
   == Attributes ==
-  -home: M1Layout | undefined
-  -declared: Map<string, ClassModel>
-  -trails: Map<string, string[]>
-  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
@@ -414,7 +385,7 @@ class M2ThingClass <<component>> {
   #supersOf(c: ClassModel): string[]
   -listed(keyword: string, types: string[]): string
   -descends(c: ClassModel, ancestor: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #classLevel(c: ClassModel, kind: string): RelationshipModel[]
   #endLine(r: RelationshipModel): string
@@ -448,7 +419,7 @@ class M2PlantUmlClass <<component>> {
   -nodeHeader(c: ClassModel): string
   -boxLines(c: ClassModel, stereotype: string): string[]
   -bodyLines(c: ClassModel): string[]
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
 }
@@ -479,7 +450,7 @@ class M2TypescriptClass <<component>> {
   #typeArgumentsReturnType(): string
   #referencesReturnType(): string
   #partsReturnType(): string
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #parameterText(p: ParameterModel): string
   #methodTypeParametersText(m: MethodModel): string
   #returnTypeText(m: MethodModel): string
@@ -488,8 +459,6 @@ class M2TypescriptClass <<component>> {
 }
 class M2AbstractDependency <<component>> {
   == Attributes ==
-  -catalog: M1Catalog | undefined
-  -snapshot: ClassModel[] | undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
@@ -511,7 +480,6 @@ class M2AbstractDependency <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -537,12 +505,6 @@ class Web4MDA <<component>> {
 }
 class M1ComponentView <<component>> {
   == Attributes ==
-  -centreModel: ClassModel | undefined
-  -layered: Record<string, ClassModel[]>
-  -aboveNodes: ClassModel[]
-  -leftNodes: ClassModel[]
-  -rightNodes: ClassModel[]
-  -belowNodes: ClassModel[]
   == Properties ==
   +units: string[]
   +above: string[]
@@ -566,7 +528,6 @@ class M1ComponentView <<component>> {
 }
 class M1Graph <<component>> {
   == Attributes ==
-  -nodes: ClassModel[]
   -placed: string[]
   == Properties ==
   +classes: ClassModel[]
@@ -594,21 +555,9 @@ class M1Graph <<component>> {
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent>
-  -root: DefaultFolder | undefined
-  -pkg: UcpComponent | undefined
-  -latest: Version | undefined
-  -models: Map<string, ClassModel>
-  -owners: Map<string, string>
-  -layers: Map<string, string>
-  -users: Map<string, string[]> | undefined
   -placed: string
   -packageNamed: string
   -packageQualified: string
-  -visiting: Set<string>
-  -decided: Map<string, string>
-  -componentFacts: Map<string, boolean>
-  -places: Map<string, string>
   -cuts: number
   -standIn: boolean
   == Properties ==
@@ -666,7 +615,6 @@ class M1Layout <<component>> {
 }
 class M1Sample <<component>> {
   == Attributes ==
-  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]
@@ -702,8 +650,6 @@ class M2AbstractClass <<component>> {
 }
 class M2AbstractDependency <<component>> {
   == Attributes ==
-  -catalog: M1Catalog | undefined
-  -snapshot: ClassModel[] | undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
@@ -725,14 +671,6 @@ class M2AbstractDependency <<component>> {
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined
-  -catalog: M1Catalog | undefined
-  -reflectedOwners: Record<string, string> | undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined
-  -referenceHeirs: Set<string> | undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined
-  -partEnds: Map<string, Record<string, string>> | undefined
-  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
@@ -784,7 +722,7 @@ class M2ES2020Class <<component>> {
   #partsReturnType(): string
   -partsOf(name: string): Record<string, string>
   -inheritsParts(name: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #constructorLines(c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
   #bodyLine(line: string): string
@@ -824,10 +762,6 @@ class M2OoshClass <<component>> {
 }
 class M2ThingClass <<component>> {
   == Attributes ==
-  -home: M1Layout | undefined
-  -declared: Map<string, ClassModel>
-  -trails: Map<string, string[]>
-  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
@@ -853,7 +787,7 @@ class M2ThingClass <<component>> {
   #supersOf(c: ClassModel): string[]
   -listed(keyword: string, types: string[]): string
   -descends(c: ClassModel, ancestor: string): boolean
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #classLevel(c: ClassModel, kind: string): RelationshipModel[]
   #endLine(r: RelationshipModel): string

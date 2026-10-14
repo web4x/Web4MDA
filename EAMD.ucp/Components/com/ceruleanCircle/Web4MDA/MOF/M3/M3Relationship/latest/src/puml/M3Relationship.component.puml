@@ -28,7 +28,6 @@ abstract class M3Element<M> {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -52,9 +51,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -150,7 +147,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -186,8 +182,6 @@ class M2AbstractCollection <<component>> {
 }
 class M2AbstractDependency <<component>> {
   == Attributes ==
-  -catalog: M1Catalog | undefined
-  -snapshot: ClassModel[] | undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
@@ -229,7 +223,6 @@ class M2AbstractRelationship <<component>> {
 }
 class M3Class <<component>> {
   == Attributes ==
-  -relationships: M3Relationship[]
   == Properties ==
   +contained: M3Relationship[]
   == Relationships ==

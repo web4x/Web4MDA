@@ -1,5 +1,6 @@
 import { Model } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/Model.class.js';
 import { AttributeModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/AttributeModel.class.js';
+import { FieldModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/FieldModel.class.js';
 import { UcpComponent } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 import { M3Attribute } from '../../../../../../../M3/M3Attribute/latest/src/thinglish.ts/EAM/layer2/M3Attribute.class.js';
 
@@ -20,8 +21,8 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return { UcpComponent: [AttributeModel] };
   }
 
-  get attribute(): AttributeModel {
-    return this.model instanceof AttributeModel ? this.model : new AttributeModel();
+  get attribute(): FieldModel {
+    return this.model instanceof FieldModel ? this.model : new AttributeModel();
   }
 
   get notationType(): string {

@@ -1,6 +1,7 @@
 namespace com.ceruleanCircle.Web4MDA.MOF.M2
 
 dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.FieldModel.latest
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.ImportModel.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
@@ -14,10 +15,6 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2ES2020Class.latest
 
 class M2ThingClass extends M2ES2020Class instanceOf M3Class {
-  private attribute home: M1Layout | undefined = undefined
-  private attribute declared: Map<string, ClassModel> = new Map()
-  private attribute trails: Map<string, string[]> = new Map()
-  private attribute models: Set<string> = new Set()
 
   override property extension: string get {
     return 'class.thing';
@@ -161,7 +158,7 @@ class M2ThingClass extends M2ES2020Class instanceOf M3Class {
     return false;
   }
 
-  protected override attributeLine(a: AttributeModel): string {
+  protected override attributeLine(a: FieldModel): string {
     const modifiers = `${a.isStatic ? 'static ' : ''}${a.visibility === 'public' ? '' : `${a.visibility} `}${a.isOverride ? 'override ' : ''}${a.isReadonly ? 'readonly ' : ''}`;
     return `  ${modifiers}attribute ${a.name}${this.typeText(a.type)}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
   }

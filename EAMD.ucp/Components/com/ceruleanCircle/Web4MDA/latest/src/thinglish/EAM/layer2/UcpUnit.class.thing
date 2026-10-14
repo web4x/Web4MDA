@@ -11,9 +11,7 @@ dependency com.ceruleanCircle.Web4MDA.ModelUnit.latest
 dependency com.ceruleanCircle.Web4MDA.Unit.latest
 
 abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
-  protected attribute model: Partial<M> = {}
   private attribute initialized: boolean = false
-  static private readonly attribute leafChildren: Tree[] = []
   relationship parent: Tree | null containedBy
 
   static override property typeParameters: string[] get {

@@ -1,0 +1,28 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/28e6791e-fa9a-4e0b-be87-f4125cd42d73",
+  "model": {
+    "uuid": "28e6791e-fa9a-4e0b-be87-f4125cd42d73",
+    "references": [],
+    "name": "isState",
+    "displayName": "is State",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "boolean",
+    "body": [],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": true,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isState.28e6791e-fa9a-4e0b-be87-f4125cd42d73.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/FieldModel/M2AbstractMethod/isState.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/d6ebe9c9-f7a2-4b60-945b-878ff15f7336"
+}

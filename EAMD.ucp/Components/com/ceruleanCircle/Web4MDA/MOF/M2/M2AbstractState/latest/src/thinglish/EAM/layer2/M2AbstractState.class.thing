@@ -1,0 +1,19 @@
+namespace com.ceruleanCircle.Web4MDA.MOF.M2
+
+dependency com.ceruleanCircle.Web4MDA.StateModel.latest
+dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
+
+class M2AbstractState extends UcpComponent<StateModel> {
+
+  property state: StateModel get {
+    return this.model instanceof StateModel ? this.model : new StateModel();
+  }
+
+  property position: number get {
+    return this.state.position;
+  }
+
+  static property incorporates: typeof StateModel get {
+    return StateModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored StateModel unit is typed by THIS component
+  }
+}

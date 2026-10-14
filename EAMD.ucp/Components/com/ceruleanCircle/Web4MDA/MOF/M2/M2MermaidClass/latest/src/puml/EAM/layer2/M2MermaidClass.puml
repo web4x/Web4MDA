@@ -12,7 +12,7 @@ class M2MermaidClass extends M2ES2020Class {
   #interfaceSource(c: ClassModel): string
   -memberLines(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
 }

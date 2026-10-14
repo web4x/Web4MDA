@@ -6,13 +6,6 @@ dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.Authority.latest
 
 class Mof {
-  static private readonly attribute cache: WeakMap<object, Mof> = new WeakMap()
-  static private readonly attribute loaded: Map<string, object> = new Map()
-  static private attribute opened: Authority | undefined = undefined
-  attribute implements: Interfaces = []
-  attribute typeArguments: Bindings = {}
-  attribute modelClass: ModelClass | undefined = undefined
-  attribute classModel: ClassModel | undefined = undefined
 
   static property store: Authority | undefined get {
     return Mof.opened;

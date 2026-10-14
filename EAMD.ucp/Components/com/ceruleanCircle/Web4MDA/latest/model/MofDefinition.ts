@@ -1,5 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,62 +19,6 @@ export class MofDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      attributes: [
-        new AttributeModel().init({
-          uuid: '7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e',
-          name: 'cache',
-          type: 'WeakMap<object, Mof>',
-          visibility: 'private',
-          initializer: 'new WeakMap()',
-          isStatic: true,
-          isReadonly: true,
-        }),
-        new AttributeModel().init({
-          uuid: 'e700ec2d-eb05-43b0-94b5-59f4073542e4',
-          name: 'loaded',
-          type: 'Map<string, object>',
-          visibility: 'private',
-          initializer: 'new Map()',
-          isStatic: true,
-          isReadonly: true,
-        }),
-        new AttributeModel().init({
-          uuid: '2cc46a9e-bf6e-47ab-b493-d15f44daca62',
-          name: 'opened',
-          type: 'Authority | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-          isStatic: true,
-        }),
-        new AttributeModel().init({
-          uuid: '517f0a0e-40b1-41e1-a55d-2f9cd02a7317',
-          name: 'implements',
-          type: 'Interfaces',
-          visibility: 'public',
-          initializer: '[]',
-        }),
-        new AttributeModel().init({
-          uuid: 'bf5e3174-bf36-47eb-9682-913d5079b7e7',
-          name: 'typeArguments',
-          type: 'Bindings',
-          visibility: 'public',
-          initializer: '{}',
-        }),
-        new AttributeModel().init({
-          uuid: 'dbd25e6d-cb94-4e8d-ad09-f25a43576f22',
-          name: 'modelClass',
-          type: 'ModelClass | undefined',
-          visibility: 'public',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: '1db4605f-f401-48d8-870d-7f8aaf58576a',
-          name: 'classModel',
-          type: 'ClassModel | undefined',
-          visibility: 'public',
-          initializer: 'undefined',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'dbf302a4-4132-4d61-b213-b53782db5415',
@@ -405,6 +349,69 @@ export class MofDefinition {
           uuid: '1decb069-e938-448e-ac72-0ee6785dd5d4',
           name: 'ModelClass',
           definition: 'new () => Model',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e',
+          name: 'cache',
+          type: 'WeakMap<object, Mof>',
+          visibility: 'private',
+          initializer: 'new WeakMap()',
+          isStatic: true,
+          isReadonly: true,
+          position: 0,
+        }),
+        new StateModel().init({
+          uuid: 'e700ec2d-eb05-43b0-94b5-59f4073542e4',
+          name: 'loaded',
+          type: 'Map<string, object>',
+          visibility: 'private',
+          initializer: 'new Map()',
+          isStatic: true,
+          isReadonly: true,
+          position: 1,
+        }),
+        new StateModel().init({
+          uuid: '2cc46a9e-bf6e-47ab-b493-d15f44daca62',
+          name: 'opened',
+          type: 'Authority | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          isStatic: true,
+          position: 2,
+        }),
+        new StateModel().init({
+          uuid: '517f0a0e-40b1-41e1-a55d-2f9cd02a7317',
+          name: 'implements',
+          type: 'Interfaces',
+          visibility: 'public',
+          initializer: '[]',
+          position: 3,
+        }),
+        new StateModel().init({
+          uuid: 'bf5e3174-bf36-47eb-9682-913d5079b7e7',
+          name: 'typeArguments',
+          type: 'Bindings',
+          visibility: 'public',
+          initializer: '{}',
+          position: 4,
+        }),
+        new StateModel().init({
+          uuid: 'dbd25e6d-cb94-4e8d-ad09-f25a43576f22',
+          name: 'modelClass',
+          type: 'ModelClass | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+          position: 5,
+        }),
+        new StateModel().init({
+          uuid: '1db4605f-f401-48d8-870d-7f8aaf58576a',
+          name: 'classModel',
+          type: 'ClassModel | undefined',
+          visibility: 'public',
+          initializer: 'undefined',
+          position: 6,
         }),
       ],
     });

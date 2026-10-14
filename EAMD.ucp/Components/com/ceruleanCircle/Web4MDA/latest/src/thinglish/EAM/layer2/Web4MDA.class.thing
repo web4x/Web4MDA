@@ -8,7 +8,6 @@ dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.Web4MDAModel.latest
 
 class Web4MDA extends UcpComponent<Web4MDAModel> {
-  static attribute running: Promise<boolean> | undefined = undefined
 
   property isNode: boolean get {
     return globalThis.process?.versions?.node !== undefined;

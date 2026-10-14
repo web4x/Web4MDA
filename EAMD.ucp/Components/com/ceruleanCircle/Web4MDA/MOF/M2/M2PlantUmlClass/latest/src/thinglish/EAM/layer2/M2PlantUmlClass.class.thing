@@ -1,6 +1,7 @@
 namespace com.ceruleanCircle.Web4MDA.MOF.M2
 
 dependency com.ceruleanCircle.Web4MDA.AttributeModel.latest
+dependency com.ceruleanCircle.Web4MDA.FieldModel.latest
 dependency com.ceruleanCircle.Web4MDA.ClassModel.latest
 dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.Model.latest
@@ -142,7 +143,7 @@ class M2PlantUmlClass extends M2ES2020Class instanceOf M3Class {
     return lines;
   }
 
-  protected override attributeLine(a: AttributeModel): string {
+  protected override attributeLine(a: FieldModel): string {
     return `  ${new M2PlantUmlAttribute().init(a).toSource()}`; // spec/puml.md rule 1: no initializer, so nothing to fold
   }
 

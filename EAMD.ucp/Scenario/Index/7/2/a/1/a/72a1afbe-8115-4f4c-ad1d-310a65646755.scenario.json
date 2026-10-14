@@ -24,9 +24,7 @@
       ]
     },
     "imports": [],
-    "attributes": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/25ddef61-624b-4f53-bf87-3312a52b0ff9"
-    ],
+    "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/574aaad4-8c20-4ed6-89fc-991b9b75b510",
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/ea532a14-ffce-439f-ba64-07a7b7b9ea1b",
@@ -63,6 +61,9 @@
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/42dde8cf-3396-486f-87d8-551980b4f3a6"
     ],
     "typeAliases": [],
+    "states": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest/25ddef61-624b-4f53-bf87-3312a52b0ff9"
+    ],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/UcpComponent.72a1afbe-8115-4f4c-ad1d-310a65646755.scenario.json"
     ],

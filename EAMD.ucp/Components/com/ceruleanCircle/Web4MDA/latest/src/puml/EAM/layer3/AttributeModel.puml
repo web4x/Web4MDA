@@ -1,15 +1,9 @@
 @startuml
 ' AttributeModel — M1 class b122b02a-d7f9-4797-87b2-1e451da882a2
-class AttributeModel extends ItemModel {
+class AttributeModel extends FieldModel {
   == Attributes ==
-  +type: string
-  +visibility: 'public' | 'protected' | 'private'
-  +initializer: string
-  +fallbacks: string[]
-  +isOverride: boolean
-  +isStatic: boolean
-  +isReadonly: boolean
   == Properties ==
+  +isState: false
   == Relationships ==
   == Collections ==
   == Methods ==

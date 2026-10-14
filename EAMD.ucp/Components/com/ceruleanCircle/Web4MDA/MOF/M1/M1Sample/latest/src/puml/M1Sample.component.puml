@@ -5,7 +5,6 @@ package "M1Sample component" {
 package "layer2" as layer2 {
 class M1Sample {
   == Attributes ==
-  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]
@@ -31,7 +30,6 @@ class M1Sample {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -55,9 +53,7 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M>
   -initialized: boolean
-  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -153,7 +149,6 @@ interface Tree<C> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
@@ -256,27 +251,15 @@ class M2PlantUmlClass <<component>> {
   -nodeHeader(c: ClassModel): string
   -boxLines(c: ClassModel, stereotype: string): string[]
   -bodyLines(c: ClassModel): string[]
-  #attributeLine(a: AttributeModel): string
+  #attributeLine(a: FieldModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
   #methodLines(m: MethodModel, _c: ClassModel): string[]
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent>
-  -root: DefaultFolder | undefined
-  -pkg: UcpComponent | undefined
-  -latest: Version | undefined
-  -models: Map<string, ClassModel>
-  -owners: Map<string, string>
-  -layers: Map<string, string>
-  -users: Map<string, string[]> | undefined
   -placed: string
   -packageNamed: string
   -packageQualified: string
-  -visiting: Set<string>
-  -decided: Map<string, string>
-  -componentFacts: Map<string, boolean>
-  -places: Map<string, string>
   -cuts: number
   -standIn: boolean
   == Properties ==

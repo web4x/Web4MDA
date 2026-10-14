@@ -1,0 +1,14 @@
+namespace com.ceruleanCircle.Web4MDA
+
+dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
+
+interface FieldModel extends ItemModel {
+  attribute type: string = ''
+  attribute visibility: 'public' | 'protected' | 'private' = 'public'
+  attribute initializer: string = ''
+  attribute fallbacks: string[] = []
+  attribute isOverride: boolean = false
+  attribute isStatic: boolean = false
+  attribute isReadonly: boolean = false
+  property isState: boolean get;
+}

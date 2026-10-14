@@ -1,3 +1,4 @@
+import { Defaults } from '../layer2/Defaults.class.js';
 import { ItemModel } from './ItemModel.class.js';
 
 export class RelationshipModel extends ItemModel {

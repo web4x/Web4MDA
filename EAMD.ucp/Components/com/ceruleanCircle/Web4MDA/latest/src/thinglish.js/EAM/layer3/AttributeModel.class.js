@@ -1,13 +1,6 @@
-import { ItemModel } from './ItemModel.class.js';
+import { FieldModel } from './FieldModel.class.js';
 
-export class AttributeModel extends ItemModel {
-  type = '';
-  visibility = 'public';
-  initializer = '';
-  fallbacks = [];
-  isOverride = false;
-  isStatic = false;
-  isReadonly = false;
+export class AttributeModel extends FieldModel {
   constructor() {
     super();
   }
@@ -18,5 +11,9 @@ export class AttributeModel extends ItemModel {
 
   static get component() {
     return 'com.ceruleanCircle.Web4MDA';
+  }
+
+  get isState() {
+    return false;
   }
 }

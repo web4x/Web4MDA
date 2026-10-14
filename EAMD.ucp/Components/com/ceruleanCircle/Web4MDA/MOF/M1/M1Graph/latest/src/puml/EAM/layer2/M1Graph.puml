@@ -2,7 +2,6 @@
 ' M1Graph — M1 class b09ecd95-6aa6-4df8-ba40-63e70cea6f1a
 class M1Graph extends UcpComponent {
   == Attributes ==
-  -nodes: ClassModel[]
   -placed: string[]
   == Properties ==
   +classes: ClassModel[]

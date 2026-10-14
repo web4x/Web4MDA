@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 114 modelled classes, 138 edges
+title Web4MDA-graph: 117 modelled classes, 141 edges
 class AttributeModel
 interface Authority
 class BrowserFile
@@ -12,6 +12,7 @@ class DefaultFolder
 class Defaults
 class DefinitionSource
 interface Displayable
+abstract class FieldModel
 interface File
 class FileModel
 class FileServer
@@ -39,6 +40,7 @@ class M2AbstractImport
 class M2AbstractMethod
 class M2AbstractParameter
 class M2AbstractRelationship
+class M2AbstractState
 class M2AbstractTypeAlias
 class M2ES2020Attribute
 class M2ES2020Class
@@ -97,6 +99,7 @@ class SecureTransport
 class SecureTransportModel
 class SpecIteration
 class SpecIterationModel
+class StateModel
 abstract class TaggedComponent<M>
 class TaggedComponentModel
 abstract class TaggedProfile<M>
@@ -115,7 +118,7 @@ class Version
 interface View
 class Web4MDA
 class Web4MDAModel
-ItemModel <|-- AttributeModel
+FieldModel <|-- AttributeModel
 Interface <|-- Authority
 DefaultFile <|-- BrowserFile
 Process <|.. BrowserFile
@@ -128,6 +131,7 @@ File <|.. DefaultFile
 UcpComponent <|-- DefaultFolder : <FileModel>
 Folder <|.. DefaultFolder
 Interface <|-- Displayable
+ItemModel <|-- FieldModel
 Tree <|-- File
 ItemModel <|-- FileModel
 UcpComponent <|-- FileServer : <FileServerModel>
@@ -162,6 +166,7 @@ UcpComponent <|-- M2AbstractParameter : <ParameterModel>
 M2AbstractParameter ..> M3Parameter : <<instanceOf>>
 UcpComponent <|-- M2AbstractRelationship : <RelationshipModel>
 M2AbstractRelationship ..> M3Relationship : <<instanceOf>>
+UcpComponent <|-- M2AbstractState : <StateModel>
 UcpComponent <|-- M2AbstractTypeAlias : <TypeAliasModel>
 M2AbstractTypeAlias ..> M3TypeAlias : <<instanceOf>>
 M2AbstractAttribute <|-- M2ES2020Attribute
@@ -231,6 +236,7 @@ TaggedComponent <|-- SecureTransport : <SecureTransportModel>
 TaggedComponentModel <|-- SecureTransportModel
 UcpUnit <|-- SpecIteration : <SpecIterationModel>
 ItemModel <|-- SpecIterationModel
+FieldModel <|-- StateModel
 UcpComponent <|-- TaggedComponent : <M>
 ItemModel <|-- TaggedComponentModel
 UcpComponent <|-- TaggedProfile : <M>
@@ -258,6 +264,7 @@ ClassModel *-- "attributes 0..n" AttributeModel
 ClassModel *-- "methods 0..n" MethodModel
 ClassModel *-- "relationships 0..n" RelationshipModel
 ClassModel *-- "typeAliases 0..n" TypeAliasModel
+ClassModel *-- "states 0..n" StateModel
 Folder *-- "children 0..n" File
 InternetProfileModel *-- "objectKey 1" ObjectKey
 IorModel *-- "typeId 0..1" RepositoryId

@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/js/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/js/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
 import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
 import { M1Class } from '../../../../../../../M1/M1Class/latest/src/js/EAM/layer2/M1Class.js';

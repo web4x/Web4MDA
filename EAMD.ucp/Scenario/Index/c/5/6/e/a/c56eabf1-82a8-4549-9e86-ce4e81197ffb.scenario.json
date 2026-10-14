@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "AttributeModel",
+    "returnType": "FieldModel",
     "body": [
-      "return this.model instanceof AttributeModel ? this.model : new AttributeModel();"
+      "return this.model instanceof FieldModel ? this.model : new AttributeModel();"
     ],
     "visibility": "public",
     "isStatic": false,

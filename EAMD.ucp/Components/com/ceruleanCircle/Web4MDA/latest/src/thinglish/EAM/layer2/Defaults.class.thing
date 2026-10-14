@@ -1,7 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
 class Defaults {
-  static private readonly attribute displayNames: Map<string, string> = new Map()
 
   static property defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'] get {
     return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];

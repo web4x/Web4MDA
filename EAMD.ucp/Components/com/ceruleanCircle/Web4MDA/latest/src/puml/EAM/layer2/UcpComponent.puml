@@ -2,7 +2,6 @@
 ' UcpComponent — M1 class 72a1afbe-8115-4f4c-ad1d-310a65646755
 abstract class UcpComponent<M extends Model = Model> extends UcpUnit implements Displayable, Component, Folder {
   == Attributes ==
-  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string

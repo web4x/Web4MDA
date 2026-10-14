@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,15 +20,6 @@ export class M1ClassDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: '2898a63c-86e0-4660-b156-1de8bac85afc',
-          name: 'metaclass',
-          type: 'M2ES2020Class | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '61dc745a-6c4b-410a-b3bc-0a51fda2444b',
@@ -174,6 +165,16 @@ export class M1ClassDefinition {
           redefines: '',
           initializer: '',
           isTypeOnly: true,
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '2898a63c-86e0-4660-b156-1de8bac85afc',
+          name: 'metaclass',
+          type: 'M2ES2020Class | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 0,
         }),
       ],
     });
