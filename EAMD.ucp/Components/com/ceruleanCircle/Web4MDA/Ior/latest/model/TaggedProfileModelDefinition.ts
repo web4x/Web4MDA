@@ -21,7 +21,7 @@ export class TaggedProfileModelDefinition {
         new AttributeModel().init({
           uuid: '65b2714c-720c-4751-99a0-d888cd855e3e',
           name: 'tag',
-          type: '',
+          type: 'number',
           visibility: 'public',
           initializer: '0',
         }),

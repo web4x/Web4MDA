@@ -4,10 +4,10 @@ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface RelationshipModel extends ItemModel {
   attribute kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = ''
-  attribute source = ''
-  attribute target = ''
+  attribute source: string = ''
+  attribute target: string = ''
   attribute multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''
-  attribute redefines = ''
-  attribute initializer = ''
-  attribute isTypeOnly = false
+  attribute redefines: string = ''
+  attribute initializer: string = ''
+  attribute isTypeOnly: boolean = false
 }

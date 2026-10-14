@@ -2,10 +2,10 @@
 ' ItemModel — M1 class f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb
 abstract class ItemModel extends ModelUnit {
   == Attributes ==
-  +displayName
-  +icon
-  +badge
-  +description
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
   == Properties ==
   == Relationships ==
   == Collections ==

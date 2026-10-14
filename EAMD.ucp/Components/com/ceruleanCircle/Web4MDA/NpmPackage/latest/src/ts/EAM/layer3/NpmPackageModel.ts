@@ -7,15 +7,15 @@ import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.
  * acts), so a THIRD npm verb is UNREPRESENTABLE rather than merely gated (AC2) — the renderer emits `{ start, test }`.
  */
 export class NpmPackageModel extends ItemModel {
-  version = '';
-  isPrivate = true;
-  license = '';
-  moduleType = 'module';
-  main = '';
-  types = '';
-  engineNode = '';
-  startCommand = '';
-  testCommand = '';
+  version: string = '';
+  isPrivate: boolean = true;
+  license: string = '';
+  moduleType: string = 'module';
+  main: string = '';
+  types: string = '';
+  engineNode: string = '';
+  startCommand: string = '';
+  testCommand: string = '';
 
   constructor() {
     super();

@@ -31,7 +31,7 @@ export class UcpUnitDefinition {
         new AttributeModel().init({
           uuid: 'afe23ec5-e9ef-4e7b-b5da-d9957d6d5898',
           name: 'initialized',
-          type: '',
+          type: 'boolean',
           visibility: 'private',
           initializer: 'false',
         }),

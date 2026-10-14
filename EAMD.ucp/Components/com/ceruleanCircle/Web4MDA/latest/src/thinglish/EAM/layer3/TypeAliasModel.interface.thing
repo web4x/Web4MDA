@@ -4,5 +4,5 @@ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface TypeAliasModel extends ItemModel {
   attribute typeParameters: string[] = []
-  attribute definition = ''
+  attribute definition: string = ''
 }

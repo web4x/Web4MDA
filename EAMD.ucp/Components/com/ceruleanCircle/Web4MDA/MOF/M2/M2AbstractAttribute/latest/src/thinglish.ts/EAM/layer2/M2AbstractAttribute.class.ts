@@ -35,6 +35,11 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return '';
   }
 
+  get isPrimitive(): boolean {
+    const t = this.attribute.type.trim();
+    return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+  }
+
   toSource(): string {
     const a = this.attribute;
     return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;

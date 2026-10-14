@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2e5b9e7d-79b6-4a62-9d03-c2050fd88f08",
+  "model": {
+    "uuid": "2e5b9e7d-79b6-4a62-9d03-c2050fd88f08",
+    "references": [],
+    "name": "isPrimitive",
+    "displayName": "is Primitive",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "boolean",
+    "body": [
+      "const t = this.attribute.type.trim();",
+      "return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isPrimitive.2e5b9e7d-79b6-4a62-9d03-c2050fd88f08.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/scenarios/M2AbstractAttribute/M2AbstractMethod/isPrimitive.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/58cd958f-9e07-4d7c-bcb3-68b481082db8"
+}

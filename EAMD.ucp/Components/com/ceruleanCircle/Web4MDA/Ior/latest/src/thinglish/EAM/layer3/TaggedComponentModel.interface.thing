@@ -3,6 +3,6 @@ namespace com.ceruleanCircle.Web4MDA.Ior
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface TaggedComponentModel extends ItemModel {
-  attribute tag = 0
-  attribute data = ''
+  attribute tag: number = 0
+  attribute data: string = ''
 }

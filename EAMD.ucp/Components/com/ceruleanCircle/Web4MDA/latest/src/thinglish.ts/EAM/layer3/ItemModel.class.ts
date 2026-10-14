@@ -3,10 +3,10 @@ import type { Init } from './Model.class.js';
 import { ModelUnit } from './ModelUnit.class.js';
 
 export abstract class ItemModel extends ModelUnit {
-  displayName = Defaults.displayNameOf(this.name);
-  icon = Defaults.icon;
-  badge = Defaults.badge;
-  description = Defaults.description;
+  displayName: string = Defaults.displayNameOf(this.name);
+  icon: string = Defaults.icon;
+  badge: string = Defaults.badge;
+  description: string = Defaults.description;
   constructor() {
     super();
   }

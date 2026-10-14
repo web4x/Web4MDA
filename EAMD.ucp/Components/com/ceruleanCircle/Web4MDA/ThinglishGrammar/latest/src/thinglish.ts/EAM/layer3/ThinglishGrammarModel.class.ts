@@ -1,7 +1,7 @@
 import { ItemModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/ItemModel.class.js';
 
 export class ThinglishGrammarModel extends ItemModel {
-  ebnf = `unit              = namespace , { dependency } , ( class | interface ) ;
+  ebnf: string = `unit              = namespace , { dependency } , ( class | interface ) ;
 namespace         = "namespace" , qualifiedName ;
 dependency        = "dependency" , qualifiedName , "." , version ;
 class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ;

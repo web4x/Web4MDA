@@ -2,7 +2,7 @@ import { ItemModel } from '../../../../../../../latest/src/ts/EAM/layer3/ItemMod
 import { RepositoryId } from '../../../../../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
 
 export class ObjectKeyModel extends ItemModel {
-  instanceUuid = '';
+  instanceUuid: string = '';
   repositoryId: RepositoryId | null = null;
   constructor() {
     super();

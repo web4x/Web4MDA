@@ -1,9 +1,9 @@
 import { ItemModel } from './ItemModel.class.js';
 
 export class ImportModel extends ItemModel {
-  declaredBy = '';
-  isInterface = false;
-  isTypeOnly = false;
+  declaredBy: string = '';
+  isInterface: boolean = false;
+  isTypeOnly: boolean = false;
   constructor() {
     super();
   }

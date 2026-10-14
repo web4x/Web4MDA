@@ -2,7 +2,7 @@
 ' PlantUmlServerModel — M1 class d6712228-0e19-43df-b868-88b08594ced2
 class PlantUmlServerModel extends ItemModel {
   == Attributes ==
-  +url
+  +url: string
   == Properties ==
   == Relationships ==
   == Collections ==

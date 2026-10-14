@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface ImportModel extends ItemModel {
-  attribute declaredBy = ''
-  attribute isInterface = false
-  attribute isTypeOnly = false
+  attribute declaredBy: string = ''
+  attribute isInterface: boolean = false
+  attribute isTypeOnly: boolean = false
 }

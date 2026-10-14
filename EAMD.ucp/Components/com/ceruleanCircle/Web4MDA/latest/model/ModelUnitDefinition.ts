@@ -35,7 +35,7 @@ export class ModelUnitDefinition {
         new AttributeModel().init({
           uuid: 'e383d6d6-d807-4d7e-9a40-82799ea380d9',
           name: 'name',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),

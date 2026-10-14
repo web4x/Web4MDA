@@ -4,7 +4,7 @@ dependency com.ceruleanCircle.Web4MDA.PlantUmlServerModel.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
 class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
-  private attribute alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
+  private attribute alphabet: string = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
 
   property url: string get {
     return this.model.url ?? '';

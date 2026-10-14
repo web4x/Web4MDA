@@ -2,13 +2,13 @@ import { ItemModel } from './ItemModel.js';
 
 /** The model of one attribute of an M1 class. */
 export class AttributeModel extends ItemModel {
-  type = '';
+  type: string = '';
   visibility: 'public' | 'protected' | 'private' = 'public';
-  initializer = '';
+  initializer: string = '';
   fallbacks: string[] = [];
-  isOverride = false;
-  isStatic = false;
-  isReadonly = false;
+  isOverride: boolean = false;
+  isStatic: boolean = false;
+  isReadonly: boolean = false;
 
   constructor() {
     super();

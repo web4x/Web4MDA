@@ -2,7 +2,7 @@ import { PlantUmlServerModel } from '../layer3/PlantUmlServerModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 
 export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
-  private alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+  private alphabet: string = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
   constructor() {
     super();
   }

@@ -3,14 +3,14 @@ import { ParameterModel } from './ParameterModel.class.js';
 
 export class MethodModel extends ItemModel {
   parameters: ParameterModel[] = [];
-  returnType = '';
+  returnType: string = '';
   body: string[] = [];
   visibility: 'public' | 'protected' | 'private' = 'public';
-  isStatic = false;
-  isOverride = false;
-  isAbstract = false;
-  isAsync = false;
-  isGetter = false;
+  isStatic: boolean = false;
+  isOverride: boolean = false;
+  isAbstract: boolean = false;
+  isAsync: boolean = false;
+  isGetter: boolean = false;
   typeParameters: string[] = [];
   constructor() {
     super();

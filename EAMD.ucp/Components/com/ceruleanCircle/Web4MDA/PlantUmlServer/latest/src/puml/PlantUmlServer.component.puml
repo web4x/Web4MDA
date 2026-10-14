@@ -5,7 +5,7 @@ package "PlantUmlServer component" {
 package "layer3" as layer3 {
 class PlantUmlServerModel {
   == Attributes ==
-  +url
+  +url: string
   == Properties ==
   == Relationships ==
   == Collections ==

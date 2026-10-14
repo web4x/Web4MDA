@@ -2,7 +2,7 @@ import { ItemModel } from '../../../../../../../latest/src/thinglish.ts/EAM/laye
 import { RepositoryId } from '../../../../../../RepositoryId/latest/src/thinglish.ts/EAM/layer2/RepositoryId.class.js';
 
 export class ObjectKeyModel extends ItemModel {
-  instanceUuid = '';
+  instanceUuid: string = '';
   repositoryId: RepositoryId | null = null;
   constructor() {
     super();

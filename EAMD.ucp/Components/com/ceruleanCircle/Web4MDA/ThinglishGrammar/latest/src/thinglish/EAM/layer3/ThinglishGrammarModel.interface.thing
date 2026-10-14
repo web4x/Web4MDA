@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface ThinglishGrammarModel extends ItemModel {
-  attribute ebnf = `unit              = namespace , { dependency } , ( class | interface ) ;
+  attribute ebnf: string = `unit              = namespace , { dependency } , ( class | interface ) ;
 namespace         = "namespace" , qualifiedName ;
 dependency        = "dependency" , qualifiedName , "." , version ;
 class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ;

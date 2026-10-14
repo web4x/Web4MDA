@@ -3,7 +3,7 @@ namespace com.ceruleanCircle.Web4MDA.Ior
 dependency com.ceruleanCircle.Web4MDA.Ior.TaggedComponentModel.latest
 
 interface SecureTransportModel extends TaggedComponentModel {
-  override attribute tag = 20
-  attribute port = 0
-  attribute tlsRequired = true
+  override attribute tag: number = 20
+  attribute port: number = 0
+  attribute tlsRequired: boolean = true
 }

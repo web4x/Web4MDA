@@ -20,14 +20,14 @@ export class NpmDependencyModelDefinition {
         new AttributeModel().init({
           uuid: 'aa3ac754-04b2-4663-84d7-ec227858f8c3',
           name: 'range',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),
         new AttributeModel().init({
           uuid: 'd864336e-de07-452e-8548-879d85256857',
           name: 'isDev',
-          type: '',
+          type: 'boolean',
           visibility: 'public',
           initializer: 'false',
         }),

@@ -8,7 +8,7 @@ import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/laye
 
 export class FileServer extends UcpComponent<FileServerModel> {
   private listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined;
-  private boundPort = 0;
+  private boundPort: number = 0;
   constructor() {
     super();
   }

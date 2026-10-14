@@ -8,12 +8,12 @@ import { TypeAliasModel } from './TypeAliasModel.class.js';
 
 export class ClassModel extends ItemModel {
   level: 'M1' | 'M2' | 'M3' | '' = '';
-  language = '';
-  namespace = '';
-  version = Defaults.version;
-  isAbstract = false;
-  isInterface = false;
-  isEntry = false;
+  language: string = '';
+  namespace: string = '';
+  version: string = Defaults.version;
+  isAbstract: boolean = false;
+  isInterface: boolean = false;
+  isEntry: boolean = false;
   typeParameters: string[] = [];
   typeArguments: Record<string, string[]> = {};
   imports: ImportModel[] = [];

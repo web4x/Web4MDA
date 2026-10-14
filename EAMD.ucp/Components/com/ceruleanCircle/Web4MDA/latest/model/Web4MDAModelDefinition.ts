@@ -20,7 +20,7 @@ export class Web4MDAModelDefinition {
         new AttributeModel().init({
           uuid: '783b488f-3b52-4067-948f-ca12b7691066',
           name: 'displayName',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "'Web4 MDA'",
           isOverride: true,
@@ -28,7 +28,7 @@ export class Web4MDAModelDefinition {
         new AttributeModel().init({
           uuid: '9d4cba7b-7034-40d7-b54c-88062488905a',
           name: 'icon',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "'symbol-structure'",
           isOverride: true,
@@ -36,7 +36,7 @@ export class Web4MDAModelDefinition {
         new AttributeModel().init({
           uuid: 'ddd9f4c8-2058-46ec-9898-3106dd0d17a2',
           name: 'badge',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "'M1'",
           isOverride: true,
@@ -44,7 +44,7 @@ export class Web4MDAModelDefinition {
         new AttributeModel().init({
           uuid: '75a1a4ff-b153-47f5-be6b-091f77925968',
           name: 'description',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "'Web4 Model-Driven Architecture'",
           isOverride: true,
@@ -52,7 +52,7 @@ export class Web4MDAModelDefinition {
         new AttributeModel().init({
           uuid: '07a52e15-7d13-408e-92a7-1e9d9ab51204',
           name: 'version',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "'0.1.0'",
         }),

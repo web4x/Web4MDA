@@ -21,14 +21,14 @@ export class InternetProfileModelDefinition {
         new AttributeModel().init({
           uuid: '1b2d777b-45ea-45a8-bb3f-2496f92db81e',
           name: 'host',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),
         new AttributeModel().init({
           uuid: '11b8adf3-ecd4-4992-860f-bfdee43093a2',
           name: 'port',
-          type: '',
+          type: 'number',
           visibility: 'public',
           initializer: '0',
         }),

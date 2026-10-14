@@ -10,12 +10,12 @@ dependency com.ceruleanCircle.Web4MDA.TypeAliasModel.latest
 
 interface ClassModel extends ItemModel {
   attribute level: 'M1' | 'M2' | 'M3' | '' = ''
-  attribute language = ''
-  attribute namespace = ''
-  attribute version = Defaults.version
-  attribute isAbstract = false
-  attribute isInterface = false
-  attribute isEntry = false
+  attribute language: string = ''
+  attribute namespace: string = ''
+  attribute version: string = Defaults.version
+  attribute isAbstract: boolean = false
+  attribute isInterface: boolean = false
+  attribute isEntry: boolean = false
   attribute typeParameters: string[] = []
   attribute typeArguments: Record<string, string[]> = {}
   attribute imports: ImportModel[] = []

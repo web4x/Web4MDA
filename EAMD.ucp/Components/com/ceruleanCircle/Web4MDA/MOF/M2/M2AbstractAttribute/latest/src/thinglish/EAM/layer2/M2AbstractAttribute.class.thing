@@ -22,6 +22,11 @@ class M2AbstractAttribute extends UcpComponent<AttributeModel> instanceOf M3Attr
     return '';
   }
 
+  property isPrimitive: boolean get {
+    const t = this.attribute.type.trim();
+    return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+  }
+
   static property incorporates: typeof AttributeModel get {
     return AttributeModel; // the ONE authored mark (plan 2026-10-11 ruling 4): a stored AttributeModel unit is typed by THIS component
   }

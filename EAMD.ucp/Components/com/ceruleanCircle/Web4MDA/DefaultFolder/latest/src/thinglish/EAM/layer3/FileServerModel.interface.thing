@@ -3,5 +3,5 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface FileServerModel extends ItemModel containedBy DefaultFolder {
-  attribute port = 0
+  attribute port: number = 0
 }

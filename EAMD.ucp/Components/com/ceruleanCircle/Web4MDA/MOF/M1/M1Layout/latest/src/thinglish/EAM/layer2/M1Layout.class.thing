@@ -26,7 +26,7 @@ class M1Layout extends UcpComponent<FileModel> {
   private attribute componentFacts: Map<string, boolean> = new Map()
   private attribute places: Map<string, string> = new Map()
   private attribute cuts: number = 0
-  private attribute standIn = false
+  private attribute standIn: boolean = false
 
   property packageName: string get {
     return this.packageNamed; // DERIVED from the catalog in populate (AC9: the package name is never typed) — the OWNER identity inside the layout, never a namespace

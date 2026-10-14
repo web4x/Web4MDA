@@ -1,10 +1,10 @@
 import { ItemModel } from './ItemModel.class.js';
 
 export class ParameterModel extends ItemModel {
-  type = '';
-  defaultValue = '';
-  isOptional = false;
-  isRest = false;
+  type: string = '';
+  defaultValue: string = '';
+  isOptional: boolean = false;
+  isRest: boolean = false;
   constructor() {
     super();
   }

@@ -11,7 +11,7 @@ import { Unit } from '../layer3/Unit.interface.js';
 
 export abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected model: Partial<M> = {};
-  private initialized = false;
+  private initialized: boolean = false;
   private static readonly leafChildren: Tree[] = [];
   parent: Tree | null = null;
   constructor() {

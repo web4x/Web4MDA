@@ -3,11 +3,11 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface AttributeModel extends ItemModel {
-  attribute type = ''
+  attribute type: string = ''
   attribute visibility: 'public' | 'protected' | 'private' = 'public'
-  attribute initializer = ''
+  attribute initializer: string = ''
   attribute fallbacks: string[] = []
-  attribute isOverride = false
-  attribute isStatic = false
-  attribute isReadonly = false
+  attribute isOverride: boolean = false
+  attribute isStatic: boolean = false
+  attribute isReadonly: boolean = false
 }

@@ -8,7 +8,7 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "type": "",
+    "type": "string",
     "visibility": "public",
     "initializer": "'symbol-structure'",
     "fallbacks": [],

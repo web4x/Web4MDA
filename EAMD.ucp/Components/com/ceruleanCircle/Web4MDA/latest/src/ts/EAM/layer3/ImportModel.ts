@@ -9,9 +9,9 @@ import { ItemModel } from './ItemModel.js';
  * TypeScript-only import that the JavaScript family drops (nothing survives the build).
  */
 export class ImportModel extends ItemModel {
-  declaredBy = '';
-  isInterface = false;
-  isTypeOnly = false;
+  declaredBy: string = '';
+  isInterface: boolean = false;
+  isTypeOnly: boolean = false;
 
   constructor() {
     super();

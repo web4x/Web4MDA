@@ -39,7 +39,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   private componentFacts: Map<string, boolean> = new Map();
   private places: Map<string, string> = new Map();
   private cuts: number = 0;
-  private standIn = false;
+  private standIn: boolean = false;
 
   constructor() {
     super();

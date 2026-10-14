@@ -10,7 +10,7 @@ dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
 class FileServer extends UcpComponent<FileServerModel> containedBy DefaultFolder {
   private attribute listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined
-  private attribute boundPort = 0
+  private attribute boundPort: number = 0
 
   property host: string get {
     return '127.0.0.1';

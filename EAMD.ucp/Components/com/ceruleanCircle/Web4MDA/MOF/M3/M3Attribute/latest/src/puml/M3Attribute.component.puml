@@ -175,6 +175,7 @@ class M2AbstractAttribute <<component>> {
   == Properties ==
   +attribute: AttributeModel
   +notationType: string
+  +isPrimitive: boolean
   +{static} incorporates: typeof AttributeModel
   == Relationships ==
   == Collections ==

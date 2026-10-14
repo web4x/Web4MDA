@@ -12,12 +12,12 @@ import { ItemModel } from './ItemModel.js';
  */
 export class RelationshipModel extends ItemModel {
   kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
-  source = '';
-  target = '';
+  source: string = '';
+  target: string = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';
-  redefines = '';
-  initializer = '';
-  isTypeOnly = false;
+  redefines: string = '';
+  initializer: string = '';
+  isTypeOnly: boolean = false;
 
   constructor() {
     super();

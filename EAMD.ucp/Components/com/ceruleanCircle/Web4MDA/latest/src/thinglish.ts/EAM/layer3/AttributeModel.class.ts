@@ -1,13 +1,13 @@
 import { ItemModel } from './ItemModel.class.js';
 
 export class AttributeModel extends ItemModel {
-  type = '';
+  type: string = '';
   visibility: 'public' | 'protected' | 'private' = 'public';
-  initializer = '';
+  initializer: string = '';
   fallbacks: string[] = [];
-  isOverride = false;
-  isStatic = false;
-  isReadonly = false;
+  isOverride: boolean = false;
+  isStatic: boolean = false;
+  isReadonly: boolean = false;
   constructor() {
     super();
   }

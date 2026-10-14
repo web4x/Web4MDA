@@ -1,7 +1,7 @@
 import { ItemModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/ItemModel.class.js';
 
 export class PlantUmlServerModel extends ItemModel {
-  url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089';
+  url: string = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089';
   constructor() {
     super();
   }

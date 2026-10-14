@@ -47,6 +47,17 @@ export class M2AbstractAttributeDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '2e5b9e7d-79b6-4a62-9d03-c2050fd88f08',
+          name: 'isPrimitive',
+          returnType: 'boolean',
+          body: [
+            'const t = this.attribute.type.trim();',
+            "return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: 'a5ee1562-83fe-4cd6-bd2e-2d78db41d25c',
           name: 'toSource',
           returnType: 'string',

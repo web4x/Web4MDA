@@ -5,7 +5,7 @@ class ClassModel extends ItemModel {
   +level: 'M1' | 'M2' | 'M3' | ''
   +language: string
   +namespace: string
-  +version
+  +version: string
   +isAbstract: boolean
   +isInterface: boolean
   +isEntry: boolean

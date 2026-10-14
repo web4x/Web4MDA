@@ -1,15 +1,15 @@
 import { ItemModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/ItemModel.class.js';
 
 export class NpmPackageModel extends ItemModel {
-  version = '';
-  isPrivate = true;
-  license = '';
-  moduleType = 'module';
-  main = '';
-  types = '';
-  engineNode = '';
-  startCommand = '';
-  testCommand = '';
+  version: string = '';
+  isPrivate: boolean = true;
+  license: string = '';
+  moduleType: string = 'module';
+  main: string = '';
+  types: string = '';
+  engineNode: string = '';
+  startCommand: string = '';
+  testCommand: string = '';
   constructor() {
     super();
   }

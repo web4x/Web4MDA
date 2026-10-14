@@ -3,8 +3,8 @@ namespace com.ceruleanCircle.Web4MDA
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface ParameterModel extends ItemModel {
-  attribute type = ''
-  attribute defaultValue = ''
-  attribute isOptional = false
-  attribute isRest = false
+  attribute type: string = ''
+  attribute defaultValue: string = ''
+  attribute isOptional: boolean = false
+  attribute isRest: boolean = false
 }
