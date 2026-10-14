@@ -1,0 +1,222 @@
+@startuml
+' RepositoryId.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title RepositoryId component: 2 units, 9 above, 3 left, 2 right, 0 below
+package "RepositoryId component" {
+package "layer2" {
+class RepositoryId {
+  == Attributes ==
+  == Properties ==
+  +namespace: Namespace | undefined
+  +version: Version | undefined
+  == Methods ==
+  +constructor()
+  +toString(): string
+}
+}
+package "layer3" {
+class RepositoryIdModel {
+  == Attributes ==
+  +namespace: Namespace [1]
+  +version: Version [1]
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+}
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class Namespace <<component>> {
+  == Attributes ==
+  == Properties ==
+  +namespace: string
+  == Methods ==
+  +constructor()
+  +{static} declare(dotted: string, under: UcpComponent): Namespace
+  #{static} child(under: UcpComponent, name: string, kind: typeof Namespace): Namespace
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Version <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +{static} latest(component: UcpComponent): Version
+  +{static} named(tag: string, component: UcpComponent): Version
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Ior <<component>> {
+  == Attributes ==
+  == Properties ==
+  +typeId: RepositoryId | undefined
+  +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
+  +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
+  +resolve(): Promise<object>
+  +toString(): string
+  +toReference(): unknown
+  +withComponents(json: Array<Record<string, unknown>>): this
+  +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} taggedComponent(json: Record<string, unknown>): TaggedComponent
+  +{static} repositoryId(dotted: string, text: string): RepositoryId
+  +{static} malformed(defect: string, text: string): Error
+}
+class ObjectKey <<component>> {
+  == Attributes ==
+  == Properties ==
+  +repositoryId: RepositoryId | undefined
+  +isInstance: boolean
+  == Methods ==
+  +constructor()
+  +toString(): string
+}
+RepositoryId -up-|> UcpComponent
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+RepositoryId -left-> Namespace
+RepositoryId -left-> Web4MDA
+RepositoryId -left-> Version
+RepositoryId <-right- Ior
+RepositoryId <-right- ObjectKey
+@enduml

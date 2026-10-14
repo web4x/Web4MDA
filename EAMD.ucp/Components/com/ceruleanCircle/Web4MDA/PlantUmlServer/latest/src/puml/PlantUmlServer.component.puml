@@ -1,0 +1,274 @@
+@startuml
+' PlantUmlServer.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title PlantUmlServer component: 2 units, 9 above, 1 left, 4 right, 0 below
+package "PlantUmlServer component" {
+package "layer2" {
+class PlantUmlServer {
+  == Attributes ==
+  -alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
+  == Properties ==
+  +url: string
+  == Methods ==
+  +constructor()
+  +encode(source: string): Promise<string>
+  +svgUrl(source: string): Promise<string>
+  +isReachable(): Promise<boolean>
+  +svg(source: string): Promise<string>
+  -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
+  -char(n: number): string
+}
+}
+package "layer3" {
+class PlantUmlServerModel {
+  == Attributes ==
+  +url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+}
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class M1ComponentView <<component>> {
+  == Attributes ==
+  -centreModel: ClassModel | undefined = undefined
+  -layered: Record<string, ClassModel[]> = {}
+  -aboveNodes: ClassModel[] = []
+  -leftNodes: ClassModel[] = []
+  -rightNodes: ClassModel[] = []
+  -belowNodes: ClassModel[] = []
+  == Properties ==
+  +units: string[]
+  +above: string[]
+  +left: string[]
+  +right: string[]
+  +below: string[]
+  == Methods ==
+  +constructor()
+  +fromModel(catalog: M1Catalog, layout: M1Layout): this
+  +isComponent(c: ClassModel, layout: M1Layout): boolean
+  -lift(names: string[], named: Map<string, ClassModel>, layout: M1Layout): ClassModel[]
+  -ancestors(centre: ClassModel, named: Map<string, ClassModel>): ClassModel[]
+  -bare(type: string): string
+  +toSource(): string
+  +generate(layout: M1Layout): Promise<string[]>
+  +{static} generateAll(): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+}
+class M1Graph <<component>> {
+  == Attributes ==
+  -nodes: ClassModel[] = []
+  -placed: string[] = []
+  == Properties ==
+  +classes: ClassModel[]
+  +edges: RelationshipModel[]
+  +roots: ClassModel[]
+  == Methods ==
+  +constructor()
+  +fromModel(catalog: M1Catalog): this
+  +focus(centre: string): this
+  -visit(name: string, keep: Set<string>): void
+  +mof(catalog: M1Catalog): this
+  +chain(centre: string, top: string): this
+  -isPresent(name: string): boolean
+  +toSource(): string
+  +generate(home): Promise<string[]>
+  +{static} mofOfWeb4MDA(): M1Graph
+  +{static} m2AbstractClassChain(): M1Graph
+  +{static} interfacesOfWeb4MDA(): M1Graph
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+  -bare(type: string): string
+  -edge(source: string, target: string, kind: 'generalization' | 'realization' | 'instanceOf'): RelationshipModel
+}
+class M1Sample <<component>> {
+  == Attributes ==
+  -root: UcpComponent | undefined = undefined
+  == Properties ==
+  +units: UcpUnit[]
+  +links: RelationshipModel[]
+  == Methods ==
+  +constructor()
+  +fromModel(): this
+  -collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[]
+  +toSource(): string
+  +markdownOf(file: UcpComponent): string
+  +generate(home): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+  -implemented(u: UcpUnit): unknown[]
+  -declaresFile(u: UcpUnit): boolean
+  -declaresFolder(u: UcpUnit): boolean
+  -containments(u: UcpUnit): RelationshipModel[]
+  -ends(models: ClassModel[], name: string, found: RelationshipModel[]): RelationshipModel[]
+  -held(u: UcpUnit, end: string): UcpUnit[]
+}
+class M2PlantUmlClass <<component>> {
+  == Attributes ==
+  == Properties ==
+  +extension: string
+  == Methods ==
+  +constructor()
+  +sourceOf(c: ClassModel): string
+  +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[]): string
+  +componentSource(centre: ClassModel, layers: Record<string, ClassModel[]>, above: ClassModel[], left: ClassModel[], right: ClassModel[], below: ClassModel[]): string
+  -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
+  -alias(units: UcpUnit[], uuid: string): string
+  +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string
+  +derived(m1: M1Class, layout: M1Layout): Promise<string[]>
+  #defaults(): Init<ClassModel>
+  #classHeader(c: ClassModel): string
+  -nodeHeader(c: ClassModel): string
+  -boxLines(c: ClassModel, stereotype: string): string[]
+  -bodyLines(c: ClassModel): string[]
+  #attributeLine(a: AttributeModel): string
+  #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+}
+PlantUmlServer -up-|> UcpComponent
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+PlantUmlServer -left-> Web4MDA
+PlantUmlServer <-right- M1ComponentView
+PlantUmlServer <-right- M1Graph
+PlantUmlServer <-right- M1Sample
+PlantUmlServer <-right- M2PlantUmlClass
+@enduml

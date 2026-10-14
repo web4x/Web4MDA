@@ -1,0 +1,52 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/5f0acad0-4ef7-4b74-a60b-0bcf385686ed",
+  "model": {
+    "uuid": "5f0acad0-4ef7-4b74-a60b-0bcf385686ed",
+    "references": [],
+    "name": "generate",
+    "displayName": "generate",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/64fb5739-2103-4067-b7e4-cb0d3d61bef6"
+    ],
+    "returnType": "Promise<string[]>",
+    "body": [
+      "const pumlDir = new NodeJSFolder().init({ name: layout.componentFolder(this.name, 'src', 'puml').path });",
+      "await pumlDir.create();",
+      "const puml = pumlDir.file(`${this.name}.component.puml`);",
+      "const source = this.toSource();",
+      "await puml.writeAtomic(source);",
+      "const server = new PlantUmlServer().init();",
+      "if (!(await server.isReachable())) {",
+      "  console.log(`M1ComponentView: no PlantUML server at ${server.url} — ${this.name}.component.svg SKIPPED (visible skip)`);",
+      "  return [puml.path];",
+      "}",
+      "const svgDir = new NodeJSFolder().init({ name: layout.componentFolder(this.name, 'src', 'svg').path });",
+      "await svgDir.create();",
+      "const svg = svgDir.file(`${this.name}.component.svg`);",
+      "try {",
+      "  await svg.writeAtomic(await server.svg(source));",
+      "} catch (e) {",
+      "  if (!(e instanceof Error) || !e.message.includes('answered 414')) throw e;",
+      "  console.log(`M1ComponentView: ${this.name}.component.svg SKIPPED — HTTP 414 server URL limit (visible named skip, oopPO ruling d)`);",
+      "  return [puml.path];",
+      "}",
+      "return [puml.path, svg.path];"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/generate.5f0acad0-4ef7-4b74-a60b-0bcf385686ed.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/generate.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}
