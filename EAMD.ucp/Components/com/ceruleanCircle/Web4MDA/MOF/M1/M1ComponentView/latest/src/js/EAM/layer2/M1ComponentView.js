@@ -1,0 +1,160 @@
+import { ClassModel } from '../../../../../../../../latest/src/js/EAM/layer3/ClassModel.js';
+import { M1Catalog } from '../../../../../../M1Catalog/latest/src/js/EAM/layer2/M1Catalog.js';
+import { M1Layout } from '../../../../../../M1Layout/latest/src/js/EAM/layer2/M1Layout.js';
+import { M2AbstractDependency } from '../../../../../../../M2/M2AbstractDependency/latest/src/js/EAM/layer2/M2AbstractDependency.js';
+import { M2PlantUmlClass } from '../../../../../../../M2/M2PlantUmlClass/latest/src/js/EAM/layer2/M2PlantUmlClass.js';
+import { NodeJSFolder } from '../../../../../../../../DefaultFolder/latest/src/js/EAM/layer2/NodeJSFolder.js';
+import { PlantUmlServer } from '../../../../../../../../PlantUmlServer/latest/src/js/EAM/layer2/PlantUmlServer.js';
+import { UcpComponent } from '../../../../../../../../latest/src/js/EAM/layer2/UcpComponent.js';
+
+export class M1ComponentView extends UcpComponent {
+  centreModel = undefined;
+  layered = {};
+  aboveNodes = [];
+  leftNodes = [];
+  rightNodes = [];
+  belowNodes = [];
+  constructor() {
+    super();
+  }
+
+  static get namespace() {
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1';
+  }
+
+  static get component() {
+    return 'com.ceruleanCircle.Web4MDA.MOF.M1.M1ComponentView';
+  }
+
+  static get typeArguments() {
+    return { UcpComponent: [ClassModel] };
+  }
+
+  fromModel(catalog, layout) {
+    const classes = [...catalog.classes(), catalog.placedModel()];
+    const named = new Map(classes.map((c) => [c.name, c]));
+    const centre = named.get(this.name);
+    if (centre === undefined) throw new Error(`M1ComponentView: '${this.name}' is not a catalogued class`);
+    if (!this.isComponent(centre, layout)) throw new Error(`M1ComponentView: '${this.name}' is not a component — only a UcpComponent gets a component diagram`);
+    const units = classes.filter((c) => layout.ownerOf(c) === this.name);
+    this.layered = {};
+    for (const layer of ['layer2', 'layer3', 'layer4', 'layer5']) {
+      const members = units.filter((u) => layout.layerOf(u) === layer);
+      if (members.length > 0) this.layered[layer] = members;
+    }
+    const dependency = new M2AbstractDependency().init().over(catalog);
+    const users = dependency.dependantsOfAll();
+    this.aboveNodes = this.ancestors(centre, named); // ABOVE: the full inheritance tree, every superclass and realised interface up to the top
+    this.leftNodes = this.lift(units.flatMap((u) => dependency.dependencies(u.name)), named, layout); // LEFT: the components our units depend on
+    this.rightNodes = this.lift(units.flatMap((u) => users.get(u.name) ?? []), named, layout); // RIGHT: the components whose units depend on ours — the SAME lift
+    this.belowNodes = classes.filter((c) => c.relationships.some((r) => r.kind === 'generalization' && this.bare(r.target) === this.name)); // BELOW: exactly ONE level
+    this.centreModel = centre;
+    return this;
+  }
+
+  isComponent(c, layout) {
+    return layout.ownerOf(c) === c.name; // a component is a class that OWNS ITSELF — every UcpComponent and the Package (Tron: packages are components composed of components)
+  }
+
+  lift(names, named, layout) {
+    const owners: string[] = []; // the class→component LIFT (plan ruling 5): ONE method for both sides — a class is replaced by the COMPONENT that owns it
+    for (const name of names) {
+      const c = named.get(name);
+      if (c === undefined) continue;
+      const owner = layout.ownerOf(c);
+      if (owner !== this.name && !owners.includes(owner)) owners.push(owner);
+    }
+    return owners.map((o) => named.get(o)).filter((c): c is ClassModel => c !== undefined);
+  }
+
+  ancestors(centre, named) {
+    const found: ClassModel[] = [];
+    const queue = [centre];
+    for (let n = queue.shift(); n !== undefined; n = queue.shift()) {
+      for (const r of n.relationships) {
+        if (r.kind !== 'generalization' && r.kind !== 'realization') continue;
+        const up = named.get(this.bare(r.target));
+        if (up === undefined || up === centre || found.includes(up)) continue;
+        found.push(up);
+        queue.push(up);
+      }
+    }
+    return found;
+  }
+
+  bare(type) {
+    return type.replace(/<.*>$/, '');
+  }
+
+  get units() {
+    return Object.values(this.layered).flat().map((c) => c.name);
+  }
+
+  get above() {
+    return this.aboveNodes.map((c) => c.name);
+  }
+
+  get left() {
+    return this.leftNodes.map((c) => c.name);
+  }
+
+  get right() {
+    return this.rightNodes.map((c) => c.name);
+  }
+
+  get below() {
+    return this.belowNodes.map((c) => c.name);
+  }
+
+  toSource() {
+    if (this.centreModel === undefined) throw new Error(`M1ComponentView: '${this.name}' has no model yet — call fromModel(catalog, layout) first`);
+    return new M2PlantUmlClass().init().componentSource(this.centreModel, this.layered, this.aboveNodes, this.leftNodes, this.rightNodes, this.belowNodes);
+  }
+
+  async generate(layout) {
+    const pumlDir = new NodeJSFolder().init({ name: layout.componentFolder(this.name, 'src', 'puml').path });
+    await pumlDir.create();
+    const puml = pumlDir.file(`${this.name}.component.puml`);
+    const source = this.toSource();
+    await puml.writeAtomic(source);
+    const server = new PlantUmlServer().init();
+    if (!(await server.isReachable())) {
+      console.log(`M1ComponentView: no PlantUML server at ${server.url} — ${this.name}.component.svg SKIPPED (visible skip)`);
+      return [puml.path];
+    }
+    const svgDir = new NodeJSFolder().init({ name: layout.componentFolder(this.name, 'src', 'svg').path });
+    await svgDir.create();
+    const svg = svgDir.file(`${this.name}.component.svg`);
+    await svg.writeAtomic(await server.svg(source));
+    return [puml.path, svg.path];
+  }
+
+  static async generateAll() {
+    const catalog = new M1Catalog().init();
+    await M1Layout.load(catalog);
+    const layout = catalog.homeLayout('');
+    const components = [...catalog.classes(), catalog.placedModel()].filter((c) => new M1ComponentView().isComponent(c, layout)); // derived from isComponent, never a hand list
+    const written: string[] = [];
+    for (const c of components) written.push(...(await new M1ComponentView().init({ name: c.name, level: '', language: '', namespace: '' }).fromModel(catalog, layout).generate(layout)));
+    return written;
+  }
+
+  static start(argv = globalThis.process?.argv ?? [], entry = import.meta.url) {
+    if (!super.start(argv, entry)) return false;
+    void M1Catalog.load()
+      .then(() => M1ComponentView.generateAll())
+      .then((paths) => paths.forEach((p) => console.log(p)));
+    return true;
+  }
+
+  defaults() {
+    return {
+      name: 'Web4MDA',
+      level: '',
+      language: '',
+      namespace: '',
+    };
+  }
+}
+
+M1ComponentView.start();

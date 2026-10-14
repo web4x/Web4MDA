@@ -1,0 +1,1404 @@
+@startuml
+' Web4MDA.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title Web4MDA component: 33 units, 9 above, 7 left, 52 right, 0 below
+package "Web4MDA component" {
+package "layer2" {
+class Defaults {
+  == Attributes ==
+  -{static} displayNames: Map<string, string> = new Map()
+  == Properties ==
+  +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']
+  +{static} icon: string
+  +{static} badge: string
+  +{static} description: string
+  +{static} version: string
+  == Methods ==
+  +constructor()
+  +{static} displayNameOf(name: string): string
+}
+class DefinitionSource {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +definition(c: ClassModel, prefix: string): string
+  +literal(m: ItemModel, indent: string): string
+  +modelTypes(m: ItemModel): string[]
+  -isShown(m: ItemModel, key: string, value: unknown): boolean
+  -isWritten(value: unknown): boolean
+  -literalOf(key: string, value: unknown, indent: string): string
+  -quoted(text: string): string
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+class Mof {
+  == Attributes ==
+  -{static} cache: WeakMap<object, Mof> = new WeakMap()
+  -{static} loaded: Map<string, object> = new Map()
+  -{static} opened: Authority | undefined = undefined
+  +implements: Interfaces = []
+  +typeArguments: Bindings = {}
+  +modelClass: ModelClass | undefined = undefined
+  +classModel: ClassModel | undefined = undefined
+  == Properties ==
+  +{static} store: Authority | undefined
+  == Methods ==
+  +constructor()
+  +{static} of(ctor: object): Mof
+  +{static} register(ctor: object): void
+  +{static} key(namespace: string, name: string): string
+  -{static} namespaceOf(ctor: object): string
+  +{static} loadedClass(name: string): object | undefined
+  +{static} loadedClassNamed(name: string): object | undefined
+  +{static} incorporating(model: object): object
+  +{static} open(store: Authority): void
+  +{static} close(): void
+  +{static} attach(name: string, classModel: ClassModel): boolean
+  +initialize(ctor: object): this
+  -own(c: object, key: string): unknown
+}
+class NameUuid {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +of(seed: string): string
+  -sha1(text: string): string
+  -rotl(x: number, n: number): number
+}
+class NodeShell {
+  == Attributes ==
+  == Properties ==
+  +isNode: boolean
+  == Methods ==
+  +constructor()
+  #defaultModel(): NodeShellModel
+  +packageRoot(): Promise<{ url: URL; marker: string }>
+  +repositoryRoot(): Promise<{ url: URL; marker: string }>
+  -nearest(marker: string): Promise<{ url: URL; marker: string }>
+  +root(): Promise<string>
+  +exists(relativePath: string): Promise<boolean>
+  +installed(): Promise<boolean>
+  +run(command: string): Promise<number>
+  +install(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class SpecIteration {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  #defaultModel(): SpecIterationModel
+  +fail(member: string): never
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+class Web4MDA {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+abstract class M3Element<M> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer3" {
+class AttributeModel {
+  == Attributes ==
+  +type = ''
+  +visibility: 'public' | 'protected' | 'private' = 'public'
+  +initializer = ''
+  +fallbacks: string[] = []
+  +isOverride = false
+  +isStatic = false
+  +isReadonly = false
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+interface Authority {
+  == Attributes ==
+  == Properties ==
+  +{abstract} profile: InternetProfile | undefined
+  == Methods ==
+}
+class ClassModel {
+  == Attributes ==
+  +level: 'M1' | 'M2' | 'M3' | '' = ''
+  +language = ''
+  +namespace = ''
+  +version = Defaults.version
+  +isAbstract = false
+  +isInterface = false
+  +isEntry = false
+  +typeParameters: string[] = []
+  +typeArguments: Record<string, string[]> = {}
+  +imports: ImportModel[] = []
+  +attributes: AttributeModel[] = []
+  +methods: MethodModel[] = []
+  +relationships: RelationshipModel[] = []
+  +typeAliases: TypeAliasModel[] = []
+  == Properties ==
+  +superclass: string
+  +interfaces: string[]
+  == Methods ==
+  +constructor()
+  +sourceUnit(packageQualifiedName: string): string
+  -bound(target: string): string
+  +instanceIor(address: string, uuid: string): string
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+class FileModel {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+class ImportModel {
+  == Attributes ==
+  +declaredBy = ''
+  +isInterface = false
+  +isTypeOnly = false
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+abstract class ItemModel {
+  == Attributes ==
+  +displayName = Defaults.displayNameOf(this.name)
+  +icon = Defaults.icon
+  +badge = Defaults.badge
+  +description = Defaults.description
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +init(json: Init<this>): this
+}
+class MethodModel {
+  == Attributes ==
+  +parameters: ParameterModel[] = []
+  +returnType = ''
+  +body: string[] = []
+  +visibility: 'public' | 'protected' | 'private' = 'public'
+  +isStatic = false
+  +isOverride = false
+  +isAbstract = false
+  +isAsync = false
+  +isGetter = false
+  +typeParameters: string[] = []
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+abstract class Model {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +{static} companionKeyOf(end: string): string
+  +toJSON(): Json<this>
+  +init(json: Init<this>): this
+  +{static} isModelClass(c: unknown): c is new () => Model
+}
+abstract class ModelUnit {
+  == Attributes ==
+  +uuid: string = crypto.randomUUID()
+  +references: RelationshipModel[] = []
+  +name = ''
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+class NodeShellModel {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+class ParameterModel {
+  == Attributes ==
+  +type = ''
+  +defaultValue = ''
+  +isOptional = false
+  +isRest = false
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+interface Process {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+}
+class RelationshipModel {
+  == Attributes ==
+  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = ''
+  +source = ''
+  +target = ''
+  +multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''
+  +redefines = ''
+  +initializer = ''
+  +isTypeOnly = false
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+class SpecIterationModel {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class TypeAliasModel {
+  == Attributes ==
+  +typeParameters: string[] = []
+  +definition = ''
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+interface View {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+}
+class Web4MDAModel {
+  == Attributes ==
+  +displayName = 'Web4 MDA'
+  +icon = 'symbol-structure'
+  +badge = 'M1'
+  +description = 'Web4 Model-Driven Architecture'
+  +version = '0.1.0'
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+}
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+class InternetProfile <<component>> {
+  == Attributes ==
+  == Properties ==
+  +address: string
+  +objectKey: ObjectKey | undefined
+  == Methods ==
+  +constructor()
+}
+class DefaultFile <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +read(): Promise<string>
+  +write(_text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
+  #refuse(operation: string): never
+}
+class ScenarioUnit <<component>> {
+  == Attributes ==
+  == Properties ==
+  +ior: Ior | undefined
+  +ownerIor: Ior | undefined
+  +uuid: string
+  +links: Link[]
+  +copies: Ior[]
+  +indexPath: string
+  +typePath: string
+  == Methods ==
+  +constructor()
+  +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
+  +save(): Promise<this>
+  +load(): Promise<this>
+  +link(path: string): Promise<this>
+  +unlink(path: string): Promise<this>
+  +copyTo(target: string): Promise<this>
+  +sync(): Promise<this>
+  +resolve(ior: Ior): Promise<ScenarioUnit>
+  +{static} from(json: { ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit
+}
+class M1Catalog <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+class Ior <<component>> {
+  == Attributes ==
+  == Properties ==
+  +typeId: RepositoryId | undefined
+  +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
+  +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
+  +resolve(): Promise<object>
+  +toString(): string
+  +toReference(): unknown
+  +withComponents(json: Array<Record<string, unknown>>): this
+  +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} taggedComponent(json: Record<string, unknown>): TaggedComponent
+  +{static} repositoryId(dotted: string, text: string): RepositoryId
+  +{static} malformed(defect: string, text: string): Error
+}
+class DefaultFolder <<component>> {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +exists(): Promise<boolean>
+  +existsSync(): boolean
+  +remove(): Promise<this>
+  +create(): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +filePaths(): Promise<string[]>
+  +file(name: string): DefaultFile
+  +folder(name: string): DefaultFolder
+  #refuse(operation: string): never
+}
+class NpmPackage <<component>> {
+  == Attributes ==
+  -dependencyUnits: NpmDependency[] = []
+  == Properties ==
+  +dependencies: NpmDependency[]
+  +seed: string[]
+  == Methods ==
+  +constructor()
+  +depend(dependency: NpmDependency): this
+  +missingSeed(json: Record<string, unknown>): string[]
+  +toPackageJson(): Record<string, unknown>
+  +render(): string
+  +write(root: string): Promise<string>
+  +{static} of(): NpmPackage
+  +{static} dependency(uuid: string, name: string, range: string): NpmDependency
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class M2AbstractAttribute <<component>> {
+  == Attributes ==
+  == Properties ==
+  +attribute: AttributeModel
+  +{static} incorporates: typeof AttributeModel
+  == Methods ==
+  +constructor()
+  +toSource(): string
+}
+class M2ES2020Class <<component>> {
+  == Attributes ==
+  -layout: M1Layout | undefined = undefined
+  -catalog: M1Catalog | undefined = undefined
+  -reflectedOwners: Record<string, string> | undefined = undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
+  -referenceHeirs: Set<string> | undefined = undefined
+  -partEnds: Map<string, Record<string, string>> | undefined = undefined
+  -partHeirs: Set<string> | undefined = undefined
+  == Properties ==
+  +language: string
+  +extension: string
+  +directory: string
+  +rendersDefaultChains: boolean
+  +rendersReferenceEnds: boolean
+  == Methods ==
+  +constructor()
+  +extensionOf(_c: ClassModel): string
+  +within(layout: M1Layout): this
+  +resolving(catalog: M1Catalog): this
+  +importFileOf(i: ImportModel): string
+  +specifier(c: ClassModel, i: ImportModel): string
+  +create(classModel: ClassModel): M1Class
+  +createExisting(catalog: M1Catalog): M1Class[]
+  +derived(_m1: M1Class, _layout: M1Layout): Promise<string[]>
+  +sourceOf(c: ClassModel): string
+  #defaults(): Init<ClassModel>
+  #importLines(c: ClassModel): string[]
+  +importLine(i: ImportModel, c: ClassModel): string
+  #ends(c: ClassModel): RelationshipModel[]
+  #fieldEnds(c: ClassModel): RelationshipModel[]
+  #end(r: RelationshipModel): M2AbstractRelationship
+  #relationshipFieldLines(end: M2AbstractRelationship): string[]
+  #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
+  #typeAliasLines(_c: ClassModel): string[]
+  #renders(m: MethodModel): boolean
+  #implementsLines(c: ClassModel): string[]
+  #namespaceLines(c: ClassModel): string[]
+  #componentLines(c: ClassModel): string[]
+  #owners(): Record<string, string>
+  #namespaceReturnType(): string
+  #overrideKeyword(_c: ClassModel): string
+  #implementsReturnType(): string
+  #classHeader(c: ClassModel): string
+  #bare(type: string): string
+  #templateLines(c: ClassModel): string[]
+  #typeParametersReturnType(): string
+  #typeArgumentsReturnType(): string
+  #referencesLines(c: ClassModel): string[]
+  #referencesReturnType(): string
+  -endsOf(name: string): Record<string, string>
+  -inheritsReferences(name: string): boolean
+  #partsLines(c: ClassModel): string[]
+  #partsReturnType(): string
+  -partsOf(name: string): Record<string, string>
+  -inheritsParts(name: string): boolean
+  #attributeLine(a: AttributeModel): string
+  #constructorLines(c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+  #bodyLine(line: string): string
+  #parameterText(p: ParameterModel): string
+  #returnTypeText(_m: MethodModel): string
+  #visibilityText(_m: MethodModel): string
+  #overrideText(_m: MethodModel): string
+  #signature(m: MethodModel): string
+  #methodTypeParametersText(_m: MethodModel): string
+}
+class M2MermaidClass <<component>> {
+  == Attributes ==
+  == Properties ==
+  +extension: string
+  == Methods ==
+  +constructor()
+  +sourceOf(c: ClassModel): string
+  #interfaceSource(c: ClassModel): string
+  #defaults(): Init<ClassModel>
+  #attributeLine(a: AttributeModel): string
+  #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+}
+class M2OoshClass <<component>> {
+  == Attributes ==
+  +sources: string[] = ['odocker', 'oo']
+  == Properties ==
+  +extension: string
+  +directory: string
+  +rendersDefaultChains: boolean
+  == Methods ==
+  +constructor()
+  +sourceOf(c: ClassModel): string
+  -methodSource(c: ClassModel, m: MethodModel): string[]
+  -paramToken(p: ParameterModel): string
+  +parse(name: string, source: string): ClassModel
+  +parseFile(path: string): Promise<ClassModel>
+  +generate(sourceDir: string, names: string[], home, allowMissing): Promise<string[]>
+  -importOf(classUuid: string, target: string): ImportModel
+  -parseFunction(script: string, classUuid: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number }
+  -parseDoc(doc: string): { parameters: ParameterModel[]; description: string }
+  -findBrace(lines: string[], from: number): number
+  -captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number }
+  -stableUuid(name: string): string
+  +memberUuid(ownerUuid: string, memberName: string): string
+  #defaults(): Init<ClassModel>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class M2PlantUmlClass <<component>> {
+  == Attributes ==
+  == Properties ==
+  +extension: string
+  == Methods ==
+  +constructor()
+  +sourceOf(c: ClassModel): string
+  +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[]): string
+  +componentSource(centre: ClassModel, layers: Record<string, ClassModel[]>, above: ClassModel[], left: ClassModel[], right: ClassModel[], below: ClassModel[]): string
+  -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
+  -alias(units: UcpUnit[], uuid: string): string
+  +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string
+  +derived(m1: M1Class, layout: M1Layout): Promise<string[]>
+  #defaults(): Init<ClassModel>
+  #classHeader(c: ClassModel): string
+  -nodeHeader(c: ClassModel): string
+  -boxLines(c: ClassModel, stereotype: string): string[]
+  -bodyLines(c: ClassModel): string[]
+  #attributeLine(a: AttributeModel): string
+  #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+}
+class M2ThingClass <<component>> {
+  == Attributes ==
+  -home: M1Layout | undefined = undefined
+  -declared: Map<string, ClassModel> = new Map()
+  -trails: Map<string, string[]> = new Map()
+  -models: Set<string> = new Set()
+  == Properties ==
+  +extension: string
+  +directory: string
+  +rendersReferenceEnds: boolean
+  == Methods ==
+  +constructor()
+  +extensionOf(c: ClassModel): string
+  +within(layout: M1Layout): this
+  +createExisting(catalog: M1Catalog): M1Class[]
+  +sourceOf(c: ClassModel): string
+  #unitOf(c: ClassModel): string
+  #dependenciesOf(c: ClassModel): ImportModel[]
+  +held(c: ClassModel): string[]
+  +translated(c: ClassModel): string[]
+  #defaults(): Init<ClassModel>
+  #namespaceOf(c: ClassModel): string
+  #dependencyOf(c: ClassModel, i: ImportModel): string
+  #headerOf(c: ClassModel): string
+  #levelTargets(c: ClassModel, kind: string): string[]
+  #isInterfaceLike(c: ClassModel): boolean
+  #supersOf(c: ClassModel): string[]
+  -listed(keyword: string, types: string[]): string
+  -descends(c: ClassModel, ancestor: string): boolean
+  #attributeLine(a: AttributeModel): string
+  #ends(c: ClassModel): RelationshipModel[]
+  #classLevel(c: ClassModel, kind: string): RelationshipModel[]
+  #endLine(r: RelationshipModel): string
+  #methodLines(m: MethodModel, c: ClassModel): string[]
+  #parameterText(p: ParameterModel): string
+  #typeText(type: string): string
+  -declaring(name: string): ClassModel
+  -packageFolderNamespace(c: ClassModel): string
+  -versionOf(c: ClassModel): string
+  -trail(c: ClassModel): string[]
+  -layoutOf(): M1Layout
+}
+class M2TypescriptClass <<component>> {
+  == Attributes ==
+  == Properties ==
+  +extension: string
+  == Methods ==
+  +constructor()
+  +parseDeclaration(source: string): ClassModel
+  -hierarchy(source: string, target: string, kind: 'generalization' | 'realization'): RelationshipModel
+  #defaults(): Init<ClassModel>
+  #classHeader(c: ClassModel): string
+  #importLines(c: ClassModel): string[]
+  #typeAliasLines(c: ClassModel): string[]
+  #renders(_m: MethodModel): boolean
+  #methodLines(m: MethodModel, c: ClassModel): string[]
+  #endType(end: M2AbstractRelationship): string
+  #relationshipFieldLines(end: M2AbstractRelationship): string[]
+  #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
+  #bodyLine(line: string): string
+  #namespaceReturnType(): string
+  #implementsReturnType(): string
+  #overrideKeyword(c: ClassModel): string
+  #typeParametersReturnType(): string
+  #typeArgumentsReturnType(): string
+  #referencesReturnType(): string
+  #partsReturnType(): string
+  #attributeLine(a: AttributeModel): string
+  #parameterText(p: ParameterModel): string
+  #methodTypeParametersText(m: MethodModel): string
+  #returnTypeText(m: MethodModel): string
+  #visibilityText(m: MethodModel): string
+  #overrideText(m: MethodModel): string
+}
+class M3Attribute <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  #defaults(): Init<AttributeModel>
+}
+class M1Catalog <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+class M1Class <<component>> {
+  == Attributes ==
+  -metaclass: M2ES2020Class | undefined = undefined
+  == Properties ==
+  +classModel: ClassModel
+  +extension: string
+  == Methods ==
+  +constructor()
+  +init(model: Init<ClassModel> | ClassModel, metaclass: M2ES2020Class): this
+  +toSource(): string
+  +save(dir: string): Promise<string>
+}
+class M1ComponentView <<component>> {
+  == Attributes ==
+  -centreModel: ClassModel | undefined = undefined
+  -layered: Record<string, ClassModel[]> = {}
+  -aboveNodes: ClassModel[] = []
+  -leftNodes: ClassModel[] = []
+  -rightNodes: ClassModel[] = []
+  -belowNodes: ClassModel[] = []
+  == Properties ==
+  +units: string[]
+  +above: string[]
+  +left: string[]
+  +right: string[]
+  +below: string[]
+  == Methods ==
+  +constructor()
+  +fromModel(catalog: M1Catalog, layout: M1Layout): this
+  +isComponent(c: ClassModel, layout: M1Layout): boolean
+  -lift(names: string[], named: Map<string, ClassModel>, layout: M1Layout): ClassModel[]
+  -ancestors(centre: ClassModel, named: Map<string, ClassModel>): ClassModel[]
+  -bare(type: string): string
+  +toSource(): string
+  +generate(layout: M1Layout): Promise<string[]>
+  +{static} generateAll(): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+}
+class M1Graph <<component>> {
+  == Attributes ==
+  -nodes: ClassModel[] = []
+  -placed: string[] = []
+  == Properties ==
+  +classes: ClassModel[]
+  +edges: RelationshipModel[]
+  +roots: ClassModel[]
+  == Methods ==
+  +constructor()
+  +fromModel(catalog: M1Catalog): this
+  +focus(centre: string): this
+  -visit(name: string, keep: Set<string>): void
+  +mof(catalog: M1Catalog): this
+  +chain(centre: string, top: string): this
+  -isPresent(name: string): boolean
+  +toSource(): string
+  +generate(home): Promise<string[]>
+  +{static} mofOfWeb4MDA(): M1Graph
+  +{static} m2AbstractClassChain(): M1Graph
+  +{static} interfacesOfWeb4MDA(): M1Graph
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+  -bare(type: string): string
+  -edge(source: string, target: string, kind: 'generalization' | 'realization' | 'instanceOf'): RelationshipModel
+}
+class M1Layout <<component>> {
+  == Attributes ==
+  -{static} components: Map<string, new () => UcpComponent> = new Map()
+  -root: DefaultFolder | undefined = undefined
+  -pkg: UcpComponent | undefined = undefined
+  -latest: Version | undefined = undefined
+  -models: Map<string, ClassModel> = new Map()
+  -owners: Map<string, string> = new Map()
+  -layers: Map<string, string> = new Map()
+  -users: Map<string, string[]> | undefined = undefined
+  -placed: string = ''
+  -packageNamed: string = ''
+  -packageQualified: string = ''
+  -visiting: Set<string> = new Set()
+  -decided: Map<string, string> = new Map()
+  -componentFacts: Map<string, boolean> = new Map()
+  -places: Map<string, string> = new Map()
+  -cuts: number = 0
+  -standIn = false
+  == Properties ==
+  +packageName: string
+  +packageQualifiedName: string
+  -version: Version
+  -owningPackage: UcpComponent
+  == Methods ==
+  +constructor()
+  +layOutHome(catalog: M1Catalog, base): this
+  -populate(catalog: M1Catalog, components: UcpComponent): this
+  -refuseCycles(): void
+  +{static} pathsOnly(catalog: M1Catalog, base): M1Layout
+  +{static} load(catalog: M1Catalog): Promise<void>
+  +layerOf(c: ClassModel): string
+  +ownerOf(c: ClassModel): string
+  -decideOwner(c: ClassModel): string
+  -enclosing(c: ClassModel): string
+  -userEnclosures(user: string): string[]
+  -enclosures(owner: string): string[]
+  +containerOf(c: ClassModel): string
+  +heldBy(c: ClassModel): string
+  +isPackageSegment(owner: string): boolean
+  -segmentsOf(c: ClassModel): string[]
+  +isPackage(name: string): boolean
+  +classFolder(name: string, directory: string): UcpComponent
+  -homeOf(name: string, owner: string): UcpComponent
+  +homeComponentOf(name: string): string
+  +packageUnitFolder(model: ClassModel, directory: string): UcpComponent
+  +packageFolder(segments: string[]): UcpComponent
+  +componentFolder(name: string, segments: string[]): UcpComponent
+  -descend(folder: UcpComponent, segments: string[]): UcpComponent
+  +folders(): UcpComponent[]
+  -collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]
+  +specifier(from: string, to: string, directory: string, file: string): string
+  +definitionPrefix(name: string): string
+  +definitionFolder(name: string): UcpComponent
+  +storeOutputFolder(name: string): UcpComponent
+  -walk(a: { name: string }[], b: { name: string }[], file: string): string
+  -versionOf(owner: string): UcpComponent
+  -folderOf(owner: string): UcpComponent
+  -component(name: string): void
+  -unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent
+  -plain(parent: UcpComponent, name: string): UcpComponent
+  +derivedNamespace(c: ClassModel): string
+  +isComponent(name: string): boolean
+  -parentOf(name: string): UcpComponent
+  -boundModel(name: string): string
+  -ownsModel(component: string, model: string): boolean
+  -descends(name: string, ancestor: string): boolean
+  -realises(name: string, iface: string): boolean
+  -bare(type: string): string
+}
+class M1Sample <<component>> {
+  == Attributes ==
+  -root: UcpComponent | undefined = undefined
+  == Properties ==
+  +units: UcpUnit[]
+  +links: RelationshipModel[]
+  == Methods ==
+  +constructor()
+  +fromModel(): this
+  -collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[]
+  +toSource(): string
+  +markdownOf(file: UcpComponent): string
+  +generate(home): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+  -implemented(u: UcpUnit): unknown[]
+  -declaresFile(u: UcpUnit): boolean
+  -declaresFolder(u: UcpUnit): boolean
+  -containments(u: UcpUnit): RelationshipModel[]
+  -ends(models: ClassModel[], name: string, found: RelationshipModel[]): RelationshipModel[]
+  -held(u: UcpUnit, end: string): UcpUnit[]
+}
+class M2AbstractClass <<component>> {
+  == Attributes ==
+  == Properties ==
+  +{static} incorporates: typeof ClassModel
+  == Methods ==
+  +constructor()
+  +create(classModel: ClassModel): M1Class
+  +createExisting(catalog: M1Catalog): M1Class[]
+  #defaults(): Init<ClassModel>
+}
+class M2AbstractDependency <<component>> {
+  == Attributes ==
+  -catalog: M1Catalog | undefined = undefined
+  == Properties ==
+  +dependantsName: string
+  +dependantsEnd: RelationshipModel
+  == Methods ==
+  +constructor()
+  +over(catalog: M1Catalog): this
+  +dependencies(name: string): string[]
+  +dependants(name: string): string[]
+  +dependantsOfAll(): Map<string, string[]>
+  +derivedImports(name: string): ImportModel[]
+  #defaults(): Init<RelationshipModel>
+  -dependenciesIn(units: ClassModel[], name: string): string[]
+  -importOf(units: ClassModel[], r: RelationshipModel): ImportModel
+  -units(): ClassModel[]
+}
+class M2ThinglishClass <<component>> {
+  == Attributes ==
+  == Properties ==
+  +directory: string
+  == Methods ==
+  +constructor()
+  +extensionOf(c: ClassModel): string
+  +importFileOf(i: ImportModel): string
+  #renders(_m: MethodModel): boolean
+  #relationshipMemberLines(end: M2AbstractRelationship, c: ClassModel): string[]
+  #methodLines(m: MethodModel, c: ClassModel): string[]
+  #defaults(): Init<ClassModel>
+}
+class M2ThinglishTypescriptClass <<component>> {
+  == Attributes ==
+  -js: M2ThinglishClass = new M2ThinglishClass().init()
+  == Properties ==
+  +directory: string
+  == Methods ==
+  +constructor()
+  +extensionOf(c: ClassModel): string
+  +importFileOf(i: ImportModel): string
+  #defaults(): Init<ClassModel>
+}
+class M3Class <<component>> {
+  == Attributes ==
+  -relationships: M3Relationship[] = []
+  == Properties ==
+  +contained: M3Relationship[]
+  == Methods ==
+  +constructor()
+  +init(json: Init<ClassModel> | ClassModel): this
+  -contains(target: M3Element): M3Relationship
+  #defaults(): Init<ClassModel>
+}
+class ThinglishParser <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +parse(text: string): ClassModel
+  +toPIM(unit: ClassModel): ClassModel
+  +compile(language: M2ES2020Class): string
+}
+class DefaultFile <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +read(): Promise<string>
+  +write(_text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
+  #refuse(operation: string): never
+}
+class DefaultFolder <<component>> {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +exists(): Promise<boolean>
+  +existsSync(): boolean
+  +remove(): Promise<this>
+  +create(): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +filePaths(): Promise<string[]>
+  +file(name: string): DefaultFile
+  +folder(name: string): DefaultFolder
+  #refuse(operation: string): never
+}
+class ScenarioIndex <<component>> {
+  == Attributes ==
+  -roots: Map<string, NodeJSFolder> = new Map()
+  == Properties ==
+  +profile: InternetProfile | undefined
+  +storeOutput: string
+  +owners: Record<string, string>
+  -homeRoot: NodeJSFolder
+  -scenarioRoot: NodeJSFolder
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
+  +scenariosOf(unit: Model): string
+  +pathOf(uuid: string): string
+  +put(unit: UcpUnit | Model): Promise<this>
+  +get(uuid: string): Promise<UcpUnit>
+  -iorOf(model: Model): string
+  -modelOf(type: new () => Model, stored: unknown): Promise<Model>
+  -ior(text: string): 
+  +has(uuid: string): Promise<boolean>
+  -shardOf(uuid: string): DefaultFolder
+  -putModel(unit: Model): Promise<this>
+  -storeModel(unit: Model, ownerIor: string, partLinks: Map<string, string>): Promise<string>
+  -typePathOf(unit: Model): string
+  -partLinksOf(unit: Model): Map<string, string>
+  -partLinksBelow(holder: Model, chain: string[], folder: string, seen: Map<string, Model>, links: Map<string, string>): void
+  -segmentOf(unit: Model): string
+  -partFile(path: string): NodeJSFile
+  -homeFile(path: string): DefaultFile
+  -scenarioRootsUnder(folder: DefaultFolder): Promise<DefaultFolder[]>
+  -removeLink(file: DefaultFile): Promise<DefaultFile>
+  -unitsOf(unit: Model): Model[]
+  +prune(units: Model[]): Promise<string[]>
+  -entryAt(root: DefaultFolder, path: string): DefaultFile
+  -isUnitPath(path: string): boolean
+  -root(name: string): NodeJSFolder
+  -typeFile(typePath: string): DefaultFile
+  -descend(folder: DefaultFolder, segments: string[]): DefaultFolder
+  -fileOf(uuid: string): DefaultFile
+  +remove(uuid: string): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +link(unit: ScenarioUnit, path: string): Promise<this>
+  +unlink(path: string): Promise<this>
+  +copy(unit: ScenarioUnit, target: string): Promise<this>
+  +sync(unit: ScenarioUnit): Promise<this>
+  +unitFor(file: DefaultFile): Promise<ScenarioUnit>
+}
+class M2AbstractImport <<component>> {
+  == Attributes ==
+  == Properties ==
+  +{static} incorporates: typeof ImportModel
+  == Methods ==
+  +constructor()
+}
+class M3Import <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  #defaults(): Init<ImportModel>
+}
+class Ior <<component>> {
+  == Attributes ==
+  == Properties ==
+  +typeId: RepositoryId | undefined
+  +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
+  +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
+  +resolve(): Promise<object>
+  +toString(): string
+  +toReference(): unknown
+  +withComponents(json: Array<Record<string, unknown>>): this
+  +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} taggedComponent(json: Record<string, unknown>): TaggedComponent
+  +{static} repositoryId(dotted: string, text: string): RepositoryId
+  +{static} malformed(defect: string, text: string): Error
+}
+class ObjectKey <<component>> {
+  == Attributes ==
+  == Properties ==
+  +repositoryId: RepositoryId | undefined
+  +isInstance: boolean
+  == Methods ==
+  +constructor()
+  +toString(): string
+}
+class RepositoryId <<component>> {
+  == Attributes ==
+  == Properties ==
+  +namespace: Namespace | undefined
+  +version: Version | undefined
+  == Methods ==
+  +constructor()
+  +toString(): string
+}
+class Link <<component>> {
+  == Attributes ==
+  == Properties ==
+  +ior: Ior | undefined
+  +folder: DefaultFolder | undefined
+  +relativePath: string
+  == Methods ==
+  +constructor()
+  +toString(): string
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} parse(text: string): Link
+  +{static} folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined
+}
+class NpmDependency <<component>> {
+  == Attributes ==
+  == Properties ==
+  +range: string
+  +isDev: boolean
+  == Methods ==
+  +constructor()
+}
+class NpmPackage <<component>> {
+  == Attributes ==
+  -dependencyUnits: NpmDependency[] = []
+  == Properties ==
+  +dependencies: NpmDependency[]
+  +seed: string[]
+  == Methods ==
+  +constructor()
+  +depend(dependency: NpmDependency): this
+  +missingSeed(json: Record<string, unknown>): string[]
+  +toPackageJson(): Record<string, unknown>
+  +render(): string
+  +write(root: string): Promise<string>
+  +{static} of(): NpmPackage
+  +{static} dependency(uuid: string, name: string, range: string): NpmDependency
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class OoshUnit <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +render(model: Model): string
+  +parse<M extends Model>(text: string, model: M): M
+  +parseFile<M extends Model>(path: string, model: M): Promise<M>
+  +writeFile(model: Model, path: string): Promise<string>
+  -quote(s: string): string
+  -unquote(rhs: string, line: string): string
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Package <<component>> {
+  == Attributes ==
+  == Properties ==
+  +components: UcpComponent[]
+  == Methods ==
+  +constructor()
+  +add(child: UcpComponent): this
+}
+class PlantUmlServer <<component>> {
+  == Attributes ==
+  -alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
+  == Properties ==
+  +url: string
+  == Methods ==
+  +constructor()
+  +encode(source: string): Promise<string>
+  +svgUrl(source: string): Promise<string>
+  +isReachable(): Promise<boolean>
+  +svg(source: string): Promise<string>
+  -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
+  -char(n: number): string
+}
+class RadicalOopGate <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[]
+}
+class ScenarioUnit <<component>> {
+  == Attributes ==
+  == Properties ==
+  +ior: Ior | undefined
+  +ownerIor: Ior | undefined
+  +uuid: string
+  +links: Link[]
+  +copies: Ior[]
+  +indexPath: string
+  +typePath: string
+  == Methods ==
+  +constructor()
+  +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
+  +save(): Promise<this>
+  +load(): Promise<this>
+  +link(path: string): Promise<this>
+  +unlink(path: string): Promise<this>
+  +copyTo(target: string): Promise<this>
+  +sync(): Promise<this>
+  +resolve(ior: Ior): Promise<ScenarioUnit>
+  +{static} from(json: { ior: string; iorComponents?: Array<Record<string, unknown>>; model: { links?: string[]; copies?: string[]; [key: string]: unknown }; ownerIor: string }): ScenarioUnit
+}
+class ThinglishGrammar <<component>> {
+  == Attributes ==
+  == Properties ==
+  +ebnf: string
+  +keywords: string[]
+  +versionValues: string[]
+  +elements: Record<string, string>
+  +held: Record<string, string>
+  +instances: Record<string, string>
+  +modifiers: Record<string, string[]>
+  == Methods ==
+  +constructor()
+  +elementOf(keyword: string): object | undefined
+  +versionOf(value: string): Version
+  +namespaceOf(value: string): Namespace
+}
+class M2AbstractMethod <<component>> {
+  == Attributes ==
+  == Properties ==
+  +{static} incorporates: typeof MethodModel
+  == Methods ==
+  +constructor()
+}
+class M3Method <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  #defaults(): Init<MethodModel>
+}
+class M2AbstractCollection <<component>> {
+  == Attributes ==
+  == Properties ==
+  +multiplicity: RelationshipModel['multiplicity']
+  == Methods ==
+  +constructor()
+  #defaults(): Init<RelationshipModel>
+}
+class M2AbstractRelationship <<component>> {
+  == Attributes ==
+  == Properties ==
+  +relationship: RelationshipModel
+  +kind: RelationshipModel['kind']
+  +source: string
+  +target: string
+  +redefines: string
+  +initializer: string
+  +multiplicity: RelationshipModel['multiplicity']
+  +isMany: boolean
+  +isOptional: boolean
+  +{static} incorporates: typeof RelationshipModel
+  == Methods ==
+  +constructor()
+  +toSource(): string
+  #defaults(): Init<RelationshipModel>
+}
+class M2ES2020Attribute <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +toSource(): string
+}
+class M2MermaidAttribute <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +toSource(): string
+}
+class M2PlantUmlAttribute <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +toSource(): string
+}
+class M2TypescriptAttribute <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +toSource(): string
+}
+class M3Parameter <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  #defaults(): Init<ParameterModel>
+}
+class M3Relationship <<component>> {
+  == Attributes ==
+  == Properties ==
+  +kind: RelationshipModel['kind']
+  +source: string
+  +target: string
+  == Methods ==
+  +constructor()
+  +opposite(name: string): RelationshipModel
+  #defaults(): Init<RelationshipModel>
+}
+class M3TypeAlias <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  #defaults(): Init<TypeAliasModel>
+}
+class M2AbstractParameter <<component>> {
+  == Attributes ==
+  == Properties ==
+  +{static} incorporates: typeof ParameterModel
+  == Methods ==
+  +constructor()
+}
+class M2AbstractTypeAlias <<component>> {
+  == Attributes ==
+  == Properties ==
+  +{static} incorporates: typeof TypeAliasModel
+  == Methods ==
+  +constructor()
+}
+class Namespace <<component>> {
+  == Attributes ==
+  == Properties ==
+  +namespace: string
+  == Methods ==
+  +constructor()
+  +{static} declare(dotted: string, under: UcpComponent): Namespace
+  #{static} child(under: UcpComponent, name: string, kind: typeof Namespace): Namespace
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Version <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +{static} latest(component: UcpComponent): Version
+  +{static} named(tag: string, component: UcpComponent): Version
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+Web4MDA -up-|> UcpComponent
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+Web4MDA -left-> InternetProfile
+Web4MDA -left-> DefaultFile
+Web4MDA -left-> ScenarioUnit
+Web4MDA -left-> M1Catalog
+Web4MDA -left-> Ior
+Web4MDA -left-> DefaultFolder
+Web4MDA -left-> NpmPackage
+Web4MDA <-right- M2AbstractAttribute
+Web4MDA <-right- M2ES2020Class
+Web4MDA <-right- M2MermaidClass
+Web4MDA <-right- M2OoshClass
+Web4MDA <-right- M2PlantUmlClass
+Web4MDA <-right- M2ThingClass
+Web4MDA <-right- M2TypescriptClass
+Web4MDA <-right- M3Attribute
+Web4MDA <-right- M1Catalog
+Web4MDA <-right- M1Class
+Web4MDA <-right- M1ComponentView
+Web4MDA <-right- M1Graph
+Web4MDA <-right- M1Layout
+Web4MDA <-right- M1Sample
+Web4MDA <-right- M2AbstractClass
+Web4MDA <-right- M2AbstractDependency
+Web4MDA <-right- M2ThinglishClass
+Web4MDA <-right- M2ThinglishTypescriptClass
+Web4MDA <-right- M3Class
+Web4MDA <-right- ThinglishParser
+Web4MDA <-right- DefaultFile
+Web4MDA <-right- DefaultFolder
+Web4MDA <-right- ScenarioIndex
+Web4MDA <-right- M2AbstractImport
+Web4MDA <-right- M3Import
+Web4MDA <-right- Ior
+Web4MDA <-right- ObjectKey
+Web4MDA <-right- RepositoryId
+Web4MDA <-right- Link
+Web4MDA <-right- NpmDependency
+Web4MDA <-right- NpmPackage
+Web4MDA <-right- OoshUnit
+Web4MDA <-right- Package
+Web4MDA <-right- PlantUmlServer
+Web4MDA <-right- RadicalOopGate
+Web4MDA <-right- ScenarioUnit
+Web4MDA <-right- ThinglishGrammar
+Web4MDA <-right- M2AbstractMethod
+Web4MDA <-right- M3Method
+Web4MDA <-right- M2AbstractCollection
+Web4MDA <-right- M2AbstractRelationship
+Web4MDA <-right- M2ES2020Attribute
+Web4MDA <-right- M2MermaidAttribute
+Web4MDA <-right- M2PlantUmlAttribute
+Web4MDA <-right- M2TypescriptAttribute
+Web4MDA <-right- M3Parameter
+Web4MDA <-right- M3Relationship
+Web4MDA <-right- M3TypeAlias
+Web4MDA <-right- M2AbstractParameter
+Web4MDA <-right- M2AbstractTypeAlias
+Web4MDA <-right- Namespace
+Web4MDA <-right- Version
+@enduml

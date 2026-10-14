@@ -1,0 +1,235 @@
+@startuml
+' ThinglishParser.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title ThinglishParser component: 2 units, 9 above, 2 left, 0 right, 0 below
+package "ThinglishParser component" {
+package "layer2" {
+class ThinglishParser {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +parse(text: string): ClassModel
+  +toPIM(unit: ClassModel): ClassModel
+  +compile(language: M2ES2020Class): string
+}
+}
+package "layer3" {
+class ThinglishParserModel {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+}
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class M2ES2020Class <<component>> {
+  == Attributes ==
+  -layout: M1Layout | undefined = undefined
+  -catalog: M1Catalog | undefined = undefined
+  -reflectedOwners: Record<string, string> | undefined = undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
+  -referenceHeirs: Set<string> | undefined = undefined
+  -partEnds: Map<string, Record<string, string>> | undefined = undefined
+  -partHeirs: Set<string> | undefined = undefined
+  == Properties ==
+  +language: string
+  +extension: string
+  +directory: string
+  +rendersDefaultChains: boolean
+  +rendersReferenceEnds: boolean
+  == Methods ==
+  +constructor()
+  +extensionOf(_c: ClassModel): string
+  +within(layout: M1Layout): this
+  +resolving(catalog: M1Catalog): this
+  +importFileOf(i: ImportModel): string
+  +specifier(c: ClassModel, i: ImportModel): string
+  +create(classModel: ClassModel): M1Class
+  +createExisting(catalog: M1Catalog): M1Class[]
+  +derived(_m1: M1Class, _layout: M1Layout): Promise<string[]>
+  +sourceOf(c: ClassModel): string
+  #defaults(): Init<ClassModel>
+  #importLines(c: ClassModel): string[]
+  +importLine(i: ImportModel, c: ClassModel): string
+  #ends(c: ClassModel): RelationshipModel[]
+  #fieldEnds(c: ClassModel): RelationshipModel[]
+  #end(r: RelationshipModel): M2AbstractRelationship
+  #relationshipFieldLines(end: M2AbstractRelationship): string[]
+  #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
+  #typeAliasLines(_c: ClassModel): string[]
+  #renders(m: MethodModel): boolean
+  #implementsLines(c: ClassModel): string[]
+  #namespaceLines(c: ClassModel): string[]
+  #componentLines(c: ClassModel): string[]
+  #owners(): Record<string, string>
+  #namespaceReturnType(): string
+  #overrideKeyword(_c: ClassModel): string
+  #implementsReturnType(): string
+  #classHeader(c: ClassModel): string
+  #bare(type: string): string
+  #templateLines(c: ClassModel): string[]
+  #typeParametersReturnType(): string
+  #typeArgumentsReturnType(): string
+  #referencesLines(c: ClassModel): string[]
+  #referencesReturnType(): string
+  -endsOf(name: string): Record<string, string>
+  -inheritsReferences(name: string): boolean
+  #partsLines(c: ClassModel): string[]
+  #partsReturnType(): string
+  -partsOf(name: string): Record<string, string>
+  -inheritsParts(name: string): boolean
+  #attributeLine(a: AttributeModel): string
+  #constructorLines(c: ClassModel): string[]
+  #methodLines(m: MethodModel, _c: ClassModel): string[]
+  #bodyLine(line: string): string
+  #parameterText(p: ParameterModel): string
+  #returnTypeText(_m: MethodModel): string
+  #visibilityText(_m: MethodModel): string
+  #overrideText(_m: MethodModel): string
+  #signature(m: MethodModel): string
+  #methodTypeParametersText(_m: MethodModel): string
+}
+ThinglishParser -up-|> UcpComponent
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+ThinglishParser -left-> Web4MDA
+ThinglishParser -left-> M2ES2020Class
+@enduml

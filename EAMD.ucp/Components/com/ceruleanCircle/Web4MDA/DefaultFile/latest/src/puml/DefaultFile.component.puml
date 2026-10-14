@@ -1,0 +1,379 @@
+@startuml
+' DefaultFile.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title DefaultFile component: 4 units, 9 above, 2 left, 7 right, 2 below
+package "DefaultFile component" {
+package "layer2" {
+class DefaultFile {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +read(): Promise<string>
+  +write(_text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
+  #refuse(operation: string): never
+}
+class NodeJSFile {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +{static} isMissing(error: unknown): boolean
+  +{static} whereIs(unit: DefaultFile | DefaultFolder): Promise<string>
+  +read(): Promise<string>
+  +write(text: string): Promise<this>
+  +writeAtomic(text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +isLink(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(target: string): Promise<this>
+  +copyTo(target: string): Promise<this>
+}
+}
+package "layer3" {
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+}
+package "layer4" {
+class BrowserFile {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +read(): Promise<string>
+  +write(text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
+}
+}
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class DefaultFolder <<component>> {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +exists(): Promise<boolean>
+  +existsSync(): boolean
+  +remove(): Promise<this>
+  +create(): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +filePaths(): Promise<string[]>
+  +file(name: string): DefaultFile
+  +folder(name: string): DefaultFolder
+  #refuse(operation: string): never
+}
+class DefaultFolder <<component>> {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +exists(): Promise<boolean>
+  +existsSync(): boolean
+  +remove(): Promise<this>
+  +create(): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +filePaths(): Promise<string[]>
+  +file(name: string): DefaultFile
+  +folder(name: string): DefaultFolder
+  #refuse(operation: string): never
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class ScenarioIndex <<component>> {
+  == Attributes ==
+  -roots: Map<string, NodeJSFolder> = new Map()
+  == Properties ==
+  +profile: InternetProfile | undefined
+  +storeOutput: string
+  +owners: Record<string, string>
+  -homeRoot: NodeJSFolder
+  -scenarioRoot: NodeJSFolder
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
+  +scenariosOf(unit: Model): string
+  +pathOf(uuid: string): string
+  +put(unit: UcpUnit | Model): Promise<this>
+  +get(uuid: string): Promise<UcpUnit>
+  -iorOf(model: Model): string
+  -modelOf(type: new () => Model, stored: unknown): Promise<Model>
+  -ior(text: string): 
+  +has(uuid: string): Promise<boolean>
+  -shardOf(uuid: string): DefaultFolder
+  -putModel(unit: Model): Promise<this>
+  -storeModel(unit: Model, ownerIor: string, partLinks: Map<string, string>): Promise<string>
+  -typePathOf(unit: Model): string
+  -partLinksOf(unit: Model): Map<string, string>
+  -partLinksBelow(holder: Model, chain: string[], folder: string, seen: Map<string, Model>, links: Map<string, string>): void
+  -segmentOf(unit: Model): string
+  -partFile(path: string): NodeJSFile
+  -homeFile(path: string): DefaultFile
+  -scenarioRootsUnder(folder: DefaultFolder): Promise<DefaultFolder[]>
+  -removeLink(file: DefaultFile): Promise<DefaultFile>
+  -unitsOf(unit: Model): Model[]
+  +prune(units: Model[]): Promise<string[]>
+  -entryAt(root: DefaultFolder, path: string): DefaultFile
+  -isUnitPath(path: string): boolean
+  -root(name: string): NodeJSFolder
+  -typeFile(typePath: string): DefaultFile
+  -descend(folder: DefaultFolder, segments: string[]): DefaultFolder
+  -fileOf(uuid: string): DefaultFile
+  +remove(uuid: string): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +link(unit: ScenarioUnit, path: string): Promise<this>
+  +unlink(path: string): Promise<this>
+  +copy(unit: ScenarioUnit, target: string): Promise<this>
+  +sync(unit: ScenarioUnit): Promise<this>
+  +unitFor(file: DefaultFile): Promise<ScenarioUnit>
+}
+class M1Sample <<component>> {
+  == Attributes ==
+  -root: UcpComponent | undefined = undefined
+  == Properties ==
+  +units: UcpUnit[]
+  +links: RelationshipModel[]
+  == Methods ==
+  +constructor()
+  +fromModel(): this
+  -collect(u: UcpUnit, out: UcpUnit[]): UcpUnit[]
+  +toSource(): string
+  +markdownOf(file: UcpComponent): string
+  +generate(home): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+  -implemented(u: UcpUnit): unknown[]
+  -declaresFile(u: UcpUnit): boolean
+  -declaresFolder(u: UcpUnit): boolean
+  -containments(u: UcpUnit): RelationshipModel[]
+  -ends(models: ClassModel[], name: string, found: RelationshipModel[]): RelationshipModel[]
+  -held(u: UcpUnit, end: string): UcpUnit[]
+}
+class M2OoshClass <<component>> {
+  == Attributes ==
+  +sources: string[] = ['odocker', 'oo']
+  == Properties ==
+  +extension: string
+  +directory: string
+  +rendersDefaultChains: boolean
+  == Methods ==
+  +constructor()
+  +sourceOf(c: ClassModel): string
+  -methodSource(c: ClassModel, m: MethodModel): string[]
+  -paramToken(p: ParameterModel): string
+  +parse(name: string, source: string): ClassModel
+  +parseFile(path: string): Promise<ClassModel>
+  +generate(sourceDir: string, names: string[], home, allowMissing): Promise<string[]>
+  -importOf(classUuid: string, target: string): ImportModel
+  -parseFunction(script: string, classUuid: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number }
+  -parseDoc(doc: string): { parameters: ParameterModel[]; description: string }
+  -findBrace(lines: string[], from: number): number
+  -captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number }
+  -stableUuid(name: string): string
+  +memberUuid(ownerUuid: string, memberName: string): string
+  #defaults(): Init<ClassModel>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class OoshUnit <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +render(model: Model): string
+  +parse<M extends Model>(text: string, model: M): M
+  +parseFile<M extends Model>(path: string, model: M): Promise<M>
+  +writeFile(model: Model, path: string): Promise<string>
+  -quote(s: string): string
+  -unquote(rhs: string, line: string): string
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class M1Catalog <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+DefaultFile -up-|> UcpComponent
+DefaultFile .up.|> File
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+File -up-|> Tree
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+Tree -up-|> Interface
+Unit -up-|> Interface
+DefaultFile -left-> Web4MDA
+DefaultFile -left-> DefaultFolder
+DefaultFile <-right- DefaultFolder
+DefaultFile <-right- Web4MDA
+DefaultFile <-right- ScenarioIndex
+DefaultFile <-right- M1Sample
+DefaultFile <-right- M2OoshClass
+DefaultFile <-right- OoshUnit
+DefaultFile <-right- M1Catalog
+BrowserFile -up-|> DefaultFile
+NodeJSFile -up-|> DefaultFile
+@enduml

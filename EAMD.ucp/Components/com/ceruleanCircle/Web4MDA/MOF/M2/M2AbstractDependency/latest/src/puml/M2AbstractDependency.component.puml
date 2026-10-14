@@ -1,0 +1,251 @@
+@startuml
+' M2AbstractDependency.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title M2AbstractDependency component: 1 units, 11 above, 4 left, 2 right, 0 below
+package "M2AbstractDependency component" {
+package "layer2" {
+class M2AbstractDependency {
+  == Attributes ==
+  -catalog: M1Catalog | undefined = undefined
+  == Properties ==
+  +dependantsName: string
+  +dependantsEnd: RelationshipModel
+  == Methods ==
+  +constructor()
+  +over(catalog: M1Catalog): this
+  +dependencies(name: string): string[]
+  +dependants(name: string): string[]
+  +dependantsOfAll(): Map<string, string[]>
+  +derivedImports(name: string): ImportModel[]
+  #defaults(): Init<RelationshipModel>
+  -dependenciesIn(units: ClassModel[], name: string): string[]
+  -importOf(units: ClassModel[], r: RelationshipModel): ImportModel
+  -units(): ClassModel[]
+}
+}
+}
+class M2AbstractCollection {
+  == Attributes ==
+  == Properties ==
+  +multiplicity: RelationshipModel['multiplicity']
+  == Methods ==
+  +constructor()
+  #defaults(): Init<RelationshipModel>
+}
+class M2AbstractRelationship {
+  == Attributes ==
+  == Properties ==
+  +relationship: RelationshipModel
+  +kind: RelationshipModel['kind']
+  +source: string
+  +target: string
+  +redefines: string
+  +initializer: string
+  +multiplicity: RelationshipModel['multiplicity']
+  +isMany: boolean
+  +isOptional: boolean
+  +{static} incorporates: typeof RelationshipModel
+  == Methods ==
+  +constructor()
+  +toSource(): string
+  #defaults(): Init<RelationshipModel>
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class M1Catalog <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+class M3Relationship <<component>> {
+  == Attributes ==
+  == Properties ==
+  +kind: RelationshipModel['kind']
+  +source: string
+  +target: string
+  == Methods ==
+  +constructor()
+  +opposite(name: string): RelationshipModel
+  #defaults(): Init<RelationshipModel>
+}
+class M1ComponentView <<component>> {
+  == Attributes ==
+  -centreModel: ClassModel | undefined = undefined
+  -layered: Record<string, ClassModel[]> = {}
+  -aboveNodes: ClassModel[] = []
+  -leftNodes: ClassModel[] = []
+  -rightNodes: ClassModel[] = []
+  -belowNodes: ClassModel[] = []
+  == Properties ==
+  +units: string[]
+  +above: string[]
+  +left: string[]
+  +right: string[]
+  +below: string[]
+  == Methods ==
+  +constructor()
+  +fromModel(catalog: M1Catalog, layout: M1Layout): this
+  +isComponent(name: string, catalog: M1Catalog, layout: M1Layout): boolean
+  -lift(names: string[], named: Map<string, ClassModel>, layout: M1Layout): ClassModel[]
+  -ancestors(centre: ClassModel, named: Map<string, ClassModel>): ClassModel[]
+  -bare(type: string): string
+  +toSource(): string
+  +generate(layout: M1Layout): Promise<string[]>
+  +{static} generateAll(): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+}
+class M1Catalog <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+M2AbstractDependency -up-|> M2AbstractCollection
+M2AbstractCollection -up-|> M2AbstractRelationship
+M2AbstractRelationship -up-|> UcpComponent
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+M2AbstractDependency -left-> Web4MDA
+M2AbstractDependency -left-> M1Catalog
+M2AbstractDependency -left-> M2AbstractCollection
+M2AbstractDependency -left-> M3Relationship
+M2AbstractDependency <-right- M1ComponentView
+M2AbstractDependency <-right- M1Catalog
+@enduml
