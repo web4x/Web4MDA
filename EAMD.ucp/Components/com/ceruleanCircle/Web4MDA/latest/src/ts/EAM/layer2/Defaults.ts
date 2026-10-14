@@ -18,8 +18,8 @@ export class Defaults {
   }
 
   /** The attributes a central default applies to — a JSON may omit them (they are optional in `Init<M>`). */
-  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
+  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'] {
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];
   }
 
   /** `Web4MDAModel` → `Web4 MDA Model`: the class name, words separated. */
@@ -46,5 +46,10 @@ export class Defaults {
   /** A class's version — the `Version.latest` folder (spec/ior.md rule 10): what an own IOR names and resolve matches. */
   static get version(): string {
     return 'latest';
+  }
+
+  /** A relationship end's declared field position when none is declared: after the attributes, in relationship order (oopPO ruling A1). */
+  static get position(): number {
+    return -1;
   }
 }

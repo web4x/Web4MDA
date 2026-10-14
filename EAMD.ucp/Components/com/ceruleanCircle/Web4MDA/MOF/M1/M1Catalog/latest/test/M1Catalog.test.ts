@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { ScenarioUnit } from '../../../../../ScenarioUnit/latest/src/ts/EAM/layer2/ScenarioUnit.js';
 import { ScenarioIndex } from '../../../../../ScenarioIndex/latest/src/ts/EAM/layer2/ScenarioIndex.js';
@@ -1383,23 +1384,25 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
     expect(both, 'no catalogued class descends from both').toEqual([]);
   });
 
-  it('S2 seeds — a new *Model[] attribute on a model APPEARS as a part end; a UcpUnit-typed one does NOT', async () => {
+  it('S2 seeds (oopPO ruling 2) — a new relationship of kind part APPEARS as a part end; an ATTRIBUTE never does, whatever its type', async () => {
     await M1Catalog.load();
-    const seed = (name: string, type: string): M1Catalog => {
+    const seed = (extra: { attributes?: AttributeModel[]; relationships?: RelationshipModel[] }): M1Catalog => {
       class Seeded extends M1Catalog {
         override classes(): ClassModel[] {
           return super.classes().map((c) =>
             c.name !== 'MethodModel'
               ? c
-              : new ClassModel().init({ ...c.toJSON(), attributes: [...c.attributes, new AttributeModel().init({ name: name, type: type, visibility: 'public', initializer: '[]' } as never)] } as never),
+              : new ClassModel().init({ ...c.toJSON(), attributes: [...c.attributes, ...(extra.attributes ?? [])], relationships: [...c.relationships, ...(extra.relationships ?? [])] } as never),
           );
         }
       }
       return new Seeded().init();
     };
-    expect(partMembers(seed('extras', 'ImportModel[]'))).toContain('MethodModel.extras'); // a part: ImportModel is a ModelUnit, not a UcpUnit
-    expect(partMembers(seed('owner', 'Ior'))).not.toContain('MethodModel.owner'); // a reference: Ior is a UcpUnit (rule A2)
-    expect(partMembers(seed('owner', 'Ior'))).toHaveLength(7);
+    const attribute = (name: string, type: string): AttributeModel => new AttributeModel().init({ name: name, type: type, visibility: 'public', initializer: '[]' } as never);
+    const part = new RelationshipModel().init({ name: 'extras', kind: 'part', source: 'MethodModel', target: 'ImportModel', multiplicity: '0..n', redefines: '', initializer: '' } as never);
+    expect(partMembers(seed({ relationships: [part] }))).toContain('MethodModel.extras'); // a part: the MODELLED kind says so
+    expect(partMembers(seed({ attributes: [attribute('extras', 'ImportModel[]')] }))).not.toContain('MethodModel.extras'); // never inferred from an attribute's type
+    expect(partMembers(seed({ attributes: [attribute('owner', 'Ior')] }))).toHaveLength(7); // a reference (Ior is a UcpUnit, rule A2) stays out too
   });
 
   it('F1 MECHANISM — a FRESH store written through the REAL put path (store -> ScenarioIndex.put -> NodeJSFile.link) yields ONLY RELATIVE type/ links, one per UNIT (S4: classes and parts), all resolving', async () => {
