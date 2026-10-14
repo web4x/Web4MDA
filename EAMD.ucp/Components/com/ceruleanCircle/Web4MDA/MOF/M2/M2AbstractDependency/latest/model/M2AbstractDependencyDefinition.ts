@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,22 +19,6 @@ export class M2AbstractDependencyDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      attributes: [
-        new AttributeModel().init({
-          uuid: '7e9af986-2850-468b-8a5c-e39e75974b4d',
-          name: 'catalog',
-          type: 'M1Catalog | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: '0af73927-e5df-404a-a490-c761b61c8c2c',
-          name: 'snapshot',
-          type: 'ClassModel[] | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '4fe959f6-af8d-432a-8ef0-a5e5684b6389',
@@ -377,6 +361,24 @@ export class M2AbstractDependencyDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '7e9af986-2850-468b-8a5c-e39e75974b4d',
+          name: 'catalog',
+          type: 'M1Catalog | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 0,
+        }),
+        new StateModel().init({
+          uuid: '0af73927-e5df-404a-a490-c761b61c8c2c',
+          name: 'snapshot',
+          type: 'ClassModel[] | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 1,
         }),
       ],
     });

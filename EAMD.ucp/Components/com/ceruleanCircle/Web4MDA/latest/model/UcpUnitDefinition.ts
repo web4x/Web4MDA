@@ -1,5 +1,6 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -22,27 +23,11 @@ export class UcpUnitDefinition {
       typeParameters: ['M extends Model = Model'],
       attributes: [
         new AttributeModel().init({
-          uuid: '56e58cee-d0ec-4cfa-a5ec-592819e31cea',
-          name: 'model',
-          type: 'Partial<M>',
-          visibility: 'protected',
-          initializer: '{}',
-        }),
-        new AttributeModel().init({
           uuid: 'afe23ec5-e9ef-4e7b-b5da-d9957d6d5898',
           name: 'initialized',
           type: 'boolean',
           visibility: 'private',
           initializer: 'false',
-        }),
-        new AttributeModel().init({
-          uuid: 'e353a0b8-8906-4386-9ffa-1447665d3dab',
-          name: 'leafChildren',
-          type: 'Tree[]',
-          visibility: 'private',
-          initializer: '[]',
-          isStatic: true,
-          isReadonly: true,
         }),
       ],
       methods: [
@@ -478,6 +463,26 @@ export class UcpUnitDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '56e58cee-d0ec-4cfa-a5ec-592819e31cea',
+          name: 'model',
+          type: 'Partial<M>',
+          visibility: 'protected',
+          initializer: '{}',
+          position: 0,
+        }),
+        new StateModel().init({
+          uuid: 'e353a0b8-8906-4386-9ffa-1447665d3dab',
+          name: 'leafChildren',
+          type: 'Tree[]',
+          visibility: 'private',
+          initializer: '[]',
+          isStatic: true,
+          isReadonly: true,
+          position: 2,
         }),
       ],
     });
