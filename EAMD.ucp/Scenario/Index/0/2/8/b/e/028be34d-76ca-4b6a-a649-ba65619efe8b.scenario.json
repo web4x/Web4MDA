@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/028be34d-76ca-4b6a-a649-ba65619efe8b",
+  "model": {
+    "uuid": "028be34d-76ca-4b6a-a649-ba65619efe8b",
+    "references": [],
+    "name": "derivedLines",
+    "displayName": "derived Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/48fb2a59-f5ed-4f57-b25a-2a577c0a6566"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const derived = c.relationships.filter((r) => r.kind === 'derived' && r.name !== '');",
+      "if (derived.length === 0) return [];",
+      "const record = derived.map((r) => `${r.name}: '${r.target.replace(/<.*>$/, '')}'`).join(', ');",
+      "return ['', `  static get derivedEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];"
+    ],
+    "visibility": "protected",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/derivedLines.028be34d-76ca-4b6a-a649-ba65619efe8b.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Class/latest/model/scenarios/M2ES2020Class/M2AbstractMethod/derivedLines.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/bcfb1c93-fe8e-496a-a9ba-602554d1f936"
+}

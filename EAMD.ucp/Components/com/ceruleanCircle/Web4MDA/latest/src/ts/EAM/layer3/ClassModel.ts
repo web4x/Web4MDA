@@ -48,6 +48,10 @@ export class ClassModel extends ItemModel {
     return { attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
   }
 
+  static get derivedEnds(): Record<string, string> {
+    return { imports: 'ImportModel' };
+  }
+
   get superclass(): string {
     const g = this.relationships.find((r) => r.kind === 'generalization');
     if (g === undefined) return '';

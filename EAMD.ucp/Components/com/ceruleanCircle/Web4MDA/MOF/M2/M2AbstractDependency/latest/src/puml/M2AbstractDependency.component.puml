@@ -305,6 +305,7 @@ class M2ES2020Class <<component>> {
   -endsOf(name: string): Record<string, string>
   -inheritsReferences(name: string): boolean
   #partsLines(c: ClassModel): string[]
+  #derivedLines(c: ClassModel): string[]
   #partsReturnType(): string
   -partsOf(name: string): Record<string, string>
   -inheritsParts(name: string): boolean

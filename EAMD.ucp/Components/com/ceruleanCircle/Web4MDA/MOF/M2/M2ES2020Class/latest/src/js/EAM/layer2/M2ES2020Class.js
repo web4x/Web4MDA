@@ -314,6 +314,13 @@ export class M2ES2020Class extends UcpComponent {
     return ['', `  static ${this.inheritsParts(c.name) ? this.overrideKeyword(c) : ''}get partEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];
   }
 
+  derivedLines(c) {
+    const derived = c.relationships.filter((r) => r.kind === 'derived' && r.name !== '');
+    if (derived.length === 0) return [];
+    const record = derived.map((r) => `${r.name}: '${r.target.replace(/<.*>$/, '')}'`).join(', ');
+    return ['', `  static get derivedEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];
+  }
+
   partsReturnType() {
     return '';
   }
@@ -334,7 +341,7 @@ export class M2ES2020Class extends UcpComponent {
 
   constructorLines(c) {
     const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];
-    return [...ctor, ...this.namespaceLines(c), ...this.componentLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];
+    return [...ctor, ...this.namespaceLines(c), ...this.componentLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c), ...this.derivedLines(c)];
   }
 
   methodLines(m, _c) {

@@ -809,6 +809,26 @@ export class M2ES2020ClassDefinition {
           visibility: 'protected',
         }),
         new MethodModel().init({
+          uuid: '028be34d-76ca-4b6a-a649-ba65619efe8b',
+          name: 'derivedLines',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '48fb2a59-f5ed-4f57-b25a-2a577c0a6566',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            "const derived = c.relationships.filter((r) => r.kind === 'derived' && r.name !== '');",
+            'if (derived.length === 0) return [];',
+            "const record = derived.map((r) => `${r.name}: '${r.target.replace(/<.*>$/, '')}'`).join(', ');",
+            "return ['', `  static get derivedEnds()${this.partsReturnType()} {`, `    return { ${record} };`, '  }'];",
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
           uuid: 'f90343eb-f856-4b36-b94f-859afaaa3818',
           name: 'partsReturnType',
           returnType: 'string',
@@ -884,7 +904,7 @@ export class M2ES2020ClassDefinition {
           returnType: 'string[]',
           body: [
             "const ctor = c.superclass === '' ? ['  constructor() {}'] : ['  constructor() {', '    super();', '  }'];",
-            'return [...ctor, ...this.namespaceLines(c), ...this.componentLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c)];',
+            'return [...ctor, ...this.namespaceLines(c), ...this.componentLines(c), ...this.implementsLines(c), ...this.templateLines(c), ...this.referencesLines(c), ...this.partsLines(c), ...this.derivedLines(c)];',
           ],
           visibility: 'protected',
         }),
