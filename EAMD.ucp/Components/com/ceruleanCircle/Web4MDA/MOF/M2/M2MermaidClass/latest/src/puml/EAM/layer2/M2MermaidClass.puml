@@ -4,6 +4,7 @@ class M2MermaidClass extends M2ES2020Class {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==

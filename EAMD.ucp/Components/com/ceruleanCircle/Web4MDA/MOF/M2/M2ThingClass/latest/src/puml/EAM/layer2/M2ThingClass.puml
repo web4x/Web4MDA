@@ -4,6 +4,7 @@ class M2ThingClass extends M2ES2020Class {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   +directory: string
   +rendersReferenceEnds: boolean
   == Relationships ==

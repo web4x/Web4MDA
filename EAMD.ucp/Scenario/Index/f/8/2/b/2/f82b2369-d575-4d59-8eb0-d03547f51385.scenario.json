@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/f82b2369-d575-4d59-8eb0-d03547f51385",
+  "model": {
+    "uuid": "f82b2369-d575-4d59-8eb0-d03547f51385",
+    "references": [],
+    "name": "isExecutable",
+    "displayName": "is Executable",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "boolean",
+    "body": [
+      "return false;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": true,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isExecutable.f82b2369-d575-4d59-8eb0-d03547f51385.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/scenarios/M2MermaidClass/M2AbstractMethod/isExecutable.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/23aeee45-847c-4522-900f-71fee390ac1c"
+}

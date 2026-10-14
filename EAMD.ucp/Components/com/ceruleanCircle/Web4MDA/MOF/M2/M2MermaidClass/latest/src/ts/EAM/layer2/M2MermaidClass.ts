@@ -29,6 +29,11 @@ export class M2MermaidClass extends M2ES2020Class {
     return 'mmd';
   }
 
+  /** A MODEL VIEW (no execution gate runs it): it shows the model and does not carry STATE (oopPO ruling 3). */
+  override get isExecutable(): boolean {
+    return false;
+  }
+
   override sourceOf(c: ClassModel): string {
     if (c.isInterface) return this.interfaceSource(c);
     const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`];

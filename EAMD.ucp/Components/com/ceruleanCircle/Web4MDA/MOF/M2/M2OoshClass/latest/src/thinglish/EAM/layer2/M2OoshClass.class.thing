@@ -14,6 +14,8 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Class.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Layout.latest
 dependency com.ceruleanCircle.Web4MDA.NameUuid.latest
+dependency com.ceruleanCircle.Web4MDA.FieldModel.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractState.latest
 
 class M2OoshClass extends M2ES2020Class instanceOf M3Class {
   attribute sources: string[] = ['odocker', 'oo']
@@ -38,9 +40,10 @@ class M2OoshClass extends M2ES2020Class instanceOf M3Class {
       lines.push('');
       for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
     }
-    if (c.attributes.length > 0) {
+    const fields = this.fields([...c.attributes], this.states(c));
+    if (fields.length > 0) {
       lines.push('');
-      for (const a of c.attributes) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
+      for (const a of fields) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
     }
     for (const m of c.methods) {
       lines.push('');
@@ -51,6 +54,12 @@ class M2OoshClass extends M2ES2020Class instanceOf M3Class {
       lines.push(`${c.name}.start "$@"`); // the process constructor, invoked with all arguments (isEntry, oosh-mda s3)
     }
     return lines.join('\n') + '\n';
+  }
+
+  private fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[] {
+    for (const s of states.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(s.position, 0, s.state);
+    for (const s of states.filter((x) => x.position < 0)) fields.push(s.state);
+    return fields;
   }
 
   private methodSource(c: ClassModel, m: MethodModel): string[] {

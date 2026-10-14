@@ -31,6 +31,17 @@ export class M2MermaidClassDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: 'f82b2369-d575-4d59-8eb0-d03547f51385',
+          name: 'isExecutable',
+          returnType: 'boolean',
+          body: [
+            'return false;',
+          ],
+          visibility: 'public',
+          isOverride: true,
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: 'c0cabe3f-f62a-483a-b475-dd003bea59cf',
           name: 'sourceOf',
           parameters: [

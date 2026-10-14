@@ -1,6 +1,6 @@
 @startuml
 ' M2AbstractState.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title M2AbstractState component: 1 units, 9 above, 1 left, 1 right, 0 below
+title M2AbstractState component: 1 units, 9 above, 1 left, 2 right, 0 below
 package "M2AbstractState component" {
 package "layer2" as layer2 {
 class M2AbstractState {
@@ -168,6 +168,7 @@ class M2ES2020Class <<component>> {
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -188,6 +189,7 @@ class M2ES2020Class <<component>> {
   #ends(c: ClassModel): RelationshipModel[]
   #fieldEnds(c: ClassModel): RelationshipModel[]
   #fieldLines(c: ClassModel): string[]
+  #states(c: ClassModel): M2AbstractState[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -224,6 +226,34 @@ class M2ES2020Class <<component>> {
   #signature(m: MethodModel): string
   #methodTypeParametersText(_m: MethodModel): string
 }
+class M2OoshClass <<component>> {
+  == Attributes ==
+  +sources: string[]
+  == Properties ==
+  +extension: string
+  +directory: string
+  +rendersDefaultChains: boolean
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +sourceOf(c: ClassModel): string
+  -fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[]
+  -methodSource(c: ClassModel, m: MethodModel): string[]
+  -paramToken(p: ParameterModel): string
+  +parse(name: string, source: string): ClassModel
+  +parseFile(path: string): Promise<ClassModel>
+  +generate(sourceDir: string, names: string[], home, allowMissing): Promise<string[]>
+  -importOf(classUuid: string, target: string): ImportModel
+  -parseFunction(script: string, classUuid: string, lines: string[], start: number, fullName: string, rest: string): { method: MethodModel; next: number }
+  -parseDoc(doc: string): { parameters: ParameterModel[]; description: string }
+  -findBrace(lines: string[], from: number): number
+  -captureBody(lines: string[], braceLine: number, braceLineText: string): { body: string[]; next: number }
+  -stableUuid(name: string): string
+  +memberUuid(ownerUuid: string, memberName: string): string
+  #defaults(): Init<ClassModel>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
 M2AbstractState -up-|> UcpComponent
 UcpComponent -up-|> UcpUnit
 UcpComponent .up.|> Displayable
@@ -239,6 +269,7 @@ Unit -up-|> Interface
 Tree -up-|> Interface
 M2AbstractState -left-> Web4MDA : uses
 M2AbstractState <-right- M2ES2020Class : usedBy
+M2AbstractState <-right- M2OoshClass : usedBy
 UcpComponent *-- "children 0..n" UcpUnit
 UcpUnit --> "parent 0..1" Tree
 Folder *-- "children 0..n" File

@@ -265,6 +265,7 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==

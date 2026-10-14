@@ -33,6 +33,10 @@ export class M2ThingClass extends M2ES2020Class {
     return 'class.thing';
   }
 
+  override get isExecutable(): boolean {
+    return false;
+  }
+
   override extensionOf(c: ClassModel): string {
     return this.isInterfaceLike(c) ? 'interface.thing' : 'class.thing';
   }

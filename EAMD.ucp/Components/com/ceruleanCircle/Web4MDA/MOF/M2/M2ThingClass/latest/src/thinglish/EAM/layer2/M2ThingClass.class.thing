@@ -20,6 +20,10 @@ class M2ThingClass extends M2ES2020Class instanceOf M3Class {
     return 'class.thing';
   }
 
+  override property isExecutable: boolean get {
+    return false;
+  }
+
   override property directory: string get {
     return 'thinglish';
   }

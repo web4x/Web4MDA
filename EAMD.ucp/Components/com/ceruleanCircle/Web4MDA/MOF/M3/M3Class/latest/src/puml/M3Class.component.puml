@@ -220,6 +220,7 @@ class M2ES2020Class <<component>> {
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -240,6 +241,7 @@ class M2ES2020Class <<component>> {
   #ends(c: ClassModel): RelationshipModel[]
   #fieldEnds(c: ClassModel): RelationshipModel[]
   #fieldLines(c: ClassModel): string[]
+  #states(c: ClassModel): M2AbstractState[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -280,6 +282,7 @@ class M2MermaidClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -304,6 +307,7 @@ class M2OoshClass <<component>> {
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
+  -fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[]
   -methodSource(c: ClassModel, m: MethodModel): string[]
   -paramToken(p: ParameterModel): string
   +parse(name: string, source: string): ClassModel
@@ -323,6 +327,7 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -348,6 +353,7 @@ class M2ThingClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   +directory: string
   +rendersReferenceEnds: boolean
   == Relationships ==

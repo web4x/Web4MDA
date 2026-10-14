@@ -12,6 +12,7 @@ class M2OoshClass extends M2ES2020Class {
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
+  -fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[]
   -methodSource(c: ClassModel, m: MethodModel): string[]
   -paramToken(p: ParameterModel): string
   +parse(name: string, source: string): ClassModel

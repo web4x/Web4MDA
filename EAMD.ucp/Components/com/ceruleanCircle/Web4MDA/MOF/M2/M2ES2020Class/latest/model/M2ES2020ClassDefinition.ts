@@ -405,10 +405,37 @@ export class M2ES2020ClassDefinition {
           body: [
             'const fields = c.attributes.map((a) => [this.attributeLine(a)]);',
             'if (c.isInterface) return fields.flat();',
-            'const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];',
+            'const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...this.states(c).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];',
             'for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);',
             'for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);',
             'return fields.flat();',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '8bbcc12f-eb8d-4ebd-a2b4-6a1e9697477e',
+          name: 'isExecutable',
+          returnType: 'boolean',
+          body: [
+            'return true;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '814aed6c-0878-40bc-ab50-c0cadeff945d',
+          name: 'states',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '6cc806af-98e5-4001-a3bc-37dd9b0def53',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'M2AbstractState[]',
+          body: [
+            'return this.isExecutable ? c.states.map((s) => new M2AbstractState().init(s)) : [];',
           ],
           visibility: 'protected',
         }),

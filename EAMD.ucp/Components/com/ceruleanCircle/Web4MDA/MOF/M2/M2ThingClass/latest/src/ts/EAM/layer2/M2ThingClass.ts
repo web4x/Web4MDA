@@ -41,6 +41,11 @@ export class M2ThingClass extends M2ES2020Class {
     return 'class.thing';
   }
 
+  /** A MODEL VIEW (no execution gate runs it): it shows the model and does not carry STATE (oopPO ruling 3). */
+  override get isExecutable(): boolean {
+    return false;
+  }
+
   override extensionOf(c: ClassModel): string {
     return this.isInterfaceLike(c) ? 'interface.thing' : 'class.thing';
   }

@@ -543,6 +543,7 @@ class M2OoshClass <<component>> {
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
+  -fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[]
   -methodSource(c: ClassModel, m: MethodModel): string[]
   -paramToken(p: ParameterModel): string
   +parse(name: string, source: string): ClassModel
@@ -562,6 +563,7 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==

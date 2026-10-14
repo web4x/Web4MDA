@@ -1,6 +1,6 @@
 @startuml
 ' M2OoshClass.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title M2OoshClass component: 1 units, 10 above, 7 left, 0 right, 0 below
+title M2OoshClass component: 1 units, 10 above, 8 left, 0 right, 0 below
 package "M2OoshClass component" {
 package "layer2" as layer2 {
 class M2OoshClass {
@@ -15,6 +15,7 @@ class M2OoshClass {
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
+  -fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[]
   -methodSource(c: ClassModel, m: MethodModel): string[]
   -paramToken(p: ParameterModel): string
   +parse(name: string, source: string): ClassModel
@@ -40,6 +41,7 @@ class M2ES2020Class {
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -60,6 +62,7 @@ class M2ES2020Class {
   #ends(c: ClassModel): RelationshipModel[]
   #fieldEnds(c: ClassModel): RelationshipModel[]
   #fieldLines(c: ClassModel): string[]
+  #states(c: ClassModel): M2AbstractState[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -354,6 +357,17 @@ class M1Layout <<component>> {
   -realises(name: string, iface: string): boolean
   -bare(type: string): string
 }
+class M2AbstractState <<component>> {
+  == Attributes ==
+  == Properties ==
+  +state: StateModel
+  +position: number
+  +{static} incorporates: typeof StateModel
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
 M2OoshClass -up-|> M2ES2020Class
 M2ES2020Class -up-|> UcpComponent
 UcpComponent -up-|> UcpUnit
@@ -375,6 +389,7 @@ M2OoshClass -left-> M2ES2020Class : uses
 M2OoshClass -left-> M3Class : uses
 M2OoshClass -left-> M1Catalog : uses
 M2OoshClass -left-> M1Layout : uses
+M2OoshClass -left-> M2AbstractState : uses
 UcpComponent *-- "children 0..n" UcpUnit
 UcpUnit --> "parent 0..1" Tree
 Folder *-- "children 0..n" File

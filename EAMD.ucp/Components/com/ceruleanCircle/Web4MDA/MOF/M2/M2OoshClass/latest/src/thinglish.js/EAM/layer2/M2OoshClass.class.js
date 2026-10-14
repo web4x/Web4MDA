@@ -11,6 +11,8 @@ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/thinglish.js
 import { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/thinglish.js/EAM/layer2/M1Catalog.class.js';
 import { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/thinglish.js/EAM/layer2/M1Layout.class.js';
 import { NameUuid } from '../../../../../../../../latest/src/thinglish.js/EAM/layer2/NameUuid.class.js';
+import { FieldModel } from '../../../../../../../../latest/src/thinglish.js/EAM/layer3/FieldModel.class.js';
+import { M2AbstractState } from '../../../../../../M2AbstractState/latest/src/thinglish.js/EAM/layer2/M2AbstractState.class.js';
 
 export class M2OoshClass extends M2ES2020Class {
   sources = ['odocker', 'oo'];
@@ -46,9 +48,10 @@ export class M2OoshClass extends M2ES2020Class {
       lines.push('');
       for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
     }
-    if (c.attributes.length > 0) {
+    const fields = this.fields([...c.attributes], this.states(c));
+    if (fields.length > 0) {
       lines.push('');
-      for (const a of c.attributes) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
+      for (const a of fields) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
     }
     for (const m of c.methods) {
       lines.push('');
@@ -59,6 +62,12 @@ export class M2OoshClass extends M2ES2020Class {
       lines.push(`${c.name}.start "$@"`); // the process constructor, invoked with all arguments (isEntry, oosh-mda s3)
     }
     return lines.join('\n') + '\n';
+  }
+
+  fields(fields, states) {
+    for (const s of states.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(s.position, 0, s.state);
+    for (const s of states.filter((x) => x.position < 0)) fields.push(s.state);
+    return fields;
   }
 
   methodSource(c, m) {

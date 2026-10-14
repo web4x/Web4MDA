@@ -24,6 +24,10 @@ export class M2MermaidClass extends M2ES2020Class {
     return 'mmd';
   }
 
+  get isExecutable() {
+    return false;
+  }
+
   sourceOf(c) {
     if (c.isInterface) return this.interfaceSource(c);
     const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`];

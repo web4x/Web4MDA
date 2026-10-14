@@ -30,6 +30,10 @@ export class M2PlantUmlClass extends M2ES2020Class {
     return 'puml';
   }
 
+  get isExecutable() {
+    return false;
+  }
+
   sourceOf(c) {
     const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', ...this.relationshipLines([c]), '@enduml'];
     return lines.join('\n') + '\n';

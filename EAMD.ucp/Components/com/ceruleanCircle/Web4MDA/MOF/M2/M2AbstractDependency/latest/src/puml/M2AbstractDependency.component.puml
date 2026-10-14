@@ -261,6 +261,7 @@ class M2ES2020Class <<component>> {
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  +isExecutable: boolean
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -281,6 +282,7 @@ class M2ES2020Class <<component>> {
   #ends(c: ClassModel): RelationshipModel[]
   #fieldEnds(c: ClassModel): RelationshipModel[]
   #fieldLines(c: ClassModel): string[]
+  #states(c: ClassModel): M2AbstractState[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]

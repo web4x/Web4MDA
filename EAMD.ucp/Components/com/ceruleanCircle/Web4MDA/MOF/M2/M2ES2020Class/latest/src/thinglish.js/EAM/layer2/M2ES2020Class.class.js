@@ -176,10 +176,18 @@ export class M2ES2020Class extends UcpComponent {
   fieldLines(c) {
     const fields = c.attributes.map((a) => [this.attributeLine(a)]);
     if (c.isInterface) return fields.flat();
-    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
+    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...this.states(c).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
     for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);
     for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);
     return fields.flat();
+  }
+
+  get isExecutable() {
+    return true;
+  }
+
+  states(c) {
+    return this.isExecutable ? c.states.map((s) => new M2AbstractState().init(s)) : [];
   }
 
   end(r) {
