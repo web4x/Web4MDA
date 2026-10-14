@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2AbstractAttribute } from '../src/ts/EAM/layer2/M2AbstractAttribute.js';
+import { TypeAliasModel } from '../../../../../latest/src/ts/EAM/layer3/TypeAliasModel.js';
 
 /** An attribute of a given type, asked through its OWNER (M2AbstractAttribute) — never re-derived here. */
 class Probe {
@@ -12,6 +13,11 @@ class Probe {
   isPrimitive(type: string): boolean {
     const model = new AttributeModel().init({ name: 'a', type: type, visibility: 'public', initializer: '' });
     return new M2AbstractAttribute().init(model).isPrimitive;
+  }
+  /** The same judge with modelled type aliases in scope (oopPO ruling 1, R4 STATE (B)). */
+  isPrimitiveWithin(type: string, aliases: TypeAliasModel[]): boolean {
+    const model = new AttributeModel().init({ name: 'a', type: type, visibility: 'public', initializer: '' });
+    return new M2AbstractAttribute().init(model).isPrimitiveWithin(aliases);
   }
   /** The ONE untyped-detection path, used by the real gate AND its seed. */
   untyped(classes: Array<{ name: string; attributes: Array<{ name: string; type: string }> }>): string[] {
@@ -24,10 +30,35 @@ describe('Convention 10 (R4 commit 1): attributes are explicitly typed; M2Abstra
     const probe = new Probe().init();
     for (const t of ['string', 'number', 'boolean', 'bigint', "'public' | 'private'", "string | 'x'", ' number ']) expect(probe.isPrimitive(t), t).toBe(true);
     // oopPO ruling 3: JSON arrays/records built ONLY from primitives are primitive, recursively — seeded both ways
+    // oopPO ruling 1 (R4 STATE (B), later than ruling 3): a JSON value includes null, so null is a JSON primitive — 'string | null' moved RED -> GREEN; flagged to oopPO
+    for (const t of ['null', 'string | null']) expect(probe.isPrimitive(t), t).toBe(true);
     for (const t of ['string[]', 'readonly string[]', "('a' | 'b')[]", 'Record<string, string>', 'Record<string, string[]>', 'Record<string, Record<string, number>>', 'boolean[][]'])
       expect(probe.isPrimitive(t), t).toBe(true);
-    for (const t of ['', 'ClassModel', 'ClassModel | undefined', 'string | null', 'Promise<boolean>', '"double"', 'Map<string, string>', 'Set<string>', 'ClassModel[]', 'Record<string, ClassModel>', 'Record<string, ClassModel[]>', 'Record<number, string>'])
+    for (const t of ['', 'ClassModel', 'ClassModel | undefined', 'string | Foo[]', 'Promise<boolean>', '"double"', 'Map<string, string>', 'Set<string>', 'ClassModel[]', 'Record<string, ClassModel>', 'Record<string, ClassModel[]>', 'Record<number, string>'])
       expect(probe.isPrimitive(t), t).toBe(false); // any class-typed element, any Map/Set, a non-string record key stays NON-primitive
+  });
+
+  it('ruling 1: a MODELLED type alias is judged by its own definition — no special case; recursion holds only where every other member is primitive (seed -> RED)', () => {
+    const probe = new Probe().init();
+    const json = new TypeAliasModel().init({ name: 'JsonValue', definition: 'string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue }' });
+    for (const t of ['JsonValue', 'Record<string, JsonValue>', '{ [key: string]: JsonValue }', 'JsonValue[]']) expect(probe.isPrimitiveWithin(t, [json]), t).toBe(true);
+    expect(probe.isPrimitive('Record<string, JsonValue>')).toBe(false); // no alias in scope: an unknown name is NOT primitive
+    const bad = new TypeAliasModel().init({ name: 'BadJson', definition: 'string | BadJson[] | ClassModel' }); // the seed: one class-typed member
+    expect(probe.isPrimitiveWithin('BadJson', [bad])).toBe(false);
+    expect(probe.isPrimitiveWithin('Record<string, JsonValue | ClassModel>', [json])).toBe(false);
+    const generic = new TypeAliasModel().init({ name: 'Box', typeParameters: ['T'], definition: 'string' }); // a generic alias is never resolved by bare name
+    expect(probe.isPrimitiveWithin('Box', [generic])).toBe(false);
+  });
+
+  it('the real catalog: ScenarioUnitModel.model IS the recursive JSON value, primitive with the catalog\'s aliases in scope and not without', () => {
+    const classes = new M1Catalog().init().classes();
+    const aliases = classes.flatMap((c) => c.typeAliases);
+    const model = classes.find((c) => c.name === 'ScenarioUnitModel')?.attributes.find((a) => a.name === 'model');
+    expect(model?.type).toBe('Record<string, JsonValue>');
+    expect(aliases.some((a) => a.name === 'JsonValue')).toBe(true);
+    if (model === undefined) throw new Error('fixture: no ScenarioUnitModel.model');
+    expect(new M2AbstractAttribute().init(model).isPrimitiveWithin(aliases)).toBe(true);
+    expect(new M2AbstractAttribute().init(model).isPrimitive).toBe(false);
   });
 
   it('EVERY catalogued attribute is explicitly typed (derived over the catalog, CHECKED/TOTAL reported) — 0 untyped', () => {

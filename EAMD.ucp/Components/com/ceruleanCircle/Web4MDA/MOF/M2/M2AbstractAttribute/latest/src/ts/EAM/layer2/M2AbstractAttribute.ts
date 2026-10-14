@@ -3,6 +3,7 @@ import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3
 import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { M3Attribute } from '../../../../../../../M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
+import type { TypeAliasModel } from '../../../../../../../../latest/src/ts/EAM/layer3/TypeAliasModel.js';
 
 /**
  * M2 — an attribute, language-independent (the PIM of an attribute): uuid, name, type, visibility,
@@ -42,20 +43,48 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return '';
   }
 
-  /** Convention 10 (R4): the attribute is EXPLICITLY typed and its type is PRIMITIVE (see isPrimitiveType). */
+  /** Convention 10 (R4): the attribute is EXPLICITLY typed and its type is PRIMITIVE — judged with no type aliases in scope. */
   get isPrimitive(): boolean {
-    const t = this.attribute.type.trim();
-    return t !== '' && this.isPrimitiveType(t);
+    return this.isPrimitiveWithin([]);
   }
 
-  /** A primitive (string, number, boolean, bigint, string-literal unions) or a JSON array/record whose elements are primitive-valued, recursively; any class-typed element is NOT (oopPO ruling 3, 2026-10-14). */
-  private isPrimitiveType(type: string): boolean {
+  /** Convention 10 against the modelled type aliases in scope: an alias is judged by its own definition — no special case (oopPO ruling 1, R4 STATE (B)). */
+  isPrimitiveWithin(aliases: TypeAliasModel[]): boolean {
+    const t = this.attribute.type.trim();
+    return t !== '' && this.isPrimitiveType(t, aliases, []);
+  }
+
+  /** Primitive (string, number, boolean, bigint, null, string literals), a JSON array/record of primitive-valued elements, or an alias whose definition is — recursively; a recursive alias reference already being judged holds (ruling 3). Any class-typed member is NOT. */
+  private isPrimitiveType(type: string, aliases: TypeAliasModel[], seen: string[]): boolean {
     const t = type.trim();
+    const members = this.members(t);
+    if (members.length > 1) return members.every((x) => this.isPrimitiveType(x, aliases, seen));
     const array = /^(?:readonly )?(.+)\[\]$/.exec(t);
-    if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\((.*)\)$/, '$1'));
-    const record = /^Record<\s*string\s*,\s*(.+)>$/.exec(t);
-    if (record !== null) return this.isPrimitiveType(record[1] ?? '');
-    return t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+    if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\((.*)\)$/, '$1'), aliases, seen);
+    const record = /^Record<\s*string\s*,\s*(.+)>$/.exec(t) ?? /^\{\s*\[\s*\w+\s*:\s*string\s*\]\s*:\s*(.+?);?\s*\}$/.exec(t);
+    if (record !== null) return this.isPrimitiveType(record[1] ?? '', aliases, seen);
+    const alias = aliases.find((a) => a.name === t && a.typeParameters.length === 0);
+    if (alias !== undefined) return seen.includes(t) || this.isPrimitiveType(alias.definition, aliases, [...seen, t]);
+    return /^(string|number|boolean|bigint|null)$/.test(t) || /^'[^']*'$/.test(t);
+  }
+
+  /** The top-level union members of a type — split on `|` outside brackets and string literals. */
+  private members(type: string): string[] {
+    const out = [];
+    let depth = 0;
+    let quoted = false;
+    let current = '';
+    for (const ch of type) {
+      if (ch === "'") quoted = !quoted;
+      if (!quoted && '([{<'.includes(ch)) depth += 1;
+      if (!quoted && ')]}>'.includes(ch)) depth -= 1;
+      if (!quoted && depth === 0 && ch === '|') {
+        out.push(current.trim());
+        current = '';
+      } else current += ch;
+    }
+    out.push(current.trim());
+    return out;
   }
 
   /** The attribute as a language-independent fact: `name[: type][ = initializer]`. */
