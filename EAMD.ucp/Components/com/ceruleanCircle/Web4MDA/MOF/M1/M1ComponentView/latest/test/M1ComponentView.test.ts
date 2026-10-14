@@ -1,13 +1,145 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../../M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { M1ComponentView } from '../src/ts/EAM/layer2/M1ComponentView.js';
 import { PlantUmlServer } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
-import { ComponentOracle } from './ComponentOracle.js';
-import { DefinitionHomes } from './DefinitionHomes.js';
+import type { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+
+/**
+ * The OWNERSHIP oracle, independent of the producer's lift (`M1Layout.ownerOf`): where each class's model source SITS —
+ * `<Owner>/latest/model/<Class>Definition.ts` (spec 12 rule 4: one file per class, in its owning component's `model/`).
+ * A component is a class that sits in its OWN folder. Read from the disk layout, never from the producer.
+ * Lives INSIDE this test file (its only user, oopPO ruling d); node only, no model, no producer, proven from its own source text.
+ */
+class DefinitionHomes {
+  private modelFolders = new Map<string, string>();
+  private sourceFolders = new Map<string, string>();
+  private root = '';
+  constructor() {}
+  init(root: string): this {
+    this.root = root.replace(/\/$/, '');
+    this.walk(this.root);
+    return this;
+  }
+  /**
+   * The component a class belongs to: the NEAREST enclosing folder that is itself a component (a class sitting in its own
+   * folder), walking up from where its model sits (`<F>/latest/model/<C>Definition.ts`, or for a class whose model is not
+   * a Definition file — M1Catalog — where its held source sits, `<F>/latest/src/ts/EAM/layerN/<C>.ts`); the root is the Package.
+   */
+  ownerOf(name: string): string | undefined {
+    const folder = this.modelFolders.get(name) ?? this.sourceFolders.get(name);
+    if (folder === undefined) return undefined;
+    for (let f = folder; ; f = dirname(f)) {
+      if (f === this.root || f.length <= this.root.length) return basename(this.root);
+      if (this.sitsInOwnFolder(basename(f))) return basename(f);
+    }
+  }
+  isComponent(name: string): boolean {
+    return this.ownerOf(name) === name;
+  }
+  /** The Package: the root folder's own class. */
+  get package(): string {
+    return basename(this.root);
+  }
+  get components(): string[] {
+    return [...new Set([...this.modelFolders.keys(), ...this.sourceFolders.keys()])].filter((c) => this.isComponent(c)).sort();
+  }
+  folderOf(component: string): string {
+    if (component === basename(this.root)) return this.root;
+    const f = this.modelFolders.get(component) ?? this.sourceFolders.get(component);
+    if (f === undefined || basename(f) !== component) throw new Error(`DefinitionHomes: '${component}' has no component folder`);
+    return f;
+  }
+  private sitsInOwnFolder(name: string): boolean {
+    const f = this.modelFolders.get(name) ?? this.sourceFolders.get(name);
+    return f !== undefined && basename(f) === name;
+  }
+  private walk(dir: string): void {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, e.name);
+      if (e.isDirectory()) {
+        if (['node_modules', 'gen', 'Scenario', '.git', 'test', 'scenarios'].includes(e.name)) continue;
+        if (basename(dir) === 'src' && e.name !== 'ts') continue; // of src/ only the HELD language
+        this.walk(path);
+      } else if (e.name.endsWith('Definition.ts') && dir.endsWith(join('latest', 'model'))) {
+        this.modelFolders.set(e.name.replace(/Definition\.ts$/, ''), dirname(dirname(dir)));
+      } else if (e.name.endsWith('.ts') && dir.includes(join('latest', 'src', 'ts', 'EAM'))) {
+        this.sourceFolders.set(e.name.replace(/\.ts$/, ''), dir.slice(0, dir.indexOf(join('latest', 'src', 'ts')) - 1));
+      }
+    }
+  }
+}
+
+/**
+ * The five node sets recomputed from the RAW model + the disk homes — never through M1ComponentView (gate rule: independent oracle).
+ * EDGES come from the RAW STORED dependency relationships (`kind === 'dependency'`) — since U1 S3 the only place a dependency
+ * lives; the authored imports this oracle once read no longer exist (oopPO ruling 2026-10-14). A target is resolved by THIS
+ * class itself: the unit of that name, else the unit declaring it as a type alias. Ownership comes from the disk homes.
+ * Lives INSIDE this test file (its only user, oopPO ruling d); its INDEPENDENCE is proven from its own source text (test below).
+ */
+class ComponentOracle {
+  private classes: ClassModel[] = [];
+  private homes = new DefinitionHomes();
+  constructor() {}
+  init(catalog: M1Catalog, homes: DefinitionHomes): this {
+    this.classes = [...catalog.classes(), catalog.placedModel()];
+    this.homes = homes;
+    return this;
+  }
+  units(centre: string): string[] {
+    return this.classes.filter((c) => this.homes.ownerOf(c.name) === centre).map((c) => c.name).sort();
+  }
+  above(centre: string): string[] {
+    const found = new Set<string>();
+    const todo = [centre];
+    for (let n = todo.pop(); n !== undefined; n = todo.pop()) {
+      const c = this.named(n);
+      if (c === undefined) continue;
+      for (const up of [c.superclass, ...c.interfaces].map((t) => this.bare(t)).filter((t) => t !== '')) {
+        if (up === centre || found.has(up) || this.named(up) === undefined) continue;
+        found.add(up);
+        todo.push(up);
+      }
+    }
+    return [...found].sort();
+  }
+  left(centre: string): string[] {
+    const units = new Set(this.units(centre));
+    const used = this.classes.filter((c) => units.has(c.name)).flatMap((c) => this.dependenciesOf(c));
+    return this.lifted(used, centre);
+  }
+  right(centre: string): string[] {
+    const units = new Set(this.units(centre));
+    const users = this.classes.filter((c) => this.dependenciesOf(c).some((d) => units.has(d))).map((c) => c.name);
+    return this.lifted(users, centre);
+  }
+  below(centre: string): string[] {
+    return this.classes.filter((c) => this.bare(c.superclass) === centre).map((c) => c.name).sort();
+  }
+  /** The units a class depends on: its RAW stored dependency relationships, each target resolved to its declaring unit; never itself. */
+  private dependenciesOf(c: ClassModel): string[] {
+    return c.relationships
+      .filter((r) => r.kind === 'dependency')
+      .map((r) => this.declarerOf(r.target))
+      .filter((d): d is string => d !== undefined && d !== c.name);
+  }
+  private declarerOf(target: string): string | undefined {
+    return this.named(target)?.name ?? this.classes.find((u) => u.typeAliases.some((t) => t.name === target))?.name;
+  }
+  private lifted(names: string[], centre: string): string[] {
+    const owners = names.filter((n) => this.named(n) !== undefined).map((n) => this.homes.ownerOf(n) ?? `<no home: ${n}>`);
+    return [...new Set(owners)].filter((o) => o !== centre).sort();
+  }
+  private named(name: string): ClassModel | undefined {
+    return this.classes.find((c) => c.name === name);
+  }
+  private bare(type: string): string {
+    return type.replace(/<.*>$/, '');
+  }
+}
 
 describe('M1ComponentView — U3b: one component diagram per UcpComponent, every set against an independent oracle', () => {
   const root = fileURLToPath(new URL('../../../../../', import.meta.url));
@@ -75,12 +207,13 @@ describe('M1ComponentView — U3b: one component diagram per UcpComponent, every
     for (const [name, view] of views) expect(sorted(view.above), `${name}: ABOVE`).toEqual(oracle.above(name));
   });
 
-  it('the oracle is INDEPENDENT of the producer — proven by its import lines (oopPO 2026-10-14): neither oracle file imports M2AbstractDependency, M1Layout or M1ComponentView', () => {
-    for (const file of ['ComponentOracle.ts', 'DefinitionHomes.ts']) {
-      const imports = readFileSync(fileURLToPath(new URL(`./${file}`, import.meta.url)), 'utf8').split('\n').filter((l) => l.startsWith('import '));
-      expect(imports.length, `${file}: has import lines`).toBeGreaterThan(0);
-      expect(imports.filter((l) => /M2AbstractDependency|M1Layout|M1ComponentView/.test(l)), `${file}: imports a producer class`).toEqual([]);
+  it('the oracle is INDEPENDENT of the producer — proven by its own SOURCE (oopPO 2026-10-14, ruling d: the oracle classes live INSIDE this test file): neither oracle class references M2AbstractDependency, M1Layout or M1ComponentView', () => {
+    for (const oracleClass of [ComponentOracle, DefinitionHomes]) {
+      const source = oracleClass.toString();
+      expect(source.startsWith(`class ${oracleClass.name}`), `${oracleClass.name}: its source is read`).toBe(true);
+      expect(source.match(/M2AbstractDependency|M1Layout|M1ComponentView/g) ?? [], `${oracleClass.name}: references a producer class`).toEqual([]);
     }
+    expect(ComponentOracle.toString(), 'the scan sees real code: the oracle uses its homes').toContain('DefinitionHomes');
   });
 
   it('LEFT == the COMPONENTS our units depend on (lifted), never ourselves', () => {
