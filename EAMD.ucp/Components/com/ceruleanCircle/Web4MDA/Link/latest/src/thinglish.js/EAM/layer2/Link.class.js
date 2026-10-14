@@ -21,15 +21,15 @@ export class Link extends UcpComponent {
   }
 
   get ior() {
-    return this.model.ior;
+    return this.model.ior ?? null;
   }
 
   get folder() {
-    return this.model.folder;
+    return this.model.folder ?? null;
   }
 
   get relativePath() {
-    return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
+    return this.folder === null ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
   }
 
   toString() {
@@ -48,7 +48,7 @@ export class Link extends UcpComponent {
     if (text.startsWith('ior:')) {
       return new Link().init({
         name: '',
-        folder: undefined,
+        folder: null,
         ior: Ior.parse(text),
       });
     }
@@ -56,8 +56,8 @@ export class Link extends UcpComponent {
     const name = segments.pop() ?? '';
     return new Link().init({
       name: name,
-      folder: Link.folderOf(segments, undefined),
-      ior: undefined,
+      folder: Link.folderOf(segments, null),
+      ior: null,
     });
   }
 

@@ -3,8 +3,8 @@ import { Ior } from '../../../../../../Ior/latest/src/thinglish.js/EAM/layer2/Io
 import { ItemModel } from '../../../../../../latest/src/thinglish.js/EAM/layer3/ItemModel.class.js';
 
 export class LinkModel extends ItemModel {
-  folder = undefined;
-  ior = undefined;
+  folder = null;
+  ior = null;
   constructor() {
     super();
   }

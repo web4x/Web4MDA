@@ -14,7 +14,7 @@
       "const internet = this.profiles.filter((p) => p instanceof InternetProfile);",
       "const key = internet[0]?.objectKey;",
       "const addresses = internet.map((p) => p.address).join(','); // rule 5: corbaloc's address list, one per profile",
-      "const type = key?.isInstance === true && this.typeId !== undefined ? `${this.typeId.toString()}/` : ''; // rule 4: a typed instance names its type",
+      "const type = key?.isInstance === true && this.typeId !== null ? `${this.typeId.toString()}/` : ''; // rule 4: a typed instance names its type",
       "return `ior:${key?.isInstance === true ? 'instance' : 'component'}://${addresses === '' ? ':0' : addresses}/${type}${key?.toString() ?? ''}`;"
     ],
     "visibility": "public",

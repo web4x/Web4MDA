@@ -4,7 +4,7 @@ import { TaggedProfile } from '../layer2/TaggedProfile.class.js';
 import { InternetProfile } from '../../../../../InternetProfile/latest/src/thinglish.js/EAM/layer2/InternetProfile.class.js';
 
 export class IorModel extends ItemModel {
-  typeId = undefined;
+  typeId = null;
   profiles = [];
   constructor() {
     super();

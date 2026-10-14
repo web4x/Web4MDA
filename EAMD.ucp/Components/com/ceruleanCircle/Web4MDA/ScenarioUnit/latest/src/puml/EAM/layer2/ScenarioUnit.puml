@@ -3,8 +3,8 @@
 class ScenarioUnit extends UcpComponent {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +ownerIor: Ior | undefined
+  +ior: Ior | null
+  +ownerIor: Ior | null
   +uuid: string
   +links: Link[]
   +copies: Ior[]

@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "ObjectKey | undefined",
+    "returnType": "ObjectKey | null",
     "body": [
-      "return this.model.objectKey;"
+      "return this.model.objectKey ?? null;"
     ],
     "visibility": "public",
     "isStatic": false,

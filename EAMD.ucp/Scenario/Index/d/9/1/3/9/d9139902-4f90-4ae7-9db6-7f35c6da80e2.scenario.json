@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "Namespace | undefined",
+    "returnType": "Namespace | null",
     "body": [
-      "return this.model.namespace;"
+      "return this.model.namespace ?? null;"
     ],
     "visibility": "public",
     "isStatic": false,

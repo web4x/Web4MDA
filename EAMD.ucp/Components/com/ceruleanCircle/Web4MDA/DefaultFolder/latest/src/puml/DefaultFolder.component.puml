@@ -308,8 +308,8 @@ class Web4MDA <<component>> {
 class Link <<component>> {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +folder: DefaultFolder | undefined
+  +ior: Ior | null
+  +folder: DefaultFolder | null
   +relativePath: string
   == Relationships ==
   == Collections ==
@@ -319,7 +319,7 @@ class Link <<component>> {
   +toReference(): unknown
   +{static} fromReference(stored: unknown, components: unknown): unknown
   +{static} parse(text: string): Link
-  +{static} folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined
+  +{static} folderOf(segments: string[], parent: DefaultFolder | null): DefaultFolder | null
 }
 class M1Layout <<component>> {
   == Attributes ==
@@ -409,7 +409,7 @@ class ScenarioIndex <<component>> {
   == Attributes ==
   -roots: Map<string, NodeJSFolder>
   == Properties ==
-  +profile: InternetProfile | undefined
+  +profile: InternetProfile | null
   +storeOutput: string
   +owners: Record<string, string>
   -homeRoot: NodeJSFolder
@@ -420,7 +420,7 @@ class ScenarioIndex <<component>> {
   == Collections ==
   == Methods ==
   +constructor()
-  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
+  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | null }) | ScenarioIndexModel): this
   +scenariosOf(unit: Model): string
   +pathOf(uuid: string): string
   +put(unit: UcpUnit | Model): Promise<this>

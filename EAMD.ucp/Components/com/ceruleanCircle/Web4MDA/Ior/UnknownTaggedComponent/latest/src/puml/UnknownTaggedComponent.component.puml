@@ -148,9 +148,9 @@ interface Tree<C> {
 class Ior <<component>> {
   == Attributes ==
   == Properties ==
-  +typeId: RepositoryId | undefined
+  +typeId: RepositoryId | null
   +profiles: TaggedProfile[]
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
@@ -171,9 +171,9 @@ class Ior <<component>> {
 class Ior <<component>> {
   == Attributes ==
   == Properties ==
-  +typeId: RepositoryId | undefined
+  +typeId: RepositoryId | null
   +profiles: TaggedProfile[]
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>

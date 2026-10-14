@@ -29,16 +29,16 @@ export class Ior extends UcpComponent<IorModel> {
     return { UcpComponent: [IorModel] };
   }
 
-  get typeId(): RepositoryId | undefined {
-    return this.model.typeId;
+  get typeId(): RepositoryId | null {
+    return this.model.typeId ?? null;
   }
 
   get profiles(): TaggedProfile[] {
     return this.model.profiles ?? [];
   }
 
-  get objectKey(): ObjectKey | undefined {
-    return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey;
+  get objectKey(): ObjectKey | null {
+    return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey ?? null;
   }
 
   get isTyped(): boolean {
@@ -69,7 +69,7 @@ export class Ior extends UcpComponent<IorModel> {
     const internet = this.profiles.filter((p) => p instanceof InternetProfile);
     const key = internet[0]?.objectKey;
     const addresses = internet.map((p) => p.address).join(','); // rule 5: corbaloc's address list, one per profile
-    const type = key?.isInstance === true && this.typeId !== undefined ? `${this.typeId.toString()}/` : ''; // rule 4: a typed instance names its type
+    const type = key?.isInstance === true && this.typeId !== null ? `${this.typeId.toString()}/` : ''; // rule 4: a typed instance names its type
     return `ior:${key?.isInstance === true ? 'instance' : 'component'}://${addresses === '' ? ':0' : addresses}/${type}${key?.toString() ?? ''}`;
   }
 
@@ -107,10 +107,10 @@ export class Ior extends UcpComponent<IorModel> {
     const typed = scheme === 'component' || slash >= 0; // a legacy instance string carries NO type: it stays untyped (rule 4)
     const uuid = scheme === 'component' ? '' : path.slice(slash + 1);
     if (scheme === 'instance' && uuid === '') throw Ior.malformed('missing uuid', text);
-    const type = typed ? Ior.repositoryId(scheme === 'component' ? path : path.slice(0, slash), text) : undefined;
+    const type = typed ? Ior.repositoryId(scheme === 'component' ? path : path.slice(0, slash), text) : null;
     const key = new ObjectKey().init({
       name: '',
-      repositoryId: scheme === 'component' ? type : undefined,
+      repositoryId: scheme === 'component' ? type : null,
       instanceUuid: uuid,
     });
     return new Ior().init({
@@ -166,7 +166,7 @@ export class Ior extends UcpComponent<IorModel> {
     const namespace = segments.join('.');
     return new RepositoryId().init({
       name: name,
-      namespace: namespace === '' ? undefined : new Namespace().init({
+      namespace: namespace === '' ? null : new Namespace().init({
         name: namespace,
       }),
       version: new Version().init({

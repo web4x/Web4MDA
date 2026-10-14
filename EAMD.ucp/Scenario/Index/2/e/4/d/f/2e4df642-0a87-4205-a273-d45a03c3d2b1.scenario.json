@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "Ior | undefined",
+    "returnType": "Ior | null",
     "body": [
-      "return this.model.ownerIor;"
+      "return this.model.ownerIor ?? null;"
     ],
     "visibility": "public",
     "isStatic": false,

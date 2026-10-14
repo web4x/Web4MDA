@@ -8,7 +8,7 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "type": "DefaultFolder | undefined",
+    "type": "DefaultFolder | null",
     "defaultValue": "",
     "isOptional": false,
     "isRest": false,

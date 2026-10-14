@@ -20,7 +20,7 @@ export class ObjectKey extends UcpComponent {
   }
 
   get repositoryId() {
-    return this.model.repositoryId;
+    return this.model.repositoryId ?? null;
   }
 
   get isInstance() {

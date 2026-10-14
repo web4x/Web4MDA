@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "DefaultFolder | undefined",
+    "returnType": "DefaultFolder | null",
     "body": [
-      "return this.model.folder;"
+      "return this.model.folder ?? null;"
     ],
     "visibility": "public",
     "isStatic": false,

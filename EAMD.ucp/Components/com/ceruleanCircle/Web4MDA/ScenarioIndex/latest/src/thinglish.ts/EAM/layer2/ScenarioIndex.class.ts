@@ -30,13 +30,13 @@ export class ScenarioIndex extends DefaultFolder {
     return { UcpComponent: [ScenarioIndexModel] };
   }
 
-  override init(model?: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this {
+  override init(model?: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | null }) | ScenarioIndexModel): this {
     return super.init(model); // typed JSON init { name, profile? } (oopPO R7a): profile is OPTIONAL because the MODEL defaults it (the initializer of ScenarioIndexModel.profile)
   }
 
-  get profile(): InternetProfile | undefined {
+  get profile(): InternetProfile | null {
     const m = this.model;
-    return m instanceof ScenarioIndexModel ? m.profile : undefined;
+    return m instanceof ScenarioIndexModel ? m.profile : null;
   }
 
   get storeOutput(): string {
@@ -86,7 +86,7 @@ export class ScenarioIndex extends DefaultFolder {
 
   private iorOf(model: Model): string {
     const profile = this.profile;
-    if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
+    if (profile === null) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
     const component = Mof.incorporating(model.constructor); // rulings 3 + 4: a stored model is typed by the ONE component INCORPORATING it, never by itself
     const type = Mof.of(component).classModel;
     if (type === undefined) throw new Error(`ScenarioIndex.put: ${String(Reflect.get(component, 'name') ?? '')} (incorporating ${model.constructor.name}) has no ClassModel attached (rule 8)`);

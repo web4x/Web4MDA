@@ -24,7 +24,7 @@ export class InternetProfile extends TaggedProfile {
   }
 
   get objectKey() {
-    return this.model.objectKey;
+    return this.model.objectKey ?? null;
   }
 }
 

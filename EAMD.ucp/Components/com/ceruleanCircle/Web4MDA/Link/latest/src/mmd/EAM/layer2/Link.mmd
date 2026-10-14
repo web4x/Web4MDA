@@ -1,14 +1,14 @@
 classDiagram
   %% Link — M1 class 5489dbd2-7ccc-4f96-9a4f-0d9b23101a96
   class Link {
-    +ior Ior | undefined
-    +folder DefaultFolder | undefined
+    +ior Ior | null
+    +folder DefaultFolder | null
     +relativePath string
     +constructor()
     +toString() string
     +toReference() unknown
     +fromReference(stored, components)$ unknown
     +parse(text)$ Link
-    +folderOf(segments, parent)$ DefaultFolder | undefined
+    +folderOf(segments, parent)$ DefaultFolder | null
   }
   UcpComponent <|-- Link

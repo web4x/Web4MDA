@@ -20,7 +20,7 @@ class ScenarioIndex {
   == Attributes ==
   -roots: Map<string, NodeJSFolder>
   == Properties ==
-  +profile: InternetProfile | undefined
+  +profile: InternetProfile | null
   +storeOutput: string
   +owners: Record<string, string>
   -homeRoot: NodeJSFolder
@@ -31,7 +31,7 @@ class ScenarioIndex {
   == Collections ==
   == Methods ==
   +constructor()
-  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
+  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | null }) | ScenarioIndexModel): this
   +scenariosOf(unit: Model): string
   +pathOf(uuid: string): string
   +put(unit: UcpUnit | Model): Promise<this>
@@ -215,7 +215,7 @@ class InternetProfile <<component>> {
   == Attributes ==
   == Properties ==
   +address: string
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -265,9 +265,9 @@ class DefaultFile <<component>> {
 class Ior <<component>> {
   == Attributes ==
   == Properties ==
-  +typeId: RepositoryId | undefined
+  +typeId: RepositoryId | null
   +profiles: TaggedProfile[]
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
@@ -288,8 +288,8 @@ class Ior <<component>> {
 class ScenarioUnit <<component>> {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +ownerIor: Ior | undefined
+  +ior: Ior | null
+  +ownerIor: Ior | null
   +uuid: string
   +links: Link[]
   +copies: Ior[]
@@ -312,8 +312,8 @@ class ScenarioUnit <<component>> {
 class ScenarioUnit <<component>> {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +ownerIor: Ior | undefined
+  +ior: Ior | null
+  +ownerIor: Ior | null
   +uuid: string
   +links: Link[]
   +copies: Ior[]

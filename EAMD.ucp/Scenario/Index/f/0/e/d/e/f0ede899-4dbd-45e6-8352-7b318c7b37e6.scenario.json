@@ -13,7 +13,7 @@
     ],
     "returnType": "string",
     "body": [
-      "return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;"
+      "return end.isMany ? `${end.target}[]` : `${end.target} | null`;"
     ],
     "visibility": "protected",
     "isStatic": false,

@@ -34,7 +34,7 @@ export class ScenarioIndex extends DefaultFolder {
 
   get profile() {
     const m = this.model;
-    return m instanceof ScenarioIndexModel ? m.profile : undefined;
+    return m instanceof ScenarioIndexModel ? m.profile : null;
   }
 
   get storeOutput() {
@@ -84,7 +84,7 @@ export class ScenarioIndex extends DefaultFolder {
 
   iorOf(model) {
     const profile = this.profile;
-    if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
+    if (profile === null) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
     const component = Mof.incorporating(model.constructor); // rulings 3 + 4: a stored model is typed by the ONE component INCORPORATING it, never by itself
     const type = Mof.of(component).classModel;
     if (type === undefined) throw new Error(`ScenarioIndex.put: ${String(Reflect.get(component, 'name') ?? '')} (incorporating ${model.constructor.name}) has no ClassModel attached (rule 8)`);

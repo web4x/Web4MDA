@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "Version | undefined",
+    "returnType": "Version | null",
     "body": [
-      "return this.model.version;"
+      "return this.model.version ?? null;"
     ],
     "visibility": "public",
     "isStatic": false,

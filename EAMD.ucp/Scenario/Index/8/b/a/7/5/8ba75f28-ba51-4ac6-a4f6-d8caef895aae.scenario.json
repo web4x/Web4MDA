@@ -21,7 +21,7 @@
       "const namespace = segments.join('.');",
       "return new RepositoryId().init({",
       "  name: name,",
-      "  namespace: namespace === '' ? undefined : new Namespace().init({",
+      "  namespace: namespace === '' ? null : new Namespace().init({",
       "    name: namespace,",
       "  }),",
       "  version: new Version().init({",

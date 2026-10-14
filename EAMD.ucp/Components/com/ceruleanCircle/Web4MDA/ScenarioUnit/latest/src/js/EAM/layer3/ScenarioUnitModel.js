@@ -4,8 +4,8 @@ import { ItemModel } from '../../../../../../latest/src/js/EAM/layer3/ItemModel.
 
 export class ScenarioUnitModel extends ItemModel {
   model = {};
-  ior = undefined;
-  ownerIor = undefined;
+  ior = null;
+  ownerIor = null;
   links = [];
   copies = [];
   constructor() {

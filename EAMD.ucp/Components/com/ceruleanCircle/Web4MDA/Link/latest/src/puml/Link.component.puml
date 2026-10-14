@@ -18,8 +18,8 @@ package "layer2" as layer2 {
 class Link {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +folder: DefaultFolder | undefined
+  +ior: Ior | null
+  +folder: DefaultFolder | null
   +relativePath: string
   == Relationships ==
   == Collections ==
@@ -29,7 +29,7 @@ class Link {
   +toReference(): unknown
   +{static} fromReference(stored: unknown, components: unknown): unknown
   +{static} parse(text: string): Link
-  +{static} folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined
+  +{static} folderOf(segments: string[], parent: DefaultFolder | null): DefaultFolder | null
 }
 }
 }
@@ -178,9 +178,9 @@ class DefaultFolder <<component>> {
 class Ior <<component>> {
   == Attributes ==
   == Properties ==
-  +typeId: RepositoryId | undefined
+  +typeId: RepositoryId | null
   +profiles: TaggedProfile[]
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
@@ -227,8 +227,8 @@ class Web4MDA <<component>> {
 class ScenarioUnit <<component>> {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +ownerIor: Ior | undefined
+  +ior: Ior | null
+  +ownerIor: Ior | null
   +uuid: string
   +links: Link[]
   +copies: Ior[]

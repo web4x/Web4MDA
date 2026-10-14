@@ -2,7 +2,7 @@ classDiagram
   %% ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
   class ScenarioIndex {
     -Map~string, NodeJSFolder~ roots
-    +profile InternetProfile | undefined
+    +profile InternetProfile | null
     +storeOutput string
     +owners Record<string, string>
     -homeRoot NodeJSFolder

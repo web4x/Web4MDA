@@ -7,12 +7,12 @@ dependency com.ceruleanCircle.Web4MDA.Version.latest
 
 class RepositoryId extends UcpComponent<RepositoryIdModel> {
 
-  property namespace: Namespace | undefined get {
-    return this.model.namespace;
+  property namespace: Namespace | null get {
+    return this.model.namespace ?? null;
   }
 
-  property version: Version | undefined get {
-    return this.model.version;
+  property version: Version | null get {
+    return this.model.version ?? null;
   }
 
   override toString(): string {

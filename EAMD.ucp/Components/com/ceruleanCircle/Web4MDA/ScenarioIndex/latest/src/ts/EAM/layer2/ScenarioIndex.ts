@@ -30,13 +30,13 @@ export class ScenarioIndex extends DefaultFolder {
     return { UcpComponent: [ScenarioIndexModel] };
   }
 
-  override init(model?: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this {
+  override init(model?: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | null }) | ScenarioIndexModel): this {
     return super.init(model); // typed JSON init { name, profile? } (oopPO R7a): profile is OPTIONAL because the MODEL defaults it (the initializer of ScenarioIndexModel.profile)
   }
 
-  get profile(): InternetProfile | undefined {
+  get profile(): InternetProfile | null {
     const m = this.model;
-    return m instanceof ScenarioIndexModel ? m.profile : undefined;
+    return m instanceof ScenarioIndexModel ? m.profile : null;
   }
 
   /** The store-output folder of a component, relative to the component folder — INJECTED through the model by the layout's owner (oopPO F2: the index cannot import the layout). Empty = not injected. */
@@ -94,7 +94,7 @@ export class ScenarioIndex extends DefaultFolder {
   /** The IOR of a stored Model (plan 2026-10-11 rulings 3 + 4, P4; ruling D STRUCK): the rule-8 form, asked of the ClassModel of the ONE component INCORPORATING it (Mof.incorporating), with this store's profile and the MODEL's own uuid. */
   private iorOf(model: Model): string {
     const profile = this.profile;
-    if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
+    if (profile === null) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');
     const component = Mof.incorporating(model.constructor); // rulings 3 + 4: a stored model is typed by the ONE component INCORPORATING it, never by itself
     const type = Mof.of(component).classModel;
     if (type === undefined) throw new Error(`ScenarioIndex.put: ${String(Reflect.get(component, 'name') ?? '')} (incorporating ${model.constructor.name}) has no ClassModel attached (rule 8)`);

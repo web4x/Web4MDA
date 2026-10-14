@@ -108,11 +108,11 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   protected endType(end: M2AbstractRelationship): string {
-    return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;
+    return end.isMany ? `${end.target}[]` : `${end.target} | null`;
   }
 
   protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
-    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {

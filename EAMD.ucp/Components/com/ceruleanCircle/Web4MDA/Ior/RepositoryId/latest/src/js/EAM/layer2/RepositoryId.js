@@ -21,11 +21,11 @@ export class RepositoryId extends UcpComponent {
   }
 
   get namespace() {
-    return this.model.namespace;
+    return this.model.namespace ?? null;
   }
 
   get version() {
-    return this.model.version;
+    return this.model.version ?? null;
   }
 
   toString() {

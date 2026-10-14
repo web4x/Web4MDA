@@ -98,8 +98,8 @@ class TypedIor {
     const g = CANONICAL.exec(text) ?? [];
     const instance = g[4] !== undefined;
     const path = instance ? g[5] : g[2];
-    const type = path === undefined ? undefined : this.type(path, (instance ? g[6] : g[3]) ?? '');
-    const key = new ObjectKey().init({ name: '', repositoryId: instance ? undefined : type, instanceUuid: instance ? (g[7] ?? '') : '' });
+    const type = path === undefined ? null : this.type(path, (instance ? g[6] : g[3]) ?? '');
+    const key = new ObjectKey().init({ name: '', repositoryId: instance ? null : type, instanceUuid: instance ? (g[7] ?? '') : '' });
     const profiles = addressesOf(text).map((a) =>
       new InternetProfile().init({ name: '', tag: 0, host: a.slice(0, a.lastIndexOf(':')), port: Number(a.slice(a.lastIndexOf(':') + 1)), objectKey: key }),
     );

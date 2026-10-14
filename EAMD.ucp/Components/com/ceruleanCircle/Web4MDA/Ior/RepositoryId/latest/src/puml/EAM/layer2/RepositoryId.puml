@@ -3,8 +3,8 @@
 class RepositoryId extends UcpComponent {
   == Attributes ==
   == Properties ==
-  +namespace: Namespace | undefined
-  +version: Version | undefined
+  +namespace: Namespace | null
+  +version: Version | null
   == Relationships ==
   == Collections ==
   == Methods ==

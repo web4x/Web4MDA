@@ -19,8 +19,8 @@ export class ObjectKey extends UcpComponent<ObjectKeyModel> {
     return { UcpComponent: [ObjectKeyModel] };
   }
 
-  get repositoryId(): RepositoryId | undefined {
-    return this.model.repositoryId;
+  get repositoryId(): RepositoryId | null {
+    return this.model.repositoryId ?? null;
   }
 
   get isInstance(): boolean {

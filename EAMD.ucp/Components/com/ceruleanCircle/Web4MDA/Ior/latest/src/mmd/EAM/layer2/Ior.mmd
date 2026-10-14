@@ -1,9 +1,9 @@
 classDiagram
   %% Ior — M1 class e16c2ca7-5be0-48f3-b72c-a9b2d5507db6
   class Ior {
-    +typeId RepositoryId | undefined
+    +typeId RepositoryId | null
     +profiles TaggedProfile[]
-    +objectKey ObjectKey | undefined
+    +objectKey ObjectKey | null
     +isTyped boolean
     +parts$ Array<Function>
     +componentsJSON Array<Record<string, unknown>>

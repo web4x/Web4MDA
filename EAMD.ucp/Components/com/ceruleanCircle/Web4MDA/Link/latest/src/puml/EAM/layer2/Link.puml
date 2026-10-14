@@ -3,8 +3,8 @@
 class Link extends UcpComponent {
   == Attributes ==
   == Properties ==
-  +ior: Ior | undefined
-  +folder: DefaultFolder | undefined
+  +ior: Ior | null
+  +folder: DefaultFolder | null
   +relativePath: string
   == Relationships ==
   == Collections ==
@@ -14,6 +14,6 @@ class Link extends UcpComponent {
   +toReference(): unknown
   +{static} fromReference(stored: unknown, components: unknown): unknown
   +{static} parse(text: string): Link
-  +{static} folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined
+  +{static} folderOf(segments: string[], parent: DefaultFolder | null): DefaultFolder | null
 }
 @enduml

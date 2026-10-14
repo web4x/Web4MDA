@@ -3,7 +3,7 @@ import { RepositoryId } from '../../../../../../RepositoryId/latest/src/thinglis
 
 export class ObjectKeyModel extends ItemModel {
   instanceUuid = '';
-  repositoryId = undefined;
+  repositoryId = null;
   constructor() {
     super();
   }

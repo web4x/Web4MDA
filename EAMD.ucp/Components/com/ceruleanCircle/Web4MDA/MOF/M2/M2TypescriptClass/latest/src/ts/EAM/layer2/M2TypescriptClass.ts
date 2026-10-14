@@ -120,17 +120,17 @@ export class M2TypescriptClass extends M2ES2020Class {
     return [`  ${this.visibilityText(m)}abstract ${this.signature(m)};`];
   }
 
-  /** `Tree | undefined` for at most one, `Tree[]` for many. */
+  /** `Tree | null` for at most one (an empty association is `null`, never `undefined` — Thinglish convention 9), `Tree[]` for many. */
   protected endType(end: M2AbstractRelationship): string {
-    return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;
+    return end.isMany ? `${end.target}[]` : `${end.target} | null`;
   }
 
-  /** In a class: a typed field, `parent: Tree | undefined = undefined;`. */
+  /** In a class: a typed field, `parent: Tree | null = null;`. */
   protected override relationshipFieldLines(end: M2AbstractRelationship): string[] {
-    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];
   }
 
-  /** In an interface: `abstract get parent(): Tree | undefined;`. */
+  /** In an interface: `abstract get parent(): Tree | null;`. */
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
     return ['', `  abstract ${end.redefines === '' ? '' : 'override '}get ${end.name}(): ${end.isMany ? 'readonly ' : ''}${this.endType(end)};`]; // a many-end read through an accessor is a read-only VIEW (ucp.md T6)
   }

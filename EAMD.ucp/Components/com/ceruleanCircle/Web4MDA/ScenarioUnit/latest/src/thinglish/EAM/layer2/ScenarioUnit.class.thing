@@ -9,12 +9,12 @@ dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
 class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
 
-  property ior: Ior | undefined get {
-    return this.model.ior;
+  property ior: Ior | null get {
+    return this.model.ior ?? null;
   }
 
-  property ownerIor: Ior | undefined get {
-    return this.model.ownerIor;
+  property ownerIor: Ior | null get {
+    return this.model.ownerIor ?? null;
   }
 
   override property uuid: string get {
@@ -35,8 +35,8 @@ class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
 
   property typePath: string get {
     const name = (this.model.model?.name ?? '').split('/').join('_').split(' ').join('_'); // scenario.md link names: '/' and space -> '_'
-    const id = this.ior?.typeId;
-    if (id === undefined) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);
+    const id = this.ior?.typeId ?? null;
+    if (id === null) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);
     const folders = [...(id.namespace?.namespace ?? '').split('.'), id.name ?? '', id.version?.name ?? ''].filter((f) => f !== ''); // the type IOR's parts: dotted namespace -> nested folders (scenario.md §1, 2026-10-08)
     return `EAMD.ucp/Scenario/type/${folders.join('/')}/${name === '' ? '' : `${name}.`}${this.uuid}.scenario.json`; // <name>.<uuid>: unique BY CONSTRUCTION (S4); an empty name -> the uuid alone
   }
@@ -44,7 +44,7 @@ class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
   toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string } {
     // never-drop (spec 14 rule 6): the JSON carries tagged components ONLY for the unit's own ior — on any OTHER Ior they are
     // unrepresentable, so the unit REFUSES rather than silently dropping them (oopPO ruling; a JSON shape for them is Tron's call)
-    const foreign = [this.ownerIor, ...this.copies, ...this.links.map((l) => l.ior)].filter((i) => i !== undefined && i.componentsJSON.length > 0);
+    const foreign = [this.ownerIor, ...this.copies, ...this.links.map((l) => l.ior)].filter((i) => i !== null && i.componentsJSON.length > 0);
     if (foreign.length > 0) {
       const error = new Error(`ScenarioUnit.toJSON: tagged components on an IOR other than the unit's own are unrepresentable in the unit JSON — ${foreign.map((i) => i?.toString()).join(', ')}`);
       error.name = 'UnrepresentableIorError';

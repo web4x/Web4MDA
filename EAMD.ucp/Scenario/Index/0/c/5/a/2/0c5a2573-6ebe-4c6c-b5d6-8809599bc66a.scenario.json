@@ -11,7 +11,7 @@
     "parameters": [],
     "returnType": "string",
     "body": [
-      "return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)"
+      "return this.folder === null ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)"
     ],
     "visibility": "public",
     "isStatic": false,

@@ -106,17 +106,17 @@ describe('ScenarioUnit.toJSON — never-drop for tagged components on a NON-own 
   };
 
   it('the unit\'s OWN ior with a SecureTransport serializes (iorComponents next to the ior string)', () => {
-    const unit = new ScenarioUnit().init({ name: '', ior: secured(OWN), ownerIor: undefined, links: [], copies: [], model: {} });
+    const unit = new ScenarioUnit().init({ name: '', ior: secured(OWN), ownerIor: null, links: [], copies: [], model: {} });
     expect(refusal(unit)).toBe('serialized');
     expect(JSON.parse(JSON.stringify(unit)).iorComponents).toEqual([{ profile: 0, tag: 20, port: 443, tlsRequired: true }]);
   });
 
   it('a SecureTransport on ownerIor, on a copy, or on a remote link is REFUSED with a named error — never silently dropped', () => {
-    const base = { name: '', ior: Ior.parse(OWN), ownerIor: undefined, links: [], copies: [], model: {} };
+    const base = { name: '', ior: Ior.parse(OWN), ownerIor: null, links: [], copies: [], model: {} };
     const cases: Array<[string, ScenarioUnit]> = [
       ['ownerIor', new ScenarioUnit().init({ ...base, ownerIor: secured(OTHER) })],
       ['copy', new ScenarioUnit().init({ ...base, copies: [secured(OTHER)] })],
-      ['remote link', new ScenarioUnit().init({ ...base, links: [new Link().init({ name: '', folder: undefined, ior: secured(OTHER) })] })],
+      ['remote link', new ScenarioUnit().init({ ...base, links: [new Link().init({ name: '', folder: null, ior: secured(OTHER) })] })],
     ];
     for (const [where, unit] of cases) {
       const message = refusal(unit);

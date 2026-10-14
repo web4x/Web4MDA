@@ -3,7 +3,7 @@
 class ObjectKey extends UcpComponent {
   == Attributes ==
   == Properties ==
-  +repositoryId: RepositoryId | undefined
+  +repositoryId: RepositoryId | null
   +isInstance: boolean
   == Relationships ==
   == Collections ==

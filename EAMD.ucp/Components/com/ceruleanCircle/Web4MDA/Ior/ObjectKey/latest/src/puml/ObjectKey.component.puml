@@ -18,7 +18,7 @@ package "layer2" as layer2 {
 class ObjectKey {
   == Attributes ==
   == Properties ==
-  +repositoryId: RepositoryId | undefined
+  +repositoryId: RepositoryId | null
   +isInstance: boolean
   == Relationships ==
   == Collections ==
@@ -154,8 +154,8 @@ interface Tree<C> {
 class RepositoryId <<component>> {
   == Attributes ==
   == Properties ==
-  +namespace: Namespace | undefined
-  +version: Version | undefined
+  +namespace: Namespace | null
+  +version: Version | null
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -192,7 +192,7 @@ class InternetProfile <<component>> {
   == Attributes ==
   == Properties ==
   +address: string
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -201,9 +201,9 @@ class InternetProfile <<component>> {
 class Ior <<component>> {
   == Attributes ==
   == Properties ==
-  +typeId: RepositoryId | undefined
+  +typeId: RepositoryId | null
   +profiles: TaggedProfile[]
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>

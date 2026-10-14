@@ -4,8 +4,8 @@ import { ItemModel } from '../../../../../../latest/src/thinglish.ts/EAM/layer3/
 
 export class ScenarioUnitModel extends ItemModel {
   model: { uuid?: string; name?: string; [key: string]: unknown } = {};
-  ior: Ior | undefined = undefined;
-  ownerIor: Ior | undefined = undefined;
+  ior: Ior | null = null;
+  ownerIor: Ior | null = null;
   links: Link[] = [];
   copies: Ior[] = [];
   constructor() {

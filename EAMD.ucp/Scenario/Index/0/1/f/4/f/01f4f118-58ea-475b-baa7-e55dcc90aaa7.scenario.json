@@ -9,10 +9,10 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "InternetProfile | undefined",
+    "returnType": "InternetProfile | null",
     "body": [
       "const m = this.model;",
-      "return m instanceof ScenarioIndexModel ? m.profile : undefined;"
+      "return m instanceof ScenarioIndexModel ? m.profile : null;"
     ],
     "visibility": "public",
     "isStatic": false,

@@ -103,7 +103,7 @@ describe('P4 — a stored model\'s IOR is typed by the COMPONENT incorporating i
         name: root,
         storeOutput: catalog.storeOutputTail(),
         owners: Object.fromEntries(Object.entries(catalog.ownersByUuid()).filter(([uuid]) => uuid !== catalog.classNamed('M2AbstractAttribute').uuid)), // the SUBJECT's owner key is NOT injected (oopPO P5: uuid-keyed) — scenariosOf answers '' for it
-        profile: new InternetProfile().init({ name: '', tag: 0, host: 'p4.example', port: 4714, objectKey: undefined }),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'p4.example', port: 4714, objectKey: null }),
       }),
     );
     Mof.open(index);

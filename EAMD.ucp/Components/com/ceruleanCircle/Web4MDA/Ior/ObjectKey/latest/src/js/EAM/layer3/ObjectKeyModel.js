@@ -3,7 +3,7 @@ import { RepositoryId } from '../../../../../../RepositoryId/latest/src/js/EAM/l
 
 export class ObjectKeyModel extends ItemModel {
   instanceUuid = '';
-  repositoryId = undefined;
+  repositoryId = null;
   constructor() {
     super();
   }

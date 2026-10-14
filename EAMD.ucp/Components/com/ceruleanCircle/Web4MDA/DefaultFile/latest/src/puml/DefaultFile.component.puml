@@ -274,7 +274,7 @@ class ScenarioIndex <<component>> {
   == Attributes ==
   -roots: Map<string, NodeJSFolder>
   == Properties ==
-  +profile: InternetProfile | undefined
+  +profile: InternetProfile | null
   +storeOutput: string
   +owners: Record<string, string>
   -homeRoot: NodeJSFolder
@@ -285,7 +285,7 @@ class ScenarioIndex <<component>> {
   == Collections ==
   == Methods ==
   +constructor()
-  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
+  +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | null }) | ScenarioIndexModel): this
   +scenariosOf(unit: Model): string
   +pathOf(uuid: string): string
   +put(unit: UcpUnit | Model): Promise<this>

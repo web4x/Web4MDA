@@ -13,7 +13,7 @@
     ],
     "returnType": "string[]",
     "body": [
-      "return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];"
+      "return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];"
     ],
     "visibility": "protected",
     "isStatic": false,

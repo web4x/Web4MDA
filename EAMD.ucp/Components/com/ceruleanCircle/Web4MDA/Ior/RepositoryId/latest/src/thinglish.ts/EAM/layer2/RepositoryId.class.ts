@@ -20,12 +20,12 @@ export class RepositoryId extends UcpComponent<RepositoryIdModel> {
     return { UcpComponent: [RepositoryIdModel] };
   }
 
-  get namespace(): Namespace | undefined {
-    return this.model.namespace;
+  get namespace(): Namespace | null {
+    return this.model.namespace ?? null;
   }
 
-  get version(): Version | undefined {
-    return this.model.version;
+  get version(): Version | null {
+    return this.model.version ?? null;
   }
 
   override toString(): string {

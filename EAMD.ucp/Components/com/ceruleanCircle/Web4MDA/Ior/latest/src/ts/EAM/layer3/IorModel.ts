@@ -4,7 +4,7 @@ import { TaggedProfile } from '../layer2/TaggedProfile.js';
 import { InternetProfile } from '../../../../../InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
 
 export class IorModel extends ItemModel {
-  typeId: RepositoryId | undefined = undefined;
+  typeId: RepositoryId | null = null;
   profiles: TaggedProfile[] = [];
   constructor() {
     super();

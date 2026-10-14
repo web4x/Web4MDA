@@ -20,7 +20,7 @@ import { ScenarioIndexModel } from '../../../../../ScenarioIndex/latest/src/ts/E
  */
 const openStore = (): { root: string; index: ScenarioIndex } => {
   const root = new Scratch().at(import.meta.url).fixture('r4-end-store');
-  const index = new ScenarioIndex().init(new ScenarioIndexModel().init({ name: root, storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: undefined }) }));
+  const index = new ScenarioIndex().init(new ScenarioIndexModel().init({ name: root, storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), profile: new InternetProfile().init({ name: '', tag: 0, host: 'f1.example', port: 4713, objectKey: null }) }));
   Mof.open(index);
   new M1Catalog().init().attach(); // rule 7: the catalog's ClassModels REACH their loaded classes (ownIor, rule 8, needs them)
   onTestFinished(() => Mof.close());

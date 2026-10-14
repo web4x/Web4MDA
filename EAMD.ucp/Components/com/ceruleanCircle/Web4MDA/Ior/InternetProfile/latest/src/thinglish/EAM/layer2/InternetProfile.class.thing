@@ -10,7 +10,7 @@ class InternetProfile extends TaggedProfile<InternetProfileModel> {
     return `${this.model.host ?? ''}:${this.model.port ?? 0}`;
   }
 
-  property objectKey: ObjectKey | undefined get {
-    return this.model.objectKey;
+  property objectKey: ObjectKey | null get {
+    return this.model.objectKey ?? null;
   }
 }

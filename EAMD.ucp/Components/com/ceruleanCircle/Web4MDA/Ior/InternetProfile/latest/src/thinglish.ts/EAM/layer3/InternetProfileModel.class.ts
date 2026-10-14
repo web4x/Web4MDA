@@ -4,7 +4,7 @@ import { TaggedProfileModel } from '../../../../../../latest/src/thinglish.ts/EA
 export class InternetProfileModel extends TaggedProfileModel {
   host = '';
   port = 0;
-  objectKey: ObjectKey | undefined = undefined;
+  objectKey: ObjectKey | null = null;
   constructor() {
     super();
   }

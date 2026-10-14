@@ -6,8 +6,8 @@ dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
 class ObjectKey extends UcpComponent<ObjectKeyModel> {
 
-  property repositoryId: RepositoryId | undefined get {
-    return this.model.repositoryId;
+  property repositoryId: RepositoryId | null get {
+    return this.model.repositoryId ?? null;
   }
 
   property isInstance: boolean get {

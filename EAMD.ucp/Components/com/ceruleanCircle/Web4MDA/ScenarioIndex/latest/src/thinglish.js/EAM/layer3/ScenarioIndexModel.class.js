@@ -9,7 +9,7 @@ export class ScenarioIndexModel extends FileModel {
     tag: 0,
     host: 'localhost',
     port: 8080,
-    objectKey: undefined,
+    objectKey: null,
   });
   constructor() {
     super();

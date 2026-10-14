@@ -37,9 +37,9 @@ class IorFixture {
     return this.ior(host, port, type, '');
   }
   instance(host: string, port: number, uuid: string): Ior {
-    return this.ior(host, port, undefined, uuid);
+    return this.ior(host, port, null, uuid);
   }
-  private ior(host: string, port: number, type: RepositoryId | undefined, uuid: string): Ior {
+  private ior(host: string, port: number, type: RepositoryId | null, uuid: string): Ior {
     const key = new ObjectKey().init({
       name: '',
       repositoryId: type,
@@ -88,7 +88,7 @@ describe('Ior — an IOR is a typed graph of CORBA-shaped units (spec/scenario.m
     const fixture = new IorFixture().init();
     const component = fixture.component('h', 1, 'a.b', 'C', 'latest');
     const instance = fixture.instance('h', 1, '276e4981-4415-4e31-af3f-c19217322725');
-    const keyOf = (ior: Ior): ObjectKey | undefined => (ior.profiles[0] as InternetProfile | undefined)?.objectKey;
+    const keyOf = (ior: Ior): ObjectKey | null => (ior.profiles[0] as InternetProfile | undefined)?.objectKey ?? null;
     expect(keyOf(component)?.isInstance).toBe(false);
     expect(keyOf(component)?.repositoryId).toBe(component.typeId);
     expect(keyOf(instance)?.isInstance).toBe(true);
@@ -230,7 +230,7 @@ describe('R4 s0 — Ior.resolve(): the ONE way back from a reference to a unit (
       new ScenarioIndexModel().init({
         name: new Scratch().at(import.meta.url).fixture('resolve-store'),
         storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
-        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: undefined }),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: null }),
       }),
     );
     Mof.open(index);

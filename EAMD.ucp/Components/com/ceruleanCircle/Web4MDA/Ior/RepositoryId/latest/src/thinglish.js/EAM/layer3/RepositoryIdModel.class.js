@@ -3,8 +3,8 @@ import { Namespace } from '../../../../../../../Namespace/latest/src/thinglish.j
 import { Version } from '../../../../../../../Version/latest/src/thinglish.js/EAM/layer2/Version.class.js';
 
 export class RepositoryIdModel extends ItemModel {
-  namespace = undefined;
-  version = undefined;
+  namespace = null;
+  version = null;
   constructor() {
     super();
   }

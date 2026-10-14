@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "ObjectKey | undefined",
+    "returnType": "ObjectKey | null",
     "body": [
-      "return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey;"
+      "return this.profiles.find((p) => p instanceof InternetProfile)?.objectKey ?? null;"
     ],
     "visibility": "public",
     "isStatic": false,

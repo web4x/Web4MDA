@@ -24,9 +24,9 @@ export class ScenarioUnitDefinition {
         new MethodModel().init({
           uuid: 'af0a01be-bd2a-413e-9ede-403c4b1f6879',
           name: 'ior',
-          returnType: 'Ior | undefined',
+          returnType: 'Ior | null',
           body: [
-            'return this.model.ior;',
+            'return this.model.ior ?? null;',
           ],
           visibility: 'public',
           isGetter: true,
@@ -34,9 +34,9 @@ export class ScenarioUnitDefinition {
         new MethodModel().init({
           uuid: '2e4df642-0a87-4205-a273-d45a03c3d2b1',
           name: 'ownerIor',
-          returnType: 'Ior | undefined',
+          returnType: 'Ior | null',
           body: [
-            'return this.model.ownerIor;',
+            'return this.model.ownerIor ?? null;',
           ],
           visibility: 'public',
           isGetter: true,
@@ -88,8 +88,8 @@ export class ScenarioUnitDefinition {
           returnType: 'string',
           body: [
             "const name = (this.model.model?.name ?? '').split('/').join('_').split(' ').join('_'); // scenario.md link names: '/' and space -> '_'",
-            'const id = this.ior?.typeId;',
-            'if (id === undefined) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);',
+            'const id = this.ior?.typeId ?? null;',
+            'if (id === null) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);',
             "const folders = [...(id.namespace?.namespace ?? '').split('.'), id.name ?? '', id.version?.name ?? ''].filter((f) => f !== ''); // the type IOR's parts: dotted namespace -> nested folders (scenario.md §1, 2026-10-08)",
             "return `EAMD.ucp/Scenario/type/${folders.join('/')}/${name === '' ? '' : `${name}.`}${this.uuid}.scenario.json`; // <name>.<uuid>: unique BY CONSTRUCTION (S4); an empty name -> the uuid alone",
           ],
@@ -103,7 +103,7 @@ export class ScenarioUnitDefinition {
           body: [
             "// never-drop (spec 14 rule 6): the JSON carries tagged components ONLY for the unit's own ior — on any OTHER Ior they are",
             "// unrepresentable, so the unit REFUSES rather than silently dropping them (oopPO ruling; a JSON shape for them is Tron's call)",
-            'const foreign = [this.ownerIor, ...this.copies, ...this.links.map((l) => l.ior)].filter((i) => i !== undefined && i.componentsJSON.length > 0);',
+            'const foreign = [this.ownerIor, ...this.copies, ...this.links.map((l) => l.ior)].filter((i) => i !== null && i.componentsJSON.length > 0);',
             'if (foreign.length > 0) {',
             "  const error = new Error(`ScenarioUnit.toJSON: tagged components on an IOR other than the unit's own are unrepresentable in the unit JSON — ${foreign.map((i) => i?.toString()).join(', ')}`);",
             "  error.name = 'UnrepresentableIorError';",

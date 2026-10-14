@@ -4,7 +4,7 @@ class InternetProfile extends TaggedProfile {
   == Attributes ==
   == Properties ==
   +address: string
-  +objectKey: ObjectKey | undefined
+  +objectKey: ObjectKey | null
   == Relationships ==
   == Collections ==
   == Methods ==

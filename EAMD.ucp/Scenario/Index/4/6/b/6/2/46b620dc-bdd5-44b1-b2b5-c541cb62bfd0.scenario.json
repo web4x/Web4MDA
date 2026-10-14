@@ -13,7 +13,7 @@
     "target": "InternetProfile",
     "multiplicity": "1",
     "redefines": "",
-    "initializer": "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: undefined,\n  })",
+    "initializer": "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: null,\n  })",
     "isTypeOnly": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/profile.46b620dc-bdd5-44b1-b2b5-c541cb62bfd0.scenario.json",

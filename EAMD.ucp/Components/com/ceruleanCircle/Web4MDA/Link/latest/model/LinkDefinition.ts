@@ -24,9 +24,9 @@ export class LinkDefinition {
         new MethodModel().init({
           uuid: 'ec60fa21-0132-4f35-a3d4-c1c2d3311e99',
           name: 'ior',
-          returnType: 'Ior | undefined',
+          returnType: 'Ior | null',
           body: [
-            'return this.model.ior;',
+            'return this.model.ior ?? null;',
           ],
           visibility: 'public',
           isGetter: true,
@@ -34,9 +34,9 @@ export class LinkDefinition {
         new MethodModel().init({
           uuid: '9e5c43c8-d702-46b0-a357-654e00849867',
           name: 'folder',
-          returnType: 'DefaultFolder | undefined',
+          returnType: 'DefaultFolder | null',
           body: [
-            'return this.model.folder;',
+            'return this.model.folder ?? null;',
           ],
           visibility: 'public',
           isGetter: true,
@@ -46,7 +46,7 @@ export class LinkDefinition {
           name: 'relativePath',
           returnType: 'string',
           body: [
-            'return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)',
+            'return this.folder === null ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)',
           ],
           visibility: 'public',
           isGetter: true,
@@ -112,7 +112,7 @@ export class LinkDefinition {
             "if (text.startsWith('ior:')) {",
             '  return new Link().init({',
             "    name: '',",
-            '    folder: undefined,',
+            '    folder: null,',
             '    ior: Ior.parse(text),',
             '  });',
             '}',
@@ -120,8 +120,8 @@ export class LinkDefinition {
             "const name = segments.pop() ?? '';",
             'return new Link().init({',
             '  name: name,',
-            '  folder: Link.folderOf(segments, undefined),',
-            '  ior: undefined,',
+            '  folder: Link.folderOf(segments, null),',
+            '  ior: null,',
             '});',
           ],
           visibility: 'public',
@@ -140,11 +140,11 @@ export class LinkDefinition {
             new ParameterModel().init({
               uuid: '2b4faf02-2bc1-4b3a-b50a-72534fe245ee',
               name: 'parent',
-              type: 'DefaultFolder | undefined',
+              type: 'DefaultFolder | null',
               defaultValue: '',
             }),
           ],
-          returnType: 'DefaultFolder | undefined',
+          returnType: 'DefaultFolder | null',
           body: [
             '// in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written',
             'const [first, ...rest] = segments;',
