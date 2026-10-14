@@ -420,9 +420,11 @@ class PlacementRun {
       const bare = (x) => String(x ?? '').replace(/<.*>$/, '');
       const isComponentClass = (n) => { const c = models.get(n); if (c === undefined || c.isAbstract) return false; let s = bare(c.superclass); for (let i = 0; s !== '' && i < 64; i++) { if (s === 'UcpComponent') return true; s = bare(models.get(s)?.superclass); } return false; };
       // what load() CAUSES to load: each component class + its static import closure (measured: importing FileServer fetches
-      // FileServerModel) — derived from the catalog's ImportModels, never widened to 'any module'
+      // FileServerModel) — derived from the catalog's STORED dependency units (U1 S3 ruling oopPO 2026-10-14: the authored
+      // ImportModels it read are gone; each unit's declarer = the class of that name, else the class declaring that type alias), never widened to 'any module'
       const closure = new Set([...models.keys()].filter(isComponentClass));
-      for (const todo = [...closure]; todo.length > 0; ) for (const i of models.get(todo.pop())?.imports ?? []) if (models.has(i.declaredBy) && !closure.has(i.declaredBy)) { closure.add(i.declaredBy); todo.push(i.declaredBy); }
+      const declarerOf = (t) => (models.has(t) ? t : [...models.values()].find((m) => (m.typeAliases ?? []).some((a) => a.name === t))?.name);
+      for (const todo = [...closure]; todo.length > 0; ) for (const r of (models.get(todo.pop())?.relationships ?? []).filter((x) => x.kind === 'dependency')) { const d = declarerOf(r.target); if (d !== undefined && !closure.has(d)) { closure.add(d); todo.push(d); } }
       // EXACT repo paths (inc 5a: a basename set would sanction a same-named file ANYWHERE): each derived by a path-only
       // layout exactly as M1Layout.load derives its specifiers — the repo mirrors the layout (rule 6)
       const pathLayout = new M1Layout().init();
