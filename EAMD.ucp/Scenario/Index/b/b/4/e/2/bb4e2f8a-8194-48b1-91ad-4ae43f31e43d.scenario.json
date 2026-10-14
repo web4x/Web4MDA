@@ -1,0 +1,32 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/bb4e2f8a-8194-48b1-91ad-4ae43f31e43d",
+  "model": {
+    "uuid": "bb4e2f8a-8194-48b1-91ad-4ae43f31e43d",
+    "references": [],
+    "name": "bare",
+    "displayName": "bare",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/f8ea6b85-f381-429e-9acc-5d835428a1e3"
+    ],
+    "returnType": "string",
+    "body": [
+      "return type.replace(/<.*>$/, '');"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/bare.bb4e2f8a-8194-48b1-91ad-4ae43f31e43d.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/bare.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}

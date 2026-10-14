@@ -1,0 +1,31 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/71e755bb-7618-45a4-9e0f-bb82372acc83",
+  "model": {
+    "uuid": "71e755bb-7618-45a4-9e0f-bb82372acc83",
+    "references": [],
+    "name": "toSource",
+    "displayName": "to Source",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "string",
+    "body": [
+      "if (this.centreModel === undefined) throw new Error(`M1ComponentView: '${this.name}' has no model yet — call fromModel(catalog, layout) first`);",
+      "return new M2PlantUmlClass().init().componentSource(this.centreModel, this.layered, this.aboveNodes, this.leftNodes, this.rightNodes, this.belowNodes);"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/toSource.71e755bb-7618-45a4-9e0f-bb82372acc83.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/toSource.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}

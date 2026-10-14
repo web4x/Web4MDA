@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2bed02b4-bc9d-40d7-90a7-f20b349a5f29",
+  "model": {
+    "uuid": "2bed02b4-bc9d-40d7-90a7-f20b349a5f29",
+    "references": [],
+    "name": "generateAll",
+    "displayName": "generate All",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<string[]>",
+    "body": [
+      "const catalog = new M1Catalog().init();",
+      "await M1Layout.load(catalog);",
+      "const layout = catalog.homeLayout('');",
+      "const components = [...catalog.classes(), catalog.placedModel()].filter((c) => new M1ComponentView().isComponent(c, layout)); // derived from isComponent, never a hand list",
+      "const written = [];",
+      "for (const c of components) written.push(...(await new M1ComponentView().init({ name: c.name, level: '', language: '', namespace: '' }).fromModel(catalog, layout).generate(layout)));",
+      "return written;"
+    ],
+    "visibility": "public",
+    "isStatic": true,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/generateAll.2bed02b4-bc9d-40d7-90a7-f20b349a5f29.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/generateAll.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}
