@@ -172,13 +172,13 @@ class M1ComponentView <<component>> {
   +below: string[]
   == Methods ==
   +constructor()
-  +fromModel(catalog: M1Catalog, layout: M1Layout): this
+  +fromModel(catalog: M1Catalog, layout: M1Layout, classes: ClassModel[], dependency: M2AbstractDependency, owners: Map<string, string>, users: Map<string, string[]>): this
   +isComponent(c: ClassModel, layout: M1Layout): boolean
   -lift(names: string[], named: Map<string, ClassModel>, layout: M1Layout): ClassModel[]
   -ancestors(centre: ClassModel, named: Map<string, ClassModel>): ClassModel[]
   -bare(type: string): string
   +toSource(): string
-  +generate(layout: M1Layout): Promise<string[]>
+  +generate(layout: M1Layout, reachable: boolean | undefined): Promise<string[]>
   +{static} generateAll(): Promise<string[]>
   +{static} start(argv: readonly string[], entry: string): boolean
   #defaults(): Init<ClassModel>

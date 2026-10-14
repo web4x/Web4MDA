@@ -21,7 +21,6 @@ export class M1ComponentView extends UcpComponent<ClassModel> {
   private leftNodes: ClassModel[] = [];
   private rightNodes: ClassModel[] = [];
   private belowNodes: ClassModel[] = [];
-
   constructor() {
     super();
   }
@@ -38,20 +37,17 @@ export class M1ComponentView extends UcpComponent<ClassModel> {
     return { UcpComponent: [ClassModel] };
   }
 
-  fromModel(catalog: M1Catalog, layout: M1Layout): this {
-    const classes = [...catalog.classes(), catalog.placedModel()];
+  fromModel(catalog: M1Catalog, layout: M1Layout, classes: ClassModel[] = [...catalog.classes(), catalog.placedModel()], dependency: M2AbstractDependency = new M2AbstractDependency().init().over(catalog), owners: Map<string, string> = new Map(classes.map((c) => [c.name, layout.ownerOf(c)])), users: Map<string, string[]> = dependency.dependantsOfAll()): this {
     const named = new Map(classes.map((c) => [c.name, c]));
     const centre = named.get(this.name);
     if (centre === undefined) throw new Error(`M1ComponentView: '${this.name}' is not a catalogued class`);
     if (!this.isComponent(centre, layout)) throw new Error(`M1ComponentView: '${this.name}' is not a component — only a UcpComponent gets a component diagram`);
-    const units = classes.filter((c) => layout.ownerOf(c) === this.name);
+    const units = classes.filter((c) => owners.get(c.name) === this.name); // each class's owner is computed ONCE (the owners parameter), never per component
     this.layered = {};
     for (const layer of ['layer2', 'layer3', 'layer4', 'layer5']) {
       const members = units.filter((u) => layout.layerOf(u) === layer);
       if (members.length > 0) this.layered[layer] = members;
     }
-    const dependency = new M2AbstractDependency().init().over(catalog);
-    const users = dependency.dependantsOfAll();
     this.aboveNodes = this.ancestors(centre, named); // ABOVE: the full inheritance tree, every superclass and realised interface up to the top
     this.leftNodes = this.lift(units.flatMap((u) => dependency.dependencies(u.name)), named, layout); // LEFT: the components our units depend on
     this.rightNodes = this.lift(units.flatMap((u) => users.get(u.name) ?? []), named, layout); // RIGHT: the components whose units depend on ours — the SAME lift
@@ -115,18 +111,22 @@ export class M1ComponentView extends UcpComponent<ClassModel> {
     return new M2PlantUmlClass().init().componentSource(this.centreModel, this.layered, this.aboveNodes, this.leftNodes, this.rightNodes, this.belowNodes);
   }
 
-  async generate(layout: M1Layout): Promise<string[]> {
-    const pumlDir = new NodeJSFolder().init({ name: layout.componentFolder(this.name, 'src', 'puml').path });
+  async generate(layout: M1Layout, reachable: boolean | undefined = undefined): Promise<string[]> {
+    const pumlDir = new NodeJSFolder().init({
+      name: layout.componentFolder(this.name, 'src', 'puml').path,
+    });
     await pumlDir.create();
     const puml = pumlDir.file(`${this.name}.component.puml`);
     const source = this.toSource();
     await puml.writeAtomic(source);
     const server = new PlantUmlServer().init();
-    if (!(await server.isReachable())) {
+    if (!(reachable ?? (await server.isReachable()))) {
       console.log(`M1ComponentView: no PlantUML server at ${server.url} — ${this.name}.component.svg SKIPPED (visible skip)`);
       return [puml.path];
     }
-    const svgDir = new NodeJSFolder().init({ name: layout.componentFolder(this.name, 'src', 'svg').path });
+    const svgDir = new NodeJSFolder().init({
+      name: layout.componentFolder(this.name, 'src', 'svg').path,
+    });
     await svgDir.create();
     const svg = svgDir.file(`${this.name}.component.svg`);
     try {
@@ -143,9 +143,22 @@ export class M1ComponentView extends UcpComponent<ClassModel> {
     const catalog = new M1Catalog().init();
     await M1Layout.load(catalog);
     const layout = catalog.homeLayout('');
-    const components = [...catalog.classes(), catalog.placedModel()].filter((c) => new M1ComponentView().isComponent(c, layout)); // derived from isComponent, never a hand list
+    const classes = [...catalog.classes(), catalog.placedModel()]; // ONE catalog snapshot for every component (H1: was rebuilt per component)
+    const components = classes.filter((c) => new M1ComponentView().isComponent(c, layout)); // derived from isComponent, never a hand list
+    const owners = new Map(classes.map((c) => [c.name, layout.ownerOf(c)])); // every class's owner, ONCE
+    const dependency = new M2AbstractDependency().init().over(catalog); // the dependency graph, ONCE
+    const users = dependency.dependantsOfAll(); // the opposite end for every unit, ONE pass (was one pass per component)
+    const reachable = await new PlantUmlServer().init().isReachable(); // ONE server probe, not one per component
     const written = [];
-    for (const c of components) written.push(...(await new M1ComponentView().init({ name: c.name, level: '', language: '', namespace: '' }).fromModel(catalog, layout).generate(layout)));
+    for (const c of components) {
+      const view = new M1ComponentView().init({
+        name: c.name,
+        level: '',
+        language: '',
+        namespace: '',
+      });
+      written.push(...(await view.fromModel(catalog, layout, classes, dependency, owners, users).generate(layout, reachable)));
+    }
     return written;
   }
 
