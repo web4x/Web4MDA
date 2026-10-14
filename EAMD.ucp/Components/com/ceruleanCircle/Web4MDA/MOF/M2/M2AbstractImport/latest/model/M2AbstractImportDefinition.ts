@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 

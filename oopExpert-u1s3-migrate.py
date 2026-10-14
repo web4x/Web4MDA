@@ -26,11 +26,13 @@ for f in files:
         assert not bad, f'{f}: unexpected line in imports block: {bad[0]!r}'
         blocks += 1; imports += n; changed = True
         i = j + 1
-    if not changed:
-        continue
     text = '\n'.join(out)
     imp = re.compile(r"^import \{ ImportModel \} from '[^']*';\n", re.M)
-    if 'ImportModel' not in imp.sub('', text):
+    if not changed and not imp.search(text):
+        continue
+    # a USE is a code token: strings ('…', "…", `…`) and // comments are model DATA / prose, never a use of the module
+    code = '\n'.join(re.sub(r"\"(?:[^\"\\]|\\.)*\"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`|//.*$", '', l) for l in imp.sub('', text).split('\n'))
+    if not re.search(r'\bImportModel\b', code):
         text, k = imp.subn('', text)
         orphans += k
     open(path, 'w').write(text)
