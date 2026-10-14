@@ -10,7 +10,7 @@ import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
  * oopTester I5 gate — ruling A + rule 4 (b): a model whose SOLE user is a component is OWNED by it and sits IN that component's
  * folder (`<…>/<Owner>/latest/model/`), wherever the owner lives — at the Package root or inside a sub-package (the I5 regression:
  * RepositoryIdModel / ObjectKeyModel / InternetProfileModel / SecureTransportModel left in `Ior/latest` while their owners sit in
- * `Ior/<Owner>/latest`). The ORACLE reads only the committed TEXT — `git ls-files` + each Definition's ImportModel facts — never
+ * `Ior/<Owner>/latest`). The ORACLE reads only the committed TEXT — `git ls-files` + each Definition's stored dependency facts (ImportModel text until U1 S3) — never
  * the layout code it judges (an oracle must not embody the mechanism). Whole tree, every model: scan the hazard, not the actors.
  */
 class OwnedModels {
@@ -46,7 +46,9 @@ class OwnedModels {
     const result: { model: string; owner: string; ownerDir: string; modelPath: string }[] = [];
     for (const [model, modelPath] of defs) {
       if (!model.endsWith('Model')) continue;
-      const users = [...texts].filter(([c, t]) => c !== model && new RegExp(`new ImportModel\\(\\)\\.init\\(\\{[^}]*name: '${model}'`, 's').test(t)).map(([c]) => c);
+      // U1 S3 ruling (oopPO 2026-10-14, cond 2): a model's USERS were read from the authored ImportModel text (gone); the same fact,
+      // committed, is the class's STORED dependency unit - still the Definition TEXT, still never the producer's code
+      const users = [...texts].filter(([c, t]) => c !== model && new RegExp(`new RelationshipModel\\(\\)\\.init\\(\\{[^}]*kind: 'dependency',[^}]*target: '${model}'`, 's').test(t)).map(([c]) => c);
       const owner = users.length === 1 ? users[0] : undefined;
       const ownerDir = owner === undefined ? undefined : comps.get(owner);
       if (owner !== undefined && ownerDir !== undefined) result.push({ model, owner, ownerDir, modelPath });
