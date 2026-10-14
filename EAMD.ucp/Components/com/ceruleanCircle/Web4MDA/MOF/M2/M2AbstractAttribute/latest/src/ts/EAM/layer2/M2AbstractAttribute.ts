@@ -1,5 +1,6 @@
 import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { UcpComponent } from '../../../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { M3Attribute } from '../../../../../../../M3/M3Attribute/latest/src/ts/EAM/layer2/M3Attribute.js';
 
@@ -25,8 +26,8 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return { UcpComponent: [AttributeModel] };
   }
 
-  get attribute(): AttributeModel {
-    return this.model instanceof AttributeModel ? this.model : new AttributeModel();
+  get attribute(): FieldModel {
+    return this.model instanceof FieldModel ? this.model : new AttributeModel();
   }
 
   /** The type a diagram SHOWS (spec/puml.md rule 1): the declared type, else the primitive its initializer literal derives; '' when none. */

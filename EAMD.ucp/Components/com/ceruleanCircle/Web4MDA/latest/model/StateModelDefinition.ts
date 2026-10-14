@@ -1,5 +1,6 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -25,13 +26,25 @@ export class StateModelDefinition {
           initializer: 'Defaults.position',
         }),
       ],
+      methods: [
+        new MethodModel().init({
+          uuid: 'a7386f45-9370-46c7-b1d0-a0b2b326b361',
+          name: 'isState',
+          returnType: 'true',
+          body: [
+            'return true;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '0e4b9c7d-2f18-4a35-b6e2-9d7a1c3f5b08',
-          name: 'extends AttributeModel',
+          name: 'extends FieldModel',
           kind: 'generalization',
           source: '',
-          target: 'AttributeModel',
+          target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
           initializer: '',
@@ -48,10 +61,10 @@ export class StateModelDefinition {
         }),
         new RelationshipModel().init({
           uuid: 'a91f6d2e-4c7b-4e08-8b35-1d6e9f2a7c40',
-          name: 'uses AttributeModel',
+          name: 'uses FieldModel',
           kind: 'dependency',
           source: '',
-          target: 'AttributeModel',
+          target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
           initializer: '',
