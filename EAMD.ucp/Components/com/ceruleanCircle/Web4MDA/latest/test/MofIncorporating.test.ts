@@ -55,21 +55,22 @@ describe('Mof.incorporating — ONE incorporating component per stored model, fr
     stored = new StoredTypes().init(catalog);
   });
 
-  it('the derived stored model types are exactly the 6 the store writes (7 measured 2026-10-11; U1 S3 ruling oopPO 2026-10-14 removed ImportModel — imports are DERIVED from the stored dependency units, never stored) — the set is not empty, not a guess', () => {
-    expect(stored.all.map((c) => c.name).sort()).toEqual(['AttributeModel', 'ClassModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'TypeAliasModel']);
-    expect(stored.all.map((c) => c.name), 'U1 S3: the REMOVED type, named — a derived thing is never stored').not.toContain('ImportModel');
+  it('the derived stored model types are what spec/model-json.md rule C DEFINES — catalogued ModelUnits that are NOT UcpUnits — plus ClassModel; ImportModel REMOVED (U1 S3 ruling oopPO 2026-10-14) — not empty, not a guess, never a re-typed list (oopPO 2026-10-14)', () => {
+    const names = stored.all.map((c) => c.name);
+    const parent = new Map(catalog.classes().map((c) => [c.name, c.superclass.replace(/<.*>$/, '')]));
+    const chain = (name: string): string[] => (name === '' || !parent.has(name) ? [name] : [name, ...chain(parent.get(name) ?? '')]);
+    expect(names.length, 'floor: the 6 measured at U1 S3 (2026-10-14)').toBeGreaterThanOrEqual(6);
+    expect(names).toContain('ClassModel');
+    expect(names.filter((n) => !chain(n).includes('ModelUnit') || chain(n).includes('UcpUnit')), 'rule C: every stored type is a ModelUnit and never a UcpUnit').toEqual([]);
+    expect(new Set(names).size, 'each stored type once').toBe(names.length);
+    expect(names, 'U1 S3: the REMOVED type, named — a derived thing is never stored').not.toContain('ImportModel');
   });
 
   it('TOTAL + UNIQUE: every stored model type has exactly ONE incorporating component; ClassModel → M2AbstractClass (Tron, Q2 A)', () => {
-    const map = Object.fromEntries(stored.all.map((m) => [m.name, String(Reflect.get(Mof.incorporating(m), 'name'))]));
-    expect(map).toEqual({
-      AttributeModel: 'M2AbstractAttribute',
-      ClassModel: 'M2AbstractClass',
-      MethodModel: 'M2AbstractMethod', // ImportModel → M2AbstractImport left the STORED set at U1 S3 (still its incorporating component: the NEVER-STRING-BUILT gate below)
-      ParameterModel: 'M2AbstractParameter',
-      RelationshipModel: 'M2AbstractRelationship',
-      TypeAliasModel: 'M2AbstractTypeAlias',
-    });
+    const map = Object.fromEntries(stored.all.map((m) => [m.name, String(Reflect.get(Mof.incorporating(m), 'name'))])); // ONE per type: a second binder THROWS (seed below)
+    expect(Object.keys(map).sort(), 'TOTAL over the DERIVED stored set — never a re-typed map (oopPO 2026-10-14)').toEqual(stored.all.map((m) => m.name).sort());
+    expect(Object.entries(map).filter(([, c]) => c === '' || c === 'undefined'), 'every stored type answers a NAMED component').toEqual([]);
+    expect(map['ClassModel'], 'Tron, Q2 A').toBe('M2AbstractClass'); // ImportModel → M2AbstractImport left the STORED set at U1 S3 (still its incorporating component: the NEVER-STRING-BUILT gate below)
   });
 
   it('CONSISTENT: each incorporating component binds UcpComponent<ThatModel> (directly or by inheritance) — the mark can never disagree with the binding', () => {
