@@ -176,8 +176,17 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
         return new ImportModel().init({ name: r.target, declaredBy: declarer?.name ?? '?', isInterface: declarer?.isInterface ?? false, isTypeOnly: r.isTypeOnly });
       });
   /** Every unit whose producer-derived imports differ from the EXPECTED facts (default: the test's own derivation), named with both lists. */
-  const drift = (relationship: M2AbstractDependency, units: ClassModel[], expected: (u: ClassModel) => string[] = (u) => facts(ownDerived(u))): string[] =>
-    units.filter((u) => JSON.stringify(facts(relationship.derivedImports(u.name))) !== JSON.stringify(expected(u))).map((u) => `${u.name}: derived [${facts(relationship.derivedImports(u.name)).join(', ')}] vs expected [${expected(u).join(', ')}]`);
+  // The universe is built ONCE per call (classes() answers FRESH models - one full build per unit per call), each unit's two sides once.
+  // Per CALL, never across calls: a seed applied before a call is SEEN by that call's memo (failable arms below).
+  const drift = (relationship: M2AbstractDependency, units: ClassModel[], expected?: (u: ClassModel) => string[]): string[] => {
+    const all = [...catalog.classes(), catalog.placedModel()];
+    const want = expected ?? ((u: ClassModel) => facts(ownDerived(u, all)));
+    return units.flatMap((u) => {
+      const got = facts(relationship.derivedImports(u.name));
+      const exp = want(u);
+      return JSON.stringify(got) === JSON.stringify(exp) ? [] : [`${u.name}: derived [${got.join(', ')}] vs expected [${exp.join(', ')}]`];
+    });
+  };
   /** The source files the authored imports lived in: every `*Definition.ts` under a `model/` folder, and M1Catalog's own source (its placedModel). DERIVED from the tree. */
   const sourceFiles = (): string[] => {
     const out: string[] = [];
@@ -250,16 +259,22 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
    */
   // U1 S3 ruling (oopPO 2026-10-14), cond 2: the twin's imports were the AUTHORED list (gone); now the test's OWN derivation from the stored units
   // (or a pre-seed snapshot, so a dropped unit's import is SEEN vanishing) — the producer must render byte-identically
-  const renderDrift = (over: M1Catalog, units: ClassModel[], expected: (u: ClassModel) => ImportModel[] = (u) => ownDerived(u)): { drift: string[]; compared: number; languages: number } => {
+  const renderDrift = (over: M1Catalog, units: ClassModel[], expected?: (u: ClassModel) => ImportModel[]): { drift: string[]; compared: number; languages: number } => {
     const derived = new M2AbstractDependency().init().over(over).derivedImportsOfAll();
+    // ONCE per call (S2 timeout fix): the universe (classes() builds every unit fresh) and each unit's expected imports, before the
+    // language loop - they do not depend on the language (was: 7 languages x 113 units x a full classes() rebuild = ~90k builds).
+    // Per CALL, never across calls: a seed applied before a call is SEEN by that call's memo (failable arm below).
+    const all = [...catalog.classes(), catalog.placedModel()];
+    const want = expected ?? ((u: ClassModel) => ownDerived(u, all));
+    const expectedOf = new Map(units.map((u) => [u.name, want(u)]));
     const drift = [];
     let compared = 0;
     const languages = catalog.languages();
     const layout = catalog.homeLayout(''); // every language renders WITHIN the home layout, exactly as generate() hands it (spec 12 rule 6)
     for (const language of languages) {
-      const created = language.within(layout).createExisting(over); // the producers' own path: generate() asks every language exactly this
+      const created = new Map(language.within(layout).createExisting(over).map((m) => [m.name, m])); // the producers' own path: generate() asks every language exactly this
       for (const c of units) {
-        const m1 = created.find((m) => m.name === c.name);
+        const m1 = created.get(c.name);
         if (m1 === undefined) {
           drift.push(`${language.directory}: ${c.name} (not created)`);
           continue;
@@ -267,7 +282,7 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
         const n = (derived.get(c.name) ?? []).length;
         const twin = new ClassModel().init({
           ...m1.classModel.toJSON(),
-          imports: [...expected(c), ...m1.classModel.imports.slice(n)],
+          imports: [...(expectedOf.get(c.name) ?? []).map((i) => new ImportModel().init(i.toJSON())), ...m1.classModel.imports.slice(n)], // a fresh copy per language: no render can mutate the memo
         });
         if (language.sourceOf(twin) !== m1.toSource()) drift.push(`${language.directory}: ${c.name}`);
         compared += 1;
