@@ -86,6 +86,16 @@ export class RelationshipModelDefinition {
           initializer: '',
         }),
         new RelationshipModel().init({
+          uuid: '73fef611-c359-4c85-ac53-f738e1ce3966',
+          name: 'uses Defaults',
+          kind: 'dependency',
+          source: '',
+          target: 'Defaults',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
           uuid: 'cd0a24de-d6e3-4500-981b-e569300a6c21',
           name: 'uses ItemModel',
           kind: 'dependency',

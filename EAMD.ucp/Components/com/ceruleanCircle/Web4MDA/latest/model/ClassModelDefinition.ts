@@ -243,6 +243,16 @@ export class ClassModelDefinition {
           initializer: '',
         }),
         new RelationshipModel().init({
+          uuid: 'f2e2f9d8-1aae-4eda-a585-8fb74efd91ae',
+          name: 'uses StateModel',
+          kind: 'dependency',
+          source: '',
+          target: 'StateModel',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
           uuid: '66ac110b-256b-4695-a434-fdab01bd9e19',
           name: 'uses TypeAliasModel',
           kind: 'dependency',
