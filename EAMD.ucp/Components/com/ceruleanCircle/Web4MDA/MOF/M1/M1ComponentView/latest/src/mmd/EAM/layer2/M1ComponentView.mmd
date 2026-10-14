@@ -8,7 +8,7 @@ classDiagram
     -ClassModel~~ rightNodes
     -ClassModel~~ belowNodes
     +constructor()
-    +fromModel(catalog, layout) this
+    +fromModel(catalog, layout, classes, dependency, owners, users) this
     +isComponent(c, layout) boolean
     -lift(names, named, layout) ClassModel[]
     -ancestors(centre, named) ClassModel[]
@@ -19,7 +19,7 @@ classDiagram
     +right string[]
     +below string[]
     +toSource() string
-    +generate(layout) Promise<string[]>
+    +generate(layout, reachable) Promise<string[]>
     +generateAll()$ Promise<string[]>
     +start(argv, entry)$ boolean
     #defaults() Init<ClassModel>
