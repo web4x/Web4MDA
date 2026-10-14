@@ -1112,7 +1112,7 @@ export class M1Catalog extends UcpComponent<ClassModel> {
    * S2 (plan 2026-10-10 sub-scenarios by IOR; spec/model-json.md storage rule C): the PART ends of every MODEL class — its
    * relationships of kind `part` (oopPO ruling 2: composition by value, stored as a sub-scenario; spec/thinglish.md §6).
    * Per model: member → its part class. DERIVED from the catalog's modelled ends, never a hand list and never inferred from
-   * an attribute's type; today ClassModel.imports/attributes/methods/relationships/typeAliases, MethodModel.parameters,
+   * an attribute's type; today ClassModel.attributes/methods/relationships/typeAliases, MethodModel.parameters,
    * ModelUnit.references. Rendered into each model as `static get partEnds()`.
    */
   partEnds(): Map<string, Record<string, string>> {

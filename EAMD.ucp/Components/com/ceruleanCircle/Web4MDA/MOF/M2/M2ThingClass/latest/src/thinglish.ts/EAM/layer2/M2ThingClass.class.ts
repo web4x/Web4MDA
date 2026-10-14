@@ -181,7 +181,7 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   protected override ends(c: ClassModel): RelationshipModel[] {
-    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'references') && r.name !== '');
+    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'references' || r.kind === 'derived') && r.name !== '');
   }
 
   protected classLevel(c: ClassModel, kind: string): RelationshipModel[] {

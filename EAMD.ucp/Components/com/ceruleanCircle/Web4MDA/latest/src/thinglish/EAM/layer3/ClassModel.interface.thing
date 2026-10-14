@@ -19,7 +19,7 @@ interface ClassModel extends ItemModel {
   attribute isEntry: boolean = false
   attribute typeParameters: string[] = []
   attribute typeArguments: Record<string, string[]> = {}
-  collection imports?: ImportModel part
+  collection imports?: ImportModel derived
   collection attributes?: AttributeModel part
   collection methods?: MethodModel part
   collection relationships?: RelationshipModel part

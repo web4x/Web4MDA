@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
+
+/**
+ * The stored ends as the STORE reads them: a model's `partEnds` (each part its own scenario unit, spec/model-json.md
+ * rule C) and its `referenceEnds` (IOR strings, rule A/B). A derived end may appear in neither — derived is never stored.
+ */
+class StoredEnds {
+  private stored = new Map<string, Set<string>>();
+
+  constructor() {}
+
+  init(partEnds: Map<string, Record<string, string>>, referenceEnds: Map<string, Record<string, string>>): this {
+    for (const source of [partEnds, referenceEnds]) {
+      for (const [model, ends] of source) {
+        const set = this.stored.get(model) ?? new Set<string>();
+        for (const end of Object.keys(ends)) set.add(end);
+        this.stored.set(model, set);
+      }
+    }
+    return this;
+  }
+
+  /** Every derived end the store would write, as `Model.end` — empty is GREEN. */
+  violations(derived: string[]): string[] {
+    return derived.filter((d) => {
+      const [model = '', end = ''] = d.split('.');
+      return this.stored.get(model)?.has(end) === true;
+    });
+  }
+}
+
+describe('DERIVED ends are never stored (oopPO ruling 3, 2026-10-14: kind derived = rendered, never stored)', () => {
+  it('the derived ends are DERIVED from the catalog, and ClassModel.imports is one of them (the gate is not vacuous)', async () => {
+    await M1Catalog.load();
+    const derived = new M1Catalog().init().classes().flatMap((k) => k.relationships.filter((r) => r.kind === 'derived').map((r) => `${k.name}.${r.name}`));
+    expect(derived).toContain('ClassModel.imports');
+  });
+
+  it('no stored unit carries a derived end: none is a part end or a reference end — in the catalog AND in the runtime class answer', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const derived = catalog.classes().flatMap((k) => k.relationships.filter((r) => r.kind === 'derived').map((r) => `${k.name}.${r.name}`));
+    expect(new StoredEnds().init(catalog.partEnds(), catalog.referenceEnds()).violations(derived)).toEqual([]);
+    expect(Object.keys(ClassModel.partEnds), 'the GENERATED runtime answer the store reads').not.toContain('imports');
+  });
+
+  it('a derived end is still RENDERED: the generated ClassModel keeps its imports member', async () => {
+    await M1Catalog.load();
+    expect(new ClassModel()).toHaveProperty('imports');
+  });
+
+  it('is failable: a derived end SEEDED into the stored part ends is RED by name', async () => {
+    await M1Catalog.load();
+    const catalog = new M1Catalog().init();
+    const seeded = new Map(catalog.partEnds());
+    seeded.set('ClassModel', { ...(seeded.get('ClassModel') ?? {}), imports: 'ImportModel' });
+    expect(new StoredEnds().init(seeded, catalog.referenceEnds()).violations(['ClassModel.imports'])).toEqual(['ClassModel.imports']);
+  });
+});

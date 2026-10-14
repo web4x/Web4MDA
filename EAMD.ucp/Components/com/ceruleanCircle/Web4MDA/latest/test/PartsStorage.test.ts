@@ -102,7 +102,7 @@ class FieldOrder {
 }
 
 describe('PARTS storage (oopPO ruling 2 + A1): the store changes only by the DERIVED allowance', () => {
-  it('the allowance is derived from the model: 3 remodelled classes + their 7 part ends', async () => {
+  it('the allowance is derived from the model: 3 remodelled classes + their 6 part ends (ClassModel.imports left: DERIVED, oopPO ruling 3)', async () => {
     await M1Catalog.load();
     const classes = new M1Catalog().init().classes();
     const owners = classes.filter((k) => k.relationships.some((r) => r.kind === 'part')).map((k) => k.name).sort();

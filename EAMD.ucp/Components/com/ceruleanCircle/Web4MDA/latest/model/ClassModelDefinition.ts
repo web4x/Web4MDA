@@ -265,7 +265,7 @@ export class ClassModelDefinition {
         new RelationshipModel().init({
           uuid: 'd4cb69ba-a870-4ee5-a4cc-2aa8aec12cfe',
           name: 'imports',
-          kind: 'part',
+          kind: 'derived',
           source: 'ClassModel',
           target: 'ImportModel',
           multiplicity: '0..n',

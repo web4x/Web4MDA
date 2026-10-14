@@ -196,7 +196,7 @@ interface Process {
 }
 class RelationshipModel {
   == Attributes ==
-  +kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''
+  +kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'derived' | ''
   +source: string
   +target: string
   +multiplicity: '0..1' | '0..n' | '1' | '1..n' | ''
@@ -1593,7 +1593,7 @@ Web4MDA <-right- Namespace : usedBy
 Web4MDA <-right- Version : usedBy
 UcpComponent *-- "children 0..n" UcpUnit
 UcpUnit --> "parent 0..1" Tree
-ClassModel *-- "imports 0..n" ImportModel
+ClassModel --> "imports 0..n" ImportModel
 ClassModel *-- "attributes 0..n" AttributeModel
 ClassModel *-- "methods 0..n" MethodModel
 ClassModel *-- "relationships 0..n" RelationshipModel

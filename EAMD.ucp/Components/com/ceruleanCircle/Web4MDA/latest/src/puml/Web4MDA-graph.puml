@@ -259,7 +259,7 @@ Namespace <|-- Version
 Interface <|-- View
 UcpComponent <|-- Web4MDA : <Web4MDAModel>
 ItemModel <|-- Web4MDAModel
-ClassModel *-- "imports 0..n" ImportModel
+ClassModel --> "imports 0..n" ImportModel
 ClassModel *-- "attributes 0..n" AttributeModel
 ClassModel *-- "methods 0..n" MethodModel
 ClassModel *-- "relationships 0..n" RelationshipModel

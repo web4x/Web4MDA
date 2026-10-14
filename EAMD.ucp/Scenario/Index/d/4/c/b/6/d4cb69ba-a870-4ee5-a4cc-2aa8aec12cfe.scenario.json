@@ -8,7 +8,7 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "kind": "part",
+    "kind": "derived",
     "source": "ClassModel",
     "target": "ImportModel",
     "multiplicity": "0..n",

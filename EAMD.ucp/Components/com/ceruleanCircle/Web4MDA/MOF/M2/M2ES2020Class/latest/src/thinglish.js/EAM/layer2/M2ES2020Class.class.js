@@ -166,7 +166,7 @@ export class M2ES2020Class extends UcpComponent {
   }
 
   ends(c) {
-    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part') && r.name !== '');
+    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'derived') && r.name !== '');
   }
 
   fieldEnds(c) {

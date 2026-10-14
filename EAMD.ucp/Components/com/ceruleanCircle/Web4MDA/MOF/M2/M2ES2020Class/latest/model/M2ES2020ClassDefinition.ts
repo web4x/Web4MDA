@@ -369,7 +369,7 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'RelationshipModel[]',
           body: [
-            "return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part') && r.name !== '');",
+            "return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'derived') && r.name !== '');",
           ],
           visibility: 'protected',
         }),

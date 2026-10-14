@@ -468,7 +468,7 @@ export class M2ThingClassDefinition {
           ],
           returnType: 'RelationshipModel[]',
           body: [
-            "return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'references') && r.name !== '');",
+            "return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'references' || r.kind === 'derived') && r.name !== '');",
           ],
           visibility: 'protected',
           isOverride: true,

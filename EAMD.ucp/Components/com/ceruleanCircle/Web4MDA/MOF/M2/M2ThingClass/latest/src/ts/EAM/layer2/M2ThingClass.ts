@@ -224,7 +224,7 @@ export class M2ThingClass extends M2ES2020Class {
 
   /** Every MEMBER relationship end the class holds — a named `contains` / `containedBy` / `references` end (G4). */
   protected override ends(c: ClassModel): RelationshipModel[] {
-    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'references') && r.name !== '');
+    return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part' || r.kind === 'references' || r.kind === 'derived') && r.name !== '');
   }
 
   /**

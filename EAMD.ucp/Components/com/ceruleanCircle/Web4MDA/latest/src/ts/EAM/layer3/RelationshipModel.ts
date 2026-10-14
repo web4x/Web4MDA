@@ -14,7 +14,7 @@ import { ItemModel } from './ItemModel.js';
  * relationship order) — field order is model information (oopPO ruling A1): the renderer merges attributes + ends by it.
  */
 export class RelationshipModel extends ItemModel {
-  kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
+  kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'derived' | '' = '';
   source: string = '';
   target: string = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';

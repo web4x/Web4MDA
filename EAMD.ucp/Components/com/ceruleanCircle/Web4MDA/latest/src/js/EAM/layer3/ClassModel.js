@@ -36,7 +36,7 @@ export class ClassModel extends ItemModel {
   }
 
   static get partEnds() {
-    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
+    return { attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
   }
 
   get superclass() {

@@ -1347,10 +1347,10 @@ describe('R7a — the live store holds EVERY catalogued class, once, idempotentl
   /** S2: the part ends as `Model.member` strings — read from the catalog's derivation. */
   const partMembers = (catalog: M1Catalog): string[] => [...catalog.partEnds()].flatMap(([model, ends]) => Object.keys(ends).map((end) => `${model}.${end}`)).sort();
 
-  it('S2 — M1Catalog.partEnds() DERIVES exactly the part members spec/model-json.md rule C names today (7), each with its part class', async () => {
+  it('S2 — M1Catalog.partEnds() DERIVES exactly the part members spec/model-json.md rule C names today (7 — ClassModel.imports left: DERIVED, never stored, oopPO ruling 3 2026-10-14; ClassModel.states is rule C\'s and was missing here), each with its part class', async () => {
     await M1Catalog.load();
     const catalog = new M1Catalog().init();
-    expect(partMembers(catalog)).toEqual(['ClassModel.attributes', 'ClassModel.imports', 'ClassModel.methods', 'ClassModel.relationships', 'ClassModel.typeAliases', 'MethodModel.parameters', 'ModelUnit.references']);
+    expect(partMembers(catalog)).toEqual(['ClassModel.attributes', 'ClassModel.methods', 'ClassModel.relationships', 'ClassModel.states', 'ClassModel.typeAliases', 'MethodModel.parameters', 'ModelUnit.references']);
     expect(catalog.partEnds().get('MethodModel')).toEqual({ parameters: 'ParameterModel' });
     expect([...catalog.partHeirs()].sort(), 'overriding declarations (ModelUnit is their ancestor)').toEqual(['ClassModel', 'MethodModel']);
   });

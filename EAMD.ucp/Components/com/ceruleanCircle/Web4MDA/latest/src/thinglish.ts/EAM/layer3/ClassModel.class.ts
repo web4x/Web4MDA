@@ -36,7 +36,7 @@ export class ClassModel extends ItemModel {
   }
 
   static override get partEnds(): Record<string, string> {
-    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
+    return { attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
   }
 
   get superclass(): string {
