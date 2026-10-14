@@ -19,7 +19,7 @@ export class TrackedTree {
 
   /** Every tracked file, relative to the root (from git itself — derived, never a list). */
   get files(): string[] {
-    return Child.execFileSync('git', ['ls-files', '-z'], { cwd: this.root }).toString().split('\0').filter((f) => f !== '');
+    return Child.execFileSync('git', ['ls-files', '-z'], { cwd: this.root, maxBuffer: 64 * 1024 * 1024 }).toString().split('\0').filter((f) => f !== '');
   }
 
   /** `inode:mtimeNs`, or `absent`. */

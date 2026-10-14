@@ -1,0 +1,44 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/f481ed0e-2c1f-4a85-b375-1754ab2b11ea",
+  "model": {
+    "uuid": "f481ed0e-2c1f-4a85-b375-1754ab2b11ea",
+    "references": [],
+    "name": "ancestors",
+    "displayName": "ancestors",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/c941865f-db9c-4985-829a-4c2e4eb36dc4",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/4007528b-0747-4d41-9156-2c50b43a10dc"
+    ],
+    "returnType": "ClassModel[]",
+    "body": [
+      "const found: ClassModel[] = [];",
+      "const queue = [centre];",
+      "for (let n = queue.shift(); n !== undefined; n = queue.shift()) {",
+      "  for (const r of n.relationships) {",
+      "    if (r.kind !== 'generalization' && r.kind !== 'realization') continue;",
+      "    const up = named.get(this.bare(r.target));",
+      "    if (up === undefined || up === centre || found.includes(up)) continue;",
+      "    found.push(up);",
+      "    queue.push(up);",
+      "  }",
+      "}",
+      "return found;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/ancestors.f481ed0e-2c1f-4a85-b375-1754ab2b11ea.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/ancestors.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}

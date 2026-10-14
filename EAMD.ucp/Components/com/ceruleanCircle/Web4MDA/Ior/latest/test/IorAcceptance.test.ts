@@ -41,7 +41,7 @@ class RepoIorStrings {
   private files: string[] = [];
   constructor() {}
   init(): this {
-    const files = String(Child.execFileSync('git', ['ls-files', '*.json', '*.md'], { encoding: 'utf8' })).split('\n').filter((f) => f !== '');
+    const files = String(Child.execFileSync('git', ['ls-files', '*.json', '*.md'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })).split('\n').filter((f) => f !== '');
     for (const file of files) {
       const body = readFileSync(file, 'utf8').replace(/~~[\s\S]*?~~/g, '');
       for (const m of body.matchAll(/ior:(?:component|instance):\/\/[^\s`"'()<>|*\]]+/g)) this.found.push({ file, text: m[0].replace(/[.,;:]+$/, '') });
