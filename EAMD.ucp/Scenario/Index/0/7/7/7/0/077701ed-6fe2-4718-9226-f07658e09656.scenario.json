@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/077701ed-6fe2-4718-9226-f07658e09656",
+  "model": {
+    "uuid": "077701ed-6fe2-4718-9226-f07658e09656",
+    "references": [],
+    "name": "uses PlantUmlServer",
+    "displayName": "uses Plant Uml Server",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "dependency",
+    "source": "",
+    "target": "PlantUmlServer",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_PlantUmlServer.077701ed-6fe2-4718-9226-f07658e09656.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractRelationship/uses_PlantUmlServer.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}

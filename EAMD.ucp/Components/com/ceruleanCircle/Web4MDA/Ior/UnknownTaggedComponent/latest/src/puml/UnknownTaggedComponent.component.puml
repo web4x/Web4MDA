@@ -1,0 +1,184 @@
+@startuml
+' UnknownTaggedComponent.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title UnknownTaggedComponent component: 1 units, 10 above, 1 left, 1 right, 0 below
+package "UnknownTaggedComponent component" {
+package "layer2" {
+class UnknownTaggedComponent {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+}
+}
+}
+abstract class TaggedComponent<M> {
+  == Attributes ==
+  == Properties ==
+  +tag: number
+  +json: Record<string, unknown>
+  == Methods ==
+  +constructor()
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class Ior <<component>> {
+  == Attributes ==
+  == Properties ==
+  +typeId: RepositoryId | undefined
+  +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
+  +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
+  +resolve(): Promise<object>
+  +toString(): string
+  +toReference(): unknown
+  +withComponents(json: Array<Record<string, unknown>>): this
+  +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} taggedComponent(json: Record<string, unknown>): TaggedComponent
+  +{static} repositoryId(dotted: string, text: string): RepositoryId
+  +{static} malformed(defect: string, text: string): Error
+}
+class Ior <<component>> {
+  == Attributes ==
+  == Properties ==
+  +typeId: RepositoryId | undefined
+  +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
+  +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
+  +resolve(): Promise<object>
+  +toString(): string
+  +toReference(): unknown
+  +withComponents(json: Array<Record<string, unknown>>): this
+  +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} taggedComponent(json: Record<string, unknown>): TaggedComponent
+  +{static} repositoryId(dotted: string, text: string): RepositoryId
+  +{static} malformed(defect: string, text: string): Error
+}
+UnknownTaggedComponent -up-|> TaggedComponent
+TaggedComponent -up-|> UcpComponent
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+Folder -up-|> File
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+UnknownTaggedComponent -left-> Ior
+UnknownTaggedComponent <-right- Ior
+@enduml

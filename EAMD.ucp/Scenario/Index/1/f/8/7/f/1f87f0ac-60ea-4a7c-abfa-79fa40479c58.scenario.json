@@ -1,0 +1,33 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/1f87f0ac-60ea-4a7c-abfa-79fa40479c58",
+  "model": {
+    "uuid": "1f87f0ac-60ea-4a7c-abfa-79fa40479c58",
+    "references": [],
+    "name": "isComponent",
+    "displayName": "is Component",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9dd0e08f-0646-4247-8394-27c079a685ab",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/79d8f609-0c47-44ca-9806-49357b8d4746"
+    ],
+    "returnType": "boolean",
+    "body": [
+      "return layout.ownerOf(c) === c.name; // a component is a class that OWNS ITSELF — every UcpComponent and the Package (Tron: packages are components composed of components)"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isComponent.1f87f0ac-60ea-4a7c-abfa-79fa40479c58.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/isComponent.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}
