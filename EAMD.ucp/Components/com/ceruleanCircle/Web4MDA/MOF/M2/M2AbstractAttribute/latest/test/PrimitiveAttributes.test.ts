@@ -3,6 +3,7 @@ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/Attribut
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2AbstractAttribute } from '../src/ts/EAM/layer2/M2AbstractAttribute.js';
 import { TypeAliasModel } from '../../../../../latest/src/ts/EAM/layer3/TypeAliasModel.js';
+import { TrackedTree } from '../../../../../latest/test/TrackedTree.js';
 
 /** An attribute of a given type, asked through its OWNER (M2AbstractAttribute) — never re-derived here. */
 class Probe {
@@ -73,7 +74,16 @@ describe('Convention 10 (R4 commit 1): attributes are explicitly typed; M2Abstra
   it('EVERY catalogued attribute is explicitly typed (derived over the catalog, CHECKED/TOTAL reported) — 0 untyped', () => {
     const classes = new M1Catalog().init().classes();
     const total = classes.reduce((n, c) => n + c.attributes.length, 0);
-    expect(total).toBeGreaterThan(100); // non-vacuous: the real catalog, not an empty load
+    // non-vacuous, DERIVED (oopPO ruling 2026-10-14; was a hand floor "> 100"): the catalog checked here IS the real one —
+    // its classes EQUAL git's tracked model Definitions (two independent derivations of one set, as ModelSource F3/I4b)
+    const tracked = new TrackedTree()
+      .init()
+      .list('EAMD.ucp/Components/**/latest/model/*Definition.ts')
+      .map((p) => (p.split('/').pop() ?? '').replace(/Definition\.ts$/, ''))
+      .sort();
+    expect(tracked.length, 'git sees the model sources').toBeGreaterThan(0);
+    expect(classes.map((c) => c.name).sort()).toEqual(tracked);
+    expect(total, 'the real catalog carries attributes').toBeGreaterThan(0);
     const untyped = new Probe().init().untyped(classes);
     expect(untyped, `CHECKED ${total - untyped.length} / TOTAL ${total}`).toEqual([]);
   });

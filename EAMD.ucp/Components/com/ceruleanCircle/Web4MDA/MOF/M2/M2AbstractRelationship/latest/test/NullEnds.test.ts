@@ -76,14 +76,25 @@ describe('R3 (plan 2026-10-14, rule 5) — every 0..1 relationship end is `T | n
   });
 
   it('is failable: an `undefined` end SEEDED into a real held source is named by class.end (field, abstract getter, getter, init literal — seed -> RED)', () => {
-    const { cls, end } = new OptionalEnds().init().all.find((x) => x.end === 'parent') ?? { cls: '', end: '' };
-    expect(cls).not.toBe('');
-    const held = new ClassFiles().init().of(cls).find((p) => p.includes('/src/ts/')) ?? '';
+    // the FIELD seed needs a holder whose held source carries the field form — chosen BY that form, never by list order
+    // (oopPO ruling 2026-10-14: the first 'parent' holder became an abstract getter, so seed #1 silently became a no-op)
+    const FIELD = /^(\s+parent: \w+) \| null = null;/m;
+    const files = new ClassFiles().init(); // ONE walk, reused for every candidate holder
+    let found = { cls: '', end: '', held: '' };
+    for (const x of new OptionalEnds().init().all.filter((e) => e.end === 'parent')) {
+      const path = files.of(x.cls).find((p) => p.includes('/src/ts/')) ?? '';
+      if (path !== '' && FIELD.test(readFileSync(path, 'utf8'))) {
+        found = { cls: x.cls, end: x.end, held: path };
+        break;
+      }
+    }
+    const { cls, end, held } = found;
+    expect(cls, 'a real held source carries the `parent: T | null = null` field (seed #1 needs it)').not.toBe('');
     const text = readFileSync(held, 'utf8');
     const probe = new UndefinedEnd().init(end);
     expect(probe.in(text)).toBe(false); // GREEN before the seed
     const seeds = [
-      text.replace(/^(\s+parent: \w+) \| null = null;/m, '$1 | undefined = undefined;'),
+      text.replace(FIELD, '$1 | undefined = undefined;'),
       `${text}\nabstract class S {\n  abstract get parent(): Tree | undefined;\n}\n`,
       `${text}\nclass G {\n  get parent(): Tree | undefined {\n    return undefined;\n  }\n}\n`,
       `${text}\nconst x = { parent: undefined };\n`,

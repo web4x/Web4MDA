@@ -5,6 +5,7 @@ import { M2TypescriptClass } from '../../MOF/M2/M2TypescriptClass/latest/src/ts/
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 
 /**
  * PARTS storage gate (oopPO ruling 2 + A1, 2026-10-14): moving the 7 part arrays from attributes to relationship ends of
@@ -105,9 +106,18 @@ describe('PARTS storage (oopPO ruling 2 + A1): the store changes only by the DER
     await M1Catalog.load();
     const classes = new M1Catalog().init().classes();
     const owners = classes.filter((k) => k.relationships.some((r) => r.kind === 'part')).map((k) => k.name).sort();
-    expect(owners).toEqual(['ClassModel', 'MethodModel', 'ModelUnit']);
-    expect(new PartsAllowance().init(classes).size).toBe(owners.length + classes.flatMap((k) => k.relationships.filter((r) => r.kind === 'part')).length);
-    expect(classes.flatMap((k) => k.relationships.filter((r) => r.kind === 'part')).length).toBe(7);
+    const parts = classes.flatMap((k) => k.relationships.filter((r) => r.kind === 'part'));
+    // oopPO ruling (2026-10-14): no hand count — the part ends are DERIVED twice, independently: from git's tracked
+    // model Definitions (the stored form, counted by git via TrackedTree) and from the loaded catalog; the two must be EQUAL.
+    const declared = new TrackedTree()
+      .init()
+      .list('EAMD.ucp/Components/**/latest/model/*Definition.ts')
+      .map((p) => ({ name: (p.split('/').pop() ?? '').replace(/Definition\.ts$/, ''), n: (readFileSync(p, 'utf8').match(/kind: 'part'/g) ?? []).length }))
+      .filter((d) => d.n > 0);
+    expect(declared.length, 'git sees part-declaring Definitions').toBeGreaterThan(0);
+    expect(owners).toEqual(declared.map((d) => d.name).sort());
+    expect(new PartsAllowance().init(classes).size).toBe(owners.length + parts.length);
+    expect(parts.length).toBe(declared.reduce((sum, d) => sum + d.n, 0));
   });
 
   it('every stored unit differing from HEAD is inside the allowance — counts printed, any other byte RED by path', async () => {
