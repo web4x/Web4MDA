@@ -218,6 +218,7 @@ class RelativeNamespace {
  */
 class ComponentDiagrams {
   private expected: string[] = [];
+  private packageDiagram = '';
   constructor() {}
   async init(catalog: M1Catalog): Promise<this> {
     await M1Layout.load(catalog); // the SAME loaded layout generateAll renders with
@@ -225,9 +226,21 @@ class ComponentDiagrams {
     const view = new M1ComponentView();
     const at = (p: string): string => (isAbsolute(p) ? relative(process.cwd(), p) : p);
     for (const c of [...catalog.classes(), catalog.placedModel()].filter((m) => view.isComponent(m, layout)))
-      for (const language of ['puml', 'svg']) this.expected.push(`${at(layout.componentFolder(c.name, 'src', language).path)}/${c.name}.component.${language}`);
+      for (const language of ['puml', 'svg']) {
+        const file = `${at(layout.componentFolder(c.name, 'src', language).path)}/${c.name}.component.${language}`;
+        this.expected.push(file);
+        if (language === 'svg' && c.name === layout.packageName) this.packageDiagram = file; // the Package's own diagram, BY NAME (the layout's package)
+      }
     this.expected.sort();
     return this;
+  }
+  /** The ONE SVG ruled absent (oopPO ruling d, literal): the Web4MDA PACKAGE diagram — a VISIBLE NAMED HTTP 414 skip. */
+  get packageSvg(): string {
+    return this.packageDiagram;
+  }
+  /** Rendered components whose `.component.svg` is absent. Ruling d: this set must be EXACTLY [packageSvg] — any other absence is RED. */
+  missingSvg(onDisk: string[]): string[] {
+    return this.expected.filter((f) => f.endsWith('.component.svg') && !onDisk.includes(f));
   }
   isDiagram(f: string): boolean {
     return /\.component\.(puml|svg)$/.test(f);
@@ -239,10 +252,7 @@ class ComponentDiagrams {
   unexplained(onDisk: string[]): string[] {
     return onDisk.filter((f) => !this.expected.includes(f));
   }
-  /**
-   * Components the model renders whose `.component.puml` is absent. Presence is gated for the PlantUML source; an SVG may be
-   * a VISIBLE NAMED SKIP (HTTP 414 server URL limit, oopPO ruling d), but every SVG present must still be one the model produces.
-   */
+  /** Components the model renders whose `.component.puml` is absent — every one must be present, the Package's included. */
   missing(onDisk: string[]): string[] {
     return this.expected.filter((f) => f.endsWith('.component.puml') && !onDisk.includes(f));
   }
@@ -293,6 +303,11 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(diagrams.all.filter((f) => f.endsWith('.component.puml')).length, 'derived, not vacuous: the model renders component diagrams').toBeGreaterThan(0);
     expect(diagrams.unexplained(componentFiles), 'every .component diagram is one the model M1ComponentView renders produces').toEqual([]);
     expect(diagrams.missing(componentFiles), 'every component the model renders has its .component.puml').toEqual([]);
+    expect(diagrams.packageSvg, 'the Package\'s own diagram is among those the model renders').not.toBe('');
+    expect(diagrams.missingSvg(componentFiles), 'ruling d: EXACTLY ONE svg absent — the Web4MDA PACKAGE diagram (visible named HTTP 414 skip); every OTHER component\'s .svg present').toEqual([diagrams.packageSvg]);
+    const diagramReport = { CHECKED: componentFiles.length, SKIPPED: diagrams.missingSvg(componentFiles).length, TOTAL: diagrams.all.length };
+    console.log(`AC6 component diagrams: CHECKED ${diagramReport.CHECKED} / SKIPPED ${diagramReport.SKIPPED} (${diagrams.missingSvg(componentFiles).join(', ')}) / TOTAL ${diagramReport.TOTAL}`);
+    expect(diagramReport).toEqual({ CHECKED: diagrams.all.length - 1, SKIPPED: 1, TOTAL: diagrams.all.length });
     const skipped = generated.filter((f) => !classFiles.includes(f) && !componentFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
     expect([...classFiles].sort()).toEqual(expected);
     const report = { CHECKED: classFiles.length + componentFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
@@ -370,6 +385,15 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(diagrams.unexplained(diagrams.all), 'the model\'s own set is clean').toEqual([]);
     expect(diagrams.unexplained([...diagrams.all, seed]), 'the seeded diagram is NAMED').toEqual([seed]);
     expect(diagrams.missing(diagrams.all.filter((f) => f !== real)), 'a component\'s removed .puml is NAMED').toEqual([real]);
+    // ruling d seed: delete one OTHER component's .svg — the skip set is no longer exactly {Web4MDA package} → RED, named
+    const onDisk = diagrams.all.filter((f) => f !== diagrams.packageSvg); // the committed shape: only the Package's svg skipped
+    expect(diagrams.missingSvg(onDisk), 'the ruled shape: skip set == [Package svg]').toEqual([diagrams.packageSvg]);
+    const other = onDisk.find((f) => f.endsWith('.component.svg')); // DERIVED: another rendered component's svg
+    expect(other, 'another component svg exists — the seed is real').toBeDefined();
+    if (other === undefined) return;
+    const seeded = diagrams.missingSvg(onDisk.filter((f) => f !== other));
+    expect(seeded, 'the deleted svg is NAMED').toContain(other);
+    expect(seeded, 'the skip set is no longer the ruled one').not.toEqual([diagrams.packageSvg]);
   });
 
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
