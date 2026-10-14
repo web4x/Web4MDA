@@ -1,7 +1,7 @@
 import fs, { readFileSync } from 'node:fs';
 import { syncBuiltinESMExports } from 'node:module';
 import { describe, expect, it } from 'vitest';
-import { Child } from '../../../latest/test/Child.js';
+import { TrackedTree } from '../../../latest/test/TrackedTree.js';
 import { M1Catalog } from '../../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Ior } from '../src/ts/EAM/layer2/Ior.js';
 import { RepositoryId } from '../../RepositoryId/latest/src/ts/EAM/layer2/RepositoryId.js';
@@ -41,7 +41,7 @@ class RepoIorStrings {
   private files: string[] = [];
   constructor() {}
   init(): this {
-    const files = String(Child.execFileSync('git', ['ls-files', '*.json', '*.md'], { encoding: 'utf8', maxBuffer: Infinity })).split('\n').filter((f) => f !== ''); // no ceiling: every scenario unit is a .json, the list grows with the model
+    const files = new TrackedTree().init().list('*.json', '*.md'); // TrackedTree owns the buffer policy (no ceiling): every scenario unit is a .json, the list grows with the model
     for (const file of files) {
       const body = readFileSync(file, 'utf8').replace(/~~[\s\S]*?~~/g, '');
       for (const m of body.matchAll(/ior:(?:component|instance):\/\/[^\s`"'()<>|*\]]+/g)) this.found.push({ file, text: m[0].replace(/[.,;:]+$/, '') });

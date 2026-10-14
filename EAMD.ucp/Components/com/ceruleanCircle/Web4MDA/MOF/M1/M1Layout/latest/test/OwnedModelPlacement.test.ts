@@ -1,5 +1,5 @@
 // test-subject: M1Layout — the class this file tests (H5m: placement is derived from the unit; the name does not say it)
-import { Child } from '../../../../../latest/test/Child.js';
+import { TrackedTree } from '../../../../../latest/test/TrackedTree.js';
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
@@ -17,7 +17,7 @@ class OwnedModels {
   private files: string[] = [];
   constructor() {}
   init(): this {
-    this.files = Child.execFileSync('git', ['ls-files', 'EAMD.ucp'], { encoding: 'utf8', maxBuffer: Infinity }).split('\n').filter((f) => f !== ''); // no ceiling: the EAMD.ucp list grows past 1 MiB
+    this.files = new TrackedTree().init().list('EAMD.ucp'); // TrackedTree owns the buffer policy (no ceiling): the EAMD.ucp list grows past 1 MiB
     return this;
   }
   /** class name -> its Definition path */

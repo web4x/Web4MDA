@@ -1,4 +1,4 @@
-import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Defaults } from '../src/ts/EAM/layer2/Defaults.js';
@@ -16,7 +16,7 @@ const GENERATOR = new M1Catalog().init();
 /** The committed TypeScript sources, counted by GIT — independent of every directory walk (oopPO: a walk vs a walk is circular). */
 const TRACKED_TS = {
   get count(): number {
-    const n = Child.execFileSync('git', ['ls-files', '--', 'EAMD.ucp/Components/*.ts'], { encoding: 'utf8' }).split('\n').filter((l) => (l.includes('/latest/src/') || l.includes('/latest/model/')) && !GENERATOR.isGenerated(l)).length; // sources only (AC4b: tests sit beside them)
+    const n = new TrackedTree().init().list('EAMD.ucp/Components/*.ts').filter((l) => (l.includes('/latest/src/') || l.includes('/latest/model/')) && !GENERATOR.isGenerated(l)).length; // sources only (AC4b: tests sit beside them)
     if (n === 0) throw new Error('git ls-files found no EAMD.ucp/Components/*.ts — the independent count is itself empty');
     return n;
   },

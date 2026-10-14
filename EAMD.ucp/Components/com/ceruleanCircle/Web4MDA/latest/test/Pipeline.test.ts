@@ -1,6 +1,7 @@
 // test-support: the real generation PROCESS, bare `npm start` (H5m-3: declared, <=2 src assertions)
 // vitest-solo: spawns npm/node/tsc/tsx child processes — a CPU contention source AND victim (oopTester timeout-class-c41c2a8)
 import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { Scratch } from './Scratch.js';
@@ -16,7 +17,7 @@ const GENERATOR = new M1Catalog().init();
 /** The committed GENERATED surface, read from git: the generated files in EAMD.ucp/Components/ (a path under the retired gen/ stays listed, so one reappearing is SEEN). */
 const SURFACE = {
   committed(): string[] {
-    const tracked = Child.execFileSync('git', ['ls-files', 'gen', 'EAMD.ucp/Components'], { stdio: 'pipe', maxBuffer: Infinity }).toString().split('\n').filter((l) => l !== ''); // no ceiling: every component's generated files, the list grows with the model
+    const tracked = new TrackedTree().init().list('gen', 'EAMD.ucp/Components'); // TrackedTree owns the buffer policy (no ceiling): every component's generated files, the list grows with the model
     return tracked.filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort();
   },
   status(): string {

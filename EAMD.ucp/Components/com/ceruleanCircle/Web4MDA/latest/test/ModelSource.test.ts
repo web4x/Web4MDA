@@ -1,4 +1,4 @@
-import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -8,9 +8,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 import { M1Layout } from '../../MOF/M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 
 /** Every model source, counted by GIT — independent of the catalog's own walk (oopPO: a walk vs a walk is circular). */
-const DEFINITIONS = Child.execFileSync('git', ['ls-files', '--', 'EAMD.ucp/Components/**/latest/model/*Definition.ts'], { encoding: 'utf8' })
-  .split('\n')
-  .filter((l) => l !== '');
+const DEFINITIONS = new TrackedTree().init().list('EAMD.ucp/Components/**/latest/model/*Definition.ts'); // TrackedTree owns the buffer policy (was Node's 1 MiB default)
 
 /** One model source LOADED the way M1Catalog.load() loads it: imported, `new XDefinition().model`. */
 const loaded = async (path: string): Promise<ClassModel> => {

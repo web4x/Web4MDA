@@ -1,5 +1,6 @@
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 import { Scratch } from './Scratch.js';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, relative, resolve } from 'node:path';
@@ -82,7 +83,7 @@ class Docs {
   /** The tracked tree (git ls-files) as files + every ancestor directory: a citation RESOLVES iff it names either. */
   trackedPaths(): Set<string> {
     const paths = new Set<string>();
-    for (const f of Child.execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: Infinity }).split('\n').filter(Boolean)) { // no ceiling: the whole tracked list grows past 1 MiB
+    for (const f of new TrackedTree().init().files) { // TrackedTree owns the buffer policy (no ceiling): the whole tracked list grows past 1 MiB
       paths.add(f);
       const parts = f.split('/');
       for (let i = 1; i < parts.length; i++) paths.add(parts.slice(0, i).join('/'));
@@ -570,7 +571,7 @@ class PlanCitations {
     return this;
   }
   private git(args: string[]): string {
-    return Child.execFileSync('git', args, { cwd: this.cwd, encoding: 'utf8', maxBuffer: 1 << 28 });
+    return Child.execFileSync('git', args, { cwd: this.cwd, encoding: 'utf8', maxBuffer: Infinity }); // no ceiling (was a fixed 256 MiB): HISTORY reads (ls-tree at a commit, log) — not the tracked working tree, so not TrackedTree's
   }
   /** Plans whose own Status line declares them open. */
   openByStatus(files = this.docs.planFiles()): string[] {
@@ -602,8 +603,8 @@ class PlanCitations {
   treeAt(sha: string): Set<string> {
     const cached = this.trees.get(sha);
     if (cached) return cached;
-    const args = sha === '' ? ['ls-files'] : ['ls-tree', '-r', '--name-only', sha];
-    const t = this.tree(this.git(args).split('\n').filter(Boolean));
+    const files = sha === '' ? new TrackedTree().init(this.cwd).files : this.git(['ls-tree', '-r', '--name-only', sha]).split('\n').filter(Boolean); // today's index = TrackedTree's
+    const t = this.tree(files);
     this.trees.set(sha, t);
     return t;
   }

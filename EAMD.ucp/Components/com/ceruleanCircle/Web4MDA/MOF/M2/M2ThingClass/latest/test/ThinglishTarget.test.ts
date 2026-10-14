@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { Child } from '../../../../../latest/test/Child.js';
+import { TrackedTree } from '../../../../../latest/test/TrackedTree.js';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { M2ThingClass } from '../src/ts/EAM/layer2/M2ThingClass.js';
@@ -45,7 +46,7 @@ class ThingFiles {
     return this;
   }
   tracked(): string[] {
-    return Child.execFileSync('git', ['ls-files', '*.thing'], { encoding: 'utf8' }).split('\n').filter(Boolean).sort();
+    return new TrackedTree().init().list('*.thing').sort(); // TrackedTree owns the buffer policy (was Node's 1 MiB default)
   }
   text(path: string): string {
     return readFileSync(path, 'utf8');

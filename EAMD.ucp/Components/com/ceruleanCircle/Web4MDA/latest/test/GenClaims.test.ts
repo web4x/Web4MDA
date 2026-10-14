@@ -2,6 +2,7 @@ import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Cat
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 import { Scratch } from './Scratch.js';
 
 /**
@@ -34,9 +35,7 @@ class GenClaims {
   }
   /** Ground truth: every git-tracked path outside spec/ (the owner's record). */
   tracked(): string[] {
-    return Child.execFileSync('git', ['-C', this.root, 'ls-files', '-z'], { encoding: 'utf8', maxBuffer: Infinity }) // no buffer ceiling: the whole tracked list, whatever its size (same pattern as 74f904e27's siblings)
-      .split('\0')
-      .filter((p) => p !== '' && !p.startsWith('spec/'));
+    return new TrackedTree().init(this.root).files.filter((p) => !p.startsWith('spec/')); // TrackedTree owns the buffer policy: no ceiling (was a fixed 64 MiB)
   }
   /** A file is TEXT by its CONTENT: no NUL byte. */
   isBinary(path: string): boolean {

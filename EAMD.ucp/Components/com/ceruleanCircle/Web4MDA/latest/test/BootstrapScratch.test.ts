@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { Child } from './Child.js';
+import { TrackedTree } from './TrackedTree.js';
 import { Scratch } from './Scratch.js';
 
 /**
@@ -272,8 +273,8 @@ class TmpExclusion {
   /** In the git repository at `cwd`: is `.tmp` ignored (probed with a path that need not exist) and is nothing under it tracked? */
   holds(cwd: string = process.cwd()): boolean {
     const ignored = Child.spawnSync('git', ['check-ignore', '-q', '.tmp/probe'], { cwd }).status === 0;
-    const tracked = String(Child.execFileSync('git', ['ls-files', '--', '.tmp'], { cwd, encoding: 'utf8' })).trim();
-    return ignored && tracked === '';
+    const tracked = new TrackedTree().init(cwd).list('.tmp'); // TrackedTree owns the buffer policy (was Node's 1 MiB default)
+    return ignored && tracked.length === 0;
   }
 }
 

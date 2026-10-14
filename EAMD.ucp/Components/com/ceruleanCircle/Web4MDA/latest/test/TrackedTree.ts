@@ -19,7 +19,16 @@ export class TrackedTree {
 
   /** Every tracked file, relative to the root (from git itself — derived, never a list). */
   get files(): string[] {
-    return Child.execFileSync('git', ['ls-files', '-z'], { cwd: this.root, maxBuffer: Infinity }).toString().split('\0').filter((f) => f !== ''); // no ceiling: the list outgrew 1 MiB once (U3b) — main sat 29 KB under it
+    return this.list();
+  }
+
+  /**
+   * The tracked files matching `pathspec` (none = every file), relative to the root — THE way a test reads git's tracked
+   * list (oopPO U4: the buffer policy lives in ONE place, so a fixed ceiling cannot reappear at a caller). `-z`: paths raw,
+   * never quoted (core.quotePath), so a caller never has to unquote.
+   */
+  list(...pathspec: string[]): string[] {
+    return this.git(['ls-files', '-z', ...(pathspec.length > 0 ? ['--', ...pathspec] : [])]).split('\0').filter((f) => f !== '');
   }
 
   /** `inode:mtimeNs`, or `absent`. */
@@ -44,7 +53,15 @@ export class TrackedTree {
 
   /** `git status --porcelain`, read WHOLE — the SECOND net (spec/bootstrap.md AC19c): it misses identical rewrites, not changes. */
   get porcelain(): string {
-    return Child.execFileSync('git', ['status', '--porcelain'], { cwd: this.root }).toString();
+    return this.git(['status', '--porcelain']);
+  }
+
+  /**
+   * This class's ONE git read — the buffer policy lives HERE: no ceiling. The tracked list outgrew Node's 1 MiB default
+   * once (U3b; main sat 29 KB under it) and a fixed ceiling (GenClaims' 64 MiB) is the same wall, only later.
+   */
+  private git(args: string[]): string {
+    return Child.execFileSync('git', args, { cwd: this.root, maxBuffer: Infinity }).toString();
   }
 
   /** vitest globalSetup: snapshot now; the returned teardown THROWS (the run goes RED) naming every touched file. */
