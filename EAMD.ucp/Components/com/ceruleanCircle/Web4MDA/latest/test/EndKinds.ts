@@ -29,8 +29,9 @@ export class EndKinds {
   /**
    * Is a relationship of modelled `kind` an END (a field the model holds) — or a LINE between classes (inheritance,
    * realization, instance-of, dependency: drawn, never stored, so never judged as an end)? Decided by the modelled
-   * RelationshipModel.kind, never by the relationship's name (measured on RUN B: 86 of 107 catalog relationships are lines
-   * such as 'extends ItemModel' / 'uses ItemModel' - the old toJSON-key filter dropped them SILENTLY; now they are a counted bucket).
+   * RelationshipModel.kind, never by the relationship's name (measured on RUN B at 4184dab10: 85 of 107 catalog relationships
+   * are lines such as 'extends ItemModel' / 'uses ItemModel' - the old toJSON-key filter dropped them SILENTLY; now they are a
+   * counted bucket. The earlier 86 'in no bucket' = these 85 lines + the 1 nameless FileServerModel end).
    */
   static isEnd(kind: string): boolean {
     return !['generalization', 'realization', 'instanceOf', 'dependency'].includes(kind);
