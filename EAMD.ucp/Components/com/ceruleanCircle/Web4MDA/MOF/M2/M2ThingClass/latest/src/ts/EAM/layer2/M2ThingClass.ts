@@ -240,7 +240,7 @@ export class M2ThingClass extends M2ES2020Class {
    */
   protected endLine(r: RelationshipModel): string {
     const end = this.end(r);
-    return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isOptional ? '?' : ''}: ${end.target} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\s*\n\s*/g, ' ')}`}`;
+    return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isMany && end.isOptional ? '?' : ''}: ${end.target}${end.isMany ? '' : ' | null'} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\s*\n\s*/g, ' ')}`}`;
   }
 
   /** A getter is a `property … get`; any other method is `name(params): type` — TypeScript body verbatim, or `;` when abstract (G2). */
