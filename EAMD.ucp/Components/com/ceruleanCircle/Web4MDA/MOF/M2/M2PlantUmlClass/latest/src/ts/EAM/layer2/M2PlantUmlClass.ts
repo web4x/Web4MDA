@@ -63,8 +63,10 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const lines = ['@startuml', `' ${centre.name}.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source`, `title ${centre.name} component: ${units.length} units, ${above.length} above, ${left.length} left, ${right.length} right, ${below.length} below`];
     const declared = new Set(units.map((u) => u.name));
     lines.push(`package "${centre.name} component" {`); // CENTRE: the component boundary, its units grouped by layer (ruling 4)
-    for (const [layer, members] of Object.entries(layers)) lines.push(`package "${layer}" {`, ...members.flatMap((u) => this.boxLines(u, '')), '}');
+    const stack = Object.entries(layers).sort(([a], [b]) => Number(b.replace(/\D/g, '')) - Number(a.replace(/\D/g, ''))); // spec/puml.md rule 5: layer 5 at the TOP, layer 1 at the BOTTOM
+    for (const [layer, members] of stack) lines.push(`package "${layer}" as ${layer} {`, ...members.flatMap((u) => this.boxLines(u, '')), '}');
     lines.push('}');
+    for (let i = 1; i < stack.length; i++) lines.push(`${stack[i - 1]?.[0] ?? ''} -[hidden]down- ${stack[i]?.[0] ?? ''}`); // rule 5: ONE layout-only link to the NEXT LOWER present layer (absent layers skipped, the chain unbroken)
     for (const n of above) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));
     for (const n of above) declared.add(n.name);
     for (const n of [...left, ...right]) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ' <<component>>'));
