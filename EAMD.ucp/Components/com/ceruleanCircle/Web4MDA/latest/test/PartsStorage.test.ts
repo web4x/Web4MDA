@@ -94,8 +94,8 @@ class EditedElements {
           continue;
         }
         if (line.startsWith('---') || line.startsWith('+++')) continue;
-        if (line.startsWith('-')) this.take(was, oldAt++);
-        else if (line.startsWith('+')) this.take(now, newAt++);
+        if (line.startsWith('-')) for (const u of this.owners(was, oldAt++)) this.uuids.add(u);
+        else if (line.startsWith('+')) for (const u of this.owners(now, newAt++)) this.uuids.add(u);
       }
     }
     return this;
@@ -109,16 +109,21 @@ class EditedElements {
     return this.uuids.size;
   }
 
-  /** The owner of changed line `at`: walk up; a structural line at a lower indent narrows the limit; the first uuid line within it owns. */
-  private take(lines: string[], at: number): void {
+  /** SEEDS only: the edited set as given (the real gate always derives it from git via init). */
+  given(uuids: string[]): this {
+    this.uuids = new Set(uuids);
+    return this;
+  }
+
+  /** The owner(s) of changed line `at`: an inserted default key owns nothing; a uuid line is its element + the file's class;
+   *  else walk up — a structural line at a lower indent narrows the limit; the first uuid line within it owns. */
+  owners(lines: string[], at: number): string[] {
     const line = lines[at] ?? '';
-    if (EditedElements.insertedKey.test(line)) return;
+    if (EditedElements.insertedKey.test(line)) return [];
     const own = EditedElements.uuidLine.exec(line);
     if (own !== null) {
-      this.uuids.add(own[2] ?? '');
       const cls = lines.map((l) => EditedElements.uuidLine.exec(l)).find((m) => m !== null); // the class: the file's first uuid
-      if (cls) this.uuids.add(cls[2] ?? '');
-      return;
+      return [own[2] ?? '', ...(cls ? [cls[2] ?? ''] : [])];
     }
     let limit = line.length - line.trimStart().length;
     for (let i = at - 1; i >= 0; i--) {
@@ -126,12 +131,33 @@ class EditedElements {
       if (l.trim() === '') continue;
       const indent = l.length - l.trimStart().length;
       const m = EditedElements.uuidLine.exec(l);
-      if (m !== null && indent <= limit) {
-        this.uuids.add(m[2] ?? '');
-        return;
-      }
+      if (m !== null && indent <= limit) return [m[2] ?? ''];
       if (indent < limit) limit = indent;
     }
+    return [];
+  }
+}
+
+/** The ONE per-unit decision, used by the real gate AND its seeds: the allowance first, then the edited-element arm. */
+class StoreJudge {
+  private allowance: PartsAllowance = new PartsAllowance();
+  private edited: EditedElements = new EditedElements();
+
+  constructor() {}
+
+  init(allowance: PartsAllowance, edited: EditedElements): this {
+    this.allowance = allowance;
+    this.edited = edited;
+    return this;
+  }
+
+  /** `['', how]` when allowed (how = remodelled / keyed / edited), else `[reason, 'red']` — RED by path. */
+  judge(path: string, before: string, after: string): [string, 'remodelled' | 'keyed' | 'edited' | 'red'] {
+    const reason = this.allowance.verdict(path, before, after);
+    const text = after !== '' ? after : before;
+    if (reason === '') return ['', this.allowance.isRemodelled(text) ? 'remodelled' : 'keyed'];
+    if (this.edited.has(this.allowance.uuidOf(text))) return ['', 'edited'];
+    return [reason, 'red'];
   }
 }
 
@@ -210,14 +236,12 @@ describe('PARTS storage (oopPO ruling 2 + A1): the store changes only by the DER
     let remodelled = 0;
     let keyed = 0;
     let byEdit = 0;
+    const judge = new StoreJudge().init(allowance, edited);
     for (const path of changed) {
-      const before = store.before(path);
-      const after = store.after(path);
-      const reason = allowance.verdict(path, before, after);
-      const unit = allowance.uuidOf(after !== '' ? after : before);
-      if (reason !== '' && edited.has(unit)) byEdit++; // the unit of a model element this change EDITS (derived from the Definition diff)
-      else if (reason !== '') red.push(reason);
-      else if (allowance.isRemodelled(after !== '' ? after : before)) remodelled++;
+      const [reason, how] = judge.judge(path, store.before(path), store.after(path));
+      if (how === 'red') red.push(reason);
+      else if (how === 'edited') byEdit++; // the unit of a model element this change EDITS (derived from the Definition diff)
+      else if (how === 'remodelled') remodelled++;
       else keyed++;
     }
     console.log(`PARTS storage: CHECKED ${changed.length} changed stored units · ALLOWED remodelled ${remodelled} · ALLOWED +type/visibility ${keyed} · ALLOWED edited-element ${byEdit} (of ${edited.size} edited) · RED ${red.length}`);
@@ -244,6 +268,46 @@ describe('PARTS storage (oopPO ruling 2 + A1): the store changes only by the DER
     expect(allowance.verdict('n.json', '', relationship)).toMatch(/n\.json: added, and not a remodelled unit/);
     expect(real.verdict('p.json', '', relationship.replace('33333333-3333-4333-8333-333333333333', end))).toBe(''); // a remodelled part end may be added
     expect(real.verdict('o.json', relationship.replace('33333333-3333-4333-8333-333333333333', owner), '')).toBe(''); // and a remodelled unit may change
+  });
+
+  it('is failable — the EDITED-ELEMENT arm: a changed unit of a NON-edited element is RED; only an edited element is exempt; ownership is derived by indentation', () => {
+    const edited = '44444444-4444-4444-8444-444444444444';
+    const other = '55555555-5555-4555-8555-555555555555';
+    const unit = (uuid: string, body: string): string => `{\n  "model": {\n    "uuid": "${uuid}",\n    "name": "endType",\n    "body": [\n      "${body}"\n    ]\n  }\n}\n`;
+    const judge = new StoreJudge().init(new PartsAllowance().init([]), new EditedElements().given([edited]));
+    expect(judge.judge('e.json', unit(edited, 'return a;'), unit(edited, 'return b;'))).toEqual(['', 'edited']); // the edited element's unit may change
+    const [reason, how] = judge.judge('o.json', unit(other, 'return a;'), unit(other, 'return b;'));
+    expect(how).toBe('red'); // the seed: a NON-edited element changed
+    expect(reason).toMatch(/o\.json: changed without the two allowed/);
+    expect(new StoreJudge().init(new PartsAllowance().init([]), new EditedElements().given([])).judge('e.json', unit(edited, 'return a;'), unit(edited, 'return b;'))[1]).toBe('red'); // nothing edited -> RED
+    const definition = [
+      "      uuid: '66666666-6666-4666-8666-666666666666',",
+      '      methods: [',
+      '        new MethodModel().init({',
+      "          uuid: '77777777-7777-4777-8777-777777777777',",
+      "          name: 'endType',",
+      '          parameters: [',
+      '            new ParameterModel().init({',
+      "              uuid: '88888888-8888-4888-8888-888888888888',",
+      "              name: 'end',",
+      '            }),',
+      '          ],',
+      '          body: [',
+      "            'return 1;',",
+      '          ],',
+      '        }),',
+      '        new RelationshipModel().init({',
+      "          uuid: '99999999-9999-4999-8999-999999999999',",
+      "          name: 'model',",
+      "          type: '',",
+      "          visibility: 'protected',",
+      '        }),',
+    ];
+    const owners = new EditedElements();
+    expect(owners.owners(definition, 12)).toEqual(['77777777-7777-4777-8777-777777777777']); // a body line -> its METHOD, not the parameter above it
+    expect(owners.owners(definition, 19)).toEqual(['99999999-9999-4999-8999-999999999999']); // a real field edit -> its relationship
+    expect(owners.owners(definition, 18)).toEqual([]); // an inserted DEFAULT key is the +type/visibility allowance, not an edit
+    expect(owners.owners(definition, 16)).toEqual(['99999999-9999-4999-8999-999999999999', '66666666-6666-4666-8666-666666666666']); // a new element + its class
   });
 
   it('declared order is gated: the rendered fields equal src; SWAPPING two declared positions REDs by class.field', async () => {
