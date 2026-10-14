@@ -213,10 +213,20 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   protected fieldLines(c: ClassModel): string[] {
     const fields = c.attributes.map((a) => [this.attributeLine(a)]);
     if (c.isInterface) return fields.flat();
-    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
+    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...this.states(c).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
     for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);
     for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);
     return fields.flat();
+  }
+
+  /** Whether this target's output EXECUTES (an execution gate runs it): then it carries STATE; a model view drops it (oopPO ruling 3). */
+  get isExecutable(): boolean {
+    return true;
+  }
+
+  /** The states this target emits, each reached through M2AbstractState; none for a model view. DERIVED from isExecutable, never a list (ruling 3). */
+  protected states(c: ClassModel): M2AbstractState[] {
+    return this.isExecutable ? c.states.map((s) => new M2AbstractState().init(s)) : [];
   }
 
   /** The M2 relationship end an M1 relationship is an instance of: a collection when it is to many. */

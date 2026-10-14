@@ -12,6 +12,8 @@ import { M3Class } from '../../../../../../../M3/M3Class/latest/src/ts/EAM/layer
 import { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../../../../../../../M1/M1Layout/latest/src/ts/EAM/layer2/M1Layout.js';
 import { NameUuid } from '../../../../../../../../latest/src/ts/EAM/layer2/NameUuid.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
+import { M2AbstractState } from '../../../../../../M2AbstractState/latest/src/ts/EAM/layer2/M2AbstractState.js';
 
 /**
  * M2 — the OOSH class concept (Tron, spec/oosh-mda.md): OOSH (pseudo-OOP Bash) as a Web4MDA generation
@@ -62,9 +64,10 @@ export class M2OoshClass extends M2ES2020Class {
       lines.push('');
       for (const s of sources) lines.push(`source ${s}`); // source = extends (superclass) + import (imports)
     }
-    if (c.attributes.length > 0) {
+    const fields = this.fields([...c.attributes], this.states(c));
+    if (fields.length > 0) {
       lines.push('');
-      for (const a of c.attributes) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
+      for (const a of fields) for (const link of [a.initializer, ...a.fallbacks]) lines.push(': ${' + a.name + ':=' + link + '}'); // one variable = one attribute; one line per link of its default chain (I6.2)
     }
     for (const m of c.methods) {
       lines.push('');
@@ -75,6 +78,13 @@ export class M2OoshClass extends M2ES2020Class {
       lines.push(`${c.name}.start "$@"`); // the process constructor, invoked with all arguments (isEntry, oosh-mda s3)
     }
     return lines.join('\n') + '\n';
+  }
+
+  /** A class's OOSH fields in DECLARED order: its attributes, each STATE placed at its position (-1 = after them); one field syntax for both. */
+  private fields(fields: FieldModel[], states: M2AbstractState[]): FieldModel[] {
+    for (const s of states.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(s.position, 0, s.state);
+    for (const s of states.filter((x) => x.position < 0)) fields.push(s.state);
+    return fields;
   }
 
   /** `name.verb() # <params> # desc { body }` — `private.` prefix for a private method. */
