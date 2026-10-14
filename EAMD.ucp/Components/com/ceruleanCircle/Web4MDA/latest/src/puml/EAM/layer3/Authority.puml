@@ -3,7 +3,7 @@
 interface Authority extends Interface {
   == Attributes ==
   == Properties ==
-  +{abstract} profile: InternetProfile | undefined
+  +{abstract} profile: InternetProfile | null
   == Relationships ==
   == Collections ==
   == Methods ==

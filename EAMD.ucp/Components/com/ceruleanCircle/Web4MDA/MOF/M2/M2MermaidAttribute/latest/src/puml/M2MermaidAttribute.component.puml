@@ -25,6 +25,7 @@ class M2AbstractAttribute {
   == Collections ==
   == Methods ==
   +constructor()
+  -isPrimitiveType(type: string): boolean
   +toSource(): string
 }
 abstract class UcpComponent<M> {

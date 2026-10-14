@@ -11,6 +11,7 @@ class M2AbstractAttribute extends UcpComponent {
   == Collections ==
   == Methods ==
   +constructor()
+  -isPrimitiveType(type: string): boolean
   +toSource(): string
 }
 @enduml

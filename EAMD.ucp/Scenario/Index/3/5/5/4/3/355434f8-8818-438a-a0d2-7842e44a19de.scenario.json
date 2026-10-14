@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "InternetProfile | undefined",
+    "returnType": "InternetProfile | null",
     "body": [],
     "visibility": "public",
     "isStatic": false,

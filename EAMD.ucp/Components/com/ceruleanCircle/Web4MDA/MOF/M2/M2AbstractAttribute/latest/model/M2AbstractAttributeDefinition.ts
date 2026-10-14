@@ -1,5 +1,6 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
+import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -52,10 +53,32 @@ export class M2AbstractAttributeDefinition {
           returnType: 'boolean',
           body: [
             'const t = this.attribute.type.trim();',
-            "return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));",
+            "return t !== '' && this.isPrimitiveType(t);",
           ],
           visibility: 'public',
           isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '5a32fdfe-e638-4aba-97a9-cc6aa1bfd346',
+          name: 'isPrimitiveType',
+          parameters: [
+            new ParameterModel().init({
+              uuid: 'e4092466-9f73-4a93-a5d5-4fa8f747baa3',
+              name: 'type',
+              type: 'string',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'boolean',
+          body: [
+            "const t = type.trim();",
+            "const array = /^(?:readonly )?(.+)\\[\\]$/.exec(t);",
+            "if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\\((.*)\\)$/, '$1'));",
+            "const record = /^Record<\\s*string\\s*,\\s*(.+)>$/.exec(t);",
+            "if (record !== null) return this.isPrimitiveType(record[1] ?? '');",
+            "return t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));",
+          ],
+          visibility: 'private',
         }),
         new MethodModel().init({
           uuid: 'a5ee1562-83fe-4cd6-bd2e-2d78db41d25c',

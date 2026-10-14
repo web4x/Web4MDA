@@ -12,7 +12,7 @@
     "returnType": "boolean",
     "body": [
       "const t = this.attribute.type.trim();",
-      "return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));"
+      "return t !== '' && this.isPrimitiveType(t);"
     ],
     "visibility": "public",
     "isStatic": false,

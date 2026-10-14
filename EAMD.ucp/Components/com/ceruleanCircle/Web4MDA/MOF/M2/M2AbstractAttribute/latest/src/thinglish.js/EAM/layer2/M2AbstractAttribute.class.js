@@ -37,7 +37,16 @@ export class M2AbstractAttribute extends UcpComponent {
 
   get isPrimitive() {
     const t = this.attribute.type.trim();
-    return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+    return t !== '' && this.isPrimitiveType(t);
+  }
+
+  isPrimitiveType(type) {
+    const t = type.trim();
+    const array = /^(?:readonly )?(.+)\[\]$/.exec(t);
+    if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\((.*)\)$/, '$1'));
+    const record = /^Record<\s*string\s*,\s*(.+)>$/.exec(t);
+    if (record !== null) return this.isPrimitiveType(record[1] ?? '');
+    return t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
   }
 
   toSource() {

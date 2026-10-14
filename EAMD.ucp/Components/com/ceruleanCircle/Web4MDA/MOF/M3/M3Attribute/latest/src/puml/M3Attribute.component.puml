@@ -181,6 +181,7 @@ class M2AbstractAttribute <<component>> {
   == Collections ==
   == Methods ==
   +constructor()
+  -isPrimitiveType(type: string): boolean
   +toSource(): string
 }
 class M2ES2020Attribute <<component>> {
