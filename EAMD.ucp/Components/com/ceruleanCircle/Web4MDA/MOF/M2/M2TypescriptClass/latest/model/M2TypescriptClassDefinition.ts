@@ -244,7 +244,7 @@ export class M2TypescriptClassDefinition {
           ],
           returnType: 'string',
           body: [
-            'return end.isMany ? `${end.target}[]` : `${end.target} | undefined`;',
+            'return end.isMany ? `${end.target}[]` : `${end.target} | null`;',
           ],
           visibility: 'protected',
         }),
@@ -261,7 +261,7 @@ export class M2TypescriptClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];",
+            "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];",
           ],
           visibility: 'protected',
           isOverride: true,

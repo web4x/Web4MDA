@@ -36,8 +36,8 @@ class RawFile extends File {
   constructor() {
     super();
   }
-  get parent(): Tree | undefined {
-    return undefined;
+  get parent(): Tree | null {
+    return null;
   }
   get children(): Tree[] {
     return RawFile.none;

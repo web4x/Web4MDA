@@ -213,9 +213,9 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return r.multiplicity.endsWith('n') ? new M2AbstractCollection().init(r) : new M2AbstractRelationship().init(r);
   }
 
-  /** A relationship end in a CLASS: a field beside the attributes (`parent = undefined;`, `children = [];`). */
+  /** A relationship end in a CLASS: a field beside the attributes (`parent = null;`, `children = [];`). */
   protected relationshipFieldLines(end: M2AbstractRelationship): string[] {
-    return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];
+    return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];
   }
 
   /** A relationship end in an INTERFACE: abstract — nothing survives the build, so ES2020 renders nothing. */

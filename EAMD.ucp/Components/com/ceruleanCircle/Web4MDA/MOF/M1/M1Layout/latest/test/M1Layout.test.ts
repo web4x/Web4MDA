@@ -364,7 +364,7 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
       const namespace = classes.find((c) => c.name === owner)?.namespace ?? '';
       // BESIDE the Version (rule 4): a component hangs on the Package itself, under its Namespace (Web4MDA.MOF.M3 → Web4MDA/MOF/M3)
       let parent = layout.packageFolder().parent;
-      for (const segment of new RelativeNamespace().init(namespace, catalog.packageQualifiedName()).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment);
+      for (const segment of new RelativeNamespace().init(namespace, catalog.packageQualifiedName()).below) parent = parent?.children.find((f) => f instanceof UcpComponent && f.name === segment) ?? null;
       expect(parent, owner).toBeInstanceOf(UcpComponent);
       const folder = parent instanceof UcpComponent ? parent.children.find((f) => f instanceof UcpComponent && f.name === owner) : undefined;
       expect(folder?.constructor.name, owner).toBe(owner);

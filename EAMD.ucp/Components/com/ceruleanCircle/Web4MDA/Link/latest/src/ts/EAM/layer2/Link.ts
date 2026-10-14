@@ -20,16 +20,16 @@ export class Link extends UcpComponent<LinkModel> {
     return { UcpComponent: [LinkModel] };
   }
 
-  get ior(): Ior | undefined {
-    return this.model.ior;
+  get ior(): Ior | null {
+    return this.model.ior ?? null;
   }
 
-  get folder(): DefaultFolder | undefined {
-    return this.model.folder;
+  get folder(): DefaultFolder | null {
+    return this.model.folder ?? null;
   }
 
   get relativePath(): string {
-    return this.folder === undefined ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
+    return this.folder === null ? this.name : `${this.folder.path}/${this.name}`; // DERIVED like DefaultFolder.path (AC2-AC4)
   }
 
   override toString(): string {
@@ -48,7 +48,7 @@ export class Link extends UcpComponent<LinkModel> {
     if (text.startsWith('ior:')) {
       return new Link().init({
         name: '',
-        folder: undefined,
+        folder: null,
         ior: Ior.parse(text),
       });
     }
@@ -56,12 +56,12 @@ export class Link extends UcpComponent<LinkModel> {
     const name = segments.pop() ?? '';
     return new Link().init({
       name: name,
-      folder: Link.folderOf(segments, undefined),
-      ior: undefined,
+      folder: Link.folderOf(segments, null),
+      ior: null,
     });
   }
 
-  static folderOf(segments: string[], parent: DefaultFolder | undefined): DefaultFolder | undefined {
+  static folderOf(segments: string[], parent: DefaultFolder | null): DefaultFolder | null {
     // in memory, by name: a folder chain whose breadcrumb IS the relative path — nothing declared, nothing written
     const [first, ...rest] = segments;
     if (first === undefined) return parent;

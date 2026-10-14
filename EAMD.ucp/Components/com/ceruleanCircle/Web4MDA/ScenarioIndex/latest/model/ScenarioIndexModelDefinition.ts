@@ -55,7 +55,7 @@ export class ScenarioIndexModelDefinition {
           target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
-          initializer: "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: undefined,\n  })",
+          initializer: "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: null,\n  })",
         }),
         new RelationshipModel().init({
           uuid: '2cbb02b8-6a74-4e89-8582-01f0d70f4dfd',

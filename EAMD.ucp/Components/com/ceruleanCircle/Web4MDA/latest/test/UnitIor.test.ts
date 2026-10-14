@@ -23,7 +23,7 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
       new ScenarioIndexModel().init({
         name: 'ior8-store',
         storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
-        profile: new InternetProfile().init({ name: '', tag: 0, host: host, port: port, objectKey: undefined }),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: host, port: port, objectKey: null }),
       }),
     );
 
@@ -69,7 +69,7 @@ describe('IOR8 — every catalogued unit yields its OWN typed instance IOR (spec
     expect(() => unit.ownIor).toThrow(`UcpUnit.ownIor: ${name} has no uuid — not initialized (rule 8)`); // no uuid: never an IOR with an empty segment
     Mof.close();
     unit.init();
-    Mof.open(new ScenarioIndex().init({ name: 'no-profile', storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), profile: undefined })); // R7a: the MODEL now defaults a profile, so the seed removes it EXPLICITLY
+    Mof.open(new ScenarioIndex().init({ name: 'no-profile', storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), profile: null })); // R7a: the MODEL now defaults a profile, so the seed removes it EXPLICITLY
     expect(() => unit.ownIor).toThrow('UcpUnit.ownIor: the open store has no profile (rule 8)'); // a store IS open but has no profile: its own named error, never an invented authority (rule 8 at 8972bfa5)
     Mof.close();
     const first = store('a.example', 1);

@@ -4,7 +4,7 @@ import { TaggedProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/T
 export class InternetProfileModel extends TaggedProfileModel {
   host = '';
   port = 0;
-  objectKey: ObjectKey | undefined = undefined;
+  objectKey: ObjectKey | null = null;
   constructor() {
     super();
   }
