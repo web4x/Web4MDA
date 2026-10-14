@@ -825,8 +825,11 @@ class M1Catalog extends UcpComponent {
   static rereads = 0;
   /** Bumped by EVERY change of what classes() answers — a load(), an edit taken in hand — so a derivation never reads a stale view. */
   static revision = 0;
-  /** The catalog's OWN read-only view of classes(), valid for ONE revision (CHAIN_CPU: classes() rebuilds every model, per call). */
-  static snapshot = void 0;
+  /**
+   * The catalog's OWN read-only view of classes(), valid for ONE revision (CHAIN_CPU: classes() rebuilds every model, per
+   * call) — one per CLASS, because classes() is polymorphic: a catalog subclass (a gate's seed) answers its own view.
+   */
+  static snapshots = /* @__PURE__ */ new WeakMap();
   /**
    * Loads every component's model sources ONCE per process (spec 12 rule 5, oopPO mechanism ruling): walks the Package's
    * component tree through NodeJSFolder (rule 2) and imports each `<Component>/latest/model/<X>Definition.ts` (Tron Q1).
@@ -972,13 +975,13 @@ class M1Catalog extends UcpComponent {
    * classes() promises. An edit taken in hand is held by reference, so its later in-place changes are seen without a rebuild.
    */
   get view() {
-    const held = M1Catalog.snapshot;
+    const held = M1Catalog.snapshots.get(this.constructor);
     if (held !== void 0 && held.revision === M1Catalog.revision) return held.models;
     const models = this.classes();
-    M1Catalog.snapshot = {
+    M1Catalog.snapshots.set(this.constructor, {
       revision: M1Catalog.revision,
       models
-    };
+    });
     return models;
   }
   abstractClasses() {
