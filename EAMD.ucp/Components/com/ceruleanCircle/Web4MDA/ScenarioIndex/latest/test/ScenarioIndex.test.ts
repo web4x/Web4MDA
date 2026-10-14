@@ -47,7 +47,7 @@ describe('R4 — ScenarioIndex put / get / has (RED-first in s0, FLIPPED in s1)'
       new ScenarioIndexModel().init({
         name: root,
         storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
-        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: undefined }),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r4.example', port: 4713, objectKey: null }),
       }),
     );
     Mof.open(index);

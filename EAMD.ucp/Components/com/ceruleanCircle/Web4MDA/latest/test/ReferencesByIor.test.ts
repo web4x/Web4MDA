@@ -80,7 +80,7 @@ const store = new ScenarioIndex().init(
   new ScenarioIndexModel().init({
     name: 'r3-store',
     storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
-    profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: undefined }),
+    profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: null }),
   }),
 );
 
@@ -205,7 +205,7 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
       new ScenarioIndexModel().init({
         name: new Scratch().at(import.meta.url).fixture('c-read-store'),
         storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
-        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: undefined }),
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: null }),
       }),
     );
     Mof.close(); // ONE store (rule 8): the file's store steps aside for this arm, and comes back in finally

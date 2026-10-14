@@ -3,8 +3,8 @@ import { Namespace } from '../../../../../../../Namespace/latest/src/ts/EAM/laye
 import { Version } from '../../../../../../../Version/latest/src/ts/EAM/layer2/Version.js';
 
 export class RepositoryIdModel extends ItemModel {
-  namespace: Namespace | undefined = undefined;
-  version: Version | undefined = undefined;
+  namespace: Namespace | null = null;
+  version: Version | null = null;
   constructor() {
     super();
   }

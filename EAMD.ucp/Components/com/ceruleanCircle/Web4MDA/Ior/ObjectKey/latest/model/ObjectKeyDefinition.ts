@@ -23,9 +23,9 @@ export class ObjectKeyDefinition {
         new MethodModel().init({
           uuid: 'feb368b8-1342-4310-9a1a-a21b30a933d7',
           name: 'repositoryId',
-          returnType: 'RepositoryId | undefined',
+          returnType: 'RepositoryId | null',
           body: [
-            'return this.model.repositoryId;',
+            'return this.model.repositoryId ?? null;',
           ],
           visibility: 'public',
           isGetter: true,

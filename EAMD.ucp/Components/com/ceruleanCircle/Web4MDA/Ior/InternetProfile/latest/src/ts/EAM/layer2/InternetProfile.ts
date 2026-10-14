@@ -23,8 +23,8 @@ export class InternetProfile extends TaggedProfile<InternetProfileModel> {
     return `${this.model.host ?? ''}:${this.model.port ?? 0}`;
   }
 
-  get objectKey(): ObjectKey | undefined {
-    return this.model.objectKey;
+  get objectKey(): ObjectKey | null {
+    return this.model.objectKey ?? null;
   }
 }
 

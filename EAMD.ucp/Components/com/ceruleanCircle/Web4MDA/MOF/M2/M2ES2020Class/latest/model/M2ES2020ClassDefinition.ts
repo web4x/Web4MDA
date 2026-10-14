@@ -479,7 +479,7 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'undefined'};`];",
+            "return [`  ${end.name} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];",
           ],
           visibility: 'protected',
         }),

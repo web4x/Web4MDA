@@ -38,7 +38,7 @@ export class ScenarioIndexDefinition {
             new ParameterModel().init({
               uuid: '7a590cd4-7b4c-4b1c-abc8-2a65fac80944',
               name: 'model',
-              type: "(Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel",
+              type: "(Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | null }) | ScenarioIndexModel",
               defaultValue: '',
               isOptional: true,
             }),
@@ -53,10 +53,10 @@ export class ScenarioIndexDefinition {
         new MethodModel().init({
           uuid: '01f4f118-58ea-475b-baa7-e55dcc90aaa7',
           name: 'profile',
-          returnType: 'InternetProfile | undefined',
+          returnType: 'InternetProfile | null',
           body: [
             'const m = this.model;',
-            'return m instanceof ScenarioIndexModel ? m.profile : undefined;',
+            'return m instanceof ScenarioIndexModel ? m.profile : null;',
           ],
           visibility: 'public',
           isGetter: true,
@@ -189,7 +189,7 @@ export class ScenarioIndexDefinition {
           returnType: 'string',
           body: [
             'const profile = this.profile;',
-            "if (profile === undefined) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');",
+            "if (profile === null) throw new Error('ScenarioIndex.put: the store has no profile (rule 8)');",
             'const component = Mof.incorporating(model.constructor); // rulings 3 + 4: a stored model is typed by the ONE component INCORPORATING it, never by itself',
             'const type = Mof.of(component).classModel;',
             "if (type === undefined) throw new Error(`ScenarioIndex.put: ${String(Reflect.get(component, 'name') ?? '')} (incorporating ${model.constructor.name}) has no ClassModel attached (rule 8)`);",

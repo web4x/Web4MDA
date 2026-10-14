@@ -19,5 +19,5 @@ export abstract class Authority extends Interface {
     return 'com.ceruleanCircle.Web4MDA';
   }
 
-  abstract get profile(): InternetProfile | undefined;
+  abstract get profile(): InternetProfile | null;
 }

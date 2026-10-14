@@ -33,9 +33,9 @@ export class InternetProfileDefinition {
         new MethodModel().init({
           uuid: '05495b31-c15c-4124-a6bf-8b0a6308464b',
           name: 'objectKey',
-          returnType: 'ObjectKey | undefined',
+          returnType: 'ObjectKey | null',
           body: [
-            'return this.model.objectKey;',
+            'return this.model.objectKey ?? null;',
           ],
           visibility: 'public',
           isGetter: true,

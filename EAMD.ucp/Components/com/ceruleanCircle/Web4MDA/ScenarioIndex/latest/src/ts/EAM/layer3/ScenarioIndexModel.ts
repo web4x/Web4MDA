@@ -6,12 +6,12 @@ export class ScenarioIndexModel extends FileModel {
   storeOutput: string = '';
   /** Each catalogued class unit's OWNER component key, by the class unit's uuid (oopPO P5 Q2=A: derived by M1Catalog.owners(), never authored) — INJECTED by the owner of the layout (M1Catalog.liveIndex), never written here: the index cannot import the catalog (cycle). A unit the map does not name projects nowhere; keyed by uuid, never by name — an import or a part is NAMED like the class it points at. */
   owners: Record<string, string> = {};
-  profile: InternetProfile | undefined = new InternetProfile().init({
+  profile: InternetProfile | null = new InternetProfile().init({
     name: 'default',
     tag: 0,
     host: 'localhost',
     port: 8080,
-    objectKey: undefined,
+    objectKey: null,
   });
   constructor() {
     super();

@@ -23,9 +23,9 @@ export class RepositoryIdDefinition {
         new MethodModel().init({
           uuid: 'd9139902-4f90-4ae7-9db6-7f35c6da80e2',
           name: 'namespace',
-          returnType: 'Namespace | undefined',
+          returnType: 'Namespace | null',
           body: [
-            'return this.model.namespace;',
+            'return this.model.namespace ?? null;',
           ],
           visibility: 'public',
           isGetter: true,
@@ -33,9 +33,9 @@ export class RepositoryIdDefinition {
         new MethodModel().init({
           uuid: '4ddec641-7bbc-4cd9-be89-2827c4e6972c',
           name: 'version',
-          returnType: 'Version | undefined',
+          returnType: 'Version | null',
           body: [
-            'return this.model.version;',
+            'return this.model.version ?? null;',
           ],
           visibility: 'public',
           isGetter: true,
