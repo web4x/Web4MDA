@@ -2,8 +2,8 @@ import { ObjectKey } from '../../../../../../ObjectKey/latest/src/ts/EAM/layer2/
 import { TaggedProfileModel } from '../../../../../../latest/src/ts/EAM/layer3/TaggedProfileModel.js';
 
 export class InternetProfileModel extends TaggedProfileModel {
-  host = '';
-  port = 0;
+  host: string = '';
+  port: number = 0;
   objectKey: ObjectKey | null = null;
   constructor() {
     super();

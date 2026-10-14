@@ -7,7 +7,7 @@ import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComp
  * Environment-agnostic (TextEncoder, CompressionStream, fetch): the same class runs in Node 22 and in a browser.
  */
 export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
-  private alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+  private alphabet: string = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
 
   constructor() {
     super();

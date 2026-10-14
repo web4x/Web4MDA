@@ -20,7 +20,7 @@ export class FileServerModelDefinition {
         new AttributeModel().init({
           uuid: '1b5322c5-894a-4140-911a-9b97207ace4c',
           name: 'port',
-          type: '',
+          type: 'number',
           visibility: 'public',
           initializer: '0',
         }),

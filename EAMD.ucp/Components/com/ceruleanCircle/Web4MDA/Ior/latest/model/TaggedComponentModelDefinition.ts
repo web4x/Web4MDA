@@ -21,14 +21,14 @@ export class TaggedComponentModelDefinition {
         new AttributeModel().init({
           uuid: 'c773642e-0d1a-4c2a-bf61-c4c1763a7b72',
           name: 'tag',
-          type: '',
+          type: 'number',
           visibility: 'public',
           initializer: '0',
         }),
         new AttributeModel().init({
           uuid: '7abef0d2-953b-43d3-873d-f2e1ea8331f0',
           name: 'data',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),

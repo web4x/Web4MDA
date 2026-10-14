@@ -138,7 +138,7 @@ export class M1LayoutDefinition {
         new AttributeModel().init({
           uuid: 'a4301984-a570-4147-add3-f5afd0a3f27c',
           name: 'standIn',
-          type: '',
+          type: 'boolean',
           visibility: 'private',
           initializer: 'false',
         }),

@@ -24,7 +24,7 @@ export class PlantUmlServerDefinition {
         new AttributeModel().init({
           uuid: '030a7fda-6524-4b7c-a510-aff316205509',
           name: 'alphabet',
-          type: '',
+          type: 'string',
           visibility: 'private',
           initializer: "'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'",
         }),

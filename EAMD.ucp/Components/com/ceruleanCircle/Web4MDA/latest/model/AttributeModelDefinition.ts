@@ -20,7 +20,7 @@ export class AttributeModelDefinition {
         new AttributeModel().init({
           uuid: '84711099-7497-4c0e-9634-f670c3e76b57',
           name: 'type',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),
@@ -34,7 +34,7 @@ export class AttributeModelDefinition {
         new AttributeModel().init({
           uuid: '94d47934-4d49-4a69-ae00-d83a2450fbc5',
           name: 'initializer',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),
@@ -48,21 +48,21 @@ export class AttributeModelDefinition {
         new AttributeModel().init({
           uuid: 'd1081027-3976-40a2-a8b7-c480a2a28636',
           name: 'isOverride',
-          type: '',
+          type: 'boolean',
           visibility: 'public',
           initializer: 'false',
         }),
         new AttributeModel().init({
           uuid: 'f697ac49-0e68-47d4-bff7-e57a2dd9ae62',
           name: 'isStatic',
-          type: '',
+          type: 'boolean',
           visibility: 'public',
           initializer: 'false',
         }),
         new AttributeModel().init({
           uuid: '4175546d-4a80-46e0-b4ea-543d1eaa6394',
           name: 'isReadonly',
-          type: '',
+          type: 'boolean',
           visibility: 'public',
           initializer: 'false',
         }),
