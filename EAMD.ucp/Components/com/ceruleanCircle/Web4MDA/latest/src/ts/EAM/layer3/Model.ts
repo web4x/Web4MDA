@@ -30,6 +30,9 @@ export type Init<M> = { [K in keyof Json<M> as K extends Optional<M, K> ? never 
 /** The keys `Defaults` owns a default for (kept in step with `Defaults.defaulted` by the model-json gate). */
 export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version' | 'position';
 
+/** A JSON value, recursively — what `toJSON()` produces and a scenario unit carries (oopPO ruling 1, R4 STATE (B)). */
+export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
 
 /**
  * Model — the abstract base of every class's model (spec/radical-oop.md §3), and a Unit (spec/ucp.md):

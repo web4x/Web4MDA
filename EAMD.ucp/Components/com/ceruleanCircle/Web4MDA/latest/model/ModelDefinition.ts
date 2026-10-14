@@ -167,6 +167,11 @@ export class ModelDefinition {
           name: 'DefaultedKey',
           definition: "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version' | 'position'",
         }),
+        new TypeAliasModel().init({
+          uuid: '5d177de8-f55f-4f35-bfb3-6d83feae694f',
+          name: 'JsonValue',
+          definition: 'string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue }',
+        }),
       ],
     });
   }

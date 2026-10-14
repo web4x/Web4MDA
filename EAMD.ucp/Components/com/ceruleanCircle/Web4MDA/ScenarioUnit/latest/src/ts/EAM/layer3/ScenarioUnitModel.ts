@@ -1,9 +1,10 @@
 import { Link } from '../../../../../../Link/latest/src/ts/EAM/layer2/Link.js';
 import { Ior } from '../../../../../../Ior/latest/src/ts/EAM/layer2/Ior.js';
 import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.js';
+import type { JsonValue } from '../../../../../../latest/src/ts/EAM/layer3/Model.js';
 
 export class ScenarioUnitModel extends ItemModel {
-  model: { uuid?: string; name?: string; [key: string]: unknown } = {};
+  model: Record<string, JsonValue> = {};
   ior: Ior | null = null;
   ownerIor: Ior | null = null;
   links: Link[] = [];
