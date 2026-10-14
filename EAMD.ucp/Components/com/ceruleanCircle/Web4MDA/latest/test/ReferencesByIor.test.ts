@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Model } from '../src/ts/EAM/layer3/Model.js';
 import { Mof } from '../src/ts/EAM/layer2/Mof.js';
@@ -8,6 +9,8 @@ import { OoshUnit } from '../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Loaded } from './Loaded.js';
 import { Scratch } from './Scratch.js';
 import { M1Catalog } from '../../MOF/M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
+import { EndKinds } from './EndKinds.js';
+import { PartInstances } from './PartInstances.js';
 
 /**
  * R3 gate (plan references-by-IOR, AMENDED 09d2982c; spec/model-json.md "Storage form: BY REFERENCE", AC12) — written
@@ -33,39 +36,18 @@ const fields = (o: unknown): Record<string, unknown> => o as Record<string, unkn
 const isModel = (c: unknown): c is new () => Model => typeof c === 'function' && c.prototype instanceof Model;
 const models = new Map<string, new () => Model>();
 const concrete = new Map<string, Ctor>();
-const ends: End[] = [];
-
+const ends: End[] = []; // the REFERENCE ends (cases A / LINK / B, the toJSON path)
+/** RUN B (plan 2026-10-14 l.68): every relationship end by its DERIVED kind — part ends are case C (the STORE path), derived ends are never stored. */
+const partEnds: End[] = [];
+const derivedEnds: End[] = [];
+const skipped: string[] = []; // unclassified ends, COUNTED and NAMED, never dropped silently
 /**
- * REAL instances of every part-end target (oopPO ruling 2026-10-14: discovery predates PARTS — fix discovery, never exempt a
- * type): DERIVED by walking the catalogued class models through their generated `partEnds` (attributes, methods, relationships,
- * typeAliases, states → a method's parameters …), never a hand list. A part-end target has no self-initialising `init()`;
- * the catalog already HOLDS its instances.
+ * ONE scratch store for every store-path arm of this file (RUN B, measured): every store under this file's Scratch owner shares
+ * ONE `type/` link tree, so a SECOND store holding a unit the first already stored is refused as a name collision (the (c) read
+ * arm and the case-C arm both store the same discovered catalog part 332700df: 'already links …/c-read-store/… — refusing to
+ * relink it to …/c-part-store/…'). Scratch.at refuses a second owner per file (by design), so the arms share the store.
  */
-class PartInstances {
-  private found: object[] = [];
-
-  constructor() {}
-
-  init(roots: readonly object[]): this {
-    const walk = (m: object): void => {
-      for (const end of Object.keys((Reflect.get(m.constructor, 'partEnds') as Record<string, string> | undefined) ?? {})) {
-        const value: unknown = Reflect.get(m, end);
-        for (const v of Array.isArray(value) ? value : [value]) {
-          if (v === null || typeof v !== 'object') continue;
-          this.found.push(v);
-          walk(v);
-        }
-      }
-    };
-    roots.forEach(walk);
-    return this;
-  }
-
-  /** The first discovered instance OF `type` (its exact class or a subclass), or undefined. */
-  of(type: Function): object | undefined {
-    return this.found.find((v) => v instanceof type);
-  }
-}
+const STORE_PATH_FIXTURE = 'store-path';
 
 const parts = new PartInstances().init(loaded.models);
 
@@ -128,9 +110,14 @@ beforeAll(() => {
   }
   const all: Omit<End, 'family' | 'link'>[] = [];
   for (const [name, M] of models) {
-    const keys = new Set(Object.keys(new M().toJSON()));
+    const kinds = new EndKinds().init(M);
     for (const r of loaded.models.find((c) => c.name === name)?.relationships ?? []) {
-      if (keys.has(r.name)) all.push({ model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n') });
+      const end = { model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n') };
+      const kind = kinds.kindOf(r.name);
+      if (kind === 'reference') all.push(end);
+      else if (kind === 'part') partEnds.push({ ...end, family: false, link: false });
+      else if (kind === 'derived') derivedEnds.push({ ...end, family: kinds.isStored(r.name), link: false }); // family = LEAKED into toJSON (must stay false)
+      else skipped.push(`${name}.${r.name}`);
     }
   }
   // the Ior family: Ior, every target its models reach, and every SUBCLASS of a member (InternetProfile is a TaggedProfile)
@@ -239,7 +226,7 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
     const Ior = loaded.ctor('Ior') as Function;
     const scratch = new ScenarioIndex().init(
       new ScenarioIndexModel().init({
-        name: new Scratch().at(import.meta.url).fixture('c-read-store'),
+        name: new Scratch().at(import.meta.url).fixture(STORE_PATH_FIXTURE), // ONE scratch store for every store-path arm of this file (see STORE_PATH_FIXTURE)
         storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner (M1Layout.storeOutputFolder via the catalog), never a literal
         profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: null }),
       }),
@@ -273,6 +260,61 @@ describe('R3 — references BY REFERENCE (spec/model-json.md Storage form; AC12 
       Mof.open(store);
     }
     expect(decayed).toEqual([]);
+  });
+});
+
+describe('RUN B — reference gates 3-case by DERIVED kind (plan 2026-10-14 l.68, oopPO): part ends on the STORE path, reference ends on toJSON, derived never stored', () => {
+  it('every relationship end has exactly ONE derived kind; CHECKED / SKIPPED / TOTAL per case is reported, and no part or reference end is skipped', () => {
+    const counts = { A: ends.filter((e) => e.family).length, LINK: ends.filter((e) => e.link).length, B: ends.filter((e) => !e.family && !e.link).length, C: partEnds.length, derived: derivedEnds.length, skipped: skipped.length };
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    expect(counts.C, `non-vacuous: part ends present ${JSON.stringify(counts)} total ${total}`).toBeGreaterThan(0);
+    expect(counts.A + counts.LINK + counts.B, 'non-vacuous: reference ends present').toBeGreaterThan(0);
+    const keys = [...ends, ...partEnds, ...derivedEnds].map((e) => `${e.model}.${e.name}`);
+    expect(new Set([...keys, ...skipped]).size, 'DISJOINT: no end in two cases').toBe(keys.length + skipped.length);
+    expect(derivedEnds.filter((e) => e.family).map((e) => `${e.model}.${e.name}`), 'a DERIVED end leaked into toJSON (ruling 3 (ii)) - RED by name').toEqual([]);
+    expect(ends.filter((e) => partEnds.some((p) => p.model === e.model && p.name === e.name)), 'a part end judged on the toJSON path').toEqual([]);
+  });
+
+  it('(C) every PART end is stored BY REFERENCE on the STORE path (spec/model-json.md rule C): put → the owner keeps its parts as TYPED IOR strings, never by value', async () => {
+    const Ior = loaded.ctor('Ior') as Function;
+    const root = new Scratch().at(import.meta.url).fixture(STORE_PATH_FIXTURE); // the SAME store as the (c) read arm (see STORE_PATH_FIXTURE)
+    const scratch = new ScenarioIndex().init(
+      new ScenarioIndexModel().init({
+        name: root,
+        storeOutput: new M1Catalog().init().storeOutputTail(), owners: new M1Catalog().init().ownersByUuid(), // F2: injected from its ONE owner, never a literal
+        profile: new InternetProfile().init({ name: '', tag: 0, host: 'r3.example', port: 4713, objectKey: null }),
+      }),
+    );
+    Mof.close(); // ONE store (rule 8): the file's store steps aside for this arm, and comes back in finally
+    Mof.open(scratch);
+    const wrong: string[] = [];
+    const checked: string[] = [];
+    try {
+      for (const e of partEnds) {
+        try {
+          const M = models.get(e.model);
+          if (M === undefined) throw new Error(`fixture: ${e.model}`);
+          const part = parts.of(loaded.ctor(e.target) as Function); // R2: the EXACT target class first
+          if (part === undefined) throw new Error(`no part instance of '${e.target}' in the catalog (discovery from partEnds)`);
+          const model = new M();
+          fields(model)[e.name] = e.many ? [part] : part;
+          await scratch.put(model);
+          const unit = JSON.parse(readFileSync(`${root}/${scratch.pathOf(model.uuid)}`, 'utf8')) as { model: Record<string, unknown> };
+          const value = unit.model[e.name];
+          const iors = Array.isArray(value) ? value : [value];
+          const typed = iors.length === 1 && iors.every((t) => typeof t === 'string' && Boolean(Reflect.get(Reflect.get(Ior, 'parse').call(Ior, t) as object, 'isTyped')));
+          if (!typed) wrong.push(`${e.model}.${e.name}: stored ${JSON.stringify(value).slice(0, 80)}, not one TYPED IOR string`);
+          checked.push(`${e.model}.${e.name}`);
+        } catch (error) {
+          wrong.push(`${e.model}.${e.name}: ${(error as Error).message}`); // listed BY NAME with the WHOLE reason (a path-heavy message hides its cause in the tail), never aborts the arm
+        }
+      }
+    } finally {
+      Mof.close();
+      Mof.open(store);
+    }
+    expect(wrong).toEqual([]);
+    expect(checked.length, 'CHECKED = TOTAL for case C').toBe(partEnds.length);
   });
 });
 

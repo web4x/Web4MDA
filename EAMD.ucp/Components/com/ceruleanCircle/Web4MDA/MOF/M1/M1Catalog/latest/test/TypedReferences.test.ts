@@ -8,6 +8,8 @@ import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { OoshUnit } from '../../../../../OoshUnit/latest/src/ts/EAM/layer2/OoshUnit.js';
 import { Generated } from '../../../../../latest/test/Generated.js';
 import { Scratch } from '../../../../../latest/test/Scratch.js';
+import { EndKinds } from '../../../../../latest/test/EndKinds.js';
+import { PartInstances } from '../../../../../latest/test/PartInstances.js';
 import { Mof } from '../../../../../latest/src/ts/EAM/layer2/Mof.js';
 import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { InternetProfile } from '../../../../../Ior/InternetProfile/latest/src/ts/EAM/layer2/InternetProfile.js';
@@ -109,39 +111,9 @@ const fields = (m: Model): Record<string, unknown> => m as unknown as Record<str
 
 const models = new Map<string, ModelCtor>();
 const concrete = new Map<string, Ctor>();
-const ends: End[] = [];
-
-/**
- * REAL instances of every part-end target (oopPO ruling 2026-10-14: discovery predates PARTS — fix discovery, never exempt a
- * type): DERIVED by walking the catalogued class models through their generated `partEnds` (attributes, methods, relationships,
- * typeAliases, states → a method's parameters …), never a hand list. A part-end target has no self-initialising `init()`;
- * the catalog already HOLDS its instances.
- */
-class PartInstances {
-  private found: object[] = [];
-
-  constructor() {}
-
-  init(roots: readonly object[]): this {
-    const walk = (m: object): void => {
-      for (const end of Object.keys((Reflect.get(m.constructor, 'partEnds') as Record<string, string> | undefined) ?? {})) {
-        const value: unknown = Reflect.get(m, end);
-        for (const v of Array.isArray(value) ? value : [value]) {
-          if (v === null || typeof v !== 'object') continue;
-          this.found.push(v);
-          walk(v);
-        }
-      }
-    };
-    roots.forEach(walk);
-    return this;
-  }
-
-  /** The first discovered instance OF `type` (its exact class or a subclass), or undefined. */
-  of(type: Function): object | undefined {
-    return this.found.find((v) => v instanceof type);
-  }
-}
+const ends: End[] = []; // the REFERENCE ends (the toJSON path)
+/** RUN B (plan 2026-10-14 l.68): part ends are case C — judged on the STORE path (put → get), never as toJSON references. */
+const partEnds: End[] = [];
 
 const parts = new PartInstances().init(catalog.classes());
 
@@ -197,9 +169,11 @@ beforeAll(async () => {
     if (isModel(k)) models.set(c.name, k);
   }
   for (const [name, M] of models) {
-    const keys = new Set(Object.keys(new M().toJSON()));
+    const kinds = new EndKinds().init(M);
     for (const r of catalog.classNamed(name).relationships) {
-      if (!keys.has(r.name)) continue;
+      const derivedKind = kinds.kindOf(r.name);
+      if (derivedKind === 'part') partEnds.push({ model: name, name: r.name, target: r.target, many: String(r.multiplicity).endsWith('n'), kind: 'exact', subclasses: [] });
+      if (derivedKind !== 'reference') continue;
       const target = (await live(r.target)) as Function;
       const subclasses: string[] = [];
       for (const [n, k] of concrete) if (k.prototype instanceof target) subclasses.push(n);
@@ -269,6 +243,33 @@ describe('D2 / Spec 7 AC12 (oopTester I6) — every model round-trips through JS
     }
     expect(failures, failures.join(' | ')).toEqual([]);
     expect(checked.length, 'non-vacuous: every DERIVED end checked on BOTH paths').toBe(ends.length * 2);
+  });
+
+  // RUN B (plan 2026-10-14 l.68, oopPO): a PART end is case C — typed on the STORE path, the path a part actually travels (rule C).
+  it('PART ends (case C, rule C): a model put on the STORE path reads back through get() with every part as its EXACT class (CHECKED = TOTAL)', async () => {
+    const { index } = openStore();
+    expect(partEnds.length, 'non-vacuous: part ends derived from the generated partEnds').toBeGreaterThan(0);
+    const failures: string[] = [];
+    const checked: string[] = [];
+    for (const e of partEnds) {
+      try {
+        const M = models.get(e.model);
+        if (M === undefined) throw new Error(`fixture: ${e.model}`);
+        const part = parts.of((await live(e.target)) as Function); // R2: the EXACT target class first
+        if (part === undefined) throw new Error(`no part instance of '${e.target}' in the catalog (discovery from partEnds)`);
+        const m = new M();
+        fields(m)[e.name] = e.many ? [part] : part;
+        await index.put(m);
+        const back = (await index.get(m.uuid)).unit as Model;
+        const got = element(fields(back)[e.name], e.many) as object | undefined;
+        if (got?.constructor !== part.constructor) failures.push(`${e.model}.${e.name}: came back ${got?.constructor?.name ?? String(got)}, not the stored ${part.constructor.name}`);
+        checked.push(`${e.model}.${e.name}`);
+      } catch (error) {
+        failures.push(`${e.model}.${e.name}: ${(error as Error).message.slice(0, 120)}`); // BY NAME, never aborts the arm
+      }
+    }
+    expect(failures, failures.join(' | ')).toEqual([]);
+    expect(checked.length, 'CHECKED = TOTAL for case C').toBe(partEnds.length);
   });
 
   // R4-END (oopTester, oopPO window 2026-10-08, rulings C + A): REWRITTEN POSITIVELY — was the by-value-era INVERTED CANARIES '…a stored SUBCLASS comes back as the DECLARED class' (retired: s2 Version by class tag, R4 NodeJSFolder by typed Ior).
