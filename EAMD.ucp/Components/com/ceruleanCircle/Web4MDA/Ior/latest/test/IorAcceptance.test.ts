@@ -305,11 +305,11 @@ describe('Ior — spec 14 I1+I2+I3 acceptance (IOR1-IOR7, IOR3b, port rule, Link
     expect([remote.length > 0, local.length > 0], 'Link: no remote or no local example derived').toEqual([true, true]);
     for (const text of remote) {
       const link = Link.parse(text);
-      expect([link.toString(), link.ior instanceof Ior, link.folder], `Link remote ${text}`).toEqual([text, true, undefined]);
+      expect([link.toString(), link.ior instanceof Ior, link.folder], `Link remote ${text}`).toEqual([text, true, null]); // Link.folder is a 0..1 END: absent = null (plan R3 rule 5, Tron-approved; oopPO ruling 1 class, ruling 5 diagnosis 2026-10-14)
     }
     for (const text of local) {
       const link = Link.parse(text);
-      expect([link.toString(), link.ior, link.relativePath], `Link local ${text}`).toEqual([text, undefined, text]);
+      expect([link.toString(), link.ior, link.relativePath], `Link local ${text}`).toEqual([text, null, text]); // Link.ior is a 0..1 END: absent = null (plan R3 rule 5, Tron-approved; oopPO ruling 1 class, ruling 5 diagnosis 2026-10-14)
     }
   });
 
