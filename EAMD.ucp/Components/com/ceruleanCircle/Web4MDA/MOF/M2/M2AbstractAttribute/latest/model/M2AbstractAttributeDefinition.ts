@@ -30,6 +30,23 @@ export class M2AbstractAttributeDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '55394520-bbf6-46e7-a82e-eb799957d0e7',
+          name: 'notationType',
+          returnType: 'string',
+          body: [
+            'const a = this.attribute;',
+            "if (a.type !== '') return a.type;",
+            'const v = a.initializer.trim();',
+            "if (/^(['\"`])[\\s\\S]*\\1$/.test(v)) return 'string';",
+            "if (v === 'true' || v === 'false') return 'boolean';",
+            "if (/^-?\\d+n$/.test(v)) return 'bigint';",
+            "if (/^-?\\d[\\d_]*(?:\\.\\d+)?(?:e[+-]?\\d+)?$/i.test(v)) return 'number';",
+            "return '';",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: 'a5ee1562-83fe-4cd6-bd2e-2d78db41d25c',
           name: 'toSource',
           returnType: 'string',

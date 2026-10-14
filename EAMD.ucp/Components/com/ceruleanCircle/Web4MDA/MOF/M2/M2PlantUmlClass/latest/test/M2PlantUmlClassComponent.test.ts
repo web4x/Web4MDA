@@ -48,7 +48,7 @@ describe('M2PlantUmlClass.componentSource — U3a renderer', () => {
   });
 
   it('every box carries the THREE U2 section headers (ONE renderer, ruling 3)', () => {
-    for (const header of ['== Attributes ==', '== Properties ==', '== Methods ==']) expect(lines.filter((l) => l.trim() === header).length, header).toBe(5);
+    for (const header of ['== Attributes ==', '== Properties ==', '== Relationships ==', '== Collections ==', '== Methods ==']) expect(lines.filter((l) => l.trim() === header).length, header).toBe(5); // spec/puml.md rule 2: all five headers
   });
 
   it('places the five sets by DIRECTIONAL edges: above -up-|>, left -left->, right <-right-, below -up-|>', () => {

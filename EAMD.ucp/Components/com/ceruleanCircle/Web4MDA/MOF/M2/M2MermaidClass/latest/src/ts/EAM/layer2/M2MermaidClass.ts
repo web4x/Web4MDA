@@ -32,10 +32,7 @@ export class M2MermaidClass extends M2ES2020Class {
     if (c.isInterface) return this.interfaceSource(c);
     const lines = ['classDiagram', `  %% ${c.name} — M1 class ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`];
     if (c.isAbstract) lines.push('    <<abstract>>');
-    for (const a of c.attributes) lines.push(this.attributeLine(a));
-    lines.push('    +constructor()');
-    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
-    for (const m of c.methods) lines.push(...this.methodLines(m, c));
+    lines.push(...this.memberLines(c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
     for (const i of c.interfaces) lines.push(`  ${this.bare(i)} <|.. ${c.name}`);
@@ -45,11 +42,23 @@ export class M2MermaidClass extends M2ES2020Class {
   /** `<<interface>>` stereotype, no constructor. */
   protected interfaceSource(c: ClassModel): string {
     const lines = ['classDiagram', `  %% ${c.name} — M1 interface ${c.uuid}`, `  class ${c.name}${c.typeParameters.length === 0 ? '' : `~${c.typeParameters.map((t) => t.split(' ')[0] ?? t).join(', ')}~`} {`, '    <<interface>>'];
-    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
-    for (const m of c.methods) lines.push(...this.methodLines(m, c));
+    lines.push(...this.memberLines(c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
     return lines.join('\n') + '\n';
+  }
+
+  /** The box members in spec/puml.md rule-2 ORDER (Mermaid has no section headers, so parity is the order): attributes, properties, relationships, collections, the constructor (a class only), methods. */
+  private memberLines(c: ClassModel): string[] {
+    const ends = this.ends(c).map((r) => this.end(r));
+    const lines: string[] = [];
+    for (const a of c.attributes) lines.push(this.attributeLine(a));
+    for (const g of c.methods.filter((m) => m.isGetter)) lines.push(...this.methodLines(g, c));
+    for (const e of ends.filter((x) => !x.isMany)) lines.push(...this.relationshipMemberLines(e, c));
+    for (const e of ends.filter((x) => x.isMany)) lines.push(...this.relationshipMemberLines(e, c));
+    if (!c.isInterface) lines.push('    +constructor()');
+    for (const m of c.methods.filter((x) => !x.isGetter)) lines.push(...this.methodLines(m, c));
+    return lines;
   }
 
   protected override defaults(): Init<ClassModel> {

@@ -29,6 +29,18 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return this.model instanceof AttributeModel ? this.model : new AttributeModel();
   }
 
+  /** The type a diagram SHOWS (spec/puml.md rule 1): the declared type, else the primitive its initializer literal derives; '' when none. */
+  get notationType(): string {
+    const a = this.attribute;
+    if (a.type !== '') return a.type;
+    const v = a.initializer.trim();
+    if (/^(['"`])[\s\S]*\1$/.test(v)) return 'string';
+    if (v === 'true' || v === 'false') return 'boolean';
+    if (/^-?\d+n$/.test(v)) return 'bigint';
+    if (/^-?\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(v)) return 'number';
+    return '';
+  }
+
   /** The attribute as a language-independent fact: `name[: type][ = initializer]`. */
   toSource(): string {
     const a = this.attribute;

@@ -24,7 +24,7 @@ export class M2MermaidAttributeDefinition {
           returnType: 'string',
           body: [
             'const a = this.attribute;',
-            "const type = a.type === '' ? '' : `${a.type.replace(/[<>[\\]]/g, '~')} `;",
+            "const type = this.notationType === '' ? '' : `${this.notationType.replace(/[<>[\\]]/g, '~')} `; // spec/puml.md rule 1 parity: the declared or derived type",
             "return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${type}${a.name}${a.isStatic ? '$' : ''}`;",
           ],
           visibility: 'public',
