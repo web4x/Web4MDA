@@ -111,6 +111,40 @@ const models = new Map<string, ModelCtor>();
 const concrete = new Map<string, Ctor>();
 const ends: End[] = [];
 
+/**
+ * REAL instances of every part-end target (oopPO ruling 2026-10-14: discovery predates PARTS — fix discovery, never exempt a
+ * type): DERIVED by walking the catalogued class models through their generated `partEnds` (attributes, methods, relationships,
+ * typeAliases, states → a method's parameters …), never a hand list. A part-end target has no self-initialising `init()`;
+ * the catalog already HOLDS its instances.
+ */
+class PartInstances {
+  private found: object[] = [];
+
+  constructor() {}
+
+  init(roots: readonly object[]): this {
+    const walk = (m: object): void => {
+      for (const end of Object.keys((Reflect.get(m.constructor, 'partEnds') as Record<string, string> | undefined) ?? {})) {
+        const value: unknown = Reflect.get(m, end);
+        for (const v of Array.isArray(value) ? value : [value]) {
+          if (v === null || typeof v !== 'object') continue;
+          this.found.push(v);
+          walk(v);
+        }
+      }
+    };
+    roots.forEach(walk);
+    return this;
+  }
+
+  /** The first discovered instance OF `type` (its exact class or a subclass), or undefined. */
+  of(type: Function): object | undefined {
+    return this.found.find((v) => v instanceof type);
+  }
+}
+
+const parts = new PartInstances().init(catalog.classes());
+
 /** An instance of `target`: itself when it builds, else the first concrete catalog subclass that does (an abstract target). */
 const build = async (target: string): Promise<{ value: unknown; type: Function }> => {
   const type = (await live(target)) as Function;
@@ -121,6 +155,8 @@ const build = async (target: string): Promise<{ value: unknown; type: Function }
       // abstract or not self-initialising — try the next concrete subclass
     }
   }
+  const real = parts.of(type); // a PART-end target: a real instance the catalog holds (derived from partEnds)
+  if (real !== undefined) return { value: real, type };
   throw new Error(`TypedReferences: no buildable instance of '${target}' in the catalog`);
 };
 
