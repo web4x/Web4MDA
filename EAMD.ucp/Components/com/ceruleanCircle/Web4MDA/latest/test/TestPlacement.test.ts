@@ -290,7 +290,7 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
 /**
  * H5m-3: the component whose behaviour a test's ASSERTIONS check. Each `expect(…)` argument is credited to every component
  * it reads: an imported name → its component's `src/`, a local built from such names inherits it (fixpoint). Pure TOOL
- * helpers — Scratch (fixture paths), Child (process runner), Generated and Source (file readers) — are no subject unless
+ * helpers — Scratch (fixture paths), Child (process runner), Generated and Source (file readers), TrackedTree (tracked-file list reader) — are no subject unless
  * the test is NAMED after them; other test helpers count as test-support subjects ('test-support:<Helper>').
  */
 class AssertionSubject {
