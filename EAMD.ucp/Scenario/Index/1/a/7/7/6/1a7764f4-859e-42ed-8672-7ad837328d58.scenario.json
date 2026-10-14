@@ -15,6 +15,7 @@
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
+    "position": -1,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_M3Attribute.1a7764f4-859e-42ed-8672-7ad837328d58.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2ES2020Attribute/latest/model/scenarios/M2ES2020Attribute/M2AbstractRelationship/uses_M3Attribute.scenario.json"

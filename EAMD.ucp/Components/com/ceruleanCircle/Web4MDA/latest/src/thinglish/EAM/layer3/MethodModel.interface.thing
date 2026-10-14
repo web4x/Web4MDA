@@ -4,7 +4,6 @@ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 dependency com.ceruleanCircle.Web4MDA.ParameterModel.latest
 
 interface MethodModel extends ItemModel {
-  attribute parameters: ParameterModel[] = []
   attribute returnType: string = ''
   attribute body: string[] = []
   attribute visibility: 'public' | 'protected' | 'private' = 'public'
@@ -14,4 +13,5 @@ interface MethodModel extends ItemModel {
   attribute isAsync: boolean = false
   attribute isGetter: boolean = false
   attribute typeParameters: string[] = []
+  collection parameters?: ParameterModel part
 }

@@ -15,6 +15,7 @@
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
+    "position": -1,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_NpmDependencyModel.16371a78-a7fb-48a1-8ec0-dc43fff659a1.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/NpmDependency/latest/model/scenarios/NpmDependency/M2AbstractRelationship/uses_NpmDependencyModel.scenario.json"

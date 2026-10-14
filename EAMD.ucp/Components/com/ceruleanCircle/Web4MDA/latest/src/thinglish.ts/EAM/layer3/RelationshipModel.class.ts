@@ -1,13 +1,14 @@
 import { ItemModel } from './ItemModel.class.js';
 
 export class RelationshipModel extends ItemModel {
-  kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
+  kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
   source: string = '';
   target: string = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';
   redefines: string = '';
   initializer: string = '';
   isTypeOnly: boolean = false;
+  position: number = Defaults.position;
   constructor() {
     super();
   }

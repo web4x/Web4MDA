@@ -15,6 +15,7 @@
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
+    "position": -1,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_SecureTransportModel.4197a33d-2ca1-4736-bd97-070f10e0cb37.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/Ior/SecureTransport/latest/model/scenarios/SecureTransport/M2AbstractRelationship/uses_SecureTransportModel.scenario.json"

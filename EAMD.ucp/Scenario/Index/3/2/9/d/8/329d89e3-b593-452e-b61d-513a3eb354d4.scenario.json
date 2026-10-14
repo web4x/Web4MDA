@@ -15,6 +15,7 @@
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
+    "position": -1,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_DefaultFolder.329d89e3-b593-452e-b61d-513a3eb354d4.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFolder/latest/model/scenarios/NodeJSFolder/M2AbstractRelationship/uses_DefaultFolder.scenario.json"

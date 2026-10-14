@@ -3,11 +3,11 @@
 abstract class ModelUnit extends Model {
   == Attributes ==
   +uuid: string
-  +references: RelationshipModel[]
   +name: string
   == Properties ==
   == Relationships ==
   == Collections ==
+  +references: RelationshipModel [0..n]
   == Methods ==
   +constructor()
 }

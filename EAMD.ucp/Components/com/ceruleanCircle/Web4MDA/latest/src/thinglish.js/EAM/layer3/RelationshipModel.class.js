@@ -8,6 +8,7 @@ export class RelationshipModel extends ItemModel {
   redefines = '';
   initializer = '';
   isTypeOnly = false;
+  position = Defaults.position;
   constructor() {
     super();
   }

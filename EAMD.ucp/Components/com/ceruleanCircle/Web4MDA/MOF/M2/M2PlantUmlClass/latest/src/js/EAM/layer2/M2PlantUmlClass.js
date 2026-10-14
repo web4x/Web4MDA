@@ -78,7 +78,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
 
   relationshipLines(nodes) {
     const shown = new Set(nodes.map((n) => n.name));
-    return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' ? '*--' : '-->'} "${r.name} ${r.multiplicity}" ${this.bare(r.target)}`));
+    return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' || r.kind === 'part' ? '*--' : '-->'} "${r.name} ${r.multiplicity}" ${this.bare(r.target)}`));
   }
 
   alias(units, uuid) {

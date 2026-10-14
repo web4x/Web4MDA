@@ -1,7 +1,6 @@
 classDiagram
   %% MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
   class MethodModel {
-    +ParameterModel~~ parameters
     +string returnType
     +string~~ body
     +'public' | 'protected' | 'private' visibility
@@ -11,6 +10,7 @@ classDiagram
     +boolean isAsync
     +boolean isGetter
     +string~~ typeParameters
+    +List~ParameterModel~ parameters
     +constructor()
   }
   ItemModel <|-- MethodModel

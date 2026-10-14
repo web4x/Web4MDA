@@ -1,5 +1,5 @@
 {
-  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1",
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1",
   "model": {
     "uuid": "f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1",
     "references": [],
@@ -8,16 +8,17 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "type": "RelationshipModel[]",
-    "visibility": "public",
-    "initializer": "[]",
-    "fallbacks": [],
-    "isOverride": false,
-    "isStatic": false,
-    "isReadonly": false,
+    "kind": "part",
+    "source": "ClassModel",
+    "target": "RelationshipModel",
+    "multiplicity": "0..n",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "position": 12,
     "links": [
-      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/relationships.f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/ClassModel/M2AbstractAttribute/relationships.scenario.json"
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/relationships.f04bbe8a-d99d-4a38-9f52-13fa49ca6cc1.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/ClassModel/M2AbstractRelationship/relationships.scenario.json"
     ],
     "copies": []
   },

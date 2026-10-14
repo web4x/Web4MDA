@@ -4,11 +4,12 @@ class Defaults {
   == Attributes ==
   -{static} displayNames: Map<string, string>
   == Properties ==
-  +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']
+  +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position']
   +{static} icon: string
   +{static} badge: string
   +{static} description: string
   +{static} version: string
+  +{static} position: number
   == Relationships ==
   == Collections ==
   == Methods ==

@@ -3,8 +3,8 @@ classDiagram
   class ModelUnit {
     <<abstract>>
     +string uuid
-    +RelationshipModel~~ references
     +string name
+    +List~RelationshipModel~ references
     +constructor()
   }
   Model <|-- ModelUnit

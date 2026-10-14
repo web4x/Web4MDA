@@ -1,3 +1,4 @@
+import { Defaults } from '../layer2/Defaults.js';
 import { ItemModel } from './ItemModel.js';
 
 /**
@@ -8,16 +9,19 @@ import { ItemModel } from './ItemModel.js';
  * M3: `M3Class contains M3Attribute`; M1: `Tree parent: Tree 0..1`, `Container children: T 0..n`. `name` is the end's name;
  * `redefines` names an inherited end this one narrows (UML redefinition — none in use since containment became an added capability).
  * `dependency` is a BIDIRECTIONAL relationship: its opposite end (the `dependants`) is DERIVED by M3Relationship.opposite(name),
- * never stored (plan d729ecd I2).
+ * never stored (plan d729ecd I2). A `part` (oopPO ruling 2) is composition by value, stored as a sub-scenario (spec/model-json.md
+ * rule C). `position` is the end's DECLARED place among its class's own fields (0-based; -1 = after the attributes, in
+ * relationship order) — field order is model information (oopPO ruling A1): the renderer merges attributes + ends by it.
  */
 export class RelationshipModel extends ItemModel {
-  kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
+  kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = '';
   source: string = '';
   target: string = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';
   redefines: string = '';
   initializer: string = '';
   isTypeOnly: boolean = false;
+  position: number = Defaults.position;
 
   constructor() {
     super();

@@ -10,13 +10,13 @@ classDiagram
     +boolean isEntry
     +string~~ typeParameters
     +Record~string, string~~~ typeArguments
-    +ImportModel~~ imports
-    +AttributeModel~~ attributes
-    +MethodModel~~ methods
-    +RelationshipModel~~ relationships
-    +TypeAliasModel~~ typeAliases
     +superclass string
     +interfaces string[]
+    +List~ImportModel~ imports
+    +List~AttributeModel~ attributes
+    +List~MethodModel~ methods
+    +List~RelationshipModel~ relationships
+    +List~TypeAliasModel~ typeAliases
     +constructor()
     +sourceUnit(packageQualifiedName) string
     -bound(target) string

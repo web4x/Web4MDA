@@ -20,7 +20,7 @@ export class RelationshipModelDefinition {
         new AttributeModel().init({
           uuid: 'd0057cb5-2263-4007-a147-3c3bd48fbf01',
           name: 'kind',
-          type: "'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''",
+          type: "'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''",
           visibility: 'public',
           initializer: "''",
         }),
@@ -65,6 +65,13 @@ export class RelationshipModelDefinition {
           type: 'boolean',
           visibility: 'public',
           initializer: 'false',
+        }),
+        new AttributeModel().init({
+          uuid: '6a34d5fd-b5da-40f6-b25d-0e2f636c64d0',
+          name: 'position',
+          type: 'number',
+          visibility: 'public',
+          initializer: 'Defaults.position',
         }),
       ],
       relationships: [

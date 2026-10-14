@@ -15,6 +15,7 @@
     "redefines": "",
     "initializer": "",
     "isTypeOnly": false,
+    "position": -1,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_ItemModel.02aea013-2775-4b33-b06e-e380afd7ca4b.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/RadicalOopGate/latest/model/scenarios/RadicalOopGateModel/M2AbstractRelationship/uses_ItemModel.scenario.json"

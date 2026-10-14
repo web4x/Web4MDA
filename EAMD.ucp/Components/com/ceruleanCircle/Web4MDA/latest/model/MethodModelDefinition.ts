@@ -18,13 +18,6 @@ export class MethodModelDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       attributes: [
         new AttributeModel().init({
-          uuid: '284b1b95-f5c0-4169-8845-86e075c95cc7',
-          name: 'parameters',
-          type: 'ParameterModel[]',
-          visibility: 'public',
-          initializer: '[]',
-        }),
-        new AttributeModel().init({
           uuid: 'ae95a4b1-8039-4dd4-acad-f5b524ad9223',
           name: 'returnType',
           type: 'string',
@@ -118,6 +111,17 @@ export class MethodModelDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '284b1b95-f5c0-4169-8845-86e075c95cc7',
+          name: 'parameters',
+          kind: 'part',
+          source: 'MethodModel',
+          target: 'ParameterModel',
+          multiplicity: '0..n',
+          redefines: '',
+          initializer: '',
+          position: 0,
         }),
       ],
     });

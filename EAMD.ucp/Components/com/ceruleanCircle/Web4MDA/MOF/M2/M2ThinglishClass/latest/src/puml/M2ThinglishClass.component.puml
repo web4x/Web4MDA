@@ -55,6 +55,7 @@ class M2ES2020Class {
   +importLine(i: ImportModel, c: ClassModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #fieldEnds(c: ClassModel): RelationshipModel[]
+  #fieldLines(c: ClassModel): string[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]

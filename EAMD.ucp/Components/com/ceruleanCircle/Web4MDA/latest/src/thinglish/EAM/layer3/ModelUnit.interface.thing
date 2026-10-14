@@ -5,6 +5,6 @@ dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 
 interface ModelUnit extends Model {
   attribute uuid: string = crypto.randomUUID()
-  attribute references: RelationshipModel[] = []
   attribute name: string = ''
+  collection references?: RelationshipModel part
 }

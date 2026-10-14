@@ -11,16 +11,16 @@ class ClassModel extends ItemModel {
   +isEntry: boolean
   +typeParameters: string[]
   +typeArguments: Record<string, string[]>
-  +imports: ImportModel[]
-  +attributes: AttributeModel[]
-  +methods: MethodModel[]
-  +relationships: RelationshipModel[]
-  +typeAliases: TypeAliasModel[]
   == Properties ==
   +superclass: string
   +interfaces: string[]
   == Relationships ==
   == Collections ==
+  +imports: ImportModel [0..n]
+  +attributes: AttributeModel [0..n]
+  +methods: MethodModel [0..n]
+  +relationships: RelationshipModel [0..n]
+  +typeAliases: TypeAliasModel [0..n]
   == Methods ==
   +constructor()
   +sourceUnit(packageQualifiedName: string): string

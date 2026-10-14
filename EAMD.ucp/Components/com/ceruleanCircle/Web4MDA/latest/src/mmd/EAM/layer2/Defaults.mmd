@@ -2,11 +2,12 @@ classDiagram
   %% Defaults — M1 class 45ac12ad-2428-425e-8402-b613669cc607
   class Defaults {
     -Map~string, string~ displayNames$
-    +defaulted$ readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']
+    +defaulted$ readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position']
     +icon$ string
     +badge$ string
     +description$ string
     +version$ string
+    +position$ number
     +constructor()
     +displayNameOf(name)$ string
   }

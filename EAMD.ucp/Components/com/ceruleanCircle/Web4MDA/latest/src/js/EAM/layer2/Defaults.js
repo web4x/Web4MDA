@@ -11,7 +11,7 @@ export class Defaults {
   }
 
   static get defaulted() {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];
   }
 
   static displayNameOf(name) {
@@ -36,5 +36,9 @@ export class Defaults {
 
   static get version() {
     return 'latest';
+  }
+
+  static get position() {
+    return -1;
   }
 }

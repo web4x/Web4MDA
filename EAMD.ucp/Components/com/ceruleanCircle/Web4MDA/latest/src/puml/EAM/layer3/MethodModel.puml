@@ -2,7 +2,6 @@
 ' MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
 class MethodModel extends ItemModel {
   == Attributes ==
-  +parameters: ParameterModel[]
   +returnType: string
   +body: string[]
   +visibility: 'public' | 'protected' | 'private'
@@ -15,6 +14,7 @@ class MethodModel extends ItemModel {
   == Properties ==
   == Relationships ==
   == Collections ==
+  +parameters: ParameterModel [0..n]
   == Methods ==
   +constructor()
 }

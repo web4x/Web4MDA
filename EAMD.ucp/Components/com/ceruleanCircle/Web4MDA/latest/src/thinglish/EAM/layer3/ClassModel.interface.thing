@@ -18,11 +18,11 @@ interface ClassModel extends ItemModel {
   attribute isEntry: boolean = false
   attribute typeParameters: string[] = []
   attribute typeArguments: Record<string, string[]> = {}
-  attribute imports: ImportModel[] = []
-  attribute attributes: AttributeModel[] = []
-  attribute methods: MethodModel[] = []
-  attribute relationships: RelationshipModel[] = []
-  attribute typeAliases: TypeAliasModel[] = []
+  collection imports?: ImportModel part
+  collection attributes?: AttributeModel part
+  collection methods?: MethodModel part
+  collection relationships?: RelationshipModel part
+  collection typeAliases?: TypeAliasModel part
 
   property superclass: string get {
     const g = this.relationships.find((r) => r.kind === 'generalization');

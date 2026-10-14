@@ -2,13 +2,14 @@
 ' RelationshipModel — M1 class 2e178ab2-9874-4947-8497-9143fbda4f23
 class RelationshipModel extends ItemModel {
   == Attributes ==
-  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''
+  +kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''
   +source: string
   +target: string
   +multiplicity: '0..1' | '0..n' | '1' | '1..n' | ''
   +redefines: string
   +initializer: string
   +isTypeOnly: boolean
+  +position: number
   == Properties ==
   == Relationships ==
   == Collections ==

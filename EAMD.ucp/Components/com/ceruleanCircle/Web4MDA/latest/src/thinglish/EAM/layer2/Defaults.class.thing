@@ -3,8 +3,8 @@ namespace com.ceruleanCircle.Web4MDA
 class Defaults {
   static private readonly attribute displayNames: Map<string, string> = new Map()
 
-  static property defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] get {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
+  static property defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'] get {
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];
   }
 
   static property icon: string get {
@@ -21,6 +21,10 @@ class Defaults {
 
   static property version: string get {
     return 'latest';
+  }
+
+  static property position: number get {
+    return -1;
   }
 
   static displayNameOf(name: string): string {

@@ -343,8 +343,7 @@ export class M2ES2020ClassDefinition {
             "if (lines.length > 0) lines.push('');",
             'lines.push(...this.typeAliasLines(c));',
             'lines.push(this.classHeader(c));',
-            'for (const a of c.attributes) lines.push(this.attributeLine(a));',
-            'if (!c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipFieldLines(this.end(r)));',
+            'lines.push(...this.fieldLines(c));',
             'lines.push(...this.constructorLines(c));',
             'if (c.isInterface) for (const r of this.fieldEnds(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));',
             'for (const m of c.methods.filter((m) => this.renders(m))) {',
@@ -428,7 +427,7 @@ export class M2ES2020ClassDefinition {
           ],
           returnType: 'RelationshipModel[]',
           body: [
-            "return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy') && r.name !== '');",
+            "return c.relationships.filter((r) => (r.kind === 'contains' || r.kind === 'containedBy' || r.kind === 'part') && r.name !== '');",
           ],
           visibility: 'protected',
         }),
@@ -446,6 +445,28 @@ export class M2ES2020ClassDefinition {
           returnType: 'RelationshipModel[]',
           body: [
             'return this.ends(c).filter((r) => !c.methods.some((m) => m.name === r.name));',
+          ],
+          visibility: 'protected',
+        }),
+        new MethodModel().init({
+          uuid: '538e6d67-2f4f-466d-bc9d-d54d85ea8305',
+          name: 'fieldLines',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '4818e385-d4dc-4a55-9a18-2a0365cf565f',
+              name: 'c',
+              type: 'ClassModel',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'string[]',
+          body: [
+            'const fields = c.attributes.map((a) => [this.attributeLine(a)]);',
+            'if (c.isInterface) return fields.flat();',
+            'const ends = this.fieldEnds(c);',
+            'for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));',
+            'for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));',
+            'return fields.flat();',
           ],
           visibility: 'protected',
         }),

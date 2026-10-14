@@ -9,7 +9,7 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "typeParameters": [],
-    "definition": "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version'",
+    "definition": "'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version' | 'position'",
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractTypeAlias/latest/DefaultedKey.428416c5-b6c1-42e2-a6bf-00f8ffb096d2.scenario.json",
       "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/Model/M2AbstractTypeAlias/DefaultedKey.scenario.json"

@@ -10,8 +10,8 @@ export class Defaults {
     return 'com.ceruleanCircle.Web4MDA';
   }
 
-  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'] {
-    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];
+  static get defaulted(): readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'] {
+    return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];
   }
 
   static displayNameOf(name: string): string {
@@ -36,5 +36,9 @@ export class Defaults {
 
   static get version(): string {
     return 'latest';
+  }
+
+  static get position(): number {
+    return -1;
   }
 }

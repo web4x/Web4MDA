@@ -9,9 +9,9 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [],
-    "returnType": "readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']",
+    "returnType": "readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position']",
     "body": [
-      "return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version'];"
+      "return ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position'];"
     ],
     "visibility": "public",
     "isStatic": true,

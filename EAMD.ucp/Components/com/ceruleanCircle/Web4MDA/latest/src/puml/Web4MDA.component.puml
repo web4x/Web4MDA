@@ -37,16 +37,16 @@ class ClassModel {
   +isEntry: boolean
   +typeParameters: string[]
   +typeArguments: Record<string, string[]>
-  +imports: ImportModel[]
-  +attributes: AttributeModel[]
-  +methods: MethodModel[]
-  +relationships: RelationshipModel[]
-  +typeAliases: TypeAliasModel[]
   == Properties ==
   +superclass: string
   +interfaces: string[]
   == Relationships ==
   == Collections ==
+  +imports: ImportModel [0..n]
+  +attributes: AttributeModel [0..n]
+  +methods: MethodModel [0..n]
+  +relationships: RelationshipModel [0..n]
+  +typeAliases: TypeAliasModel [0..n]
   == Methods ==
   +constructor()
   +sourceUnit(packageQualifiedName: string): string
@@ -117,7 +117,6 @@ abstract class ItemModel {
 }
 class MethodModel {
   == Attributes ==
-  +parameters: ParameterModel[]
   +returnType: string
   +body: string[]
   +visibility: 'public' | 'protected' | 'private'
@@ -130,6 +129,7 @@ class MethodModel {
   == Properties ==
   == Relationships ==
   == Collections ==
+  +parameters: ParameterModel [0..n]
   == Methods ==
   +constructor()
 }
@@ -148,11 +148,11 @@ abstract class Model {
 abstract class ModelUnit {
   == Attributes ==
   +uuid: string
-  +references: RelationshipModel[]
   +name: string
   == Properties ==
   == Relationships ==
   == Collections ==
+  +references: RelationshipModel [0..n]
   == Methods ==
   +constructor()
 }
@@ -185,13 +185,14 @@ interface Process {
 }
 class RelationshipModel {
   == Attributes ==
-  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''
+  +kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''
   +source: string
   +target: string
   +multiplicity: '0..1' | '0..n' | '1' | '1..n' | ''
   +redefines: string
   +initializer: string
   +isTypeOnly: boolean
+  +position: number
   == Properties ==
   == Relationships ==
   == Collections ==
@@ -260,11 +261,12 @@ class Defaults {
   == Attributes ==
   -{static} displayNames: Map<string, string>
   == Properties ==
-  +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']
+  +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version', 'position']
   +{static} icon: string
   +{static} badge: string
   +{static} description: string
   +{static} version: string
+  +{static} position: number
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -632,6 +634,7 @@ class M2ES2020Class <<component>> {
   +importLine(i: ImportModel, c: ClassModel): string
   #ends(c: ClassModel): RelationshipModel[]
   #fieldEnds(c: ClassModel): RelationshipModel[]
+  #fieldLines(c: ClassModel): string[]
   #end(r: RelationshipModel): M2AbstractRelationship
   #relationshipFieldLines(end: M2AbstractRelationship): string[]
   #relationshipMemberLines(_end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -1601,6 +1604,13 @@ Web4MDA <-right- Namespace : usedBy
 Web4MDA <-right- Version : usedBy
 UcpComponent *-- "children 0..n" UcpUnit
 UcpUnit --> "parent 0..1" Tree
+ClassModel *-- "imports 0..n" ImportModel
+ClassModel *-- "attributes 0..n" AttributeModel
+ClassModel *-- "methods 0..n" MethodModel
+ClassModel *-- "relationships 0..n" RelationshipModel
+ClassModel *-- "typeAliases 0..n" TypeAliasModel
 Folder *-- "children 0..n" File
+MethodModel *-- "parameters 0..n" ParameterModel
+ModelUnit *-- "references 0..n" RelationshipModel
 Tree --> "parent 0..1" Tree
 @enduml
