@@ -1,12 +1,13 @@
 // vitest-solo: AC6 layout conformance walks + loads EVERY catalogued class — contention-sensitive (oopTester timeout-class-c41c2a8)
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, isAbsolute, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { Interface } from '../../../../../latest/src/ts/EAM/layer2/Interface.js';
 import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { M1Catalog } from '../../../M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M1Layout } from '../src/ts/EAM/layer2/M1Layout.js';
+import { M1ComponentView } from '../../../M1ComponentView/latest/src/ts/EAM/layer2/M1ComponentView.js';
 import { UcpComponent } from '../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 import { UcpUnit } from '../../../../../latest/src/ts/EAM/layer2/UcpUnit.js';
 import { View } from '../../../../../latest/src/ts/EAM/layer3/View.js';
@@ -210,6 +211,43 @@ class RelativeNamespace {
   }
 }
 
+/**
+ * AC6 (oopPO 2026-10-14, anchor 07e6c764): the per-component diagrams the layout must hold, DERIVED from the SAME model
+ * M1ComponentView renders — its `isComponent` selection over the same classes, placed by the layout's `componentFolder`,
+ * exactly as `M1ComponentView.generateAll` writes them. ONE source, never a hand list; nothing exempted.
+ */
+class ComponentDiagrams {
+  private expected: string[] = [];
+  constructor() {}
+  async init(catalog: M1Catalog): Promise<this> {
+    await M1Layout.load(catalog); // the SAME loaded layout generateAll renders with
+    const layout = catalog.homeLayout('');
+    const view = new M1ComponentView();
+    const at = (p: string): string => (isAbsolute(p) ? relative(process.cwd(), p) : p);
+    for (const c of [...catalog.classes(), catalog.placedModel()].filter((m) => view.isComponent(m, layout)))
+      for (const language of ['puml', 'svg']) this.expected.push(`${at(layout.componentFolder(c.name, 'src', language).path)}/${c.name}.component.${language}`);
+    this.expected.sort();
+    return this;
+  }
+  isDiagram(f: string): boolean {
+    return /\.component\.(puml|svg)$/.test(f);
+  }
+  get all(): string[] {
+    return [...this.expected];
+  }
+  /** Diagrams on disk the model does NOT produce — the hazard this gate names (failable: seed one, it is named). */
+  unexplained(onDisk: string[]): string[] {
+    return onDisk.filter((f) => !this.expected.includes(f));
+  }
+  /**
+   * Components the model renders whose `.component.puml` is absent. Presence is gated for the PlantUML source; an SVG may be
+   * a VISIBLE NAMED SKIP (HTTP 414 server URL limit, oopPO ruling d), but every SVG present must still be one the model produces.
+   */
+  missing(onDisk: string[]): string[] {
+    return this.expected.filter((f) => f.endsWith('.component.puml') && !onDisk.includes(f));
+  }
+}
+
 describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4–8)', () => {
   const catalog = new M1Catalog().init();
   const classes = catalog.classes();
@@ -249,10 +287,16 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     const expected = [...classes.flatMap((c) => oracle.files(c.name, c.isInterface)), ...placed].filter(notHeld).sort();
     expect(generated.filter((f) => !notHeld(f)), `the held ${held} is never GENERATED`).toEqual([]);
     const classFiles = generated.filter((f) => /\/src\/[^/]+\/EAM\/layer\d\//.test(f) && !/\/src\/oosh\//.test(f));
-    const skipped = generated.filter((f) => !classFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
+    // the per-component diagrams: CHECKED against the set the SAME model M1ComponentView renders derives (oopPO AC6, 2026-10-14)
+    const diagrams = await new ComponentDiagrams().init(catalog);
+    const componentFiles = generated.filter((f) => diagrams.isDiagram(f));
+    expect(diagrams.all.filter((f) => f.endsWith('.component.puml')).length, 'derived, not vacuous: the model renders component diagrams').toBeGreaterThan(0);
+    expect(diagrams.unexplained(componentFiles), 'every .component diagram is one the model M1ComponentView renders produces').toEqual([]);
+    expect(diagrams.missing(componentFiles), 'every component the model renders has its .component.puml').toEqual([]);
+    const skipped = generated.filter((f) => !classFiles.includes(f) && !componentFiles.includes(f)); // package diagrams, the M0 sample, the OOSH target — not class units
     expect([...classFiles].sort()).toEqual(expected);
-    const report = { CHECKED: classFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
-    expect(report).toEqual({ CHECKED: expected.length, SKIPPED: skipped.length, TOTAL: expected.length + skipped.length });
+    const report = { CHECKED: classFiles.length + componentFiles.length, SKIPPED: skipped.length, TOTAL: generated.length };
+    expect(report).toEqual({ CHECKED: expected.length + componentFiles.length, SKIPPED: skipped.length, TOTAL: expected.length + componentFiles.length + skipped.length });
     // oopTester Step B: the per-class count is DERIVED from the GENERATOR (its home directories minus the two that hold no
     // class units — oosh, sample: the same two the SKIPPED rule below names) and must MATCH the independent oracle — a
     // language added to one side only is RED (two sources, never a hand ×N).
@@ -310,6 +354,22 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
       const folder = parent instanceof UcpComponent ? parent.children.find((f) => f instanceof UcpComponent && f.name === owner) : undefined;
       expect(folder?.constructor.name, owner).toBe(owner);
     }
+  });
+
+  it('AC6 component diagrams are failable: a .component diagram the model does NOT produce (a non-component class) is named — RED; a removed component .puml is named', async () => {
+    const diagrams = await new ComponentDiagrams().init(catalog);
+    const layout = catalog.homeLayout('');
+    const view = new M1ComponentView();
+    const unit = classes.find((c) => !view.isComponent(c, layout)); // DERIVED: a class the model renders no diagram for
+    expect(unit, 'a non-component class exists — the seed is real').toBeDefined();
+    if (unit === undefined) return;
+    const real = diagrams.all.find((f) => f.endsWith('.component.puml'));
+    expect(real, 'the model renders at least one component diagram').toBeDefined();
+    if (real === undefined) return;
+    const seed = real.replace(/[^/]+\.component\.puml$/, `${unit.name}.component.puml`); // a diagram the model does not produce
+    expect(diagrams.unexplained(diagrams.all), 'the model\'s own set is clean').toEqual([]);
+    expect(diagrams.unexplained([...diagrams.all, seed]), 'the seeded diagram is NAMED').toEqual([seed]);
+    expect(diagrams.missing(diagrams.all.filter((f) => f !== real)), 'a component\'s removed .puml is NAMED').toEqual([real]);
   });
 
   it('AC6 is failable: a class file in the WRONG layer (or the wrong component) is not in the oracle set — RED', async () => {
