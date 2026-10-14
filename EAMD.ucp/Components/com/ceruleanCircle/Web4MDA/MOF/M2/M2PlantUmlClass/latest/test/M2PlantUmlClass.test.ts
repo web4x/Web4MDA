@@ -286,3 +286,61 @@ describe('M2PlantUmlClass R1 — type notation only (rule 1 / P1), five headers 
     expect(box.filter((l) => /^\s*[-+#~]?(\{\w+\} )*ebnf: string$/.test(l)).length, box.join('\n')).toBe(1);
   });
 });
+
+/**
+ * spec/puml.md rule 3 / AC P3 (R2): every relationship END whose target box is in the diagram is ALSO a line, the role name and
+ * multiplicity at the FAR end; a containment (`contains`) end as composition. ORACLE = the MODEL (catalog ends, kind + multiplicity),
+ * never the renderer: for every committed .puml, each shown node's ends to shown targets must appear as EXACTLY ONE such line.
+ */
+class EndLines {
+  private byName = new Map<string, ClassModel>();
+  constructor() {}
+  init(classes: ClassModel[]): this {
+    this.byName = new Map(classes.map((c) => [c.name, c]));
+    return this;
+  }
+  /** Every node a diagram SHOWS: a box (`class X {`) or a graph node (`class X`), by name. */
+  shown(puml: string): Set<string> {
+    return new Set([...puml.matchAll(/^\s*(?:abstract class|class|interface)\s+([\w$]+)/gm)].map((m) => m[1] ?? ''));
+  }
+  /** The line each in-diagram end must have, from the MODEL. */
+  expected(puml: string): Array<{ end: string; line: string }> {
+    const shown = this.shown(puml);
+    return [...shown].flatMap((name) => {
+      const c = this.byName.get(name);
+      if (c === undefined) return []; // a placed / unmodelled node has no ends to draw
+      return c.relationships
+        .filter((r) => (r.kind === 'contains' || r.kind === 'containedBy') && r.name !== '' && shown.has(r.target.replace(/<.*>$/, '')))
+        .map((r) => ({ end: `${c.name}.${r.name}`, line: `${c.name} ${r.kind === 'contains' ? '*--' : '-->'} "${r.name} ${r.multiplicity}" ${r.target.replace(/<.*>$/, '')}` }));
+    });
+  }
+  /** Every in-diagram end NOT drawn as exactly one line — NAMED `<file>: <Class>.<end>`. */
+  findings(file: string, puml: string): string[] {
+    const lines = puml.split('\n').map((l) => l.trim());
+    return this.expected(puml).filter((e) => lines.filter((l) => l === e.line).length !== 1).map((e) => `${file}: ${e.end}`);
+  }
+}
+
+describe('M2PlantUmlClass R2 — relationship LINES, role + multiplicity at the far end (spec/puml.md rule 3, AC P3)', () => {
+  it('P3 — in every committed .puml each end whose target is shown is EXACTLY ONE labelled line; NAMED by file: Class.end', () => {
+    const lines = new EndLines().init(new M1Catalog().init().classes());
+    const files = committed('.puml');
+    const drawn = files.reduce((n, f) => n + lines.expected(readFileSync(f, 'utf8')).length, 0);
+    expect(drawn, 'in-diagram ends across the committed diagrams (non-vacuous)').toBeGreaterThan(5);
+    expect(files.flatMap((f) => lines.findings(f, readFileSync(f, 'utf8')))).toEqual([]);
+  });
+
+  it('P3 is FAILABLE — dropping one end line is RED by Class.end; the renderer draws a self end as a line', () => {
+    const catalog = new M1Catalog().init();
+    const c = catalog.classes().find((x) => x.relationships.some((r) => (r.kind === 'contains' || r.kind === 'containedBy') && r.name !== '' && r.target.replace(/<.*>$/, '') === x.name));
+    if (c === undefined) throw new Error('P3 seed: no catalogued class with a SELF end (Tree parent: Tree) — the seed would be vacuous');
+    const lines = new EndLines().init(catalog.classes());
+    const puml = new M2PlantUmlClass().init().sourceOf(c);
+    const want = lines.expected(puml);
+    expect(want.length, 'the self ends of the seed class').toBeGreaterThan(0);
+    expect(lines.findings('Seed.puml', puml)).toEqual([]);
+    const first = want[0];
+    if (first === undefined) throw new Error('unreachable');
+    expect(lines.findings('Seed.puml', puml.replace(`${first.line}\n`, ''))).toEqual([`Seed.puml: ${first.end}`]);
+  });
+});
