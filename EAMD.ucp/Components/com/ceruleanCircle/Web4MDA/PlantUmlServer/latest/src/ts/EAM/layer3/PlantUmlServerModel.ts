@@ -2,7 +2,7 @@ import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.
 
 /** The model of a PlantUML server: where it is. */
 export class PlantUmlServerModel extends ItemModel {
-  url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089';
+  url: string = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089';
 
   constructor() {
     super();

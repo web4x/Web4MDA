@@ -21,7 +21,7 @@ export class ObjectKeyModelDefinition {
         new AttributeModel().init({
           uuid: 'b7e44c6d-30d6-4430-ac80-2a75f6266a44',
           name: 'instanceUuid',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),

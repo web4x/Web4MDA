@@ -21,7 +21,7 @@ export class SecureTransportModelDefinition {
         new AttributeModel().init({
           uuid: '8140e1b6-1881-4842-97fd-88721dbfc08d',
           name: 'tag',
-          type: '',
+          type: 'number',
           visibility: 'public',
           initializer: '20',
           isOverride: true,
@@ -29,14 +29,14 @@ export class SecureTransportModelDefinition {
         new AttributeModel().init({
           uuid: 'd1de2d56-ebdd-4c8f-a2b1-ae09acfe3090',
           name: 'port',
-          type: '',
+          type: 'number',
           visibility: 'public',
           initializer: '0',
         }),
         new AttributeModel().init({
           uuid: '0d9cc926-e9c1-4dff-8af2-7cf40c1d20ad',
           name: 'tlsRequired',
-          type: '',
+          type: 'boolean',
           visibility: 'public',
           initializer: 'true',
         }),

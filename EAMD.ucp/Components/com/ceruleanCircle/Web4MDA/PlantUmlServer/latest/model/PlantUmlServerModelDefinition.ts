@@ -20,7 +20,7 @@ export class PlantUmlServerModelDefinition {
         new AttributeModel().init({
           uuid: '330377f2-75a7-4153-939f-22a41845a3f1',
           name: 'url',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'",
         }),

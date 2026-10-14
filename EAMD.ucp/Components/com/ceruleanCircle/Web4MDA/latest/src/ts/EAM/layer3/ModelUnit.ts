@@ -9,7 +9,7 @@ import type { RelationshipModel } from './RelationshipModel.js';
 export abstract class ModelUnit extends Model {
   uuid: string = crypto.randomUUID();
   references: RelationshipModel[] = [];
-  name = '';
+  name: string = '';
 
   constructor() {
     super();

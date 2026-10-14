@@ -5,7 +5,7 @@ import { ItemModel } from '../../../../../../latest/src/ts/EAM/layer3/ItemModel.
  * it is 127.0.0.1, always — and neither is the root: the jail is the package root (spec/component-model.md rule 3).
  */
 export class FileServerModel extends ItemModel {
-  port = 0;
+  port: number = 0;
 
   constructor() {
     super();

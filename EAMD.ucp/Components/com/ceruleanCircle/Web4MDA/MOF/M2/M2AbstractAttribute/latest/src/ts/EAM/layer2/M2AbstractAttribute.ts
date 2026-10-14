@@ -41,6 +41,12 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return '';
   }
 
+  /** Convention 10 (R4): the attribute is EXPLICITLY typed and its type is PRIMITIVE — string, number, boolean, bigint, or a union of those and string literals. */
+  get isPrimitive(): boolean {
+    const t = this.attribute.type.trim();
+    return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+  }
+
   /** The attribute as a language-independent fact: `name[: type][ = initializer]`. */
   toSource(): string {
     const a = this.attribute;

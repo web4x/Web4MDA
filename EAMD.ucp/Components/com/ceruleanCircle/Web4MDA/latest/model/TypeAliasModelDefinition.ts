@@ -27,7 +27,7 @@ export class TypeAliasModelDefinition {
         new AttributeModel().init({
           uuid: '6e643854-ff6d-4a06-99b2-d5a61e1f9b48',
           name: 'definition',
-          type: '',
+          type: 'string',
           visibility: 'public',
           initializer: "''",
         }),

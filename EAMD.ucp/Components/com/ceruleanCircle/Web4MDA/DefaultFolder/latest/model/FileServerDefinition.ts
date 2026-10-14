@@ -31,7 +31,7 @@ export class FileServerDefinition {
         new AttributeModel().init({
           uuid: '332700df-3b5e-4a23-8bcb-20e547f37d96',
           name: 'boundPort',
-          type: '',
+          type: 'number',
           visibility: 'private',
           initializer: '0',
         }),
