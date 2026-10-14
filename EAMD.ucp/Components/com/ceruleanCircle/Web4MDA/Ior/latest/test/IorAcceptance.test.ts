@@ -216,7 +216,7 @@ describe('Ior — spec 14 I1+I2+I3 acceptance (IOR1-IOR7, IOR3b, port rule, Link
     expect([legacy.length > 0, typed.length > 0], 'IOR3b: the scan holds no legacy or no typed instance string — the arm would be vacuous').toEqual([true, true]);
     for (const { file, text } of legacy) {
       const i = Ior.parse(text);
-      expect([i.typeId, i.isTyped, i.toString()], `IOR3b: legacy ${text} (${file}) was typed by invention, or changed on re-emit`).toEqual([undefined, false, text]);
+      expect([i.typeId, i.isTyped, i.toString()], `IOR3b: legacy ${text} (${file}) was typed by invention, or changed on re-emit`).toEqual([null, false, text]); // plan 2026-10-14 R3 rule 5 (Tron-approved): an absent 0..1 end is null
     }
     for (const { file, text } of typed) {
       const built = new TypedIor().init().of(text); // built from its parts WITH its type, independent of parse()
@@ -343,11 +343,11 @@ describe('Ior — spec 14 I1+I2+I3 acceptance (IOR1-IOR7, IOR3b, port rule, Link
   });
 
   it('UnrepresentableIorError (I3 follow-up): tagged components on a NON-own Ior — ownerIor, a copy, a remote link — are REFUSED by toJSON with a named error naming that IOR, never silently dropped', () => {
-    const where = { ownerIor: (u: ScenarioUnit) => u.ownerIor, copy: (u: ScenarioUnit) => u.copies[0], 'remote link': (u: ScenarioUnit) => u.links.find((l) => l.ior !== undefined)?.ior };
+    const where = { ownerIor: (u: ScenarioUnit) => u.ownerIor, copy: (u: ScenarioUnit) => u.copies[0], 'remote link': (u: ScenarioUnit) => u.links.find((l) => l.ior !== null)?.ior }; // plan 2026-10-14 R3 rule 5: an absent 0..1 end is null — a local link's ior is null, not undefined
     for (const [name, pick] of Object.entries(where)) {
       const unit = ScenarioUnit.from(unitJson() as Parameters<typeof ScenarioUnit.from>[0]);
       const target = pick(unit);
-      expect(target, `UnrepresentableIorError: the unit has no ${name}`).toBeDefined();
+      expect(target ?? null, `UnrepresentableIorError: the unit has no ${name}`).not.toBeNull(); // R3: toBeDefined() let a null target pass silently
       target?.withComponents([{ profile: 0, tag: TLS(), port: 443, tlsRequired: true }]);
       let caught: Error | undefined = undefined;
       try {

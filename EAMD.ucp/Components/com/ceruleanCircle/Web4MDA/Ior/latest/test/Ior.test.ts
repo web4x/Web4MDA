@@ -92,7 +92,7 @@ describe('Ior — an IOR is a typed graph of CORBA-shaped units (spec/scenario.m
     expect(keyOf(component)?.isInstance).toBe(false);
     expect(keyOf(component)?.repositoryId).toBe(component.typeId);
     expect(keyOf(instance)?.isInstance).toBe(true);
-    expect(instance.typeId).toBeUndefined(); // 0..1 in I1: an instance IOR carries no type until I3
+    expect(instance.typeId).toBeNull(); // 0..1 in I1: an instance IOR carries no type until I3; R3 rule 5: absent end is null
   });
 
   it('static parse(text) builds the typed parts and round-trips both SC4 forms both ways', () => {
@@ -109,7 +109,7 @@ describe('Ior — an IOR is a typed graph of CORBA-shaped units (spec/scenario.m
     expect(type?.namespace?.constructor).toBe(Namespace); // EXACT class: Version extends Namespace makes instanceof vacuous
     expect(type?.version?.constructor).toBe(Version);
     expect([type?.namespace?.namespace, type?.name, type?.version?.name]).toEqual(['com.ceruleanCircle.Web4MDA.MOF.M3', 'M3Attribute', 'latest']);
-    expect(type?.namespace?.parent).toBeUndefined(); // built by name, never declared into a tree (rule 7)
+    expect(type?.namespace?.parent).toBeNull(); // built by name, never declared into a tree (rule 7); R3 rule 5: absent end is null
   });
 
   it('static parse(text) rejects malformed text with a NAMED error, one defect each', () => {
@@ -157,7 +157,7 @@ describe('Ior — spec 14 I3 (CORBA extensions: typed instances, multi-profile, 
   it('rule 4 (amended): a LEGACY untyped instance string parses UNTYPED — no type invented — and round-trips byte-identical', () => {
     const ior = Ior.parse(LEGACY);
     expect(ior.isTyped).toBe(false);
-    expect(ior.typeId).toBeUndefined();
+    expect(ior.typeId).toBeNull(); // plan 2026-10-14 R3 rule 5 (Tron-approved): an absent 0..1 end is null
     expect(ior.toString()).toBe(LEGACY);
   });
 

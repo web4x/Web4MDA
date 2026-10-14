@@ -15,13 +15,13 @@ describe('Link', () => {
   it('REMOTE: an ior: string becomes a Link holding a typed Ior (no folder), and round-trips byte-identical', () => {
     const link = Link.parse(REMOTE);
     expect(link.ior).toBeInstanceOf(Ior);
-    expect(link.folder).toBeUndefined();
+    expect(link.folder).toBeNull(); // plan 2026-10-14 R3 rule 5 (Tron-approved): an absent 0..1 end is null
     expect(link.toString()).toBe(REMOTE);
   });
 
   it('LOCAL: a relative path becomes a folder chain (in memory, by name) + the file name; the path is DERIVED, never stored', () => {
     const link = Link.parse(LOCAL);
-    expect(link.ior).toBeUndefined();
+    expect(link.ior).toBeNull(); // plan 2026-10-14 R3 rule 5 (Tron-approved): an absent 0..1 end is null
     expect(link.name).toBe('first-unit.scenario.json');
     expect(link.folder?.name).toBe('com.ceruleanCircle.Web4MDA.ScenarioUnit.latest');
     expect(link.relativePath).toBe(LOCAL);
@@ -31,7 +31,7 @@ describe('Link', () => {
 
   it('LOCAL without a folder: a bare file name is its own relative path', () => {
     const link = Link.parse('alone.scenario.json');
-    expect(link.folder).toBeUndefined();
+    expect(link.folder).toBeNull(); // plan 2026-10-14 R3 rule 5 (Tron-approved): an absent 0..1 end is null
     expect(link.toString()).toBe('alone.scenario.json');
   });
 });

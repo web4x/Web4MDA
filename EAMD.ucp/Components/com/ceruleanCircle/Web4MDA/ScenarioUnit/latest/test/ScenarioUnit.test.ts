@@ -39,7 +39,7 @@ describe('ScenarioUnit — one scenario.json (spec/scenario.md §2, spec 13 S3)'
     expect(Array.isArray(unit.links) && Array.isArray(unit.copies)).toBe(true);
     expect([unit.links.length, unit.copies.length]).toEqual([2, 1]);
     expect(unit.links.every((l) => l instanceof Link)).toBe(true); // a link is a relative path OR an Ior (oopPO ruling)
-    expect([unit.links[0]?.ior, unit.links[1]?.ior?.toString()]).toEqual([undefined, 'ior:instance://prod.wo-da.de:1234/' + UUID]);
+    expect([unit.links[0]?.ior, unit.links[1]?.ior?.toString()]).toEqual([null, 'ior:instance://prod.wo-da.de:1234/' + UUID]); // plan 2026-10-14 R3 rule 5 (Tron-approved): an absent 0..1 end is null
     expect(unit.copies.every((c) => c instanceof Ior)).toBe(true);
   });
 
