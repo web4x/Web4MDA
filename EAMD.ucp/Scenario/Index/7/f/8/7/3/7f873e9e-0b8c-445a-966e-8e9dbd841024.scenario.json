@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/7f873e9e-0b8c-445a-966e-8e9dbd841024",
+  "model": {
+    "uuid": "7f873e9e-0b8c-445a-966e-8e9dbd841024",
+    "references": [],
+    "name": "rightNodes",
+    "displayName": "right Nodes",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "ClassModel[]",
+    "visibility": "private",
+    "initializer": "[]",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/rightNodes.7f873e9e-0b8c-445a-966e-8e9dbd841024.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractAttribute/rightNodes.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}

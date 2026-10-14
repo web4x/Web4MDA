@@ -1,0 +1,30 @@
+@startuml
+' M1ComponentView — M1 class e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc
+class M1ComponentView extends UcpComponent {
+  == Attributes ==
+  -centreModel: ClassModel | undefined = undefined
+  -layered: Record<string, ClassModel[]> = {}
+  -aboveNodes: ClassModel[] = []
+  -leftNodes: ClassModel[] = []
+  -rightNodes: ClassModel[] = []
+  -belowNodes: ClassModel[] = []
+  == Properties ==
+  +units: string[]
+  +above: string[]
+  +left: string[]
+  +right: string[]
+  +below: string[]
+  == Methods ==
+  +constructor()
+  +fromModel(catalog: M1Catalog, layout: M1Layout): this
+  +isComponent(c: ClassModel, layout: M1Layout): boolean
+  -lift(names: string[], named: Map<string, ClassModel>, layout: M1Layout): ClassModel[]
+  -ancestors(centre: ClassModel, named: Map<string, ClassModel>): ClassModel[]
+  -bare(type: string): string
+  +toSource(): string
+  +generate(layout: M1Layout): Promise<string[]>
+  +{static} generateAll(): Promise<string[]>
+  +{static} start(argv: readonly string[], entry: string): boolean
+  #defaults(): Init<ClassModel>
+}
+@enduml
