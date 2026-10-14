@@ -101,7 +101,13 @@ describe('spec/model-json.md — toJSON() + typed init() on every Model (Tron; s
     const model = catalog.classes().find((c) => c.name === 'Model');
     expect(model?.methods.map((m) => `${m.isStatic ? 'static ' : ''}${m.name}`)).toEqual(['static companionKeyOf', 'toJSON', 'init', 'static isModelClass']); // the instance pair + the ONE static: the companion-key owner (spec/model-json.md A1-owner, f73cb653)
     expect(catalog.classes().find((c) => c.name === 'ItemModel')?.methods.map((m) => m.name)).toEqual(['init']); // the ONE sanctioned override: the central-defaults hook (AC7), not a per-class rewrite
-    expect(model?.typeAliases.map((t) => t.name)).toEqual(['Writable', 'Json', 'Optional', 'Init', 'DefaultedKey']);
+    // oopPO AC4 ruling 2026-10-14: no hand alias list — the set is READ from spec/model-json.md (AC4); EXACT set equality,
+    // so an alias on Model that the spec does not name is RED, and so is a spec alias Model lacks, and so is a missing sentence
+    const declared = /Model declares exactly these JSON-machinery type aliases: ([^.\n]+)\./.exec(readFileSync('spec/model-json.md', 'utf8'));
+    expect(declared, 'spec/model-json.md AC4 names the JSON-machinery aliases').not.toBeNull();
+    const specAliases = (declared?.[1] ?? '').split(',').map((s) => s.trim()).filter((s) => s !== '').sort();
+    expect(specAliases.length, 'the spec sentence lists aliases').toBeGreaterThan(0);
+    expect([...(model?.typeAliases.map((t) => t.name) ?? [])].sort()).toEqual(specAliases);
     const xModels = catalog.classes().filter((c) => c.name.endsWith('Model') && c.name !== 'Model');
     expect(xModels.length).toBeGreaterThanOrEqual(10);
     for (const x of xModels) expect(x.methods.map((m) => m.name), x.name).not.toContain('toJSON'); // inherited, never hand-written per class

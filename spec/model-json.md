@@ -20,6 +20,7 @@
 - **AC2 — `toJSON()` == attributes**: `toJSON()` returns exactly the model's declared attributes as JSON; add or remove an attribute and it appears/disappears in the output; seed a divergence → RED.
 - **AC3 — round-trip** ~~deep-equals~~ **is CLASS-AWARE (tightened 2026-10-06, oopPO, from I6 D2):** `init(JSON.parse(JSON.stringify(m)))` — the round-trip MUST cross the JSON TEXT boundary (the literal `init(m.toJSON())` re-attaches live instances and proves nothing) — equals `m` on all attributes **including the class of every object-valued attribute** (a structural deep-equal is GREEN while a reference has decayed to a plain `Object` — measured by oopTester on `LinkModel.ior` / `.folder`); seed a lossy `toJSON()` → RED; seed a rehydration that returns a plain object → RED.
 - **AC4 — generated from the model**: the mechanism belongs to the model machinery (a base method and/or generated per `XModel`), **not** hand-written per class — consistent with the MDA (the generator produces `toJSON()` + typed `init` for every model). oopExpert decides base-class vs generated-per-class; the gate asserts every catalogued `XModel` has it.
+  - Model declares exactly these JSON-machinery type aliases: Writable, Json, JsonValue, Optional, Init, DefaultedKey.
 
 ## Mechanics (oopExpert's design, folded here by the spec owner)
 
