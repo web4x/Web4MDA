@@ -1,0 +1,27 @@
+classDiagram
+  %% M1ComponentView — M1 class e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc
+  class M1ComponentView {
+    -ClassModel | undefined centreModel
+    -Record~string, ClassModel~~~ layered
+    -ClassModel~~ aboveNodes
+    -ClassModel~~ leftNodes
+    -ClassModel~~ rightNodes
+    -ClassModel~~ belowNodes
+    +constructor()
+    +fromModel(catalog, layout) this
+    +isComponent(c, layout) boolean
+    -lift(names, named, layout) ClassModel[]
+    -ancestors(centre, named) ClassModel[]
+    -bare(type) string
+    +units string[]
+    +above string[]
+    +left string[]
+    +right string[]
+    +below string[]
+    +toSource() string
+    +generate(layout) Promise<string[]>
+    +generateAll()$ Promise<string[]>
+    +start(argv, entry)$ boolean
+    #defaults() Init<ClassModel>
+  }
+  UcpComponent <|-- M1ComponentView

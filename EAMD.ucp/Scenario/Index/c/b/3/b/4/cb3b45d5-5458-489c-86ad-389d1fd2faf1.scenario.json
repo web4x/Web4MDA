@@ -1,0 +1,36 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/cb3b45d5-5458-489c-86ad-389d1fd2faf1",
+  "model": {
+    "uuid": "cb3b45d5-5458-489c-86ad-389d1fd2faf1",
+    "references": [],
+    "name": "lift",
+    "displayName": "lift",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/6f1ee57e-1bc2-4626-992b-f61fcaf26b02",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/122f3f42-b03d-41fd-adb0-56f5ddaffc87",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/3e04bcf4-2cbb-4eae-9696-48742867783c"
+    ],
+    "returnType": "ClassModel[]",
+    "body": [
+      "const owners = new Set(names.map((name) => named.get(name)).filter((c) => c !== undefined).map((c) => layout.ownerOf(c))); // the class→component LIFT (plan ruling 5): ONE method for both sides — a class is replaced by the COMPONENT that owns it",
+      "owners.delete(this.name);",
+      "return [...owners].map((o) => named.get(o)).filter((c) => c !== undefined);"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/lift.cb3b45d5-5458-489c-86ad-389d1fd2faf1.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/lift.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}

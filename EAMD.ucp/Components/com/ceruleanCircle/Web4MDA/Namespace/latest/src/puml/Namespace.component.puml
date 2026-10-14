@@ -1,0 +1,320 @@
+@startuml
+' Namespace.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
+title Namespace component: 1 units, 10 above, 2 left, 6 right, 1 below
+package "Namespace component" {
+package "layer2" {
+class Namespace {
+  == Attributes ==
+  == Properties ==
+  +namespace: string
+  == Methods ==
+  +constructor()
+  +{static} declare(dotted: string, under: UcpComponent): Namespace
+  #{static} child(under: UcpComponent, name: string, kind: typeof Namespace): Namespace
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+}
+}
+class DefaultFolder {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Methods ==
+  +constructor()
+  +exists(): Promise<boolean>
+  +existsSync(): boolean
+  +remove(): Promise<this>
+  +create(): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +filePaths(): Promise<string[]>
+  +file(name: string): DefaultFile
+  +folder(name: string): DefaultFolder
+  #refuse(operation: string): never
+}
+abstract class UcpComponent<M> {
+  == Attributes ==
+  #heldUnits: UcpUnit[] = []
+  +children: UcpUnit [0..n]
+  == Properties ==
+  +type: ClassModel | undefined
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +children: readonly UcpUnit[]
+  +qualifiedName: string
+  +scenario: ScenarioUnit
+  == Methods ==
+  +constructor()
+  #defaultModel(): M
+  +add(child: UcpUnit): this
+  -display(field: 'displayName' | 'icon' | 'badge' | 'description'): string
+  +move(target: string, catalog: M1Catalog): Promise<string[]>
+  -rehome(catalog: M1Catalog, changed: ClassModel[], round: number): ClassModel[]
+  +initFromScenario(unit: ScenarioUnit): this
+}
+interface Folder {
+  == Attributes ==
+  +children: File [0..n]
+  == Properties ==
+  == Methods ==
+  +{abstract} add(child: File): this
+}
+abstract class UcpUnit<M> {
+  == Attributes ==
+  #model: Partial<M> = {}
+  -initialized = false
+  -{static} leafChildren: Tree[] = []
+  +parent: Tree [0..1]
+  == Properties ==
+  +{static} typeParameters: string[]
+  +{static} mof: Mof
+  +isInitialized: boolean
+  +uuid: string
+  +ownIor: Ior
+  +references: readonly Readonly<RelationshipModel>[]
+  +children: readonly Tree[]
+  +name: string
+  +breadcrumb: UcpUnit[]
+  +path: string
+  +unit: Partial<M>
+  == Methods ==
+  +constructor()
+  +{static} start(argv: readonly string[], entry: string): boolean
+  +init(json: Init<M> | M): this
+  -tracked(entries: readonly Readonly<RelationshipModel>[]): readonly Readonly<RelationshipModel>[]
+  +toReference(): unknown
+  +{static} fromReference(stored: unknown, components: unknown): unknown
+  +{static} isUnitClass(c: unknown): c is new () => UcpUnit
+  #defaults(): Init<M>
+  #{abstract} defaultModel(): M
+  -build(json: Init<M> | undefined): Partial<M>
+}
+interface Displayable {
+  == Attributes ==
+  == Properties ==
+  +{abstract} name: string
+  +{abstract} displayName: string
+  +{abstract} icon: string
+  +{abstract} badge: string
+  +{abstract} description: string
+  == Methods ==
+}
+interface Component {
+  == Attributes ==
+  == Properties ==
+  +{abstract} isInitialized: boolean
+  == Methods ==
+  +{abstract} init(json: Model | object): this
+}
+interface File {
+  == Attributes ==
+  == Properties ==
+  +{abstract} path: string
+  == Methods ==
+}
+interface Unit {
+  == Attributes ==
+  == Properties ==
+  +{abstract} uuid: string
+  +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Methods ==
+}
+abstract class Interface {
+  == Attributes ==
+  == Properties ==
+  +{static} implements: Array<typeof Interface>
+  +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Methods ==
+  +constructor()
+}
+interface Tree<C> {
+  == Attributes ==
+  +parent: Tree [0..1]
+  +children: C [0..n]
+  == Properties ==
+  == Methods ==
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined = undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Ior <<component>> {
+  == Attributes ==
+  == Properties ==
+  +typeId: RepositoryId | undefined
+  +profiles: TaggedProfile[]
+  +objectKey: ObjectKey | undefined
+  +isTyped: boolean
+  +{static} parts: Array<Function>
+  +componentsJSON: Array<Record<string, unknown>>
+  == Methods ==
+  +constructor()
+  +resolve(): Promise<object>
+  +toString(): string
+  +toReference(): unknown
+  +withComponents(json: Array<Record<string, unknown>>): this
+  +{static} parse(text: string): Ior
+  +{static} profile(address: string, key: ObjectKey, text: string): InternetProfile
+  +{static} taggedComponent(json: Record<string, unknown>): TaggedComponent
+  +{static} repositoryId(dotted: string, text: string): RepositoryId
+  +{static} malformed(defect: string, text: string): Error
+}
+class RepositoryId <<component>> {
+  == Attributes ==
+  == Properties ==
+  +namespace: Namespace | undefined
+  +version: Version | undefined
+  == Methods ==
+  +constructor()
+  +toString(): string
+}
+class M1Layout <<component>> {
+  == Attributes ==
+  -{static} components: Map<string, new () => UcpComponent> = new Map()
+  -root: DefaultFolder | undefined = undefined
+  -pkg: UcpComponent | undefined = undefined
+  -latest: Version | undefined = undefined
+  -models: Map<string, ClassModel> = new Map()
+  -owners: Map<string, string> = new Map()
+  -layers: Map<string, string> = new Map()
+  -users: Map<string, string[]> | undefined = undefined
+  -placed: string = ''
+  -packageNamed: string = ''
+  -packageQualified: string = ''
+  -visiting: Set<string> = new Set()
+  -decided: Map<string, string> = new Map()
+  -componentFacts: Map<string, boolean> = new Map()
+  -places: Map<string, string> = new Map()
+  -cuts: number = 0
+  -standIn = false
+  == Properties ==
+  +packageName: string
+  +packageQualifiedName: string
+  -version: Version
+  -owningPackage: UcpComponent
+  == Methods ==
+  +constructor()
+  +layOutHome(catalog: M1Catalog, base): this
+  -populate(catalog: M1Catalog, components: UcpComponent): this
+  -refuseCycles(): void
+  +{static} pathsOnly(catalog: M1Catalog, base): M1Layout
+  +{static} load(catalog: M1Catalog): Promise<void>
+  +layerOf(c: ClassModel): string
+  +ownerOf(c: ClassModel): string
+  -decideOwner(c: ClassModel): string
+  -enclosing(c: ClassModel): string
+  -userEnclosures(user: string): string[]
+  -enclosures(owner: string): string[]
+  +containerOf(c: ClassModel): string
+  +heldBy(c: ClassModel): string
+  +isPackageSegment(owner: string): boolean
+  -segmentsOf(c: ClassModel): string[]
+  +isPackage(name: string): boolean
+  +classFolder(name: string, directory: string): UcpComponent
+  -homeOf(name: string, owner: string): UcpComponent
+  +homeComponentOf(name: string): string
+  +packageUnitFolder(model: ClassModel, directory: string): UcpComponent
+  +packageFolder(segments: string[]): UcpComponent
+  +componentFolder(name: string, segments: string[]): UcpComponent
+  -descend(folder: UcpComponent, segments: string[]): UcpComponent
+  +folders(): UcpComponent[]
+  -collect(f: UcpComponent, all: UcpComponent[]): UcpComponent[]
+  +specifier(from: string, to: string, directory: string, file: string): string
+  +definitionPrefix(name: string): string
+  +definitionFolder(name: string): UcpComponent
+  +storeOutputFolder(name: string): UcpComponent
+  -walk(a: { name: string }[], b: { name: string }[], file: string): string
+  -versionOf(owner: string): UcpComponent
+  -folderOf(owner: string): UcpComponent
+  -component(name: string): void
+  -unitFolder(version: UcpComponent, directory: string, layer: string): UcpComponent
+  -plain(parent: UcpComponent, name: string): UcpComponent
+  +derivedNamespace(c: ClassModel): string
+  +isComponent(name: string): boolean
+  -parentOf(name: string): UcpComponent
+  -boundModel(name: string): string
+  -ownsModel(component: string, model: string): boolean
+  -descends(name: string, ancestor: string): boolean
+  -realises(name: string, iface: string): boolean
+  -bare(type: string): string
+}
+class Package <<component>> {
+  == Attributes ==
+  == Properties ==
+  +components: UcpComponent[]
+  == Methods ==
+  +constructor()
+  +add(child: UcpComponent): this
+}
+class ThinglishGrammar <<component>> {
+  == Attributes ==
+  == Properties ==
+  +ebnf: string
+  +keywords: string[]
+  +versionValues: string[]
+  +elements: Record<string, string>
+  +held: Record<string, string>
+  +instances: Record<string, string>
+  +modifiers: Record<string, string[]>
+  == Methods ==
+  +constructor()
+  +elementOf(keyword: string): object | undefined
+  +versionOf(value: string): Version
+  +namespaceOf(value: string): Namespace
+}
+class Version <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Methods ==
+  +constructor()
+  +{static} latest(component: UcpComponent): Version
+  +{static} named(tag: string, component: UcpComponent): Version
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+Namespace -up-|> DefaultFolder
+DefaultFolder -up-|> UcpComponent
+DefaultFolder .up.|> Folder
+UcpComponent -up-|> UcpUnit
+UcpComponent .up.|> Displayable
+UcpComponent .up.|> Component
+UcpComponent .up.|> Folder
+Folder -up-|> File
+UcpUnit -up-|> File
+UcpUnit .up.|> Unit
+Displayable -up-|> Interface
+Component -up-|> Tree
+File -up-|> Tree
+Unit -up-|> Interface
+Tree -up-|> Interface
+Namespace -left-> DefaultFolder
+Namespace -left-> Web4MDA
+Namespace <-right- Ior
+Namespace <-right- RepositoryId
+Namespace <-right- M1Layout
+Namespace <-right- Package
+Namespace <-right- ThinglishGrammar
+Namespace <-right- Version
+Version -up-|> Namespace
+@enduml
