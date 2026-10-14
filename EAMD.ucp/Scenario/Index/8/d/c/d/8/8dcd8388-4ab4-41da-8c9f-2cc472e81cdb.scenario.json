@@ -21,11 +21,7 @@
         "InternetProfileModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/b052d43c-18b2-4748-bf30-6d1b9d4a2dca",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/10736d27-667b-4563-9c44-e88b0c72e8a9",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/6350d634-657e-4fa7-98c3-f417ba6c2be3"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/e47b2992-abaa-4601-99dd-677fe1eeb5e8",

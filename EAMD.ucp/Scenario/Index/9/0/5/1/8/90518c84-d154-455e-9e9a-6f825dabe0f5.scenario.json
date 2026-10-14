@@ -21,10 +21,7 @@
         "TaggedComponentModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/74587a9a-9c7e-4db9-9ade-d84c8d2fca6f",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/60b5145c-2281-4727-b80f-5feaeac16f96"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [],
     "relationships": [

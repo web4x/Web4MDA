@@ -21,13 +21,7 @@
         "FileModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/75fbba3f-7a11-47eb-84c7-eb52abbc2f98",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/4087573e-1513-43e4-929b-41634f2e60d3",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/c54389be-aa1a-4c31-af71-6ab03582729f",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/8830ecd1-4710-42f5-ae4f-ea805e231882",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/452a1180-b53c-4f5c-a2e0-f71c52029abe"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/bdb85f17-513b-4433-9da0-d81010560f64",

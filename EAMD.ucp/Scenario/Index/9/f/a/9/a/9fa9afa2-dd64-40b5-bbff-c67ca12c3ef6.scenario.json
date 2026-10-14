@@ -19,9 +19,7 @@
       "C extends Tree<any> = Tree<any>"
     ],
     "typeArguments": {},
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/d0d67a12-40c4-49b8-90e2-fcc76cc6107e"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [],
     "relationships": [

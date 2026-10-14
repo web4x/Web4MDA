@@ -21,13 +21,7 @@
         "OoshUnitModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/169e40dc-6bfa-49d1-b9b7-7de8bbc4a447",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/aa7610fe-4b5a-41f8-89cb-5f544ab7fd68",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/3ca971e4-6908-4ca2-9b23-7f1d404d383b",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/371a9e3b-437a-461c-b25b-5d95b64c26a2",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/59a597c9-2646-457a-8f6e-5156100aab82"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/977524b1-9a88-4216-a5b4-99021a82fd2b",

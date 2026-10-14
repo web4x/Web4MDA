@@ -21,10 +21,7 @@
         "NpmDependencyModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/b458e97d-256e-4fdb-81b7-79ac9dd637df",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/82508bce-08c9-4466-b19c-83b2831d6fa4"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/fdbaea61-16c8-49fd-bf68-db3152e6227a",

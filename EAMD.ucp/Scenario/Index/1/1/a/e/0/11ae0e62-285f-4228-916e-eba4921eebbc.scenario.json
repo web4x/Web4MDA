@@ -21,11 +21,7 @@
         "AttributeModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/4fd31586-f250-4766-b58e-ee2ee8f06ab5",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/8b37d49b-ba28-4be1-b321-e0b06feb802e",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/1a9b3264-0f70-46be-943d-940fc53b918b"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/4ecbfcbd-9113-4a80-9835-5f4c0651dd90"

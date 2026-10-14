@@ -21,10 +21,7 @@
         "SecureTransportModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/0d15dcf9-011a-426d-88d8-5ab0d1f6c2f6",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/42fd8946-9ff4-4e22-b12f-f7b322371149"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/caafc72e-2ac5-4ee9-aec5-2771eef3824a",
