@@ -6,6 +6,7 @@ package "layer2" {
 class M2AbstractDependency {
   == Attributes ==
   -catalog: M1Catalog | undefined = undefined
+  -snapshot: ClassModel[] | undefined = undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel

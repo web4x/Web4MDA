@@ -161,6 +161,7 @@ class M2AbstractCollection <<component>> {
 class M2AbstractDependency <<component>> {
   == Attributes ==
   -catalog: M1Catalog | undefined = undefined
+  -snapshot: ClassModel[] | undefined = undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
