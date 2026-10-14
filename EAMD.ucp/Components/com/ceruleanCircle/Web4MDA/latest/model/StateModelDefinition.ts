@@ -37,6 +37,16 @@ export class StateModelDefinition {
           initializer: '',
         }),
         new RelationshipModel().init({
+          uuid: 'bd31abd5-2c8a-4ee6-962b-a53b7f9518a7',
+          name: 'uses Defaults',
+          kind: 'dependency',
+          source: '',
+          target: 'Defaults',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+        }),
+        new RelationshipModel().init({
           uuid: 'a91f6d2e-4c7b-4e08-8b35-1d6e9f2a7c40',
           name: 'uses AttributeModel',
           kind: 'dependency',
