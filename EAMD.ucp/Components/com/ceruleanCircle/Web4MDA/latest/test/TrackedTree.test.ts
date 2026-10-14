@@ -84,7 +84,7 @@ class BufferPolicy {
     const out: string[] = [];
     const raw = (text.match(/['"`]ls-files['"`]/g)?.length ?? 0) + (text.match(/(?:exec|execFile|spawn)Sync\(\s*['"`]git\s[^'"`]*ls-files/g)?.length ?? 0); // an args array OR a command string
     if (raw > 0 && file !== BufferPolicy.OWNER && !BufferPolicy.EXEMPT.has(file)) out.push(`${file}: ${raw} raw git ls-files read(s) — read the tracked list through TrackedTree`);
-    for (const m of text.matchAll(new RegExp(`${BufferPolicy.KEY}\\s*:\\s*(?!Infinity\\b)([^,}\\n]+)`, 'g'))) out.push(`${file}: fixed buffer ceiling ${BufferPolicy.KEY} = ${(m[1] ?? '').trim()}`);
+    for (const m of text.matchAll(new RegExp(`${BufferPolicy.KEY}\\s*:\\s*(?!Infinity\\b)([^\\s,}][^,}\\n]*)`, 'g'))) out.push(`${file}: fixed buffer ceiling ${BufferPolicy.KEY} = ${(m[1] ?? '').trim()}`);
     return out;
   }
 

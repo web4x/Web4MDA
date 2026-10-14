@@ -294,7 +294,7 @@ describe('H5m — every test lives in the component it tests (plan 2026-10-06, g
  * the test is NAMED after them; other test helpers count as test-support subjects ('test-support:<Helper>').
  */
 class AssertionSubject {
-  static readonly TOOLS = ['Scratch', 'Child', 'Generated', 'Source'];
+  static readonly TOOLS = ['Scratch', 'Child', 'Generated', 'Source', 'TrackedTree']; // TrackedTree: the ONE tracked-list reader (oopPO U4) — the reads it took over were Child's, a tool; still judged as the subject of its own test
   private counts = new Map<string, number>();
   private name = '';
   constructor() {}
