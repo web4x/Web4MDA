@@ -14,7 +14,7 @@ abstract class UcpUnit<M extends Model = Model> extends File implements Unit {
   protected attribute model: Partial<M> = {}
   private attribute initialized = false
   static private readonly attribute leafChildren: Tree[] = []
-  relationship parent?: Tree containedBy
+  relationship parent: Tree | null containedBy
 
   static override property typeParameters: string[] get {
     return ['M'];

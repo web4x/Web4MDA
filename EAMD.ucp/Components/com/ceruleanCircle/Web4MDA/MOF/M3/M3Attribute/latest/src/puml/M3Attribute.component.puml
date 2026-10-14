@@ -237,6 +237,7 @@ class ThinglishGrammar <<component>> {
   +ebnf: string
   +keywords: string[]
   +versionValues: string[]
+  +valueLiterals: string[]
   +elements: Record<string, string>
   +held: Record<string, string>
   +instances: Record<string, string>

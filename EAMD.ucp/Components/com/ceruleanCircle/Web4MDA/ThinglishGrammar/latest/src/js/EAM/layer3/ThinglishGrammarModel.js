@@ -11,7 +11,7 @@ attributeModifier = "static" | "private" | "protected" | "override" | "readonly"
 methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
 attribute         = { attributeModifier } , "attribute" , name , [ ":" , type ] , [ "=" , expr ] ;
 property          = { methodModifier } , "property" , name , ":" , type , [ "get" , ( block | ";" ) ] , [ "set" , "(" , name , ")" , ( block | ";" ) ] ;
-relationship      = "relationship" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ;
+relationship      = "relationship" , name , ":" , type , [ "|" , "null" ] , [ kind ] , [ "redefines" , name ] ;
 collection        = "collection" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ;
 kind              = "contains" | "containedBy" | "references" | "instanceOf" ;
 method            = { methodModifier } , name , [ typeParams ] , "(" , [ params ] , ")" , [ ":" , type ] , ( block | ";" ) ;

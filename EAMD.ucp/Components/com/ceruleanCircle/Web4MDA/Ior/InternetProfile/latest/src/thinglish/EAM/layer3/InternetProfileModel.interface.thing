@@ -6,5 +6,5 @@ dependency com.ceruleanCircle.Web4MDA.Ior.TaggedProfileModel.latest
 interface InternetProfileModel extends TaggedProfileModel {
   attribute host = ''
   attribute port = 0
-  relationship objectKey: ObjectKey contains
+  relationship objectKey: ObjectKey | null contains
 }

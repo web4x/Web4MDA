@@ -5,6 +5,6 @@ dependency com.ceruleanCircle.Web4MDA.Namespace.latest
 dependency com.ceruleanCircle.Web4MDA.Version.latest
 
 interface RepositoryIdModel extends ItemModel {
-  relationship namespace: Namespace contains
-  relationship version: Version contains
+  relationship namespace: Namespace | null contains
+  relationship version: Version | null contains
 }

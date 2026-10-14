@@ -5,5 +5,5 @@ dependency com.ceruleanCircle.Web4MDA.Ior.RepositoryId.latest
 
 interface ObjectKeyModel extends ItemModel {
   attribute instanceUuid = ''
-  relationship repositoryId?: RepositoryId contains
+  relationship repositoryId: RepositoryId | null contains
 }

@@ -6,8 +6,8 @@ dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface ScenarioUnitModel extends ItemModel {
   attribute model: { uuid?: string; name?: string; [key: string]: unknown } = {}
-  relationship ior: Ior contains
-  relationship ownerIor: Ior contains
+  relationship ior: Ior | null contains
+  relationship ownerIor: Ior | null contains
   collection links?: Link contains
   collection copies?: Ior contains
 }

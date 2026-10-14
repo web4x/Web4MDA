@@ -29,13 +29,17 @@ export class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
   }
 
   get keywords(): string[] {
-    const values = this.versionValues;
+    const values = [...this.versionValues, ...this.valueLiterals];
     return [...new Set([...this.ebnf.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));
   }
 
   get versionValues(): string[] {
     const production = /^version\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';
     return [...production.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? '');
+  }
+
+  get valueLiterals(): string[] {
+    return [...this.ebnf.matchAll(/"\|"\s*,\s*"([A-Za-z]+)"/g)].map((t) => t[1] ?? '');
   }
 
   get elements(): Record<string, string> {

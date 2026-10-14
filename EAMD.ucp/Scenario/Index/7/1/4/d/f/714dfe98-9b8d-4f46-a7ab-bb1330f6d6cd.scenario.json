@@ -11,7 +11,7 @@
     "parameters": [],
     "returnType": "string[]",
     "body": [
-      "const values = this.versionValues;",
+      "const values = [...this.versionValues, ...this.valueLiterals];",
       "return [...new Set([...this.ebnf.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));"
     ],
     "visibility": "public",

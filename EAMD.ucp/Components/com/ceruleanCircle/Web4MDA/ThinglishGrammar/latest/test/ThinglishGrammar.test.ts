@@ -309,3 +309,22 @@ describe('ThinglishGrammar — SC8 clause 2: every keyword maps to an M3 element
     expect([existsInCatalog('ImportModel.isTypeOnly'), existsInCatalog('ImportModel.isTypeOnlyX'), existsInCatalog('NoSuchModel')], 'held-fact existence check is vacuous').toEqual([true, false, false]);
   });
 });
+
+describe('ThinglishGrammar — Q-a: `null` is a VALUE literal (ECMAScript NullLiteral), never a keyword (R3, oopPO 2026-10-14)', () => {
+  it('the grammar of record declares a relationship as `type , [ "|" , "null" ]`; null is a value literal, NOT a keyword; real keywords stay', () => {
+    const grammar = new ThinglishGrammar().init();
+    expect(grammar.ebnf).toMatch(/^relationship\s+= "relationship" , name , ":" , type , \[ "\|" , "null" \]/m);
+    expect(grammar.valueLiterals).toEqual(['null']);
+    expect(grammar.keywords).not.toContain('null');
+    for (const k of ['relationship', 'collection']) expect(grammar.keywords, k).toContain(k); // non-vacuous: the derivation still yields keywords
+  });
+
+  it('is failable and DERIVED from the union bar: a seeded alternative after `"|" ,` is excluded, the same token without the bar stays a keyword (seed -> RED)', () => {
+    const union = new ThinglishGrammar().init({ name: 'Seed', ebnf: 'a = "alpha" , type , [ "|" , "nothing" ] ;', elements: {}, held: {}, instances: {} });
+    expect(union.valueLiterals).toEqual(['nothing']);
+    expect(union.keywords).toEqual(['alpha']);
+    const bare = new ThinglishGrammar().init({ name: 'Seed', ebnf: 'a = "alpha" , type , [ "nothing" ] ;', elements: {}, held: {}, instances: {} });
+    expect(bare.valueLiterals).toEqual([]);
+    expect(bare.keywords).toEqual(['alpha', 'nothing']); // without the bar it IS a keyword — the exclusion is not a name list
+  });
+});

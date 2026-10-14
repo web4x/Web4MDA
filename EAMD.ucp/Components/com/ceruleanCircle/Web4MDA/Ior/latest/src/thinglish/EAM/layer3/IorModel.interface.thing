@@ -5,6 +5,6 @@ dependency com.ceruleanCircle.Web4MDA.Ior.RepositoryId.latest
 dependency com.ceruleanCircle.Web4MDA.Ior.TaggedProfile.latest
 
 interface IorModel extends ItemModel {
-  relationship typeId?: RepositoryId contains
+  relationship typeId: RepositoryId | null contains
   collection profiles: TaggedProfile contains
 }

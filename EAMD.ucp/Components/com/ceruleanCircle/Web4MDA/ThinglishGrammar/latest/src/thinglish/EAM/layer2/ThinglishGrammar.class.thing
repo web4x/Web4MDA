@@ -16,13 +16,17 @@ class ThinglishGrammar extends UcpComponent<ThinglishGrammarModel> {
   }
 
   property keywords: string[] get {
-    const values = this.versionValues;
+    const values = [...this.versionValues, ...this.valueLiterals];
     return [...new Set([...this.ebnf.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));
   }
 
   property versionValues: string[] get {
     const production = /^version\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';
     return [...production.matchAll(/"([A-Za-z]+)"/g)].map((t) => t[1] ?? '');
+  }
+
+  property valueLiterals: string[] get {
+    return [...this.ebnf.matchAll(/"\|"\s*,\s*"([A-Za-z]+)"/g)].map((t) => t[1] ?? '');
   }
 
   property elements: Record<string, string> get {
