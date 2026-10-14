@@ -2,7 +2,20 @@
 ' ScenarioIndex.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title ScenarioIndex component: 2 units, 10 above, 6 left, 1 right, 0 below
 package "ScenarioIndex component" {
-package "layer2" {
+package "layer3" as layer3 {
+class ScenarioIndexModel {
+  == Attributes ==
+  +storeOutput: string
+  +owners: Record<string, string>
+  == Properties ==
+  == Relationships ==
+  +profile: InternetProfile [1]
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class ScenarioIndex {
   == Attributes ==
   -roots: Map<string, NodeJSFolder>
@@ -55,20 +68,8 @@ class ScenarioIndex {
   +unitFor(file: DefaultFile): Promise<ScenarioUnit>
 }
 }
-package "layer3" {
-class ScenarioIndexModel {
-  == Attributes ==
-  +storeOutput: string
-  +owners: Record<string, string>
-  == Properties ==
-  == Relationships ==
-  +profile: InternetProfile [1]
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 class DefaultFolder {
   == Attributes ==
   == Properties ==

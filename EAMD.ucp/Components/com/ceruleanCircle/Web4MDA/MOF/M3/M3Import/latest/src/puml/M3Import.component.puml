@@ -2,7 +2,7 @@
 ' M3Import.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M3Import component: 1 units, 10 above, 1 left, 1 right, 0 below
 package "M3Import component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M3Import {
   == Attributes ==
   == Properties ==

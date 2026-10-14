@@ -2,7 +2,7 @@
 ' Version.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title Version component: 1 units, 11 above, 2 left, 4 right, 0 below
 package "Version component" {
-package "layer2" {
+package "layer2" as layer2 {
 class Version {
   == Attributes ==
   == Properties ==

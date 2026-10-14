@@ -2,7 +2,7 @@
 ' M1Class.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M1Class component: 1 units, 9 above, 3 left, 4 right, 0 below
 package "M1Class component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M1Class {
   == Attributes ==
   -metaclass: M2ES2020Class | undefined

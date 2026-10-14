@@ -2,7 +2,7 @@
 ' M2ThinglishTypescriptClass.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M2ThinglishTypescriptClass component: 1 units, 11 above, 4 left, 1 right, 0 below
 package "M2ThinglishTypescriptClass component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M2ThinglishTypescriptClass {
   == Attributes ==
   -js: M2ThinglishClass

@@ -2,7 +2,17 @@
 ' Package.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title Package component: 2 units, 9 above, 2 left, 0 right, 0 below
 package "Package component" {
-package "layer2" {
+package "layer3" as layer3 {
+class PackageModel {
+  == Attributes ==
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class Package {
   == Attributes ==
   == Properties ==
@@ -14,17 +24,8 @@ class Package {
   +add(child: UcpComponent): this
 }
 }
-package "layer3" {
-class PackageModel {
-  == Attributes ==
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
 }
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

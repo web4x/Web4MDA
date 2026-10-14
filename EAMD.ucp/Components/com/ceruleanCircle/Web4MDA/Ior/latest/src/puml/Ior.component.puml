@@ -2,7 +2,39 @@
 ' Ior.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title Ior component: 6 units, 9 above, 8 left, 7 right, 0 below
 package "Ior component" {
-package "layer2" {
+package "layer3" as layer3 {
+class IorModel {
+  == Attributes ==
+  == Properties ==
+  == Relationships ==
+  +typeId: RepositoryId [0..1]
+  == Collections ==
+  +profiles: TaggedProfile [1..n]
+  == Methods ==
+  +constructor()
+}
+class TaggedComponentModel {
+  == Attributes ==
+  +tag: number
+  +data: string
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+}
+class TaggedProfileModel {
+  == Attributes ==
+  +tag: number
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  +components: TaggedComponent [0..n]
+  == Methods ==
+  +constructor()
+}
+}
+package "layer2" as layer2 {
 class Ior {
   == Attributes ==
   == Properties ==
@@ -47,39 +79,8 @@ abstract class TaggedProfile<M> {
   +constructor()
 }
 }
-package "layer3" {
-class IorModel {
-  == Attributes ==
-  == Properties ==
-  == Relationships ==
-  +typeId: RepositoryId [0..1]
-  == Collections ==
-  +profiles: TaggedProfile [1..n]
-  == Methods ==
-  +constructor()
 }
-class TaggedComponentModel {
-  == Attributes ==
-  +tag: number
-  +data: string
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
-}
-class TaggedProfileModel {
-  == Attributes ==
-  +tag: number
-  == Properties ==
-  == Relationships ==
-  == Collections ==
-  +components: TaggedComponent [0..n]
-  == Methods ==
-  +constructor()
-}
-}
-}
+layer3 -[hidden]down- layer2
 abstract class UcpComponent<M> {
   == Attributes ==
   #heldUnits: UcpUnit[]

@@ -2,7 +2,7 @@
 ' M1Layout.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
 title M1Layout component: 1 units, 9 above, 5 left, 8 right, 0 below
 package "M1Layout component" {
-package "layer2" {
+package "layer2" as layer2 {
 class M1Layout {
   == Attributes ==
   -{static} components: Map<string, new () => UcpComponent>
