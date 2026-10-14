@@ -173,10 +173,14 @@ class FactInventory {
   private modelArgs(type: string): string[] {
     return [...(/<(.*)>/.exec(type)?.[1] ?? '').matchAll(/[A-Za-z_]\w*/g)].map((m) => m[0]).filter((a) => this.layout.isModel(this.layout.named(a)));
   }
-  /** The declaring classes this file must depend on (TH3/TH5): its own imports, minus itself. */
+  /**
+   * The declaring classes this file must depend on (TH3/TH5): the declarers of its STORED dependency relationships, minus itself.
+   * U1 S3 ruling (oopPO 2026-10-14, cond 2): authored imports left the model - the stored fact is the dependency unit;
+   * the declarer is resolved HERE (independent of the producer): the class of that name, else the class declaring that type alias.
+   */
   dependencies(): string[] {
     const self = new Set(this.carriers().map((x) => x.name));
-    const names = this.carriers().flatMap((x) => x.imports.map((i) => i.declaredBy));
+    const names = this.carriers().flatMap((x) => x.relationships.filter((r) => r.kind === 'dependency').map((r) => this.declarerOf(r.target)));
     let deps = [...new Set(names)].filter((n) => !self.has(n));
     // DERIVED row "an interface's `extends Interface` marker" (ruling 2): the import that marker needed goes with it — scoped to the marker only
     if (this.layout.isInterfaceType(this.cls) && bare(this.cls.superclass) === 'Interface') deps = deps.filter((d) => d !== 'Interface');
@@ -274,14 +278,19 @@ class FactInventory {
     }
     return out;
   }
-  /** TH3's HELD set, re-derived from the MODEL (G5 + F3; ItemModel's presentation rows SUPERSEDED by ruling 6). */
+  /** TH3's HELD set, re-derived from the MODEL (G5 + F3; ItemModel's presentation rows SUPERSEDED by ruling 6); type-only from the STORED dependency units (U1 S3). */
   held(): string[] {
     const c = this.cls;
-    return ['ModelUnit.uuid', ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)];
+    return ['ModelUnit.uuid', ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.relationships.filter((r) => r.kind === 'dependency' && r.isTypeOnly).map((r) => `ImportModel.isTypeOnly ${r.target}`)];
+  }
+  /** The class declaring `target`: the class of that name, else the one declaring a type alias of that name (never guessed: else itself). */
+  private declarerOf(target: string): string {
+    const all = this.layout.classes;
+    return (all.find((k) => k.name === target) ?? all.find((k) => k.typeAliases.some((t) => t.name === target)))?.name ?? target;
   }
   /** Held facts must be ABSENT: no element's uuid appears in the text (uuids are unique, so a hit is a leak, never a coincidence). */
   leakedUuids(text: string): string[] {
-    const units: { uuid: string; name: string }[] = this.carriers().flatMap((x) => [x, ...x.attributes, ...x.methods, ...x.relationships, ...x.imports]);
+    const units: { uuid: string; name: string }[] = this.carriers().flatMap((x) => [x, ...x.attributes, ...x.methods, ...x.relationships]); // dependency units are relationships (U1 S3: no authored imports remain)
     return units.filter((u) => u.uuid !== '' && text.includes(u.uuid)).map((u) => `${this.cls.name}: ${u.name} uuid`);
   }
 }
@@ -518,7 +527,7 @@ describe('PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) �
     const unitOf = (r: Exposed, c: ClassOf): string => {
       r.within(catalog.homeLayout(''));
       r.createExisting(catalog);
-      return r.unitText(c);
+      return r.unitText(r.create(c).classModel); // U1 S3 ruling (cond 3): the unit as PRODUCTION renders it - create() attaches the imports DERIVED from its stored dependency units
     };
     const item = layout.named('ItemModel')!;
     expect(item.methods.some((m) => m.name === 'init' && !m.isAbstract && m.body.length > 0), 'ItemModel.init carries a default body (non-vacuous)').toBe(true);

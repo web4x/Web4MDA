@@ -127,7 +127,7 @@ export class M2ThingClass extends M2ES2020Class {
    */
   held(c: ClassModel): string[] {
     const carried = ['ModelUnit.uuid'];
-    return [...carried, ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.imports.filter((i) => i.isTypeOnly).map((i) => `ImportModel.isTypeOnly ${i.name}`)];
+    return [...carried, ...c.typeAliases.map((t) => `TypeAliasModel ${t.name}`), ...c.relationships.filter((r) => r.kind === 'dependency' && r.isTypeOnly).map((r) => `ImportModel.isTypeOnly ${r.target}`)]; // U1 S3: the stored fact is the dependency unit; its derived import carries the same isTypeOnly
   }
 
   /**
