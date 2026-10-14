@@ -13,6 +13,8 @@
     "target": "RelationshipModel",
     "multiplicity": "0..n",
     "redefines": "",
+    "type": "",
+    "visibility": "public",
     "initializer": "",
     "isTypeOnly": false,
     "position": 12,

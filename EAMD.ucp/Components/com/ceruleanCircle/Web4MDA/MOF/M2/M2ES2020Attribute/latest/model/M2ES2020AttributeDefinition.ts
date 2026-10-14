@@ -39,6 +39,8 @@ export class M2ES2020AttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -50,6 +52,8 @@ export class M2ES2020AttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -60,6 +64,8 @@ export class M2ES2020AttributeDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -70,6 +76,8 @@ export class M2ES2020AttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -80,6 +88,8 @@ export class M2ES2020AttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

@@ -83,6 +83,8 @@ export class M1SampleDefinition {
             '          target: child.uuid,',
             '          multiplicity: end.multiplicity,',
             "          redefines: '',",
+            "          type: '',",
+            "          visibility: 'public',",
             "          initializer: '',",
             '        }),',
             '      );',
@@ -361,6 +363,8 @@ export class M1SampleDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -371,6 +375,8 @@ export class M1SampleDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -381,6 +387,8 @@ export class M1SampleDefinition {
           target: 'NodeJSFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -391,6 +399,8 @@ export class M1SampleDefinition {
           target: 'NodeJSFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -401,6 +411,8 @@ export class M1SampleDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -411,6 +423,8 @@ export class M1SampleDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -421,6 +435,8 @@ export class M1SampleDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -432,6 +448,8 @@ export class M1SampleDefinition {
           target: 'PlantUmlServer',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -442,6 +460,8 @@ export class M1SampleDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -452,6 +472,8 @@ export class M1SampleDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -462,6 +484,8 @@ export class M1SampleDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -472,6 +496,8 @@ export class M1SampleDefinition {
           target: 'Web4MDA',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -482,6 +508,8 @@ export class M1SampleDefinition {
           target: 'M1Catalog',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -492,6 +520,8 @@ export class M1SampleDefinition {
           target: 'M2PlantUmlClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -502,6 +532,8 @@ export class M1SampleDefinition {
           target: 'M1Layout',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

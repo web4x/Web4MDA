@@ -175,6 +175,8 @@ export class M2AbstractAttributeDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -186,6 +188,8 @@ export class M2AbstractAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -196,6 +200,8 @@ export class M2AbstractAttributeDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -206,6 +212,8 @@ export class M2AbstractAttributeDefinition {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -216,6 +224,8 @@ export class M2AbstractAttributeDefinition {
           target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -226,6 +236,8 @@ export class M2AbstractAttributeDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -236,6 +248,8 @@ export class M2AbstractAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -246,6 +260,8 @@ export class M2AbstractAttributeDefinition {
           target: 'TypeAliasModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),

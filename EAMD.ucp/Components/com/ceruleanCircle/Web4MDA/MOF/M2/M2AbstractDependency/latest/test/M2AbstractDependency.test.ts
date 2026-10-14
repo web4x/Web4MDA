@@ -37,6 +37,8 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
               target: 'B',
               multiplicity: '1',
               redefines: '',
+              type: '',
+              visibility: 'public',
               initializer: '',
             }),
           ]
@@ -113,6 +115,8 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
         target: 'B',
         multiplicity: '0..n',
         redefines: '',
+        type: '',
+        visibility: 'public',
         initializer: '',
       }),
     );
@@ -152,6 +156,8 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
         target: 'NameUuid',
         multiplicity: '1',
         redefines: '',
+        type: '',
+        visibility: 'public',
         initializer: '',
       }),
     ); // the seed: a STORED fact (an authored import alone is no longer read by anyone)

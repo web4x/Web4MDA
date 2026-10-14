@@ -179,6 +179,8 @@ export class NodeJSFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -189,6 +191,8 @@ export class NodeJSFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -199,6 +203,8 @@ export class NodeJSFolderDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -209,6 +215,8 @@ export class NodeJSFolderDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -219,6 +227,8 @@ export class NodeJSFolderDefinition {
           target: 'FileModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -229,6 +239,8 @@ export class NodeJSFolderDefinition {
           target: 'NodeJSFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

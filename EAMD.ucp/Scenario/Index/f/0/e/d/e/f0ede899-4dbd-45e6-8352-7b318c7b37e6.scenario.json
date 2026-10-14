@@ -13,6 +13,7 @@
     ],
     "returnType": "string",
     "body": [
+      "if (end.declaredType !== '') return end.isMany || (end.initializer !== '' && end.initializer !== 'null') ? end.declaredType : `${end.declaredType} | null`;",
       "return end.isMany ? `${end.target}[]` : `${end.target} | null`;"
     ],
     "visibility": "protected",

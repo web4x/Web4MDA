@@ -54,6 +54,8 @@ export class ComponentDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -64,6 +66,8 @@ export class ComponentDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -74,6 +78,8 @@ export class ComponentDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

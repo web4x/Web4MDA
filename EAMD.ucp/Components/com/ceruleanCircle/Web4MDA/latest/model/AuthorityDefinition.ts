@@ -37,6 +37,8 @@ export class AuthorityDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -47,6 +49,8 @@ export class AuthorityDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -57,6 +61,8 @@ export class AuthorityDefinition {
           target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),

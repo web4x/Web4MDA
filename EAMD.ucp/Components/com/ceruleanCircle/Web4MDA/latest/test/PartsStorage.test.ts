@@ -8,10 +8,12 @@ import { Child } from './Child.js';
 import { TrackedTree } from './TrackedTree.js';
 
 /**
- * PARTS storage gate (oopPO ruling 2 + A1, 2026-10-14): moving the 7 part arrays from attributes to relationship ends of
- * kind `part`, with a modelled `position`, changes the STORE only by a DERIVED allowance — the remodelled class units and
- * their part ends (by uuid, from the model), plus exactly ONE added `"position"` key per relationship unit. Every other
- * stored byte is identical. Compared against HEAD, so it is the gate whoever regenerates runs: before the regen it reads
+ * PARTS storage gate (oopPO ruling 2 + A1, 2026-10-14): remodelling fields into relationship ends of kind `part`
+ * changes the STORE only by a DERIVED allowance — the remodelled class units and their part ends (by uuid, from the
+ * model), plus the keys the transition ADDS to every other relationship unit. Every other stored byte is identical.
+ * Transitions: PARTS (7 part arrays, one added `"position"` key — landed) → RC3 (oopPO b3c63bd2/3c927525 + ruling A:
+ * a component's own `model` becomes a part end; RelationshipModel gains `type` + `visibility`, written by A1 with their
+ * defaults → exactly TWO added keys `"type": ""` and `"visibility": "public"` per relationship unit). Compared against HEAD, so it is the gate whoever regenerates runs: before the regen it reads
  * no change (CHECKED 0), after it reads exactly the allowance, after the regen commit it reads no change again.
  */
 class PartsAllowance {
@@ -32,26 +34,104 @@ class PartsAllowance {
     return this.remodelled.size;
   }
 
+  /** The keys RC3 adds to every non-remodelled relationship unit — with their DEFAULT values only (ruling A + A1). */
+  private static readonly added: RegExp[] = [/^\s*"type": "",$/, /^\s*"visibility": "public",$/];
+
   /** '' when a stored unit's change is inside the allowance, else the reason — RED by path. `''` text = file absent on that side. */
   verdict(path: string, before: string, after: string): string {
     if (this.remodelled.has(this.uuidOf(after !== '' ? after : before))) return '';
     if (before === '' || after === '') return `${path}: ${before === '' ? 'added' : 'deleted'}, and not a remodelled unit`;
     const lines = after.split('\n');
-    const at = lines.findIndex((l) => /^\s*"position": -?\d+,$/.test(l));
-    if (at < 0) return `${path}: changed without the one allowed "position" key`;
-    if (!/^\s*"kind": "/m.test(before)) return `${path}: a "position" key on a unit that is not a relationship`;
-    if ([...lines.slice(0, at), ...lines.slice(at + 1)].join('\n') !== before) return `${path}: changed beyond the one added "position" key`;
+    const at = PartsAllowance.added.map((k) => lines.findIndex((l) => k.test(l)));
+    if (at.some((i) => i < 0)) return `${path}: changed without the two allowed "type"/"visibility" keys`;
+    if (!/^\s*"kind": "/m.test(before)) return `${path}: "type"/"visibility" keys on a unit that is not a relationship`;
+    if (lines.filter((_, i) => !at.includes(i)).join('\n') !== before) return `${path}: changed beyond the two added "type"/"visibility" keys`;
     return '';
   }
 
-  /** Whether an allowed change was a remodelled unit (vs. an added position key) — for the printed counts. */
+  /** Whether an allowed change was a remodelled unit (vs. the two added keys) — for the printed counts. */
   isRemodelled(text: string): boolean {
     return this.remodelled.has(this.uuidOf(text));
   }
 
-  /** The unit's own uuid: the first `"uuid"` KEY (the IOR line carries it only inside a string). */
-  private uuidOf(text: string): string {
-    return /"uuid": "([0-9a-f-]{36})"/.exec(text)?.[1] ?? '';
+  /** The unit's own uuid: the first `"uuid"` KEY (the IOR line carries it only inside a string); a LINK unit (a symlink into
+   *  the Index — git shows its target path) is the uuid its target file is named by. */
+  uuidOf(text: string): string {
+    return /"uuid": "([0-9a-f-]{36})"/.exec(text)?.[1] ?? /([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.scenario\.json\s*$/.exec(text)?.[1] ?? '';
+  }
+}
+
+/**
+ * The model elements this change EDITS, derived from git's own diff of the model Definitions vs HEAD (never a list):
+ * each changed line's OWNER (the nearest enclosing `uuid:` by indentation, in the file version the line belongs to),
+ * plus the CLASS of a member that is added or removed. The two RC3 keys inserted into every relationship literal with
+ * their DEFAULT values are NOT an edit — they are the +type/visibility allowance, checked byte-exact below.
+ */
+class EditedElements {
+  private uuids: Set<string> = new Set();
+  private static readonly insertedKey = /^\s*(type: '',|visibility: 'public',)$/;
+  private static readonly uuidLine = /^(\s*)uuid: '([0-9a-f-]{36})',$/;
+
+  constructor() {}
+
+  init(root: string = process.cwd()): this {
+    const git = (args: string[]): string => String(Child.execFileSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    for (const path of git(['diff', '--name-only', 'HEAD', '--', '*Definition.ts']).split('\n').filter((l) => l !== '')) {
+      const now = existsSync(`${root}/${path}`) ? readFileSync(`${root}/${path}`, 'utf8').split('\n') : [];
+      let was: string[] = [];
+      try {
+        was = git(['show', `HEAD:${path}`]).split('\n');
+      } catch {
+        was = [];
+      }
+      let oldAt = 0;
+      let newAt = 0;
+      for (const line of git(['diff', '-U0', 'HEAD', '--', path]).split('\n')) {
+        const hunk = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
+        if (hunk !== null) {
+          oldAt = Number(hunk[1]) - 1;
+          newAt = Number(hunk[2]) - 1;
+          continue;
+        }
+        if (line.startsWith('---') || line.startsWith('+++')) continue;
+        if (line.startsWith('-')) this.take(was, oldAt++);
+        else if (line.startsWith('+')) this.take(now, newAt++);
+      }
+    }
+    return this;
+  }
+
+  has(uuid: string): boolean {
+    return this.uuids.has(uuid);
+  }
+
+  get size(): number {
+    return this.uuids.size;
+  }
+
+  /** The owner of changed line `at`: walk up; a structural line at a lower indent narrows the limit; the first uuid line within it owns. */
+  private take(lines: string[], at: number): void {
+    const line = lines[at] ?? '';
+    if (EditedElements.insertedKey.test(line)) return;
+    const own = EditedElements.uuidLine.exec(line);
+    if (own !== null) {
+      this.uuids.add(own[2] ?? '');
+      const cls = lines.map((l) => EditedElements.uuidLine.exec(l)).find((m) => m !== null); // the class: the file's first uuid
+      if (cls) this.uuids.add(cls[2] ?? '');
+      return;
+    }
+    let limit = line.length - line.trimStart().length;
+    for (let i = at - 1; i >= 0; i--) {
+      const l = lines[i] ?? '';
+      if (l.trim() === '') continue;
+      const indent = l.length - l.trimStart().length;
+      const m = EditedElements.uuidLine.exec(l);
+      if (m !== null && indent <= limit) {
+        this.uuids.add(m[2] ?? '');
+        return;
+      }
+      if (indent < limit) limit = indent;
+    }
   }
 }
 
@@ -102,7 +182,7 @@ class FieldOrder {
 }
 
 describe('PARTS storage (oopPO ruling 2 + A1): the store changes only by the DERIVED allowance', () => {
-  it('the allowance is derived from the model: 3 remodelled classes + their 6 part ends (ClassModel.imports left: DERIVED, oopPO ruling 3)', async () => {
+  it('the allowance is derived from the model: every part-declaring class + its part ends, counted twice independently (git Definitions vs catalog) — RC3 adds UcpUnit + its own model', async () => {
     await M1Catalog.load();
     const classes = new M1Catalog().init().classes();
     const owners = classes.filter((k) => k.relationships.some((r) => r.kind === 'part')).map((k) => k.name).sort();
@@ -124,36 +204,43 @@ describe('PARTS storage (oopPO ruling 2 + A1): the store changes only by the DER
     await M1Catalog.load();
     const allowance = new PartsAllowance().init(new M1Catalog().init().classes());
     const store = new StoreChanges().init();
+    const edited = new EditedElements().init();
     const changed = store.paths;
     const red: string[] = [];
     let remodelled = 0;
-    let positioned = 0;
+    let keyed = 0;
+    let byEdit = 0;
     for (const path of changed) {
       const before = store.before(path);
       const after = store.after(path);
       const reason = allowance.verdict(path, before, after);
-      if (reason !== '') red.push(reason);
+      const unit = allowance.uuidOf(after !== '' ? after : before);
+      if (reason !== '' && edited.has(unit)) byEdit++; // the unit of a model element this change EDITS (derived from the Definition diff)
+      else if (reason !== '') red.push(reason);
       else if (allowance.isRemodelled(after !== '' ? after : before)) remodelled++;
-      else positioned++;
+      else keyed++;
     }
-    console.log(`PARTS storage: CHECKED ${changed.length} changed stored units · ALLOWED remodelled ${remodelled} · ALLOWED +position ${positioned} · RED ${red.length}`);
+    console.log(`PARTS storage: CHECKED ${changed.length} changed stored units · ALLOWED remodelled ${remodelled} · ALLOWED +type/visibility ${keyed} · ALLOWED edited-element ${byEdit} (of ${edited.size} edited) · RED ${red.length}`);
     expect(red).toEqual([]);
   });
 
-  it('is failable: one extra changed byte, a position on a non-relationship, a foreign added unit are each RED; the exact allowance is GREEN', () => {
+  it('is failable: one extra changed byte, one key missing, a non-default value, the keys on a non-relationship, a foreign added unit are each RED; the exact allowance is GREEN', () => {
     const owner = '11111111-1111-4111-8111-111111111111';
     const end = '22222222-2222-4222-8222-222222222222';
     const allowance = new PartsAllowance().init([
       new ClassModel().init({ uuid: owner, name: 'Owner', level: 'M1', language: '', namespace: 'x', relationships: [] }),
     ]);
-    const part = new RelationshipModel().init({ uuid: end, name: 'parts', kind: 'part', source: 'Owner', target: 'Part', multiplicity: '0..n', redefines: '', initializer: '' });
+    const part = new RelationshipModel().init({ uuid: end, name: 'parts', kind: 'part', source: 'Owner', target: 'Part', multiplicity: '0..n', redefines: '', type: '', visibility: 'public', initializer: '' });
     const real = new PartsAllowance().init([new ClassModel().init({ uuid: owner, name: 'Owner', level: 'M1', language: '', namespace: 'x', relationships: [part] })]);
     const relationship = '{\n  "model": {\n    "uuid": "33333333-3333-4333-8333-333333333333",\n    "kind": "contains",\n    "isTypeOnly": false,\n    "links": []\n  }\n}\n';
-    const plus = relationship.replace('    "isTypeOnly": false,\n', '    "isTypeOnly": false,\n    "position": -1,\n');
-    expect(allowance.verdict('r.json', relationship, plus)).toBe(''); // GREEN: exactly one added position key
+    const keys = '    "type": "",\n    "visibility": "public",\n';
+    const plus = relationship.replace('    "isTypeOnly": false,\n', `${keys}    "isTypeOnly": false,\n`);
+    expect(allowance.verdict('r.json', relationship, plus)).toBe(''); // GREEN: exactly the two added keys, default values
     expect(allowance.verdict('r.json', relationship, plus.replace('"contains"', '"containz"'))).toMatch(/r\.json: changed beyond/); // the seed: one extra byte
+    expect(allowance.verdict('r.json', relationship, plus.replace('    "visibility": "public",\n', ''))).toMatch(/r\.json: changed without the two allowed/); // one key missing
+    expect(allowance.verdict('r.json', relationship, plus.replace('"public"', '"protected"'))).toMatch(/r\.json: changed without the two allowed/); // a non-default value
     const attribute = relationship.replace('    "kind": "contains",\n', '    "type": "string",\n');
-    expect(allowance.verdict('a.json', attribute, attribute.replace('    "isTypeOnly": false,\n', '    "isTypeOnly": false,\n    "position": 0,\n'))).toMatch(/a\.json: a "position" key on a unit that is not a relationship/);
+    expect(allowance.verdict('a.json', attribute, attribute.replace('    "isTypeOnly": false,\n', `${keys}    "isTypeOnly": false,\n`))).toMatch(/a\.json: "type"\/"visibility" keys on a unit that is not a relationship/);
     expect(allowance.verdict('n.json', '', relationship)).toMatch(/n\.json: added, and not a remodelled unit/);
     expect(real.verdict('p.json', '', relationship.replace('33333333-3333-4333-8333-333333333333', end))).toBe(''); // a remodelled part end may be added
     expect(real.verdict('o.json', relationship.replace('33333333-3333-4333-8333-333333333333', owner), '')).toBe(''); // and a remodelled unit may change

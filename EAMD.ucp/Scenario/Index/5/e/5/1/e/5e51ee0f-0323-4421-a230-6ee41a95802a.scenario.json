@@ -23,6 +23,8 @@
       "          target: child.uuid,",
       "          multiplicity: end.multiplicity,",
       "          redefines: '',",
+      "          type: '',",
+      "          visibility: 'public',",
       "          initializer: '',",
       "        }),",
       "      );",

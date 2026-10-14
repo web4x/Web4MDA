@@ -150,6 +150,8 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
           target: 'RepositoryId/latest/src/ts/EAM/layer2/RepositoryId',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ], // U1 S2: the dependency fact is the STORED relationship — the guard reads it, never the authored imports
@@ -168,6 +170,8 @@ describe('plan d729ecd I4 — move() guards and the rule-8 assertion are FAILABL
           target: 'RepositoryId',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ], // U1 S2: the dependency fact is the STORED relationship — the guard reads it, never the authored imports

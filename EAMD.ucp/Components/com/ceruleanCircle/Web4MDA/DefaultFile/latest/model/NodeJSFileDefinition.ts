@@ -241,6 +241,8 @@ export class NodeJSFileDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -251,6 +253,8 @@ export class NodeJSFileDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -261,6 +265,8 @@ export class NodeJSFileDefinition {
           target: 'SpecIteration',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -271,6 +277,8 @@ export class NodeJSFileDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -281,6 +289,8 @@ export class NodeJSFileDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -292,6 +302,8 @@ export class NodeJSFileDefinition {
           target: 'FileModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

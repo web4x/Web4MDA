@@ -25,6 +25,8 @@ export class LinkModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -35,6 +37,8 @@ export class LinkModelDefinition {
           target: 'DefaultFolder',
           multiplicity: '0..1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -45,6 +49,8 @@ export class LinkModelDefinition {
           target: 'Ior',
           multiplicity: '0..1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -55,6 +61,8 @@ export class LinkModelDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -65,6 +73,8 @@ export class LinkModelDefinition {
           target: 'Ior',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -75,6 +85,8 @@ export class LinkModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

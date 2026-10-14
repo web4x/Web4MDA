@@ -13,6 +13,8 @@
     "target": "UcpUnit",
     "multiplicity": "0..n",
     "redefines": "children",
+    "type": "",
+    "visibility": "public",
     "initializer": "",
     "isTypeOnly": false,
     "position": -1,

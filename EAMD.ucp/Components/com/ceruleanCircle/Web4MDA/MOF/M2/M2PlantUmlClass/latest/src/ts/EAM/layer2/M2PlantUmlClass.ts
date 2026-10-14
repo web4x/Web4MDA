@@ -194,7 +194,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   protected override relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[] {
-    return [`  +${end.name}: ${end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer
+    return [`  ${end.visibility === 'private' ? '-' : end.visibility === 'protected' ? '#' : '+'}${end.name}: ${end.declaredType !== '' ? end.declaredType : end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer
   }
 
   protected override methodLines(m: MethodModel, _c: ClassModel): string[] {

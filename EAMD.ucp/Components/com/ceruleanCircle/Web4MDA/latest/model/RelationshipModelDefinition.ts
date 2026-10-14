@@ -53,6 +53,20 @@ export class RelationshipModelDefinition {
           initializer: "''",
         }),
         new AttributeModel().init({
+          uuid: '44e0c0b3-f9f8-4e4b-9032-aaf8ce57b15b',
+          name: 'type',
+          type: 'string',
+          visibility: 'public',
+          initializer: "''",
+        }),
+        new AttributeModel().init({
+          uuid: 'c899d731-6573-4eca-85a2-94dad27b9615',
+          name: 'visibility',
+          type: "'public' | 'protected' | 'private'",
+          visibility: 'public',
+          initializer: "'public'",
+        }),
+        new AttributeModel().init({
           uuid: '4959d5b9-e260-4c76-896a-1e08d9886464',
           name: 'initializer',
           type: 'string',
@@ -83,6 +97,8 @@ export class RelationshipModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -93,6 +109,8 @@ export class RelationshipModelDefinition {
           target: 'Defaults',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -103,6 +121,8 @@ export class RelationshipModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

@@ -262,6 +262,8 @@ export class UcpComponentDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -272,6 +274,8 @@ export class UcpComponentDefinition {
           target: 'Displayable',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -282,6 +286,8 @@ export class UcpComponentDefinition {
           target: 'Component',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -292,6 +298,8 @@ export class UcpComponentDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -302,6 +310,8 @@ export class UcpComponentDefinition {
           target: 'UcpUnit',
           multiplicity: '0..n',
           redefines: 'children',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -312,6 +322,8 @@ export class UcpComponentDefinition {
           target: 'ScenarioUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -323,6 +335,8 @@ export class UcpComponentDefinition {
           target: 'M1Catalog',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -334,6 +348,8 @@ export class UcpComponentDefinition {
           target: 'SpecIteration',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -344,6 +360,8 @@ export class UcpComponentDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -354,6 +372,8 @@ export class UcpComponentDefinition {
           target: 'Component',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -364,6 +384,8 @@ export class UcpComponentDefinition {
           target: 'Displayable',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -374,6 +396,8 @@ export class UcpComponentDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -384,6 +408,8 @@ export class UcpComponentDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -394,6 +420,8 @@ export class UcpComponentDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -404,6 +432,8 @@ export class UcpComponentDefinition {
           target: 'Mof',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -414,6 +444,8 @@ export class UcpComponentDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -424,6 +456,8 @@ export class UcpComponentDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

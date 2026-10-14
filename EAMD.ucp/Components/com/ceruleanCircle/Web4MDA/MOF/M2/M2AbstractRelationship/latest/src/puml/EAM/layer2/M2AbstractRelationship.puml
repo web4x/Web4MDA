@@ -9,6 +9,8 @@ class M2AbstractRelationship extends UcpComponent {
   +target: string
   +redefines: string
   +initializer: string
+  +declaredType: string
+  +visibility: RelationshipModel['visibility']
   +multiplicity: RelationshipModel['multiplicity']
   +isMany: boolean
   +isOptional: boolean

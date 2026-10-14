@@ -52,6 +52,8 @@ export class M2AbstractCollectionDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -63,6 +65,8 @@ export class M2AbstractCollectionDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -73,6 +77,8 @@ export class M2AbstractCollectionDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -83,6 +89,8 @@ export class M2AbstractCollectionDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -94,6 +102,8 @@ export class M2AbstractCollectionDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -104,6 +114,8 @@ export class M2AbstractCollectionDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -114,6 +126,8 @@ export class M2AbstractCollectionDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

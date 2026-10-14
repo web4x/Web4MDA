@@ -49,6 +49,8 @@ export class NpmDependencyDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -59,6 +61,8 @@ export class NpmDependencyDefinition {
           target: 'NpmDependencyModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -69,6 +73,8 @@ export class NpmDependencyDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

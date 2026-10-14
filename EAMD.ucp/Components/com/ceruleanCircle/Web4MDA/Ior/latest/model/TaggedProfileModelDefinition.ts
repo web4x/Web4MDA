@@ -35,6 +35,8 @@ export class TaggedProfileModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -45,6 +47,8 @@ export class TaggedProfileModelDefinition {
           target: 'TaggedComponent',
           multiplicity: '0..n',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -55,6 +59,8 @@ export class TaggedProfileModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -65,6 +71,8 @@ export class TaggedProfileModelDefinition {
           target: 'TaggedComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

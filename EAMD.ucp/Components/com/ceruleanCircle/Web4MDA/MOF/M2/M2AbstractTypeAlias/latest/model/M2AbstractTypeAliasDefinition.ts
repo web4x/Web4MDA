@@ -40,6 +40,8 @@ export class M2AbstractTypeAliasDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -51,6 +53,8 @@ export class M2AbstractTypeAliasDefinition {
           target: 'M3TypeAlias',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -61,6 +65,8 @@ export class M2AbstractTypeAliasDefinition {
           target: 'TypeAliasModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -71,6 +77,8 @@ export class M2AbstractTypeAliasDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -81,6 +89,8 @@ export class M2AbstractTypeAliasDefinition {
           target: 'M3TypeAlias',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

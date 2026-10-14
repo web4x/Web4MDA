@@ -60,6 +60,8 @@ export class ObjectKeyDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -70,6 +72,8 @@ export class ObjectKeyDefinition {
           target: 'ObjectKeyModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -80,6 +84,8 @@ export class ObjectKeyDefinition {
           target: 'RepositoryId',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -90,6 +96,8 @@ export class ObjectKeyDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

@@ -59,6 +59,8 @@ export class SpecIterationDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -69,6 +71,8 @@ export class SpecIterationDefinition {
           target: 'SpecIterationModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -79,6 +83,8 @@ export class SpecIterationDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

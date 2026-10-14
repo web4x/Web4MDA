@@ -930,6 +930,8 @@ export class ScenarioIndexDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -940,6 +942,8 @@ export class ScenarioIndexDefinition {
           target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -950,6 +954,8 @@ export class ScenarioIndexDefinition {
           target: 'Mof',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -960,6 +966,8 @@ export class ScenarioIndexDefinition {
           target: 'NodeJSFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -970,6 +978,8 @@ export class ScenarioIndexDefinition {
           target: 'NodeJSFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -980,6 +990,8 @@ export class ScenarioIndexDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -990,6 +1002,8 @@ export class ScenarioIndexDefinition {
           target: 'Ior',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1000,6 +1014,8 @@ export class ScenarioIndexDefinition {
           target: 'ScenarioIndexModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1010,6 +1026,8 @@ export class ScenarioIndexDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -1021,6 +1039,8 @@ export class ScenarioIndexDefinition {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1031,6 +1051,8 @@ export class ScenarioIndexDefinition {
           target: 'ScenarioUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1041,6 +1063,8 @@ export class ScenarioIndexDefinition {
           target: 'SpecIteration',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1051,6 +1075,8 @@ export class ScenarioIndexDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -1062,6 +1088,8 @@ export class ScenarioIndexDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

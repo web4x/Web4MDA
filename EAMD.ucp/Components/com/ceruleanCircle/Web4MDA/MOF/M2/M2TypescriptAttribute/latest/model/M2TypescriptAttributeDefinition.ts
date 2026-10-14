@@ -42,6 +42,8 @@ export class M2TypescriptAttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -53,6 +55,8 @@ export class M2TypescriptAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -63,6 +67,8 @@ export class M2TypescriptAttributeDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -73,6 +79,8 @@ export class M2TypescriptAttributeDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -83,6 +91,8 @@ export class M2TypescriptAttributeDefinition {
           target: 'M2AbstractAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

@@ -164,7 +164,7 @@ export class M2MermaidClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            'return [`    +${end.isMany ? `List~${end.target}~` : end.target} ${end.name}`];',
+            "return [`    ${end.visibility === 'private' ? '-' : end.visibility === 'protected' ? '#' : '+'}${end.declaredType !== '' ? end.declaredType.replace(/[<>]/g, '~') : end.isMany ? `List~${end.target}~` : end.target} ${end.name}`];",
           ],
           visibility: 'protected',
           isOverride: true,
@@ -205,6 +205,8 @@ export class M2MermaidClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -216,6 +218,8 @@ export class M2MermaidClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -226,6 +230,8 @@ export class M2MermaidClassDefinition {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -236,6 +242,8 @@ export class M2MermaidClassDefinition {
           target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -246,6 +254,8 @@ export class M2MermaidClassDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -256,6 +266,8 @@ export class M2MermaidClassDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -267,6 +279,8 @@ export class M2MermaidClassDefinition {
           target: 'MethodModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -277,6 +291,8 @@ export class M2MermaidClassDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -287,6 +303,8 @@ export class M2MermaidClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -297,6 +315,8 @@ export class M2MermaidClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -307,6 +327,8 @@ export class M2MermaidClassDefinition {
           target: 'M2MermaidAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

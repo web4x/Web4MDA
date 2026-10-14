@@ -381,6 +381,8 @@ export class M1ComponentViewDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -391,6 +393,8 @@ export class M1ComponentViewDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -401,6 +405,8 @@ export class M1ComponentViewDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -412,6 +418,8 @@ export class M1ComponentViewDefinition {
           target: 'M1Catalog',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -422,6 +430,8 @@ export class M1ComponentViewDefinition {
           target: 'M1Layout',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -432,6 +442,8 @@ export class M1ComponentViewDefinition {
           target: 'M2AbstractDependency',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -442,6 +454,8 @@ export class M1ComponentViewDefinition {
           target: 'M2PlantUmlClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -452,6 +466,8 @@ export class M1ComponentViewDefinition {
           target: 'NodeJSFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -462,6 +478,8 @@ export class M1ComponentViewDefinition {
           target: 'PlantUmlServer',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -472,6 +490,8 @@ export class M1ComponentViewDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

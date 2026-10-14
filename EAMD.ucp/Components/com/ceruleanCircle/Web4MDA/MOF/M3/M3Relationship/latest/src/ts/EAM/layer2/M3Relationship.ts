@@ -46,6 +46,8 @@ export class M3Relationship extends M3Element<RelationshipModel> {
       target: this.source,
       multiplicity: '0..n',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     });
   }
@@ -58,6 +60,8 @@ export class M3Relationship extends M3Element<RelationshipModel> {
       target: '',
       multiplicity: '',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     };
   }

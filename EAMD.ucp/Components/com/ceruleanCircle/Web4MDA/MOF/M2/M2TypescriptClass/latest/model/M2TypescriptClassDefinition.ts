@@ -106,6 +106,8 @@ export class M2TypescriptClassDefinition {
             '  target,',
             "  multiplicity: '1',",
             "  redefines: '',",
+            "  type: '',",
+            "  visibility: 'public',",
             "  initializer: '',",
             '});',
           ],
@@ -244,6 +246,7 @@ export class M2TypescriptClassDefinition {
           ],
           returnType: 'string',
           body: [
+            "if (end.declaredType !== '') return end.isMany || (end.initializer !== '' && end.initializer !== 'null') ? end.declaredType : `${end.declaredType} | null`;",
             'return end.isMany ? `${end.target}[]` : `${end.target} | null`;',
           ],
           visibility: 'protected',
@@ -261,7 +264,7 @@ export class M2TypescriptClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];",
+            "return [`  ${end.visibility === 'public' ? '' : `${end.visibility} `}${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];",
           ],
           visibility: 'protected',
           isOverride: true,
@@ -504,6 +507,8 @@ export class M2TypescriptClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -515,6 +520,8 @@ export class M2TypescriptClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -525,6 +532,8 @@ export class M2TypescriptClassDefinition {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -535,6 +544,8 @@ export class M2TypescriptClassDefinition {
           target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -545,6 +556,8 @@ export class M2TypescriptClassDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -555,6 +568,8 @@ export class M2TypescriptClassDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -566,6 +581,8 @@ export class M2TypescriptClassDefinition {
           target: 'MethodModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -576,6 +593,8 @@ export class M2TypescriptClassDefinition {
           target: 'ParameterModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -586,6 +605,8 @@ export class M2TypescriptClassDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -596,6 +617,8 @@ export class M2TypescriptClassDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -606,6 +629,8 @@ export class M2TypescriptClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -616,6 +641,8 @@ export class M2TypescriptClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -626,6 +653,8 @@ export class M2TypescriptClassDefinition {
           target: 'M2TypescriptAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

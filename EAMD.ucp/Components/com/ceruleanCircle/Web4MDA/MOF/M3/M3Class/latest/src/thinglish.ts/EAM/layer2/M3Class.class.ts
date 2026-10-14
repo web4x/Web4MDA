@@ -41,6 +41,8 @@ export class M3Class extends M3Element<ClassModel> {
       target: target.name,
       multiplicity: '0..n',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     });
   }

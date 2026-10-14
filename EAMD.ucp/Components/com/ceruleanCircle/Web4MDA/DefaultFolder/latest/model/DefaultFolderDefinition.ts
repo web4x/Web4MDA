@@ -175,6 +175,8 @@ export class DefaultFolderDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -185,6 +187,8 @@ export class DefaultFolderDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -195,6 +199,8 @@ export class DefaultFolderDefinition {
           target: 'DefaultFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -205,6 +211,8 @@ export class DefaultFolderDefinition {
           target: 'FileModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -215,6 +223,8 @@ export class DefaultFolderDefinition {
           target: 'Folder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -225,6 +235,8 @@ export class DefaultFolderDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -235,6 +247,8 @@ export class DefaultFolderDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

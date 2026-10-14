@@ -20,6 +20,8 @@
       "  target: target.name,",
       "  multiplicity: '0..n',",
       "  redefines: '',",
+      "  type: '',",
+      "  visibility: 'public',",
       "  initializer: '',",
       "});"
     ],

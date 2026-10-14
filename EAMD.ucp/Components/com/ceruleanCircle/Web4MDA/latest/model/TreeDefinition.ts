@@ -27,6 +27,8 @@ export class TreeDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -37,6 +39,8 @@ export class TreeDefinition {
           target: 'Tree',
           multiplicity: '0..1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -47,6 +51,8 @@ export class TreeDefinition {
           target: 'C',
           multiplicity: '0..n',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -57,6 +63,8 @@ export class TreeDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

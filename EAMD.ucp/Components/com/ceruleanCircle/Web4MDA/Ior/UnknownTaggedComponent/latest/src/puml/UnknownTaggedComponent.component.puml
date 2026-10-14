@@ -63,6 +63,7 @@ abstract class UcpUnit<M> {
   +unit: Partial<M>
   == Relationships ==
   +parent: Tree [0..1]
+  #model: Partial<M> [1]
   == Collections ==
   == Methods ==
   +constructor()

@@ -198,6 +198,8 @@ export class NodeShellDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -208,6 +210,8 @@ export class NodeShellDefinition {
           target: 'NodeShellModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -218,6 +222,8 @@ export class NodeShellDefinition {
           target: 'NodeJSFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -228,6 +234,8 @@ export class NodeShellDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

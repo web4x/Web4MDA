@@ -44,6 +44,8 @@ export class ScenarioIndexModelDefinition {
           target: 'FileModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -55,6 +57,8 @@ export class ScenarioIndexModelDefinition {
           target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: null,\n  })",
         }),
         new RelationshipModel().init({
@@ -65,6 +69,8 @@ export class ScenarioIndexModelDefinition {
           target: 'InternetProfile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -75,6 +81,8 @@ export class ScenarioIndexModelDefinition {
           target: 'FileModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

@@ -9,6 +9,8 @@ interface RelationshipModel extends ItemModel {
   attribute target: string = ''
   attribute multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''
   attribute redefines: string = ''
+  attribute type: string = ''
+  attribute visibility: 'public' | 'protected' | 'private' = 'public'
   attribute initializer: string = ''
   attribute isTypeOnly: boolean = false
   attribute position: number = Defaults.position

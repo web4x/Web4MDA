@@ -22,6 +22,8 @@ class Reference {
       target: target,
       multiplicity: '1',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     });
   }

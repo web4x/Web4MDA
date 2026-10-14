@@ -201,6 +201,8 @@ class RelationshipModel {
   +target: string
   +multiplicity: '0..1' | '0..n' | '1' | '1..n' | ''
   +redefines: string
+  +type: string
+  +visibility: 'public' | 'protected' | 'private'
   +initializer: string
   +isTypeOnly: boolean
   +position: number
@@ -419,6 +421,7 @@ abstract class UcpUnit<M> {
   +unit: Partial<M>
   == Relationships ==
   +parent: Tree [0..1]
+  #model: Partial<M> [1]
   == Collections ==
   == Methods ==
   +constructor()
@@ -1389,6 +1392,8 @@ class M2AbstractRelationship <<component>> {
   +target: string
   +redefines: string
   +initializer: string
+  +declaredType: string
+  +visibility: RelationshipModel['visibility']
   +multiplicity: RelationshipModel['multiplicity']
   +isMany: boolean
   +isOptional: boolean

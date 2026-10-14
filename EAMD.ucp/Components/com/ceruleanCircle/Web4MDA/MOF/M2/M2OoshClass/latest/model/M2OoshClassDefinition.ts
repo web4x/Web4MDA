@@ -650,6 +650,8 @@ export class M2OoshClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -661,6 +663,8 @@ export class M2OoshClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -671,6 +675,8 @@ export class M2OoshClassDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -681,6 +687,8 @@ export class M2OoshClassDefinition {
           target: 'NodeJSFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -691,6 +699,8 @@ export class M2OoshClassDefinition {
           target: 'NodeJSFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -701,6 +711,8 @@ export class M2OoshClassDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -712,6 +724,8 @@ export class M2OoshClassDefinition {
           target: 'Defaults',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -722,6 +736,8 @@ export class M2OoshClassDefinition {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -732,6 +748,8 @@ export class M2OoshClassDefinition {
           target: 'ImportModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -742,6 +760,8 @@ export class M2OoshClassDefinition {
           target: 'MethodModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -752,6 +772,8 @@ export class M2OoshClassDefinition {
           target: 'ParameterModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -762,6 +784,8 @@ export class M2OoshClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -772,6 +796,8 @@ export class M2OoshClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -782,6 +808,8 @@ export class M2OoshClassDefinition {
           target: 'M1Catalog',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -792,6 +820,8 @@ export class M2OoshClassDefinition {
           target: 'M1Layout',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -802,6 +832,8 @@ export class M2OoshClassDefinition {
           target: 'NameUuid',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -812,6 +844,8 @@ export class M2OoshClassDefinition {
           target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -822,6 +856,8 @@ export class M2OoshClassDefinition {
           target: 'M2AbstractState',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

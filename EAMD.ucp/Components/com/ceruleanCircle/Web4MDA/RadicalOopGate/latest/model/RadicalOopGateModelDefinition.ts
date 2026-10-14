@@ -24,6 +24,8 @@ export class RadicalOopGateModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -34,6 +36,8 @@ export class RadicalOopGateModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

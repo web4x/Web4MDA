@@ -166,6 +166,8 @@ export class ThinglishGrammarDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -176,6 +178,8 @@ export class ThinglishGrammarDefinition {
           target: 'Namespace',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -186,6 +190,8 @@ export class ThinglishGrammarDefinition {
           target: 'M3Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -196,6 +202,8 @@ export class ThinglishGrammarDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -206,6 +214,8 @@ export class ThinglishGrammarDefinition {
           target: 'M3Method',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -216,6 +226,8 @@ export class ThinglishGrammarDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -226,6 +238,8 @@ export class ThinglishGrammarDefinition {
           target: 'Version',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -236,6 +250,8 @@ export class ThinglishGrammarDefinition {
           target: 'ThinglishGrammarModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -246,6 +262,8 @@ export class ThinglishGrammarDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

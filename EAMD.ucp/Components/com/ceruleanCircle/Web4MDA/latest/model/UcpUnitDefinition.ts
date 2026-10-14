@@ -340,6 +340,8 @@ export class UcpUnitDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -350,6 +352,8 @@ export class UcpUnitDefinition {
           target: 'Unit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -360,6 +364,8 @@ export class UcpUnitDefinition {
           target: 'Tree',
           multiplicity: '0..1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -370,6 +376,8 @@ export class UcpUnitDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -380,6 +388,8 @@ export class UcpUnitDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -390,6 +400,8 @@ export class UcpUnitDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -401,6 +413,8 @@ export class UcpUnitDefinition {
           target: 'Interface',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -411,6 +425,8 @@ export class UcpUnitDefinition {
           target: 'Mof',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -421,6 +437,8 @@ export class UcpUnitDefinition {
           target: 'Ior',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -432,6 +450,8 @@ export class UcpUnitDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -442,6 +462,8 @@ export class UcpUnitDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -452,6 +474,8 @@ export class UcpUnitDefinition {
           target: 'ModelUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -462,18 +486,25 @@ export class UcpUnitDefinition {
           target: 'Unit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
-      ],
-      states: [
-        new StateModel().init({
+        new RelationshipModel().init({
           uuid: '56e58cee-d0ec-4cfa-a5ec-592819e31cea',
           name: 'model',
+          kind: 'part',
+          source: 'UcpUnit',
+          target: 'M',
+          multiplicity: '1',
+          redefines: '',
           type: 'Partial<M>',
           visibility: 'protected',
           initializer: '{}',
           position: 0,
         }),
+      ],
+      states: [
         new StateModel().init({
           uuid: 'e353a0b8-8906-4386-9ffa-1447665d3dab',
           name: 'leafChildren',

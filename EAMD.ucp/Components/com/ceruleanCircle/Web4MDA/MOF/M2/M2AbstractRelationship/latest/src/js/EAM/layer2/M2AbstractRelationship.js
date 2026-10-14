@@ -44,6 +44,14 @@ export class M2AbstractRelationship extends UcpComponent {
     return this.relationship.initializer;
   }
 
+  get declaredType() {
+    return this.relationship.type;
+  }
+
+  get visibility() {
+    return this.relationship.visibility;
+  }
+
   get multiplicity() {
     return this.relationship.multiplicity === '' ? '0..1' : this.relationship.multiplicity;
   }
@@ -68,6 +76,8 @@ export class M2AbstractRelationship extends UcpComponent {
       target: '',
       multiplicity: '0..1',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     };
   }

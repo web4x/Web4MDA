@@ -20,6 +20,8 @@
       "  target: this.source,",
       "  multiplicity: '0..n',",
       "  redefines: '',",
+      "  type: '',",
+      "  visibility: 'public',",
       "  initializer: '',",
       "});"
     ],

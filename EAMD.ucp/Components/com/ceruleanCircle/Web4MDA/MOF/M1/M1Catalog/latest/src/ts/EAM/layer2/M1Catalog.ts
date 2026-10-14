@@ -573,6 +573,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -583,6 +585,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'Mof',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -593,6 +597,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -603,6 +609,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'NodeJSFile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -613,6 +621,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'NodeJSFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -623,6 +633,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'DefaultFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -633,6 +645,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -643,6 +657,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -653,6 +669,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -663,6 +681,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M1Layout',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -673,6 +693,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2ThinglishClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -683,6 +705,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2ThinglishTypescriptClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -693,6 +717,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'ImportModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -703,6 +729,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2MermaidClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -713,6 +741,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2ThingClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -723,6 +753,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2PlantUmlClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -733,6 +765,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2TypescriptClass',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -743,6 +777,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'MethodModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -753,6 +789,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'ParameterModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -763,6 +801,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -773,6 +813,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'TypeAliasModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -783,6 +825,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -793,6 +837,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'DefinitionSource',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -803,6 +849,8 @@ export class M1Catalog extends UcpComponent<ClassModel> {
           target: 'M2AbstractDependency',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

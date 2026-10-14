@@ -191,6 +191,8 @@ export class M1Graph extends UcpComponent<ClassModel> {
       target,
       multiplicity: '1',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     });
   }

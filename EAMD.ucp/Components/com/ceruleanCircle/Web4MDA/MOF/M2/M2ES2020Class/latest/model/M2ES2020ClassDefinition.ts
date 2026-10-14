@@ -1063,6 +1063,8 @@ export class M2ES2020ClassDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1074,6 +1076,8 @@ export class M2ES2020ClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1084,6 +1088,8 @@ export class M2ES2020ClassDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1094,6 +1100,8 @@ export class M2ES2020ClassDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -1105,6 +1113,8 @@ export class M2ES2020ClassDefinition {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1115,6 +1125,8 @@ export class M2ES2020ClassDefinition {
           target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1125,6 +1137,8 @@ export class M2ES2020ClassDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1135,6 +1149,8 @@ export class M2ES2020ClassDefinition {
           target: 'ImportModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1145,6 +1161,8 @@ export class M2ES2020ClassDefinition {
           target: 'M1Catalog',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -1156,6 +1174,8 @@ export class M2ES2020ClassDefinition {
           target: 'M1Layout',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -1167,6 +1187,8 @@ export class M2ES2020ClassDefinition {
           target: 'M1Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1177,6 +1199,8 @@ export class M2ES2020ClassDefinition {
           target: 'Mof',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1187,6 +1211,8 @@ export class M2ES2020ClassDefinition {
           target: 'MethodModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1197,6 +1223,8 @@ export class M2ES2020ClassDefinition {
           target: 'ParameterModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1207,6 +1235,8 @@ export class M2ES2020ClassDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1217,6 +1247,8 @@ export class M2ES2020ClassDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1227,6 +1259,8 @@ export class M2ES2020ClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1237,6 +1271,8 @@ export class M2ES2020ClassDefinition {
           target: 'M2AbstractCollection',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1247,6 +1283,8 @@ export class M2ES2020ClassDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1257,6 +1295,8 @@ export class M2ES2020ClassDefinition {
           target: 'M2ES2020Attribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1267,6 +1307,8 @@ export class M2ES2020ClassDefinition {
           target: 'M2AbstractDependency',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -1277,6 +1319,8 @@ export class M2ES2020ClassDefinition {
           target: 'M2AbstractState',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

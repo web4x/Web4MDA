@@ -18,6 +18,8 @@
       "  target: '',",
       "  multiplicity: '0..1',",
       "  redefines: '',",
+      "  type: '',",
+      "  visibility: 'public',",
       "  initializer: '',",
       "};"
     ],

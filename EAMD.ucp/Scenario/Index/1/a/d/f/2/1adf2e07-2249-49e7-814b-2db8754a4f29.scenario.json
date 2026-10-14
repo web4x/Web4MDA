@@ -13,7 +13,7 @@
     ],
     "returnType": "string[]",
     "body": [
-      "return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];"
+      "return [`  ${end.visibility === 'public' ? '' : `${end.visibility} `}${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];"
     ],
     "visibility": "protected",
     "isStatic": false,

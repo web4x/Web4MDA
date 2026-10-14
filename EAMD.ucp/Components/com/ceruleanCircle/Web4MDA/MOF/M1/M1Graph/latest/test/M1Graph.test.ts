@@ -427,7 +427,7 @@ describe('AC4 (spec/mof-self.md) — MOF diagrams are GENERATED from catalog Cla
     const seeded = new M1Graph().init().fromModel().mof();
     const target = seeded.classes.find((c) => c.name === 'M3Class');
     if (target === undefined) throw new Error('fixture: no M3Class');
-    target.relationships.push(new RelationshipModel().init({ name: 'M3Class instanceOf M3Element', kind: 'instanceOf', source: 'M3Class', target: 'M3Element', multiplicity: '1', redefines: '', initializer: '' }));
+    target.relationships.push(new RelationshipModel().init({ name: 'M3Class instanceOf M3Element', kind: 'instanceOf', source: 'M3Class', target: 'M3Element', multiplicity: '1', redefines: '', type: '', visibility: 'public', initializer: '' }));
     expect(seeded.edges.length).toBe(mof.edges.length + 1);
     expect(seeded.toSource()).toContain('M3Class ..> M3Element : <<instanceOf>>');
     expect(seeded.toSource()).not.toBe(mof.toSource());

@@ -448,7 +448,7 @@ export class M2PlantUmlClassDefinition {
           ],
           returnType: 'string[]',
           body: [
-            'return [`  +${end.name}: ${end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer',
+            "return [`  ${end.visibility === 'private' ? '-' : end.visibility === 'protected' ? '#' : '+'}${end.name}: ${end.declaredType !== '' ? end.declaredType : end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer",
           ],
           visibility: 'protected',
           isOverride: true,
@@ -491,6 +491,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -502,6 +504,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -512,6 +516,8 @@ export class M2PlantUmlClassDefinition {
           target: 'AttributeModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -522,6 +528,8 @@ export class M2PlantUmlClassDefinition {
           target: 'FieldModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -532,6 +540,8 @@ export class M2PlantUmlClassDefinition {
           target: 'ClassModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -542,6 +552,8 @@ export class M2PlantUmlClassDefinition {
           target: 'NodeJSFolder',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -552,6 +564,8 @@ export class M2PlantUmlClassDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -563,6 +577,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M1Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -573,6 +589,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M1Layout',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -584,6 +602,8 @@ export class M2PlantUmlClassDefinition {
           target: 'MethodModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -594,6 +614,8 @@ export class M2PlantUmlClassDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -604,6 +626,8 @@ export class M2PlantUmlClassDefinition {
           target: 'ModelUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -614,6 +638,8 @@ export class M2PlantUmlClassDefinition {
           target: 'UcpUnit',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -624,6 +650,8 @@ export class M2PlantUmlClassDefinition {
           target: 'PlantUmlServer',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -634,6 +662,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M2AbstractRelationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -644,6 +674,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M2ES2020Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -654,6 +686,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M3Class',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -664,6 +698,8 @@ export class M2PlantUmlClassDefinition {
           target: 'M2PlantUmlAttribute',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

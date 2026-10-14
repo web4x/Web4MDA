@@ -37,6 +37,8 @@ export class FileDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -47,6 +49,8 @@ export class FileDefinition {
           target: 'Tree',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

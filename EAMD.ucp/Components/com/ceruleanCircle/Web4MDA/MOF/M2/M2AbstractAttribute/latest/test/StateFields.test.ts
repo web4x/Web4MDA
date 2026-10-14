@@ -1,8 +1,10 @@
 import { transformSync } from 'esbuild';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { FieldModel } from '../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
+import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2ES2020Class } from '../../../M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
@@ -33,6 +35,48 @@ class StateLeak {
     return classes
       .filter((c) => !this.isModel(c.name))
       .flatMap((c) => c.attributes.filter((a) => !new M2AbstractAttribute().init(a).isPrimitive).map((a) => `${c.name}.${a.name}`));
+  }
+}
+
+/**
+ * RC3 — ONE field-classification rule by TYPE STRUCTURE, never by name (oopPO ruling b3c63bd2, refined 3c927525).
+ * In a COMPONENT (not a Model): ONLY a field typed by the class's OWN model type parameter (`Partial<M>` or `M`,
+ * `M extends <a Model>`) is a PART, multiplicity 1; primitive-valued → attribute; anything else → state (a foreign
+ * `ClassModel[]`, `Map`/`Set`/`Record`). Model classes keep rule C. The ONE detection path for the gate AND its seeds.
+ */
+class FieldKind {
+  private ancestry: StateLeak = new StateLeak();
+  constructor() {}
+  init(classes: Owner[]): this {
+    this.ancestry = new StateLeak().init(classes);
+    return this;
+  }
+  /** The class's own MODEL type parameters: `M extends X…` whose bound X is Model-descended (derived from the catalog). */
+  ownModelParameters(c: ClassModel): string[] {
+    return c.typeParameters.flatMap((p) => {
+      const m = /^(\w+)\s+extends\s+(\w+)/.exec(p);
+      return m !== null && this.ancestry.isModel(m[2] ?? '') ? [m[1] ?? ''] : [];
+    });
+  }
+  kindOf(c: ClassModel, type: string): 'part' | 'attribute' | 'state' {
+    if (this.ownModelParameters(c).includes(type.trim().replace(/^Partial<(.+)>$/, '$1'))) return 'part';
+    return new M2AbstractAttribute().init(new AttributeModel().init({ name: 'x', type, visibility: 'public', initializer: '' })).isPrimitive ? 'attribute' : 'state';
+  }
+  /** Every component field, as MODELLED (attribute / state / part end) vs as the rule derives it — RED by name. */
+  mismatches(classes: ClassModel[]): string[] {
+    return classes
+      .filter((c) => !this.ancestry.isModel(c.name))
+      .flatMap((c) => [
+        ...c.attributes.map((a) => ({ name: a.name, type: a.type, is: 'attribute' })),
+        ...c.states.map((s) => ({ name: s.name, type: s.type, is: 'state' })),
+        ...c.relationships.filter((r) => r.kind === 'part').map((r) => ({ name: r.name, type: r.type !== '' ? r.type : r.target, is: 'part' })),
+      ].flatMap((f) => (f.is === 'attribute' && f.type === '' ? [] : this.kindOf(c, f.type) === f.is ? [] : [`${c.name}.${f.name}: is ${f.is}, rule says ${this.kindOf(c, f.type)}`])));
+  }
+  /** The components' own-model PARTS, derived (never a list). */
+  parts(classes: ClassModel[]): string[] {
+    return classes
+      .filter((c) => !this.ancestry.isModel(c.name))
+      .flatMap((c) => c.relationships.filter((r) => r.kind === 'part' && this.kindOf(c, r.type !== '' ? r.type : r.target) === 'part').map((r) => `${c.name}.${r.name}`));
   }
 }
 
@@ -101,5 +145,65 @@ describe('STATE ruling 2 (oopPO): StateModel and AttributeModel are SIBLINGS und
     expect(s).toBeInstanceOf(FieldModel);
     expect(Object.keys(a.toJSON())).not.toContain('isState');
     expect(Object.keys(s.toJSON())).not.toContain('isState');
+  });
+});
+
+describe('RC3 (oopPO b3c63bd2, refined 3c927525): ONE field-classification rule by TYPE STRUCTURE — a component\'s OWN model is a PART', () => {
+  const ucp = (): ClassModel => {
+    const c = new M1Catalog().init().classes().find((k) => k.name === 'UcpUnit');
+    if (c === undefined) throw new Error('UcpUnit not catalogued');
+    return c;
+  };
+  const without = (c: ClassModel, name: string): ClassModel => new ClassModel().init({ ...c.toJSON(), relationships: c.relationships.filter((r) => r.name !== name) });
+
+  it('the real catalog: every component field is modelled as the rule derives it (RED by name); the own-model parts are DERIVED; foreign models stay state', () => {
+    const classes = new M1Catalog().init().classes();
+    const kind = new FieldKind().init(classes);
+    expect(kind.mismatches(classes)).toEqual([]);
+    expect(kind.parts(classes)).toContain('UcpUnit.model'); // derived from the type, not a list — and not vacuous
+    const end = ucp().relationships.find((r) => r.name === 'model');
+    expect([end?.kind, end?.multiplicity, end?.type, end?.visibility, end?.initializer, end?.uuid]).toEqual(['part', '1', 'Partial<M>', 'protected', '{}', '56e58cee-d0ec-4cfa-a5ec-592819e31cea']);
+    expect(ucp().states.map((s) => s.name)).not.toContain('model');
+    const foreign = classes.filter((c) => !new StateLeak().init(classes).isModel(c.name)).flatMap((c) => c.states.filter((s) => /\bClassModel\b/.test(s.type)).map((s) => `${c.name}.${s.name}`));
+    expect(foreign.length).toBeGreaterThan(0); // a foreign ClassModel[] (snapshot/nodes) is STATE — present, not vacuous
+  });
+
+  it('is FAILABLE both ways: the own model held as STATE is RED by name; a foreign ClassModel[] held as a PART is RED by name', () => {
+    const classes = new M1Catalog().init().classes();
+    const c = ucp();
+    const asState = new ClassModel().init({ ...without(c, 'model').toJSON(), states: [...c.states, new StateModel().init({ name: 'model', type: 'Partial<M>', visibility: 'protected', initializer: '{}', position: 0 })] });
+    const pool = classes.map((k) => (k.name === 'UcpUnit' ? asState : k));
+    expect(new FieldKind().init(pool).mismatches(pool)).toEqual(['UcpUnit.model: is state, rule says part']);
+    const foreignPart = new ClassModel().init({ ...c.toJSON(), relationships: [...c.relationships, new RelationshipModel().init({ name: 'nodes', kind: 'part', source: 'UcpUnit', target: 'ClassModel', multiplicity: '0..n', redefines: '', type: 'ClassModel[]', visibility: 'private', initializer: '[]' })] });
+    const pool2 = classes.map((k) => (k.name === 'UcpUnit' ? foreignPart : k));
+    expect(new FieldKind().init(pool2).mismatches(pool2)).toEqual(['UcpUnit.nodes: is part, rule says state']);
+  });
+
+  it('by TYPE, never by NAME: a renamed own-model field is still a part; bound `extends object`, a Map, a foreign ClassModel[] are state', () => {
+    const classes = new M1Catalog().init().classes();
+    const c = ucp();
+    const renamed = new ClassModel().init({ ...c.toJSON(), relationships: c.relationships.map((r) => (r.name === 'model' ? new RelationshipModel().init({ ...r.toJSON(), name: 'data' }) : r)) });
+    const pool = classes.map((k) => (k.name === 'UcpUnit' ? renamed : k));
+    expect(new FieldKind().init(pool).mismatches(pool)).toEqual([]);
+    expect(new FieldKind().init(pool).parts(pool)).toContain('UcpUnit.data');
+    const kind = new FieldKind().init(classes);
+    const objectBound = new ClassModel().init({ ...c.toJSON(), typeParameters: ['M extends object = object'] });
+    expect(kind.kindOf(objectBound, 'Partial<M>')).toBe('state');
+    expect(kind.kindOf(c, 'Partial<M>')).toBe('part');
+    expect(kind.kindOf(c, 'M')).toBe('part');
+    expect(kind.kindOf(c, 'Map<string, M>')).toBe('state');
+    expect(kind.kindOf(c, 'ClassModel[]')).toBe('state');
+    expect(kind.kindOf(c, 'string')).toBe('attribute');
+  });
+
+  it('renders: the model line is BYTE-IDENTICAL to the source; a 1-end WITHOUT a declared type keeps `| null`; a declared type with a null initializer keeps it too', () => {
+    const line = '  protected model: Partial<M> = {};';
+    expect(new M2TypescriptClass().init().create(ucp()).toSource().split('\n')).toContain(line);
+    expect(readFileSync('EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/src/ts/EAM/layer2/UcpUnit.ts', 'utf8').split('\n')).toContain(line);
+    const end = (type: string, initializer: string): ClassModel =>
+      new ClassModel().init({ ...ucp().toJSON(), name: 'Node', typeParameters: [], attributes: [], states: [], methods: [], relationships: [new RelationshipModel().init({ name: 'parent', kind: 'part', source: 'Node', target: 'Tree', multiplicity: '1', redefines: '', type, visibility: 'public', initializer, position: 0 })] });
+    expect(new M2TypescriptClass().init().create(end('', '')).toSource()).toContain('  parent: Tree | null = null;');
+    expect(new M2TypescriptClass().init().create(end('Partial<Tree>', '')).toSource()).toContain('  parent: Partial<Tree> | null = null;');
+    expect(new M2TypescriptClass().init().create(end('Partial<Tree>', '{}')).toSource()).toContain('  parent: Partial<Tree> = {};');
   });
 });

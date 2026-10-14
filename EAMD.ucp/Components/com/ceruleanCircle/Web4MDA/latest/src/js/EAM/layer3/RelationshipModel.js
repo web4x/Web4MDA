@@ -7,6 +7,8 @@ export class RelationshipModel extends ItemModel {
   target = '';
   multiplicity = '';
   redefines = '';
+  type = '';
+  visibility = 'public';
   initializer = '';
   isTypeOnly = false;
   position = Defaults.position;

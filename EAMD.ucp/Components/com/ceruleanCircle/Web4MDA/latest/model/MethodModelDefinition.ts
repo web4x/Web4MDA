@@ -90,6 +90,8 @@ export class MethodModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -100,6 +102,8 @@ export class MethodModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -110,6 +114,8 @@ export class MethodModelDefinition {
           target: 'ParameterModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -120,6 +126,8 @@ export class MethodModelDefinition {
           target: 'ParameterModel',
           multiplicity: '0..n',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           position: 0,
         }),

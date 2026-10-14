@@ -50,6 +50,8 @@ export class InternetProfileDefinition {
           target: 'TaggedProfile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -60,6 +62,8 @@ export class InternetProfileDefinition {
           target: 'InternetProfileModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -70,6 +74,8 @@ export class InternetProfileDefinition {
           target: 'ObjectKey',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -80,6 +86,8 @@ export class InternetProfileDefinition {
           target: 'TaggedProfile',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

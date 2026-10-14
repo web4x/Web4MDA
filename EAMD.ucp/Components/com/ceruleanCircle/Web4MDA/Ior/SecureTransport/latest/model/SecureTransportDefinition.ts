@@ -61,6 +61,8 @@ export class SecureTransportDefinition {
           target: 'TaggedComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -71,6 +73,8 @@ export class SecureTransportDefinition {
           target: 'SecureTransportModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -81,6 +85,8 @@ export class SecureTransportDefinition {
           target: 'TaggedComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

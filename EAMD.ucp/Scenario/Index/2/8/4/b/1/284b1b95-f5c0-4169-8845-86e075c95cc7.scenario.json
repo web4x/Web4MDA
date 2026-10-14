@@ -13,6 +13,8 @@
     "target": "ParameterModel",
     "multiplicity": "0..n",
     "redefines": "",
+    "type": "",
+    "visibility": "public",
     "initializer": "",
     "isTypeOnly": false,
     "position": 0,

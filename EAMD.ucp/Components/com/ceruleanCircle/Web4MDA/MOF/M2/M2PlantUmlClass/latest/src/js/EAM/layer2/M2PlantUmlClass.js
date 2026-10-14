@@ -159,7 +159,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   relationshipMemberLines(end, _c) {
-    return [`  +${end.name}: ${end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer
+    return [`  ${end.visibility === 'private' ? '-' : end.visibility === 'protected' ? '#' : '+'}${end.name}: ${end.declaredType !== '' ? end.declaredType : end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer
   }
 
   methodLines(m, _c) {

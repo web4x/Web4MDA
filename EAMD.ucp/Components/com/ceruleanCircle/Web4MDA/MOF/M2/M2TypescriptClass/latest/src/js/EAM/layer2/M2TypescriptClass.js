@@ -65,6 +65,8 @@ export class M2TypescriptClass extends M2ES2020Class {
       target,
       multiplicity: '1',
       redefines: '',
+      type: '',
+      visibility: 'public',
       initializer: '',
     });
   }
@@ -108,11 +110,12 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   endType(end) {
+    if (end.declaredType !== '') return end.isMany || (end.initializer !== '' && end.initializer !== 'null') ? end.declaredType : `${end.declaredType} | null`;
     return end.isMany ? `${end.target}[]` : `${end.target} | null`;
   }
 
   relationshipFieldLines(end) {
-    return [`  ${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];
+    return [`  ${end.visibility === 'public' ? '' : `${end.visibility} `}${end.redefines === '' ? '' : 'override '}${end.name}: ${this.endType(end)} = ${end.initializer !== '' ? end.initializer : end.isMany ? '[]' : 'null'};`];
   }
 
   relationshipMemberLines(end, _c) {

@@ -25,6 +25,8 @@ export class RepositoryIdModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -35,6 +37,8 @@ export class RepositoryIdModelDefinition {
           target: 'Namespace',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -45,6 +49,8 @@ export class RepositoryIdModelDefinition {
           target: 'Version',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -55,6 +61,8 @@ export class RepositoryIdModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -65,6 +73,8 @@ export class RepositoryIdModelDefinition {
           target: 'Namespace',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -75,6 +85,8 @@ export class RepositoryIdModelDefinition {
           target: 'Version',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

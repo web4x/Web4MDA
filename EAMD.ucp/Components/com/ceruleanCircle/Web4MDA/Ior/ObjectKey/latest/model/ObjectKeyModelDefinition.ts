@@ -35,6 +35,8 @@ export class ObjectKeyModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -45,6 +47,8 @@ export class ObjectKeyModelDefinition {
           target: 'RepositoryId',
           multiplicity: '0..1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -55,6 +59,8 @@ export class ObjectKeyModelDefinition {
           target: 'ItemModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -65,6 +71,8 @@ export class ObjectKeyModelDefinition {
           target: 'RepositoryId',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

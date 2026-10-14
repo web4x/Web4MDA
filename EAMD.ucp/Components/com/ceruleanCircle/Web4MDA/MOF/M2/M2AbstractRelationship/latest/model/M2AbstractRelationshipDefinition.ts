@@ -80,6 +80,26 @@ export class M2AbstractRelationshipDefinition {
           isGetter: true,
         }),
         new MethodModel().init({
+          uuid: '67bcac45-9c92-4b10-aefe-f741741a4077',
+          name: 'declaredType',
+          returnType: 'string',
+          body: [
+            'return this.relationship.type;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: '250a02e9-ca97-485e-b840-e429caf67c1b',
+          name: 'visibility',
+          returnType: "RelationshipModel['visibility']",
+          body: [
+            'return this.relationship.visibility;',
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
           uuid: '8488a731-9eea-452e-978c-1b9a9fb3bcd2',
           name: 'multiplicity',
           returnType: "RelationshipModel['multiplicity']",
@@ -130,6 +150,8 @@ export class M2AbstractRelationshipDefinition {
             "  target: '',",
             "  multiplicity: '0..1',",
             "  redefines: '',",
+            "  type: '',",
+            "  visibility: 'public',",
             "  initializer: '',",
             '};',
           ],
@@ -157,6 +179,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -168,6 +192,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -178,6 +204,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'Model',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -188,6 +216,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'Init',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
           isTypeOnly: true,
         }),
@@ -199,6 +229,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'RelationshipModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -209,6 +241,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -219,6 +253,8 @@ export class M2AbstractRelationshipDefinition {
           target: 'M3Relationship',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

@@ -73,7 +73,7 @@ export class M2MermaidClass extends M2ES2020Class {
   }
 
   relationshipMemberLines(end, _c) {
-    return [`    +${end.isMany ? `List~${end.target}~` : end.target} ${end.name}`];
+    return [`    ${end.visibility === 'private' ? '-' : end.visibility === 'protected' ? '#' : '+'}${end.declaredType !== '' ? end.declaredType.replace(/[<>]/g, '~') : end.isMany ? `List~${end.target}~` : end.target} ${end.name}`];
   }
 
   methodLines(m, _c) {

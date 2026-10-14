@@ -40,6 +40,8 @@ export class M2AbstractImportDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -51,6 +53,8 @@ export class M2AbstractImportDefinition {
           target: 'M3Import',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -61,6 +65,8 @@ export class M2AbstractImportDefinition {
           target: 'ImportModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -71,6 +77,8 @@ export class M2AbstractImportDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -81,6 +89,8 @@ export class M2AbstractImportDefinition {
           target: 'M3Import',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

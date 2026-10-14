@@ -258,6 +258,8 @@ export class ScenarioUnitDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -268,6 +270,8 @@ export class ScenarioUnitDefinition {
           target: 'Link',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -278,6 +282,8 @@ export class ScenarioUnitDefinition {
           target: 'Ior',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -288,6 +294,8 @@ export class ScenarioUnitDefinition {
           target: 'ScenarioUnitModel',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -298,6 +306,8 @@ export class ScenarioUnitDefinition {
           target: 'ScenarioIndex',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -308,6 +318,8 @@ export class ScenarioUnitDefinition {
           target: 'SpecIteration',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -318,6 +330,8 @@ export class ScenarioUnitDefinition {
           target: 'UcpComponent',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

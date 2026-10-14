@@ -45,6 +45,8 @@ export class FolderDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -55,6 +57,8 @@ export class FolderDefinition {
           target: 'File',
           multiplicity: '0..n',
           redefines: 'children',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
         new RelationshipModel().init({
@@ -65,6 +69,8 @@ export class FolderDefinition {
           target: 'File',
           multiplicity: '1',
           redefines: '',
+          type: '',
+          visibility: 'public',
           initializer: '',
         }),
       ],

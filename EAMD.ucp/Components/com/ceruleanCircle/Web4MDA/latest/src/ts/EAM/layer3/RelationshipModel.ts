@@ -19,6 +19,8 @@ export class RelationshipModel extends ItemModel {
   target: string = '';
   multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = '';
   redefines: string = '';
+  type: string = '';
+  visibility: 'public' | 'protected' | 'private' = 'public';
   initializer: string = '';
   isTypeOnly: boolean = false;
   position: number = Defaults.position;

@@ -13,6 +13,8 @@
     "target": "InternetProfile",
     "multiplicity": "1",
     "redefines": "",
+    "type": "",
+    "visibility": "public",
     "initializer": "new InternetProfile().init({\n    name: 'default',\n    tag: 0,\n    host: 'localhost',\n    port: 8080,\n    objectKey: null,\n  })",
     "isTypeOnly": false,
     "position": -1,
