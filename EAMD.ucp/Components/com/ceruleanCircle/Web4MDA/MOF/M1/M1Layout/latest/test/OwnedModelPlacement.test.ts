@@ -17,7 +17,7 @@ class OwnedModels {
   private files: string[] = [];
   constructor() {}
   init(): this {
-    this.files = Child.execFileSync('git', ['ls-files', 'EAMD.ucp'], { encoding: 'utf8' }).split('\n').filter((f) => f !== '');
+    this.files = Child.execFileSync('git', ['ls-files', 'EAMD.ucp'], { encoding: 'utf8', maxBuffer: Infinity }).split('\n').filter((f) => f !== ''); // no ceiling: the EAMD.ucp list grows past 1 MiB
     return this;
   }
   /** class name -> its Definition path */
