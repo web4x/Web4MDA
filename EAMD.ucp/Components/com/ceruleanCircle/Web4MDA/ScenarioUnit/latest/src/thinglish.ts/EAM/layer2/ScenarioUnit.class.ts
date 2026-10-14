@@ -31,7 +31,8 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
   }
 
   override get uuid(): string {
-    return this.model.model?.uuid ?? '';
+    const uuid = this.model.model?.uuid; // the payload is a JSON value (ruling 1): ask it, never trust a key's type
+    return typeof uuid === 'string' ? uuid : '';
   }
 
   get links(): Link[] {
@@ -47,7 +48,8 @@ export class ScenarioUnit extends UcpComponent<ScenarioUnitModel> {
   }
 
   get typePath(): string {
-    const name = (this.model.model?.name ?? '').split('/').join('_').split(' ').join('_'); // scenario.md link names: '/' and space -> '_'
+    const raw = this.model.model?.name;
+    const name = (typeof raw === 'string' ? raw : '').split('/').join('_').split(' ').join('_'); // scenario.md link names: '/' and space -> '_'
     const id = this.ior?.typeId ?? null;
     if (id === null) throw new Error(`ScenarioUnit.typePath: unit ${this.uuid} has no TYPED ior — its type/ folders cannot be derived`);
     const folders = [...(id.namespace?.namespace ?? '').split('.'), id.name ?? '', id.version?.name ?? ''].filter((f) => f !== ''); // the type IOR's parts: dotted namespace -> nested folders (scenario.md §1, 2026-10-08)

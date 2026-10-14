@@ -6,7 +6,9 @@ classDiagram
     +isPrimitive boolean
     +incorporates$ typeof AttributeModel
     +constructor()
-    -isPrimitiveType(type) boolean
+    +isPrimitiveWithin(aliases) boolean
+    -isPrimitiveType(type, aliases, seen) boolean
+    -members(type) string[]
     +toSource() string
   }
   UcpComponent <|-- M2AbstractAttribute

@@ -10,6 +10,8 @@ export type Init<M> = { [K in keyof Json<M> as K extends Optional<M, K> ? never 
 
 export type DefaultedKey = 'uuid' | 'displayName' | 'icon' | 'badge' | 'description' | 'version' | 'position';
 
+export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
 export abstract class Model extends Unit {
   constructor() {
     super();

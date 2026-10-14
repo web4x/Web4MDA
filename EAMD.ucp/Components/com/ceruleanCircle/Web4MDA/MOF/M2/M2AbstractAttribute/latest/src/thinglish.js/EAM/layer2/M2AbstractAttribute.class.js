@@ -37,17 +37,43 @@ export class M2AbstractAttribute extends UcpComponent {
   }
 
   get isPrimitive() {
-    const t = this.attribute.type.trim();
-    return t !== '' && this.isPrimitiveType(t);
+    return this.isPrimitiveWithin([]);
   }
 
-  isPrimitiveType(type) {
+  isPrimitiveWithin(aliases) {
+    const t = this.attribute.type.trim();
+    return t !== '' && this.isPrimitiveType(t, aliases, []);
+  }
+
+  isPrimitiveType(type, aliases, seen) {
     const t = type.trim();
+    const members = this.members(t);
+    if (members.length > 1) return members.every((x) => this.isPrimitiveType(x, aliases, seen));
     const array = /^(?:readonly )?(.+)\[\]$/.exec(t);
-    if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\((.*)\)$/, '$1'));
-    const record = /^Record<\s*string\s*,\s*(.+)>$/.exec(t);
-    if (record !== null) return this.isPrimitiveType(record[1] ?? '');
-    return t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+    if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\((.*)\)$/, '$1'), aliases, seen);
+    const record = /^Record<\s*string\s*,\s*(.+)>$/.exec(t) ?? /^\{\s*\[\s*\w+\s*:\s*string\s*\]\s*:\s*(.+?);?\s*\}$/.exec(t);
+    if (record !== null) return this.isPrimitiveType(record[1] ?? '', aliases, seen);
+    const alias = aliases.find((a) => a.name === t && a.typeParameters.length === 0);
+    if (alias !== undefined) return seen.includes(t) || this.isPrimitiveType(alias.definition, aliases, [...seen, t]);
+    return /^(string|number|boolean|bigint|null)$/.test(t) || /^'[^']*'$/.test(t);
+  }
+
+  members(type) {
+    const out = [];
+    let depth = 0;
+    let quoted = false;
+    let current = '';
+    for (const ch of type) {
+      if (ch === "'") quoted = !quoted;
+      if (!quoted && '([{<'.includes(ch)) depth += 1;
+      if (!quoted && ')]}>'.includes(ch)) depth -= 1;
+      if (!quoted && depth === 0 && ch === '|') {
+        out.push(current.trim());
+        current = '';
+      } else current += ch;
+    }
+    out.push(current.trim());
+    return out;
   }
 
   toSource() {

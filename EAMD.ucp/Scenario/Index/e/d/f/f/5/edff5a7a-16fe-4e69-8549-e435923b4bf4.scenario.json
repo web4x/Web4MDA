@@ -1,0 +1,46 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/edff5a7a-16fe-4e69-8549-e435923b4bf4",
+  "model": {
+    "uuid": "edff5a7a-16fe-4e69-8549-e435923b4bf4",
+    "references": [],
+    "name": "members",
+    "displayName": "members",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/4336fd2e-1a3e-43e9-b672-26b44eb9b82c"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const out = [];",
+      "let depth = 0;",
+      "let quoted = false;",
+      "let current = '';",
+      "for (const ch of type) {",
+      "  if (ch === \"'\") quoted = !quoted;",
+      "  if (!quoted && '([{<'.includes(ch)) depth += 1;",
+      "  if (!quoted && ')]}>'.includes(ch)) depth -= 1;",
+      "  if (!quoted && depth === 0 && ch === '|') {",
+      "    out.push(current.trim());",
+      "    current = '';",
+      "  } else current += ch;",
+      "}",
+      "out.push(current.trim());",
+      "return out;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/members.edff5a7a-16fe-4e69-8549-e435923b4bf4.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/scenarios/M2AbstractAttribute/M2AbstractMethod/members.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/58cd958f-9e07-4d7c-bcb3-68b481082db8"
+}

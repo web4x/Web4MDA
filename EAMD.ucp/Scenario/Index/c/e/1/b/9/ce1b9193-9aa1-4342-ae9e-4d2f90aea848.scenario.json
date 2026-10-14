@@ -11,7 +11,8 @@
     "parameters": [],
     "returnType": "string",
     "body": [
-      "return this.model.model?.uuid ?? '';"
+      "const uuid = this.model.model?.uuid; // the payload is a JSON value (ruling 1): ask it, never trust a key's type",
+      "return typeof uuid === 'string' ? uuid : '';"
     ],
     "visibility": "public",
     "isStatic": false,

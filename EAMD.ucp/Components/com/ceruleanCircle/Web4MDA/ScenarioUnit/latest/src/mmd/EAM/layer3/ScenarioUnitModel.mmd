@@ -1,7 +1,7 @@
 classDiagram
   %% ScenarioUnitModel — M1 class 7606ea0a-5c78-4845-9429-de73e531cd1c
   class ScenarioUnitModel {
-    +{ uuid?: string; name?: string; ~key: string~: unknown } model
+    +Record~string, JsonValue~ model
     +Ior ior
     +Ior ownerIor
     +List~Link~ links

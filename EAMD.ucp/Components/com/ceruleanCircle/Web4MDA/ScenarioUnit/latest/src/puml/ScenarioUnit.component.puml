@@ -5,7 +5,7 @@ package "ScenarioUnit component" {
 package "layer3" as layer3 {
 class ScenarioUnitModel {
   == Attributes ==
-  +model: { uuid?: string; name?: string; [key: string]: unknown }
+  +model: Record<string, JsonValue>
   == Properties ==
   == Relationships ==
   +ior: Ior [1]

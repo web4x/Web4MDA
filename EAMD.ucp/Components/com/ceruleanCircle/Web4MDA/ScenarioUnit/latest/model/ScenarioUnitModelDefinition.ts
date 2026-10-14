@@ -21,7 +21,7 @@ export class ScenarioUnitModelDefinition {
         new AttributeModel().init({
           uuid: '708ccfa8-369f-47fa-8544-839f04415a4d',
           name: 'model',
-          type: '{ uuid?: string; name?: string; [key: string]: unknown }',
+          type: 'Record<string, JsonValue>',
           visibility: 'public',
           initializer: '{}',
         }),
@@ -106,6 +106,17 @@ export class ScenarioUnitModelDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+        new RelationshipModel().init({
+          uuid: '7648c4a7-d940-4047-b828-96e39c33e572',
+          name: 'uses JsonValue',
+          kind: 'dependency',
+          source: '',
+          target: 'JsonValue',
+          multiplicity: '1',
+          redefines: '',
+          initializer: '',
+          isTypeOnly: true,
         }),
       ],
     });

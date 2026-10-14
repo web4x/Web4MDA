@@ -8,7 +8,7 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "type": "{ uuid?: string; name?: string; [key: string]: unknown }",
+    "type": "Record<string, JsonValue>",
     "visibility": "public",
     "initializer": "{}",
     "fallbacks": [],

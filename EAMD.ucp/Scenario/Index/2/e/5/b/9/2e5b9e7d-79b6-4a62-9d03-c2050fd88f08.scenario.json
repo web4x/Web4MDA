@@ -11,8 +11,7 @@
     "parameters": [],
     "returnType": "boolean",
     "body": [
-      "const t = this.attribute.type.trim();",
-      "return t !== '' && this.isPrimitiveType(t);"
+      "return this.isPrimitiveWithin([]);"
     ],
     "visibility": "public",
     "isStatic": false,

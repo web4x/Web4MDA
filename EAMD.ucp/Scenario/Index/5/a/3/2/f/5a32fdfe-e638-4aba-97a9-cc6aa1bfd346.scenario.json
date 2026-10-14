@@ -9,16 +9,22 @@
     "badge": "M1",
     "description": "a Web4MDA unit",
     "parameters": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/e4092466-9f73-4a93-a5d5-4fa8f747baa3"
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/e4092466-9f73-4a93-a5d5-4fa8f747baa3",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/20363a5d-58f9-439b-a7c4-a79943d98bf8",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/9f444c1f-10e6-4789-adc5-c99a40ddb21f"
     ],
     "returnType": "boolean",
     "body": [
       "const t = type.trim();",
+      "const members = this.members(t);",
+      "if (members.length > 1) return members.every((x) => this.isPrimitiveType(x, aliases, seen));",
       "const array = /^(?:readonly )?(.+)\\[\\]$/.exec(t);",
-      "if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\\((.*)\\)$/, '$1'));",
-      "const record = /^Record<\\s*string\\s*,\\s*(.+)>$/.exec(t);",
-      "if (record !== null) return this.isPrimitiveType(record[1] ?? '');",
-      "return t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));"
+      "if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\\((.*)\\)$/, '$1'), aliases, seen);",
+      "const record = /^Record<\\s*string\\s*,\\s*(.+)>$/.exec(t) ?? /^\\{\\s*\\[\\s*\\w+\\s*:\\s*string\\s*\\]\\s*:\\s*(.+?);?\\s*\\}$/.exec(t);",
+      "if (record !== null) return this.isPrimitiveType(record[1] ?? '', aliases, seen);",
+      "const alias = aliases.find((a) => a.name === t && a.typeParameters.length === 0);",
+      "if (alias !== undefined) return seen.includes(t) || this.isPrimitiveType(alias.definition, aliases, [...seen, t]);",
+      "return /^(string|number|boolean|bigint|null)$/.test(t) || /^'[^']*'$/.test(t);"
     ],
     "visibility": "private",
     "isStatic": false,

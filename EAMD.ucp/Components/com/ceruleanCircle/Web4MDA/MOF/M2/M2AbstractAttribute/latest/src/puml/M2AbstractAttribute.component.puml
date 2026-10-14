@@ -14,7 +14,9 @@ class M2AbstractAttribute {
   == Collections ==
   == Methods ==
   +constructor()
-  -isPrimitiveType(type: string): boolean
+  +isPrimitiveWithin(aliases: TypeAliasModel[]): boolean
+  -isPrimitiveType(type: string, aliases: TypeAliasModel[], seen: string[]): boolean
+  -members(type: string): string[]
   +toSource(): string
 }
 }
