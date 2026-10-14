@@ -31,7 +31,7 @@ export class SuiteTreeTouchProbe {
     const clone = new ScratchClone().init(this.origin);
     const root = clone.create('suite-tree-touch');
     try {
-      const tracked = Child.execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' }).split('\0').filter((f) => f !== '');
+      const tracked = Child.execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8', maxBuffer: Infinity }).split('\0').filter((f) => f !== '');
       const snapshot = (): Map<string, string> =>
         new Map(
           tracked.map((f) => {
