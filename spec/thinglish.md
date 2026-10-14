@@ -95,7 +95,7 @@ A COLLECTION (`0..n`) is never `null`: its empty value is `[]`. A required relat
 
 **The grammar block of record changes atomically with its model.** The ```ebnf block below is the SAME text as `ThinglishGrammarModel.ebnf` (gate SC8, one source). Its `relationship` production (`[ "?" ]` → `type , [ "|" , "null" ]`) and its `attribute` production (type mandatory) change in the SAME commit as `ThinglishGrammarModelDefinition` — in increments R3 / R4 of the plan — never in a spec-only commit that would turn SC8 red.
 
-**Acceptance (the plan's gates):** R3 — no relationship end declared or initialised `undefined` in any `src/` or generated file (derived scan over the model's ends); seed an `undefined` end → RED by class.end. R4 — every attribute `isPrimitive`, CHECKED/TOTAL = all attributes; seed a `string[]` attribute → RED by class.attribute; no machinery cache in any Definition.
+**Acceptance (the plan's gates):** R3 — no relationship end declared or initialised `undefined` in any component source or generated file (derived scan over the model's ends); seed an `undefined` end → RED by class.end. R4 — every attribute `isPrimitive`, CHECKED/TOTAL = all attributes; seed a `string[]` attribute → RED by class.attribute; no machinery cache in any Definition.
 
 ## Thinglish as the minimal PIM language — the grammar (Tron, 2026-10-01; spec 13)
 

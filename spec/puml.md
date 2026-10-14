@@ -8,7 +8,7 @@
 
 | Behaviour | Owning class |
 |---|---|
-| Rendering any M1 class / graph / object / component diagram as PlantUML text | `M2PlantUmlClass` (`MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts`) |
+| Rendering any M1 class / graph / object / component diagram as PlantUML text | `M2PlantUmlClass` (`EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2PlantUmlClass/latest/src/ts/EAM/layer2/M2PlantUmlClass.ts`) |
 | One attribute line | `M2PlantUmlAttribute` |
 | Which nodes a component diagram shows (centre, ABOVE, LEFT, RIGHT, BELOW, layers) | `M1ComponentView` (`MOF/M1/M1ComponentView/…`) |
 | The class graph and its focused view | `M1Graph` |

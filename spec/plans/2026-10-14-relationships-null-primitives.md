@@ -1,8 +1,8 @@
 # PLAN 2026-10-14 — Diagram hygiene, relationship sections & lines, Thinglish `T | null`, primitive attributes
 
-> **Status: ✅ APPROVED by Tron in plan mode 2026-10-14 (Q1–Q3 resolved AS PROPOSED).** Copied verbatim from `/root/.claude/plans/toasty-knitting-token.md` (single file, overwritten by each later plan) into git so the link resolves on any clone.
+> **Status: CURRENT — ✅ APPROVED by Tron in plan mode 2026-10-14 (Q1–Q3 resolved AS PROPOSED).** Copied verbatim from `/root/.claude/plans/toasty-knitting-token.md` (single file, overwritten by each later plan) into git so the link resolves on any clone.
 
-*Owner: oopPO (plan + spec). Builders: oopBashExpert (PlantUML renderers), oopExpert (MOF framework). Gates: oopTester. TRON rules DONE. Lands as `Web4MDA/spec/plans/2026-10-14-relationships-null-primitives.md` + index row, doc-gated before push.*
+*Owner: oopPO (plan + spec). Builders: oopBashExpert (PlantUML renderers), oopExpert (MOF framework). Gates: oopTester. TRON rules DONE. Lands as `spec/plans/2026-10-14-relationships-null-primitives.md` + index row, doc-gated before push.*
 
 ## Context
 Tron, 2026-10-14, looking at `ThinglishGrammar.component.svg`: *"its attribute in the model got the full grammar default value in the diagram. strip such things. just regular type notation. we forgot the headlined section's relationship and collections below properties. add the relationship name and cardinalities also to the line endings on the diagram lines. in thinglish we have relationships with valueOfType | null. a relationship is an empty association if its null. its Never undefined… undefined is unwanted. isEmpty means = null. null is an object. all attributes are primitive and fulfill isPrimitive. add to dependency lines the words "uses" or "usedBy"."*
@@ -49,4 +49,4 @@ Tron, 2026-10-14, looking at `ThinglishGrammar.component.svg`: *"its attribute i
 - The Web4MDA package diagram renders as the ruled HTTP-414 skip, so R1b's RENDER arm covers the other 55 components; its text arm covers all 56.
 
 ## Verification
-Per increment: builder runs tsc + whole suite in the isolated slot (output-disciplined), regenerates, checks gen/ deletions; oopPO verifies each landing on a cold GitHub clone (`ls-remote`, default PATH, no `node_modules`, `npm test`), and opens the regenerated `ThinglishGrammar.component.puml/.svg` + one component diagram to confirm rules 1–4 by eye-level reading of the PlantUML text. R5 = oopTester end audit → Tron DONE.
+Per increment: builder runs tsc + whole suite in the isolated slot (output-disciplined), regenerates, checks gen/ deletions; oopPO verifies each landing on a cold GitHub clone (`ls-remote`, default PATH, no `node_modules`, `npm test`), and opens the regenerated ThinglishGrammar component diagram (.puml + .svg) + one component diagram to confirm rules 1–4 by eye-level reading of the PlantUML text. R5 = oopTester end audit → Tron DONE.
