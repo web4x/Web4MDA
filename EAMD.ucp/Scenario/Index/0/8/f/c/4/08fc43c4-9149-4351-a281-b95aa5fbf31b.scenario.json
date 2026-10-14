@@ -21,7 +21,6 @@
         "PackageModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/c0b3e20b-cec0-4943-b343-059cae850340",

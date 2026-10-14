@@ -21,7 +21,6 @@
         "RelationshipModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/b20e5ce6-a52c-4dbc-ba5c-8d93b73d2580",

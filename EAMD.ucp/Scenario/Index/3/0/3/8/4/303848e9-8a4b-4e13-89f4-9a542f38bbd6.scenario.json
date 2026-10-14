@@ -21,7 +21,6 @@
         "PlantUmlServerModel"
       ]
     },
-    "imports": [],
     "attributes": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/030a7fda-6524-4b7c-a510-aff316205509"
     ],

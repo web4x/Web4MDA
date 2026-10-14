@@ -21,7 +21,6 @@
         "ThinglishGrammarModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2a6df277-487b-4c48-9632-ce9a94cedbd0",

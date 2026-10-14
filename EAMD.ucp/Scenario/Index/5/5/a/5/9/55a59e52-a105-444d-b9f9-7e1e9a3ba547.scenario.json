@@ -21,7 +21,6 @@
         "ScenarioIndexModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/3c4d9372-1c57-4be7-9a23-3ef85f745893",

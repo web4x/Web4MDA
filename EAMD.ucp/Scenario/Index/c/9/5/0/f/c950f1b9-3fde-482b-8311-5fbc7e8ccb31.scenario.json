@@ -21,7 +21,6 @@
         "ParameterModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/fc84582d-d511-4560-a361-4bf6831ae33e"

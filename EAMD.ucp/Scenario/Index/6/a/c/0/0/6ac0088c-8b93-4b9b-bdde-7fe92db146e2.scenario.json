@@ -21,7 +21,6 @@
         "FileServerModel"
       ]
     },
-    "imports": [],
     "attributes": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/332700df-3b5e-4a23-8bcb-20e547f37d96"
     ],

@@ -21,7 +21,6 @@
         "RepositoryIdModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/d9139902-4f90-4ae7-9db6-7f35c6da80e2",

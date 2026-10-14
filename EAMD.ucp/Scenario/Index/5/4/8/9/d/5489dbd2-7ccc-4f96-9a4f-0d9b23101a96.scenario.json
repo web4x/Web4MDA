@@ -21,7 +21,6 @@
         "LinkModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/ec60fa21-0132-4f35-a3d4-c1c2d3311e99",

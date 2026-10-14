@@ -23,7 +23,6 @@
         "M"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e",

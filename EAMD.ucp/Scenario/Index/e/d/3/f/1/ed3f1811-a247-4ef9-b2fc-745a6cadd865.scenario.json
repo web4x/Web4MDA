@@ -21,7 +21,6 @@
         "NpmPackageModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/46a3a2e1-8ad2-4268-8751-2d90e56edc6c",

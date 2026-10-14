@@ -21,7 +21,6 @@
         "TypeAliasModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/cdc21ba5-2397-4044-8697-83f631c23ec4"

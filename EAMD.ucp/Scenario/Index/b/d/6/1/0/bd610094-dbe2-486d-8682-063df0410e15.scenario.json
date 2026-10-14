@@ -21,7 +21,6 @@
         "ClassModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/6b303151-ff59-462d-b138-9c1540a2f15b",

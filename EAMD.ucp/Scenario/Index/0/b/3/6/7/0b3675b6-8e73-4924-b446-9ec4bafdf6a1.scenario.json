@@ -21,7 +21,6 @@
         "NodeShellModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/8fa1e055-aa24-41ac-8b92-3e9bde94eb92",

@@ -21,7 +21,6 @@
         "ObjectKeyModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/feb368b8-1342-4310-9a1a-a21b30a933d7",

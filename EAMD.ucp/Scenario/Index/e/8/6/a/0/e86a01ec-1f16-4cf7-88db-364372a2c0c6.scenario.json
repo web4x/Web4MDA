@@ -21,7 +21,6 @@
         "StateModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/f6db342c-ab7e-4865-a171-836b7a61269e",

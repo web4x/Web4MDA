@@ -17,7 +17,6 @@
     "isEntry": true,
     "typeParameters": [],
     "typeArguments": {},
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/a3e0ee27-c489-426a-8dc2-0a6f2d3a1473",

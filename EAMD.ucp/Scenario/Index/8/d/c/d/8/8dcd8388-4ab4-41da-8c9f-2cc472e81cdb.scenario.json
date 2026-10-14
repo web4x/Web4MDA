@@ -21,7 +21,6 @@
         "InternetProfileModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/e47b2992-abaa-4601-99dd-677fe1eeb5e8",

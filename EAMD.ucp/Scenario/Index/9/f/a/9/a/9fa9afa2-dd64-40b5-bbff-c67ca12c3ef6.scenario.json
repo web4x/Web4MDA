@@ -19,7 +19,6 @@
       "C extends Tree<any> = Tree<any>"
     ],
     "typeArguments": {},
-    "imports": [],
     "attributes": [],
     "methods": [],
     "relationships": [

@@ -21,7 +21,6 @@
         "ScenarioUnitModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/af0a01be-bd2a-413e-9ede-403c4b1f6879",

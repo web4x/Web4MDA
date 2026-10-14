@@ -21,7 +21,6 @@
         "IorModel"
       ]
     },
-    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/08521459-1930-4579-8dd0-56c84719778f",
