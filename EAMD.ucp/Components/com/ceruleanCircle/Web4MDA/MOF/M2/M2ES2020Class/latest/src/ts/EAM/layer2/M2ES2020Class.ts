@@ -207,13 +207,13 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.ends(c).filter((r) => !c.methods.some((m) => m.name === r.name));
   }
 
-  /** A class's own fields in DECLARED order (oopPO ruling A1): the attributes, each end placed at its `position` (-1 = after them). */
+  /** A class's own fields in DECLARED order (oopPO rulings A1 + 1): the attributes, each end and each STATE placed at its `position` (-1 = after them). */
   protected fieldLines(c: ClassModel): string[] {
     const fields = c.attributes.map((a) => [this.attributeLine(a)]);
     if (c.isInterface) return fields.flat();
-    const ends = this.fieldEnds(c);
-    for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));
-    for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));
+    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => ({ position: s.position, lines: [this.attributeLine(s)] }))];
+    for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);
+    for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);
     return fields.flat();
   }
 

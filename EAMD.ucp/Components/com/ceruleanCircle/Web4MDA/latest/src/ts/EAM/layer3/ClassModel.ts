@@ -4,6 +4,7 @@ import { AttributeModel } from './AttributeModel.js';
 import { ImportModel } from './ImportModel.js';
 import { MethodModel } from './MethodModel.js';
 import { RelationshipModel } from './RelationshipModel.js';
+import { StateModel } from './StateModel.js';
 import { TypeAliasModel } from './TypeAliasModel.js';
 
 /**
@@ -27,6 +28,7 @@ export class ClassModel extends ItemModel {
   methods: MethodModel[] = [];
   relationships: RelationshipModel[] = [];
   typeAliases: TypeAliasModel[] = [];
+  states: StateModel[] = [];
 
   constructor() {
     super();
@@ -43,7 +45,7 @@ export class ClassModel extends ItemModel {
   /** The class this one extends — derived from its `generalization` relationship, bound (`Container<Unit>`); '' for a root. */
   /** S2 (spec/model-json.md storage rule C): this model's PART members → part class name, generated from M1Catalog.partEnds. */
   static override get partEnds(): Record<string, string> {
-    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel' };
+    return { imports: 'ImportModel', attributes: 'AttributeModel', methods: 'MethodModel', relationships: 'RelationshipModel', typeAliases: 'TypeAliasModel', states: 'StateModel' };
   }
 
   get superclass(): string {

@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,36 +19,6 @@ export class M2ThingClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      attributes: [
-        new AttributeModel().init({
-          uuid: 'e05480eb-0dc8-4174-81f3-cbc31df12944',
-          name: 'home',
-          type: 'M1Layout | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: 'e61543f1-1765-46da-944c-9628ef1b02eb',
-          name: 'declared',
-          type: 'Map<string, ClassModel>',
-          visibility: 'private',
-          initializer: 'new Map()',
-        }),
-        new AttributeModel().init({
-          uuid: '82f00254-cc49-4379-b419-51261be9f1af',
-          name: 'trails',
-          type: 'Map<string, string[]>',
-          visibility: 'private',
-          initializer: 'new Map()',
-        }),
-        new AttributeModel().init({
-          uuid: '721b20b7-e233-45c0-91fd-dfe01a6a401c',
-          name: 'models',
-          type: 'Set<string>',
-          visibility: 'private',
-          initializer: 'new Set()',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'e4883978-537d-4bef-a20a-479422aaef34',
@@ -834,6 +804,40 @@ export class M2ThingClassDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: 'e05480eb-0dc8-4174-81f3-cbc31df12944',
+          name: 'home',
+          type: 'M1Layout | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 0,
+        }),
+        new StateModel().init({
+          uuid: 'e61543f1-1765-46da-944c-9628ef1b02eb',
+          name: 'declared',
+          type: 'Map<string, ClassModel>',
+          visibility: 'private',
+          initializer: 'new Map()',
+          position: 1,
+        }),
+        new StateModel().init({
+          uuid: '82f00254-cc49-4379-b419-51261be9f1af',
+          name: 'trails',
+          type: 'Map<string, string[]>',
+          visibility: 'private',
+          initializer: 'new Map()',
+          position: 2,
+        }),
+        new StateModel().init({
+          uuid: '721b20b7-e233-45c0-91fd-dfe01a6a401c',
+          name: 'models',
+          type: 'Set<string>',
+          visibility: 'private',
+          initializer: 'new Set()',
+          position: 3,
         }),
       ],
     });

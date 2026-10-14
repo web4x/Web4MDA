@@ -1,5 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,15 +21,6 @@ export class UcpComponentDefinition {
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
       typeArguments: { UcpUnit: ['M'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: '25ddef61-624b-4f53-bf87-3312a52b0ff9',
-          name: 'heldUnits',
-          type: 'UcpUnit[]',
-          visibility: 'protected',
-          initializer: '[]',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '574aaad4-8c20-4ed6-89fc-991b9b75b510',
@@ -434,6 +425,16 @@ export class UcpComponentDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '25ddef61-624b-4f53-bf87-3312a52b0ff9',
+          name: 'heldUnits',
+          type: 'UcpUnit[]',
+          visibility: 'protected',
+          initializer: '[]',
+          position: 0,
         }),
       ],
     });

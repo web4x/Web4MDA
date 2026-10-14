@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,15 +20,6 @@ export class M3ClassDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
       isEntry: true,
       typeArguments: { M3Element: ['ClassModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: '65b19c18-5335-4b2d-a123-cc543773963b',
-          name: 'relationships',
-          type: 'M3Relationship[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '6b303151-ff59-462d-b138-9c1540a2f15b',
@@ -172,6 +163,16 @@ export class M3ClassDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '65b19c18-5335-4b2d-a123-cc543773963b',
+          name: 'relationships',
+          type: 'M3Relationship[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 0,
         }),
       ],
     });

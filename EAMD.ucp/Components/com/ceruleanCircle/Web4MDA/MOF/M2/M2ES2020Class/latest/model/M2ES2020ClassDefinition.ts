@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,64 +20,6 @@ export class M2ES2020ClassDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: '6cecf27c-585c-4467-8966-5ca19e692352',
-          name: 'layout',
-          type: 'M1Layout | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: '935abf46-c3cb-4270-8445-e90c6105f97a',
-          name: 'catalog',
-          type: 'M1Catalog | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: 'ffbb7faf-cafb-4e80-8457-c384c20f52e5',
-          name: 'reflectedOwners',
-          type: 'Record<string, string> | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: 'a88e4da4-de27-44d6-af2b-18d6267a7650',
-          name: 'referenceEnds',
-          type: 'Map<string, Record<string, string>> | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: 'ff507c66-1a3f-4613-b3a0-eec778c31c8c',
-          name: 'referenceHeirs',
-          type: 'Set<string> | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: '12422474-f120-4fbd-9231-69217bb1b93f',
-          name: 'dependencyImports',
-          type: 'Map<string, ImportModel[]> | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: 'e1cf0239-2876-4af3-8ef1-3437ba38cd2a',
-          name: 'partEnds',
-          type: 'Map<string, Record<string, string>> | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-        new AttributeModel().init({
-          uuid: '4c62f436-b17e-4c8e-bf89-80375bd12f24',
-          name: 'partHeirs',
-          type: 'Set<string> | undefined',
-          visibility: 'private',
-          initializer: 'undefined',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'af4b602b-4fb6-4fb2-b1d4-5a0142677310',
@@ -463,9 +405,9 @@ export class M2ES2020ClassDefinition {
           body: [
             'const fields = c.attributes.map((a) => [this.attributeLine(a)]);',
             'if (c.isInterface) return fields.flat();',
-            'const ends = this.fieldEnds(c);',
-            'for (const r of ends.filter((e) => e.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(r.position, 0, this.relationshipFieldLines(this.end(r)));',
-            'for (const r of ends.filter((e) => e.position < 0)) fields.push(this.relationshipFieldLines(this.end(r)));',
+            'const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => ({ position: s.position, lines: [this.attributeLine(s)] }))];',
+            'for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);',
+            'for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);',
             'return fields.flat();',
           ],
           visibility: 'protected',
@@ -1269,6 +1211,72 @@ export class M2ES2020ClassDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: '6cecf27c-585c-4467-8966-5ca19e692352',
+          name: 'layout',
+          type: 'M1Layout | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 0,
+        }),
+        new StateModel().init({
+          uuid: '935abf46-c3cb-4270-8445-e90c6105f97a',
+          name: 'catalog',
+          type: 'M1Catalog | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 1,
+        }),
+        new StateModel().init({
+          uuid: 'ffbb7faf-cafb-4e80-8457-c384c20f52e5',
+          name: 'reflectedOwners',
+          type: 'Record<string, string> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 2,
+        }),
+        new StateModel().init({
+          uuid: 'a88e4da4-de27-44d6-af2b-18d6267a7650',
+          name: 'referenceEnds',
+          type: 'Map<string, Record<string, string>> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 3,
+        }),
+        new StateModel().init({
+          uuid: 'ff507c66-1a3f-4613-b3a0-eec778c31c8c',
+          name: 'referenceHeirs',
+          type: 'Set<string> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 4,
+        }),
+        new StateModel().init({
+          uuid: '12422474-f120-4fbd-9231-69217bb1b93f',
+          name: 'dependencyImports',
+          type: 'Map<string, ImportModel[]> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 5,
+        }),
+        new StateModel().init({
+          uuid: 'e1cf0239-2876-4af3-8ef1-3437ba38cd2a',
+          name: 'partEnds',
+          type: 'Map<string, Record<string, string>> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 6,
+        }),
+        new StateModel().init({
+          uuid: '4c62f436-b17e-4c8e-bf89-80375bd12f24',
+          name: 'partHeirs',
+          type: 'Set<string> | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+          position: 7,
         }),
       ],
     });

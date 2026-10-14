@@ -307,6 +307,17 @@ export class ClassModelDefinition {
           initializer: '',
           position: 13,
         }),
+        new RelationshipModel().init({
+          uuid: 'e3d8b1f6-5a27-4c90-9e4b-7f2a6d1c8b35',
+          name: 'states',
+          kind: 'part',
+          source: 'ClassModel',
+          target: 'StateModel',
+          multiplicity: '0..n',
+          redefines: '',
+          initializer: '',
+          position: 14,
+        }),
       ],
     });
   }

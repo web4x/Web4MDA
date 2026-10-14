@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,15 +19,6 @@ export class M2ThinglishTypescriptClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      attributes: [
-        new AttributeModel().init({
-          uuid: 'e0bf4a64-7ac3-4596-b842-78a9bdfe422f',
-          name: 'js',
-          type: 'M2ThinglishClass',
-          visibility: 'private',
-          initializer: 'new M2ThinglishClass().init()',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'f7e5f965-13e8-488e-86a8-490c31f1fffd',
@@ -174,6 +165,16 @@ export class M2ThinglishTypescriptClassDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: 'e0bf4a64-7ac3-4596-b842-78a9bdfe422f',
+          name: 'js',
+          type: 'M2ThinglishClass',
+          visibility: 'private',
+          initializer: 'new M2ThinglishClass().init()',
+          position: 0,
         }),
       ],
     });

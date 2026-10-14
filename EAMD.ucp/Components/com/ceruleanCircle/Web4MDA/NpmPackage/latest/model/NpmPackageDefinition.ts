@@ -1,5 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { StateModel } from '../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,15 +20,6 @@ export class NpmPackageDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmPackageModel'] },
-      attributes: [
-        new AttributeModel().init({
-          uuid: 'ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a',
-          name: 'dependencyUnits',
-          type: 'NpmDependency[]',
-          visibility: 'private',
-          initializer: '[]',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '46a3a2e1-8ad2-4268-8751-2d90e56edc6c',
@@ -301,6 +292,16 @@ export class NpmPackageDefinition {
           multiplicity: '1',
           redefines: '',
           initializer: '',
+        }),
+      ],
+      states: [
+        new StateModel().init({
+          uuid: 'ce6709e3-8cd3-41c4-8fbf-e064c96cdd1a',
+          name: 'dependencyUnits',
+          type: 'NpmDependency[]',
+          visibility: 'private',
+          initializer: '[]',
+          position: 0,
         }),
       ],
     });
