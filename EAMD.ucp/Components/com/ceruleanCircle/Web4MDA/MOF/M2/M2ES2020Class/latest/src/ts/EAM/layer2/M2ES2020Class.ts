@@ -17,6 +17,7 @@ import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/lat
 import { M2AbstractRelationship } from '../../../../../../M2AbstractRelationship/latest/src/ts/EAM/layer2/M2AbstractRelationship.js';
 import { M2ES2020Attribute } from '../../../../../../M2ES2020Attribute/latest/src/ts/EAM/layer2/M2ES2020Attribute.js';
 import { M2AbstractDependency } from '../../../../../../M2AbstractDependency/latest/src/ts/EAM/layer2/M2AbstractDependency.js';
+import { M2AbstractState } from '../../../../../../M2AbstractState/latest/src/ts/EAM/layer2/M2AbstractState.js';
 
 /**
  * M2 — the ES2020 class concept: a metaclass whose instances are M1 classes rendered as
@@ -212,7 +213,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
   protected fieldLines(c: ClassModel): string[] {
     const fields = c.attributes.map((a) => [this.attributeLine(a)]);
     if (c.isInterface) return fields.flat();
-    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => ({ position: s.position, lines: [this.attributeLine(s)] }))];
+    const placed = [...this.fieldEnds(c).map((r) => ({ position: r.position, lines: this.relationshipFieldLines(this.end(r)) })), ...c.states.map((s) => new M2AbstractState().init(s)).map((s) => ({ position: s.position, lines: [this.attributeLine(s.state)] }))];
     for (const p of placed.filter((x) => x.position >= 0).sort((x, y) => x.position - y.position)) fields.splice(p.position, 0, p.lines);
     for (const p of placed.filter((x) => x.position < 0)) fields.push(p.lines);
     return fields.flat();
