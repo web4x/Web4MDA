@@ -216,10 +216,12 @@ class M1Catalog extends UcpComponent {
    */
   packageModel() {
     const key = this.packageQualifiedName();
-    const found = this.classes().filter((c) => Mof.key(c.namespace, c.name) === key);
+    const found = this.view.filter((c) => Mof.key(c.namespace, c.name) === key);
     const [pkg] = found;
     if (found.length !== 1 || pkg === void 0) throw new Error(`M1Catalog.packageModel: exactly ONE catalogued class must be the package '${key}' (Mof.key(namespace, name)) \u2014 found ${found.length}: ${found.map((c) => c.name).join(", ")}`);
-    return pkg;
+    const definition = M1Catalog.loaded.get(pkg.name);
+    if (definition === void 0) throw new Error(`M1Catalog.packageModel: '${pkg.name}' has no model source`);
+    return M1Catalog.edits.get(pkg.name) ?? definition.model;
   }
   /**
    * The package's QUALIFIED NAME — READ, never stored, from THIS module's own folder chain through the ONE reader
@@ -821,6 +823,10 @@ class M1Catalog extends UcpComponent {
   static written = /* @__PURE__ */ new Map();
   /** How many re-reads this process did — the cache-busting query that makes the runtime import a written source afresh. */
   static rereads = 0;
+  /** Bumped by EVERY change of what classes() answers — a load(), an edit taken in hand — so a derivation never reads a stale view. */
+  static revision = 0;
+  /** The catalog's OWN read-only view of classes(), valid for ONE revision (CHAIN_CPU: classes() rebuilds every model, per call). */
+  static snapshot = void 0;
   /**
    * Loads every component's model sources ONCE per process (spec 12 rule 5, oopPO mechanism ruling): walks the Package's
    * component tree through NodeJSFolder (rule 2) and imports each `<Component>/latest/model/<X>Definition.ts` (Tron Q1).
@@ -828,6 +834,15 @@ class M1Catalog extends UcpComponent {
    */
   static async load() {
     M1Catalog.edits = /* @__PURE__ */ new Map();
+    M1Catalog.revision += 1;
+    try {
+      await M1Catalog.loadSources();
+    } finally {
+      M1Catalog.revision += 1;
+    }
+  }
+  /** The body of load(): first load walks the component tree, a later one re-reads what this process persisted. */
+  static async loadSources() {
     if (M1Catalog.definitions !== void 0) {
       M1Catalog.rereads += 1;
       for (const path of M1Catalog.written.values()) await M1Catalog.read(path, M1Catalog.definitions, M1Catalog.places, `?reread=${M1Catalog.rereads}`, true);
@@ -895,6 +910,7 @@ class M1Catalog extends UcpComponent {
     if (definition === void 0) throw new Error(`M1Catalog: no model source defines '${name}'`);
     const model = definition.model;
     M1Catalog.edits.set(name, model);
+    M1Catalog.revision += 1;
     return model;
   }
   /** The classes that depend on `name` — the DERIVED opposite end of the dependency relationship (plan d729ecd I2), never stored. */
@@ -950,6 +966,21 @@ class M1Catalog extends UcpComponent {
   classes() {
     return [...M1Catalog.loaded.entries()].map(([name, definition]) => M1Catalog.edits.get(name) ?? definition.model);
   }
+  /**
+   * The catalog's OWN view of classes() — the same models, built ONCE per revision and read by the catalog's derivations
+   * (ends, heirs, the package) instead of a fresh build per question. NEVER handed out: callers keep the fresh models
+   * classes() promises. An edit taken in hand is held by reference, so its later in-place changes are seen without a rebuild.
+   */
+  get view() {
+    const held = M1Catalog.snapshot;
+    if (held !== void 0 && held.revision === M1Catalog.revision) return held.models;
+    const models = this.classes();
+    M1Catalog.snapshot = {
+      revision: M1Catalog.revision,
+      models
+    };
+    return models;
+  }
   abstractClasses() {
     return this.classes().filter((c) => c.isAbstract);
   }
@@ -967,10 +998,10 @@ class M1Catalog extends UcpComponent {
    * concrete (exact, or the declared class when it has concrete subclasses: a disclosed lossy residual), the UNIQUE concrete
    * subclass of an abstract target — or a refusal sentence when an abstract target has several concrete subclasses (the
    * by-value JSON carries no type discriminator). An abstract target with NO concrete subclass fails generation by name.
-   * One pass: `classes()` builds fresh models, so the renderers ask once per generation.
+   * Reads the catalog's own view (built once per revision), so asking per renderer costs no fresh build.
    */
   referenceEnds() {
-    const all = this.classes();
+    const all = this.view;
     const parent = new Map(all.map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
     const concrete = all.filter((k) => !k.isAbstract && !k.isInterface);
     const found = /* @__PURE__ */ new Map();
@@ -995,7 +1026,7 @@ class M1Catalog extends UcpComponent {
    * relationships/typeAliases, MethodModel.parameters, ModelUnit.references. Rendered into each model as `static get partEnds()`.
    */
   partEnds() {
-    const all = this.classes();
+    const all = this.view;
     const parent = new Map(all.map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
     const isUnit = (type) => all.some((k) => k.name === type) && (type === ModelUnit.name || this.extendsClass(parent, type, ModelUnit.name));
     const found = /* @__PURE__ */ new Map();
@@ -1012,7 +1043,7 @@ class M1Catalog extends UcpComponent {
   /** The models whose generated `static get partEnds()` OVERRIDES an ancestor model's (TypeScript renders it `override`). Derived. */
   partHeirs() {
     const declaring = [...this.partEnds().keys()];
-    const parent = new Map(this.classes().map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
+    const parent = new Map(this.view.map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
     return new Set(declaring.filter((name) => declaring.some((other) => other !== name && this.extendsClass(parent, name, other))));
   }
   /**
@@ -1022,7 +1053,7 @@ class M1Catalog extends UcpComponent {
    */
   referenceHeirs() {
     const declaring = [...this.referenceEnds().keys()];
-    const parent = new Map(this.classes().map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
+    const parent = new Map(this.view.map((c) => [c.name, c.superclass.replace(/<.*>$/, "")]));
     return new Set(declaring.filter((name) => declaring.some((other) => other !== name && this.extendsClass(parent, name, other))));
   }
   /** Does the class `name` extend `ancestor` (transitively, generics stripped), per the `parent` map of the catalog? */
