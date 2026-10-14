@@ -87,7 +87,7 @@ Thinglish is the Web4x / ONCE ("Thing" + English) convention layer: things are c
 | ES2020 / Thinglish.js | `parent = null;` | (none / throwing getter, conv. 2) |
 | Thinglish (pure) | `relationship parent: Tree \| null` | same |
 
-A COLLECTION (`0..n`) is never `null`: its empty value is `[]`. A required relationship (`1`) is `: Target` with no `| null`.
+A COLLECTION (`0..n`) is never `null`: its empty value is `[]`. A required relationship (multiplicity 1) is still declared Target or null, because the empty-model law makes every object born empty; multiplicity 1 is an invariant after init(), not a type.
 
 **Convention 10 — every attribute is PRIMITIVE. — PLANNED (R4)** *(Today: no `isPrimitive` exists; of 153 attributes, 73 are non-primitive and 69 untyped — measured on main `f41134102`.)* An attribute is explicitly typed and its type satisfies `isPrimitive` — one derived primitive set: `string`, `number`, `boolean`, `bigint`, and string-literal unions. Owner: `AttributeModel.isPrimitive` / `M2AbstractAttribute`. Anything non-primitive is NOT an attribute: a DOMAIN value is a relationship (`0..1`, `T | null`) or a collection (`0..n`, `T[]`; a `Record`/`Map` of primitives is a collection); MACHINERY state (a private cache, a `Map`/`Set`/`WeakMap`, a `Promise`) is behaviour-internal and not part of the model at all — it is a plain private field in code, never in a Definition and never in a diagram (Q1).
 
@@ -140,7 +140,7 @@ attributeModifier = "static" | "private" | "protected" | "override" | "readonly"
 methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ;
 attribute         = { attributeModifier } , "attribute" , name , [ ":" , type ] , [ "=" , expr ] ;
 property          = { methodModifier } , "property" , name , ":" , type , [ "get" , ( block | ";" ) ] , [ "set" , "(" , name , ")" , ( block | ";" ) ] ;
-relationship      = "relationship" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ;
+relationship      = "relationship" , name , ":" , type , [ "|" , "null" ] , [ kind ] , [ "redefines" , name ] ;
 collection        = "collection" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ;
 kind              = "contains" | "containedBy" | "references" | "instanceOf" ;
 method            = { methodModifier } , name , [ typeParams ] , "(" , [ params ] , ")" , [ ":" , type ] , ( block | ";" ) ;

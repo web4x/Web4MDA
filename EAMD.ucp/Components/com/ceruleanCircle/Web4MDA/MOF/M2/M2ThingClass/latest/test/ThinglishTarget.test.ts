@@ -610,9 +610,9 @@ describe('PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1â€“TH7) â€
   });
 
   it('TH6 is failable: an out-of-order member is RED by name; grammar order is GREEN', () => {
-    const good = ['class X {', '  attribute a = 1', '  relationship r?: Y references', '  collection c?: Z contains', '  property p: T get;', '  m(): void;', '}', ''].join('\n');
+    const good = ['class X {', '  attribute a = 1', '  relationship r: Y | null references', '  collection c?: Z contains', '  property p: T get;', '  m(): void;', '}', ''].join('\n');
     expect(new ThingParse().init(good).outOfOrder()).toEqual([]);
-    const bad = ['class X {', '  m(): void;', '  attribute a = 1', '  collection c?: Z contains', '  relationship r?: Y references', '}', ''].join('\n');
+    const bad = ['class X {', '  m(): void;', '  attribute a = 1', '  collection c?: Z contains', '  relationship r: Y | null references', '}', ''].join('\n');
     expect(new ThingParse().init(bad).outOfOrder()).toEqual(['line 3: attribute after method', 'line 4: collection after method', 'line 5: relationship after method']);
   });
 

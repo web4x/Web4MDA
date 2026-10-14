@@ -36,7 +36,7 @@ export class ThinglishGrammarDefinition {
           name: 'keywords',
           returnType: 'string[]',
           body: [
-            'const values = this.versionValues;',
+            'const values = [...this.versionValues, ...this.valueLiterals];',
             "return [...new Set([...this.ebnf.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? ''))].filter((k) => !values.includes(k));",
           ],
           visibility: 'public',
@@ -49,6 +49,16 @@ export class ThinglishGrammarDefinition {
           body: [
             "const production = /^version\\s*=([^;]*);/m.exec(this.ebnf)?.[1] ?? '';",
             "return [...production.matchAll(/\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? '');",
+          ],
+          visibility: 'public',
+          isGetter: true,
+        }),
+        new MethodModel().init({
+          uuid: 'e430145e-6f5b-4364-8a51-591b38b692fc',
+          name: 'valueLiterals',
+          returnType: 'string[]',
+          body: [
+            "return [...this.ebnf.matchAll(/\"\\|\"\\s*,\\s*\"([A-Za-z]+)\"/g)].map((t) => t[1] ?? '');",
           ],
           visibility: 'public',
           isGetter: true,

@@ -533,7 +533,7 @@ export class M2ThingClassDefinition {
           returnType: 'string',
           body: [
             'const end = this.end(r);',
-            "return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isOptional ? '?' : ''}: ${end.target} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\\s*\\n\\s*/g, ' ')}`}`;",
+            "return `  ${end.isMany ? 'collection' : 'relationship'} ${end.name}${end.isMany && end.isOptional ? '?' : ''}: ${end.target}${end.isMany ? '' : ' | null'} ${end.kind}${end.redefines === '' ? '' : ` redefines ${end.redefines}`}${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\\s*\\n\\s*/g, ' ')}`}`;",
           ],
           visibility: 'protected',
         }),
