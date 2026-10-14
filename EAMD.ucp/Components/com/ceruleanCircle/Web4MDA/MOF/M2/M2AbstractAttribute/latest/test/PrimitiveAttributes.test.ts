@@ -30,7 +30,7 @@ describe('Convention 10 (R4 commit 1): attributes are explicitly typed; M2Abstra
     const probe = new Probe().init();
     for (const t of ['string', 'number', 'boolean', 'bigint', "'public' | 'private'", "string | 'x'", ' number ']) expect(probe.isPrimitive(t), t).toBe(true);
     // oopPO ruling 3: JSON arrays/records built ONLY from primitives are primitive, recursively — seeded both ways
-    // oopPO ruling 1 (R4 STATE (B), later than ruling 3): a JSON value includes null, so null is a JSON primitive — 'string | null' moved RED -> GREEN; flagged to oopPO
+    // oopPO RULED (R4 STATE (B)): null is a primitive (ECMAScript Null; JSON values include null) — 'string | null' GREEN; measured 0 catalog verdict changes
     for (const t of ['null', 'string | null']) expect(probe.isPrimitive(t), t).toBe(true);
     for (const t of ['string[]', 'readonly string[]', "('a' | 'b')[]", 'Record<string, string>', 'Record<string, string[]>', 'Record<string, Record<string, number>>', 'boolean[][]'])
       expect(probe.isPrimitive(t), t).toBe(true);
@@ -48,6 +48,15 @@ describe('Convention 10 (R4 commit 1): attributes are explicitly typed; M2Abstra
     expect(probe.isPrimitiveWithin('Record<string, JsonValue | ClassModel>', [json])).toBe(false);
     const generic = new TypeAliasModel().init({ name: 'Box', typeParameters: ['T'], definition: 'string' }); // a generic alias is never resolved by bare name
     expect(probe.isPrimitiveWithin('Box', [generic])).toBe(false);
+  });
+
+  it('oopPO GUARD: a union is primitive only if EVERY member is primitive-valued — null never launders a class (seed -> RED by class.attr)', () => {
+    const probe = new Probe().init();
+    const owners = [
+      { name: 'Seed', attributes: [{ name: 'ref', type: 'ClassModel | null' }, { name: 'label', type: 'string | null' }, { name: 'refs', type: '(ClassModel | null)[]' }] },
+    ];
+    const red = owners.flatMap((c) => c.attributes.filter((a) => !probe.isPrimitiveWithin(a.type, [])).map((a) => `${c.name}.${a.name}`));
+    expect(red).toEqual(['Seed.ref', 'Seed.refs']); // the class-or-null members are RED by name; the string-or-null one is GREEN
   });
 
   it('the real catalog: ScenarioUnitModel.model IS the recursive JSON value, primitive with the catalog\'s aliases in scope and not without', () => {
