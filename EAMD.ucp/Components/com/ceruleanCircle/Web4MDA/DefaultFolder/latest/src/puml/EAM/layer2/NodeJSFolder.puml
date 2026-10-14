@@ -5,6 +5,8 @@ class NodeJSFolder extends DefaultFolder {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>

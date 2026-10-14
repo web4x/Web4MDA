@@ -8,6 +8,8 @@ interface Displayable extends Interface {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 @enduml

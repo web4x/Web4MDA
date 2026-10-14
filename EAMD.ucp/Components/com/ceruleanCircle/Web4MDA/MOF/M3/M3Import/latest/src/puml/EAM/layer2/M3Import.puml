@@ -3,6 +3,8 @@
 class M3Import extends M3Element {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<ImportModel>

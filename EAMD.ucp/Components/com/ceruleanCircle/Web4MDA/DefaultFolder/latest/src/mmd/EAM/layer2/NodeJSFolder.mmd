@@ -1,6 +1,8 @@
 classDiagram
   %% NodeJSFolder — M1 class ff69e191-0a79-4e8e-9082-5ccff418106b
   class NodeJSFolder {
+    #fileKind new () => DefaultFile
+    #folderKind new () => DefaultFolder
     +constructor()
     +exists() Promise<boolean>
     +existsSync() boolean
@@ -9,7 +11,5 @@ classDiagram
     +list() Promise<Array<DefaultFile | DefaultFolder>>
     +filePaths() Promise<string[]>
     +file(name) NodeJSFile
-    #fileKind new () => DefaultFile
-    #folderKind new () => DefaultFolder
   }
   DefaultFolder <|-- NodeJSFolder

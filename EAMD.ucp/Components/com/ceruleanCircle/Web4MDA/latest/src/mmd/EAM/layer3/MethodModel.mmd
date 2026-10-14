@@ -2,14 +2,14 @@ classDiagram
   %% MethodModel — M1 class 4d04bfd3-eeb8-4390-bd2b-06ecad155ecb
   class MethodModel {
     +ParameterModel~~ parameters
-    +returnType
+    +string returnType
     +string~~ body
     +'public' | 'protected' | 'private' visibility
-    +isStatic
-    +isOverride
-    +isAbstract
-    +isAsync
-    +isGetter
+    +boolean isStatic
+    +boolean isOverride
+    +boolean isAbstract
+    +boolean isAsync
+    +boolean isGetter
     +string~~ typeParameters
     +constructor()
   }

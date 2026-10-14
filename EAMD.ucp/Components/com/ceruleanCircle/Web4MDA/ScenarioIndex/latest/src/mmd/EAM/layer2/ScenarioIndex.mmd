@@ -2,11 +2,15 @@ classDiagram
   %% ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
   class ScenarioIndex {
     -Map~string, NodeJSFolder~ roots
-    +constructor()
-    +init(model) this
     +profile InternetProfile | undefined
     +storeOutput string
     +owners Record<string, string>
+    -homeRoot NodeJSFolder
+    -scenarioRoot NodeJSFolder
+    #fileKind new () => DefaultFile
+    #folderKind new () => DefaultFolder
+    +constructor()
+    +init(model) this
     +scenariosOf(unit) string
     +pathOf(uuid) string
     +put(unit) Promise<this>
@@ -23,7 +27,6 @@ classDiagram
     -partLinksBelow(holder, chain, folder, seen, links) void
     -segmentOf(unit) string
     -partFile(path) NodeJSFile
-    -homeRoot NodeJSFolder
     -homeFile(path) DefaultFile
     -scenarioRootsUnder(folder) Promise<DefaultFolder[]>
     -removeLink(file) Promise<DefaultFile>
@@ -31,13 +34,10 @@ classDiagram
     +prune(units) Promise<string[]>
     -entryAt(root, path) DefaultFile
     -isUnitPath(path) boolean
-    -scenarioRoot NodeJSFolder
     -root(name) NodeJSFolder
     -typeFile(typePath) DefaultFile
     -descend(folder, segments) DefaultFolder
     -fileOf(uuid) DefaultFile
-    #fileKind new () => DefaultFile
-    #folderKind new () => DefaultFolder
     +remove(uuid) Promise<this>
     +list() Promise<Array<DefaultFile | DefaultFolder>>
     +link(unit, path) Promise<this>

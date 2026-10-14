@@ -6,6 +6,8 @@ package "layer2" {
 class UnknownTaggedComponent {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -16,13 +18,14 @@ abstract class TaggedComponent<M> {
   == Properties ==
   +tag: number
   +json: Record<string, unknown>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -32,6 +35,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -43,10 +49,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -59,6 +64,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -79,19 +87,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -99,6 +113,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -106,6 +122,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -113,14 +131,18 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class Ior <<component>> {
@@ -132,6 +154,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -153,6 +177,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -179,6 +205,6 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-UnknownTaggedComponent -left-> Ior
-UnknownTaggedComponent <-right- Ior
+UnknownTaggedComponent -left-> Ior : uses
+UnknownTaggedComponent <-right- Ior : usedBy
 @enduml

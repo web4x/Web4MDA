@@ -4,7 +4,10 @@ class M2AbstractAttribute extends UcpComponent {
   == Attributes ==
   == Properties ==
   +attribute: AttributeModel
+  +notationType: string
   +{static} incorporates: typeof AttributeModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string

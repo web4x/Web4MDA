@@ -2,8 +2,8 @@
 ' FileServer — M1 class 6ac0088c-8b93-4b9b-bdde-7fe92db146e2
 class FileServer extends UcpComponent {
   == Attributes ==
-  -listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined = undefined
-  -boundPort = 0
+  -listener: { close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined
+  -boundPort: number
   == Properties ==
   +host: string
   +port: number
@@ -11,6 +11,8 @@ class FileServer extends UcpComponent {
   +maxBody: number
   +operations: string[]
   +address: unknown
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +listen(): Promise<this>

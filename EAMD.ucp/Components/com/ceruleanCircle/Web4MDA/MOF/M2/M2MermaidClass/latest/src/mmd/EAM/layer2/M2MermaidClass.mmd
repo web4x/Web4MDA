@@ -1,10 +1,11 @@
 classDiagram
   %% M2MermaidClass — M1 class 23aeee45-847c-4522-900f-71fee390ac1c
   class M2MermaidClass {
-    +constructor()
     +extension string
+    +constructor()
     +sourceOf(c) string
     #interfaceSource(c) string
+    -memberLines(c) string[]
     #defaults() Init<ClassModel>
     #attributeLine(a) string
     #relationshipMemberLines(end, _c) string[]

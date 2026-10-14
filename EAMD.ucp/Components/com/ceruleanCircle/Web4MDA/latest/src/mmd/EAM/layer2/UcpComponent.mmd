@@ -3,19 +3,19 @@ classDiagram
   class UcpComponent~M~ {
     <<abstract>>
     #UcpUnit~~ heldUnits
-    +constructor()
-    +List~UcpUnit~ children
     +type ClassModel | undefined
     +displayName string
     +icon string
     +badge string
     +description string
-    #defaultModel() M
     +children readonly UcpUnit[]
     +qualifiedName string
+    +scenario ScenarioUnit
+    +List~UcpUnit~ children
+    +constructor()
+    #defaultModel() M
     +add(child) this
     -display(field) string
-    +scenario ScenarioUnit
     +move(target, catalog) Promise<string[]>
     -rehome(catalog, changed, round) ClassModel[]
     +initFromScenario(unit) this

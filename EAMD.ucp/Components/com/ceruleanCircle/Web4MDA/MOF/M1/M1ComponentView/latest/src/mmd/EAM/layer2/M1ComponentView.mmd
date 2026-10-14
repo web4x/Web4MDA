@@ -7,17 +7,17 @@ classDiagram
     -ClassModel~~ leftNodes
     -ClassModel~~ rightNodes
     -ClassModel~~ belowNodes
+    +units string[]
+    +above string[]
+    +left string[]
+    +right string[]
+    +below string[]
     +constructor()
     +fromModel(catalog, layout, classes, dependency, owners, users) this
     +isComponent(c, layout) boolean
     -lift(names, named, layout) ClassModel[]
     -ancestors(centre, named) ClassModel[]
     -bare(type) string
-    +units string[]
-    +above string[]
-    +left string[]
-    +right string[]
-    +below string[]
     +toSource() string
     +generate(layout, reachable) Promise<string[]>
     +generateAll()$ Promise<string[]>

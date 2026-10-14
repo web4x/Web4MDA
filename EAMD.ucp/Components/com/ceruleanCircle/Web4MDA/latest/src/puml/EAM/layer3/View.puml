@@ -3,6 +3,8 @@
 interface View extends Interface {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 @enduml

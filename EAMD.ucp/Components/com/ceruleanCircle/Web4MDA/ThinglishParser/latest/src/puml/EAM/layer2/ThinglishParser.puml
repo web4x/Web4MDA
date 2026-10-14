@@ -3,6 +3,8 @@
 class ThinglishParser extends UcpComponent {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +parse(text: string): ClassModel

@@ -3,6 +3,8 @@
 class M3Method extends M3Element {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<MethodModel>

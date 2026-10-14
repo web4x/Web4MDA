@@ -6,6 +6,8 @@ package "layer2" {
 class DefaultFile {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>
@@ -19,6 +21,8 @@ class DefaultFile {
 class NodeJSFile {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} isMissing(error: unknown): boolean
@@ -38,6 +42,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 }
@@ -45,6 +51,8 @@ package "layer4" {
 class BrowserFile {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>
@@ -58,8 +66,7 @@ class BrowserFile {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -69,6 +76,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -80,10 +90,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -96,6 +105,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -116,27 +128,35 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 interface Unit {
@@ -144,6 +164,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -151,16 +173,20 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -183,6 +209,8 @@ class DefaultFolder <<component>> {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -200,6 +228,8 @@ class DefaultFolder <<component>> {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -214,11 +244,13 @@ class DefaultFolder <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -238,7 +270,7 @@ class Web4MDA <<component>> {
 }
 class ScenarioIndex <<component>> {
   == Attributes ==
-  -roots: Map<string, NodeJSFolder> = new Map()
+  -roots: Map<string, NodeJSFolder>
   == Properties ==
   +profile: InternetProfile | undefined
   +storeOutput: string
@@ -247,6 +279,8 @@ class ScenarioIndex <<component>> {
   -scenarioRoot: NodeJSFolder
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
@@ -287,10 +321,12 @@ class ScenarioIndex <<component>> {
 }
 class M1Sample <<component>> {
   == Attributes ==
-  -root: UcpComponent | undefined = undefined
+  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(): this
@@ -309,11 +345,13 @@ class M1Sample <<component>> {
 }
 class M2OoshClass <<component>> {
   == Attributes ==
-  +sources: string[] = ['odocker', 'oo']
+  +sources: string[]
   == Properties ==
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -335,6 +373,8 @@ class M2OoshClass <<component>> {
 class OoshUnit <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +render(model: Model): string
@@ -348,6 +388,8 @@ class OoshUnit <<component>> {
 class M1Catalog <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -365,15 +407,15 @@ Component -up-|> Tree
 Folder -up-|> File
 Tree -up-|> Interface
 Unit -up-|> Interface
-DefaultFile -left-> Web4MDA
-DefaultFile -left-> DefaultFolder
-DefaultFile <-right- DefaultFolder
-DefaultFile <-right- Web4MDA
-DefaultFile <-right- ScenarioIndex
-DefaultFile <-right- M1Sample
-DefaultFile <-right- M2OoshClass
-DefaultFile <-right- OoshUnit
-DefaultFile <-right- M1Catalog
+DefaultFile -left-> Web4MDA : uses
+DefaultFile -left-> DefaultFolder : uses
+DefaultFile <-right- DefaultFolder : usedBy
+DefaultFile <-right- Web4MDA : usedBy
+DefaultFile <-right- ScenarioIndex : usedBy
+DefaultFile <-right- M1Sample : usedBy
+DefaultFile <-right- M2OoshClass : usedBy
+DefaultFile <-right- OoshUnit : usedBy
+DefaultFile <-right- M1Catalog : usedBy
 BrowserFile -up-|> DefaultFile
 NodeJSFile -up-|> DefaultFile
 @enduml

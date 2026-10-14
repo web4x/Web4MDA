@@ -5,7 +5,7 @@ package "ScenarioIndex component" {
 package "layer2" {
 class ScenarioIndex {
   == Attributes ==
-  -roots: Map<string, NodeJSFolder> = new Map()
+  -roots: Map<string, NodeJSFolder>
   == Properties ==
   +profile: InternetProfile | undefined
   +storeOutput: string
@@ -14,6 +14,8 @@ class ScenarioIndex {
   -scenarioRoot: NodeJSFolder
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
@@ -56,10 +58,12 @@ class ScenarioIndex {
 package "layer3" {
 class ScenarioIndexModel {
   == Attributes ==
-  +storeOutput: string = ''
-  +owners: Record<string, string> = {}
-  +profile: InternetProfile [1] = new InternetProfile().init({ name: 'default', tag: 0, host: 'localhost', port: 8080, objectKey: undefined, })
+  +storeOutput: string
+  +owners: Record<string, string>
   == Properties ==
+  == Relationships ==
+  +profile: InternetProfile [1]
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -70,6 +74,8 @@ class DefaultFolder {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -84,8 +90,7 @@ class DefaultFolder {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -95,6 +100,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -106,17 +114,18 @@ abstract class UcpComponent<M> {
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -129,6 +138,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -149,12 +161,16 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
@@ -162,6 +178,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -169,6 +187,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -176,14 +196,18 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class InternetProfile <<component>> {
@@ -191,16 +215,20 @@ class InternetProfile <<component>> {
   == Properties ==
   +address: string
   +objectKey: ObjectKey | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -221,6 +249,8 @@ class Web4MDA <<component>> {
 class DefaultFile <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>
@@ -240,6 +270,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -262,6 +294,8 @@ class ScenarioUnit <<component>> {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
@@ -284,6 +318,8 @@ class ScenarioUnit <<component>> {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
@@ -311,11 +347,11 @@ Component -up-|> Tree
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-ScenarioIndex -left-> InternetProfile
-ScenarioIndex -left-> Web4MDA
-ScenarioIndex -left-> DefaultFile
-ScenarioIndex -left-> DefaultFolder
-ScenarioIndex -left-> Ior
-ScenarioIndex -left-> ScenarioUnit
-ScenarioIndex <-right- ScenarioUnit
+ScenarioIndex -left-> InternetProfile : uses
+ScenarioIndex -left-> Web4MDA : uses
+ScenarioIndex -left-> DefaultFile : uses
+ScenarioIndex -left-> DefaultFolder : uses
+ScenarioIndex -left-> Ior : uses
+ScenarioIndex -left-> ScenarioUnit : uses
+ScenarioIndex <-right- ScenarioUnit : usedBy
 @enduml

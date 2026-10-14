@@ -2,12 +2,12 @@ classDiagram
   %% ClassModel — M1 class 8aff3a77-8fb6-4be4-a1e4-d7bc25e3017d
   class ClassModel {
     +'M1' | 'M2' | 'M3' | '' level
-    +language
-    +namespace
+    +string language
+    +string namespace
     +version
-    +isAbstract
-    +isInterface
-    +isEntry
+    +boolean isAbstract
+    +boolean isInterface
+    +boolean isEntry
     +string~~ typeParameters
     +Record~string, string~~~ typeArguments
     +ImportModel~~ imports
@@ -15,9 +15,9 @@ classDiagram
     +MethodModel~~ methods
     +RelationshipModel~~ relationships
     +TypeAliasModel~~ typeAliases
-    +constructor()
     +superclass string
     +interfaces string[]
+    +constructor()
     +sourceUnit(packageQualifiedName) string
     -bound(target) string
     +instanceIor(address, uuid) string

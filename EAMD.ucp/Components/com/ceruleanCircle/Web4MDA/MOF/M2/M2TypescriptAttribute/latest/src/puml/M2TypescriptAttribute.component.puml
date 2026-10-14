@@ -6,6 +6,8 @@ package "layer2" {
 class M2TypescriptAttribute {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -16,15 +18,17 @@ class M2AbstractAttribute {
   == Attributes ==
   == Properties ==
   +attribute: AttributeModel
+  +notationType: string
   +{static} incorporates: typeof AttributeModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -34,6 +38,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -45,10 +52,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -61,6 +67,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -81,19 +90,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -101,6 +116,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -108,6 +125,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -115,23 +134,29 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -152,6 +177,8 @@ class Web4MDA <<component>> {
 class M3Attribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<AttributeModel>
@@ -160,6 +187,8 @@ class M2TypescriptClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +parseDeclaration(source: string): ClassModel
@@ -202,8 +231,8 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-M2TypescriptAttribute -left-> Web4MDA
-M2TypescriptAttribute -left-> M3Attribute
-M2TypescriptAttribute -left-> M2AbstractAttribute
-M2TypescriptAttribute <-right- M2TypescriptClass
+M2TypescriptAttribute -left-> Web4MDA : uses
+M2TypescriptAttribute -left-> M3Attribute : uses
+M2TypescriptAttribute -left-> M2AbstractAttribute : uses
+M2TypescriptAttribute <-right- M2TypescriptClass : usedBy
 @enduml

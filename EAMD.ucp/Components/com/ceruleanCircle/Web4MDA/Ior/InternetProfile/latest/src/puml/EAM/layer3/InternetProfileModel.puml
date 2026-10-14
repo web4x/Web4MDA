@@ -2,10 +2,12 @@
 ' InternetProfileModel — M1 class 77675c9e-13ae-40dc-804e-9948f8f52bc0
 class InternetProfileModel extends TaggedProfileModel {
   == Attributes ==
-  +host = ''
-  +port = 0
-  +objectKey: ObjectKey [1]
+  +host: string
+  +port: number
   == Properties ==
+  == Relationships ==
+  +objectKey: ObjectKey [1]
+  == Collections ==
   == Methods ==
   +constructor()
 }

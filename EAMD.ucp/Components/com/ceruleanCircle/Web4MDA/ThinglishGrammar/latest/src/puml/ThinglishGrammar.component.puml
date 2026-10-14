@@ -13,6 +13,8 @@ class ThinglishGrammar {
   +held: Record<string, string>
   +instances: Record<string, string>
   +modifiers: Record<string, string[]>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +elementOf(keyword: string): object | undefined
@@ -23,12 +25,14 @@ class ThinglishGrammar {
 package "layer3" {
 class ThinglishGrammarModel {
   == Attributes ==
-  +ebnf = `unit              = namespace , { dependency } , ( class | interface ) ; namespace         = "namespace" , qualifiedName ; dependency        = "dependency" , qualifiedName , "." , version ; class             = [ "abstract" ] , "class" , Name , [ typeParams ] , [ "extends" , type ] , [ "implements" , type , { "," , type } ] , [ "containedBy" , type ] , [ "instanceOf" , type , { "," , type } ] , "{" , body , "}" ; interface         = "interface" , Name , [ typeParams ] , [ "extends" , type , { "," , type } ] , [ "containedBy" , type ] , "{" , body , "}" ; body              = { attribute } , { relationship } , { collection } , { property } , { method } ; attributeModifier = "static" | "private" | "protected" | "override" | "readonly" ; methodModifier    = "abstract" | "static" | "private" | "protected" | "override" | "async" ; attribute         = { attributeModifier } , "attribute" , name , [ ":" , type ] , [ "=" , expr ] ; property          = { methodModifier } , "property" , name , ":" , type , [ "get" , ( block | ";" ) ] , [ "set" , "(" , name , ")" , ( block | ";" ) ] ; relationship      = "relationship" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ; collection        = "collection" , name , [ "?" ] , ":" , type , [ kind ] , [ "redefines" , name ] ; kind              = "contains" | "containedBy" | "references" | "instanceOf" ; method            = { methodModifier } , name , [ typeParams ] , "(" , [ params ] , ")" , [ ":" , type ] , ( block | ";" ) ; params            = param , { "," , param } ; param             = [ "..." ] , name , [ "?" ] , [ ":" , type ] , [ "=" , expr ] ; block             = "{" , { TypeScriptStatement } , "}" ; version           = "latest" | "prod" | tag ;`
-  +elements: Record<string, string> = { class: 'M3Class', extends: 'M3Relationship', implements: 'M3Relationship', interface: 'M3Class', attribute: 'M3Attribute', property: 'M3Method', get: 'M3Method', set: 'M3Method', relationship: 'M3Relationship', collection: 'M3Relationship' }
-  +held: Record<string, string> = {}
-  +instances: Record<string, string> = { namespace: 'Namespace' }
-  +modifiers: Record<string, string[]> = { abstract: ['M3Class.isAbstract', 'M3Method.isAbstract'], static: ['M3Attribute.isStatic', 'M3Method.isStatic'], private: ['M3Attribute.visibility', 'M3Method.visibility'], protected: ['M3Attribute.visibility', 'M3Method.visibility'], override: ['M3Attribute.isOverride', 'M3Method.isOverride'], async: ['M3Method.isAsync'], readonly: ['M3Attribute.isReadonly'], contains: ['M3Relationship.kind'], containedBy: ['M3Relationship.kind'], references: ['M3Relationship.kind'], instanceOf: ['M3Relationship.kind'], dependency: ['M3Relationship.kind'], redefines: ['M3Relationship.redefines'] }
+  +ebnf: string
+  +elements: Record<string, string>
+  +held: Record<string, string>
+  +instances: Record<string, string>
+  +modifiers: Record<string, string[]>
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -36,8 +40,7 @@ class ThinglishGrammarModel {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -47,6 +50,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -58,10 +64,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -74,6 +79,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -94,19 +102,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -114,6 +128,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -121,6 +137,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -128,20 +146,26 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class Namespace <<component>> {
   == Attributes ==
   == Properties ==
   +namespace: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} declare(dotted: string, under: UcpComponent): Namespace
@@ -151,15 +175,19 @@ class Namespace <<component>> {
 class M3Attribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<AttributeModel>
 }
 class M3Class <<component>> {
   == Attributes ==
-  -relationships: M3Relationship[] = []
+  -relationships: M3Relationship[]
   == Properties ==
   +contained: M3Relationship[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(json: Init<ClassModel> | ClassModel): this
@@ -169,6 +197,8 @@ class M3Class <<component>> {
 class M3Method <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<MethodModel>
@@ -179,6 +209,8 @@ class M3Relationship <<component>> {
   +kind: RelationshipModel['kind']
   +source: string
   +target: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +opposite(name: string): RelationshipModel
@@ -187,6 +219,8 @@ class M3Relationship <<component>> {
 class Version <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} latest(component: UcpComponent): Version
@@ -195,11 +229,13 @@ class Version <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -230,11 +266,11 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-ThinglishGrammar -left-> Namespace
-ThinglishGrammar -left-> M3Attribute
-ThinglishGrammar -left-> M3Class
-ThinglishGrammar -left-> M3Method
-ThinglishGrammar -left-> M3Relationship
-ThinglishGrammar -left-> Version
-ThinglishGrammar -left-> Web4MDA
+ThinglishGrammar -left-> Namespace : uses
+ThinglishGrammar -left-> M3Attribute : uses
+ThinglishGrammar -left-> M3Class : uses
+ThinglishGrammar -left-> M3Method : uses
+ThinglishGrammar -left-> M3Relationship : uses
+ThinglishGrammar -left-> Version : uses
+ThinglishGrammar -left-> Web4MDA : uses
 @enduml

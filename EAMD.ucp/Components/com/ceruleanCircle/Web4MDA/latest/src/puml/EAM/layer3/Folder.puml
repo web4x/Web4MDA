@@ -2,8 +2,10 @@
 ' Folder — M1 interface 64e8e121-9b4b-4f2a-871a-07c3bdeecd9d
 interface Folder extends File {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }

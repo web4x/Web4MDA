@@ -1,7 +1,7 @@
 classDiagram
   %% M1Layout — M1 class 45401807-dd4d-4f7d-b6b6-c7cb6410c7b6
   class M1Layout {
-    -Map~string, new () =~ UcpComponent~ components$
+    -Map~string, new () => UcpComponent~ components$
     -DefaultFolder | undefined root
     -UcpComponent | undefined pkg
     -Version | undefined latest
@@ -17,10 +17,12 @@ classDiagram
     -Map~string, boolean~ componentFacts
     -Map~string, string~ places
     -number cuts
-    -standIn
-    +constructor()
+    -boolean standIn
     +packageName string
     +packageQualifiedName string
+    -version Version
+    -owningPackage UcpComponent
+    +constructor()
     +layOutHome(catalog, base) this
     -populate(catalog, components) this
     -refuseCycles() void
@@ -51,7 +53,6 @@ classDiagram
     +definitionFolder(name) UcpComponent
     +storeOutputFolder(name) UcpComponent
     -walk(a, b, file) string
-    -version Version
     -versionOf(owner) UcpComponent
     -folderOf(owner) UcpComponent
     -component(name) void
@@ -60,7 +61,6 @@ classDiagram
     +derivedNamespace(c) string
     +isComponent(name) boolean
     -parentOf(name) UcpComponent
-    -owningPackage UcpComponent
     -boundModel(name) string
     -ownsModel(component, model) boolean
     -descends(name, ancestor) boolean

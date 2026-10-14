@@ -5,13 +5,15 @@ package "Web4MDA component" {
 package "layer2" {
 class Defaults {
   == Attributes ==
-  -{static} displayNames: Map<string, string> = new Map()
+  -{static} displayNames: Map<string, string>
   == Properties ==
   +{static} defaulted: readonly ['uuid', 'displayName', 'icon', 'badge', 'description', 'version']
   +{static} icon: string
   +{static} badge: string
   +{static} description: string
   +{static} version: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} displayNameOf(name: string): string
@@ -19,6 +21,8 @@ class Defaults {
 class DefinitionSource {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +definition(c: ClassModel, prefix: string): string
@@ -34,20 +38,24 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class Mof {
   == Attributes ==
-  -{static} cache: WeakMap<object, Mof> = new WeakMap()
-  -{static} loaded: Map<string, object> = new Map()
-  -{static} opened: Authority | undefined = undefined
-  +implements: Interfaces = []
-  +typeArguments: Bindings = {}
-  +modelClass: ModelClass | undefined = undefined
-  +classModel: ClassModel | undefined = undefined
+  -{static} cache: WeakMap<object, Mof>
+  -{static} loaded: Map<string, object>
+  -{static} opened: Authority | undefined
+  +implements: Interfaces
+  +typeArguments: Bindings
+  +modelClass: ModelClass | undefined
+  +classModel: ClassModel | undefined
   == Properties ==
   +{static} store: Authority | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} of(ctor: object): Mof
@@ -66,6 +74,8 @@ class Mof {
 class NameUuid {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +of(seed: string): string
@@ -76,6 +86,8 @@ class NodeShell {
   == Attributes ==
   == Properties ==
   +isNode: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaultModel(): NodeShellModel
@@ -92,6 +104,8 @@ class NodeShell {
 class SpecIteration {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaultModel(): SpecIterationModel
@@ -99,8 +113,7 @@ class SpecIteration {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -110,6 +123,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -121,10 +137,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -137,6 +152,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -151,11 +169,13 @@ abstract class UcpUnit<M> {
 }
 class Web4MDA {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -176,6 +196,8 @@ class Web4MDA {
 abstract class M3Element<M> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -183,14 +205,16 @@ abstract class M3Element<M> {
 package "layer3" {
 class AttributeModel {
   == Attributes ==
-  +type = ''
-  +visibility: 'public' | 'protected' | 'private' = 'public'
-  +initializer = ''
-  +fallbacks: string[] = []
-  +isOverride = false
-  +isStatic = false
-  +isReadonly = false
+  +type: string
+  +visibility: 'public' | 'protected' | 'private'
+  +initializer: string
+  +fallbacks: string[]
+  +isOverride: boolean
+  +isStatic: boolean
+  +isReadonly: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -198,27 +222,31 @@ interface Authority {
   == Attributes ==
   == Properties ==
   +{abstract} profile: InternetProfile | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 class ClassModel {
   == Attributes ==
-  +level: 'M1' | 'M2' | 'M3' | '' = ''
-  +language = ''
-  +namespace = ''
-  +version = Defaults.version
-  +isAbstract = false
-  +isInterface = false
-  +isEntry = false
-  +typeParameters: string[] = []
-  +typeArguments: Record<string, string[]> = {}
-  +imports: ImportModel[] = []
-  +attributes: AttributeModel[] = []
-  +methods: MethodModel[] = []
-  +relationships: RelationshipModel[] = []
-  +typeAliases: TypeAliasModel[] = []
+  +level: 'M1' | 'M2' | 'M3' | ''
+  +language: string
+  +namespace: string
+  +version
+  +isAbstract: boolean
+  +isInterface: boolean
+  +isEntry: boolean
+  +typeParameters: string[]
+  +typeArguments: Record<string, string[]>
+  +imports: ImportModel[]
+  +attributes: AttributeModel[]
+  +methods: MethodModel[]
+  +relationships: RelationshipModel[]
+  +typeAliases: TypeAliasModel[]
   == Properties ==
   +superclass: string
   +interfaces: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceUnit(packageQualifiedName: string): string
@@ -229,6 +257,8 @@ interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
@@ -240,60 +270,74 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 class FileModel {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
 class ImportModel {
   == Attributes ==
-  +declaredBy = ''
-  +isInterface = false
-  +isTypeOnly = false
+  +declaredBy: string
+  +isInterface: boolean
+  +isTypeOnly: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 abstract class ItemModel {
   == Attributes ==
-  +displayName = Defaults.displayNameOf(this.name)
-  +icon = Defaults.icon
-  +badge = Defaults.badge
-  +description = Defaults.description
+  +displayName
+  +icon
+  +badge
+  +description
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(json: Init<this>): this
 }
 class MethodModel {
   == Attributes ==
-  +parameters: ParameterModel[] = []
-  +returnType = ''
-  +body: string[] = []
-  +visibility: 'public' | 'protected' | 'private' = 'public'
-  +isStatic = false
-  +isOverride = false
-  +isAbstract = false
-  +isAsync = false
-  +isGetter = false
-  +typeParameters: string[] = []
+  +parameters: ParameterModel[]
+  +returnType: string
+  +body: string[]
+  +visibility: 'public' | 'protected' | 'private'
+  +isStatic: boolean
+  +isOverride: boolean
+  +isAbstract: boolean
+  +isAsync: boolean
+  +isGetter: boolean
+  +typeParameters: string[]
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 abstract class Model {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} companionKeyOf(end: string): string
@@ -303,65 +347,81 @@ abstract class Model {
 }
 abstract class ModelUnit {
   == Attributes ==
-  +uuid: string = crypto.randomUUID()
-  +references: RelationshipModel[] = []
-  +name = ''
+  +uuid: string
+  +references: RelationshipModel[]
+  +name: string
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class NodeShellModel {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class ParameterModel {
   == Attributes ==
-  +type = ''
-  +defaultValue = ''
-  +isOptional = false
-  +isRest = false
+  +type: string
+  +defaultValue: string
+  +isOptional: boolean
+  +isRest: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Process {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 class RelationshipModel {
   == Attributes ==
-  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | '' = ''
-  +source = ''
-  +target = ''
-  +multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''
-  +redefines = ''
-  +initializer = ''
-  +isTypeOnly = false
+  +kind: 'contains' | 'containedBy' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | ''
+  +source: string
+  +target: string
+  +multiplicity: '0..1' | '0..n' | '1' | '1..n' | ''
+  +redefines: string
+  +initializer: string
+  +isTypeOnly: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class SpecIterationModel {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class TypeAliasModel {
   == Attributes ==
-  +typeParameters: string[] = []
-  +definition = ''
+  +typeParameters: string[]
+  +definition: string
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -370,21 +430,27 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface View {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 class Web4MDAModel {
   == Attributes ==
-  +displayName = 'Web4 MDA'
-  +icon = 'symbol-structure'
-  +badge = 'M1'
-  +description = 'Web4 Model-Driven Architecture'
-  +version = '0.1.0'
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +version: string
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -394,6 +460,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 class InternetProfile <<component>> {
@@ -401,12 +469,16 @@ class InternetProfile <<component>> {
   == Properties ==
   +address: string
   +objectKey: ObjectKey | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class DefaultFile <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>
@@ -427,6 +499,8 @@ class ScenarioUnit <<component>> {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
@@ -442,6 +516,8 @@ class ScenarioUnit <<component>> {
 class M1Catalog <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -454,6 +530,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -471,6 +549,8 @@ class DefaultFolder <<component>> {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -485,10 +565,12 @@ class DefaultFolder <<component>> {
 }
 class NpmPackage <<component>> {
   == Attributes ==
-  -dependencyUnits: NpmDependency[] = []
+  -dependencyUnits: NpmDependency[]
   == Properties ==
   +dependencies: NpmDependency[]
   +seed: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +depend(dependency: NpmDependency): this
@@ -504,27 +586,32 @@ class M2AbstractAttribute <<component>> {
   == Attributes ==
   == Properties ==
   +attribute: AttributeModel
+  +notationType: string
   +{static} incorporates: typeof AttributeModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined = undefined
-  -catalog: M1Catalog | undefined = undefined
-  -reflectedOwners: Record<string, string> | undefined = undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
-  -referenceHeirs: Set<string> | undefined = undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined = undefined
-  -partEnds: Map<string, Record<string, string>> | undefined = undefined
-  -partHeirs: Set<string> | undefined = undefined
+  -layout: M1Layout | undefined
+  -catalog: M1Catalog | undefined
+  -reflectedOwners: Record<string, string> | undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined
+  -referenceHeirs: Set<string> | undefined
+  -dependencyImports: Map<string, ImportModel[]> | undefined
+  -partEnds: Map<string, Record<string, string>> | undefined
+  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(_c: ClassModel): string
@@ -582,10 +669,13 @@ class M2MermaidClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
   #interfaceSource(c: ClassModel): string
+  -memberLines(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
   #attributeLine(a: AttributeModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -593,11 +683,13 @@ class M2MermaidClass <<component>> {
 }
 class M2OoshClass <<component>> {
   == Attributes ==
-  +sources: string[] = ['odocker', 'oo']
+  +sources: string[]
   == Properties ==
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -620,6 +712,8 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -640,14 +734,16 @@ class M2PlantUmlClass <<component>> {
 }
 class M2ThingClass <<component>> {
   == Attributes ==
-  -home: M1Layout | undefined = undefined
-  -declared: Map<string, ClassModel> = new Map()
-  -trails: Map<string, string[]> = new Map()
-  -models: Set<string> = new Set()
+  -home: M1Layout | undefined
+  -declared: Map<string, ClassModel>
+  -trails: Map<string, string[]>
+  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -684,6 +780,8 @@ class M2TypescriptClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +parseDeclaration(source: string): ClassModel
@@ -715,6 +813,8 @@ class M2TypescriptClass <<component>> {
 class M3Attribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<AttributeModel>
@@ -722,15 +822,19 @@ class M3Attribute <<component>> {
 class M1Catalog <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class M1Class <<component>> {
   == Attributes ==
-  -metaclass: M2ES2020Class | undefined = undefined
+  -metaclass: M2ES2020Class | undefined
   == Properties ==
   +classModel: ClassModel
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(model: Init<ClassModel> | ClassModel, metaclass: M2ES2020Class): this
@@ -739,18 +843,20 @@ class M1Class <<component>> {
 }
 class M1ComponentView <<component>> {
   == Attributes ==
-  -centreModel: ClassModel | undefined = undefined
-  -layered: Record<string, ClassModel[]> = {}
-  -aboveNodes: ClassModel[] = []
-  -leftNodes: ClassModel[] = []
-  -rightNodes: ClassModel[] = []
-  -belowNodes: ClassModel[] = []
+  -centreModel: ClassModel | undefined
+  -layered: Record<string, ClassModel[]>
+  -aboveNodes: ClassModel[]
+  -leftNodes: ClassModel[]
+  -rightNodes: ClassModel[]
+  -belowNodes: ClassModel[]
   == Properties ==
   +units: string[]
   +above: string[]
   +left: string[]
   +right: string[]
   +below: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog, layout: M1Layout, classes: ClassModel[], dependency: M2AbstractDependency, owners: Map<string, string>, users: Map<string, string[]>): this
@@ -766,12 +872,14 @@ class M1ComponentView <<component>> {
 }
 class M1Graph <<component>> {
   == Attributes ==
-  -nodes: ClassModel[] = []
-  -placed: string[] = []
+  -nodes: ClassModel[]
+  -placed: string[]
   == Properties ==
   +classes: ClassModel[]
   +edges: RelationshipModel[]
   +roots: ClassModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog): this
@@ -792,28 +900,30 @@ class M1Graph <<component>> {
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent> = new Map()
-  -root: DefaultFolder | undefined = undefined
-  -pkg: UcpComponent | undefined = undefined
-  -latest: Version | undefined = undefined
-  -models: Map<string, ClassModel> = new Map()
-  -owners: Map<string, string> = new Map()
-  -layers: Map<string, string> = new Map()
-  -users: Map<string, string[]> | undefined = undefined
-  -placed: string = ''
-  -packageNamed: string = ''
-  -packageQualified: string = ''
-  -visiting: Set<string> = new Set()
-  -decided: Map<string, string> = new Map()
-  -componentFacts: Map<string, boolean> = new Map()
-  -places: Map<string, string> = new Map()
-  -cuts: number = 0
-  -standIn = false
+  -{static} components: Map<string, new () => UcpComponent>
+  -root: DefaultFolder | undefined
+  -pkg: UcpComponent | undefined
+  -latest: Version | undefined
+  -models: Map<string, ClassModel>
+  -owners: Map<string, string>
+  -layers: Map<string, string>
+  -users: Map<string, string[]> | undefined
+  -placed: string
+  -packageNamed: string
+  -packageQualified: string
+  -visiting: Set<string>
+  -decided: Map<string, string>
+  -componentFacts: Map<string, boolean>
+  -places: Map<string, string>
+  -cuts: number
+  -standIn: boolean
   == Properties ==
   +packageName: string
   +packageQualifiedName: string
   -version: Version
   -owningPackage: UcpComponent
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +layOutHome(catalog: M1Catalog, base): this
@@ -862,10 +972,12 @@ class M1Layout <<component>> {
 }
 class M1Sample <<component>> {
   == Attributes ==
-  -root: UcpComponent | undefined = undefined
+  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(): this
@@ -886,6 +998,8 @@ class M2AbstractClass <<component>> {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ClassModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +create(classModel: ClassModel): M1Class
@@ -894,11 +1008,13 @@ class M2AbstractClass <<component>> {
 }
 class M2AbstractDependency <<component>> {
   == Attributes ==
-  -catalog: M1Catalog | undefined = undefined
-  -snapshot: ClassModel[] | undefined = undefined
+  -catalog: M1Catalog | undefined
+  -snapshot: ClassModel[] | undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +over(catalog: M1Catalog): this
@@ -917,6 +1033,8 @@ class M2ThinglishClass <<component>> {
   == Attributes ==
   == Properties ==
   +directory: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -928,9 +1046,11 @@ class M2ThinglishClass <<component>> {
 }
 class M2ThinglishTypescriptClass <<component>> {
   == Attributes ==
-  -js: M2ThinglishClass = new M2ThinglishClass().init()
+  -js: M2ThinglishClass
   == Properties ==
   +directory: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -939,9 +1059,11 @@ class M2ThinglishTypescriptClass <<component>> {
 }
 class M3Class <<component>> {
   == Attributes ==
-  -relationships: M3Relationship[] = []
+  -relationships: M3Relationship[]
   == Properties ==
   +contained: M3Relationship[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(json: Init<ClassModel> | ClassModel): this
@@ -951,6 +1073,8 @@ class M3Class <<component>> {
 class ThinglishParser <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +parse(text: string): ClassModel
@@ -960,6 +1084,8 @@ class ThinglishParser <<component>> {
 class DefaultFile <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>
@@ -975,6 +1101,8 @@ class DefaultFolder <<component>> {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -989,7 +1117,7 @@ class DefaultFolder <<component>> {
 }
 class ScenarioIndex <<component>> {
   == Attributes ==
-  -roots: Map<string, NodeJSFolder> = new Map()
+  -roots: Map<string, NodeJSFolder>
   == Properties ==
   +profile: InternetProfile | undefined
   +storeOutput: string
@@ -998,6 +1126,8 @@ class ScenarioIndex <<component>> {
   -scenarioRoot: NodeJSFolder
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
@@ -1040,12 +1170,16 @@ class M2AbstractImport <<component>> {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ImportModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class M3Import <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<ImportModel>
@@ -1059,6 +1193,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -1076,6 +1212,8 @@ class ObjectKey <<component>> {
   == Properties ==
   +repositoryId: RepositoryId | undefined
   +isInstance: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string
@@ -1085,6 +1223,8 @@ class RepositoryId <<component>> {
   == Properties ==
   +namespace: Namespace | undefined
   +version: Version | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string
@@ -1095,6 +1235,8 @@ class Link <<component>> {
   +ior: Ior | undefined
   +folder: DefaultFolder | undefined
   +relativePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string
@@ -1108,15 +1250,19 @@ class NpmDependency <<component>> {
   == Properties ==
   +range: string
   +isDev: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class NpmPackage <<component>> {
   == Attributes ==
-  -dependencyUnits: NpmDependency[] = []
+  -dependencyUnits: NpmDependency[]
   == Properties ==
   +dependencies: NpmDependency[]
   +seed: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +depend(dependency: NpmDependency): this
@@ -1131,6 +1277,8 @@ class NpmPackage <<component>> {
 class OoshUnit <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +render(model: Model): string
@@ -1145,15 +1293,19 @@ class Package <<component>> {
   == Attributes ==
   == Properties ==
   +components: UcpComponent[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +add(child: UcpComponent): this
 }
 class PlantUmlServer <<component>> {
   == Attributes ==
-  -alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
+  -alphabet: string
   == Properties ==
   +url: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +encode(source: string): Promise<string>
@@ -1166,6 +1318,8 @@ class PlantUmlServer <<component>> {
 class RadicalOopGate <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[]
@@ -1180,6 +1334,8 @@ class ScenarioUnit <<component>> {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
@@ -1202,6 +1358,8 @@ class ThinglishGrammar <<component>> {
   +held: Record<string, string>
   +instances: Record<string, string>
   +modifiers: Record<string, string[]>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +elementOf(keyword: string): object | undefined
@@ -1212,12 +1370,16 @@ class M2AbstractMethod <<component>> {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof MethodModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 class M3Method <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<MethodModel>
@@ -1226,6 +1388,8 @@ class M2AbstractCollection <<component>> {
   == Attributes ==
   == Properties ==
   +multiplicity: RelationshipModel['multiplicity']
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<RelationshipModel>
@@ -1243,6 +1407,8 @@ class M2AbstractRelationship <<component>> {
   +isMany: boolean
   +isOptional: boolean
   +{static} incorporates: typeof RelationshipModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -1251,6 +1417,8 @@ class M2AbstractRelationship <<component>> {
 class M2ES2020Attribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -1258,6 +1426,8 @@ class M2ES2020Attribute <<component>> {
 class M2MermaidAttribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -1265,6 +1435,8 @@ class M2MermaidAttribute <<component>> {
 class M2PlantUmlAttribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -1272,6 +1444,8 @@ class M2PlantUmlAttribute <<component>> {
 class M2TypescriptAttribute <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -1279,6 +1453,8 @@ class M2TypescriptAttribute <<component>> {
 class M3Parameter <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<ParameterModel>
@@ -1289,6 +1465,8 @@ class M3Relationship <<component>> {
   +kind: RelationshipModel['kind']
   +source: string
   +target: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +opposite(name: string): RelationshipModel
@@ -1297,6 +1475,8 @@ class M3Relationship <<component>> {
 class M3TypeAlias <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<TypeAliasModel>
@@ -1305,6 +1485,8 @@ class M2AbstractParameter <<component>> {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ParameterModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -1312,6 +1494,8 @@ class M2AbstractTypeAlias <<component>> {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof TypeAliasModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -1319,6 +1503,8 @@ class Namespace <<component>> {
   == Attributes ==
   == Properties ==
   +namespace: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} declare(dotted: string, under: UcpComponent): Namespace
@@ -1328,6 +1514,8 @@ class Namespace <<component>> {
 class Version <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} latest(component: UcpComponent): Version
@@ -1347,63 +1535,63 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-Web4MDA -left-> InternetProfile
-Web4MDA -left-> DefaultFile
-Web4MDA -left-> ScenarioUnit
-Web4MDA -left-> M1Catalog
-Web4MDA -left-> Ior
-Web4MDA -left-> DefaultFolder
-Web4MDA -left-> NpmPackage
-Web4MDA <-right- M2AbstractAttribute
-Web4MDA <-right- M2ES2020Class
-Web4MDA <-right- M2MermaidClass
-Web4MDA <-right- M2OoshClass
-Web4MDA <-right- M2PlantUmlClass
-Web4MDA <-right- M2ThingClass
-Web4MDA <-right- M2TypescriptClass
-Web4MDA <-right- M3Attribute
-Web4MDA <-right- M1Catalog
-Web4MDA <-right- M1Class
-Web4MDA <-right- M1ComponentView
-Web4MDA <-right- M1Graph
-Web4MDA <-right- M1Layout
-Web4MDA <-right- M1Sample
-Web4MDA <-right- M2AbstractClass
-Web4MDA <-right- M2AbstractDependency
-Web4MDA <-right- M2ThinglishClass
-Web4MDA <-right- M2ThinglishTypescriptClass
-Web4MDA <-right- M3Class
-Web4MDA <-right- ThinglishParser
-Web4MDA <-right- DefaultFile
-Web4MDA <-right- DefaultFolder
-Web4MDA <-right- ScenarioIndex
-Web4MDA <-right- M2AbstractImport
-Web4MDA <-right- M3Import
-Web4MDA <-right- Ior
-Web4MDA <-right- ObjectKey
-Web4MDA <-right- RepositoryId
-Web4MDA <-right- Link
-Web4MDA <-right- NpmDependency
-Web4MDA <-right- NpmPackage
-Web4MDA <-right- OoshUnit
-Web4MDA <-right- Package
-Web4MDA <-right- PlantUmlServer
-Web4MDA <-right- RadicalOopGate
-Web4MDA <-right- ScenarioUnit
-Web4MDA <-right- ThinglishGrammar
-Web4MDA <-right- M2AbstractMethod
-Web4MDA <-right- M3Method
-Web4MDA <-right- M2AbstractCollection
-Web4MDA <-right- M2AbstractRelationship
-Web4MDA <-right- M2ES2020Attribute
-Web4MDA <-right- M2MermaidAttribute
-Web4MDA <-right- M2PlantUmlAttribute
-Web4MDA <-right- M2TypescriptAttribute
-Web4MDA <-right- M3Parameter
-Web4MDA <-right- M3Relationship
-Web4MDA <-right- M3TypeAlias
-Web4MDA <-right- M2AbstractParameter
-Web4MDA <-right- M2AbstractTypeAlias
-Web4MDA <-right- Namespace
-Web4MDA <-right- Version
+Web4MDA -left-> InternetProfile : uses
+Web4MDA -left-> DefaultFile : uses
+Web4MDA -left-> ScenarioUnit : uses
+Web4MDA -left-> M1Catalog : uses
+Web4MDA -left-> Ior : uses
+Web4MDA -left-> DefaultFolder : uses
+Web4MDA -left-> NpmPackage : uses
+Web4MDA <-right- M2AbstractAttribute : usedBy
+Web4MDA <-right- M2ES2020Class : usedBy
+Web4MDA <-right- M2MermaidClass : usedBy
+Web4MDA <-right- M2OoshClass : usedBy
+Web4MDA <-right- M2PlantUmlClass : usedBy
+Web4MDA <-right- M2ThingClass : usedBy
+Web4MDA <-right- M2TypescriptClass : usedBy
+Web4MDA <-right- M3Attribute : usedBy
+Web4MDA <-right- M1Catalog : usedBy
+Web4MDA <-right- M1Class : usedBy
+Web4MDA <-right- M1ComponentView : usedBy
+Web4MDA <-right- M1Graph : usedBy
+Web4MDA <-right- M1Layout : usedBy
+Web4MDA <-right- M1Sample : usedBy
+Web4MDA <-right- M2AbstractClass : usedBy
+Web4MDA <-right- M2AbstractDependency : usedBy
+Web4MDA <-right- M2ThinglishClass : usedBy
+Web4MDA <-right- M2ThinglishTypescriptClass : usedBy
+Web4MDA <-right- M3Class : usedBy
+Web4MDA <-right- ThinglishParser : usedBy
+Web4MDA <-right- DefaultFile : usedBy
+Web4MDA <-right- DefaultFolder : usedBy
+Web4MDA <-right- ScenarioIndex : usedBy
+Web4MDA <-right- M2AbstractImport : usedBy
+Web4MDA <-right- M3Import : usedBy
+Web4MDA <-right- Ior : usedBy
+Web4MDA <-right- ObjectKey : usedBy
+Web4MDA <-right- RepositoryId : usedBy
+Web4MDA <-right- Link : usedBy
+Web4MDA <-right- NpmDependency : usedBy
+Web4MDA <-right- NpmPackage : usedBy
+Web4MDA <-right- OoshUnit : usedBy
+Web4MDA <-right- Package : usedBy
+Web4MDA <-right- PlantUmlServer : usedBy
+Web4MDA <-right- RadicalOopGate : usedBy
+Web4MDA <-right- ScenarioUnit : usedBy
+Web4MDA <-right- ThinglishGrammar : usedBy
+Web4MDA <-right- M2AbstractMethod : usedBy
+Web4MDA <-right- M3Method : usedBy
+Web4MDA <-right- M2AbstractCollection : usedBy
+Web4MDA <-right- M2AbstractRelationship : usedBy
+Web4MDA <-right- M2ES2020Attribute : usedBy
+Web4MDA <-right- M2MermaidAttribute : usedBy
+Web4MDA <-right- M2PlantUmlAttribute : usedBy
+Web4MDA <-right- M2TypescriptAttribute : usedBy
+Web4MDA <-right- M3Parameter : usedBy
+Web4MDA <-right- M3Relationship : usedBy
+Web4MDA <-right- M3TypeAlias : usedBy
+Web4MDA <-right- M2AbstractParameter : usedBy
+Web4MDA <-right- M2AbstractTypeAlias : usedBy
+Web4MDA <-right- Namespace : usedBy
+Web4MDA <-right- Version : usedBy
 @enduml

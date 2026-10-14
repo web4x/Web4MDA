@@ -1,10 +1,10 @@
 classDiagram
   %% M3Relationship — M1 class 890d337b-2bcd-4d4f-a1de-7c096250818d
   class M3Relationship {
-    +constructor()
     +kind RelationshipModel['kind']
     +source string
     +target string
+    +constructor()
     +opposite(name) RelationshipModel
     #defaults() Init<RelationshipModel>
   }

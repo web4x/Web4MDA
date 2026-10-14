@@ -3,6 +3,8 @@
 class SpecIteration extends UcpUnit {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaultModel(): SpecIterationModel

@@ -3,6 +3,8 @@
 interface Process extends Interface {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 @enduml

@@ -2,12 +2,14 @@
 ' ScenarioUnitModel — M1 class 7606ea0a-5c78-4845-9429-de73e531cd1c
 class ScenarioUnitModel extends ItemModel {
   == Attributes ==
-  +model: { uuid?: string; name?: string; [key: string]: unknown } = {}
+  +model: { uuid?: string; name?: string; [key: string]: unknown }
+  == Properties ==
+  == Relationships ==
   +ior: Ior [1]
   +ownerIor: Ior [1]
+  == Collections ==
   +links: Link [0..n]
   +copies: Ior [0..n]
-  == Properties ==
   == Methods ==
   +constructor()
 }

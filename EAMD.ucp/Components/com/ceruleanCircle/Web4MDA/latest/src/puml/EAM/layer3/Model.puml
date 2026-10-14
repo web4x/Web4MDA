@@ -3,6 +3,8 @@
 abstract class Model extends Unit {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} companionKeyOf(end: string): string

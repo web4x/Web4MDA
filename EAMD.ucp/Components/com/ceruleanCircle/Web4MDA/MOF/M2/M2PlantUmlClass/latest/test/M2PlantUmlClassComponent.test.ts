@@ -48,15 +48,15 @@ describe('M2PlantUmlClass.componentSource — U3a renderer', () => {
   });
 
   it('every box carries the THREE U2 section headers (ONE renderer, ruling 3)', () => {
-    for (const header of ['== Attributes ==', '== Properties ==', '== Methods ==']) expect(lines.filter((l) => l.trim() === header).length, header).toBe(5);
+    for (const header of ['== Attributes ==', '== Properties ==', '== Relationships ==', '== Collections ==', '== Methods ==']) expect(lines.filter((l) => l.trim() === header).length, header).toBe(5); // spec/puml.md rule 2: all five headers
   });
 
   it('places the five sets by DIRECTIONAL edges: above -up-|>, left -left->, right <-right-, below -up-|>', () => {
     const superclass = fx.named('M1Graph').superclass.replace(/<.*>$/, ''); // the oracle: the MODEL's superclass, not the renderer's edge
     expect(lines).toContain(`M1Graph -up-|> ${superclass}`);
-    expect(lines).toContain('M1Graph -left-> PlantUmlServer');
-    expect(lines).toContain('M1Graph -left-> UcpComponent');
-    expect(lines).toContain('M1Graph <-right- M1Layout');
+    expect(lines).toContain('M1Graph -left-> PlantUmlServer : uses');
+    expect(lines).toContain('M1Graph -left-> UcpComponent : uses');
+    expect(lines).toContain('M1Graph <-right- M1Layout : usedBy');
     expect(lines).toContain('M2PlantUmlClass -up-|> M1Graph');
   });
 

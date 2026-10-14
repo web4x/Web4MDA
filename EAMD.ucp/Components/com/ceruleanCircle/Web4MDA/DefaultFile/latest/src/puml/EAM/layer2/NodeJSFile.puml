@@ -3,6 +3,8 @@
 class NodeJSFile extends DefaultFile {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} isMissing(error: unknown): boolean

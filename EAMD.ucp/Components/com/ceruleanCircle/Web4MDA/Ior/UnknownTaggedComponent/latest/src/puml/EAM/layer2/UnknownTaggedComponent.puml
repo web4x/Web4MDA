@@ -3,6 +3,8 @@
 class UnknownTaggedComponent extends TaggedComponent {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

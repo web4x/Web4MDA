@@ -3,6 +3,8 @@
 abstract class M3Element<M extends Model = Model> extends UcpComponent {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

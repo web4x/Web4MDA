@@ -1,0 +1,40 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/d4f60a3c-dee8-45fe-ba3b-e1a1196da7ac",
+  "model": {
+    "uuid": "d4f60a3c-dee8-45fe-ba3b-e1a1196da7ac",
+    "references": [],
+    "name": "memberLines",
+    "displayName": "member Lines",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/a625decb-0003-4466-8969-fd9d203e3272"
+    ],
+    "returnType": "string[]",
+    "body": [
+      "const ends = this.ends(c).map((r) => this.end(r));",
+      "const lines = [];",
+      "for (const a of c.attributes) lines.push(this.attributeLine(a));",
+      "for (const g of c.methods.filter((m) => m.isGetter)) lines.push(...this.methodLines(g, c));",
+      "for (const e of ends.filter((x) => !x.isMany)) lines.push(...this.relationshipMemberLines(e, c));",
+      "for (const e of ends.filter((x) => x.isMany)) lines.push(...this.relationshipMemberLines(e, c));",
+      "if (!c.isInterface) lines.push('    +constructor()');",
+      "for (const m of c.methods.filter((x) => !x.isGetter)) lines.push(...this.methodLines(m, c));",
+      "return lines;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/memberLines.d4f60a3c-dee8-45fe-ba3b-e1a1196da7ac.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2MermaidClass/latest/model/scenarios/M2MermaidClass/M2AbstractMethod/memberLines.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/23aeee45-847c-4522-900f-71fee390ac1c"
+}

@@ -2,14 +2,16 @@
 ' M2ThingClass — M1 class 2ac8ee08-390d-47bd-870e-119933f4afb5
 class M2ThingClass extends M2ES2020Class {
   == Attributes ==
-  -home: M1Layout | undefined = undefined
-  -declared: Map<string, ClassModel> = new Map()
-  -trails: Map<string, string[]> = new Map()
-  -models: Set<string> = new Set()
+  -home: M1Layout | undefined
+  -declared: Map<string, ClassModel>
+  -trails: Map<string, string[]>
+  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string

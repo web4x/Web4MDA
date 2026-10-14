@@ -3,6 +3,8 @@
 class Version extends Namespace {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} latest(component: UcpComponent): Version

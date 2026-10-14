@@ -3,6 +3,8 @@
 class BrowserFile extends DefaultFile implements Process {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>

@@ -31,8 +31,8 @@
       "for (const n of below) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));",
       "const tree = [centre, ...above]; // ABOVE: the modelled generalization / realization edges of the inheritance tree, pointing up",
       "for (const n of tree) for (const r of n.relationships) if ((r.kind === 'generalization' || r.kind === 'realization') && tree.some((t) => t.name === this.bare(r.target))) lines.push(`${n.name} ${r.kind === 'realization' ? '.up.|>' : '-up-|>'} ${this.bare(r.target)}`);",
-      "for (const n of left) lines.push(`${centre.name} -left-> ${n.name}`); // LEFT: the components we depend on",
-      "for (const n of right) lines.push(`${centre.name} <-right- ${n.name}`); // RIGHT: the components depending on us (edge from them to us)",
+      "for (const n of left) lines.push(`${centre.name} -left-> ${n.name} : uses`); // LEFT: the components we depend on (spec/puml.md rule 4)",
+      "for (const n of right) lines.push(`${centre.name} <-right- ${n.name} : usedBy`); // RIGHT: the components depending on us (edge from them to us; rule 4)",
       "for (const n of below) lines.push(`${n.name} -up-|> ${centre.name}`); // BELOW: the direct subclasses, exactly one level",
       "lines.push('@enduml');",
       "return lines.join('\\n') + '\\n';"

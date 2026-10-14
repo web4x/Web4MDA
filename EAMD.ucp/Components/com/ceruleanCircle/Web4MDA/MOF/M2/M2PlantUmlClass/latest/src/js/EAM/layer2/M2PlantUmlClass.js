@@ -56,8 +56,8 @@ export class M2PlantUmlClass extends M2ES2020Class {
     for (const n of below) if (!declared.has(n.name)) lines.push(...this.boxLines(n, ''));
     const tree = [centre, ...above]; // ABOVE: the modelled generalization / realization edges of the inheritance tree, pointing up
     for (const n of tree) for (const r of n.relationships) if ((r.kind === 'generalization' || r.kind === 'realization') && tree.some((t) => t.name === this.bare(r.target))) lines.push(`${n.name} ${r.kind === 'realization' ? '.up.|>' : '-up-|>'} ${this.bare(r.target)}`);
-    for (const n of left) lines.push(`${centre.name} -left-> ${n.name}`); // LEFT: the components we depend on
-    for (const n of right) lines.push(`${centre.name} <-right- ${n.name}`); // RIGHT: the components depending on us (edge from them to us)
+    for (const n of left) lines.push(`${centre.name} -left-> ${n.name} : uses`); // LEFT: the components we depend on (spec/puml.md rule 4)
+    for (const n of right) lines.push(`${centre.name} <-right- ${n.name} : usedBy`); // RIGHT: the components depending on us (edge from them to us; rule 4)
     for (const n of below) lines.push(`${n.name} -up-|> ${centre.name}`); // BELOW: the direct subclasses, exactly one level
     lines.push('@enduml');
     return lines.join('\n') + '\n';
@@ -123,11 +123,15 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   bodyLines(c) {
+    const ends = this.ends(c).map((r) => this.end(r));
     const lines = ['  == Attributes =='];
     for (const a of c.attributes) lines.push(this.attributeLine(a));
-    for (const r of this.ends(c)) lines.push(...this.relationshipMemberLines(this.end(r), c));
     lines.push('  == Properties ==');
     for (const g of c.methods.filter((m) => m.isGetter)) lines.push(...this.methodLines(g, c));
+    lines.push('  == Relationships ==');
+    for (const e of ends.filter((x) => !x.isMany)) lines.push(...this.relationshipMemberLines(e, c));
+    lines.push('  == Collections ==');
+    for (const e of ends.filter((x) => x.isMany)) lines.push(...this.relationshipMemberLines(e, c));
     lines.push('  == Methods ==');
     if (!c.isInterface) lines.push('  +constructor()');
     for (const m of c.methods.filter((x) => !x.isGetter)) lines.push(...this.methodLines(m, c));
@@ -135,11 +139,11 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   attributeLine(a) {
-    return `  ${new M2PlantUmlAttribute().init(a).toSource().replace(/\s*\n\s*/g, ' ')}`;
+    return `  ${new M2PlantUmlAttribute().init(a).toSource()}`; // spec/puml.md rule 1: no initializer, so nothing to fold
   }
 
   relationshipMemberLines(end, _c) {
-    return [`  +${end.name}: ${end.target} [${end.multiplicity}]${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\s*\n\s*/g, ' ')}`}`];
+    return [`  +${end.name}: ${end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer
   }
 
   methodLines(m, _c) {

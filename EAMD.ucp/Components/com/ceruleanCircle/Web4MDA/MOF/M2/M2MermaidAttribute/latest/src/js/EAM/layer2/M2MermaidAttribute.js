@@ -17,7 +17,7 @@ export class M2MermaidAttribute extends M2AbstractAttribute {
 
   toSource() {
     const a = this.attribute;
-    const type = a.type === '' ? '' : `${a.type.replace(/[<>[\]]/g, '~')} `;
+    const type = this.notationType === '' ? '' : `${this.notationType.replace(/[<[\]]|(?<!=)>/g, '~')} `; // spec/puml.md rule 1 parity: the declared or derived type; a function type's `=>` keeps its `>`
     return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${type}${a.name}${a.isStatic ? '$' : ''}`;
   }
 }

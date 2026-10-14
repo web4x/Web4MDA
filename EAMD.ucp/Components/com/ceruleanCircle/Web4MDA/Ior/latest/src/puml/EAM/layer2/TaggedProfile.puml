@@ -5,6 +5,8 @@ abstract class TaggedProfile<M extends TaggedProfileModel = TaggedProfileModel> 
   == Properties ==
   +tag: number
   +components: TaggedComponent[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

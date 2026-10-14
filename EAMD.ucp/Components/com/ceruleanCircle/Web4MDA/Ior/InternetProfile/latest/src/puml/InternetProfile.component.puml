@@ -8,6 +8,8 @@ class InternetProfile {
   == Properties ==
   +address: string
   +objectKey: ObjectKey | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -15,10 +17,12 @@ class InternetProfile {
 package "layer3" {
 class InternetProfileModel {
   == Attributes ==
-  +host = ''
-  +port = 0
-  +objectKey: ObjectKey [1]
+  +host: string
+  +port: number
   == Properties ==
+  == Relationships ==
+  +objectKey: ObjectKey [1]
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -29,13 +33,14 @@ abstract class TaggedProfile<M> {
   == Properties ==
   +tag: number
   +components: TaggedComponent[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -45,6 +50,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -56,10 +64,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -72,6 +79,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -92,19 +102,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -112,6 +128,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -119,6 +137,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -126,14 +146,18 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class ObjectKey <<component>> {
@@ -141,6 +165,8 @@ class ObjectKey <<component>> {
   == Properties ==
   +repositoryId: RepositoryId | undefined
   +isInstance: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string
@@ -154,6 +180,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -175,6 +203,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -189,11 +219,13 @@ class Ior <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -213,7 +245,7 @@ class Web4MDA <<component>> {
 }
 class ScenarioIndex <<component>> {
   == Attributes ==
-  -roots: Map<string, NodeJSFolder> = new Map()
+  -roots: Map<string, NodeJSFolder>
   == Properties ==
   +profile: InternetProfile | undefined
   +storeOutput: string
@@ -222,6 +254,8 @@ class ScenarioIndex <<component>> {
   -scenarioRoot: NodeJSFolder
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this
@@ -274,9 +308,9 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-InternetProfile -left-> ObjectKey
-InternetProfile -left-> Ior
-InternetProfile <-right- Ior
-InternetProfile <-right- Web4MDA
-InternetProfile <-right- ScenarioIndex
+InternetProfile -left-> ObjectKey : uses
+InternetProfile -left-> Ior : uses
+InternetProfile <-right- Ior : usedBy
+InternetProfile <-right- Web4MDA : usedBy
+InternetProfile <-right- ScenarioIndex : usedBy
 @enduml

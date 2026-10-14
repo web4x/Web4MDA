@@ -4,6 +4,8 @@ class M2AbstractClass extends M2TypescriptClass {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ClassModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +create(classModel: ClassModel): M1Class

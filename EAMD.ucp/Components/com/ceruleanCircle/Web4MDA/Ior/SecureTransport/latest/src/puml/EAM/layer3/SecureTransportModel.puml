@@ -2,10 +2,12 @@
 ' SecureTransportModel — M1 class 058923ff-2e28-4ec7-a143-1e26b838cd43
 class SecureTransportModel extends TaggedComponentModel {
   == Attributes ==
-  +tag = 20
-  +port = 0
-  +tlsRequired = true
+  +tag: number
+  +port: number
+  +tlsRequired: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

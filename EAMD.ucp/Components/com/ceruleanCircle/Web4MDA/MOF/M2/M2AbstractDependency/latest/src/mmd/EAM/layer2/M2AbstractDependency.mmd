@@ -3,10 +3,10 @@ classDiagram
   class M2AbstractDependency {
     -M1Catalog | undefined catalog
     -ClassModel~~ | undefined snapshot
-    +constructor()
-    +over(catalog) this
     +dependantsName string
     +dependantsEnd RelationshipModel
+    +constructor()
+    +over(catalog) this
     +dependencies(name) string[]
     +dependants(name) string[]
     +dependantsOfAll() Map<string, string[]>

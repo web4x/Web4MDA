@@ -4,6 +4,8 @@ class M2ThinglishClass extends M2ES2020Class {
   == Attributes ==
   == Properties ==
   +directory: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string

@@ -4,6 +4,8 @@ class M2AbstractMethod extends UcpComponent {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof MethodModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

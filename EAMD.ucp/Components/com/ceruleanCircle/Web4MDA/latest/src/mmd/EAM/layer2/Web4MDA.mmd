@@ -2,15 +2,15 @@ classDiagram
   %% Web4MDA — M1 class 19420b3c-b5c5-46ea-b5e6-2d05dbd2d7e0
   class Web4MDA {
     +Promise~boolean~ | undefined running$
+    +isNode boolean
+    +steps string[]
+    +targets string[]
     +constructor()
     +describe() string
     +sample() DefaultFolder
-    +isNode boolean
     -shell() NodeShell | undefined
     +install() Promise<boolean>
     +generate() Promise<string[]>
-    +steps string[]
-    +targets string[]
     +compile() Promise<number>
     +typecheck() Promise<number>
     +test(files) Promise<number>

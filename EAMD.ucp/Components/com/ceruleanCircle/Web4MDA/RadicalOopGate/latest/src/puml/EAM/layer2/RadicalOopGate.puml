@@ -3,6 +3,8 @@
 class RadicalOopGate extends UcpComponent {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +check(ctor: new () => { init(): unknown; isInitialized: boolean }): string[]

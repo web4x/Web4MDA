@@ -8,7 +8,7 @@ class M2PlantUmlAttribute extends M2AbstractAttribute instanceOf M3Attribute {
 
   override toSource(): string {
     const a = this.attribute;
-    const type = a.type === '' ? '' : `: ${a.type}`;
-    return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.isStatic ? '{static} ' : ''}${a.name}${type} = ${a.initializer}`;
+    const type = this.notationType === '' ? '' : `: ${this.notationType}`;
+    return `${a.visibility === 'private' ? '-' : a.visibility === 'protected' ? '#' : '+'}${a.isStatic ? '{static} ' : ''}${a.name}${type}`; // spec/puml.md rule 1: type notation only, never = initializer
   }
 }

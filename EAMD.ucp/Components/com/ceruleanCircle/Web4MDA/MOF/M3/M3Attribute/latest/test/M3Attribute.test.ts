@@ -60,7 +60,7 @@ describe('M3Attribute', () => {
       abstract: 'model: Model = {}',
       typescript: 'private model: Model = {};',
       es2020: 'model = {};',
-      plantuml: '-model: Model = {}',
+      plantuml: '-model: Model', // spec/puml.md rule 1: type notation only, never `= initializer`
       mermaid: '-Model model',
     });
     expect(new Set(Object.values(rendered)).size).toBe(5);

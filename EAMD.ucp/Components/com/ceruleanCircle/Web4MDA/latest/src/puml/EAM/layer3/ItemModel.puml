@@ -2,11 +2,13 @@
 ' ItemModel — M1 class f14f1305-ad7f-4aee-a3d5-72acaaa8e7fb
 abstract class ItemModel extends ModelUnit {
   == Attributes ==
-  +displayName = Defaults.displayNameOf(this.name)
-  +icon = Defaults.icon
-  +badge = Defaults.badge
-  +description = Defaults.description
+  +displayName
+  +icon
+  +badge
+  +description
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(json: Init<this>): this

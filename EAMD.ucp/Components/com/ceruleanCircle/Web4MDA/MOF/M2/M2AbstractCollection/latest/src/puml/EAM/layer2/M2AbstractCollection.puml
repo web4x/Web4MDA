@@ -4,6 +4,8 @@ class M2AbstractCollection extends M2AbstractRelationship {
   == Attributes ==
   == Properties ==
   +multiplicity: RelationshipModel['multiplicity']
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<RelationshipModel>

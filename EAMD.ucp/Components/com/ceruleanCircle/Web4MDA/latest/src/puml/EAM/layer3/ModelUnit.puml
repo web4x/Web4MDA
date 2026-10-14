@@ -2,10 +2,12 @@
 ' ModelUnit — M1 class ece4cf5e-9f2d-4585-a861-79703f71161b
 abstract class ModelUnit extends Model {
   == Attributes ==
-  +uuid: string = crypto.randomUUID()
-  +references: RelationshipModel[] = []
-  +name = ''
+  +uuid: string
+  +references: RelationshipModel[]
+  +name: string
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

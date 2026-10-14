@@ -3,6 +3,8 @@
 class M2TypescriptAttribute extends M2AbstractAttribute {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string

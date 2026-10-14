@@ -13,6 +13,8 @@ class M2AbstractRelationship extends UcpComponent {
   +isMany: boolean
   +isOptional: boolean
   +{static} incorporates: typeof RelationshipModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string

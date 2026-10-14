@@ -4,6 +4,8 @@ interface Authority extends Interface {
   == Attributes ==
   == Properties ==
   +{abstract} profile: InternetProfile | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 @enduml

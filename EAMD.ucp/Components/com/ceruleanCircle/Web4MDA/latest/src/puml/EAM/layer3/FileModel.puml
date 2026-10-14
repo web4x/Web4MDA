@@ -3,6 +3,8 @@
 class FileModel extends ItemModel {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

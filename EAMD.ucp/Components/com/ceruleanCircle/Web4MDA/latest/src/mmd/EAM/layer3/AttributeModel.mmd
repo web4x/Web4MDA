@@ -1,13 +1,13 @@
 classDiagram
   %% AttributeModel — M1 class b122b02a-d7f9-4797-87b2-1e451da882a2
   class AttributeModel {
-    +type
+    +string type
     +'public' | 'protected' | 'private' visibility
-    +initializer
+    +string initializer
     +string~~ fallbacks
-    +isOverride
-    +isStatic
-    +isReadonly
+    +boolean isOverride
+    +boolean isStatic
+    +boolean isReadonly
     +constructor()
   }
   ItemModel <|-- AttributeModel

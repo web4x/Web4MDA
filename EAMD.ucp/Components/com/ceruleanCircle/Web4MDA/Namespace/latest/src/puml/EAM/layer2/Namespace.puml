@@ -4,6 +4,8 @@ class Namespace extends DefaultFolder {
   == Attributes ==
   == Properties ==
   +namespace: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} declare(dotted: string, under: UcpComponent): Namespace

@@ -6,6 +6,8 @@ class M3Relationship extends M3Element {
   +kind: RelationshipModel['kind']
   +source: string
   +target: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +opposite(name: string): RelationshipModel

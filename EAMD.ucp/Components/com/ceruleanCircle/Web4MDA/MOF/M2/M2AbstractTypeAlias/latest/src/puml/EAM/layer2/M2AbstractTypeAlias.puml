@@ -4,6 +4,8 @@ class M2AbstractTypeAlias extends UcpComponent {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof TypeAliasModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

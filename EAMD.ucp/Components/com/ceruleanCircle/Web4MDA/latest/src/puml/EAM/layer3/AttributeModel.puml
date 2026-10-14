@@ -2,14 +2,16 @@
 ' AttributeModel — M1 class b122b02a-d7f9-4797-87b2-1e451da882a2
 class AttributeModel extends ItemModel {
   == Attributes ==
-  +type = ''
-  +visibility: 'public' | 'protected' | 'private' = 'public'
-  +initializer = ''
-  +fallbacks: string[] = []
-  +isOverride = false
-  +isStatic = false
-  +isReadonly = false
+  +type: string
+  +visibility: 'public' | 'protected' | 'private'
+  +initializer: string
+  +fallbacks: string[]
+  +isOverride: boolean
+  +isStatic: boolean
+  +isReadonly: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

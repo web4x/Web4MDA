@@ -9,6 +9,8 @@ class Link {
   +ior: Ior | undefined
   +folder: DefaultFolder | undefined
   +relativePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string
@@ -21,9 +23,11 @@ class Link {
 package "layer3" {
 class LinkModel {
   == Attributes ==
+  == Properties ==
+  == Relationships ==
   +folder: DefaultFolder [0..1]
   +ior: Ior [0..1]
-  == Properties ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -31,8 +35,7 @@ class LinkModel {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -42,6 +45,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -53,10 +59,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -69,6 +74,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -89,19 +97,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -109,6 +123,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -116,6 +132,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -123,14 +141,18 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class DefaultFolder <<component>> {
@@ -138,6 +160,8 @@ class DefaultFolder <<component>> {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -159,6 +183,8 @@ class Ior <<component>> {
   +isTyped: boolean
   +{static} parts: Array<Function>
   +componentsJSON: Array<Record<string, unknown>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +resolve(): Promise<object>
@@ -173,11 +199,13 @@ class Ior <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -205,6 +233,8 @@ class ScenarioUnit <<component>> {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }
@@ -230,8 +260,8 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-Link -left-> DefaultFolder
-Link -left-> Ior
-Link -left-> Web4MDA
-Link <-right- ScenarioUnit
+Link -left-> DefaultFolder : uses
+Link -left-> Ior : uses
+Link -left-> Web4MDA : uses
+Link <-right- ScenarioUnit : usedBy
 @enduml

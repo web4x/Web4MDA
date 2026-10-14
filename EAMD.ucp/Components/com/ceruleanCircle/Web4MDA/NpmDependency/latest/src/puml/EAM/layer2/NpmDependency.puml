@@ -5,6 +5,8 @@ class NpmDependency extends UcpComponent {
   == Properties ==
   +range: string
   +isDev: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

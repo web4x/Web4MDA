@@ -16,6 +16,8 @@ class M2AbstractRelationship {
   +isMany: boolean
   +isOptional: boolean
   +{static} incorporates: typeof RelationshipModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string
@@ -25,8 +27,7 @@ class M2AbstractRelationship {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -36,6 +37,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -47,10 +51,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -63,6 +66,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -83,19 +89,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -103,6 +115,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -110,6 +124,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -117,23 +133,29 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -157,6 +179,8 @@ class M3Relationship <<component>> {
   +kind: RelationshipModel['kind']
   +source: string
   +target: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +opposite(name: string): RelationshipModel
@@ -166,26 +190,30 @@ class M2AbstractCollection <<component>> {
   == Attributes ==
   == Properties ==
   +multiplicity: RelationshipModel['multiplicity']
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<RelationshipModel>
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined = undefined
-  -catalog: M1Catalog | undefined = undefined
-  -reflectedOwners: Record<string, string> | undefined = undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
-  -referenceHeirs: Set<string> | undefined = undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined = undefined
-  -partEnds: Map<string, Record<string, string>> | undefined = undefined
-  -partHeirs: Set<string> | undefined = undefined
+  -layout: M1Layout | undefined
+  -catalog: M1Catalog | undefined
+  -reflectedOwners: Record<string, string> | undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined
+  -referenceHeirs: Set<string> | undefined
+  -dependencyImports: Map<string, ImportModel[]> | undefined
+  -partEnds: Map<string, Record<string, string>> | undefined
+  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(_c: ClassModel): string
@@ -243,10 +271,13 @@ class M2MermaidClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
   #interfaceSource(c: ClassModel): string
+  -memberLines(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
   #attributeLine(a: AttributeModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -256,6 +287,8 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -278,6 +311,8 @@ class M2ThinglishClass <<component>> {
   == Attributes ==
   == Properties ==
   +directory: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -291,6 +326,8 @@ class M2TypescriptClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +parseDeclaration(source: string): ClassModel
@@ -332,13 +369,13 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-M2AbstractRelationship -left-> Web4MDA
-M2AbstractRelationship -left-> M3Relationship
-M2AbstractRelationship <-right- M2AbstractCollection
-M2AbstractRelationship <-right- M2ES2020Class
-M2AbstractRelationship <-right- M2MermaidClass
-M2AbstractRelationship <-right- M2PlantUmlClass
-M2AbstractRelationship <-right- M2ThinglishClass
-M2AbstractRelationship <-right- M2TypescriptClass
+M2AbstractRelationship -left-> Web4MDA : uses
+M2AbstractRelationship -left-> M3Relationship : uses
+M2AbstractRelationship <-right- M2AbstractCollection : usedBy
+M2AbstractRelationship <-right- M2ES2020Class : usedBy
+M2AbstractRelationship <-right- M2MermaidClass : usedBy
+M2AbstractRelationship <-right- M2PlantUmlClass : usedBy
+M2AbstractRelationship <-right- M2ThinglishClass : usedBy
+M2AbstractRelationship <-right- M2TypescriptClass : usedBy
 M2AbstractCollection -up-|> M2AbstractRelationship
 @enduml

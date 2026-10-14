@@ -10,6 +10,8 @@ class ScenarioUnit extends UcpComponent {
   +copies: Ior[]
   +indexPath: string
   +typePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toJSON(): { ior: string; iorComponents?: Array<Record<string, unknown>>; model: object; ownerIor: string }

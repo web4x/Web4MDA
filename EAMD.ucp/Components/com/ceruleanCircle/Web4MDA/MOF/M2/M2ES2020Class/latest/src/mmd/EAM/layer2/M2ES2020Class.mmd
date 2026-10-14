@@ -9,17 +9,17 @@ classDiagram
     -Map~string, ImportModel~~~ | undefined dependencyImports
     -Map~string, Record~string, string~~ | undefined partEnds
     -Set~string~ | undefined partHeirs
-    +constructor()
     +language string
     +extension string
-    +extensionOf(_c) string
     +directory string
+    +rendersDefaultChains boolean
+    +rendersReferenceEnds boolean
+    +constructor()
+    +extensionOf(_c) string
     +within(layout) this
     +resolving(catalog) this
     +importFileOf(i) string
     +specifier(c, i) string
-    +rendersDefaultChains boolean
-    +rendersReferenceEnds boolean
     +create(classModel) M1Class
     -importsOf(classModel) ImportModel[]
     +createExisting(catalog) M1Class[]

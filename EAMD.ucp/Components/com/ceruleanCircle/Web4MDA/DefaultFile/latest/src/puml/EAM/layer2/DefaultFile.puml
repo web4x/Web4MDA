@@ -3,6 +3,8 @@
 class DefaultFile extends UcpComponent implements File {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>

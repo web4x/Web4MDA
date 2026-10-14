@@ -4,6 +4,8 @@ class Package extends UcpComponent {
   == Attributes ==
   == Properties ==
   +components: UcpComponent[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +add(child: UcpComponent): this

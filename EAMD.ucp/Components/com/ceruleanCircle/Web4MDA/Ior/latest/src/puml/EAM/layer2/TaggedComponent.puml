@@ -5,6 +5,8 @@ abstract class TaggedComponent<M extends TaggedComponentModel = TaggedComponentM
   == Properties ==
   +tag: number
   +json: Record<string, unknown>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

@@ -3,6 +3,8 @@
 class NodeShellModel extends ItemModel {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

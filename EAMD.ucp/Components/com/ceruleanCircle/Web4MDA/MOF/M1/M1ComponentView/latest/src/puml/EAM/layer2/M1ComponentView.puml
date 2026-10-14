@@ -2,18 +2,20 @@
 ' M1ComponentView — M1 class e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc
 class M1ComponentView extends UcpComponent {
   == Attributes ==
-  -centreModel: ClassModel | undefined = undefined
-  -layered: Record<string, ClassModel[]> = {}
-  -aboveNodes: ClassModel[] = []
-  -leftNodes: ClassModel[] = []
-  -rightNodes: ClassModel[] = []
-  -belowNodes: ClassModel[] = []
+  -centreModel: ClassModel | undefined
+  -layered: Record<string, ClassModel[]>
+  -aboveNodes: ClassModel[]
+  -leftNodes: ClassModel[]
+  -rightNodes: ClassModel[]
+  -belowNodes: ClassModel[]
   == Properties ==
   +units: string[]
   +above: string[]
   +left: string[]
   +right: string[]
   +below: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog, layout: M1Layout, classes: ClassModel[], dependency: M2AbstractDependency, owners: Map<string, string>, users: Map<string, string[]>): this

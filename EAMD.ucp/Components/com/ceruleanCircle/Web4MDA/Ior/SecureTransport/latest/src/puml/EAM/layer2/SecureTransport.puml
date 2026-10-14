@@ -6,6 +6,8 @@ class SecureTransport extends TaggedComponent {
   +port: number
   +isTlsRequired: boolean
   +json: Record<string, unknown>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

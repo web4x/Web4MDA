@@ -3,6 +3,8 @@
 class OoshUnit extends UcpComponent {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +render(model: Model): string

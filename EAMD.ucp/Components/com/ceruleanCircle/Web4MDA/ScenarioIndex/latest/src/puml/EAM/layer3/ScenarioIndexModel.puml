@@ -2,10 +2,12 @@
 ' ScenarioIndexModel — M1 class 2041fddd-14a3-42c9-a38a-f296cdf22d52
 class ScenarioIndexModel extends FileModel {
   == Attributes ==
-  +storeOutput: string = ''
-  +owners: Record<string, string> = {}
-  +profile: InternetProfile [1] = new InternetProfile().init({ name: 'default', tag: 0, host: 'localhost', port: 8080, objectKey: undefined, })
+  +storeOutput: string
+  +owners: Record<string, string>
   == Properties ==
+  == Relationships ==
+  +profile: InternetProfile [1]
+  == Collections ==
   == Methods ==
   +constructor()
 }

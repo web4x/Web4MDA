@@ -4,6 +4,8 @@ class M2AbstractImport extends UcpComponent {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ImportModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

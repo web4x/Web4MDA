@@ -2,9 +2,11 @@
 ' PlantUmlServer — M1 class 303848e9-8a4b-4e13-89f4-9a542f38bbd6
 class PlantUmlServer extends UcpComponent {
   == Attributes ==
-  -alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
+  -alphabet: string
   == Properties ==
   +url: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +encode(source: string): Promise<string>

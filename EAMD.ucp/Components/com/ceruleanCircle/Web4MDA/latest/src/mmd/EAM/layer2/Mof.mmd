@@ -8,6 +8,7 @@ classDiagram
     +Bindings typeArguments
     +ModelClass | undefined modelClass
     +ClassModel | undefined classModel
+    +store$ Authority | undefined
     +constructor()
     +of(ctor)$ Mof
     +register(ctor)$ void
@@ -17,7 +18,6 @@ classDiagram
     +loadedClassNamed(name)$ object | undefined
     +incorporating(model)$ object
     +open(store)$ void
-    +store$ Authority | undefined
     +close()$ void
     +attach(name, classModel)$ boolean
     +initialize(ctor) this

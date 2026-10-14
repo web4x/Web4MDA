@@ -2,12 +2,14 @@
 ' Web4MDAModel — M1 class dd2fc912-075e-4ef3-8d58-823c3e3379ef
 class Web4MDAModel extends ItemModel {
   == Attributes ==
-  +displayName = 'Web4 MDA'
-  +icon = 'symbol-structure'
-  +badge = 'M1'
-  +description = 'Web4 Model-Driven Architecture'
-  +version = '0.1.0'
+  +displayName: string
+  +icon: string
+  +badge: string
+  +description: string
+  +version: string
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

@@ -5,6 +5,8 @@ class ObjectKey extends UcpComponent {
   == Properties ==
   +repositoryId: RepositoryId | undefined
   +isInstance: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string

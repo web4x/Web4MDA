@@ -2,9 +2,11 @@
 ' TaggedProfileModel — M1 class 685a62c4-14ce-49a6-ab0e-fecfdd4ac950
 class TaggedProfileModel extends ItemModel {
   == Attributes ==
-  +tag = 0
-  +components: TaggedComponent [0..n]
+  +tag: number
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +components: TaggedComponent [0..n]
   == Methods ==
   +constructor()
 }

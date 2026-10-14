@@ -2,10 +2,10 @@ classDiagram
   %% NpmPackage — M1 class ed3f1811-a247-4ef9-b2fc-745a6cadd865
   class NpmPackage {
     -NpmDependency~~ dependencyUnits
-    +constructor()
     +dependencies NpmDependency[]
-    +depend(dependency) this
     +seed string[]
+    +constructor()
+    +depend(dependency) this
     +missingSeed(json) string[]
     +toPackageJson() Record<string, unknown>
     +render() string

@@ -1,16 +1,16 @@
 classDiagram
   %% FileServer — M1 class 6ac0088c-8b93-4b9b-bdde-7fe92db146e2
   class FileServer {
-    -{ close(done: () =~ void): unknown; closeAllConnections(): void; address(): unknown } | undefined listener
-    -boundPort
-    +constructor()
+    -{ close(done: () => void): unknown; closeAllConnections(): void; address(): unknown } | undefined listener
+    -number boundPort
     +host string
     +port number
     +origin string
     +maxBody number
     +operations string[]
-    +listen() Promise<this>
     +address unknown
+    +constructor()
+    +listen() Promise<this>
     +close() Promise<this>
     +answer(request, response) Promise<void>
     +admit(method, headers) void

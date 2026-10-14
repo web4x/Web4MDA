@@ -4,6 +4,8 @@ interface File extends Tree {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 @enduml

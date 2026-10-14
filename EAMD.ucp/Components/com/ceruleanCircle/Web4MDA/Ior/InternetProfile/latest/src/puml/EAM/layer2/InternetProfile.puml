@@ -5,6 +5,8 @@ class InternetProfile extends TaggedProfile {
   == Properties ==
   +address: string
   +objectKey: ObjectKey | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

@@ -1,0 +1,37 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/55394520-bbf6-46e7-a82e-eb799957d0e7",
+  "model": {
+    "uuid": "55394520-bbf6-46e7-a82e-eb799957d0e7",
+    "references": [],
+    "name": "notationType",
+    "displayName": "notation Type",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "string",
+    "body": [
+      "const a = this.attribute;",
+      "if (a.type !== '') return a.type;",
+      "const v = a.initializer.trim();",
+      "if (/^(['\"`])[\\s\\S]*\\1$/.test(v)) return 'string';",
+      "if (v === 'true' || v === 'false') return 'boolean';",
+      "if (/^-?\\d+n$/.test(v)) return 'bigint';",
+      "if (/^-?\\d[\\d_]*(?:\\.\\d+)?(?:e[+-]?\\d+)?$/i.test(v)) return 'number';",
+      "return '';"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/notationType.55394520-bbf6-46e7-a82e-eb799957d0e7.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/model/scenarios/M2AbstractAttribute/M2AbstractMethod/notationType.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/58cd958f-9e07-4d7c-bcb3-68b481082db8"
+}

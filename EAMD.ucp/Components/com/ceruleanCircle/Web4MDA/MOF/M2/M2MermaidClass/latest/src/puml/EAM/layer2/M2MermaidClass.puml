@@ -4,10 +4,13 @@ class M2MermaidClass extends M2ES2020Class {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
   #interfaceSource(c: ClassModel): string
+  -memberLines(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
   #attributeLine(a: AttributeModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]

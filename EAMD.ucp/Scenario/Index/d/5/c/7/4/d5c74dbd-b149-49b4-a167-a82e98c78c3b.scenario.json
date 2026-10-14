@@ -13,7 +13,7 @@
     ],
     "returnType": "string",
     "body": [
-      "return `  ${new M2PlantUmlAttribute().init(a).toSource().replace(/\\s*\\n\\s*/g, ' ')}`;"
+      "return `  ${new M2PlantUmlAttribute().init(a).toSource()}`; // spec/puml.md rule 1: no initializer, so nothing to fold"
     ],
     "visibility": "protected",
     "isStatic": false,

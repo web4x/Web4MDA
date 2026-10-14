@@ -3,6 +3,8 @@
 class DefinitionSource {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +definition(c: ClassModel, prefix: string): string

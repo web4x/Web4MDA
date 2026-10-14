@@ -3,16 +3,16 @@ classDiagram
   class M1Graph {
     -ClassModel~~ nodes
     -string~~ placed
+    +classes ClassModel[]
+    +edges RelationshipModel[]
+    +roots ClassModel[]
     +constructor()
     +fromModel(catalog) this
     +focus(centre) this
     -visit(name, keep) void
     +mof(catalog) this
     +chain(centre, top) this
-    +classes ClassModel[]
-    +edges RelationshipModel[]
     -isPresent(name) boolean
-    +roots ClassModel[]
     +toSource() string
     +generate(home) Promise<string[]>
     +mofOfWeb4MDA()$ M1Graph

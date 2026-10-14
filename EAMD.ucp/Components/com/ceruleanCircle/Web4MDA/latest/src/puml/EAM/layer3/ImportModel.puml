@@ -2,10 +2,12 @@
 ' ImportModel — M1 class f3653f34-2e41-4c3b-8ada-afafc75d4d36
 class ImportModel extends ItemModel {
   == Attributes ==
-  +declaredBy = ''
-  +isInterface = false
-  +isTypeOnly = false
+  +declaredBy: string
+  +isInterface: boolean
+  +isTypeOnly: boolean
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

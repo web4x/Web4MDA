@@ -2,8 +2,10 @@
 ' FileServerModel — M1 class 349f4190-7d3b-48ff-b3ab-989bb484d600
 class FileServerModel extends ItemModel {
   == Attributes ==
-  +port = 0
+  +port: number
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

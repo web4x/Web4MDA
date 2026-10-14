@@ -3,6 +3,8 @@
 class M3Attribute extends M3Element {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaults(): Init<AttributeModel>

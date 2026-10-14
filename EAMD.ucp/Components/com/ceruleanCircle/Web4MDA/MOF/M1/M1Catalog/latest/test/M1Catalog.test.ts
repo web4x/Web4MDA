@@ -1800,9 +1800,9 @@ describe('R7a — the profile default is a RELATIONSHIP INITIALIZER every target
     return marker.test(source) ? [] : [`${language.constructor.name}: ScenarioIndexModel.profile renders no initializer`];
   };
 
-  it('every target that renders an end renders its initializer (TS, ES2020, Thinglish ts/js, Thing, PlantUML)', () => {
-    const rendering = catalog.languages().filter((l) => !['M2MermaidClass', 'M2OoshClass'].includes(l.constructor.name)); // Mermaid shows no initializer (as for attributes); OOSH renders no ends
-    expect(rendering.map((l) => l.constructor.name)).toEqual(expect.arrayContaining(['M2TypescriptClass', 'M2ES2020Class', 'M2ThinglishTypescriptClass', 'M2ThinglishClass', 'M2ThingClass', 'M2PlantUmlClass']));
+  it('every target that renders an end renders its initializer (TS, ES2020, Thinglish ts/js, Thing)', () => {
+    const rendering = catalog.languages().filter((l) => !['M2MermaidClass', 'M2PlantUmlClass', 'M2OoshClass'].includes(l.constructor.name)); // Mermaid and PlantUML show no initializer (spec/puml.md rule 1: attributes and relationship ends alike); OOSH renders no ends
+    expect(rendering.map((l) => l.constructor.name)).toEqual(expect.arrayContaining(['M2TypescriptClass', 'M2ES2020Class', 'M2ThinglishTypescriptClass', 'M2ThinglishClass', 'M2ThingClass']));
     expect(rendering.flatMap((l) => unrendered(l))).toEqual([]);
   });
 

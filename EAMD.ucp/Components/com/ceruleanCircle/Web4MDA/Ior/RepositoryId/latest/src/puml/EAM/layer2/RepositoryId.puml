@@ -5,6 +5,8 @@ class RepositoryId extends UcpComponent {
   == Properties ==
   +namespace: Namespace | undefined
   +version: Version | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string

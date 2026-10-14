@@ -2,15 +2,17 @@
 ' Mof — M1 class 457fee95-7e5c-4d8a-8396-461070215da4
 class Mof {
   == Attributes ==
-  -{static} cache: WeakMap<object, Mof> = new WeakMap()
-  -{static} loaded: Map<string, object> = new Map()
-  -{static} opened: Authority | undefined = undefined
-  +implements: Interfaces = []
-  +typeArguments: Bindings = {}
-  +modelClass: ModelClass | undefined = undefined
-  +classModel: ClassModel | undefined = undefined
+  -{static} cache: WeakMap<object, Mof>
+  -{static} loaded: Map<string, object>
+  -{static} opened: Authority | undefined
+  +implements: Interfaces
+  +typeArguments: Bindings
+  +modelClass: ModelClass | undefined
+  +classModel: ClassModel | undefined
   == Properties ==
   +{static} store: Authority | undefined
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} of(ctor: object): Mof

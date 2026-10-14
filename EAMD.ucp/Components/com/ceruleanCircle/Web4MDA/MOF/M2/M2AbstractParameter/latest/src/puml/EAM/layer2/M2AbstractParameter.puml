@@ -4,6 +4,8 @@ class M2AbstractParameter extends UcpComponent {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ParameterModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }

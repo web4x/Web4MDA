@@ -3,6 +3,8 @@
 class M2ES2020Attribute extends M2AbstractAttribute {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toSource(): string

@@ -4,6 +4,8 @@ class M2PlantUmlClass extends M2ES2020Class {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string

@@ -2,7 +2,7 @@
 ' ScenarioIndex — M1 class 55a59e52-a105-444d-b9f9-7e1e9a3ba547
 class ScenarioIndex extends DefaultFolder {
   == Attributes ==
-  -roots: Map<string, NodeJSFolder> = new Map()
+  -roots: Map<string, NodeJSFolder>
   == Properties ==
   +profile: InternetProfile | undefined
   +storeOutput: string
@@ -11,6 +11,8 @@ class ScenarioIndex extends DefaultFolder {
   -scenarioRoot: NodeJSFolder
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(model: (Omit<Init<ScenarioIndexModel>, 'profile'> & { profile?: InternetProfile | undefined }) | ScenarioIndexModel): this

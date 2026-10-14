@@ -5,9 +5,11 @@ package "PlantUmlServer component" {
 package "layer2" {
 class PlantUmlServer {
   == Attributes ==
-  -alphabet = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_'
+  -alphabet: string
   == Properties ==
   +url: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +encode(source: string): Promise<string>
@@ -21,8 +23,10 @@ class PlantUmlServer {
 package "layer3" {
 class PlantUmlServerModel {
   == Attributes ==
-  +url = globalThis.process?.env['PLANTUML_SERVER'] ?? 'http://localhost:8089'
+  +url
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -30,8 +34,7 @@ class PlantUmlServerModel {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -41,6 +44,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -52,10 +58,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -68,6 +73,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -88,19 +96,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -108,6 +122,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -115,6 +131,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -122,23 +140,29 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -158,18 +182,20 @@ class Web4MDA <<component>> {
 }
 class M1ComponentView <<component>> {
   == Attributes ==
-  -centreModel: ClassModel | undefined = undefined
-  -layered: Record<string, ClassModel[]> = {}
-  -aboveNodes: ClassModel[] = []
-  -leftNodes: ClassModel[] = []
-  -rightNodes: ClassModel[] = []
-  -belowNodes: ClassModel[] = []
+  -centreModel: ClassModel | undefined
+  -layered: Record<string, ClassModel[]>
+  -aboveNodes: ClassModel[]
+  -leftNodes: ClassModel[]
+  -rightNodes: ClassModel[]
+  -belowNodes: ClassModel[]
   == Properties ==
   +units: string[]
   +above: string[]
   +left: string[]
   +right: string[]
   +below: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog, layout: M1Layout, classes: ClassModel[], dependency: M2AbstractDependency, owners: Map<string, string>, users: Map<string, string[]>): this
@@ -185,12 +211,14 @@ class M1ComponentView <<component>> {
 }
 class M1Graph <<component>> {
   == Attributes ==
-  -nodes: ClassModel[] = []
-  -placed: string[] = []
+  -nodes: ClassModel[]
+  -placed: string[]
   == Properties ==
   +classes: ClassModel[]
   +edges: RelationshipModel[]
   +roots: ClassModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog): this
@@ -211,10 +239,12 @@ class M1Graph <<component>> {
 }
 class M1Sample <<component>> {
   == Attributes ==
-  -root: UcpComponent | undefined = undefined
+  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(): this
@@ -235,6 +265,8 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -266,9 +298,9 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-PlantUmlServer -left-> Web4MDA
-PlantUmlServer <-right- M1ComponentView
-PlantUmlServer <-right- M1Graph
-PlantUmlServer <-right- M1Sample
-PlantUmlServer <-right- M2PlantUmlClass
+PlantUmlServer -left-> Web4MDA : uses
+PlantUmlServer <-right- M1ComponentView : usedBy
+PlantUmlServer <-right- M1Graph : usedBy
+PlantUmlServer <-right- M1Sample : usedBy
+PlantUmlServer <-right- M2PlantUmlClass : usedBy
 @enduml

@@ -14,7 +14,7 @@
     ],
     "returnType": "string[]",
     "body": [
-      "return [`  +${end.name}: ${end.target} [${end.multiplicity}]${end.initializer === '' ? '' : ` = ${end.initializer.replace(/\\s*\\n\\s*/g, ' ')}`}`];"
+      "return [`  +${end.name}: ${end.target} [${end.multiplicity}]`]; // spec/puml.md rule 1: type notation only, never = initializer"
     ],
     "visibility": "protected",
     "isStatic": false,

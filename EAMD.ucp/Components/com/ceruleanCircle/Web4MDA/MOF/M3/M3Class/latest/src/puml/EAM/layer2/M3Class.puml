@@ -2,9 +2,11 @@
 ' M3Class — M1 class bd610094-dbe2-486d-8682-063df0410e15
 class M3Class extends M3Element {
   == Attributes ==
-  -relationships: M3Relationship[] = []
+  -relationships: M3Relationship[]
   == Properties ==
   +contained: M3Relationship[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +init(json: Init<ClassModel> | ClassModel): this

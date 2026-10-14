@@ -24,6 +24,17 @@ export class M2AbstractAttribute extends UcpComponent {
     return this.model instanceof AttributeModel ? this.model : new AttributeModel();
   }
 
+  get notationType() {
+    const a = this.attribute;
+    if (a.type !== '') return a.type;
+    const v = a.initializer.trim();
+    if (/^(['"`])[\s\S]*\1$/.test(v)) return 'string';
+    if (v === 'true' || v === 'false') return 'boolean';
+    if (/^-?\d+n$/.test(v)) return 'bigint';
+    if (/^-?\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(v)) return 'number';
+    return '';
+  }
+
   toSource() {
     const a = this.attribute;
     return `${a.name}${a.type === '' ? '' : `: ${a.type}`}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;

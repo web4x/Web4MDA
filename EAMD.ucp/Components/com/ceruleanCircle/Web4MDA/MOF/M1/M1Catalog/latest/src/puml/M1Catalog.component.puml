@@ -6,6 +6,8 @@ package "layer2" {
 class M1Catalog {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
@@ -13,8 +15,7 @@ class M1Catalog {
 }
 abstract class UcpComponent<M> {
   == Attributes ==
-  #heldUnits: UcpUnit[] = []
-  +children: UcpUnit [0..n]
+  #heldUnits: UcpUnit[]
   == Properties ==
   +type: ClassModel | undefined
   +displayName: string
@@ -24,6 +25,9 @@ abstract class UcpComponent<M> {
   +children: readonly UcpUnit[]
   +qualifiedName: string
   +scenario: ScenarioUnit
+  == Relationships ==
+  == Collections ==
+  +children: UcpUnit [0..n]
   == Methods ==
   +constructor()
   #defaultModel(): M
@@ -35,10 +39,9 @@ abstract class UcpComponent<M> {
 }
 abstract class UcpUnit<M> {
   == Attributes ==
-  #model: Partial<M> = {}
-  -initialized = false
-  -{static} leafChildren: Tree[] = []
-  +parent: Tree [0..1]
+  #model: Partial<M>
+  -initialized: boolean
+  -{static} leafChildren: Tree[]
   == Properties ==
   +{static} typeParameters: string[]
   +{static} mof: Mof
@@ -51,6 +54,9 @@ abstract class UcpUnit<M> {
   +breadcrumb: UcpUnit[]
   +path: string
   +unit: Partial<M>
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
   == Methods ==
   +constructor()
   +{static} start(argv: readonly string[], entry: string): boolean
@@ -71,19 +77,25 @@ interface Displayable {
   +{abstract} icon: string
   +{abstract} badge: string
   +{abstract} description: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Component {
   == Attributes ==
   == Properties ==
   +{abstract} isInitialized: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +{abstract} init(json: Model | object): this
 }
 interface Folder {
   == Attributes ==
-  +children: File [0..n]
   == Properties ==
+  == Relationships ==
+  == Collections ==
+  +children: File [0..n]
   == Methods ==
   +{abstract} add(child: File): this
 }
@@ -91,6 +103,8 @@ interface File {
   == Attributes ==
   == Properties ==
   +{abstract} path: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 interface Unit {
@@ -98,6 +112,8 @@ interface Unit {
   == Properties ==
   +{abstract} uuid: string
   +{abstract} references: readonly Readonly<RelationshipModel>[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
 }
 abstract class Interface {
@@ -105,23 +121,29 @@ abstract class Interface {
   == Properties ==
   +{static} implements: Array<typeof Interface>
   +{static} typeArguments: Record<string, Array<abstract new () => object>>
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
 }
 interface Tree<C> {
   == Attributes ==
-  +parent: Tree [0..1]
-  +children: C [0..n]
   == Properties ==
+  == Relationships ==
+  +parent: Tree [0..1]
+  == Collections ==
+  +children: C [0..n]
   == Methods ==
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -142,6 +164,8 @@ class Web4MDA <<component>> {
 class DefaultFile <<component>> {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +read(): Promise<string>
@@ -157,6 +181,8 @@ class DefaultFolder <<component>> {
   == Properties ==
   #fileKind: new () => DefaultFile
   #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +exists(): Promise<boolean>
@@ -171,20 +197,22 @@ class DefaultFolder <<component>> {
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined = undefined
-  -catalog: M1Catalog | undefined = undefined
-  -reflectedOwners: Record<string, string> | undefined = undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
-  -referenceHeirs: Set<string> | undefined = undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined = undefined
-  -partEnds: Map<string, Record<string, string>> | undefined = undefined
-  -partHeirs: Set<string> | undefined = undefined
+  -layout: M1Layout | undefined
+  -catalog: M1Catalog | undefined
+  -reflectedOwners: Record<string, string> | undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined
+  -referenceHeirs: Set<string> | undefined
+  -dependencyImports: Map<string, ImportModel[]> | undefined
+  -partEnds: Map<string, Record<string, string>> | undefined
+  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(_c: ClassModel): string
@@ -240,28 +268,30 @@ class M2ES2020Class <<component>> {
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent> = new Map()
-  -root: DefaultFolder | undefined = undefined
-  -pkg: UcpComponent | undefined = undefined
-  -latest: Version | undefined = undefined
-  -models: Map<string, ClassModel> = new Map()
-  -owners: Map<string, string> = new Map()
-  -layers: Map<string, string> = new Map()
-  -users: Map<string, string[]> | undefined = undefined
-  -placed: string = ''
-  -packageNamed: string = ''
-  -packageQualified: string = ''
-  -visiting: Set<string> = new Set()
-  -decided: Map<string, string> = new Map()
-  -componentFacts: Map<string, boolean> = new Map()
-  -places: Map<string, string> = new Map()
-  -cuts: number = 0
-  -standIn = false
+  -{static} components: Map<string, new () => UcpComponent>
+  -root: DefaultFolder | undefined
+  -pkg: UcpComponent | undefined
+  -latest: Version | undefined
+  -models: Map<string, ClassModel>
+  -owners: Map<string, string>
+  -layers: Map<string, string>
+  -users: Map<string, string[]> | undefined
+  -placed: string
+  -packageNamed: string
+  -packageQualified: string
+  -visiting: Set<string>
+  -decided: Map<string, string>
+  -componentFacts: Map<string, boolean>
+  -places: Map<string, string>
+  -cuts: number
+  -standIn: boolean
   == Properties ==
   +packageName: string
   +packageQualifiedName: string
   -version: Version
   -owningPackage: UcpComponent
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +layOutHome(catalog: M1Catalog, base): this
@@ -312,6 +342,8 @@ class M2ThinglishClass <<component>> {
   == Attributes ==
   == Properties ==
   +directory: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -323,9 +355,11 @@ class M2ThinglishClass <<component>> {
 }
 class M2ThinglishTypescriptClass <<component>> {
   == Attributes ==
-  -js: M2ThinglishClass = new M2ThinglishClass().init()
+  -js: M2ThinglishClass
   == Properties ==
   +directory: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -336,10 +370,13 @@ class M2MermaidClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
   #interfaceSource(c: ClassModel): string
+  -memberLines(c: ClassModel): string[]
   #defaults(): Init<ClassModel>
   #attributeLine(a: AttributeModel): string
   #relationshipMemberLines(end: M2AbstractRelationship, _c: ClassModel): string[]
@@ -347,14 +384,16 @@ class M2MermaidClass <<component>> {
 }
 class M2ThingClass <<component>> {
   == Attributes ==
-  -home: M1Layout | undefined = undefined
-  -declared: Map<string, ClassModel> = new Map()
-  -trails: Map<string, string[]> = new Map()
-  -models: Set<string> = new Set()
+  -home: M1Layout | undefined
+  -declared: Map<string, ClassModel>
+  -trails: Map<string, string[]>
+  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -391,6 +430,8 @@ class M2PlantUmlClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -413,6 +454,8 @@ class M2TypescriptClass <<component>> {
   == Attributes ==
   == Properties ==
   +extension: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +parseDeclaration(source: string): ClassModel
@@ -443,11 +486,13 @@ class M2TypescriptClass <<component>> {
 }
 class M2AbstractDependency <<component>> {
   == Attributes ==
-  -catalog: M1Catalog | undefined = undefined
-  -snapshot: ClassModel[] | undefined = undefined
+  -catalog: M1Catalog | undefined
+  -snapshot: ClassModel[] | undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +over(catalog: M1Catalog): this
@@ -464,11 +509,13 @@ class M2AbstractDependency <<component>> {
 }
 class Web4MDA <<component>> {
   == Attributes ==
-  +{static} running: Promise<boolean> | undefined = undefined
+  +{static} running: Promise<boolean> | undefined
   == Properties ==
   +isNode: boolean
   +steps: string[]
   +targets: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +describe(): string
@@ -488,18 +535,20 @@ class Web4MDA <<component>> {
 }
 class M1ComponentView <<component>> {
   == Attributes ==
-  -centreModel: ClassModel | undefined = undefined
-  -layered: Record<string, ClassModel[]> = {}
-  -aboveNodes: ClassModel[] = []
-  -leftNodes: ClassModel[] = []
-  -rightNodes: ClassModel[] = []
-  -belowNodes: ClassModel[] = []
+  -centreModel: ClassModel | undefined
+  -layered: Record<string, ClassModel[]>
+  -aboveNodes: ClassModel[]
+  -leftNodes: ClassModel[]
+  -rightNodes: ClassModel[]
+  -belowNodes: ClassModel[]
   == Properties ==
   +units: string[]
   +above: string[]
   +left: string[]
   +right: string[]
   +below: string[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog, layout: M1Layout, classes: ClassModel[], dependency: M2AbstractDependency, owners: Map<string, string>, users: Map<string, string[]>): this
@@ -515,12 +564,14 @@ class M1ComponentView <<component>> {
 }
 class M1Graph <<component>> {
   == Attributes ==
-  -nodes: ClassModel[] = []
-  -placed: string[] = []
+  -nodes: ClassModel[]
+  -placed: string[]
   == Properties ==
   +classes: ClassModel[]
   +edges: RelationshipModel[]
   +roots: ClassModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(catalog: M1Catalog): this
@@ -541,28 +592,30 @@ class M1Graph <<component>> {
 }
 class M1Layout <<component>> {
   == Attributes ==
-  -{static} components: Map<string, new () => UcpComponent> = new Map()
-  -root: DefaultFolder | undefined = undefined
-  -pkg: UcpComponent | undefined = undefined
-  -latest: Version | undefined = undefined
-  -models: Map<string, ClassModel> = new Map()
-  -owners: Map<string, string> = new Map()
-  -layers: Map<string, string> = new Map()
-  -users: Map<string, string[]> | undefined = undefined
-  -placed: string = ''
-  -packageNamed: string = ''
-  -packageQualified: string = ''
-  -visiting: Set<string> = new Set()
-  -decided: Map<string, string> = new Map()
-  -componentFacts: Map<string, boolean> = new Map()
-  -places: Map<string, string> = new Map()
-  -cuts: number = 0
-  -standIn = false
+  -{static} components: Map<string, new () => UcpComponent>
+  -root: DefaultFolder | undefined
+  -pkg: UcpComponent | undefined
+  -latest: Version | undefined
+  -models: Map<string, ClassModel>
+  -owners: Map<string, string>
+  -layers: Map<string, string>
+  -users: Map<string, string[]> | undefined
+  -placed: string
+  -packageNamed: string
+  -packageQualified: string
+  -visiting: Set<string>
+  -decided: Map<string, string>
+  -componentFacts: Map<string, boolean>
+  -places: Map<string, string>
+  -cuts: number
+  -standIn: boolean
   == Properties ==
   +packageName: string
   +packageQualifiedName: string
   -version: Version
   -owningPackage: UcpComponent
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +layOutHome(catalog: M1Catalog, base): this
@@ -611,10 +664,12 @@ class M1Layout <<component>> {
 }
 class M1Sample <<component>> {
   == Attributes ==
-  -root: UcpComponent | undefined = undefined
+  -root: UcpComponent | undefined
   == Properties ==
   +units: UcpUnit[]
   +links: RelationshipModel[]
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +fromModel(): this
@@ -635,6 +690,8 @@ class M2AbstractClass <<component>> {
   == Attributes ==
   == Properties ==
   +{static} incorporates: typeof ClassModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +create(classModel: ClassModel): M1Class
@@ -643,11 +700,13 @@ class M2AbstractClass <<component>> {
 }
 class M2AbstractDependency <<component>> {
   == Attributes ==
-  -catalog: M1Catalog | undefined = undefined
-  -snapshot: ClassModel[] | undefined = undefined
+  -catalog: M1Catalog | undefined
+  -snapshot: ClassModel[] | undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +over(catalog: M1Catalog): this
@@ -664,20 +723,22 @@ class M2AbstractDependency <<component>> {
 }
 class M2ES2020Class <<component>> {
   == Attributes ==
-  -layout: M1Layout | undefined = undefined
-  -catalog: M1Catalog | undefined = undefined
-  -reflectedOwners: Record<string, string> | undefined = undefined
-  -referenceEnds: Map<string, Record<string, string>> | undefined = undefined
-  -referenceHeirs: Set<string> | undefined = undefined
-  -dependencyImports: Map<string, ImportModel[]> | undefined = undefined
-  -partEnds: Map<string, Record<string, string>> | undefined = undefined
-  -partHeirs: Set<string> | undefined = undefined
+  -layout: M1Layout | undefined
+  -catalog: M1Catalog | undefined
+  -reflectedOwners: Record<string, string> | undefined
+  -referenceEnds: Map<string, Record<string, string>> | undefined
+  -referenceHeirs: Set<string> | undefined
+  -dependencyImports: Map<string, ImportModel[]> | undefined
+  -partEnds: Map<string, Record<string, string>> | undefined
+  -partHeirs: Set<string> | undefined
   == Properties ==
   +language: string
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(_c: ClassModel): string
@@ -733,11 +794,13 @@ class M2ES2020Class <<component>> {
 }
 class M2OoshClass <<component>> {
   == Attributes ==
-  +sources: string[] = ['odocker', 'oo']
+  +sources: string[]
   == Properties ==
   +extension: string
   +directory: string
   +rendersDefaultChains: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +sourceOf(c: ClassModel): string
@@ -758,14 +821,16 @@ class M2OoshClass <<component>> {
 }
 class M2ThingClass <<component>> {
   == Attributes ==
-  -home: M1Layout | undefined = undefined
-  -declared: Map<string, ClassModel> = new Map()
-  -trails: Map<string, string[]> = new Map()
-  -models: Set<string> = new Set()
+  -home: M1Layout | undefined
+  -declared: Map<string, ClassModel>
+  -trails: Map<string, string[]>
+  -models: Set<string>
   == Properties ==
   +extension: string
   +directory: string
   +rendersReferenceEnds: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +extensionOf(c: ClassModel): string
@@ -811,26 +876,26 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
-M1Catalog -left-> Web4MDA
-M1Catalog -left-> DefaultFile
-M1Catalog -left-> DefaultFolder
-M1Catalog -left-> M2ES2020Class
-M1Catalog -left-> M1Layout
-M1Catalog -left-> M2ThinglishClass
-M1Catalog -left-> M2ThinglishTypescriptClass
-M1Catalog -left-> M2MermaidClass
-M1Catalog -left-> M2ThingClass
-M1Catalog -left-> M2PlantUmlClass
-M1Catalog -left-> M2TypescriptClass
-M1Catalog -left-> M2AbstractDependency
-M1Catalog <-right- Web4MDA
-M1Catalog <-right- M1ComponentView
-M1Catalog <-right- M1Graph
-M1Catalog <-right- M1Layout
-M1Catalog <-right- M1Sample
-M1Catalog <-right- M2AbstractClass
-M1Catalog <-right- M2AbstractDependency
-M1Catalog <-right- M2ES2020Class
-M1Catalog <-right- M2OoshClass
-M1Catalog <-right- M2ThingClass
+M1Catalog -left-> Web4MDA : uses
+M1Catalog -left-> DefaultFile : uses
+M1Catalog -left-> DefaultFolder : uses
+M1Catalog -left-> M2ES2020Class : uses
+M1Catalog -left-> M1Layout : uses
+M1Catalog -left-> M2ThinglishClass : uses
+M1Catalog -left-> M2ThinglishTypescriptClass : uses
+M1Catalog -left-> M2MermaidClass : uses
+M1Catalog -left-> M2ThingClass : uses
+M1Catalog -left-> M2PlantUmlClass : uses
+M1Catalog -left-> M2TypescriptClass : uses
+M1Catalog -left-> M2AbstractDependency : uses
+M1Catalog <-right- Web4MDA : usedBy
+M1Catalog <-right- M1ComponentView : usedBy
+M1Catalog <-right- M1Graph : usedBy
+M1Catalog <-right- M1Layout : usedBy
+M1Catalog <-right- M1Sample : usedBy
+M1Catalog <-right- M2AbstractClass : usedBy
+M1Catalog <-right- M2AbstractDependency : usedBy
+M1Catalog <-right- M2ES2020Class : usedBy
+M1Catalog <-right- M2OoshClass : usedBy
+M1Catalog <-right- M2ThingClass : usedBy
 @enduml

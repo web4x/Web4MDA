@@ -6,6 +6,8 @@ class Link extends UcpComponent {
   +ior: Ior | undefined
   +folder: DefaultFolder | undefined
   +relativePath: string
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +toString(): string

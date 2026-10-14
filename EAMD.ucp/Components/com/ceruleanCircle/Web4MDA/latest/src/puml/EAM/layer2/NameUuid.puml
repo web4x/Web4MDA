@@ -3,6 +3,8 @@
 class NameUuid {
   == Attributes ==
   == Properties ==
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   +of(seed: string): string

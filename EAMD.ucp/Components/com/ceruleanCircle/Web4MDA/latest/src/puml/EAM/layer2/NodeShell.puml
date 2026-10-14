@@ -4,6 +4,8 @@ class NodeShell extends UcpUnit {
   == Attributes ==
   == Properties ==
   +isNode: boolean
+  == Relationships ==
+  == Collections ==
   == Methods ==
   +constructor()
   #defaultModel(): NodeShellModel
