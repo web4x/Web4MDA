@@ -22,7 +22,7 @@ export class AuthorityDefinition {
         new MethodModel().init({
           uuid: '355434f8-8818-438a-a0d2-7842e44a19de',
           name: 'profile',
-          returnType: 'InternetProfile | undefined',
+          returnType: 'InternetProfile | null',
           visibility: 'public',
           isAbstract: true,
           isGetter: true,

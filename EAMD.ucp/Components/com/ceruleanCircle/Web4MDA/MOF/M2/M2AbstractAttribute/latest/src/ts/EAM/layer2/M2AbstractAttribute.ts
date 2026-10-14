@@ -41,10 +41,20 @@ export class M2AbstractAttribute extends UcpComponent<AttributeModel> {
     return '';
   }
 
-  /** Convention 10 (R4): the attribute is EXPLICITLY typed and its type is PRIMITIVE — string, number, boolean, bigint, or a union of those and string literals. */
+  /** Convention 10 (R4): the attribute is EXPLICITLY typed and its type is PRIMITIVE (see isPrimitiveType). */
   get isPrimitive(): boolean {
     const t = this.attribute.type.trim();
-    return t !== '' && t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
+    return t !== '' && this.isPrimitiveType(t);
+  }
+
+  /** A primitive (string, number, boolean, bigint, string-literal unions) or a JSON array/record whose elements are primitive-valued, recursively; any class-typed element is NOT (oopPO ruling 3, 2026-10-14). */
+  private isPrimitiveType(type: string): boolean {
+    const t = type.trim();
+    const array = /^(?:readonly )?(.+)\[\]$/.exec(t);
+    if (array !== null) return this.isPrimitiveType((array[1] ?? '').replace(/^\((.*)\)$/, '$1'));
+    const record = /^Record<\s*string\s*,\s*(.+)>$/.exec(t);
+    if (record !== null) return this.isPrimitiveType(record[1] ?? '');
+    return t.split('|').map((x) => x.trim()).every((x) => /^(string|number|boolean|bigint)$/.test(x) || /^'[^']*'$/.test(x));
   }
 
   /** The attribute as a language-independent fact: `name[: type][ = initializer]`. */
