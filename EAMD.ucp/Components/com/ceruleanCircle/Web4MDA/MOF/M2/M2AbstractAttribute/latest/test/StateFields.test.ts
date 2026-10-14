@@ -2,6 +2,7 @@ import { transformSync } from 'esbuild';
 import { describe, expect, it } from 'vitest';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
+import { FieldModel } from '../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { StateModel } from '../../../../../latest/src/ts/EAM/layer3/StateModel.js';
 import { M1Catalog } from '../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
 import { M2ES2020Class } from '../../../M2ES2020Class/latest/src/ts/EAM/layer2/M2ES2020Class.js';
@@ -77,5 +78,28 @@ describe('STATE (oopPO ruling 1): machinery is its OWN model element (ClassModel
     const es = new M2ES2020Class().init().create(c).toSource();
     expect(es).toMatch(/cache = new WeakMap\(\);[\s\S]*label = '';/);
     expect(() => transformSync(es, { loader: 'js', format: 'esm' })).not.toThrow();
+  });
+});
+
+describe('STATE ruling 2 (oopPO): StateModel and AttributeModel are SIBLINGS under FieldModel — a state in attributes is UNREPRESENTABLE', () => {
+  it('the compiler REJECTS a state where an attribute is required, and an attribute where a state is required (the @ts-expect-error lines ARE the gate: tsc fails on an unused directive the day either rejection disappears)', () => {
+    const c = new ClassModel();
+    // @ts-expect-error — a StateModel is not an AttributeModel (isState: true vs false): tsc rejects the push
+    c.attributes.push(new StateModel());
+    // @ts-expect-error — and the reverse: an AttributeModel is not a StateModel
+    c.states.push(new AttributeModel());
+    const field: FieldModel[] = [new AttributeModel(), new StateModel()]; // both ARE fields: the shared base accepts each
+    expect(field.map((f) => f.isState)).toEqual([false, true]);
+  });
+
+  it('they are siblings at RUNTIME too (no parent/child): neither is an instance of the other, both are FieldModels; isState never enters the unit', () => {
+    const a = new AttributeModel();
+    const s = new StateModel();
+    expect(s).not.toBeInstanceOf(AttributeModel);
+    expect(a).not.toBeInstanceOf(StateModel);
+    expect(a).toBeInstanceOf(FieldModel);
+    expect(s).toBeInstanceOf(FieldModel);
+    expect(Object.keys(a.toJSON())).not.toContain('isState');
+    expect(Object.keys(s.toJSON())).not.toContain('isState');
   });
 });

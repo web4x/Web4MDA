@@ -1,6 +1,7 @@
 import { Model } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/ts/EAM/layer2/M1Catalog.js';
@@ -397,7 +398,7 @@ export class M2ES2020Class extends UcpComponent<ClassModel> {
     return this.partHeirs.has(name);
   }
 
-  protected attributeLine(a: AttributeModel): string {
+  protected attributeLine(a: FieldModel): string {
     return `  ${new M2ES2020Attribute().init(a).toSource()}`;
   }
 

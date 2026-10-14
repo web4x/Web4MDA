@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { MethodModel } from '../../../../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
@@ -170,7 +171,7 @@ export class M2TypescriptClass extends M2ES2020Class {
     return ': Record<string, string>';
   }
 
-  protected override attributeLine(a: AttributeModel): string {
+  protected override attributeLine(a: FieldModel): string {
     return `  ${new M2TypescriptAttribute().init(a).toSource()}`;
   }
 

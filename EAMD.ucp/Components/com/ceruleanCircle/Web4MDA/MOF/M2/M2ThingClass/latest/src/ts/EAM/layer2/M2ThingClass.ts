@@ -1,4 +1,5 @@
 import { AttributeModel } from '../../../../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
+import { FieldModel } from '../../../../../../../../latest/src/ts/EAM/layer3/FieldModel.js';
 import { ClassModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { ImportModel } from '../../../../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import type { Init } from '../../../../../../../../latest/src/ts/EAM/layer3/Model.js';
@@ -211,7 +212,7 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   /** `{ static | private | protected | override | readonly } attribute name: type [= expr]` (G1). */
-  protected override attributeLine(a: AttributeModel): string {
+  protected override attributeLine(a: FieldModel): string {
     const modifiers = `${a.isStatic ? 'static ' : ''}${a.visibility === 'public' ? '' : `${a.visibility} `}${a.isOverride ? 'override ' : ''}${a.isReadonly ? 'readonly ' : ''}`;
     return `  ${modifiers}attribute ${a.name}${this.typeText(a.type)}${a.initializer === '' ? '' : ` = ${a.initializer}`}`;
   }
