@@ -252,4 +252,10 @@ RepositoryId -left-> Web4MDA : uses
 RepositoryId -left-> Version : uses
 RepositoryId <-right- Ior : usedBy
 RepositoryId <-right- ObjectKey : usedBy
+RepositoryIdModel *-- "namespace 1" Namespace
+RepositoryIdModel *-- "version 1" Version
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

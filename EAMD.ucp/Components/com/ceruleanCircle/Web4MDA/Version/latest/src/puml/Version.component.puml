@@ -341,4 +341,8 @@ Version <-right- Ior : usedBy
 Version <-right- RepositoryId : usedBy
 Version <-right- M1Layout : usedBy
 Version <-right- ThinglishGrammar : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+Folder *-- "children 0..n" File
+UcpUnit --> "parent 0..1" Tree
+Tree --> "parent 0..1" Tree
 @enduml

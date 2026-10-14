@@ -327,4 +327,8 @@ M2ThinglishTypescriptClass -left-> M2ThinglishClass : uses
 M2ThinglishTypescriptClass -left-> M2TypescriptClass : uses
 M2ThinglishTypescriptClass -left-> M3Class : uses
 M2ThinglishTypescriptClass <-right- M1Catalog : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

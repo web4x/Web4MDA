@@ -217,4 +217,8 @@ M2MermaidAttribute -left-> Web4MDA : uses
 M2MermaidAttribute -left-> M3Attribute : uses
 M2MermaidAttribute -left-> M2AbstractAttribute : uses
 M2MermaidAttribute <-right- M2MermaidClass : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

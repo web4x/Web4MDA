@@ -15,6 +15,7 @@ class M2PlantUmlClass {
   +graphSource(title: string, nodes: ClassModel[], edges: RelationshipModel[], placed: string[]): string
   +componentSource(centre: ClassModel, layers: Record<string, ClassModel[]>, above: ClassModel[], left: ClassModel[], right: ClassModel[], below: ClassModel[]): string
   -edgeLine(e: RelationshipModel, nodes: ClassModel[]): string
+  -relationshipLines(nodes: ClassModel[]): string[]
   -alias(units: UcpUnit[], uuid: string): string
   +objectSource(title: string, units: UcpUnit[], links: RelationshipModel[]): string
   +derived(m1: M1Class, layout: M1Layout): Promise<string[]>
@@ -527,4 +528,8 @@ M2PlantUmlClass <-right- M1ComponentView : usedBy
 M2PlantUmlClass <-right- M1Graph : usedBy
 M2PlantUmlClass <-right- M1Sample : usedBy
 M2PlantUmlClass <-right- M1Catalog : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

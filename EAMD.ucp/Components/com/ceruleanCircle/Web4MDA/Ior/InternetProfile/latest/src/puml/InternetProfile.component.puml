@@ -314,4 +314,9 @@ InternetProfile -left-> Ior : uses
 InternetProfile <-right- Ior : usedBy
 InternetProfile <-right- Web4MDA : usedBy
 InternetProfile <-right- ScenarioIndex : usedBy
+InternetProfileModel *-- "objectKey 1" ObjectKey
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

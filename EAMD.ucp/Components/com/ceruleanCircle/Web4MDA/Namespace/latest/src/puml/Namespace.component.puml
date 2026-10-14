@@ -353,4 +353,8 @@ Namespace <-right- Package : usedBy
 Namespace <-right- ThinglishGrammar : usedBy
 Namespace <-right- Version : usedBy
 Version -up-|> Namespace
+UcpComponent *-- "children 0..n" UcpUnit
+Folder *-- "children 0..n" File
+UcpUnit --> "parent 0..1" Tree
+Tree --> "parent 0..1" Tree
 @enduml

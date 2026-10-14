@@ -310,4 +310,8 @@ M2AbstractCollection -left-> M3Relationship : uses
 M2AbstractCollection <-right- M2AbstractDependency : usedBy
 M2AbstractCollection <-right- M2ES2020Class : usedBy
 M2AbstractDependency -up-|> M2AbstractCollection
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

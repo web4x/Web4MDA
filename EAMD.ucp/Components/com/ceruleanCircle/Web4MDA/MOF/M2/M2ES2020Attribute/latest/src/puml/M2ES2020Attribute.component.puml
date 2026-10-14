@@ -272,4 +272,8 @@ M2ES2020Attribute -left-> Web4MDA : uses
 M2ES2020Attribute -left-> M3Attribute : uses
 M2ES2020Attribute -left-> M2AbstractAttribute : uses
 M2ES2020Attribute <-right- M2ES2020Class : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

@@ -367,4 +367,8 @@ M2AbstractDependency -left-> M3Relationship : uses
 M2AbstractDependency <-right- M1ComponentView : usedBy
 M2AbstractDependency <-right- M2ES2020Class : usedBy
 M2AbstractDependency <-right- M1Catalog : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

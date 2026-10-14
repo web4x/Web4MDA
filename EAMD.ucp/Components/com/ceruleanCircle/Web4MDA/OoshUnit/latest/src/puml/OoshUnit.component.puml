@@ -209,4 +209,8 @@ Unit -up-|> Interface
 Tree -up-|> Interface
 OoshUnit -left-> Web4MDA : uses
 OoshUnit -left-> DefaultFile : uses
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

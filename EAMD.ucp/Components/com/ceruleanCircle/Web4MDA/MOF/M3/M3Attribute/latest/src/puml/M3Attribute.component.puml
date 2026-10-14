@@ -271,4 +271,8 @@ M3Attribute <-right- M2PlantUmlAttribute : usedBy
 M3Attribute <-right- M2TypescriptAttribute : usedBy
 M3Attribute <-right- M3Class : usedBy
 M3Attribute <-right- ThinglishGrammar : usedBy
+UcpComponent *-- "children 0..n" UcpUnit
+UcpUnit --> "parent 0..1" Tree
+Folder *-- "children 0..n" File
+Tree --> "parent 0..1" Tree
 @enduml

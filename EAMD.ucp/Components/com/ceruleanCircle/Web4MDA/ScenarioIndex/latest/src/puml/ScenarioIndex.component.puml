@@ -355,4 +355,9 @@ ScenarioIndex -left-> DefaultFolder : uses
 ScenarioIndex -left-> Ior : uses
 ScenarioIndex -left-> ScenarioUnit : uses
 ScenarioIndex <-right- ScenarioUnit : usedBy
+ScenarioIndexModel *-- "profile 1" InternetProfile
+UcpComponent *-- "children 0..n" UcpUnit
+Folder *-- "children 0..n" File
+UcpUnit --> "parent 0..1" Tree
+Tree --> "parent 0..1" Tree
 @enduml

@@ -36,7 +36,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
   }
 
   override sourceOf(c: ClassModel): string {
-    const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', '@enduml'];
+    const lines = ['@startuml', `' ${c.name} — M1 ${c.isInterface ? 'interface' : 'class'} ${c.uuid}`, `${this.classHeader(c)} {`, ...this.bodyLines(c), '}', ...this.relationshipLines([c]), '@enduml'];
     return lines.join('\n') + '\n';
   }
 
@@ -48,6 +48,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const lines = ['@startuml', `' ${title} — the class graph of the MODEL (M1Catalog), generated top-down, never from source`, `title ${title}: ${nodes.length} modelled classes, ${edges.length} edges`];
     for (const n of nodes) lines.push(`${this.nodeHeader(n)}${placed.includes(n.name) ? ' <<placed>>' : ''}`); // a PLACED unit: modelled, not catalogued
     for (const e of edges) lines.push(this.edgeLine(e, nodes));
+    lines.push(...this.relationshipLines(nodes)); // spec/puml.md rule 3
     lines.push('@enduml');
     return lines.join('\n') + '\n';
   }
@@ -79,6 +80,7 @@ export class M2PlantUmlClass extends M2ES2020Class {
     for (const n of left) lines.push(`${centre.name} -left-> ${n.name} : uses`); // LEFT: the components we depend on (spec/puml.md rule 4)
     for (const n of right) lines.push(`${centre.name} <-right- ${n.name} : usedBy`); // RIGHT: the components depending on us (edge from them to us; rule 4)
     for (const n of below) lines.push(`${n.name} ${depth.get(n.name) > depth.get(centre.name) ? '-[norank]-|>' : '-up-|>'} ${centre.name}`); // BELOW: the direct subclasses, exactly one level
+    lines.push(...this.relationshipLines([...new Map([...units, ...above, ...left, ...right, ...below].map((n) => [n.name, n])).values()])); // spec/puml.md rule 3: every box once
     lines.push('@enduml');
     return lines.join('\n') + '\n';
   }
@@ -89,6 +91,15 @@ export class M2PlantUmlClass extends M2ES2020Class {
     const label = args === undefined || args.length === 0 ? '' : ` : <${args.join(', ')}>`;
     if (e.kind === 'instanceOf') return `${e.source} ..> ${this.bare(e.target)} : <<instanceOf>>`;
     return `${this.bare(e.target)} ${e.kind === 'realization' ? '<|..' : '<|--'} ${e.source}${label}`;
+  }
+
+  /**
+   * spec/puml.md rule 3: every relationship END of a shown node whose TARGET box is also shown, as a LINE — the role name and
+   * multiplicity at the FAR end (`Source --> "parent 0..1" Target`); a containment (`contains`) end as composition (`*--`).
+   */
+  private relationshipLines(nodes: ClassModel[]): string[] {
+    const shown = new Set(nodes.map((n) => n.name));
+    return nodes.flatMap((n) => this.ends(n).filter((r) => shown.has(this.bare(r.target))).map((r) => `${n.name} ${r.kind === 'contains' ? '*--' : '-->'} "${r.name} ${r.multiplicity}" ${this.bare(r.target)}`));
   }
 
   /**
