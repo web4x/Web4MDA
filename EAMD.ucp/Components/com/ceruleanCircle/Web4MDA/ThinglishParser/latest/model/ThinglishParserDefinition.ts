@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,33 +20,6 @@ export class ThinglishParserDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishParserModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '71224f39-68c8-4d60-9803-347579994264',
-          name: 'ThinglishParserModel',
-          declaredBy: 'ThinglishParserModel',
-        }),
-        new ImportModel().init({
-          uuid: '4bf3cafe-6248-4759-80a6-fbea86c26b86',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: 'a61d18e2-7812-4d2d-9337-cd5c7c9ece7e',
-          name: 'M2ES2020Class',
-          declaredBy: 'M2ES2020Class',
-        }),
-        new ImportModel().init({
-          uuid: '64112b45-f2f5-4219-8012-f1f0ee3b64f3',
-          name: 'SpecIteration',
-          declaredBy: 'SpecIteration',
-        }),
-        new ImportModel().init({
-          uuid: 'a8603b17-bff4-4f9c-a30c-1d889d7f701b',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '7012aa23-2973-4b28-8b50-019cd03c61a7',

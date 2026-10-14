@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,85 +18,6 @@ export class M2PlantUmlClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: 'e8a15474-5cc5-47ac-97de-7261962bae42',
-          name: 'AttributeModel',
-          declaredBy: 'AttributeModel',
-        }),
-        new ImportModel().init({
-          uuid: '611cc716-d954-4922-836a-36fb08b91372',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '9c8ac33b-7f88-466f-b068-1a22196dfacf',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: '2432588d-d68f-4e0c-985b-1bc335a06e5a',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '0d0d8b97-1cc9-425a-8ef3-e7e46e4d045e',
-          name: 'M1Class',
-          declaredBy: 'M1Class',
-        }),
-        new ImportModel().init({
-          uuid: 'b6521187-fa95-4180-9423-447dd0da0add',
-          name: 'M1Layout',
-          declaredBy: 'M1Layout',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '4ae62ad7-c49d-40fb-adb5-d7cc4b5f614f',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: '3774ccef-9ea8-4f4b-88b1-ac59f02bfb1c',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: 'a51666be-6e7d-490b-afa0-76b8cfe50637',
-          name: 'ModelUnit',
-          declaredBy: 'ModelUnit',
-        }),
-        new ImportModel().init({
-          uuid: 'f9d784b6-59eb-4ca9-910d-2561aa75748b',
-          name: 'UcpUnit',
-          declaredBy: 'UcpUnit',
-        }),
-        new ImportModel().init({
-          uuid: 'fb5412fc-ff48-4d25-aa4b-375e2eca9781',
-          name: 'PlantUmlServer',
-          declaredBy: 'PlantUmlServer',
-        }),
-        new ImportModel().init({
-          uuid: '68343594-2ac6-46eb-a780-02e494dc0715',
-          name: 'M2AbstractRelationship',
-          declaredBy: 'M2AbstractRelationship',
-        }),
-        new ImportModel().init({
-          uuid: '0b9d8f25-8de5-451e-b6be-073075ce0022',
-          name: 'M2ES2020Class',
-          declaredBy: 'M2ES2020Class',
-        }),
-        new ImportModel().init({
-          uuid: 'f75680d7-6054-4765-8a9d-310155d587e8',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-        new ImportModel().init({
-          uuid: '2d2e372b-c73f-4d89-9f0b-d42bc0bff755',
-          name: 'M2PlantUmlAttribute',
-          declaredBy: 'M2PlantUmlAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'f9632197-87a0-4042-803c-a2d3959743c4',

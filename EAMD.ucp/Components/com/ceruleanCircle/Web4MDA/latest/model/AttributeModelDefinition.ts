@@ -1,6 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -17,13 +16,6 @@ export class AttributeModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: '41c46056-c410-4d90-ab1c-2c1be6a0167f',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '84711099-7497-4c0e-9634-f670c3e76b57',

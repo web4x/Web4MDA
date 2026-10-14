@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,73 +20,6 @@ export class IorDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['IorModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '2826b356-77b1-4708-8534-8d3f50f261fa',
-          name: 'Mof',
-          declaredBy: 'Mof',
-        }),
-        new ImportModel().init({
-          uuid: '0f5c4d30-58fb-49a9-a16e-e313f1f0e5c3',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'e03f48a0-32c2-415f-8881-50af8d323be4',
-          name: 'InternetProfile',
-          declaredBy: 'InternetProfile',
-        }),
-        new ImportModel().init({
-          uuid: 'e2f3efed-0825-4933-8ad4-e30c0f09935b',
-          name: 'IorModel',
-          declaredBy: 'IorModel',
-        }),
-        new ImportModel().init({
-          uuid: '85eb49e4-53ca-466b-abf4-ec6f2445cc0e',
-          name: 'Namespace',
-          declaredBy: 'Namespace',
-        }),
-        new ImportModel().init({
-          uuid: 'f079cc5b-5547-4ac0-ae9a-2f3d055c2b9f',
-          name: 'ObjectKey',
-          declaredBy: 'ObjectKey',
-        }),
-        new ImportModel().init({
-          uuid: '02b410c3-f709-4d04-afe2-65b2aae59a81',
-          name: 'RepositoryId',
-          declaredBy: 'RepositoryId',
-        }),
-        new ImportModel().init({
-          uuid: '6fe5a429-406e-4f35-be5f-cdc0d5f88749',
-          name: 'SecureTransport',
-          declaredBy: 'SecureTransport',
-        }),
-        new ImportModel().init({
-          uuid: 'ade5d8a0-3cdf-45ac-ba5d-8959b81267bc',
-          name: 'TaggedComponent',
-          declaredBy: 'TaggedComponent',
-        }),
-        new ImportModel().init({
-          uuid: '33d70494-808e-40c2-a98d-d2bd2ca20e34',
-          name: 'TaggedProfile',
-          declaredBy: 'TaggedProfile',
-        }),
-        new ImportModel().init({
-          uuid: 'dc247e29-9237-4e3a-968d-77eb6b6d0325',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: '7ae58ab7-6cd0-4393-a89f-f3687278e4e4',
-          name: 'UnknownTaggedComponent',
-          declaredBy: 'UnknownTaggedComponent',
-        }),
-        new ImportModel().init({
-          uuid: 'ecb2adc1-5f90-4de1-a124-c2392bd0f6b5',
-          name: 'Version',
-          declaredBy: 'Version',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '08521459-1930-4579-8dd0-56c84719778f',

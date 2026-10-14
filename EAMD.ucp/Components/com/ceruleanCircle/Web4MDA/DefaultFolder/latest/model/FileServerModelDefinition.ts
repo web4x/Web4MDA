@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -17,13 +16,6 @@ export class FileServerModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: 'a1026cfc-4c24-4d06-ac32-64e61f0ecb62',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '1b5322c5-894a-4140-911a-9b97207ace4c',

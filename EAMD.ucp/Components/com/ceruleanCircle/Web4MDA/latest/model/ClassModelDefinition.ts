@@ -1,6 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,43 +18,6 @@ export class ClassModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: '84445119-8257-45a3-bfe7-eb9eba307a24',
-          name: 'Defaults',
-          declaredBy: 'Defaults',
-        }),
-        new ImportModel().init({
-          uuid: 'cb1e5a72-f96c-4ece-ad54-86966be186d9',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-        new ImportModel().init({
-          uuid: '323aee12-c7a9-43a5-bc41-31063e2c6606',
-          name: 'AttributeModel',
-          declaredBy: 'AttributeModel',
-        }),
-        new ImportModel().init({
-          uuid: '80d85f94-476d-44a1-a744-4f8ca6365c5c',
-          name: 'ImportModel',
-          declaredBy: 'ImportModel',
-        }),
-        new ImportModel().init({
-          uuid: '3bc61778-baac-4016-9a4d-3ebc1c031620',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: '0f2e15ad-da42-4e4a-b34c-2a7389901e26',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '5fd0c63f-9876-4e65-8dc8-ae5c36f10425',
-          name: 'TypeAliasModel',
-          declaredBy: 'TypeAliasModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'dddcbf6d-b87e-4189-9119-61e5c3604a96',

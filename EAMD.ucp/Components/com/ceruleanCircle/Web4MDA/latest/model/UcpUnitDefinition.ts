@@ -1,6 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,63 +20,6 @@ export class UcpUnitDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
-      imports: [
-        new ImportModel().init({
-          uuid: '51b803c9-632b-4b27-81f0-c01a6045d650',
-          name: 'File',
-          declaredBy: 'File',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '88a2018d-1cd7-40a0-8bf4-1cba11b6728d',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'b5bf5e8a-d092-4fd8-886b-b4d988758b1d',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '27947869-9d51-487c-9d49-f42ceb6e4cba',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: 'd42a0c51-ddf9-4d11-aec4-95b1e3a7ab9b',
-          name: 'Mof',
-          declaredBy: 'Mof',
-        }),
-        new ImportModel().init({
-          uuid: '3798031a-5a99-49ad-adfa-1e322c75056b',
-          name: 'Ior',
-          declaredBy: 'Ior',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '548aa172-7164-461f-a5e6-12e89b3f6f11',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: 'cedc5956-6406-4df5-a28d-4acb5b1372f4',
-          name: 'Tree',
-          declaredBy: 'Tree',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '45226c15-e586-4383-af42-4e522ec9c168',
-          name: 'ModelUnit',
-          declaredBy: 'ModelUnit',
-        }),
-        new ImportModel().init({
-          uuid: '27954ea5-ac74-47fc-83eb-be2b2a74b42c',
-          name: 'Unit',
-          declaredBy: 'Unit',
-          isInterface: true,
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '56e58cee-d0ec-4cfa-a5ec-592819e31cea',

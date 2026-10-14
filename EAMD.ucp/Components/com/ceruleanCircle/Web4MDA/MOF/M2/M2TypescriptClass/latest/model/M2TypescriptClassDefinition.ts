@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,59 +18,6 @@ export class M2TypescriptClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '402a7def-ea7d-4bae-8b98-fe934d0ff4ca',
-          name: 'AttributeModel',
-          declaredBy: 'AttributeModel',
-        }),
-        new ImportModel().init({
-          uuid: '32c6222b-597c-46ad-8a56-645bba86142d',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: 'd4460d13-9d53-4e74-ac7f-e3a695785824',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '292d6e4e-c4dc-4cf4-b6cd-b9144df4b7d2',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: 'dbaf5b50-9a95-4828-9cf3-c9a754c300d4',
-          name: 'ParameterModel',
-          declaredBy: 'ParameterModel',
-        }),
-        new ImportModel().init({
-          uuid: '70d4e19d-36c7-4c35-9b77-02483ef0f61a',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '4e0239f9-dc3c-4db3-9aca-11f2881c9899',
-          name: 'M2AbstractRelationship',
-          declaredBy: 'M2AbstractRelationship',
-        }),
-        new ImportModel().init({
-          uuid: '697210c1-c25a-495f-b1cf-6b789363b8c5',
-          name: 'M2ES2020Class',
-          declaredBy: 'M2ES2020Class',
-        }),
-        new ImportModel().init({
-          uuid: '760a80a3-685d-4e87-8563-a275f58e3061',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-        new ImportModel().init({
-          uuid: '7e74cdd7-4a04-4e19-96a3-58b8c9178fb6',
-          name: 'M2TypescriptAttribute',
-          declaredBy: 'M2TypescriptAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '0e175be5-9b85-43e1-9c97-57d2b05e493c',

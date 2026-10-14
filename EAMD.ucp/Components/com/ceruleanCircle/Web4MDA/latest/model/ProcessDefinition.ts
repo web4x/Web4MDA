@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -18,13 +17,6 @@ export class ProcessDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '5f384590-0e54-416b-8204-7a3fe322be5e',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: 'd6645861-17c8-418b-8d2f-e3291d61adbc',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -16,13 +15,6 @@ export class OoshUnitModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: '7f025488-cf67-4984-9df5-355c1f1689e0',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '31e5ba3b-3540-446f-98d2-810baa4d37dd',

@@ -252,7 +252,7 @@ describe('M3Class', () => {
 
   it('spec-11 inc-3 (M3, M1, M2): EVERY src/MOF/M1|M2|M3 file equals the TypeScript its catalog entry generates, modulo imports — the whole MOF is reproduced, the catalog is the source; the ONE exemption is src/MOF/M1/M1Catalog.ts (Tron d2cf919)', () => {
     const catalog = new M1Catalog().init();
-    const ts = new M2TypescriptClass().init();
+    const ts = new M2TypescriptClass().init().resolving(catalog); // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are DERIVED from the stored dependency units, so a class renders through the catalog
     const exempt = [catalog.placedModel().sourceUnit(catalog.packageQualifiedName())]; // the ONE placed, uncatalogued MOF unit — DERIVED from its model, by exact path
     let reproduced = 0;
     for (const level of ['M1', 'M2', 'M3'] as const) {
@@ -281,9 +281,10 @@ describe('M3Class', () => {
   });
 
   it('spec 12 AC5 is failable: a HAND-EDIT seeded into a committed src (a copy — never the served tree) no longer equals its model\'s rendering (seed -> RED)', () => {
-    const entry = new M1Catalog().init().classNamed('FileServer');
+    const catalog = new M1Catalog().init();
+    const entry = catalog.classNamed('FileServer');
     const src = readFileSync(new Source().init().of('FileServer'), 'utf8');
-    const rendered = new Reproduced().init(new M2TypescriptClass().init().create(entry).toSource()).toString();
+    const rendered = new Reproduced().init(new M2TypescriptClass().init().resolving(catalog).create(entry).toSource()).toString(); // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are DERIVED from the stored dependency units, so a class renders through the catalog
     expect(rendered).toBe(new Reproduced().init(src).toString());
     const handEdited = src.replace(/^(export class FileServer\b[^\n]*\n)/m, '$1  handEdit = 1;\n'); // the seed: a hand-written attribute in src
     expect(handEdited).not.toBe(src);
@@ -299,7 +300,10 @@ describe('M3Class', () => {
     const parts = catalog.partEnds(); // S2: part ends are resolved by the catalog too
     const plain = catalog.classes().filter((c) => !hasContains(c.name) && !parts.has(c.name));
     expect(plain.length, 'non-vacuous: most classes carry no reference end').toBeGreaterThan(40);
-    const changed = plain.filter((c) => bare.create(c).toSource() !== resolving.create(c).toSource()).map((c) => c.name);
+    // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are now DERIVED by resolving(catalog) - a bare render has none BY DESIGN;
+    // the claim "resolving adds nothing where there is nothing to resolve" is about every OTHER line, so import lines are set aside on both sides
+    const noImports = (t: string): string => t.split('\n').filter((l) => !/^import /.test(l)).join('\n').replace(/^\n+/, '');
+    const changed = plain.filter((c) => noImports(bare.create(c).toSource()) !== noImports(resolving.create(c).toSource())).map((c) => c.name);
     expect(changed, changed.join(', ')).toEqual([]);
     // (b) every model the catalog resolves: reproduced, and both injected seeds go RED (derived, never a hand list).
     const resolved = [...catalog.referenceEnds().keys()];
@@ -343,7 +347,7 @@ describe('M3Class', () => {
       const full = resolving.create(catalog.classNamed(name)).toSource();
       const minus = full.replace(getter, '\n');
       expect(minus, `${name}: the getter is present to remove`).not.toBe(full);
-      expect(new Reproduced().init(minus).toString(), `${name}: resolving − partEnds == bare`).toBe(new Reproduced().init(bare.create(catalog.classNamed(name)).toSource()).toString());
+      expect(new Reproduced().init(noImports(minus)).toString(), `${name}: resolving − partEnds == bare (imports set aside: derived by resolving, U1 S3)`).toBe(new Reproduced().init(noImports(bare.create(catalog.classNamed(name)).toSource())).toString());
       arms.d.push(name); // recorded AFTER its asserts: arm (d) asserted this model
     }
     expect(arms.uncovered([...parts.keys()]), 'partition COMPLETE: every part-end model was ASSERTED by arm (b) or (d)').toEqual([]);
@@ -413,12 +417,13 @@ describe('M3Class', () => {
   });
 
   it('the M3 reproduce gate is failable: a DRIFT seeded into one M3 catalog entry no longer matches its src file (seed -> RED)', () => {
-    const entry = new M1Catalog().init().classes().find((c) => c.name === 'M3Method');
+    const catalog = new M1Catalog().init();
+    const entry = catalog.classes().find((c) => c.name === 'M3Method');
     if (entry === undefined) throw new Error('fixture: no M3Method entry');
     const drifted = entry.methods.find((m) => m.name === 'defaults');
     if (drifted === undefined) throw new Error('fixture: no defaults()');
     drifted.body = ['return {', "  name: 'M3Drifted',", '};']; // the seed
-    const generated = new Reproduced().init(new M2TypescriptClass().init().create(entry).toSource()).toString();
+    const generated = new Reproduced().init(new M2TypescriptClass().init().resolving(catalog).create(entry).toSource()).toString(); // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are DERIVED from the stored dependency units, so a class renders through the catalog
     expect(generated).not.toBe(new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString());
   });
 
@@ -427,7 +432,7 @@ describe('M3Class', () => {
       const entry = new M1Catalog().init().classes().find((c) => c.namespace === level && c.methods.some((m) => m.body.length > 0));
       if (entry === undefined) throw new Error(`fixture: no ${level} entry with a method body`);
       const src = new Reproduced().init(readFileSync(new Source().init().of(entry.name), 'utf8')).toString();
-      const ts = new M2TypescriptClass().init();
+      const ts = new M2TypescriptClass().init().resolving(new M1Catalog().init()); // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are DERIVED from the stored dependency units, so a class renders through the catalog
       expect(new Reproduced().init(ts.create(entry).toSource()).toString(), `${entry.name} GREEN before the seed`).toBe(src);
       const drifted = entry.methods.find((m) => m.body.length > 0);
       if (drifted === undefined) throw new Error('fixture');

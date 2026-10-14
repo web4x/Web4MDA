@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,44 +18,6 @@ export class BrowserFolderDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '59b0a5c4-4400-437c-996b-eede521ab073',
-          name: 'BrowserFile',
-          declaredBy: 'BrowserFile',
-        }),
-        new ImportModel().init({
-          uuid: 'be283035-36b8-4480-a5be-993d93dafda0',
-          name: 'DefaultFile',
-          declaredBy: 'DefaultFile',
-        }),
-        new ImportModel().init({
-          uuid: 'aacf36d1-a079-4094-b9f1-6b76f41c788e',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: '9fa0cceb-9620-4f92-aa49-8c48bfb3e3c7',
-          name: 'FileModel',
-          declaredBy: 'FileModel',
-        }),
-        new ImportModel().init({
-          uuid: 'e475220b-8d24-4e41-ad96-0603611fef45',
-          name: 'FileServer',
-          declaredBy: 'FileServer',
-        }),
-        new ImportModel().init({
-          uuid: '3ccb5243-8076-4b8a-bea7-5c55e7a65cba',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: '09df2cb0-4c83-4026-8433-e7f6350cf1f7',
-          name: 'Process',
-          declaredBy: 'Process',
-          isInterface: true,
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '74e31335-768e-42c7-b726-2ba8b73cd6b3',

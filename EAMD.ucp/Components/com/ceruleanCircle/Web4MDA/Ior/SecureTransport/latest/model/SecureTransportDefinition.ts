@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -20,18 +19,6 @@ export class SecureTransportDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
       isEntry: true,
       typeArguments: { TaggedComponent: ['SecureTransportModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '0d15dcf9-011a-426d-88d8-5ab0d1f6c2f6',
-          name: 'SecureTransportModel',
-          declaredBy: 'SecureTransportModel',
-        }),
-        new ImportModel().init({
-          uuid: '42fd8946-9ff4-4e22-b12f-f7b322371149',
-          name: 'TaggedComponent',
-          declaredBy: 'TaggedComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'caafc72e-2ac5-4ee9-aec5-2771eef3824a',

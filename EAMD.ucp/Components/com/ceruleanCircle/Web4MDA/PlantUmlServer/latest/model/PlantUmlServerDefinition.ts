@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,18 +20,6 @@ export class PlantUmlServerDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['PlantUmlServerModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'a36a031a-6100-41d9-9f2a-eb2161868d99',
-          name: 'PlantUmlServerModel',
-          declaredBy: 'PlantUmlServerModel',
-        }),
-        new ImportModel().init({
-          uuid: '6876ce85-8bd9-4cf5-bbec-a2c4f6a71547',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '030a7fda-6524-4b7c-a510-aff316205509',

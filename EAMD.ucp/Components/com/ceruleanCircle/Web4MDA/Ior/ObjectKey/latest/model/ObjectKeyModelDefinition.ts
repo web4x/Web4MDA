@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -18,18 +17,6 @@ export class ObjectKeyModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      imports: [
-        new ImportModel().init({
-          uuid: '185376b0-cbb0-4184-9461-dbb72325540a',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-        new ImportModel().init({
-          uuid: 'b93eb46b-5a78-455a-a692-fab3c19087f6',
-          name: 'RepositoryId',
-          declaredBy: 'RepositoryId',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'b7e44c6d-30d6-4430-ac80-2a75f6266a44',

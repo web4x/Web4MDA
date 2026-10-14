@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -18,24 +17,6 @@ export class DefinitionSourceDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: '8fb61eaa-18a6-4da7-855d-9b6ed5a56416',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '1b9d95d9-e938-4300-92ef-01e7d0ab8b70',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-        new ImportModel().init({
-          uuid: '78024146-5e37-491a-984c-fede1780937b',
-          name: 'Defaults',
-          declaredBy: 'Defaults',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'cd7f229f-0bf4-4e9d-8e60-9733f71cf333',

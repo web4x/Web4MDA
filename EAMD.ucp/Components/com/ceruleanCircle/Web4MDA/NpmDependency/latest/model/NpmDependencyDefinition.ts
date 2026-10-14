@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,18 +18,6 @@ export class NpmDependencyDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['NpmDependencyModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'b458e97d-256e-4fdb-81b7-79ac9dd637df',
-          name: 'NpmDependencyModel',
-          declaredBy: 'NpmDependencyModel',
-        }),
-        new ImportModel().init({
-          uuid: '82508bce-08c9-4466-b19c-83b2831d6fa4',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'fdbaea61-16c8-49fd-bf68-db3152e6227a',

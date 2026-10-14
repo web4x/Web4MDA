@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,34 +19,6 @@ export class OoshUnitDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['OoshUnitModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '169e40dc-6bfa-49d1-b9b7-7de8bbc4a447',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'aa7610fe-4b5a-41f8-89cb-5f544ab7fd68',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: '3ca971e4-6908-4ca2-9b23-7f1d404d383b',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-        new ImportModel().init({
-          uuid: '371a9e3b-437a-461c-b25b-5d95b64c26a2',
-          name: 'OoshUnitModel',
-          declaredBy: 'OoshUnitModel',
-        }),
-        new ImportModel().init({
-          uuid: '59a597c9-2646-457a-8f6e-5156100aab82',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '977524b1-9a88-4216-a5b4-99021a82fd2b',

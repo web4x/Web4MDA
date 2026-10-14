@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,35 +20,6 @@ export class M1ClassDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'd03f22ac-0f6b-4a6c-89c9-daf4f10b857a',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '7e958aca-62db-429e-9eb3-b1168228e3da',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '01e0eb5a-3e59-4fdb-a953-514d56251fbd',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: '69a1a59e-e0e2-45ea-85d6-eda7461d61d4',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: 'bf1a920e-c825-4347-a88b-61cac79fef94',
-          name: 'M2ES2020Class',
-          declaredBy: 'M2ES2020Class',
-          isTypeOnly: true,
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '2898a63c-86e0-4660-b156-1de8bac85afc',

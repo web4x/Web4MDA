@@ -21,10 +21,7 @@
         "SpecIterationModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/37520411-ea24-4f14-91de-408ad6bb72c9",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/3b61e5a7-1fbd-4b38-a474-2bb4dae616a2"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/ac8679b0-57bc-4703-a055-dbc6a7fd49db",

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -18,23 +17,6 @@ export class M2PlantUmlAttributeDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '36db94dd-50f7-48ee-be5b-930974d6edde',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'eae33276-bc2d-48f4-9616-e6918f9d9215',
-          name: 'M3Attribute',
-          declaredBy: 'M3Attribute',
-        }),
-        new ImportModel().init({
-          uuid: '2f15f975-c127-4553-bd7f-8df178a1b77c',
-          name: 'M2AbstractAttribute',
-          declaredBy: 'M2AbstractAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '70041b39-561e-4cee-aaad-88d5f8b7141a',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,23 +18,6 @@ export class M2AbstractMethodDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
       typeArguments: { UcpComponent: ['MethodModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '61020127-ae8b-4f8e-9f90-8a8add912322',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: '30218961-78ea-4342-9d58-8761d1329af0',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: '29528eef-c085-4877-a252-96368c7cf1a7',
-          name: 'M3Method',
-          declaredBy: 'M3Method',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '514030cc-bf82-40bd-b899-38f74c3c347d',

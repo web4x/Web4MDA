@@ -187,7 +187,7 @@ describe('Thinglish — JavaScript extended by convention (spec/thinglish.md): t
 
   it('ES2020 renders an interface as its abstract class WITHOUT members (they do not survive the build); Thinglish keeps them', () => {
     const catalog = new M1Catalog().init();
-    const es = new M2ES2020Class().init().create(catalog.classNamed('Displayable')).toSource();
+    const es = new M2ES2020Class().init().resolving(catalog).create(catalog.classNamed('Displayable')).toSource(); // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are DERIVED from the stored dependency units - render through the catalog
     // abstract members do not survive; the generated static namespace and component getters do (spec/ior.md rule 9: concrete
     // identity, not an abstract member; S4b carrier: `component` = the OWNER component's key, here the package itself)
     expect(es).toBe("import { Interface } from './Interface.js';\n\nexport class Displayable extends Interface {\n  constructor() {\n    super();\n  }\n\n  static get namespace() {\n    return 'com.ceruleanCircle.Web4MDA';\n  }\n\n  static get component() {\n    return 'com.ceruleanCircle.Web4MDA';\n  }\n}\n");

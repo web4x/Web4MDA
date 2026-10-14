@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,19 +18,6 @@ export class AuthorityDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
-      imports: [
-        new ImportModel().init({
-          uuid: 'ced1fe88-d936-4130-8110-f7c070224d9c',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: '1fc908c9-0995-400a-b04e-53d63f41dfaa',
-          name: 'InternetProfile',
-          declaredBy: 'InternetProfile',
-          isTypeOnly: true,
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '355434f8-8818-438a-a0d2-7842e44a19de',

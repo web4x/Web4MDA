@@ -17,12 +17,7 @@
     "isEntry": false,
     "typeParameters": [],
     "typeArguments": {},
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/e6f59466-ec04-4450-a457-9ecdee8b2fb2",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/00c9acd2-bf52-4930-8ccb-ecefd8f6a7c6",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/08b99f7a-c9e4-4421-9d24-e9ccf4933c08",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/b2922cdb-beeb-4bb2-8823-b971fcd09e6c"
-    ],
+    "imports": [],
     "attributes": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e",
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/e700ec2d-eb05-43b0-94b5-59f4073542e4",

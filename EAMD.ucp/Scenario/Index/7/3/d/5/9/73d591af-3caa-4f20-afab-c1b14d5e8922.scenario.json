@@ -21,11 +21,7 @@
         "MethodModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/61020127-ae8b-4f8e-9f90-8a8add912322",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/30218961-78ea-4342-9d58-8761d1329af0",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/29528eef-c085-4877-a252-96368c7cf1a7"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/514030cc-bf82-40bd-b899-38f74c3c347d"

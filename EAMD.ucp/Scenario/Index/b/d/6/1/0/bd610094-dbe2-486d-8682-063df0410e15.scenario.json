@@ -21,14 +21,7 @@
         "ClassModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/ff0fbb5f-b70f-4d28-8eec-d9bd79d43296",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/7f1c5a47-52e7-4305-b0bf-84b7075fa364",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/16e18f28-90ff-4239-8669-7a33e5e098ad",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/092b4daa-5de4-4d23-ac88-14f268dc9511",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/f0498ecd-2b9c-4833-92a7-b7be88a50e07",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/79bcd346-2fe8-4723-a1d4-a2f8a86a73d2"
-    ],
+    "imports": [],
     "attributes": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/65b19c18-5335-4b2d-a123-cc543773963b"
     ],

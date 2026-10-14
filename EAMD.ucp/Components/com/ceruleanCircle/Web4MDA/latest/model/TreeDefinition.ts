@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -19,13 +18,6 @@ export class TreeDefinition {
       isAbstract: true,
       isInterface: true,
       typeParameters: ['C extends Tree<any> = Tree<any>'],
-      imports: [
-        new ImportModel().init({
-          uuid: 'd0d67a12-40c4-49b8-90e2-fcc76cc6107e',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '84541e87-fc75-40b9-a37c-5779a2dd2812',

@@ -7,6 +7,7 @@ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/Attribut
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { M1Class } from '../../../M1Class/latest/src/ts/EAM/layer2/M1Class.js';
 import { Source } from '../../../../../latest/test/Source.js';
@@ -253,13 +254,27 @@ class RuntimeLineage {
       return m1Init.apply(this, a);
     };
     restore.push(() => (m1.init = m1Init));
+    let depth = 0; // U1 S3 (a): nesting of hooked init calls - the import is MADE by the OUTERMOST one (M3Import's inner init only helps it instantiate)
     for (const k of this.ctors.values()) {
       const proto = (k as { prototype: { init?: (...a: unknown[]) => unknown } }).prototype;
       const orig = proto.init;
       if (typeof orig !== 'function') continue;
       proto.init = function (this: object, ...a: unknown[]) {
         if (a[0] instanceof AttributeModel || a[0] instanceof RelationshipModel) seen.add(this.constructor.name);
-        return orig.apply(this, a);
+        depth += 1;
+        let done: unknown;
+        try {
+          done = orig.apply(this, a);
+        } finally {
+          depth -= 1;
+        }
+        // U1 S3 ruling (a), oopPO 2026-10-14: every import - derived from a stored dependency unit - is MADE by the M2 import concept
+        // during the render; OBSERVED by its outcome, never asked of Mof: the OUTERMOST init (depth 0), given plain JSON (not an
+        // existing Model), whose instance answers with the M1 ImportModel it built - a REAL import, naming its declarer (M1Layout's
+        // component FOLDERS are instances of their class too: an M3Import folder answers with a nameless-declarer ImportModel, never an import)
+        const made = (this as { unit?: unknown }).unit;
+        if (depth === 0 && !(a[0] instanceof Model) && made instanceof ImportModel && made.declaredBy !== '') seen.add(this.constructor.name);
+        return done;
       };
       restore.push(() => (proto.init = orig));
     }
@@ -420,9 +435,11 @@ class PlacementRun {
       const bare = (x) => String(x ?? '').replace(/<.*>$/, '');
       const isComponentClass = (n) => { const c = models.get(n); if (c === undefined || c.isAbstract) return false; let s = bare(c.superclass); for (let i = 0; s !== '' && i < 64; i++) { if (s === 'UcpComponent') return true; s = bare(models.get(s)?.superclass); } return false; };
       // what load() CAUSES to load: each component class + its static import closure (measured: importing FileServer fetches
-      // FileServerModel) — derived from the catalog's ImportModels, never widened to 'any module'
+      // FileServerModel) — derived from the catalog's STORED dependency units (U1 S3 ruling oopPO 2026-10-14: the authored
+      // ImportModels it read are gone; each unit's declarer = the class of that name, else the class declaring that type alias), never widened to 'any module'
       const closure = new Set([...models.keys()].filter(isComponentClass));
-      for (const todo = [...closure]; todo.length > 0; ) for (const i of models.get(todo.pop())?.imports ?? []) if (models.has(i.declaredBy) && !closure.has(i.declaredBy)) { closure.add(i.declaredBy); todo.push(i.declaredBy); }
+      const declarerOf = (t) => (models.has(t) ? t : [...models.values()].find((m) => (m.typeAliases ?? []).some((a) => a.name === t))?.name);
+      for (const todo = [...closure]; todo.length > 0; ) for (const r of (models.get(todo.pop())?.relationships ?? []).filter((x) => x.kind === 'dependency')) { const d = declarerOf(r.target); if (d !== undefined && !closure.has(d)) { closure.add(d); todo.push(d); } }
       // EXACT repo paths (inc 5a: a basename set would sanction a same-named file ANYWHERE): each derived by a path-only
       // layout exactly as M1Layout.load derives its specifiers — the repo mirrors the layout (rule 6)
       const pathLayout = new M1Layout().init();

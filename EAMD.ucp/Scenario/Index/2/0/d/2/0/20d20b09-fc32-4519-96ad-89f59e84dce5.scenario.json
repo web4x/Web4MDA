@@ -17,9 +17,7 @@
     "isEntry": false,
     "typeParameters": [],
     "typeArguments": {},
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/f36fc12e-0ea4-440d-a878-981c4eba1c81"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [],
     "relationships": [

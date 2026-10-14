@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -17,13 +16,6 @@ export class SpecIterationModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: 'be5d1765-6343-4f05-b16b-1d0d78581913',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: 'b204d8ce-0d17-447d-924b-f7e67219d774',

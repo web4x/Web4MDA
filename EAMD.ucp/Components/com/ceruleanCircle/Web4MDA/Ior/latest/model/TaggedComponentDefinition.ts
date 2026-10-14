@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -21,18 +20,6 @@ export class TaggedComponentDefinition {
       isAbstract: true,
       typeParameters: ['M extends TaggedComponentModel = TaggedComponentModel'],
       typeArguments: { UcpComponent: ['M'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '4234f187-4499-4c9d-97d6-a8e5321d4f61',
-          name: 'TaggedComponentModel',
-          declaredBy: 'TaggedComponentModel',
-        }),
-        new ImportModel().init({
-          uuid: '902b50c3-f36a-4159-b15f-365c8c7f4dfa',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '2bd220aa-1eb3-40e9-8d76-2ac4c1c79b9e',

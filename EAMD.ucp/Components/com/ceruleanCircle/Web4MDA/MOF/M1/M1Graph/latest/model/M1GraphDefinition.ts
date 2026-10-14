@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,54 +20,6 @@ export class M1GraphDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'f760e7d3-6cf7-46ab-b593-208a4fcbfac9',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: 'b82961f8-220b-4fd2-9635-c8c2bd82826f',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: '1b00d010-b747-4afc-bddf-9be9e66ad38c',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '12255917-edd5-4a54-98cf-a06cab8dbae6',
-          name: 'PlantUmlServer',
-          declaredBy: 'PlantUmlServer',
-        }),
-        new ImportModel().init({
-          uuid: '7da6f930-aca0-4556-975b-40b9e29aa14e',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '627fc681-2e19-4877-b834-0d846277861c',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: 'ca07937e-d803-4e38-940f-489cef4aedd5',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-        }),
-        new ImportModel().init({
-          uuid: '44aa0376-5dbd-4160-9f54-6ee2e996c677',
-          name: 'M2PlantUmlClass',
-          declaredBy: 'M2PlantUmlClass',
-        }),
-        new ImportModel().init({
-          uuid: 'f1bf558a-38cf-4d64-bf59-2eb7f2c149cf',
-          name: 'M1Layout',
-          declaredBy: 'M1Layout',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '8352ddf3-01a5-4957-901e-8dd1b7ee902c',

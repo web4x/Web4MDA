@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,23 +19,6 @@ export class NodeShellDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpUnit: ['NodeShellModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'f6e2da6e-5206-4d68-9e7a-05cf504db58e',
-          name: 'NodeShellModel',
-          declaredBy: 'NodeShellModel',
-        }),
-        new ImportModel().init({
-          uuid: 'cdba1e70-4191-457e-9458-e07f6ce1f087',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-        new ImportModel().init({
-          uuid: '9872e8e4-d802-4cf6-a1a4-42a4a1d3ce5e',
-          name: 'UcpUnit',
-          declaredBy: 'UcpUnit',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '8fa1e055-aa24-41ac-8b92-3e9bde94eb92',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -18,34 +17,6 @@ export class M2AbstractCollectionDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: 'c72b9699-aac6-4b1a-8a47-085311acfd8f',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: '93f8a4b1-6d68-4f2a-906e-aecddfeb6f7a',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '7da4e5b1-8cae-479d-8797-fa22670453bd',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '25dedde6-f067-4f7c-89ba-461015f57a47',
-          name: 'M2AbstractRelationship',
-          declaredBy: 'M2AbstractRelationship',
-        }),
-        new ImportModel().init({
-          uuid: 'b494548f-9511-4f3e-82d9-76f782bd1afa',
-          name: 'M3Relationship',
-          declaredBy: 'M3Relationship',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'aea8ab51-8c6a-4866-a682-84e6da99522f',

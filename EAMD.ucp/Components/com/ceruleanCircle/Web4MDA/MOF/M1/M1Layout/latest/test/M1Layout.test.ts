@@ -367,8 +367,9 @@ describe('EAMD.ucp layout — increment 3 (spec/eamd-ucp.md AC5–AC7, rules 4�
     expect(flat.test('mkdirSync(`${root}/puml`)')).toBe(true); // failable: the pre-inc-3 writer shape is SEEN
   });
 
-  it('rule 8 — ImportModel carries a CLASS reference, never a stored path: no catalogued import has a path-like declaredBy', () => {
-    const imports = classes.flatMap((c) => c.imports.map((i) => `${c.name}: ${i.declaredBy}`));
+  it('rule 8 — a dependency carries a CLASS reference, never a stored path: no catalogued dependency unit has a path-like target (U1 S3 ruling oopPO 2026-10-14: the imports it used to read are DERIVED from these units)', () => {
+    expect(classes.flatMap((c) => c.imports), 'U1 S3: no authored import is left to carry anything').toEqual([]);
+    const imports = classes.flatMap((c) => c.relationships.filter((r) => r.kind === 'dependency').map((r) => `${c.name}: ${r.target}`));
     expect(imports.length).toBeGreaterThan(80);
     expect(imports.filter((i) => /[/.]/.test(i.split(': ')[1] ?? ''))).toEqual([]);
     expect(Object.keys(new M1Layout().init())).not.toContain('from');

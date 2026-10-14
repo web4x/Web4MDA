@@ -23,11 +23,7 @@
         "M"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/1416a375-6a23-48ad-a0ee-128024ea8ebc",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/4f9ea01c-ef3f-42e4-ac6a-809c9026f493",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/d156b08b-f15d-4ac3-96ed-153b0fe1bf04"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/0b3d1cea-8e9c-451c-abd5-1477f144a13b",

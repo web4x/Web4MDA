@@ -55,8 +55,9 @@ describe('Mof.incorporating — ONE incorporating component per stored model, fr
     stored = new StoredTypes().init(catalog);
   });
 
-  it('the derived stored model types are exactly the 7 the store writes (measured 2026-10-11) — the set is not empty, not a guess', () => {
-    expect(stored.all.map((c) => c.name).sort()).toEqual(['AttributeModel', 'ClassModel', 'ImportModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'TypeAliasModel']);
+  it('the derived stored model types are exactly the 6 the store writes (7 measured 2026-10-11; U1 S3 ruling oopPO 2026-10-14 removed ImportModel — imports are DERIVED from the stored dependency units, never stored) — the set is not empty, not a guess', () => {
+    expect(stored.all.map((c) => c.name).sort()).toEqual(['AttributeModel', 'ClassModel', 'MethodModel', 'ParameterModel', 'RelationshipModel', 'TypeAliasModel']);
+    expect(stored.all.map((c) => c.name), 'U1 S3: the REMOVED type, named — a derived thing is never stored').not.toContain('ImportModel');
   });
 
   it('TOTAL + UNIQUE: every stored model type has exactly ONE incorporating component; ClassModel → M2AbstractClass (Tron, Q2 A)', () => {
@@ -64,8 +65,7 @@ describe('Mof.incorporating — ONE incorporating component per stored model, fr
     expect(map).toEqual({
       AttributeModel: 'M2AbstractAttribute',
       ClassModel: 'M2AbstractClass',
-      ImportModel: 'M2AbstractImport',
-      MethodModel: 'M2AbstractMethod',
+      MethodModel: 'M2AbstractMethod', // ImportModel → M2AbstractImport left the STORED set at U1 S3 (still its incorporating component: the NEVER-STRING-BUILT gate below)
       ParameterModel: 'M2AbstractParameter',
       RelationshipModel: 'M2AbstractRelationship',
       TypeAliasModel: 'M2AbstractTypeAlias',

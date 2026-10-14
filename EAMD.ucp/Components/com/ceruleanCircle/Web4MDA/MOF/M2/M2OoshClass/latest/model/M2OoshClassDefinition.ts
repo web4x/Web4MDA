@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,79 +19,6 @@ export class M2OoshClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: 'f14281b4-ba84-4d3f-8d2f-fa31315b8e69',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '6b80411b-f3cc-4dc6-881b-4c19062fd83a',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-        new ImportModel().init({
-          uuid: 'c8b889d1-0585-4432-9896-bb6988207b88',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: 'efbd5bc3-3dac-427c-a1c1-ea339010cef2',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '25446f97-0977-44d4-b52f-14f51d13f07a',
-          name: 'Defaults',
-          declaredBy: 'Defaults',
-        }),
-        new ImportModel().init({
-          uuid: '20093fb3-a30d-4319-8f0b-d3ba82df30e6',
-          name: 'AttributeModel',
-          declaredBy: 'AttributeModel',
-        }),
-        new ImportModel().init({
-          uuid: '68dc22b5-3eca-4b21-8dfe-74918b759b10',
-          name: 'ImportModel',
-          declaredBy: 'ImportModel',
-        }),
-        new ImportModel().init({
-          uuid: 'c5eccb32-f279-4c4b-88fd-a46bb746ce8d',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: '97d93ee7-50c8-4287-ad07-666b065140aa',
-          name: 'ParameterModel',
-          declaredBy: 'ParameterModel',
-        }),
-        new ImportModel().init({
-          uuid: '3e15b7e3-e661-45d8-8af4-ff77a9c527cc',
-          name: 'M2ES2020Class',
-          declaredBy: 'M2ES2020Class',
-        }),
-        new ImportModel().init({
-          uuid: 'd2ddbbaa-2031-4994-9d9c-22176ba6037c',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-        new ImportModel().init({
-          uuid: 'd72b45be-fd91-40d0-a2fc-ab3916b20e4a',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-        }),
-        new ImportModel().init({
-          uuid: '5c9b76e1-1e19-4b6a-9fa1-d967365427b3',
-          name: 'M1Layout',
-          declaredBy: 'M1Layout',
-        }),
-        new ImportModel().init({
-          uuid: 'f9d0314d-a9ba-452c-8003-cd7f692f15de',
-          name: 'NameUuid',
-          declaredBy: 'NameUuid',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'f029603d-4b33-45b5-b6a4-a4cd45a3486c',

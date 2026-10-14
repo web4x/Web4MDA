@@ -134,7 +134,11 @@ describe('P4 — a stored model\'s IOR is typed by the COMPONENT incorporating i
     const c = subject();
     await index.put(c);
     expect(storedIorOf(c.uuid)).toBe(`ior:instance://${profile}/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/${c.uuid}`);
-    const parts: Array<[string, { uuid: string }[]]> = [['M2AbstractImport', c.imports], ['M2AbstractMethod', c.methods], ['M2AbstractRelationship', c.relationships]];
+    // U1 S3 ruling (oopPO 2026-10-14, cond 2): no import part is STORED any more (imports are derived from the dependency units,
+    // which are relationships - typed by M2AbstractRelationship below); the subject carries none, asserted, never silently skipped
+    expect(c.imports, 'U1 S3: a stored ClassModel carries no authored import').toEqual([]);
+    expect(c.relationships.some((r) => r.kind === 'dependency'), 'U1 S3: its dependency units ARE stored, as relationships').toBe(true);
+    const parts: Array<[string, { uuid: string }[]]> = [['M2AbstractMethod', c.methods], ['M2AbstractRelationship', c.relationships]];
     for (const [component, members] of parts) {
       expect(members.length, component).toBeGreaterThan(0);
       for (const p of members) expect(storedIorOf(p.uuid), component).toBe(`ior:instance://${profile}/com.ceruleanCircle.Web4MDA.MOF.M2.${component}.latest/${p.uuid}`);

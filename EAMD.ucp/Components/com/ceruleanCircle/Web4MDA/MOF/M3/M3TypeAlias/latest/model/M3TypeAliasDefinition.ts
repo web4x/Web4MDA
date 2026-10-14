@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,24 +18,6 @@ export class M3TypeAliasDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
       isEntry: true,
       typeArguments: { M3Element: ['TypeAliasModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'c713a892-e55a-4433-9e47-b893d3f94a07',
-          name: 'TypeAliasModel',
-          declaredBy: 'TypeAliasModel',
-        }),
-        new ImportModel().init({
-          uuid: '82a8927c-6b31-4f2a-80c3-71cd48606aa8',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'c3e04cc8-98a6-4bc3-aca9-1a0948d9949a',
-          name: 'M3Element',
-          declaredBy: 'M3Element',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'c219d8b9-286b-449a-8629-bc89c66a4b57',

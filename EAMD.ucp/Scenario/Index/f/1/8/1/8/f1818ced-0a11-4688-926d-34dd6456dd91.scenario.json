@@ -21,16 +21,7 @@
         "ThinglishGrammarModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/5bb6a09b-dbbe-4390-8d82-3d7aeceb1430",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/ec486a04-438a-4e7e-8fec-e2c82e78d479",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/f85344a4-9499-4bb2-876b-313cad6cddb0",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/bbacc4b4-5105-46cb-9724-f7b0994574b6",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/ef1f1088-bd29-485f-bccd-a2d5ef439cbf",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/4773a949-ae6e-4ca6-a79a-141b9c2906c8",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/c2e9a4bd-c69d-4cab-af58-9e46ac2f4985",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/de91ec20-eed5-4f54-af7b-77207efe5b0d"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/2a6df277-487b-4c48-9632-ce9a94cedbd0",

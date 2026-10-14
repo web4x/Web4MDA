@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,39 +20,6 @@ export class M3ClassDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
       isEntry: true,
       typeArguments: { M3Element: ['ClassModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'ff0fbb5f-b70f-4d28-8eec-d9bd79d43296',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '7f1c5a47-52e7-4305-b0bf-84b7075fa364',
-          name: 'M3Attribute',
-          declaredBy: 'M3Attribute',
-        }),
-        new ImportModel().init({
-          uuid: '16e18f28-90ff-4239-8669-7a33e5e098ad',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '092b4daa-5de4-4d23-ac88-14f268dc9511',
-          name: 'M3Element',
-          declaredBy: 'M3Element',
-        }),
-        new ImportModel().init({
-          uuid: 'f0498ecd-2b9c-4833-92a7-b7be88a50e07',
-          name: 'M3Method',
-          declaredBy: 'M3Method',
-        }),
-        new ImportModel().init({
-          uuid: '79bcd346-2fe8-4723-a1d4-a2f8a86a73d2',
-          name: 'M3Relationship',
-          declaredBy: 'M3Relationship',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '65b19c18-5335-4b2d-a123-cc543773963b',

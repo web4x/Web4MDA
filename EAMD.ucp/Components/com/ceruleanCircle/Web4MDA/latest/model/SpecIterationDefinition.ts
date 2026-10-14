@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,18 +20,6 @@ export class SpecIterationDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpUnit: ['SpecIterationModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '37520411-ea24-4f14-91de-408ad6bb72c9',
-          name: 'SpecIterationModel',
-          declaredBy: 'SpecIterationModel',
-        }),
-        new ImportModel().init({
-          uuid: '3b61e5a7-1fbd-4b38-a474-2bb4dae616a2',
-          name: 'UcpUnit',
-          declaredBy: 'UcpUnit',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'ac8679b0-57bc-4703-a055-dbc6a7fd49db',

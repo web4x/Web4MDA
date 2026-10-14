@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,101 +20,6 @@ export class M2ES2020ClassDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '6c2c3f3a-2b37-4fd9-9fd3-6f2830f7890c',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'ed286c3b-cc52-44dd-a825-eac10400dfc9',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'db2824f6-474b-444d-9a27-2589dcc178e7',
-          name: 'AttributeModel',
-          declaredBy: 'AttributeModel',
-        }),
-        new ImportModel().init({
-          uuid: 'be4a8bd5-8dd4-486e-957e-49d071fed920',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: 'eaa2e69f-455d-4fe5-87b0-23764bca0379',
-          name: 'ImportModel',
-          declaredBy: 'ImportModel',
-        }),
-        new ImportModel().init({
-          uuid: '84e3141e-7fa4-44ac-84b6-f90f418e57fa',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '9eb0b53b-9f27-4f86-8a0f-20bfded18628',
-          name: 'M1Layout',
-          declaredBy: 'M1Layout',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '2a426a62-d235-47ab-aa2a-9eb88c8fcfc6',
-          name: 'M1Class',
-          declaredBy: 'M1Class',
-        }),
-        new ImportModel().init({
-          uuid: 'd01d5251-39c6-4ef9-abd0-4feae6eda6a2',
-          name: 'Mof',
-          declaredBy: 'Mof',
-        }),
-        new ImportModel().init({
-          uuid: 'f9de46fe-d12e-479b-8202-a986babf8be3',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: 'cc1dbebe-7d02-4256-a587-8666870b4eb3',
-          name: 'ParameterModel',
-          declaredBy: 'ParameterModel',
-        }),
-        new ImportModel().init({
-          uuid: '3dc231dc-9f7b-422a-b225-e317de1bbeef',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '6395632f-936b-4a50-8157-9a860a0385b6',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: 'a0059a28-2145-4506-a155-c749d2733d72',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-        new ImportModel().init({
-          uuid: 'dcff3321-5379-42a4-a7a4-89d46cd3549e',
-          name: 'M2AbstractCollection',
-          declaredBy: 'M2AbstractCollection',
-        }),
-        new ImportModel().init({
-          uuid: '81d5fb1e-2dae-49ac-89a1-ec7a5966204c',
-          name: 'M2AbstractRelationship',
-          declaredBy: 'M2AbstractRelationship',
-        }),
-        new ImportModel().init({
-          uuid: 'b034e922-fe1f-4d64-8979-5333d828cba9',
-          name: 'M2ES2020Attribute',
-          declaredBy: 'M2ES2020Attribute',
-        }),
-        new ImportModel().init({
-          uuid: '8b6f83f6-ceee-4920-87a0-810b32c7e53c',
-          name: 'M2AbstractDependency',
-          declaredBy: 'M2AbstractDependency',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '6cecf27c-585c-4467-8966-5ca19e692352',

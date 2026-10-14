@@ -138,7 +138,7 @@ describe('spec/model-json.md AC5–AC7 — the generator enforces the init({ …
 
   it('AC6 — the generator reproduces the prettified style: the TS rendering of a catalog entry equals src (init literals survive the round trip)', () => {
     const catalog = new M1Catalog().init();
-    const ts = new M2TypescriptClass().init();
+    const ts = new M2TypescriptClass().init().resolving(catalog); // U1 S3 ruling (oopPO 2026-10-14, cond 3): imports are DERIVED from the stored dependency units - render through the catalog
     ts.within(catalog.homeLayout()); // AC4: the repo MIRRORS the layout, so the rendered import specifiers equal src's too
     const norm = (t: string): string => t.split('\n').filter((l) => l.trim() !== '' && !/^\s*(\/\*\*|\*|\*\/|\/\/)/.test(l)).join('\n');
     for (const name of ['Web4MDA', 'ItemModel', 'Defaults']) {

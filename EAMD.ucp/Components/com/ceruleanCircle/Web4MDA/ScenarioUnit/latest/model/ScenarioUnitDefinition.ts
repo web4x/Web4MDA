@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,38 +20,6 @@ export class ScenarioUnitDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ScenarioUnitModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '1560eee7-40ae-4f74-af4a-ae40d517996d',
-          name: 'Link',
-          declaredBy: 'Link',
-        }),
-        new ImportModel().init({
-          uuid: '10184b2d-bc2c-47f3-b418-97c76de25891',
-          name: 'Ior',
-          declaredBy: 'Ior',
-        }),
-        new ImportModel().init({
-          uuid: 'e7fb63a8-52c1-46ea-8733-36be4098cfd1',
-          name: 'ScenarioUnitModel',
-          declaredBy: 'ScenarioUnitModel',
-        }),
-        new ImportModel().init({
-          uuid: 'c29ffffa-2e14-45ef-a604-4e6de2b4363e',
-          name: 'ScenarioIndex',
-          declaredBy: 'ScenarioIndex',
-        }),
-        new ImportModel().init({
-          uuid: '02ce5b9d-fa5c-4706-99c1-6b4d4cf61a5a',
-          name: 'SpecIteration',
-          declaredBy: 'SpecIteration',
-        }),
-        new ImportModel().init({
-          uuid: '96d08ca9-b3d3-4cb2-8786-be14585ce388',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'af0a01be-bd2a-413e-9ede-403c4b1f6879',

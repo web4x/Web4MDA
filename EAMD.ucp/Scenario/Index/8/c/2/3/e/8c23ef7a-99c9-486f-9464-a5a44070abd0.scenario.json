@@ -21,10 +21,7 @@
         "RadicalOopGateModel"
       ]
     },
-    "imports": [
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/1bd455ab-80bc-41d8-a1ff-01b3ec9df35b",
-      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest/e01eec03-c86c-45c7-be92-89f2004366af"
-    ],
+    "imports": [],
     "attributes": [],
     "methods": [
       "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/ebb13879-afe3-4ad1-bd6c-48d8da1548b3"

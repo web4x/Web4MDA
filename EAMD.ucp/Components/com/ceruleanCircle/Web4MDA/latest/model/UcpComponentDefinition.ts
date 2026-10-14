@@ -1,6 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -22,73 +21,6 @@ export class UcpComponentDefinition {
       isAbstract: true,
       typeParameters: ['M extends Model = Model'],
       typeArguments: { UcpUnit: ['M'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'f26d6ebf-7520-4733-adfa-4bc97112d7a4',
-          name: 'ScenarioUnit',
-          declaredBy: 'ScenarioUnit',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'e467080e-a21f-4690-90dc-92ec42949f90',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '26f37edf-b7a0-42db-82fd-759acf11a447',
-          name: 'SpecIteration',
-          declaredBy: 'SpecIteration',
-        }),
-        new ImportModel().init({
-          uuid: '05e82636-404a-416c-8c92-7c63f676da6b',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: 'ed506da1-5cfe-49ae-9652-2bac2e8af47c',
-          name: 'Component',
-          declaredBy: 'Component',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: 'bd19f0bd-71d0-4fef-9a09-4ddbb3e58071',
-          name: 'Displayable',
-          declaredBy: 'Displayable',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '97a467c4-1a1c-4bef-9496-062b473a10fc',
-          name: 'Folder',
-          declaredBy: 'Folder',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '9c659db5-67de-471c-bbc4-c22cd9357bd7',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: 'eed4f0c1-3c0c-474d-9237-ad3246625d80',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-        new ImportModel().init({
-          uuid: 'c5c7155b-8a0c-40a8-af1e-2290133561aa',
-          name: 'Mof',
-          declaredBy: 'Mof',
-        }),
-        new ImportModel().init({
-          uuid: '88cd004a-1032-4afb-9a94-fd307f77ffc1',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'e9763f52-a8ed-4806-a02e-10110fa96842',
-          name: 'UcpUnit',
-          declaredBy: 'UcpUnit',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '25ddef61-624b-4f53-bf87-3312a52b0ff9',
