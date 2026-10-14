@@ -4,6 +4,7 @@ import type { Init } from '../../../../../../../../latest/src/thinglish.ts/EAM/l
 import { RelationshipModel } from '../../../../../../../../latest/src/thinglish.ts/EAM/layer3/RelationshipModel.class.js';
 import type { M1Catalog } from '../../../../../../../M1/M1Catalog/latest/src/thinglish.ts/EAM/layer2/M1Catalog.class.js';
 import { M2AbstractCollection } from '../../../../../../M2AbstractCollection/latest/src/thinglish.ts/EAM/layer2/M2AbstractCollection.class.js';
+import { M2AbstractImport } from '../../../../../../M2AbstractImport/latest/src/thinglish.ts/EAM/layer2/M2AbstractImport.class.js';
 import { M3Relationship } from '../../../../../../../M3/M3Relationship/latest/src/thinglish.ts/EAM/layer2/M3Relationship.class.js';
 
 export class M2AbstractDependency extends M2AbstractCollection {
@@ -97,13 +98,15 @@ export class M2AbstractDependency extends M2AbstractCollection {
   private importOf(units: ClassModel[], r: RelationshipModel): ImportModel {
     const declarer = units.find((u) => u.name === r.target) ?? units.find((u) => u.typeAliases.some((t) => t.name === r.target));
     if (declarer === undefined) throw new Error(`M2AbstractDependency: dependency target '${r.target}' is neither a unit nor a type alias declared by one`);
-    return new ImportModel().init({
+    const made = new M2AbstractImport().init({ // U1 S3 ruling (a), oopPO 2026-10-14: an M1 import is an instance of the M2 import concept - it makes every import, derived or not
       uuid: r.uuid,
       name: r.target,
       declaredBy: declarer.name,
       isInterface: declarer.isInterface,
       isTypeOnly: r.isTypeOnly,
-    });
+    }).unit;
+    if (!(made instanceof ImportModel)) throw new Error(`M2AbstractDependency: M2AbstractImport made no ImportModel for '${r.target}'`);
+    return made;
   }
 
   private units(): ClassModel[] {

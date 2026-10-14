@@ -6,6 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.Model.latest
 dependency com.ceruleanCircle.Web4MDA.RelationshipModel.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M1.M1Catalog.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractCollection.latest
+dependency com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractImport.latest
 dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 
 class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationship {
@@ -88,13 +89,15 @@ class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationshi
   private importOf(units: ClassModel[], r: RelationshipModel): ImportModel {
     const declarer = units.find((u) => u.name === r.target) ?? units.find((u) => u.typeAliases.some((t) => t.name === r.target));
     if (declarer === undefined) throw new Error(`M2AbstractDependency: dependency target '${r.target}' is neither a unit nor a type alias declared by one`);
-    return new ImportModel().init({
+    const made = new M2AbstractImport().init({ // U1 S3 ruling (a), oopPO 2026-10-14: an M1 import is an instance of the M2 import concept - it makes every import, derived or not
       uuid: r.uuid,
       name: r.target,
       declaredBy: declarer.name,
       isInterface: declarer.isInterface,
       isTypeOnly: r.isTypeOnly,
-    });
+    }).unit;
+    if (!(made instanceof ImportModel)) throw new Error(`M2AbstractDependency: M2AbstractImport made no ImportModel for '${r.target}'`);
+    return made;
   }
 
   private units(): ClassModel[] {

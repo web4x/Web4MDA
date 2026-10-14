@@ -7,6 +7,7 @@ import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/Attribut
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { Model } from '../../../../../latest/src/ts/EAM/layer3/Model.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
+import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 import { M1Class } from '../../../M1Class/latest/src/ts/EAM/layer2/M1Class.js';
 import { Source } from '../../../../../latest/test/Source.js';
@@ -253,13 +254,27 @@ class RuntimeLineage {
       return m1Init.apply(this, a);
     };
     restore.push(() => (m1.init = m1Init));
+    let depth = 0; // U1 S3 (a): nesting of hooked init calls - the import is MADE by the OUTERMOST one (M3Import's inner init only helps it instantiate)
     for (const k of this.ctors.values()) {
       const proto = (k as { prototype: { init?: (...a: unknown[]) => unknown } }).prototype;
       const orig = proto.init;
       if (typeof orig !== 'function') continue;
       proto.init = function (this: object, ...a: unknown[]) {
         if (a[0] instanceof AttributeModel || a[0] instanceof RelationshipModel) seen.add(this.constructor.name);
-        return orig.apply(this, a);
+        depth += 1;
+        let done: unknown;
+        try {
+          done = orig.apply(this, a);
+        } finally {
+          depth -= 1;
+        }
+        // U1 S3 ruling (a), oopPO 2026-10-14: every import - derived from a stored dependency unit - is MADE by the M2 import concept
+        // during the render; OBSERVED by its outcome, never asked of Mof: the OUTERMOST init (depth 0), given plain JSON (not an
+        // existing Model), whose instance answers with the M1 ImportModel it built - a REAL import, naming its declarer (M1Layout's
+        // component FOLDERS are instances of their class too: an M3Import folder answers with a nameless-declarer ImportModel, never an import)
+        const made = (this as { unit?: unknown }).unit;
+        if (depth === 0 && !(a[0] instanceof Model) && made instanceof ImportModel && made.declaredBy !== '') seen.add(this.constructor.name);
+        return done;
       };
       restore.push(() => (proto.init = orig));
     }
