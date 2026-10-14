@@ -20,39 +20,6 @@ export class M2ThinglishTypescriptClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '1a8078e9-94a9-4aa1-a865-105075cce1af',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '0eadc6b7-aa4e-4b29-879f-08817f20924d',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'e959519f-46d7-4fb0-b2e6-792ee0fa7d08',
-          name: 'ImportModel',
-          declaredBy: 'ImportModel',
-        }),
-        new ImportModel().init({
-          uuid: '6383fd08-c00f-47ba-91be-3b6a1b5bc1a6',
-          name: 'M2ThinglishClass',
-          declaredBy: 'M2ThinglishClass',
-        }),
-        new ImportModel().init({
-          uuid: '18f10a4a-e0c8-4499-ba6e-5e276c43c84a',
-          name: 'M2TypescriptClass',
-          declaredBy: 'M2TypescriptClass',
-        }),
-        new ImportModel().init({
-          uuid: '5e2b184f-ac94-40d0-b26a-d4ad507e6b6c',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'e0bf4a64-7ac3-4596-b842-78a9bdfe422f',

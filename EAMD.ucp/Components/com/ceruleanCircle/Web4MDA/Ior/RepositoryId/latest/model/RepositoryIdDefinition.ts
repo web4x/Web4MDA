@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -20,28 +19,6 @@ export class RepositoryIdDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
       isEntry: true,
       typeArguments: { UcpComponent: ['RepositoryIdModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '49c53fd2-32a1-4e56-8d27-e0de066bd000',
-          name: 'Namespace',
-          declaredBy: 'Namespace',
-        }),
-        new ImportModel().init({
-          uuid: 'dc66cc37-fce4-4e65-a7ac-a5823253cb00',
-          name: 'RepositoryIdModel',
-          declaredBy: 'RepositoryIdModel',
-        }),
-        new ImportModel().init({
-          uuid: '5e23a460-7f9b-47dc-880e-6b75ae6b830d',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: '5405302a-fbd8-4121-a2e6-114edfd27d39',
-          name: 'Version',
-          declaredBy: 'Version',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'd9139902-4f90-4ae7-9db6-7f35c6da80e2',

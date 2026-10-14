@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -16,13 +15,6 @@ export class RadicalOopGateModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: 'f442e3d6-9bdb-49d4-b545-b72eeab745c9',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '7df50be3-eeb8-4619-891d-1f8488f340ef',

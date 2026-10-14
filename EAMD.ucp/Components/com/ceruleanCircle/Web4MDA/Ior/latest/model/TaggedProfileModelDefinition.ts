@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -18,18 +17,6 @@ export class TaggedProfileModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      imports: [
-        new ImportModel().init({
-          uuid: '8dad724b-7a43-4350-b5f3-7a4fa8196077',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-        new ImportModel().init({
-          uuid: 'fe79e9a3-26a5-4e20-99df-719619e61641',
-          name: 'TaggedComponent',
-          declaredBy: 'TaggedComponent',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '65b2714c-720c-4751-99a0-d888cd855e3e',

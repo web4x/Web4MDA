@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,50 +20,6 @@ export class M1LayoutDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'f19bbf90-5c81-48c2-a748-91951a51a7dd',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '22003b5a-bc2f-45e7-9d96-a7344a74dba8',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: '9ff80fba-0fae-421f-86f7-7a1593df9268',
-          name: 'FileModel',
-          declaredBy: 'FileModel',
-        }),
-        new ImportModel().init({
-          uuid: 'ef137725-4b6c-4efc-83b3-752f8bd45dc3',
-          name: 'Namespace',
-          declaredBy: 'Namespace',
-        }),
-        new ImportModel().init({
-          uuid: 'b859444d-bdab-4fa3-8232-bf27f1d1b291',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: '6ad307eb-d4b3-4107-9206-5551f6278510',
-          name: 'Version',
-          declaredBy: 'Version',
-        }),
-        new ImportModel().init({
-          uuid: '53cd2347-d9fe-4568-a4bc-8538785f0d0e',
-          name: 'Web4MDA',
-          declaredBy: 'Web4MDA',
-        }),
-        new ImportModel().init({
-          uuid: 'e3e5b33f-1eea-47d5-bc51-b26ce9f0a167',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-          isTypeOnly: true,
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '935f7375-5299-45af-8624-66eb38717fbf',

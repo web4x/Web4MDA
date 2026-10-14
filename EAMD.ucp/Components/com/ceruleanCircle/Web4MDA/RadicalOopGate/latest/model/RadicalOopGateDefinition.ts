@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,18 +19,6 @@ export class RadicalOopGateDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['RadicalOopGateModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '1bd455ab-80bc-41d8-a1ff-01b3ec9df35b',
-          name: 'RadicalOopGateModel',
-          declaredBy: 'RadicalOopGateModel',
-        }),
-        new ImportModel().init({
-          uuid: 'e01eec03-c86c-45c7-be92-89f2004366af',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'ebb13879-afe3-4ad1-bd6c-48d8da1548b3',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,40 +18,6 @@ export class M2AbstractClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '783e88ce-21a8-4e3c-a970-abfb857c9389',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '3c4567cd-9d0b-43d0-be9a-3b1a6f097ec6',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '0edc798d-1248-44f2-bc6d-5cce20444acc',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '186c98e3-dda4-4477-a77c-13cd42381019',
-          name: 'M1Class',
-          declaredBy: 'M1Class',
-        }),
-        new ImportModel().init({
-          uuid: '212aab8f-70e6-467e-8840-0f4481683d2f',
-          name: 'M2TypescriptClass',
-          declaredBy: 'M2TypescriptClass',
-        }),
-        new ImportModel().init({
-          uuid: '184199b3-3ce3-4aad-b054-a9b7f5892e21',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '5a581d3d-e8ae-4ee2-9ed3-b3ed2d2f5c22',

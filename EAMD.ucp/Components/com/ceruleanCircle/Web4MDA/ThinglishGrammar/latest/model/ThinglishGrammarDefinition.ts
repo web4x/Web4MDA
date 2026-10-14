@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,48 +20,6 @@ export class ThinglishGrammarDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ThinglishGrammarModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '5bb6a09b-dbbe-4390-8d82-3d7aeceb1430',
-          name: 'Namespace',
-          declaredBy: 'Namespace',
-        }),
-        new ImportModel().init({
-          uuid: 'ec486a04-438a-4e7e-8fec-e2c82e78d479',
-          name: 'M3Attribute',
-          declaredBy: 'M3Attribute',
-        }),
-        new ImportModel().init({
-          uuid: 'f85344a4-9499-4bb2-876b-313cad6cddb0',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-        new ImportModel().init({
-          uuid: 'bbacc4b4-5105-46cb-9724-f7b0994574b6',
-          name: 'M3Method',
-          declaredBy: 'M3Method',
-        }),
-        new ImportModel().init({
-          uuid: 'ef1f1088-bd29-485f-bccd-a2d5ef439cbf',
-          name: 'M3Relationship',
-          declaredBy: 'M3Relationship',
-        }),
-        new ImportModel().init({
-          uuid: '4773a949-ae6e-4ca6-a79a-141b9c2906c8',
-          name: 'Version',
-          declaredBy: 'Version',
-        }),
-        new ImportModel().init({
-          uuid: 'c2e9a4bd-c69d-4cab-af58-9e46ac2f4985',
-          name: 'ThinglishGrammarModel',
-          declaredBy: 'ThinglishGrammarModel',
-        }),
-        new ImportModel().init({
-          uuid: 'de91ec20-eed5-4f54-af7b-77207efe5b0d',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '2a6df277-487b-4c48-9632-ce9a94cedbd0',

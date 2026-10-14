@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,19 +18,6 @@ export class UnitDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '441a4943-964c-43d7-8ace-d710b051a5c6',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: '72b725ba-6db9-4b5d-861f-3a50de72fcd4',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-          isTypeOnly: true,
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '2243342b-29f8-495f-a550-627c0d1941a9',

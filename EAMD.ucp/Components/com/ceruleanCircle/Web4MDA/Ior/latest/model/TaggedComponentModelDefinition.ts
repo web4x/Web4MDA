@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -18,13 +17,6 @@ export class TaggedComponentModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      imports: [
-        new ImportModel().init({
-          uuid: '03181c7d-cf7d-4f11-a4f5-a3760071a937',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'c773642e-0d1a-4c2a-bf61-c4c1763a7b72',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -18,23 +17,6 @@ export class M2TypescriptAttributeDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '1d535b7a-f144-48d1-aa8b-d25d80cc5b99',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: '415fed80-d292-474f-8f56-bc249c350588',
-          name: 'M3Attribute',
-          declaredBy: 'M3Attribute',
-        }),
-        new ImportModel().init({
-          uuid: 'c983510f-6f71-4422-85c3-98836630519c',
-          name: 'M2AbstractAttribute',
-          declaredBy: 'M2AbstractAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '93f13b93-b1e1-4104-ad4b-f0e26ca6a230',

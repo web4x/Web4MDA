@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,28 +19,6 @@ export class NodeJSFolderDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '2aba60b1-74e2-459f-bf87-4db72a93da34',
-          name: 'DefaultFile',
-          declaredBy: 'DefaultFile',
-        }),
-        new ImportModel().init({
-          uuid: '3c5a5803-6011-42df-bc91-e76eb6a00d83',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: 'a6f345af-2823-450e-8591-22a5833b6446',
-          name: 'FileModel',
-          declaredBy: 'FileModel',
-        }),
-        new ImportModel().init({
-          uuid: 'd85b2f54-fcf6-40d1-9eaa-38b796291a06',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'd99973c9-14da-4030-ae9f-f509565bec61',

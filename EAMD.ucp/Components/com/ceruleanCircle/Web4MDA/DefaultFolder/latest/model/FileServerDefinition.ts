@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,45 +20,6 @@ export class FileServerDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileServerModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'e3661acf-d173-4adf-9769-897be54255b1',
-          name: 'DefaultFile',
-          declaredBy: 'DefaultFile',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '37e32824-c2ee-4fce-8971-5f81e8517070',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '3fcb91d1-1288-4f8e-bc6e-538cee934c4b',
-          name: 'FileServerModel',
-          declaredBy: 'FileServerModel',
-        }),
-        new ImportModel().init({
-          uuid: '3d409a6d-0d3e-462e-b36f-41e2607ba8cc',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-        new ImportModel().init({
-          uuid: '4bef87d5-8082-43f4-82a8-824b463aeb5e',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: '45a331e6-7a80-4208-8a47-0859b6228549',
-          name: 'NodeShell',
-          declaredBy: 'NodeShell',
-        }),
-        new ImportModel().init({
-          uuid: 'fa2d1060-cf03-47b6-bdb6-1d3a55b61c5d',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'c71df0e6-0671-42dd-9320-94ba46eff044',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,29 +19,6 @@ export class DefaultFileDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['FileModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'c70620b9-16cc-4020-a680-ba4d762c2502',
-          name: 'File',
-          declaredBy: 'File',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '2f05aa45-dd66-4006-84c4-0e22c9a4ec3a',
-          name: 'FileModel',
-          declaredBy: 'FileModel',
-        }),
-        new ImportModel().init({
-          uuid: '3eb36dc8-e8ec-4bc2-9650-9459cf92d374',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: 'f7932d85-a217-4cc4-8619-cf90ea56a0c3',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'b603d15d-9216-4df4-b80b-29b07bbbe2e6',

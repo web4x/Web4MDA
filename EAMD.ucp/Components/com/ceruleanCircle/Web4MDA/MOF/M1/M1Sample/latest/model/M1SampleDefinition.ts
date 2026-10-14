@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,81 +20,6 @@ export class M1SampleDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M1',
       isEntry: true,
       typeArguments: { UcpComponent: ['ClassModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'f5ac4063-d32b-4186-a3d4-9e9b65bc3df2',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: 'd8f405cc-5613-48d2-a2d0-29b43dd84c96',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-        new ImportModel().init({
-          uuid: '7120e9bc-334b-461d-a5bf-50c868078965',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: '197d8d78-0e53-407e-811a-cef0bbddc74b',
-          name: 'File',
-          declaredBy: 'File',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '712683f5-bfe3-4dd4-9b15-61fc4141cd63',
-          name: 'Folder',
-          declaredBy: 'Folder',
-          isInterface: true,
-        }),
-        new ImportModel().init({
-          uuid: '541b5563-427c-413c-8725-b6ee3dfb0685',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'a209f173-1a99-40db-8ecf-b28df5f4da2e',
-          name: 'PlantUmlServer',
-          declaredBy: 'PlantUmlServer',
-        }),
-        new ImportModel().init({
-          uuid: 'd3e32979-d5d4-45bc-87cf-67fd87b1e9ca',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '87ee0e90-fbbc-4b8e-b719-24f03644febf',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: '4f257450-d473-44cb-86b8-12ab36fef483',
-          name: 'UcpUnit',
-          declaredBy: 'UcpUnit',
-        }),
-        new ImportModel().init({
-          uuid: 'a09513ba-392e-47b8-b53d-79b5817a0e31',
-          name: 'Web4MDA',
-          declaredBy: 'Web4MDA',
-        }),
-        new ImportModel().init({
-          uuid: '1f448026-3724-4471-9e59-94dc756f4fe8',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-        }),
-        new ImportModel().init({
-          uuid: '62ea6f31-0439-4d3e-a4e1-4a9c7d4d486a',
-          name: 'M2PlantUmlClass',
-          declaredBy: 'M2PlantUmlClass',
-        }),
-        new ImportModel().init({
-          uuid: '3139e9ce-855a-41cc-9d9a-eef32e7241c0',
-          name: 'M1Layout',
-          declaredBy: 'M1Layout',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '9dbe2f70-87e4-4c25-8b8f-b125625cdeea',

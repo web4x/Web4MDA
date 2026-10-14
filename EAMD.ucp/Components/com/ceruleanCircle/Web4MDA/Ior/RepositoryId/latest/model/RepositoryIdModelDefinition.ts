@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -17,23 +16,6 @@ export class RepositoryIdModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      imports: [
-        new ImportModel().init({
-          uuid: 'bf4d1463-346c-492c-b95e-3945f7b71bc5',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-        new ImportModel().init({
-          uuid: 'bd51b08e-6ab0-48ad-a00d-b9ecb6ca1754',
-          name: 'Namespace',
-          declaredBy: 'Namespace',
-        }),
-        new ImportModel().init({
-          uuid: '5cc1a7f4-ebb0-430a-9d1e-80c5ae5bfd0a',
-          name: 'Version',
-          declaredBy: 'Version',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '9fa726c5-bbce-4e86-981f-2f8a6fbb97c9',

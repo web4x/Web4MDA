@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,18 +18,6 @@ export class VersionDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '1541c8db-9822-46fd-a0fe-921522fa6287',
-          name: 'Namespace',
-          declaredBy: 'Namespace',
-        }),
-        new ImportModel().init({
-          uuid: '7d7cb5f5-0f8f-455a-b515-916763ebd334',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '8fa89cde-3cd1-47c8-969d-5332a0a51e79',

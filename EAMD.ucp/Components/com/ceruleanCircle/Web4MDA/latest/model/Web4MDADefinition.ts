@@ -1,6 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,38 +20,6 @@ export class Web4MDADefinition {
       namespace: 'com.ceruleanCircle',
       isEntry: true,
       typeArguments: { UcpComponent: ['Web4MDAModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '14dc4483-45cd-49ce-bc19-de7363f242e5',
-          name: 'DefaultFile',
-          declaredBy: 'DefaultFile',
-        }),
-        new ImportModel().init({
-          uuid: 'e58e96ab-dd8f-482c-8ea8-264dfb74a7b8',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: 'b1f21226-5b11-4d7f-b6b3-d9ba51f8b72e',
-          name: 'NodeShell',
-          declaredBy: 'NodeShell',
-        }),
-        new ImportModel().init({
-          uuid: 'd00b5587-21c3-4982-8b12-dfc412a24113',
-          name: 'NpmPackage',
-          declaredBy: 'NpmPackage',
-        }),
-        new ImportModel().init({
-          uuid: 'fec4e5eb-1a7a-4154-a6db-5534c80b3b92',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-        new ImportModel().init({
-          uuid: 'e451d3f8-6bb3-4498-96ae-f60e4d28cce7',
-          name: 'Web4MDAModel',
-          declaredBy: 'Web4MDAModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'a034d373-e400-4e08-903a-971fc024a253',

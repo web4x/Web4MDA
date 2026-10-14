@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -22,75 +21,6 @@ export class ScenarioIndexDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['ScenarioIndexModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '6b4440aa-1221-45a1-93a4-aa2aba60f578',
-          name: 'InternetProfile',
-          declaredBy: 'InternetProfile',
-        }),
-        new ImportModel().init({
-          uuid: '68191fa2-4608-4d80-95ae-d6c3f5fae08e',
-          name: 'Mof',
-          declaredBy: 'Mof',
-        }),
-        new ImportModel().init({
-          uuid: 'bd9bf810-58fe-4811-b5f3-8efd66e11ccb',
-          name: 'NodeJSFile',
-          declaredBy: 'NodeJSFile',
-        }),
-        new ImportModel().init({
-          uuid: 'a5f4f88f-d2be-4376-bf1d-e4e55eef3406',
-          name: 'NodeJSFolder',
-          declaredBy: 'NodeJSFolder',
-        }),
-        new ImportModel().init({
-          uuid: '1cb8bd56-a857-4765-a6de-4a9c73dcf0fd',
-          name: 'UcpUnit',
-          declaredBy: 'UcpUnit',
-        }),
-        new ImportModel().init({
-          uuid: '5bca4b33-79da-448f-9613-40b91c160878',
-          name: 'Ior',
-          declaredBy: 'Ior',
-        }),
-        new ImportModel().init({
-          uuid: '26284c17-cbcf-4d34-ae98-17a94c873544',
-          name: 'ScenarioIndexModel',
-          declaredBy: 'ScenarioIndexModel',
-        }),
-        new ImportModel().init({
-          uuid: '7119535e-c7cd-4184-a2b9-214b69a15df7',
-          name: 'DefaultFile',
-          declaredBy: 'DefaultFile',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'ff5f249d-fc92-4304-969d-5a810e35f069',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: '30a8e000-34af-4020-8a8a-835991a1cd15',
-          name: 'ScenarioUnit',
-          declaredBy: 'ScenarioUnit',
-        }),
-        new ImportModel().init({
-          uuid: '7b2d79a5-b796-4bb9-ac89-41a7ce50539f',
-          name: 'SpecIteration',
-          declaredBy: 'SpecIteration',
-        }),
-        new ImportModel().init({
-          uuid: 'f663337c-23fc-4772-8f2d-47e888c00989',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'a93e607a-78db-45d4-ae42-b475cba8db1c',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '81d80ba5-43cb-4c82-bd70-9522805fd5e3',

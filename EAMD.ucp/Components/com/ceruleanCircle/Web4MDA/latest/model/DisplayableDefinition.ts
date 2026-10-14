@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -19,13 +18,6 @@ export class DisplayableDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '05c6df89-e83f-4b9b-aae5-3d6690896dbc',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'b672848e-d62e-49bf-b71f-0a4b1409ec16',

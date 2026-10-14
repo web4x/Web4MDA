@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -20,23 +19,6 @@ export class ObjectKeyDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
       isEntry: true,
       typeArguments: { UcpComponent: ['ObjectKeyModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '3f0108b5-0146-4e10-abf8-d3358e35bea3',
-          name: 'ObjectKeyModel',
-          declaredBy: 'ObjectKeyModel',
-        }),
-        new ImportModel().init({
-          uuid: 'f63c8a29-0c15-4449-a862-736ebfc94e29',
-          name: 'RepositoryId',
-          declaredBy: 'RepositoryId',
-        }),
-        new ImportModel().init({
-          uuid: 'c9163872-adb9-4359-8873-936ad22d6ef9',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'feb368b8-1342-4310-9a1a-a21b30a933d7',

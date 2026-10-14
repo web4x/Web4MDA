@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,14 +19,6 @@ export class FolderDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '5ecb182c-6589-4b16-8de3-84eb03a905ec',
-          name: 'File',
-          declaredBy: 'File',
-          isInterface: true,
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '31edb47f-8727-45cc-b943-70254e8f7c85',

@@ -19,24 +19,6 @@ export class M3ImportDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M3',
       isEntry: true,
       typeArguments: { M3Element: ['ImportModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '4d55ed66-604a-432c-b0fd-e2feffb0632f',
-          name: 'ImportModel',
-          declaredBy: 'ImportModel',
-        }),
-        new ImportModel().init({
-          uuid: '1dee75b4-15c3-4b30-b2b5-d90d789d9b39',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'bf47f982-fc4b-4f99-be2e-c8bb0387a82a',
-          name: 'M3Element',
-          declaredBy: 'M3Element',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '2c60b392-bebb-4fe8-9fd2-b8399ad952b1',

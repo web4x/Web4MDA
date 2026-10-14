@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -19,49 +18,6 @@ export class M2MermaidClassDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: 'cefacd2f-d5d2-476d-a521-6185195cab12',
-          name: 'AttributeModel',
-          declaredBy: 'AttributeModel',
-        }),
-        new ImportModel().init({
-          uuid: '069a285e-91f4-496a-a7e0-51cce6cd1e4a',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '0654cfde-244d-48a6-9b7e-35197e17d119',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '30767803-bd1c-453e-b7c1-2c4191fee643',
-          name: 'MethodModel',
-          declaredBy: 'MethodModel',
-        }),
-        new ImportModel().init({
-          uuid: '846b92de-3bf0-4f40-9baf-e42ae89fa41f',
-          name: 'M2AbstractRelationship',
-          declaredBy: 'M2AbstractRelationship',
-        }),
-        new ImportModel().init({
-          uuid: '59b37953-381c-4d17-92af-5b2301ca8979',
-          name: 'M2ES2020Class',
-          declaredBy: 'M2ES2020Class',
-        }),
-        new ImportModel().init({
-          uuid: 'ab1a357e-b0db-44ec-8a13-b47b9ff772e7',
-          name: 'M3Class',
-          declaredBy: 'M3Class',
-        }),
-        new ImportModel().init({
-          uuid: '4e888a80-d04a-41d7-b5bb-a40783fa692e',
-          name: 'M2MermaidAttribute',
-          declaredBy: 'M2MermaidAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'a3e0ee27-c489-426a-8dc2-0a6f2d3a1473',

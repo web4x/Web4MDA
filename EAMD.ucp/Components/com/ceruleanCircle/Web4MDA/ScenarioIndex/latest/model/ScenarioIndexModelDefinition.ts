@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -18,18 +17,6 @@ export class ScenarioIndexModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: 'a0447ef0-85bd-4969-bc77-9bb06cc6ad90',
-          name: 'InternetProfile',
-          declaredBy: 'InternetProfile',
-        }),
-        new ImportModel().init({
-          uuid: 'bbaf6d6d-af54-44f6-b439-673f3b55c7af',
-          name: 'FileModel',
-          declaredBy: 'FileModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: 'c7c19892-7f2a-4bd7-b62b-3bef61072f25',

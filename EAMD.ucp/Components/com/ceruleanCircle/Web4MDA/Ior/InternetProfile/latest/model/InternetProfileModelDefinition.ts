@@ -1,6 +1,5 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../../../../latest/src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -18,18 +17,6 @@ export class InternetProfileModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
-      imports: [
-        new ImportModel().init({
-          uuid: 'e9239ec6-a717-4933-9fb9-28950d8e5a26',
-          name: 'ObjectKey',
-          declaredBy: 'ObjectKey',
-        }),
-        new ImportModel().init({
-          uuid: 'a43fb96c-e2d1-4bad-b94a-4a48742e225e',
-          name: 'TaggedProfileModel',
-          declaredBy: 'TaggedProfileModel',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '1b2d777b-45ea-45a8-bb3f-2496f92db81e',

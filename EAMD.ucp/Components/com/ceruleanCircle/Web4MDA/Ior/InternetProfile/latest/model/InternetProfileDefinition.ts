@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -20,23 +19,6 @@ export class InternetProfileDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA.Ior',
       isEntry: true,
       typeArguments: { TaggedProfile: ['InternetProfileModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'b052d43c-18b2-4748-bf30-6d1b9d4a2dca',
-          name: 'InternetProfileModel',
-          declaredBy: 'InternetProfileModel',
-        }),
-        new ImportModel().init({
-          uuid: '10736d27-667b-4563-9c44-e88b0c72e8a9',
-          name: 'ObjectKey',
-          declaredBy: 'ObjectKey',
-        }),
-        new ImportModel().init({
-          uuid: '6350d634-657e-4fa7-98c3-f417ba6c2be3',
-          name: 'TaggedProfile',
-          declaredBy: 'TaggedProfile',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'e47b2992-abaa-4601-99dd-677fe1eeb5e8',

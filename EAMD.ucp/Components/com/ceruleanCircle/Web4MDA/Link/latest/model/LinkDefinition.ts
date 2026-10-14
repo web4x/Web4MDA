@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../../../latest/src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
@@ -21,28 +20,6 @@ export class LinkDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isEntry: true,
       typeArguments: { UcpComponent: ['LinkModel'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'ac9461cf-384b-4168-8e17-cac52e9d89f5',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: 'df517f37-b0b8-407f-9797-040319665c6c',
-          name: 'Ior',
-          declaredBy: 'Ior',
-        }),
-        new ImportModel().init({
-          uuid: '6d27a3bd-67e5-41d8-92cd-7340911d68a5',
-          name: 'LinkModel',
-          declaredBy: 'LinkModel',
-        }),
-        new ImportModel().init({
-          uuid: 'dc93e885-ae9d-49ff-9443-36029d715469',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'ec60fa21-0132-4f35-a3d4-c1c2d3311e99',

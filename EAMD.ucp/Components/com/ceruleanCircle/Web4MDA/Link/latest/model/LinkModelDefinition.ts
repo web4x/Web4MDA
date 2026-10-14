@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -17,23 +16,6 @@ export class LinkModelDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: '8bc79bed-6d63-4c5f-b6c6-5f54b612601e',
-          name: 'DefaultFolder',
-          declaredBy: 'DefaultFolder',
-        }),
-        new ImportModel().init({
-          uuid: '77897797-938c-4ef0-b68f-528cc8fbfd8a',
-          name: 'Ior',
-          declaredBy: 'Ior',
-        }),
-        new ImportModel().init({
-          uuid: 'cbe46ea2-c4bb-4152-a520-3c14cc146539',
-          name: 'ItemModel',
-          declaredBy: 'ItemModel',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '915a8b71-63c7-4c89-9937-13188831fb1c',

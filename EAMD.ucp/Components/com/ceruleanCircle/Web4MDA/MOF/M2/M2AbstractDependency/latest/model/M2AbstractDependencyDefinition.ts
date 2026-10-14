@@ -20,46 +20,6 @@ export class M2AbstractDependencyDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '397fa132-fd57-44f8-a091-d5fe764d91e3',
-          name: 'ImportModel',
-          declaredBy: 'ImportModel',
-        }),
-        new ImportModel().init({
-          uuid: '0faf2853-0499-460c-84d1-a4ff3ae11016',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '11d4d97c-aef7-443a-8ca4-5c4092843d63',
-          name: 'Init',
-          declaredBy: 'Model',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: '4eb0d0f1-e724-438c-9de6-7d0d4f12bd12',
-          name: 'RelationshipModel',
-          declaredBy: 'RelationshipModel',
-        }),
-        new ImportModel().init({
-          uuid: '1e7be072-5202-4399-afd4-361054ec8db2',
-          name: 'M1Catalog',
-          declaredBy: 'M1Catalog',
-          isTypeOnly: true,
-        }),
-        new ImportModel().init({
-          uuid: 'b42bf39c-1dee-4cd0-8c46-2ddee880972a',
-          name: 'M2AbstractCollection',
-          declaredBy: 'M2AbstractCollection',
-        }),
-        new ImportModel().init({
-          uuid: '8c7ba96c-f9c9-4c73-b6fd-53efc32f3963',
-          name: 'M3Relationship',
-          declaredBy: 'M3Relationship',
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '7e9af986-2850-468b-8a5c-e39e75974b4d',

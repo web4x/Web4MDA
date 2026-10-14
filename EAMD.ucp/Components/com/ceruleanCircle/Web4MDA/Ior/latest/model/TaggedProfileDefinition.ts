@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -21,23 +20,6 @@ export class TaggedProfileDefinition {
       isAbstract: true,
       typeParameters: ['M extends TaggedProfileModel = TaggedProfileModel'],
       typeArguments: { UcpComponent: ['M'] },
-      imports: [
-        new ImportModel().init({
-          uuid: '1416a375-6a23-48ad-a0ee-128024ea8ebc',
-          name: 'TaggedComponent',
-          declaredBy: 'TaggedComponent',
-        }),
-        new ImportModel().init({
-          uuid: '4f9ea01c-ef3f-42e4-ac6a-809c9026f493',
-          name: 'TaggedProfileModel',
-          declaredBy: 'TaggedProfileModel',
-        }),
-        new ImportModel().init({
-          uuid: 'd156b08b-f15d-4ac3-96ed-153b0fe1bf04',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '0b3d1cea-8e9c-451c-abd5-1477f144a13b',

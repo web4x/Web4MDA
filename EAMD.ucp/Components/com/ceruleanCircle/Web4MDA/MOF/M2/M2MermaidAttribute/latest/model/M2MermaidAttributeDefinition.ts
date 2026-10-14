@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -18,23 +17,6 @@ export class M2MermaidAttributeDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '9c5e7d46-cb23-4798-98ec-464a04cdd931',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: '1c9491a1-77b7-43ed-b945-a809bfc6aa85',
-          name: 'M3Attribute',
-          declaredBy: 'M3Attribute',
-        }),
-        new ImportModel().init({
-          uuid: '496ab6ba-df67-4807-aa5f-984a25d6b149',
-          name: 'M2AbstractAttribute',
-          declaredBy: 'M2AbstractAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'bb2ac046-dd7f-4e22-a207-8f758c96f0f1',

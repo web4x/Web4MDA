@@ -1,5 +1,4 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,19 +19,6 @@ export class ComponentDefinition {
       namespace: 'com.ceruleanCircle.Web4MDA',
       isAbstract: true,
       isInterface: true,
-      imports: [
-        new ImportModel().init({
-          uuid: 'bed95722-f7d5-4899-8a18-21a932679e49',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'c8f23479-89e5-473d-9d2e-99275d5e0040',
-          name: 'Tree',
-          declaredBy: 'Tree',
-          isInterface: true,
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: '86ff5251-29a9-4c3d-b9c6-981bb67c30c8',

@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../../../../../latest/src/ts/EAM/layer3/MethodModel.js';
 import { RelationshipModel } from '../../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
@@ -18,23 +17,6 @@ export class M2ES2020AttributeDefinition {
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA.MOF.M2',
       isEntry: true,
-      imports: [
-        new ImportModel().init({
-          uuid: '1fbc5b5f-2dd5-411c-b62c-bbbcd91c29d9',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'cb970952-f625-4e28-8e9e-0ae4b721b870',
-          name: 'M3Attribute',
-          declaredBy: 'M3Attribute',
-        }),
-        new ImportModel().init({
-          uuid: '0b583b05-9df5-4945-889f-012f06f73155',
-          name: 'M2AbstractAttribute',
-          declaredBy: 'M2AbstractAttribute',
-        }),
-      ],
       methods: [
         new MethodModel().init({
           uuid: 'aa295e0c-526f-4a11-ae5a-53712456900f',

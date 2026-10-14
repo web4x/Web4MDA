@@ -1,5 +1,4 @@
 import { ClassModel } from '../../../../latest/src/ts/EAM/layer3/ClassModel.js';
-import { ImportModel } from '../../../../latest/src/ts/EAM/layer3/ImportModel.js';
 import { RelationshipModel } from '../../../../latest/src/ts/EAM/layer3/RelationshipModel.js';
 
 /**
@@ -20,18 +19,6 @@ export class M3ElementDefinition {
       isEntry: true,
       typeParameters: ['M extends Model = Model'],
       typeArguments: { UcpComponent: ['M'] },
-      imports: [
-        new ImportModel().init({
-          uuid: 'af8630e7-503e-402b-83fb-53cea8066f2f',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'e88f1b64-e997-4be7-8b8e-e7b32ced2665',
-          name: 'UcpComponent',
-          declaredBy: 'UcpComponent',
-        }),
-      ],
       relationships: [
         new RelationshipModel().init({
           uuid: '536e6026-09cb-4749-bfde-25941d9cde5d',

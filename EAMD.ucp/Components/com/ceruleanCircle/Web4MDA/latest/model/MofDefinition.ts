@@ -1,6 +1,5 @@
 import { ClassModel } from '../src/ts/EAM/layer3/ClassModel.js';
 import { AttributeModel } from '../src/ts/EAM/layer3/AttributeModel.js';
-import { ImportModel } from '../src/ts/EAM/layer3/ImportModel.js';
 import { MethodModel } from '../src/ts/EAM/layer3/MethodModel.js';
 import { ParameterModel } from '../src/ts/EAM/layer3/ParameterModel.js';
 import { RelationshipModel } from '../src/ts/EAM/layer3/RelationshipModel.js';
@@ -20,30 +19,6 @@ export class MofDefinition {
       level: 'M1',
       language: '',
       namespace: 'com.ceruleanCircle.Web4MDA',
-      imports: [
-        new ImportModel().init({
-          uuid: 'e6f59466-ec04-4450-a457-9ecdee8b2fb2',
-          name: 'Interface',
-          declaredBy: 'Interface',
-        }),
-        new ImportModel().init({
-          uuid: '00c9acd2-bf52-4930-8ccb-ecefd8f6a7c6',
-          name: 'ClassModel',
-          declaredBy: 'ClassModel',
-        }),
-        new ImportModel().init({
-          uuid: '08b99f7a-c9e4-4421-9d24-e9ccf4933c08',
-          name: 'Model',
-          declaredBy: 'Model',
-        }),
-        new ImportModel().init({
-          uuid: 'b2922cdb-beeb-4bb2-8823-b971fcd09e6c',
-          name: 'Authority',
-          declaredBy: 'Authority',
-          isInterface: true,
-          isTypeOnly: true,
-        }),
-      ],
       attributes: [
         new AttributeModel().init({
           uuid: '7c2c0c3b-7ccf-468d-8cdc-f2c264f8216e',
