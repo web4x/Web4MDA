@@ -113,7 +113,7 @@ export class ScenarioUnitDefinition {
             '}',
             'const stored = this.model.toJSON?.() ?? {}; // the ONE generic by-reference form (spec/model-json.md Storage form): an Ior is its IOR string, a Link its canonical string (A3), tagged components NEXT TO the ior',
             "const components = Reflect.get(stored, 'iorComponents');",
-            "return { ior: String(Reflect.get(stored, 'ior') ?? ''), ...(components === undefined ? {} : { iorComponents: components }), model: { ...Reflect.get(stored, 'model'), links: Reflect.get(stored, 'links'), copies: Reflect.get(stored, 'copies') }, ownerIor: String(Reflect.get(stored, 'ownerIor') ?? '') };",
+            "return { ior: String(Reflect.get(stored, 'ior') ?? ''), ...(components === undefined || components === null ? {} : { iorComponents: components }), model: { ...Reflect.get(stored, 'model'), links: Reflect.get(stored, 'links'), copies: Reflect.get(stored, 'copies') }, ownerIor: String(Reflect.get(stored, 'ownerIor') ?? '') };",
           ],
           visibility: 'public',
         }),

@@ -57,7 +57,7 @@ export class IorDefinition {
           returnType: 'boolean',
           body: [
             '// rule 4 (amended): every IOR CREATED carries its type; only a parsed legacy untyped instance string has none — never invented',
-            'return this.typeId !== undefined;',
+            'return this.typeId !== null; // R3: an absent 0..1 end is null (the typeId getter answers null, never undefined)',
           ],
           visibility: 'public',
           isGetter: true,

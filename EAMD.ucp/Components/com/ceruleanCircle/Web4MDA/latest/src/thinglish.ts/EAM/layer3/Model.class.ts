@@ -46,7 +46,7 @@ export abstract class Model extends Unit {
       for (const key of Object.keys(ends)) {
         const target = Reflect.get(ends, key);
         const value = Reflect.get(plain, key);
-        const unset = seen.has(key) || value === undefined || (Array.isArray(value) && value.length === 0);
+        const unset = seen.has(key) || value === undefined || value === null || (Array.isArray(value) && value.length === 0); // R3: a null 0..1 end is ABSENT — never rebuilt into an empty instance
         seen.add(key);
         if (unset) continue;
         if (typeof target === 'string') throw new Error(target);
