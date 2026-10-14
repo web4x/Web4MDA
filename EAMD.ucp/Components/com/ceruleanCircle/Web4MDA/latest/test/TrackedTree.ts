@@ -19,7 +19,7 @@ export class TrackedTree {
 
   /** Every tracked file, relative to the root (from git itself — derived, never a list). */
   get files(): string[] {
-    return Child.execFileSync('git', ['ls-files', '-z'], { cwd: this.root }).toString().split('\0').filter((f) => f !== '');
+    return Child.execFileSync('git', ['ls-files', '-z'], { cwd: this.root, maxBuffer: Infinity }).toString().split('\0').filter((f) => f !== ''); // no ceiling: the list outgrew 1 MiB once (U3b) — main sat 29 KB under it
   }
 
   /** `inode:mtimeNs`, or `absent`. */

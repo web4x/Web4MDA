@@ -16,7 +16,7 @@ const GENERATOR = new M1Catalog().init();
 /** The committed GENERATED surface, read from git: the generated files in EAMD.ucp/Components/ (a path under the retired gen/ stays listed, so one reappearing is SEEN). */
 const SURFACE = {
   committed(): string[] {
-    const tracked = Child.execFileSync('git', ['ls-files', 'gen', 'EAMD.ucp/Components'], { stdio: 'pipe' }).toString().split('\n').filter((l) => l !== '');
+    const tracked = Child.execFileSync('git', ['ls-files', 'gen', 'EAMD.ucp/Components'], { stdio: 'pipe', maxBuffer: Infinity }).toString().split('\n').filter((l) => l !== ''); // no ceiling: every component's generated files, the list grows with the model
     return tracked.filter((l) => l.startsWith('gen/') || GENERATOR.isGenerated(l)).sort();
   },
   status(): string {

@@ -82,7 +82,7 @@ class Docs {
   /** The tracked tree (git ls-files) as files + every ancestor directory: a citation RESOLVES iff it names either. */
   trackedPaths(): Set<string> {
     const paths = new Set<string>();
-    for (const f of Child.execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean)) {
+    for (const f of Child.execFileSync('git', ['ls-files'], { encoding: 'utf8', maxBuffer: Infinity }).split('\n').filter(Boolean)) { // no ceiling: the whole tracked list grows past 1 MiB
       paths.add(f);
       const parts = f.split('/');
       for (let i = 1; i < parts.length; i++) paths.add(parts.slice(0, i).join('/'));
