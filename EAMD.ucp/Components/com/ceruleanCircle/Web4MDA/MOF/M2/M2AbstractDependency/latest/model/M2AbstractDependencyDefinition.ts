@@ -27,6 +27,13 @@ export class M2AbstractDependencyDefinition {
           visibility: 'private',
           initializer: 'undefined',
         }),
+        new AttributeModel().init({
+          uuid: '0af73927-e5df-404a-a490-c761b61c8c2c',
+          name: 'snapshot',
+          type: 'ClassModel[] | undefined',
+          visibility: 'private',
+          initializer: 'undefined',
+        }),
       ],
       methods: [
         new MethodModel().init({
@@ -43,6 +50,7 @@ export class M2AbstractDependencyDefinition {
           returnType: 'this',
           body: [
             'this.catalog = catalog;',
+            'this.snapshot = undefined; // a new catalog: the units are read again, once',
             'return this;',
           ],
           visibility: 'public',
@@ -260,7 +268,8 @@ export class M2AbstractDependencyDefinition {
           returnType: 'ClassModel[]',
           body: [
             "if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');",
-            'return [...this.catalog.classes(), this.catalog.placedModel()];',
+            'if (this.snapshot === undefined) this.snapshot = [...this.catalog.classes(), this.catalog.placedModel()]; // ONCE per over(): classes() builds FRESH models on every call',
+            'return this.snapshot;',
           ],
           visibility: 'private',
         }),

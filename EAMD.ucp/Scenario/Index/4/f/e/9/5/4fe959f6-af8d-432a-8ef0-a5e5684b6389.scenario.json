@@ -14,6 +14,7 @@
     "returnType": "this",
     "body": [
       "this.catalog = catalog;",
+      "this.snapshot = undefined; // a new catalog: the units are read again, once",
       "return this;"
     ],
     "visibility": "public",

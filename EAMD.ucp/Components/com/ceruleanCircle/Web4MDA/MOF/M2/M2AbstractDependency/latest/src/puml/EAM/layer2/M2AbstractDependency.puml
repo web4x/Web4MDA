@@ -3,6 +3,7 @@
 class M2AbstractDependency extends M2AbstractCollection {
   == Attributes ==
   -catalog: M1Catalog | undefined = undefined
+  -snapshot: ClassModel[] | undefined = undefined
   == Properties ==
   +dependantsName: string
   +dependantsEnd: RelationshipModel

@@ -9,6 +9,7 @@ import { M3Relationship } from '../../../../../../../M3/M3Relationship/latest/sr
 
 export class M2AbstractDependency extends M2AbstractCollection {
   private catalog: M1Catalog | undefined = undefined;
+  private snapshot: ClassModel[] | undefined = undefined;
   constructor() {
     super();
   }
@@ -23,6 +24,7 @@ export class M2AbstractDependency extends M2AbstractCollection {
 
   over(catalog: M1Catalog): this {
     this.catalog = catalog;
+    this.snapshot = undefined; // a new catalog: the units are read again, once
     return this;
   }
 
@@ -111,7 +113,8 @@ export class M2AbstractDependency extends M2AbstractCollection {
 
   private units(): ClassModel[] {
     if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');
-    return [...this.catalog.classes(), this.catalog.placedModel()];
+    if (this.snapshot === undefined) this.snapshot = [...this.catalog.classes(), this.catalog.placedModel()]; // ONCE per over(): classes() builds FRESH models on every call
+    return this.snapshot;
   }
 }
 

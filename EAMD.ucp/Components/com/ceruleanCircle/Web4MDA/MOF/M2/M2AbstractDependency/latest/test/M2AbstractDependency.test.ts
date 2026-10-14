@@ -326,4 +326,21 @@ describe('M2AbstractDependency — the Thinglish dependency as ONE bidirectional
     expect(ts.create(user).toSource()).not.toMatch(/import type \{ Init \}/); // the import line itself is gone
   });
 
+
+  it('units() reads the catalog ONCE per over(): every query on one relationship shares that read; a new over() reads again (classes() builds FRESH models per call)', () => {
+    const seed = catalog.classes();
+    let reads = 0;
+    const counted = { classes: () => (reads++, seed), placedModel: () => catalog.placedModel() } as unknown as M1Catalog;
+    const relationship = new M2AbstractDependency().init().over(counted);
+    const answers = [relationship.dependencies('Version'), relationship.dependants('NameUuid'), relationship.derivedImports('UcpUnit').map((i) => i.name)];
+    relationship.dependantsOfAll();
+    relationship.derivedImportsOfAll();
+    expect(answers.every((a) => a.length > 0)).toBe(true); // the queries ran over the real model, not an empty one
+    expect(reads).toBe(1); // five queries, ONE read
+    relationship.over(counted);
+    relationship.dependencies('Version');
+    expect(reads).toBe(2); // a new over(): the units are read again, never a stale snapshot of the previous catalog
+    const fresh = new M2AbstractDependency().init().over(catalog);
+    expect(JSON.stringify(fresh.dependantsOfAll().get('NameUuid'))).toBe(JSON.stringify(dependency().dependants('NameUuid'))); // same answer as an unshared read
+  });
 });

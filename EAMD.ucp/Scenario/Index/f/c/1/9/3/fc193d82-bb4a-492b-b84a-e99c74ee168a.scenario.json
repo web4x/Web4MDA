@@ -12,7 +12,8 @@
     "returnType": "ClassModel[]",
     "body": [
       "if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');",
-      "return [...this.catalog.classes(), this.catalog.placedModel()];"
+      "if (this.snapshot === undefined) this.snapshot = [...this.catalog.classes(), this.catalog.placedModel()]; // ONCE per over(): classes() builds FRESH models on every call",
+      "return this.snapshot;"
     ],
     "visibility": "private",
     "isStatic": false,

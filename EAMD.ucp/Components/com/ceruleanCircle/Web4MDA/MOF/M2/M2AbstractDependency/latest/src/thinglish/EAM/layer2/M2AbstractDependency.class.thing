@@ -11,6 +11,7 @@ dependency com.ceruleanCircle.Web4MDA.MOF.M3.M3Relationship.latest
 
 class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationship {
   private attribute catalog: M1Catalog | undefined = undefined
+  private attribute snapshot: ClassModel[] | undefined = undefined
 
   property dependantsName: string get {
     return 'dependants';
@@ -22,6 +23,7 @@ class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationshi
 
   over(catalog: M1Catalog): this {
     this.catalog = catalog;
+    this.snapshot = undefined; // a new catalog: the units are read again, once
     return this;
   }
 
@@ -102,6 +104,7 @@ class M2AbstractDependency extends M2AbstractCollection instanceOf M3Relationshi
 
   private units(): ClassModel[] {
     if (this.catalog === undefined) throw new Error('M2AbstractDependency: over(catalog) first — a relationship navigates a model, never a guess');
-    return [...this.catalog.classes(), this.catalog.placedModel()];
+    if (this.snapshot === undefined) this.snapshot = [...this.catalog.classes(), this.catalog.placedModel()]; // ONCE per over(): classes() builds FRESH models on every call
+    return this.snapshot;
   }
 }
