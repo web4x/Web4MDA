@@ -1,0 +1,30 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/b75c8d8a-602f-446f-83c0-1813ba520ca9",
+  "model": {
+    "uuid": "b75c8d8a-602f-446f-83c0-1813ba520ca9",
+    "references": [],
+    "name": "units",
+    "displayName": "units",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "string[]",
+    "body": [
+      "return Object.values(this.layered).flat().map((c) => c.name);"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": true,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/units.b75c8d8a-602f-446f-83c0-1813ba520ca9.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/MOF/M1/M1ComponentView/latest/model/scenarios/M1ComponentView/M2AbstractMethod/units.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/e7bb1854-5bae-465c-b7aa-f0a8ffd05dfc"
+}
