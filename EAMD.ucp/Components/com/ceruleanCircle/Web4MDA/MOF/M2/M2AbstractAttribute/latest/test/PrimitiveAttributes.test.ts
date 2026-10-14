@@ -20,11 +20,14 @@ class Probe {
 }
 
 describe('Convention 10 (R4 commit 1): attributes are explicitly typed; M2AbstractAttribute.isPrimitive owns the primitive set', () => {
-  it('isPrimitive is FAILABLE both ways: the primitive set and its unions are GREEN; untyped, arrays, maps, classes, null-unions are RED', () => {
+  it('isPrimitive is FAILABLE both ways: primitives, their unions and JSON arrays/records of them (recursively) are GREEN; untyped, class-typed elements, Map/Set, null-unions are RED', () => {
     const probe = new Probe().init();
     for (const t of ['string', 'number', 'boolean', 'bigint', "'public' | 'private'", "string | 'x'", ' number ']) expect(probe.isPrimitive(t), t).toBe(true);
-    for (const t of ['', 'string[]', 'Map<string, string>', 'Record<string, string>', 'ClassModel', 'ClassModel | undefined', 'string | null', 'Promise<boolean>', '"double"'])
-      expect(probe.isPrimitive(t), t).toBe(false);
+    // oopPO ruling 3: JSON arrays/records built ONLY from primitives are primitive, recursively — seeded both ways
+    for (const t of ['string[]', 'readonly string[]', "('a' | 'b')[]", 'Record<string, string>', 'Record<string, string[]>', 'Record<string, Record<string, number>>', 'boolean[][]'])
+      expect(probe.isPrimitive(t), t).toBe(true);
+    for (const t of ['', 'ClassModel', 'ClassModel | undefined', 'string | null', 'Promise<boolean>', '"double"', 'Map<string, string>', 'Set<string>', 'ClassModel[]', 'Record<string, ClassModel>', 'Record<string, ClassModel[]>', 'Record<number, string>'])
+      expect(probe.isPrimitive(t), t).toBe(false); // any class-typed element, any Map/Set, a non-string record key stays NON-primitive
   });
 
   it('EVERY catalogued attribute is explicitly typed (derived over the catalog, CHECKED/TOTAL reported) — 0 untyped', () => {
