@@ -55,6 +55,7 @@ export class DefinitionSource {
     if (key === 'badge') return value !== Defaults.badge;
     if (key === 'description') return value !== Defaults.description;
     if (key === 'version') return value !== Defaults.version;
+    if (key === 'position') return value !== Defaults.position;
     return this.isWritten(value);
   }
 
