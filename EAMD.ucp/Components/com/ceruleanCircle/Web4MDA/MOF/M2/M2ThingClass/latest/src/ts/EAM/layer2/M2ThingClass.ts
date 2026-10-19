@@ -228,7 +228,7 @@ export class M2ThingClass extends M2ES2020Class {
   }
 
   /**
-   * The CLASS-LEVEL relationships of one kind (oopPO F4/F5): a role-less `containedBy` (no name) and every `instanceOf`
+   * The CLASS-LEVEL relationships of one kind (oopPO F4/F5): a `nesting` end (no name, UML nestedClassifier) and every `instanceOf`
    * (the metaclass lineage) are header clauses like `extends` / `implements`. A class-level fact the header cannot carry
    * — or a member end without an identifier name — is a named error: never invented, never dropped (TH5).
    */
