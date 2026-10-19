@@ -6,7 +6,7 @@ dependency com.ceruleanCircle.Web4MDA.FileServer.latest
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.Process.latest
 
-class BrowserFile extends DefaultFile implements Process containedBy DefaultFile {
+class BrowserFile extends DefaultFile implements Process nesting DefaultFile {
 
   override async read(): Promise<string> {
     return String(await FileServer.ask(this, 'file.read'));

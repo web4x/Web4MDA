@@ -539,12 +539,12 @@ describe('PURE Thinglish TARGET gate (oopTester, spec/thinglish.md TH1–TH7) �
     const droppedBody = unitOf(new DropDefault().init(), item);
     expect(droppedBody, 'seed must change the text').not.toBe(plain);
     expect(inv(item).missing(droppedBody)).toContain('ItemModel.init.body');
-    // (6) spec v4 rule 12 (oopPO 2026-10-03, MA3 kept): a role-less containedBy is a HEADER clause on interfaces too
+    // (6) spec v4 rule 12 (oopPO 2026-10-03, MA3 kept): a nesting end (RULING 8668ce9a0/fcaa1236c, keyword `nesting`) is a HEADER clause on interfaces too
     const fsm = layout.named('FileServerModel')!;
     const fsText = thingOf(fsm);
-    const noClause = fsText.replace(/^(interface FileServerModel [^{]*?) containedBy DefaultFolder\b/m, '$1');
+    const noClause = fsText.replace(/^(interface FileServerModel [^{]*?) nesting DefaultFolder\b/m, '$1');
     expect(noClause, 'seed must change the text (the clause must be rendered first)').not.toBe(fsText);
-    expect(inv(fsm).missing(noClause)).toContain('FileServerModel.containedBy DefaultFolder (header clause)');
+    expect(inv(fsm).missing(noClause)).toContain('FileServerModel.nesting DefaultFolder (header clause)');
   });
 
   it('TH4 only GRAMMAR keywords: every keyword-position token in every .thing belongs to the set DERIVED from ThinglishGrammar — `entry` is not one', () => {

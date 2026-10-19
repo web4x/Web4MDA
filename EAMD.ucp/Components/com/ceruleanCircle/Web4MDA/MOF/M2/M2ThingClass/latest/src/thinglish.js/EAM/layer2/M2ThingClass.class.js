@@ -133,13 +133,13 @@ export class M2ThingClass extends M2ES2020Class {
     const params = c.typeParameters.length === 0 ? '' : `<${c.typeParameters.join(', ')}>`;
     if (this.isInterfaceLike(c)) {
       const container = this.levelTargets(c, 'nesting'); // rule 12: a nesting end (role-less, UML nestedClassifier) is an interface header clause too (ONE type)
-      if (container.length > 1) throw new Error(`M2ThingClass: interface ${c.name} is containedBy ${container.join(', ')} — the interface rule takes ONE`);
-      return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))}${container.map((t) => ` containedBy ${t}`).join('')} {`;
+      if (container.length > 1) throw new Error(`M2ThingClass: interface ${c.name} is nested in ${container.join(', ')} — the interface rule takes ONE`);
+      return `interface ${c.name}${params}${this.listed(' extends ', this.supersOf(c))}${container.map((t) => ` nesting ${t}`).join('')} {`;
     }
     const modifiers = c.isAbstract ? 'abstract ' : ''; // no `entry` (ruling 1): isEntry is a translation fact
     const extended = c.superclass === '' ? '' : ` extends ${c.superclass}`; // the owner HOLDS its model: `<XModel>` rendered (plan 4907913)
     const implemented = this.listed(' implements ', c.interfaces);
-    const container = this.levelTargets(c, 'nesting').map((t) => ` containedBy ${t}`).join('');
+    const container = this.levelTargets(c, 'nesting').map((t) => ` nesting ${t}`).join('');
     const metaclasses = this.levelTargets(c, 'instanceOf');
     const instanceOf = metaclasses.length === 0 ? '' : ` instanceOf ${metaclasses.join(', ')}`;
     return `${modifiers}class ${c.name}${params}${extended}${implemented}${container}${instanceOf} {`;
@@ -185,7 +185,7 @@ export class M2ThingClass extends M2ES2020Class {
     const odd = c.relationships.filter((r) => r.kind !== 'generalization' && r.kind !== 'realization' && r.kind !== 'dependency' && !this.ends(c).includes(r) && !(r.kind === 'instanceOf' || r.kind === 'nesting'));
     const strange = this.ends(c).filter((r) => !/^\w+$/.test(r.name));
     if (odd.length > 0 || strange.length > 0) throw new Error(`M2ThingClass: ${c.name} has a relationship the grammar cannot express: ${[...odd, ...strange].map((r) => `${r.kind} '${r.name}'`).join(', ')}`);
-    if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits containedBy only)`);
+    if (this.isInterfaceLike(c) && c.relationships.some((r) => r.kind === 'instanceOf')) throw new Error(`M2ThingClass: interface ${c.name} is instanceOf — the interface rule has no clause for it (rule 12 admits nesting only)`);
     return c.relationships.filter((r) => r.kind === kind && (kind === 'instanceOf' || r.name === ''));
   }
 

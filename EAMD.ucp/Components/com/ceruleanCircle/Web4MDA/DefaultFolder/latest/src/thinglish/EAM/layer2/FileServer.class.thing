@@ -8,7 +8,7 @@ dependency com.ceruleanCircle.Web4MDA.NodeJSFolder.latest
 dependency com.ceruleanCircle.Web4MDA.NodeShell.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 
-class FileServer extends UcpComponent<FileServerModel> containedBy DefaultFolder {
+class FileServer extends UcpComponent<FileServerModel> nesting DefaultFolder {
   private attribute boundPort: number = 0
 
   property host: string get {

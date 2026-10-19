@@ -8,7 +8,7 @@ dependency com.ceruleanCircle.Web4MDA.FileServer.latest
 dependency com.ceruleanCircle.Web4MDA.Interface.latest
 dependency com.ceruleanCircle.Web4MDA.Process.latest
 
-class BrowserFolder extends DefaultFolder implements Process containedBy DefaultFolder {
+class BrowserFolder extends DefaultFolder implements Process nesting DefaultFolder {
 
   protected override property fileKind: new () => DefaultFile get {
     return BrowserFile;

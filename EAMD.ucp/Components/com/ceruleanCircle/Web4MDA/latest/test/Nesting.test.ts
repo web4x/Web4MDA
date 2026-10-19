@@ -11,7 +11,8 @@ import { EndKinds } from './EndKinds.js';
  * oopPO RULING 8668ce9a0 — kind `nesting` (UML nestedClassifier): the component OWNS its implementation class; a NON-FIELD
  * kind (never a field, drawn as a line), name '' by definition, multiplicity implicit 1; source = the implementation class,
  * target = the owning component. Everything below is DERIVED from the catalog by KIND — never a list of classes.
- * The failable SEEDS of the structural name rule (unnamed field kind RED, named non-field kind RED) are oopTester's (ruling).
+ * NAME RULE as NARROWED by oopPO (fcaa1236c): a FIELD kind MUST be named; a NON-FIELD kind MAY carry a label (measured 606
+ * do: 'extends X', 'uses X' …, no strip); `nesting` is unnamed. The failable SEEDS of the name rule are oopTester's (ruling).
  */
 describe('nesting (RULING 8668ce9a0): a non-field kind, unnamed, rendered only by the diagram languages', () => {
   const catalog = new M1Catalog().init();

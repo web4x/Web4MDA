@@ -5,7 +5,7 @@ dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.FileModel.latest
 
-class NodeJSFile extends DefaultFile containedBy DefaultFile {
+class NodeJSFile extends DefaultFile nesting DefaultFile {
 
   static isMissing(error: unknown): boolean {
     return error instanceof Error && Reflect.get(error, 'code') === 'ENOENT';

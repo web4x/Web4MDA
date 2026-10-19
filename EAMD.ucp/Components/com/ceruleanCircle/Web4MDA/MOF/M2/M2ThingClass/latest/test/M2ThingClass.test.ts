@@ -77,7 +77,7 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     expect(headerOf('Web4MDA')).toBe('class Web4MDA extends UcpComponent<Web4MDAModel> {');
     expect(headerOf('DefaultFolder')).toBe('class DefaultFolder extends UcpComponent<FileModel> implements Folder {');
     expect(headerOf('SecureTransport')).toBe('class SecureTransport extends TaggedComponent<SecureTransportModel> {');
-    expect(headerOf('FileServer')).toBe('class FileServer extends UcpComponent<FileServerModel> containedBy DefaultFolder {');
+    expect(headerOf('FileServer')).toBe('class FileServer extends UcpComponent<FileServerModel> nesting DefaultFolder {');
     expect(headerOf('M3Method')).toBe('class M3Method extends M3Element<MethodModel> {');
   });
 
@@ -117,13 +117,13 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     }
   });
 
-  it('CLASS-LEVEL relationships are header clauses (oopPO F4/F5), each target once — on an interface too: a role-less containedBy (rule 12)', () => {
+  it('CLASS-LEVEL relationships are header clauses (oopPO F4/F5), each target once — on an interface too: a nesting end (rule 12, keyword nesting: RULING 8668ce9a0 + fcaa1236c)', () => {
     const m1s = thing().createExisting(catalog);
     const headerOf = (name: string): string => (m1s.find((m) => m.name === name)?.toSource() ?? '').split('\n').find((l) => header.test(l)) ?? '';
-    expect(headerOf('BrowserFile')).toMatch(/ containedBy DefaultFile \{$/);
+    expect(headerOf('BrowserFile')).toMatch(/ nesting DefaultFile \{$/);
     expect(headerOf('M2AbstractClass')).toMatch(/ instanceOf M3Class \{$/);
-    expect((headerOf('FileServer').match(/ containedBy /g) ?? []).length).toBe(1);
-    expect(headerOf('FileServerModel')).toBe('interface FileServerModel extends ItemModel containedBy DefaultFolder {'); // rule 12 (oopPO 2026-10-03): the model CARRIES its containedBy (Tron's relationship-unit ruling, MA3)
+    expect((headerOf('FileServer').match(/ nesting /g) ?? []).length).toBe(1);
+    expect(headerOf('FileServerModel')).toBe('interface FileServerModel extends ItemModel nesting DefaultFolder {'); // rule 12 (oopPO 2026-10-03): the model CARRIES its containedBy (Tron's relationship-unit ruling, MA3)
   });
 
   it('held(c) names the HELD facts, translated(c) the TRANSLATION facts — none of them rendered', () => {
