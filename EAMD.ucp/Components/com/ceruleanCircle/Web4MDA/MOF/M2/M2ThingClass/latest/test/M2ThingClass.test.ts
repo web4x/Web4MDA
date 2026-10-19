@@ -123,7 +123,7 @@ describe('M2ThingClass — the model serialized in pure Thinglish', () => {
     expect(headerOf('BrowserFile')).toMatch(/ nesting DefaultFile \{$/);
     expect(headerOf('M2AbstractClass')).toMatch(/ instanceOf M3Class \{$/);
     expect((headerOf('FileServer').match(/ nesting /g) ?? []).length).toBe(1);
-    expect(headerOf('FileServerModel')).toBe('interface FileServerModel extends ItemModel nesting DefaultFolder {'); // rule 12 (oopPO 2026-10-03): the model CARRIES its containedBy (Tron's relationship-unit ruling, MA3)
+    expect(headerOf('FileServerModel')).toBe('interface FileServerModel extends ItemModel nesting DefaultFolder {'); // rule 12 (oopPO 2026-10-03): the model CARRIES its nesting end (Tron's relationship-unit ruling, MA3)
   });
 
   it('held(c) names the HELD facts, translated(c) the TRANSLATION facts — none of them rendered', () => {

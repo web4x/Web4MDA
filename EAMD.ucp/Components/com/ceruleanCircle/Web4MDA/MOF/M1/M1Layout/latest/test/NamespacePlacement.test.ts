@@ -319,7 +319,7 @@ describe('I4b F2 gate (oopTester, eamd-ucp rule 6): a SHARED unit lives in the S
   /** The component folder of an owner ('' = the Package itself, which encloses everything). */
   const folderOf = (layout: M1Layout, owner: string): string => (owner === 'Web4MDA' ? '' : `${layout.classFolder(owner, 'ts').path.split(`/${owner}/latest/`)[0]}/${owner}/`);
 
-  it('every unit whose owner does NOT enclose all its users carries an EXPLICIT earlier rule-6 fact (role-less containedBy, or an interface with ONE realiser)', () => {
+  it('every unit whose owner does NOT enclose all its users carries an EXPLICIT earlier rule-6 fact (a nesting end, or an interface with ONE realiser)', () => {
     const catalog = new M1Catalog().init();
     const layout = M1Layout.pathsOnly(catalog);
     const all = [...catalog.classes(), catalog.placedModel()];

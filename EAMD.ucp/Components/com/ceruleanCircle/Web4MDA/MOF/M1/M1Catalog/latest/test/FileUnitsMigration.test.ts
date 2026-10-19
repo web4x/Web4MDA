@@ -8,7 +8,7 @@ import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
  * File/Folder units migration gate (plan spec/plans/2026-10-01-file-units-integration.md, MA1-MA4) — oopTester.
  * Replaces FileUnitsMigrationM1 (346bccf, MA3 loosened in 200b4ae). The ONLY ground truth for owner, layer and type is
  * the plan's `## Target` table, PARSED here — no hand list of owners, units or types. The one explicit input is each
- * increment's CLAIM (which units it moved): M1 the Node pair, M2 the Browser pair. A unit with a role-less containedBy
+ * increment's CLAIM (which units it moved): M1 the Node pair, M2 the Browser pair. A unit with a nesting end
  * that the Target table does not place in that owner is a STRAY — RED, whatever increment we are in.
  * Every observation is derived from the real catalog model / real tree, never a source grep. MA5 = the spec-12 AC2/AC3
  * gates; MA6/MA7 are before/after comparisons measured in the gate run.
@@ -122,7 +122,7 @@ describe.each(Object.entries(MOVED_BY))('File/Folder migration %s · MA1-MA4 (oo
     }
   });
 
-  it('MA3 — owned FROM THE RELATIONSHIP: exactly one role-less containedBy to its Target owner, and ownerOf derives it', () => {
+  it('MA3 — owned FROM THE RELATIONSHIP: exactly one nesting end to its Target owner, and ownerOf derives it', () => {
     for (const m of moved) {
       expect(containedBy(m).map((r) => r.target), `${m} containedBy`).toEqual([plan.row(m)?.owner]);
       const c = model(m);
@@ -144,12 +144,12 @@ describe.each(Object.entries(MOVED_BY))('File/Folder migration %s · MA1-MA4 (oo
 });
 
 describe('File/Folder migration · MA3 no STRAY unit (oopTester)', () => {
-  it('every class with a role-less containedBy is a Target unit of exactly that owner — derived from the model, judged by the plan', () => {
+  it('every class with a nesting end is a Target unit of exactly that owner — derived from the model, judged by the plan', () => {
     const contained = classes.filter((c) => containedBy(c.name).length > 0);
     expect(contained.map((c) => c.name).sort(), 'the moved units are all contained').toEqual(expect.arrayContaining(MOVED));
     for (const c of contained) {
       const ends = containedBy(c.name).map((r) => r.target);
-      expect(ends.length, `${c.name}: exactly one role-less containedBy`).toBe(1);
+      expect(ends.length, `${c.name}: exactly one nesting end`).toBe(1);
       expect(ends[0], `${c.name}: owner must be its Target-table owner (stray / wrong owner = RED)`).toBe(plan.row(c.name)?.owner);
     }
   });
