@@ -41,6 +41,9 @@ LEFT: `centre -left-> n : uses`. RIGHT: `centre <-right- n : usedBy`. *Today:* u
 ### Rule 5 — EAM layers stack: layer 1 at the BOTTOM, layer 5 at the TOP — **PLANNED (R1b)**
 Tron 2026-10-14: *"make the eam layers stack above each other from 1 bottom to top 5 in the puml … layout link -down- to the next lower level."* The layer groups of a component diagram are chained by layout-only hidden links from each present layer to the next lower present one (`L5 -[hidden]down- L4 …`; absent layers skipped, the chain unbroken). PlantUML STEERS, it does not obey — so the acceptance is the RENDER: in every rendered `.component.svg` each layer group lies above the next lower one, measured from the SVG coordinates; a violating component is NAMED (a visible finding, never a silent pass).
 
+### Rule 6 — a NESTING end is a layout-neutral line — **PLANNED (nesting stack)**
+A `nesting` relationship ([mof.md](mof.md) relationship kinds) is drawn `Owner +-[norank]- Nested` — never a member line, never a field. *Reason (measured 2026-10-19):* PlantUML's plain nested-classifier connector `+--` re-ranks the owner and breaks rule 5's layer stack in `DefaultFile`/`DefaultFolder.component.svg`; `norank` keeps the line drawn without steering the layout. Mermaid: `Owner .. Nested : nested`. TS / ES2020 / OOSH emit nothing.
+
 ## Acceptance criteria (gates)
 
 | AC | What | Gate (failable — seed → RED by name) |
@@ -50,4 +53,5 @@ Tron 2026-10-14: *"make the eam layers stack above each other from 1 bottom to t
 | P3 | Rule 3: every in-diagram end has exactly one line carrying `"name multiplicity"` at its far end | drop one end's line → RED by class.end |
 | P4 | Rule 4: every LEFT edge carries `uses`, every RIGHT edge `usedBy` | strip one label → RED by component |
 | P5 | Rule 5: TEXT — the hidden chain exists, descending, no gap; RENDER — layer order holds in every rendered SVG (55 of 56; the package is the ruled skip) | reverse one link / reorder one layer → RED by component |
+| P6 | Rule 6: every `nesting` relationship renders exactly one `Owner +-[norank]- Nested` line and no member line; rule 5 still holds in every rendered SVG | seed a plain `+--` / a member line for one nested class → RED by class |
 | — | Built today: one `.component.puml` per component, centre/ABOVE/LEFT/RIGHT/BELOW node sets, three headers, server render real | `M1ComponentView.test.ts`, `M2PlantUmlClass.test.ts`, `M2PlantUmlClassComponent.test.ts` |
