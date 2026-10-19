@@ -8,7 +8,7 @@
     "icon": "symbol-misc",
     "badge": "M1",
     "description": "a Web4MDA unit",
-    "kind": "containedBy",
+    "kind": "nesting",
     "source": "BrowserFolder",
     "target": "DefaultFolder",
     "multiplicity": "1",

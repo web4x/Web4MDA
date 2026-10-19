@@ -468,7 +468,7 @@ export class FileServerDefinition {
         new RelationshipModel().init({
           uuid: '0a4bbb81-d310-44e0-9913-df7261e6fbbc',
           name: '',
-          kind: 'containedBy',
+          kind: 'nesting',
           source: 'FileServer',
           target: 'DefaultFolder',
           multiplicity: '1',

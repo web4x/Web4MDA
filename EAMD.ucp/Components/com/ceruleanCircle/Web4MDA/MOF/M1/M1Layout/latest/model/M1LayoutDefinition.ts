@@ -279,7 +279,7 @@ export class M1LayoutDefinition {
           returnType: 'string',
           body: [
             'if (c.name === this.packageName) return this.packageName;',
-            "const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');",
+            "const unit = c.relationships.find((r) => r.kind === 'nesting');",
             'if (unit !== undefined) return unit.target;',
             'if (this.isComponent(c.name)) return c.name;',
             'const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.ownsModel(k.name, c.name)).map((k) => k.name);',
@@ -946,8 +946,8 @@ export class M1LayoutDefinition {
           returnType: 'boolean',
           body: [
             'const known = this.componentFacts.get(name);',
-            'if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)',
-            "const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);",
+            'if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, nesting) — move() changes ONLY the namespace (P6)',
+            "const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'nesting') ?? false);",
             'this.componentFacts.set(name, component);',
             'return component;',
           ],

@@ -4,7 +4,7 @@ dependency com.ceruleanCircle.Web4MDA.Defaults.latest
 dependency com.ceruleanCircle.Web4MDA.ItemModel.latest
 
 interface RelationshipModel extends ItemModel {
-  attribute kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'derived' | '' = ''
+  attribute kind: 'contains' | 'containedBy' | 'part' | 'references' | 'generalization' | 'realization' | 'instanceOf' | 'dependency' | 'derived' | 'nesting' | '' = ''
   attribute source: string = ''
   attribute target: string = ''
   attribute multiplicity: '0..1' | '0..n' | '1' | '1..n' | '' = ''

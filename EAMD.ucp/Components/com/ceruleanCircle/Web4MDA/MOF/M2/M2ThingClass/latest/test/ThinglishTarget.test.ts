@@ -168,7 +168,7 @@ class FactInventory {
     return of.relationships.filter((r) => ['contains', 'containedBy', 'references'].includes(r.kind) && r.name !== '');
   }
   private headerClauses(): Rel[] {
-    return this.cls.relationships.filter((r) => r.kind === 'instanceOf' || (r.kind === 'containedBy' && r.name === ''));
+    return this.cls.relationships.filter((r) => r.kind === 'instanceOf' || r.kind === 'nesting');
   }
   /** The model types named as TYPE ARGUMENTS in a header type (`UcpComponent<Web4MDAModel>` → [Web4MDAModel]). */
   private modelArgs(type: string): string[] {

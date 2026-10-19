@@ -11,4 +11,5 @@ classDiagram
     +list() Promise<Array<DefaultFile | DefaultFolder>>
   }
   DefaultFolder <|-- BrowserFolder
+  DefaultFolder .. BrowserFolder : nested
   Process <|.. BrowserFolder

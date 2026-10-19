@@ -248,7 +248,7 @@ export class NodeJSFileDefinition {
         new RelationshipModel().init({
           uuid: 'dab1a29d-ba5b-4811-b0bf-bc83e5792b44',
           name: '',
-          kind: 'containedBy',
+          kind: 'nesting',
           source: 'NodeJSFile',
           target: 'DefaultFile',
           multiplicity: '1',

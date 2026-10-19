@@ -104,7 +104,7 @@ class Placement {
     const models = [...catalog.classes(), catalog.placedModel()];
     const byName = new Map(models.map((m) => [m.name, m]));
     const isComponent = (m: ClassModel): boolean => {
-      if (m.relationships.some((r) => r.kind === 'containedBy' && r.name === '')) return false; // a UNIT of its containedBy target (plan 2026-10-01, Tron: relationship unit) — it lives in that component, it is not one
+      if (m.relationships.some((r) => r.kind === 'nesting')) return false; // a UNIT of its containedBy target (plan 2026-10-01, Tron: relationship unit) — it lives in that component, it is not one
       let s = m.superclass.replace(/<.*/, '');
       while (s !== '') {
         if (s === 'UcpComponent') return true;

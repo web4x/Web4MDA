@@ -25,3 +25,4 @@ classDiagram
     +entries(folder)$ Promise<Array<{ name: string; kind: string }>>
   }
   UcpComponent <|-- FileServer
+  DefaultFolder .. FileServer : nested

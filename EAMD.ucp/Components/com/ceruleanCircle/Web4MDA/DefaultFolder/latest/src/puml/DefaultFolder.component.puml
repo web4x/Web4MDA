@@ -638,6 +638,10 @@ BrowserFolder -[norank]-|> DefaultFolder
 NodeJSFolder -up-|> DefaultFolder
 Namespace -up-|> DefaultFolder
 ScenarioIndex -up-|> DefaultFolder
+DefaultFolder +-[norank]- FileServer
+DefaultFolder +-[norank]- NodeJSFolder
+DefaultFolder +-[norank]- FileServerModel
+DefaultFolder +-[norank]- BrowserFolder
 UcpComponent *-- "children 0..n" UcpUnit
 Folder *-- "children 0..n" File
 UcpUnit --> "parent 0..1" Tree

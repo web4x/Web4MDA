@@ -259,12 +259,16 @@ Namespace <|-- Version
 Interface <|-- View
 UcpComponent <|-- Web4MDA : <Web4MDAModel>
 ItemModel <|-- Web4MDAModel
+DefaultFile +-[norank]- BrowserFile
+DefaultFolder +-[norank]- BrowserFolder
 ClassModel --> "imports 0..n" ImportModel
 ClassModel *-- "attributes 0..n" AttributeModel
 ClassModel *-- "methods 0..n" MethodModel
 ClassModel *-- "relationships 0..n" RelationshipModel
 ClassModel *-- "typeAliases 0..n" TypeAliasModel
 ClassModel *-- "states 0..n" StateModel
+DefaultFolder +-[norank]- FileServer
+DefaultFolder +-[norank]- FileServerModel
 Folder *-- "children 0..n" File
 InternetProfileModel *-- "objectKey 1" ObjectKey
 IorModel *-- "typeId 0..1" RepositoryId
@@ -273,6 +277,8 @@ LinkModel *-- "folder 0..1" DefaultFolder
 LinkModel *-- "ior 0..1" Ior
 MethodModel *-- "parameters 0..n" ParameterModel
 ModelUnit *-- "references 0..n" RelationshipModel
+DefaultFile +-[norank]- NodeJSFile
+DefaultFolder +-[norank]- NodeJSFolder
 ObjectKeyModel *-- "repositoryId 0..1" RepositoryId
 RepositoryIdModel *-- "namespace 1" Namespace
 RepositoryIdModel *-- "version 1" Version

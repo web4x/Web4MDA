@@ -10,4 +10,5 @@ classDiagram
     +copyTo(_target) Promise<this>
   }
   DefaultFile <|-- BrowserFile
+  DefaultFile .. BrowserFile : nested
   Process <|.. BrowserFile

@@ -165,7 +165,7 @@ export class M1Layout extends UcpComponent<FileModel> {
   /** The owner rules, in order (rule 6); memoised by ownerOf() per layout. */
   private decideOwner(c: ClassModel): string {
     if (c.name === this.packageName) return this.packageName;
-    const unit = c.relationships.find((r) => r.kind === 'containedBy' && r.name === '');
+    const unit = c.relationships.find((r) => r.kind === 'nesting');
     if (unit !== undefined) return unit.target;
     if (this.isComponent(c.name)) return c.name;
     const binders = [...this.models.values()].filter((k) => this.isComponent(k.name) && this.ownsModel(k.name, c.name)).map((k) => k.name);
@@ -419,8 +419,8 @@ export class M1Layout extends UcpComponent<FileModel> {
   /** A COMPONENT is a concrete descendant of UcpComponent: an abstract one is a shared base, never an instance folder. */
   isComponent(name: string): boolean {
     const known = this.componentFacts.get(name);
-    if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, containedBy) — move() changes ONLY the namespace (P6)
-    const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'containedBy' && r.name === '') ?? false);
+    if (known !== undefined) return known; // memoised by NAME: it reads only generalization facts (superclass chain, abstract, nesting) — move() changes ONLY the namespace (P6)
+    const component = name !== this.packageName && this.models.get(name)?.isAbstract !== true && this.descends(name, 'UcpComponent') && !(this.models.get(name)?.relationships.some((r) => r.kind === 'nesting') ?? false);
     this.componentFacts.set(name, component);
     return component;
   }

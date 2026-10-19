@@ -41,6 +41,7 @@ export class M2MermaidClass extends M2ES2020Class {
     lines.push(...this.memberLines(c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
+    for (const r of c.relationships.filter((x) => x.kind === 'nesting')) lines.push(`  ${this.bare(r.target)} .. ${c.name} : nested`);
     for (const i of c.interfaces) lines.push(`  ${this.bare(i)} <|.. ${c.name}`);
     return lines.join('\n') + '\n';
   }
@@ -51,6 +52,7 @@ export class M2MermaidClass extends M2ES2020Class {
     lines.push(...this.memberLines(c));
     lines.push('  }');
     if (c.superclass !== '') lines.push(`  ${this.bare(c.superclass)} <|-- ${c.name}`);
+    for (const r of c.relationships.filter((x) => x.kind === 'nesting')) lines.push(`  ${this.bare(r.target)} .. ${c.name} : nested`);
     return lines.join('\n') + '\n';
   }
 

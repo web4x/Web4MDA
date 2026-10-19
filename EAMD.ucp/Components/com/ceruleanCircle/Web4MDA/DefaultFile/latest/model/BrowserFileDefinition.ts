@@ -141,7 +141,7 @@ export class BrowserFileDefinition {
         new RelationshipModel().init({
           uuid: 'bb39293a-94f3-4603-942c-a8b87d670749',
           name: '',
-          kind: 'containedBy',
+          kind: 'nesting',
           source: 'BrowserFile',
           target: 'DefaultFile',
           multiplicity: '1',

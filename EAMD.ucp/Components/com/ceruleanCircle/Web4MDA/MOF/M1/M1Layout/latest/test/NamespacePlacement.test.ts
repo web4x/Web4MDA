@@ -334,7 +334,7 @@ describe('I4b F2 gate (oopTester, eamd-ucp rule 6): a SHARED unit lives in the S
       const of = folderOf(layout, owner);
       const outside = userOwners.filter((u) => of !== '' && u !== owner && (u === 'Web4MDA' || !folderOf(layout, u).startsWith(of)));
       if (outside.length === 0) continue;
-      const containedBy = c.relationships.some((r) => r.kind === 'containedBy' && r.name === '');
+      const containedBy = c.relationships.some((r) => r.kind === 'nesting');
       const realisers = all.filter((k) => k.interfaces.map((i) => i.replace(/<.*>$/, '')).includes(c.name)).map((k) => k.name);
       const oneRealiser = c.isInterface && realisers.length === 1 && realisers[0] === owner;
       if (!containedBy && !oneRealiser) unexplained.push(`${c.name} in ${owner}, used from ${outside.join(',')}`);

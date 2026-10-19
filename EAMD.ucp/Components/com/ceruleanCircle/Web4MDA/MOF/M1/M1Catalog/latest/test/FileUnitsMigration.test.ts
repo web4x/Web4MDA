@@ -72,7 +72,7 @@ const classes = catalog.classes();
 const layout = catalog.homeLayout('');
 const model = (name: string) => classes.find((c) => c.name === name);
 const bare = (type: string): string => type.replace(/<.*>$/, '');
-const containedBy = (name: string) => (model(name)?.relationships ?? []).filter((r) => r.kind === 'containedBy' && r.name === '');
+const containedBy = (name: string) => (model(name)?.relationships ?? []).filter((r) => r.kind === 'nesting');
 
 /** The component directories under a root, by name -> path: a directory that holds a `latest` version (derived walk). */
 const components = (dir: string, out = new Map<string, string>()): Map<string, string> => {

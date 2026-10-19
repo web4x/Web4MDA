@@ -32,9 +32,11 @@ export class EndKinds {
    * RelationshipModel.kind, never by the relationship's name (measured on RUN B at 4184dab10: 85 of 107 catalog relationships
    * are lines such as 'extends ItemModel' / 'uses ItemModel' - the old toJSON-key filter dropped them SILENTLY; now they are a
    * counted bucket. The earlier 86 'in no bucket' = these 85 lines + the 1 nameless FileServerModel end).
+   * `nesting` (oopPO RULING 8668ce9a0, UML nestedClassifier: the implementation class nested in its owning component) is a
+   * NON-FIELD kind too — never a field, drawn as a line — so the 6 former nameless containedBy ends are counted as lines.
    */
   static isEnd(kind: string): boolean {
-    return !['generalization', 'realization', 'instanceOf', 'dependency'].includes(kind);
+    return !['generalization', 'realization', 'instanceOf', 'dependency', 'nesting'].includes(kind);
   }
 
   /**

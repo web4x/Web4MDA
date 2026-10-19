@@ -415,6 +415,8 @@ DefaultFile <-right- OoshUnit : usedBy
 DefaultFile <-right- M1Catalog : usedBy
 BrowserFile -[norank]-|> DefaultFile
 NodeJSFile -up-|> DefaultFile
+DefaultFile +-[norank]- NodeJSFile
+DefaultFile +-[norank]- BrowserFile
 UcpComponent *-- "children 0..n" UcpUnit
 UcpUnit --> "parent 0..1" Tree
 Folder *-- "children 0..n" File
