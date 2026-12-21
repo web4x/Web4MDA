@@ -103,7 +103,7 @@ export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
 
   private async served(): Promise<boolean> {
     const child = await import('node:child_process');
-    const dir = decodeURIComponent(new URL('../../../../test/gen/plantuml/', import.meta.url).pathname).replace(/\/$/, '');
+    const dir = decodeURIComponent(new URL('../../../../../latest/test/gen/plantuml/', import.meta.url).pathname).replace(/\/$/, '');
     const jar = new NodeJSFile().init({
       name: `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}`,
     });
