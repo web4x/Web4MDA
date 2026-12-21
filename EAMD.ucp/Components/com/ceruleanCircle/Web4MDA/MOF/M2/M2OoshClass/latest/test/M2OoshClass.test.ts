@@ -86,6 +86,60 @@ describe('M2OoshClass — OOSH as a Web4MDA generation target (spec/oosh-mda.md)
     expect(c.methods.find((m) => m.name === 'workspace.set.completion.path')?.body).toEqual(['compgen -d "$1";']);
   });
 
+  it('READS braces inside a COMMENT as text: a full-line comment never opens or closes a method body (oo.method.delete, /root/oosh/oo l.3399)', () => {
+    // A `}` in a comment closed the body early (the next code line was refused as "not modelled");
+    // a `{` in a comment never closed it (the next method was silently swallowed). Bash ignores both.
+    const src = `greeter.drop() # <name> # removes a block
+{
+  # built on: replace block <file> "<its first line>" "}" by ""
+  local name="$1"
+  create.result 0 "$name"
+}
+
+greeter.keep() # <name> # keeps a block
+{
+  # an unbalanced { in prose
+  echo "kept"
+}
+`;
+    const c = new M2OoshClass().init().parse('greeter', src);
+    expect(c.methods.map((m) => m.name)).toEqual(['drop', 'keep']);
+    expect(c.methods.find((m) => m.name === 'drop')?.body.join('\n')).toContain('local name="$1"');
+    expect(c.methods.find((m) => m.name === 'keep')?.body.join('\n')).toContain('echo "kept"');
+  });
+
+  it('READS braces inside QUOTES and HEREDOCS as text, across lines (private.oo.method.end.get awk program, oo l.3800-3812)', () => {
+    // a multi-line single-quoted awk program whose regexes carry unbalanced braces, then a heredoc with an apostrophe and a }
+    const src = `greeter.end.get() # <file> # echoes the end line
+{
+  START_LINE="$2" awk '
+    !found && $0 == s {
+      if ($0 ~ /}[[:space:]]*$/) { print; exit }
+      next
+    }
+    found && $0 ~ /^\\{.*}[[:space:]]*$/ { print; exit }
+  ' "$1"
+}
+
+greeter.note() # # writes a note
+{
+  cat <<EOF
+don't close here }
+EOF
+  echo "after"
+}
+
+greeter.last() # # stays a method
+{
+  echo "last"
+}
+`;
+    const c = new M2OoshClass().init().parse('greeter', src);
+    expect(c.methods.map((m) => m.name)).toEqual(['end.get', 'note', 'last']);
+    expect(c.methods.find((m) => m.name === 'end.get')?.body.join('\n')).toContain(`' "$1"`);
+    expect(c.methods.find((m) => m.name === 'note')?.body.join('\n')).toContain('echo "after"');
+  });
+
   it('ROUND-TRIP: render(parse(x)) is a fixed point — parsing generated OOSH regenerates it identically', () => {
     const lang = new M2OoshClass().init();
     const g1 = lang.create(lang.parse('greeter', FIXTURE)).toSource();

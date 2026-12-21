@@ -243,10 +243,42 @@ export class M2OoshClass extends M2ES2020Class {
   captureBody(lines, braceLine, braceLineText) {
     const body = [];
     let depth = 0;
+    const scan = { quote: '', heredoc: '', dash: false }; // bash lexical state, carried across lines: a brace counts only OUTSIDE quotes, comments and heredoc bodies
     for (let k = braceLine; k < lines.length; k += 1) {
       const text = k === braceLine ? braceLineText : (lines[k] ?? '');
-      const opens = (text.match(/{/g) ?? []).length;
-      const closes = (text.match(/}/g) ?? []).length;
+      let opens = 0;
+      let closes = 0;
+      if (scan.heredoc !== '') {
+        if ((scan.dash ? text.replace(/^\t+/, '') : text) === scan.heredoc) scan.heredoc = '';
+      } else {
+        let pending = '';
+        for (let i = 0; i < text.length; i += 1) {
+          const ch = text.charAt(i);
+          if (scan.quote === "'") {
+            if (ch === "'") scan.quote = '';
+          } else if (ch === '\\') {
+            i += 1;
+          } else if (scan.quote === '"') {
+            if (ch === '"') scan.quote = '';
+          } else if (ch === "'" || ch === '"') {
+            scan.quote = ch;
+          } else if (ch === '#' && (i === 0 || /\s/.test(text.charAt(i - 1)))) {
+            break;
+          } else if (ch === '<' && text.startsWith('<<', i) && !text.startsWith('<<<', i)) {
+            const h = /^<<(-?)\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?/.exec(text.slice(i));
+            if (h !== null) {
+              pending = h[2] ?? '';
+              scan.dash = h[1] === '-';
+              i += h[0].length - 1;
+            }
+          } else if (ch === '{') {
+            opens += 1;
+          } else if (ch === '}') {
+            closes += 1;
+          }
+        }
+        if (pending !== '') scan.heredoc = pending;
+      }
       if (k === braceLine) {
         depth = opens - closes;
         if (depth <= 0) {
