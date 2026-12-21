@@ -14,7 +14,7 @@
     "isRest": false,
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractParameter/latest/message.f7fe6715-4d68-44c4-b37a-15a1f0e93151.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/PlantUmlServerError/M2AbstractParameter/init.message.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServerError/M2AbstractParameter/init.message.scenario.json"
     ],
     "copies": []
   },

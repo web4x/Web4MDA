@@ -1,6 +1,6 @@
 namespace com.ceruleanCircle.Web4MDA
 
-class PlantUmlServerError extends Error {
+class PlantUmlServerError extends Error containedBy PlantUmlServer {
   private attribute model = {}
   private attribute initialized = false
 

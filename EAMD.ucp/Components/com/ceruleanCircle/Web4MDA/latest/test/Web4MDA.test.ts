@@ -1,7 +1,7 @@
 import { format } from 'node:util';
 import { describe, expect, it, vi } from 'vitest';
 import { Model } from '../src/ts/EAM/layer3/Model.js';
-import { PlantUmlServerError } from '../src/ts/EAM/layer2/PlantUmlServerError.js';
+import { PlantUmlServerError } from '../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServerError.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Web4MDAModel } from '../src/ts/EAM/layer3/Web4MDAModel.js';
 import { Web4MDADefinition } from '../model/Web4MDADefinition.js';

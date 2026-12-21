@@ -1,6 +1,6 @@
 import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/ts/EAM/layer2/NodeJSFile.js';
 import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/ts/EAM/layer2/NodeJSFolder.js';
-import { PlantUmlServerError } from '../../../../../../latest/src/ts/EAM/layer2/PlantUmlServerError.js';
+import { PlantUmlServerError } from './PlantUmlServerError.js';
 import { PlantUmlServerModel } from '../layer3/PlantUmlServerModel.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 

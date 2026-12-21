@@ -22,7 +22,7 @@
     "typeParameters": [],
     "links": [
       "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/isInitialized.0ab738a7-0e3d-45fc-9f89-9f965e265575.scenario.json",
-      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/PlantUmlServerError/M2AbstractMethod/isInitialized.scenario.json"
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServerError/M2AbstractMethod/isInitialized.scenario.json"
     ],
     "copies": []
   },

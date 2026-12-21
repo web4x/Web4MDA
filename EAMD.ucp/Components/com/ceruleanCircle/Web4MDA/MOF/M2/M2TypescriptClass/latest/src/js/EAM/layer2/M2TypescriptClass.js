@@ -131,7 +131,7 @@ export class M2TypescriptClass extends M2ES2020Class {
   }
 
   overrideKeyword(c) {
-    return c.superclass === '' ? '' : 'override ';
+    return c.superclass !== '' && this.owners()[this.bare(c.superclass)] !== undefined ? 'override ' : '';
   }
 
   typeParametersReturnType() {

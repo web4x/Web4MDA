@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title Web4MDA component: 34 units, 9 above, 8 left, 52 right, 0 below
+title Web4MDA component: 33 units, 9 above, 8 left, 52 right, 0 below
 package "Web4MDA component" {
 package "layer3" as layer3 {
 class AttributeModel {
@@ -353,18 +353,6 @@ class NodeShell {
   +run(command: string): Promise<number>
   +install(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
-}
-class PlantUmlServerError {
-  == Attributes ==
-  -model
-  -initialized: boolean
-  == Properties ==
-  +isInitialized: boolean
-  == Relationships ==
-  == Collections ==
-  == Methods ==
-  +constructor()
-  +init(message: string): this
 }
 class SpecIteration {
   == Attributes ==

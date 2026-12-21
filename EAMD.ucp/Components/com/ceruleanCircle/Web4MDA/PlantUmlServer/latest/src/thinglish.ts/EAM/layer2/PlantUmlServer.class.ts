@@ -1,6 +1,6 @@
 import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.ts/EAM/layer2/NodeJSFile.class.js';
 import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/NodeJSFolder.class.js';
-import { PlantUmlServerError } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/PlantUmlServerError.class.js';
+import { PlantUmlServerError } from './PlantUmlServerError.class.js';
 import { PlantUmlServerModel } from '../layer3/PlantUmlServerModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.ts/EAM/layer2/UcpComponent.class.js';
 
@@ -104,11 +104,17 @@ export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
   private async served(): Promise<boolean> {
     const child = await import('node:child_process');
     const dir = decodeURIComponent(new URL('../../../../test/gen/plantuml/', import.meta.url).pathname).replace(/\/$/, '');
-    const jar = new NodeJSFile().init({ name: `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}` });
+    const jar = new NodeJSFile().init({
+      name: `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}`,
+    });
     if (!(await jar.exists())) {
       const res = await fetch(this.model.jar ?? '');
       if (!res.ok) return false;
-      await new NodeJSFolder().init({ name: dir }).create();
+      await new NodeJSFolder()
+        .init({
+          name: dir,
+        })
+        .create();
       await jar.writeBytes(new Uint8Array(await res.arrayBuffer()));
     }
     child.spawn('java', ['-jar', jar.path, `-picoweb:${this.port}`], { detached: true, stdio: 'ignore' }).unref();

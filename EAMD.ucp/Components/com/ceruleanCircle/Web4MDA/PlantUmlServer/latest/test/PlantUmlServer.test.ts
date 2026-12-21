@@ -3,7 +3,7 @@ import { createServer } from 'node:http';
 import { describe, expect, it } from 'vitest';
 import { Child } from '../../../latest/test/Child.js';
 import { Scratch } from '../../../latest/test/Scratch.js';
-import { PlantUmlServerError } from '../../../latest/src/ts/EAM/layer2/PlantUmlServerError.js';
+import { PlantUmlServerError } from '../src/ts/EAM/layer2/PlantUmlServerError.js';
 import { PlantUmlServer } from '../src/ts/EAM/layer2/PlantUmlServer.js';
 import { PlantUmlServerModel } from '../src/ts/EAM/layer3/PlantUmlServerModel.js';
 import { RadicalOopGate } from '../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';

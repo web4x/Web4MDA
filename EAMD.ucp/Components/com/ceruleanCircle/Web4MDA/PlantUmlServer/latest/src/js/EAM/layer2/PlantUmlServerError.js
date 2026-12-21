@@ -1,26 +1,26 @@
 export class PlantUmlServerError extends Error {
-  private model = {};
-  private initialized = false;
+  model = {};
+  initialized = false;
   constructor() {
     super();
   }
 
-  static override get namespace(): string {
+  static get namespace() {
     return 'com.ceruleanCircle.Web4MDA';
   }
 
-  static override get component(): string {
-    return 'com.ceruleanCircle.Web4MDA';
+  static get component() {
+    return 'com.ceruleanCircle.Web4MDA.PlantUmlServer';
   }
 
-  init(message: string = ''): this {
+  init(message = '') {
     this.name = 'PlantUmlServerError';
     this.message = message;
     this.initialized = true;
     return this;
   }
 
-  get isInitialized(): boolean {
+  get isInitialized() {
     return this.initialized;
   }
 }

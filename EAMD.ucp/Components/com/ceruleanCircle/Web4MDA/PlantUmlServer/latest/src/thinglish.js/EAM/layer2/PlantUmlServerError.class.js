@@ -10,7 +10,7 @@ export class PlantUmlServerError extends Error {
   }
 
   static get component() {
-    return 'com.ceruleanCircle.Web4MDA';
+    return 'com.ceruleanCircle.Web4MDA.PlantUmlServer';
   }
 
   init(message = '') {

@@ -1,6 +1,6 @@
 @startuml
 ' PlantUmlServer.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title PlantUmlServer component: 2 units, 9 above, 3 left, 5 right, 0 below
+title PlantUmlServer component: 3 units, 9 above, 3 left, 5 right, 0 below
 package "PlantUmlServer component" {
 package "layer3" as layer3 {
 class PlantUmlServerModel {
@@ -39,6 +39,18 @@ class PlantUmlServer {
   -output(program: string, args: string[]): Promise<string>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
+}
+class PlantUmlServerError {
+  == Attributes ==
+  -model
+  -initialized: boolean
+  == Properties ==
+  +isInitialized: boolean
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +init(message: string): this
 }
 }
 }

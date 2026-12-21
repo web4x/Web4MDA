@@ -13,7 +13,7 @@
     ],
     "returnType": "string",
     "body": [
-      "return c.superclass === '' ? '' : 'override ';"
+      "return c.superclass !== '' && this.owners()[this.bare(c.superclass)] !== undefined ? 'override ' : '';"
     ],
     "visibility": "protected",
     "isStatic": false,
