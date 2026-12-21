@@ -159,6 +159,7 @@ class Web4MDA <<component>> {
   -command(command: string): Promise<number>
   +npmPackage(): NpmPackage
   +main(): Promise<boolean>
+  -plantUml(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
 }
 class DefaultFile <<component>> {
@@ -532,6 +533,7 @@ class Web4MDA <<component>> {
   -command(command: string): Promise<number>
   +npmPackage(): NpmPackage
   +main(): Promise<boolean>
+  -plantUml(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
 }
 class M1ComponentView <<component>> {

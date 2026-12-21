@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/1bf4954f-9d67-4aa7-a568-40963d0f6b22",
+  "model": {
+    "uuid": "1bf4954f-9d67-4aa7-a568-40963d0f6b22",
+    "references": [],
+    "name": "wait",
+    "displayName": "wait",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "type": "",
+    "visibility": "public",
+    "initializer": "60",
+    "fallbacks": [],
+    "isOverride": false,
+    "isStatic": false,
+    "isReadonly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractAttribute/latest/wait.1bf4954f-9d67-4aa7-a568-40963d0f6b22.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServerModel/M2AbstractAttribute/wait.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/d6712228-0e19-43df-b868-88b08594ced2"
+}

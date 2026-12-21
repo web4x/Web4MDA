@@ -2,6 +2,7 @@ import { DefaultFile } from '../../../../../DefaultFile/latest/src/thinglish.ts/
 import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/thinglish.ts/EAM/layer2/DefaultFolder.class.js';
 import { NodeShell } from './NodeShell.class.js';
 import { NpmPackage } from '../../../../../NpmPackage/latest/src/thinglish.ts/EAM/layer2/NpmPackage.class.js';
+import { PlantUmlServer } from '../../../../../PlantUmlServer/latest/src/thinglish.ts/EAM/layer2/PlantUmlServer.class.js';
 import { UcpComponent } from './UcpComponent.class.js';
 import { Web4MDAModel } from '../layer3/Web4MDAModel.class.js';
 
@@ -113,10 +114,24 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
   async main(): Promise<boolean> {
     if (this.isNode) console.log(await this.npmPackage().write());
     if (!(await this.install())) return false;
+    if (this.isNode && !(await this.plantUml())) return false;
     const written = await this.generate();
     console.log(this.describe());
     console.log(`${written.length} generated targets`);
     return written.length === this.targets.length;
+  }
+
+  private async plantUml(): Promise<boolean> {
+    const server = new PlantUmlServer().init();
+    try {
+      console.log(`PlantUML server: ${await server.ensure()} at ${server.url}`);
+      return true;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      const node = globalThis.process;
+      if (node !== undefined) node.exitCode = 1;
+      return false;
+    }
   }
 
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {

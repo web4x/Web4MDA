@@ -1,0 +1,43 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/a0fcb607-8ac9-4405-8166-a459d9194d70",
+  "model": {
+    "uuid": "a0fcb607-8ac9-4405-8166-a459d9194d70",
+    "references": [],
+    "name": "served",
+    "displayName": "served",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [],
+    "returnType": "Promise<boolean>",
+    "body": [
+      "const fs = await import('node:fs');",
+      "const child = await import('node:child_process');",
+      "const dir = `${await new NodeShell().init().root()}/${this.model.cache ?? ''}`;",
+      "const jar = `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}`;",
+      "if (!fs.existsSync(jar)) {",
+      "  const res = await fetch(this.model.jar ?? '');",
+      "  if (!res.ok) return false;",
+      "  fs.mkdirSync(dir, { recursive: true });",
+      "  fs.writeFileSync(jar, new Uint8Array(await res.arrayBuffer()));",
+      "}",
+      "child.spawn('java', ['-jar', jar, `-picoweb:${this.port}`], { detached: true, stdio: 'ignore' }).unref();",
+      "this.model.url = `${this.url}/plantuml`;",
+      "if (globalThis.process !== undefined) globalThis.process.env['PLANTUML_SERVER'] = this.model.url;",
+      "return this.reachableWithin();"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/served.a0fcb607-8ac9-4405-8166-a459d9194d70.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/M2AbstractMethod/served.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"
+}

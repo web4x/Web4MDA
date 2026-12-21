@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/c4851bd4-1774-4d6a-9fea-8822cae7f28e",
+  "model": {
+    "uuid": "c4851bd4-1774-4d6a-9fea-8822cae7f28e",
+    "references": [],
+    "name": "command",
+    "displayName": "command",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/b14b98fb-aa9a-448d-b825-e2922f22e478",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/018c2364-76ab-4ef2-b324-b46de79c5ab0"
+    ],
+    "returnType": "Promise<number>",
+    "body": [
+      "const child = await import('node:child_process');",
+      "return child.spawnSync(program, args, { stdio: 'ignore' }).status ?? 1;"
+    ],
+    "visibility": "private",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/command.c4851bd4-1774-4d6a-9fea-8822cae7f28e.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/M2AbstractMethod/command.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"
+}

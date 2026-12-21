@@ -19,6 +19,7 @@ classDiagram
     -command(command) Promise<number>
     +npmPackage() NpmPackage
     +main() Promise<boolean>
+    -plantUml() Promise<boolean>
     +start(argv, entry)$ boolean
   }
   UcpComponent <|-- Web4MDA

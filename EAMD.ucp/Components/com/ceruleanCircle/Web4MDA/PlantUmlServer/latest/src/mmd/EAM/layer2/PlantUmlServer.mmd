@@ -3,11 +3,16 @@ classDiagram
   class PlantUmlServer {
     -string alphabet
     +url string
+    +port string
     +constructor()
     +encode(source) Promise<string>
     +svgUrl(source) Promise<string>
     +isReachable() Promise<boolean>
     +svg(source) Promise<string>
+    +ensure() Promise<string>
+    -reachableWithin() Promise<boolean>
+    -served() Promise<boolean>
+    -command(program, args) Promise<number>
     -deflate(bytes) Promise<Uint8Array>
     -char(n) string
   }

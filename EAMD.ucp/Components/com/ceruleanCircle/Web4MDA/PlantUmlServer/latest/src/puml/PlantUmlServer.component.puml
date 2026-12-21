@@ -1,11 +1,16 @@
 @startuml
 ' PlantUmlServer.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title PlantUmlServer component: 2 units, 9 above, 1 left, 4 right, 0 below
+title PlantUmlServer component: 2 units, 9 above, 1 left, 5 right, 0 below
 package "PlantUmlServer component" {
 package "layer3" as layer3 {
 class PlantUmlServerModel {
   == Attributes ==
   +url
+  +container: string
+  +image: string
+  +jar: string
+  +cache: string
+  +wait: number
   == Properties ==
   == Relationships ==
   == Collections ==
@@ -19,6 +24,7 @@ class PlantUmlServer {
   -alphabet: string
   == Properties ==
   +url: string
+  +port: string
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -27,6 +33,10 @@ class PlantUmlServer {
   +svgUrl(source: string): Promise<string>
   +isReachable(): Promise<boolean>
   +svg(source: string): Promise<string>
+  +ensure(): Promise<string>
+  -reachableWithin(): Promise<boolean>
+  -served(): Promise<boolean>
+  -command(program: string, args: string[]): Promise<number>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
 }
@@ -179,6 +189,34 @@ class Web4MDA <<component>> {
   -command(command: string): Promise<number>
   +npmPackage(): NpmPackage
   +main(): Promise<boolean>
+  -plantUml(): Promise<boolean>
+  +{static} start(argv: readonly string[], entry: string): boolean
+}
+class Web4MDA <<component>> {
+  == Attributes ==
+  +{static} running: Promise<boolean> | undefined
+  == Properties ==
+  +isNode: boolean
+  +steps: string[]
+  +targets: string[]
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +describe(): string
+  +sample(): DefaultFolder
+  -shell(): NodeShell | undefined
+  +install(): Promise<boolean>
+  +generate(): Promise<string[]>
+  +compile(): Promise<number>
+  +typecheck(): Promise<number>
+  +test(files: readonly string[]): Promise<number>
+  +verify(files: readonly string[]): Promise<boolean>
+  +clean(): Promise<number>
+  -command(command: string): Promise<number>
+  +npmPackage(): NpmPackage
+  +main(): Promise<boolean>
+  -plantUml(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
 }
 class M1ComponentView <<component>> {
@@ -301,6 +339,7 @@ File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
 PlantUmlServer -left-> Web4MDA : uses
+PlantUmlServer <-right- Web4MDA : usedBy
 PlantUmlServer <-right- M1ComponentView : usedBy
 PlantUmlServer <-right- M1Graph : usedBy
 PlantUmlServer <-right- M1Sample : usedBy

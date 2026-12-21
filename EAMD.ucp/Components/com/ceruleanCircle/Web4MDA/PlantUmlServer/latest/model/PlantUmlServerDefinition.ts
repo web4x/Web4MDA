@@ -142,7 +142,7 @@ export class PlantUmlServerDefinition {
             "  if (await this.reachableWithin()) return 'docker';",
             '}',
             "if ((await this.command('java', ['-version'])) === 0 && (await this.served())) return 'java';",
-            "throw new Error(`PlantUmlServer.ensure: no PlantUML server answers at ${this.url} and none could be provisioned. Remedies: start one there (docker run -d --name ${container} -p ${this.port}:8080 ${this.model.image ?? ''}), point PLANTUML_SERVER at a running server, or install docker or java (java serves the pinned ${this.model.jar ?? ''}).`);",
+            "throw new Error(`PlantUmlServer.ensure: no PlantUML server answers at ${this.url} and none could be provisioned. Remedies: upgrade docker to >= 20.10.10 (an older engine's seccomp profile stops the server's JVM), or run the server yourself with seccomp=unconfined (docker run -d --name ${container} --security-opt seccomp=unconfined -p ${this.port}:8080 ${this.model.image ?? ''}), or point PLANTUML_SERVER at a running server, or install java (it serves the pinned ${this.model.jar ?? ''}).`);",
           ],
           visibility: 'public',
           isAsync: true,

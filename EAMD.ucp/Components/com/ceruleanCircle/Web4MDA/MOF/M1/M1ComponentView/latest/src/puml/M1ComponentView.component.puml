@@ -180,6 +180,7 @@ class Web4MDA <<component>> {
   -command(command: string): Promise<number>
   +npmPackage(): NpmPackage
   +main(): Promise<boolean>
+  -plantUml(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
 }
 class M1Catalog <<component>> {
@@ -334,6 +335,7 @@ class PlantUmlServer <<component>> {
   -alphabet: string
   == Properties ==
   +url: string
+  +port: string
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -342,6 +344,10 @@ class PlantUmlServer <<component>> {
   +svgUrl(source: string): Promise<string>
   +isReachable(): Promise<boolean>
   +svg(source: string): Promise<string>
+  +ensure(): Promise<string>
+  -reachableWithin(): Promise<boolean>
+  -served(): Promise<boolean>
+  -command(program: string, args: string[]): Promise<number>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
 }

@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title Web4MDA component: 33 units, 9 above, 7 left, 52 right, 0 below
+title Web4MDA component: 33 units, 9 above, 8 left, 52 right, 0 below
 package "Web4MDA component" {
 package "layer3" as layer3 {
 class AttributeModel {
@@ -444,6 +444,7 @@ class Web4MDA {
   -command(command: string): Promise<number>
   +npmPackage(): NpmPackage
   +main(): Promise<boolean>
+  -plantUml(): Promise<boolean>
   +{static} start(argv: readonly string[], entry: string): boolean
 }
 abstract class M3Element<M> {
@@ -582,6 +583,27 @@ class NpmPackage <<component>> {
   +{static} of(): NpmPackage
   +{static} dependency(uuid: string, name: string, range: string): NpmDependency
   +{static} start(argv: readonly string[], entry: string): boolean
+}
+class PlantUmlServer <<component>> {
+  == Attributes ==
+  -alphabet: string
+  == Properties ==
+  +url: string
+  +port: string
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +encode(source: string): Promise<string>
+  +svgUrl(source: string): Promise<string>
+  +isReachable(): Promise<boolean>
+  +svg(source: string): Promise<string>
+  +ensure(): Promise<string>
+  -reachableWithin(): Promise<boolean>
+  -served(): Promise<boolean>
+  -command(program: string, args: string[]): Promise<number>
+  -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
+  -char(n: number): string
 }
 class M2AbstractAttribute <<component>> {
   == Attributes ==
@@ -1306,6 +1328,7 @@ class PlantUmlServer <<component>> {
   -alphabet: string
   == Properties ==
   +url: string
+  +port: string
   == Relationships ==
   == Collections ==
   == Methods ==
@@ -1314,6 +1337,10 @@ class PlantUmlServer <<component>> {
   +svgUrl(source: string): Promise<string>
   +isReachable(): Promise<boolean>
   +svg(source: string): Promise<string>
+  +ensure(): Promise<string>
+  -reachableWithin(): Promise<boolean>
+  -served(): Promise<boolean>
+  -command(program: string, args: string[]): Promise<number>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
 }
@@ -1544,6 +1571,7 @@ Web4MDA -left-> M1Catalog : uses
 Web4MDA -left-> Ior : uses
 Web4MDA -left-> DefaultFolder : uses
 Web4MDA -left-> NpmPackage : uses
+Web4MDA -left-> PlantUmlServer : uses
 Web4MDA <-right- M2AbstractAttribute : usedBy
 Web4MDA <-right- M2ES2020Class : usedBy
 Web4MDA <-right- M2MermaidClass : usedBy

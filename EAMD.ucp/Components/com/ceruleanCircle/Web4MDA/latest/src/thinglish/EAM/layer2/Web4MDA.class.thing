@@ -4,6 +4,7 @@ dependency com.ceruleanCircle.Web4MDA.DefaultFile.latest
 dependency com.ceruleanCircle.Web4MDA.DefaultFolder.latest
 dependency com.ceruleanCircle.Web4MDA.NodeShell.latest
 dependency com.ceruleanCircle.Web4MDA.NpmPackage.latest
+dependency com.ceruleanCircle.Web4MDA.PlantUmlServer.latest
 dependency com.ceruleanCircle.Web4MDA.UcpComponent.latest
 dependency com.ceruleanCircle.Web4MDA.Web4MDAModel.latest
 
@@ -100,10 +101,24 @@ class Web4MDA extends UcpComponent<Web4MDAModel> {
   async main(): Promise<boolean> {
     if (this.isNode) console.log(await this.npmPackage().write());
     if (!(await this.install())) return false;
+    if (this.isNode && !(await this.plantUml())) return false;
     const written = await this.generate();
     console.log(this.describe());
     console.log(`${written.length} generated targets`);
     return written.length === this.targets.length;
+  }
+
+  private async plantUml(): Promise<boolean> {
+    const server = new PlantUmlServer().init();
+    try {
+      console.log(`PlantUML server: ${await server.ensure()} at ${server.url}`);
+      return true;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      const node = globalThis.process;
+      if (node !== undefined) node.exitCode = 1;
+      return false;
+    }
   }
 
   static override start(argv: readonly string[] = globalThis.process?.argv ?? [], entry: string = import.meta.url): boolean {

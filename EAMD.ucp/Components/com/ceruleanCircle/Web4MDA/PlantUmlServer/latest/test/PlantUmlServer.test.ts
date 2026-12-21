@@ -68,21 +68,40 @@ describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the se
     return new PlantUmlServer().init(model);
   };
 
-  it('REAL docker rung: run from the pinned image, then PRESENT (no duplicate), then START of the stopped container; the shared 8089 is untouched (skipped visibly without docker)', { timeout: 300000 }, async (ctx) => {
+  /** The docker ENGINE version, as [major, minor, patch]; an engine older than 20.10.10 stops the server's JVM (Tron ruling (b)). */
+  const engine = (): number[] => docker('version', '--format', '{{.Server.Version}}').out.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  const modern = (v: number[]): boolean => (v[0] ?? 0) * 1e6 + (v[1] ?? 0) * 1e3 + (v[2] ?? 0) >= 20010010;
+
+  it('RUNG 1: an ANSWERING server is USED, never duplicated — the default 8089, read-only: no container created or restarted (skipped visibly when nothing answers there)', async (ctx) => {
+    const server = new PlantUmlServer().init();
+    if (!(await server.isReachable())) ctx.skip();
+    const before = docker('ps', '-a', '-q').out;
+    const started = docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out;
+    expect(await server.ensure()).toBe('present');
+    expect(docker('ps', '-a', '-q').out).toBe(before); // no new container
+    expect(docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out).toBe(started); // nothing restarted
+  });
+
+  it('RUNG 2, REAL docker on a scratch port + container: a modern engine provisions it (run, then PRESENT, then START); an engine < 20.10.10 is ENV-LIMITED and DISCLOSED — the real outcome is the named error, and ensure() never adds seccomp=unconfined (Tron ruling (b)); the shared server is untouched (skipped visibly without docker)', { timeout: 300000 }, async (ctx) => {
     if (docker('info').status !== 0) ctx.skip();
     const shared = docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out; // '' when no shared one exists
     docker('rm', '-f', name); // idempotent pre-run sweep
     try {
-      const server = gated();
-      expect(await server.isReachable()).toBe(false); // nothing answers on the scratch port before
-      expect(await server.ensure()).toBe('docker'); // run from plantuml/plantuml-server:jetty, awaited
-      expect(await server.svg('@startuml\nclass Probe\n@enduml')).toMatch(/^<svg /);
-      expect(await gated().ensure()).toBe('present'); // already answering -> used, never a duplicate
-      expect(docker('ps', '-a', '-q', '--filter', `name=^/${name}$`).out.split('\n').filter(Boolean)).toHaveLength(1);
-      expect(docker('stop', name).status).toBe(0);
-      expect(await gated().isReachable()).toBe(false);
-      expect(await gated().ensure()).toBe('docker'); // the STOPPED container is started, not run twice
-      expect(docker('ps', '-a', '-q', '--filter', `name=^/${name}$`).out.split('\n').filter(Boolean)).toHaveLength(1);
+      expect(await gated().isReachable()).toBe(false); // nothing answers on the scratch port before
+      if (modern(engine())) {
+        expect(await gated().ensure()).toBe('docker'); // run from plantuml/plantuml-server:jetty, awaited
+        expect(await gated().svg('@startuml\nclass Probe\n@enduml')).toMatch(/^<svg /);
+        expect(await gated().ensure()).toBe('present'); // answering -> used, never a duplicate
+        expect(docker('stop', name).status).toBe(0);
+        expect(await gated().ensure()).toBe('docker'); // the STOPPED container is started, not run twice
+        expect(docker('ps', '-a', '-q', '--filter', `name=^/${name}$`).out.split('\n').filter(Boolean)).toHaveLength(1);
+      } else {
+        console.warn(`AC24 RUNG 2 ENV-LIMITED (disclosed, Tron ruling (b)): docker engine ${engine().join('.')} < 20.10.10 — its seccomp profile stops the server's JVM; asserting the named-error outcome instead of a running server.`);
+        const limited = gated();
+        (limited as unknown as { model: { wait: number } }).model.wait = 15; // the container exits at once: no need to wait the full bound
+        await expect(limited.ensure()).rejects.toThrow(/upgrade docker to >= 20\.10\.10.*run the server yourself with seccomp=unconfined/);
+        expect(docker('inspect', '--format', '{{.HostConfig.SecurityOpt}}', name).out).toMatch(/^(\[\]|<no value>|)$/); // the PLAIN command: ensure() added no seccomp option
+      }
       expect(docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out).toBe(shared); // the shared server was never touched
     } finally {
       docker('rm', '-f', name);
@@ -96,7 +115,7 @@ describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the se
     const path = process.env['PATH'];
     process.env['PATH'] = ''; // docker and java cannot be resolved: the real missing-tool path, not a mock
     try {
-      await expect(server.ensure()).rejects.toThrow(/^PlantUmlServer\.ensure: no PlantUML server answers at http:\/\/127\.0\.0\.1:1 and none could be provisioned\. Remedies: .*docker run -d --name plantuml-server -p 1:8080 plantuml\/plantuml-server:jetty.*PLANTUML_SERVER.*install docker or java/);
+      await expect(server.ensure()).rejects.toThrow(/^PlantUmlServer\.ensure: no PlantUML server answers at http:\/\/127\.0\.0\.1:1 and none could be provisioned\. Remedies: upgrade docker to >= 20\.10\.10 .*run the server yourself with seccomp=unconfined \(docker run -d --name plantuml-server --security-opt seccomp=unconfined -p 1:8080 plantuml\/plantuml-server:jetty\).*PLANTUML_SERVER.*install java/);
     } finally {
       process.env['PATH'] = path;
     }
