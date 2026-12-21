@@ -1,4 +1,6 @@
+import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { Child } from '../../../latest/test/Child.js';
 import { PlantUmlServerError } from '../../../latest/src/ts/EAM/layer2/PlantUmlServerError.js';
@@ -90,11 +92,14 @@ describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the se
       response.writeHead(request.url?.includes('/svg/') === true ? 200 : 404).end('<svg/>');
     });
     await new Promise<void>((resolve) => own.listen(18090, '127.0.0.1', resolve));
-    const before = docker('ps', '-a', '-q').out;
+    const rung1 = 'plantuml-server-ac24-rung1';
+    docker('rm', '-f', rung1); // idempotent pre-run sweep: absence below is then MEASURED, not inherited
     try {
-      expect(await scratch(18090, 'plantuml-server-ac24-rung1', 5).ensure()).toBe('present');
+      expect(await scratch(18090, rung1, 5).ensure()).toBe('present');
       expect(asked).toBeGreaterThan(0); // the answering server was USED
-      expect(docker('ps', '-a', '-q').out).toBe(before); // nothing created or started ('' = '' when there is no docker)
+      // nothing created or started: the ONLY container this rung could provision does not exist (scoped to it, so a
+      // peer's unrelated container can never turn this RED; '' when there is no docker)
+      expect(docker('ps', '-a', '-q', '--filter', `name=^/${rung1}$`).out).toBe('');
     } finally {
       await new Promise((resolve) => own.close(resolve));
     }
@@ -188,13 +193,18 @@ describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the se
   it('JAVA rung: the pinned jar, cached through the file units, served by picoweb (VISIBLE SKIP "UNMEASURED: no java" — oopTester F4, Tron ruling (b))', { timeout: 300000 }, async (ctx) => {
     if (Child.spawnSync('java', ['-version']).status !== 0) ctx.skip('UNMEASURED: no java on this host (Tron ruling (b))');
     const java = `${Child.spawnSync('sh', ['-c', 'command -v java'], { encoding: 'utf8' }).stdout ?? ''}`.trim();
+    // a PATH holding ONLY java: java's own directory (e.g. /usr/bin) would also resolve docker, and the docker rung would answer first
+    const only = mkdtempSync(`${tmpdir()}/plantuml-ac24-java-path-`);
+    symlinkSync(java, `${only}/java`);
     const path = process.env['PATH'];
-    process.env['PATH'] = java.slice(0, java.lastIndexOf('/')); // java resolvable, docker not: the java rung is the one that answers
+    process.env['PATH'] = only; // java resolvable, docker NOT — by construction: the java rung is the one that answers
     try {
+      expect(Child.spawnSync('docker', ['info']).status).not.toBe(0); // the isolation itself is measured, not assumed
       expect(await scratch(18093, 'plantuml-server-ac24-java', 60).ensure()).toBe('java');
     } finally {
       process.env['PATH'] = path;
       Child.spawnSync('pkill', ['-f', 'picoweb:18093']);
+      rmSync(only, { recursive: true, force: true });
     }
   });
 

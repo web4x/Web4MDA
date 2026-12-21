@@ -1,5 +1,7 @@
+import { format } from 'node:util';
 import { describe, expect, it, vi } from 'vitest';
 import { Model } from '../src/ts/EAM/layer3/Model.js';
+import { PlantUmlServerError } from '../src/ts/EAM/layer2/PlantUmlServerError.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Web4MDAModel } from '../src/ts/EAM/layer3/Web4MDAModel.js';
 import { Web4MDADefinition } from '../model/Web4MDADefinition.js';
@@ -74,6 +76,8 @@ describe('Web4MDA', () => {
 });
 
 describe('Web4MDA · AC24 (spec/bootstrap.md): the PlantUML server is ensured BEFORE generate, by its ONE owner', () => {
+  /** A stack-frame line as Node prints one ("    at fn (file:…:12:3)"); ONE matcher for the gate and its failability arm. */
+  const noStackFrame = /\n\s+at |^\s*at .*:\d+:\d+/m;
   /** Does `main()` ensure the server (through plantUml -> PlantUmlServer.ensure) strictly before it generates? */
   const ensuresFirst = (body: readonly string[]): boolean => {
     const ensure = body.findIndex((l) => l.includes('this.plantUml()'));
@@ -97,9 +101,15 @@ describe('Web4MDA · AC24 (spec/bootstrap.md): the PlantUML server is ensured BE
     expect(ensuresFirst(body.filter((l) => !l.includes('this.plantUml()')))).toBe(false);
   });
 
+  it('the F6 instrument SEES a stack: console formatting of an Error object prints frames the no-stack matcher catches (failability)', () => {
+    const printed = format(new PlantUmlServerError().init('a cause')); // what console.error would write for the OBJECT
+    expect(printed).toMatch(noStackFrame); // a regression to console.error(error) is RED, not hidden
+    expect(format('PlantUmlServer.ensure: a cause')).not.toMatch(noStackFrame); // the message alone has none
+  });
+
   it('a failure is ONE named line on stderr, NO stack-frame lines, exit code 1 — asserted on what plantUml() really prints (oopTester F6)', async () => {
     const lines: string[] = [];
-    const error = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => void lines.push(args.map(String).join(' ')));
+    const error = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => void lines.push(format(...args))); // EXACTLY what console writes
     const path = process.env['PATH'];
     const server = process.env['PLANTUML_SERVER'];
     const exitCode = process.exitCode;
@@ -111,7 +121,7 @@ describe('Web4MDA · AC24 (spec/bootstrap.md): the PlantUML server is ensured BE
       expect(process.exitCode).toBe(1);
       expect(lines).toHaveLength(1);
       expect(lines[0]).toContain('PlantUmlServer.ensure: no PlantUML server answers at http://127.0.0.1:1');
-      expect(lines.join('\n')).not.toMatch(/\n\s+at |^\s*at .*:\d+:\d+/m); // no stack frame anywhere
+      expect(lines.join('\n')).not.toMatch(noStackFrame); // no stack frame anywhere
     } finally {
       process.env['PATH'] = path;
       if (server === undefined) delete process.env['PLANTUML_SERVER'];
