@@ -7,13 +7,16 @@ import { M1Catalog } from '../src/ts/EAM/layer2/M1Catalog.js';
 /**
  * File/Folder units migration gate (plan spec/plans/2026-10-01-file-units-integration.md, MA1-MA4) — oopTester.
  * Replaces FileUnitsMigrationM1 (346bccf, MA3 loosened in 200b4ae). The ONLY ground truth for owner, layer and type is
- * the plan's `## Target` table, PARSED here — no hand list of owners, units or types. The one explicit input is each
+ * the `## Target` placement tables of ALL specs (oopPO ruling (2), plan c7e7faf50: AC24 records its OWN placement in
+ * spec/bootstrap.md), FOUND by scanning spec/ — never a hand list of files — and PARSED here: no hand list of owners,
+ * units or types. A placement table is an EXACT `## Target` section whose table header starts with `Unit`; prose such as
+ * `## Target direction`, or a layout block under `## Target`, contributes nothing. The one explicit input is each
  * increment's CLAIM (which units it moved): M1 the Node pair, M2 the Browser pair. A unit with a role-less containedBy
  * that the Target table does not place in that owner is a STRAY — RED, whatever increment we are in.
  * Every observation is derived from the real catalog model / real tree, never a source grep. MA5 = the spec-12 AC2/AC3
  * gates; MA6/MA7 are before/after comparisons measured in the gate run.
  */
-const PLAN = 'spec/plans/2026-10-01-file-units-integration.md';
+const SPECS = 'spec'; // scanned: every .md under it
 const MOVED_BY = { M1: ['NodeJSFile', 'NodeJSFolder'], M2: ['BrowserFile', 'BrowserFolder'], M3: ['FileServer', 'FileServerModel'] } as const; // the increments' claims
 const MOVED: string[] = Object.values(MOVED_BY).flat();
 
@@ -29,17 +32,42 @@ class TargetRow {
   constructor() {}
 }
 
-/** The plan's `## Target` table, parsed from the spec on disk (the gate's oracle). */
+/** Every `## Target` placement table of every spec, found by scanning `spec/` (the gate's oracle). */
 class PlanTarget {
   private rows: TargetRow[] = [];
+  private files: string[] = [];
   constructor() {}
-  init(path: string = PLAN): this {
-    const lines = readFileSync(path, 'utf8').split('\n');
-    const start = lines.findIndex((l) => /^## Target\b/.test(l));
-    for (const line of lines.slice(start + 1)) {
+  init(root: string = SPECS): this {
+    for (const path of this.specs(root)) {
+      const lines = readFileSync(path, 'utf8').split('\n');
+      const before = this.rows.length;
+      // EVERY exact `## Target` section of the file: never only the first, never a prefix match (`## Target direction`)
+      lines.forEach((line, at) => {
+        if (/^## Target\s*$/.test(line)) this.parse(lines.slice(at + 1));
+      });
+      if (this.rows.length > before) this.files.push(path);
+    }
+    return this;
+  }
+  /** Every .md under the spec root (a derived walk, never a hand list). */
+  private specs(dir: string): string[] {
+    return readdirSync(dir).flatMap((entry) => {
+      const path = join(dir, entry);
+      if (statSync(path).isDirectory()) return this.specs(path);
+      return path.endsWith('.md') ? [path] : [];
+    });
+  }
+  /** The rows of ONE `## Target` section: only rows under a table header whose first cell is `Unit`. */
+  private parse(section: string[]): void {
+    let placement = false;
+    for (const line of section) {
       if (/^## /.test(line)) break;
       const cells = line.split('|').slice(1, -1).map((c) => c.trim());
-      if (cells.length < 4 || /^-+$/.test(cells[0] ?? '') || cells[0] === 'Unit') continue;
+      if (cells[0] === 'Unit') {
+        placement = true;
+        continue;
+      }
+      if (!placement || cells.length < 4 || /^-+$/.test(cells[0] ?? '')) continue;
       const [unitCell = '', ownerCell = '', layerCell = '', typeCell = ''] = cells;
       const owner = /\*\*(\w+)\*\*/.exec(ownerCell)?.[1] ?? '';
       const names = [...unitCell.matchAll(/`(\w+)`/g)].map((m) => m[1] ?? '');
@@ -56,10 +84,20 @@ class PlanTarget {
         this.rows.push(row);
       });
     }
-    return this;
   }
   get units(): TargetRow[] {
     return this.rows;
+  }
+  /** The specs that contributed placement rows (derived, never listed). */
+  get sources(): string[] {
+    return this.files;
+  }
+  /** Units placed by more than one row, across all specs: an ambiguous placement. */
+  get duplicates(): string[] {
+    const seen = new Set<string>();
+    const twice = new Set<string>();
+    for (const r of this.rows) (seen.has(r.unit) ? twice : seen).add(r.unit);
+    return [...twice];
   }
   row(unit: string): TargetRow | undefined {
     return this.rows.find((r) => r.unit === unit);
@@ -87,7 +125,10 @@ const components = (dir: string, out = new Map<string, string>()): Map<string, s
 
 describe('File/Folder migration · oracle: the plan Target table (oopTester)', () => {
   it('the parsed Target table is populated and places every moved unit (never a hollow green on an empty parse)', () => {
+    expect(plan.sources.length, 'specs with a placement Target table (scanned)').toBeGreaterThanOrEqual(1);
     expect(plan.units.length).toBeGreaterThanOrEqual(MOVED.length);
+    for (const r of plan.units) expect([r.owner, r.layer], `${r.unit}: owner + layer parsed`).toEqual([expect.stringMatching(/^\w+$/), expect.stringMatching(/^\d$/)]);
+    expect(plan.duplicates, 'no unit placed by two Target rows').toEqual([]);
     for (const m of MOVED) expect(plan.row(m)?.owner, `${m} owner in the Target table`).toMatch(/^Default(File|Folder)$/);
     for (const m of MOVED) expect(plan.row(m)?.layer, `${m} layer in the Target table`).toMatch(/^\d$/);
   });

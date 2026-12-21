@@ -42,6 +42,17 @@ class DefinitionRoots {
 /** I4c (Tron, DRY): `ClassModel.namespace` is RELATIVE to the package, rooted at 'Web4MDA', never empty. The oracle derives the MOF
  *  level from it by this RULE — never by matching a literal full namespace string, which silently empties on a form change. */
 const ROOT = new M1Catalog().init().packageQualifiedName(); // AC9 + rule 7a: the package root is ASKED of the one reader (it reads the folders), never typed
+
+/**
+ * The generalization edges the class GRAPH must draw (oopPO ruling 74ec56cb5, precedent flagged to Tron): one per class whose
+ * superclass is a CATALOGUED class — the graph is a view OF THE MODEL, so a platform supertype (PlantUmlServerError
+ * `extends Error`) is no model unit and gets no node or edge; the fact stays in that class's own diagram header. The
+ * catalogued set is DERIVED from the catalog, never a hand list, and never "every superclass string".
+ */
+const modelGeneralizations = (models: readonly { name: string; superclass: string }[]): number => {
+  const catalogued = new Set(models.map((c) => c.name));
+  return models.filter((c) => catalogued.has(c.superclass.replace(/<.*>$/, ''))).length;
+};
 class MofLevel {
   private segments: string[] = [];
   constructor() {}
@@ -81,8 +92,20 @@ describe('M1Graph — the class graph of the MODEL, generated top-down into the 
   it('every modelled class is a node and every extends / implements the model declares is an edge — nothing more, nothing less', () => {
     const models = catalog.classes();
     expect(new CatalogOracle().init(catalog).setDifferences(graph.classes.map((c) => c.name)), 'graph nodes vs the catalog').toEqual([]);
-    expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(models.filter((c) => c.superclass !== '').length);
+    expect(modelGeneralizations(models), 'non-hollow: the model declares catalogued generalizations').toBeGreaterThan(0);
+    expect(graph.edges.filter((e) => e.kind === 'generalization').length).toBe(modelGeneralizations(models));
     expect(graph.edges.filter((e) => e.kind === 'realization').length).toBe(models.reduce((n, c) => n + c.interfaces.length, 0));
+  });
+
+  it('is failable (oopPO 74ec56cb5): an edge to a CATALOGUED superclass removed -> the generalization count no longer matches (seed -> RED)', () => {
+    const models = catalog.classes();
+    const names = new Set(models.map((c) => c.name));
+    const generalizations = graph.edges.filter((e) => e.kind === 'generalization');
+    const seed = generalizations.findIndex((e) => names.has(e.target.replace(/<.*>$/, '')));
+    expect(seed, 'an edge to a catalogued superclass exists to remove').toBeGreaterThanOrEqual(0);
+    const dropped = generalizations.filter((_e, i) => i !== seed);
+    expect(dropped.length).not.toBe(modelGeneralizations(models)); // the seeded graph is RED against the oracle
+    expect(generalizations.length).toBe(modelGeneralizations(models)); // the real graph is GREEN
   });
 
   it('the roots oracle is failable: a NEW Definition with no generalization fact is a new root; a subclass and a file under src/ are not (seed -> SEEN)', () => {
