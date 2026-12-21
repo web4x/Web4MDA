@@ -7,6 +7,5 @@ interface PlantUmlServerModel extends ItemModel {
   attribute container = 'plantuml-server'
   attribute image = 'plantuml/plantuml-server:jetty'
   attribute jar = 'https://github.com/plantuml/plantuml/releases/download/v1.2024.8/plantuml-1.2024.8.jar'
-  attribute cache = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/plantuml'
   attribute wait = 60
 }

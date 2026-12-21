@@ -1,0 +1,25 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/e9696137-807f-4a4e-be1f-aa9bf2094e17",
+  "model": {
+    "uuid": "e9696137-807f-4a4e-be1f-aa9bf2094e17",
+    "references": [],
+    "name": "uses NodeJSFile",
+    "displayName": "uses Node JS File",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "kind": "dependency",
+    "source": "",
+    "target": "NodeJSFile",
+    "multiplicity": "1",
+    "redefines": "",
+    "initializer": "",
+    "isTypeOnly": false,
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractRelationship/latest/uses_NodeJSFile.e9696137-807f-4a4e-be1f-aa9bf2094e17.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/PlantUmlServer/latest/model/scenarios/PlantUmlServer/M2AbstractRelationship/uses_NodeJSFile.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/303848e9-8a4b-4e13-89f4-9a542f38bbd6"
+}

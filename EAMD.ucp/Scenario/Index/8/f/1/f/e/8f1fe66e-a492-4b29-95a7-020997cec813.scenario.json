@@ -1,0 +1,35 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/8f1fe66e-a492-4b29-95a7-020997cec813",
+  "model": {
+    "uuid": "8f1fe66e-a492-4b29-95a7-020997cec813",
+    "references": [],
+    "name": "init",
+    "displayName": "init",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/f7fe6715-4d68-44c4-b37a-15a1f0e93151"
+    ],
+    "returnType": "this",
+    "body": [
+      "this.name = 'PlantUmlServerError';",
+      "this.message = message;",
+      "this.initialized = true;",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": false,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/init.8f1fe66e-a492-4b29-95a7-020997cec813.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/model/scenarios/PlantUmlServerError/M2AbstractMethod/init.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/95185e9b-ddb4-4099-9519-3c002feba312"
+}

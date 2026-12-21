@@ -1,6 +1,6 @@
 @startuml
 ' Web4MDA-graph — the class graph of the MODEL (M1Catalog), generated top-down, never from source
-title Web4MDA-graph: 114 modelled classes, 138 edges
+title Web4MDA-graph: 115 modelled classes, 138 edges
 class AttributeModel
 interface Authority
 class BrowserFile
@@ -82,6 +82,7 @@ class Package
 class PackageModel
 class ParameterModel
 class PlantUmlServer
+class PlantUmlServerError
 class PlantUmlServerModel
 interface Process
 class RadicalOopGate

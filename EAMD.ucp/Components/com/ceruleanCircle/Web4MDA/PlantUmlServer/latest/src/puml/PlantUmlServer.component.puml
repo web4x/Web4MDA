@@ -1,6 +1,6 @@
 @startuml
 ' PlantUmlServer.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title PlantUmlServer component: 2 units, 9 above, 1 left, 5 right, 0 below
+title PlantUmlServer component: 2 units, 9 above, 3 left, 5 right, 0 below
 package "PlantUmlServer component" {
 package "layer3" as layer3 {
 class PlantUmlServerModel {
@@ -9,7 +9,6 @@ class PlantUmlServerModel {
   +container: string
   +image: string
   +jar: string
-  +cache: string
   +wait: number
   == Properties ==
   == Relationships ==
@@ -37,6 +36,7 @@ class PlantUmlServer {
   -reachableWithin(): Promise<boolean>
   -served(): Promise<boolean>
   -command(program: string, args: string[]): Promise<number>
+  -output(program: string, args: string[]): Promise<string>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
 }
@@ -164,6 +164,40 @@ interface Tree<C> {
   == Collections ==
   +children: C [0..n]
   == Methods ==
+}
+class DefaultFile <<component>> {
+  == Attributes ==
+  == Properties ==
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +read(): Promise<string>
+  +write(_text: string): Promise<this>
+  +exists(): Promise<boolean>
+  +remove(): Promise<this>
+  +link(_target: string): Promise<this>
+  +copyTo(_target: string): Promise<this>
+  #refuse(operation: string): never
+}
+class DefaultFolder <<component>> {
+  == Attributes ==
+  == Properties ==
+  #fileKind: new () => DefaultFile
+  #folderKind: new () => DefaultFolder
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +exists(): Promise<boolean>
+  +existsSync(): boolean
+  +remove(): Promise<this>
+  +create(): Promise<this>
+  +list(): Promise<Array<DefaultFile | DefaultFolder>>
+  +filePaths(): Promise<string[]>
+  +file(name: string): DefaultFile
+  +folder(name: string): DefaultFolder
+  #refuse(operation: string): never
 }
 class Web4MDA <<component>> {
   == Attributes ==
@@ -338,6 +372,8 @@ Folder -up-|> File
 File -up-|> Tree
 Unit -up-|> Interface
 Tree -up-|> Interface
+PlantUmlServer -left-> DefaultFile : uses
+PlantUmlServer -left-> DefaultFolder : uses
 PlantUmlServer -left-> Web4MDA : uses
 PlantUmlServer <-right- Web4MDA : usedBy
 PlantUmlServer <-right- M1ComponentView : usedBy

@@ -46,13 +46,6 @@ export class PlantUmlServerModelDefinition {
           initializer: "'https://github.com/plantuml/plantuml/releases/download/v1.2024.8/plantuml-1.2024.8.jar'",
         }),
         new AttributeModel().init({
-          uuid: '65afcb4a-4d3a-42e1-a9a3-3dfc78bd7076',
-          name: 'cache',
-          type: '',
-          visibility: 'public',
-          initializer: "'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/plantuml'",
-        }),
-        new AttributeModel().init({
           uuid: '1bf4954f-9d67-4aa7-a568-40963d0f6b22',
           name: 'wait',
           type: '',

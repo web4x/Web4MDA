@@ -1,4 +1,6 @@
-import { NodeShell } from '../../../../../../latest/src/thinglish.js/EAM/layer2/NodeShell.class.js';
+import { NodeJSFile } from '../../../../../../DefaultFile/latest/src/thinglish.js/EAM/layer2/NodeJSFile.class.js';
+import { NodeJSFolder } from '../../../../../../DefaultFolder/latest/src/thinglish.js/EAM/layer2/NodeJSFolder.class.js';
+import { PlantUmlServerError } from '../../../../../../latest/src/thinglish.js/EAM/layer2/PlantUmlServerError.class.js';
 import { PlantUmlServerModel } from '../layer3/PlantUmlServerModel.class.js';
 import { UcpComponent } from '../../../../../../latest/src/thinglish.js/EAM/layer2/UcpComponent.class.js';
 
@@ -63,12 +65,31 @@ export class PlantUmlServer extends UcpComponent {
   async ensure() {
     if (await this.isReachable()) return 'present';
     const container = this.model.container ?? 'plantuml-server';
+    const local = `start a PlantUML server on localhost:${this.port} yourself (the port comes from PLANTUML_SERVER, default 8089)`;
+    let cause = 'docker is not available';
+    let remedy = `${local}, or install docker or java`;
     if ((await this.command('docker', ['info'])) === 0) {
       if ((await this.command('docker', ['start', container])) !== 0) await this.command('docker', ['run', '-d', '--name', container, '-p', `${this.port}:8080`, this.model.image ?? '']);
       if (await this.reachableWithin()) return 'docker';
+      const log = await this.output('docker', ['logs', '--tail', '20', container]);
+      if (/pthread_create failed \(EPERM\)|clone3/.test(log)) {
+        cause = `the container ${container} started but its JVM could not create threads (pthread_create EPERM): this docker engine's seccomp profile blocks clone3`;
+        remedy = `upgrade docker to >= 20.10.10, or ${local} with seccomp=unconfined (docker run -d --name ${container} --security-opt seccomp=unconfined -p ${this.port}:8080 ${this.model.image ?? ''})`;
+      } else if ((await this.command('docker', ['inspect', container])) !== 0) {
+        cause = `docker could not run the container ${container} from ${this.model.image ?? ''}`;
+        remedy = `${local} (docker run -d --name ${container} -p ${this.port}:8080 ${this.model.image ?? ''})`;
+      } else {
+        cause = `the container ${container} did not answer at ${this.url} within ${this.model.wait ?? 60} s (last log line: ${log.split('\n').filter((l) => l.trim() !== '').pop() ?? 'none'})`;
+        remedy = local;
+      }
     }
-    if ((await this.command('java', ['-version'])) === 0 && (await this.served())) return 'java';
-    throw new Error(`PlantUmlServer.ensure: no PlantUML server answers at ${this.url} and none could be provisioned. Remedies: upgrade docker to >= 20.10.10 (an older engine's seccomp profile stops the server's JVM), or run the server yourself with seccomp=unconfined (docker run -d --name ${container} --security-opt seccomp=unconfined -p ${this.port}:8080 ${this.model.image ?? ''}), or point PLANTUML_SERVER at a running server, or install java (it serves the pinned ${this.model.jar ?? ''}).`);
+    if ((await this.command('java', ['-version'])) === 0) {
+      if (await this.served()) return 'java';
+      cause = `${cause}; java could not serve the pinned ${this.model.jar ?? ''}`;
+    } else {
+      cause = `${cause}; java is not available`;
+    }
+    throw new PlantUmlServerError().init(`PlantUmlServer.ensure: no PlantUML server answers at ${this.url}. Cause: ${cause}. Remedy: ${remedy}.`);
   }
 
   async reachableWithin() {
@@ -81,17 +102,16 @@ export class PlantUmlServer extends UcpComponent {
   }
 
   async served() {
-    const fs = await import('node:fs');
     const child = await import('node:child_process');
-    const dir = `${await new NodeShell().init().root()}/${this.model.cache ?? ''}`;
-    const jar = `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}`;
-    if (!fs.existsSync(jar)) {
+    const dir = decodeURIComponent(new URL('../../../../test/gen/plantuml/', import.meta.url).pathname).replace(/\/$/, '');
+    const jar = new NodeJSFile().init({ name: `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}` });
+    if (!(await jar.exists())) {
       const res = await fetch(this.model.jar ?? '');
       if (!res.ok) return false;
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(jar, new Uint8Array(await res.arrayBuffer()));
+      await new NodeJSFolder().init({ name: dir }).create();
+      await jar.writeBytes(new Uint8Array(await res.arrayBuffer()));
     }
-    child.spawn('java', ['-jar', jar, `-picoweb:${this.port}`], { detached: true, stdio: 'ignore' }).unref();
+    child.spawn('java', ['-jar', jar.path, `-picoweb:${this.port}`], { detached: true, stdio: 'ignore' }).unref();
     this.model.url = `${this.url}/plantuml`;
     if (globalThis.process !== undefined) globalThis.process.env['PLANTUML_SERVER'] = this.model.url;
     return this.reachableWithin();
@@ -100,6 +120,12 @@ export class PlantUmlServer extends UcpComponent {
   async command(program, args) {
     const child = await import('node:child_process');
     return child.spawnSync(program, args, { stdio: 'ignore' }).status ?? 1;
+  }
+
+  async output(program, args) {
+    const child = await import('node:child_process');
+    const result = child.spawnSync(program, args, { encoding: 'utf8' });
+    return `${result.stdout ?? ''}${result.stderr ?? ''}`;
   }
 
   async deflate(bytes) {

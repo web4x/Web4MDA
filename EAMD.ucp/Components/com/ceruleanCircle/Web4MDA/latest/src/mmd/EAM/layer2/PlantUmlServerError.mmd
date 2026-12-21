@@ -1,0 +1,10 @@
+classDiagram
+  %% PlantUmlServerError — M1 class 95185e9b-ddb4-4099-9519-3c002feba312
+  class PlantUmlServerError {
+    -model
+    -boolean initialized
+    +isInitialized boolean
+    +constructor()
+    +init(message) this
+  }
+  Error <|-- PlantUmlServerError

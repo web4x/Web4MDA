@@ -148,8 +148,9 @@ export class M2TypescriptClass extends M2ES2020Class {
     return ': Array<typeof Interface>';
   }
 
+  /** `override` only where the superclass is a CATALOGUED class: a built-in (Error) declares no namespace/component statics. */
   protected override overrideKeyword(c: ClassModel): string {
-    return c.superclass === '' ? '' : 'override ';
+    return c.superclass !== '' && this.owners()[this.bare(c.superclass)] !== undefined ? 'override ' : '';
   }
 
   protected override typeParametersReturnType(): string {

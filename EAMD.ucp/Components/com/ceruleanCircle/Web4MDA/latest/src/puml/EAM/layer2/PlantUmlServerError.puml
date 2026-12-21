@@ -1,0 +1,15 @@
+@startuml
+' PlantUmlServerError — M1 class 95185e9b-ddb4-4099-9519-3c002feba312
+class PlantUmlServerError extends Error {
+  == Attributes ==
+  -model
+  -initialized: boolean
+  == Properties ==
+  +isInitialized: boolean
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +init(message: string): this
+}
+@enduml

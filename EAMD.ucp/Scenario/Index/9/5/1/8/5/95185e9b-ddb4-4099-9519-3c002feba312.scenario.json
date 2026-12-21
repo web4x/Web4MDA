@@ -1,0 +1,39 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/95185e9b-ddb4-4099-9519-3c002feba312",
+  "model": {
+    "uuid": "95185e9b-ddb4-4099-9519-3c002feba312",
+    "references": [],
+    "name": "PlantUmlServerError",
+    "displayName": "Plant Uml Server Error",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "level": "M1",
+    "language": "",
+    "namespace": "com.ceruleanCircle.Web4MDA",
+    "version": "latest",
+    "isAbstract": false,
+    "isInterface": false,
+    "isEntry": false,
+    "typeParameters": [],
+    "typeArguments": {},
+    "imports": [],
+    "attributes": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/b9efcc3b-f90e-44b0-b18a-867c0ceb3dc6",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractAttribute.latest/5cf4f0ca-de1b-4d36-9ba1-c3fe1087ab09"
+    ],
+    "methods": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/8f1fe66e-a492-4b29-95a7-020997cec813",
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/0ab738a7-0e3d-45fc-9f89-9f965e265575"
+    ],
+    "relationships": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractRelationship.latest/d50c021e-af64-44b1-a587-c5a007aa1d42"
+    ],
+    "typeAliases": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractClass/latest/PlantUmlServerError.95185e9b-ddb4-4099-9519-3c002feba312.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": ""
+}

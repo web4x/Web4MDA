@@ -6,7 +6,6 @@ class PlantUmlServerModel extends ItemModel {
   +container: string
   +image: string
   +jar: string
-  +cache: string
   +wait: number
   == Properties ==
   == Relationships ==

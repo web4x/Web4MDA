@@ -341,7 +341,7 @@ export class M2TypescriptClassDefinition {
           ],
           returnType: 'string',
           body: [
-            "return c.superclass === '' ? '' : 'override ';",
+            "return c.superclass !== '' && this.owners()[this.bare(c.superclass)] !== undefined ? 'override ' : '';",
           ],
           visibility: 'protected',
           isOverride: true,

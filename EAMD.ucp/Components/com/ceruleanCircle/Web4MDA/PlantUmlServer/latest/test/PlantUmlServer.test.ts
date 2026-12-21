@@ -1,5 +1,7 @@
-import { spawnSync } from 'node:child_process';
+import { createServer } from 'node:http';
 import { describe, expect, it } from 'vitest';
+import { Child } from '../../../latest/test/Child.js';
+import { PlantUmlServerError } from '../../../latest/src/ts/EAM/layer2/PlantUmlServerError.js';
 import { PlantUmlServer } from '../src/ts/EAM/layer2/PlantUmlServer.js';
 import { PlantUmlServerModel } from '../src/ts/EAM/layer3/PlantUmlServerModel.js';
 import { RadicalOopGate } from '../../../RadicalOopGate/latest/src/ts/EAM/layer2/RadicalOopGate.js';
@@ -51,80 +53,155 @@ describe('PlantUmlServer · FAILABILITY (oopTester RANK-1): Welcome-page confoun
   });
 });
 
-/** The gate's OWN docker probe — never the class under test (oopTester: the instrument is not the product). */
+/** The gate's OWN docker probe, through the ONE owner of test child processes (Child) — never the class under test. */
 const docker = (...args: string[]): { status: number; out: string } => {
-  const r = spawnSync('docker', args, { encoding: 'utf8' });
-  return { status: r.status ?? 1, out: (r.stdout ?? '').trim() };
+  const r = Child.spawnSync('docker', args, { encoding: 'utf8' });
+  return { status: r.status ?? 1, out: `${r.stdout ?? ''}`.trim() };
+};
+/** The docker ENGINE version; an engine older than 20.10.10 stops the server's JVM (Tron ruling (b)). */
+const engine = (): string => docker('version', '--format', '{{.Server.Version}}').out;
+const modern = (version: string): boolean => {
+  const [a = 0, b = 0, c = 0] = version.split('.').map((n) => Number.parseInt(n, 10) || 0);
+  return a * 1e6 + b * 1e3 + c >= 20010010;
+};
+/** A container's security options EXACTLY as docker reports them; the PLAIN command reads `[]` — an empty read is NOT plain. */
+const plain = (securityOpt: string): boolean => securityOpt === '[]';
+const scratch = (port: number, container: string, wait: number, image = 'plantuml/plantuml-server:jetty'): PlantUmlServer => {
+  const model = new PlantUmlServerModel();
+  model.url = `http://localhost:${port}`;
+  model.container = container;
+  model.image = image;
+  model.wait = wait;
+  return new PlantUmlServer().init(model);
 };
 
-describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the server, on a SCRATCH port + container, never the shared 8089', () => {
-  const name = 'plantuml-server-ac24-gate'; // fixed name (AC22), never the shared `plantuml-server`
-  const port = 18089; // scratch port, never the shared 8089
-  const gated = (): PlantUmlServer => {
-    const model = new PlantUmlServerModel();
-    model.url = `http://localhost:${port}`;
-    model.container = name;
-    model.wait = 90;
-    return new PlantUmlServer().init(model);
-  };
-
-  /** The docker ENGINE version, as [major, minor, patch]; an engine older than 20.10.10 stops the server's JVM (Tron ruling (b)). */
-  const engine = (): number[] => docker('version', '--format', '{{.Server.Version}}').out.split('.').map((n) => Number.parseInt(n, 10) || 0);
-  const modern = (v: number[]): boolean => (v[0] ?? 0) * 1e6 + (v[1] ?? 0) * 1e3 + (v[2] ?? 0) >= 20010010;
-
-  it('RUNG 1: an ANSWERING server is USED, never duplicated — the default 8089, read-only: no container created or restarted (skipped visibly when nothing answers there)', async (ctx) => {
-    const server = new PlantUmlServer().init();
-    if (!(await server.isReachable())) ctx.skip();
-    const before = docker('ps', '-a', '-q').out;
-    const started = docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out;
-    expect(await server.ensure()).toBe('present');
-    expect(docker('ps', '-a', '-q').out).toBe(before); // no new container
-    expect(docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out).toBe(started); // nothing restarted
+describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the server before generate — scratch ports + containers only, never the shared 8089', () => {
+  it('PlantUmlServerError is its own CLASS (oopPO Q1): §3 shape, an Error, named by its class', () => {
+    expect(new RadicalOopGate().init().check(PlantUmlServerError)).toEqual([]);
+    const error = new PlantUmlServerError().init('a cause');
+    expect(error).toBeInstanceOf(Error);
+    expect([error.name, error.message]).toEqual(['PlantUmlServerError', 'a cause']);
   });
 
-  it('RUNG 2, REAL docker on a scratch port + container: a modern engine provisions it (run, then PRESENT, then START); an engine < 20.10.10 is ENV-LIMITED and DISCLOSED — the real outcome is the named error, and ensure() never adds seccomp=unconfined (Tron ruling (b)); the shared server is untouched (skipped visibly without docker)', { timeout: 300000 }, async (ctx) => {
-    if (docker('info').status !== 0) ctx.skip();
-    const shared = docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out; // '' when no shared one exists
+  it('RUNG 1: a server ANSWERING on a localhost scratch port is USED, never duplicated — the gate runs its OWN server; it was asked, and nothing was started (oopTester F5)', async () => {
+    let asked = 0;
+    const own = createServer((request, response) => {
+      asked += 1;
+      response.writeHead(request.url?.includes('/svg/') === true ? 200 : 404).end('<svg/>');
+    });
+    await new Promise<void>((resolve) => own.listen(18090, '127.0.0.1', resolve));
+    const before = docker('ps', '-a', '-q').out;
+    try {
+      expect(await scratch(18090, 'plantuml-server-ac24-rung1', 5).ensure()).toBe('present');
+      expect(asked).toBeGreaterThan(0); // the answering server was USED
+      expect(docker('ps', '-a', '-q').out).toBe(before); // nothing created or started ('' = '' when there is no docker)
+    } finally {
+      await new Promise((resolve) => own.close(resolve));
+    }
+  });
+
+  it('RUNG 2 provisions a server from the pinned image: run -> PRESENT -> START of the stopped container (VISIBLE SKIP without docker, and ENV-LIMITED on an engine < 20.10.10 — oopTester F2, Tron ruling (b))', { timeout: 300000 }, async (ctx) => {
+    if (docker('info').status !== 0) ctx.skip('no docker on this host');
+    const version = engine();
+    if (!modern(version)) ctx.skip(`ENV-LIMITED: docker engine ${version} < 20.10.10 — its seccomp profile stops the server's JVM (Tron ruling (b)); the named-error outcome is gated below`);
+    const name = 'plantuml-server-ac24-gate';
+    const shared = docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out;
     docker('rm', '-f', name); // idempotent pre-run sweep
     try {
-      expect(await gated().isReachable()).toBe(false); // nothing answers on the scratch port before
-      if (modern(engine())) {
-        expect(await gated().ensure()).toBe('docker'); // run from plantuml/plantuml-server:jetty, awaited
-        expect(await gated().svg('@startuml\nclass Probe\n@enduml')).toMatch(/^<svg /);
-        expect(await gated().ensure()).toBe('present'); // answering -> used, never a duplicate
-        expect(docker('stop', name).status).toBe(0);
-        expect(await gated().ensure()).toBe('docker'); // the STOPPED container is started, not run twice
-        expect(docker('ps', '-a', '-q', '--filter', `name=^/${name}$`).out.split('\n').filter(Boolean)).toHaveLength(1);
-      } else {
-        console.warn(`AC24 RUNG 2 ENV-LIMITED (disclosed, Tron ruling (b)): docker engine ${engine().join('.')} < 20.10.10 — its seccomp profile stops the server's JVM; asserting the named-error outcome instead of a running server.`);
-        const limited = gated();
-        (limited as unknown as { model: { wait: number } }).model.wait = 15; // the container exits at once: no need to wait the full bound
-        await expect(limited.ensure()).rejects.toThrow(/upgrade docker to >= 20\.10\.10.*run the server yourself with seccomp=unconfined/);
-        expect(docker('inspect', '--format', '{{.HostConfig.SecurityOpt}}', name).out).toMatch(/^(\[\]|<no value>|)$/); // the PLAIN command: ensure() added no seccomp option
-      }
+      expect(await scratch(18089, name, 90).ensure()).toBe('docker');
+      expect(await scratch(18089, name, 90).svg('@startuml\nclass Probe\n@enduml')).toMatch(/^<svg /);
+      expect(await scratch(18089, name, 90).ensure()).toBe('present');
+      expect(docker('stop', name).status).toBe(0);
+      expect(await scratch(18089, name, 90).ensure()).toBe('docker');
+      expect(docker('ps', '-a', '-q', '--filter', `name=^/${name}$`).out.split('\n').filter(Boolean)).toHaveLength(1);
       expect(docker('inspect', '--format', '{{.State.StartedAt}}', 'plantuml-server').out).toBe(shared); // the shared server was never touched
     } finally {
       docker('rm', '-f', name);
     }
   });
 
-  it('LAST rung: no server, no docker, no java -> ONE named error with the remedies, never a stack-trace dump', async () => {
+  it('the PLAIN docker command — never seccomp=unconfined — read off a container that EXISTS, the instrument proven able to SEE the flag; on a failure the error names the MEASURED cause (oopTester F1, F3; VISIBLE SKIP without docker)', { timeout: 300000 }, async (ctx) => {
+    if (docker('info').status !== 0) ctx.skip('no docker on this host');
+    const control = 'plantuml-server-ac24-control';
+    const name = 'plantuml-server-ac24-plain';
+    docker('rm', '-f', control, name);
+    try {
+      // the instrument: a container created WITH the flag reads it, and `plain` rejects both it and an empty read
+      expect(docker('create', '--name', control, '--security-opt', 'seccomp=unconfined', 'plantuml/plantuml-server:jetty').status).toBe(0);
+      const flagged = docker('inspect', '--format', '{{.HostConfig.SecurityOpt}}', control).out;
+      expect(flagged).toContain('seccomp=unconfined');
+      expect([plain(flagged), plain(''), plain(docker('inspect', '--format', '{{.HostConfig.SecurityOpt}}', 'plantuml-server-ac24-absent').out)]).toEqual([false, false, false]);
+      // the product: the container ensure() runs EXISTS and carries NO security option
+      const server = scratch(18089, name, 15);
+      if (modern(engine())) {
+        expect(await server.ensure()).toBe('docker');
+      } else {
+        const failure = await server.ensure().then(() => undefined, (error: unknown) => error);
+        expect(failure).toBeInstanceOf(PlantUmlServerError);
+        const message = (failure as Error).message;
+        expect(message).toContain('pthread_create EPERM'); // the MEASURED cause, read from the container log
+        expect(message).toContain('upgrade docker to >= 20.10.10');
+        expect(message).toContain('start a PlantUML server on localhost:18089 yourself'); // oopPO Q2: localhost
+        expect(message).toContain('seccomp=unconfined');
+      }
+      expect(docker('ps', '-a', '-q', '--filter', `name=^/${name}$`).out.split('\n').filter(Boolean)).toHaveLength(1);
+      expect(plain(docker('inspect', '--format', '{{.HostConfig.SecurityOpt}}', name).out)).toBe(true);
+    } finally {
+      docker('rm', '-f', control, name);
+    }
+  });
+
+  it('ANOTHER docker failure gets ITS OWN cause line — never the seccomp remedy by default (oopTester F3; VISIBLE SKIP without docker)', { timeout: 120000 }, async (ctx) => {
+    if (docker('info').status !== 0) ctx.skip('no docker on this host');
+    const name = 'plantuml-server-ac24-noimage';
+    docker('rm', '-f', name);
+    try {
+      const failure = await scratch(18092, name, 3, 'localhost:1/plantuml-ac24-absent:none').ensure().then(() => undefined, (error: unknown) => error);
+      expect(failure).toBeInstanceOf(PlantUmlServerError);
+      const message = (failure as Error).message;
+      expect(message).toContain(`docker could not run the container ${name}`);
+      expect(message).toContain('start a PlantUML server on localhost:18092 yourself');
+      expect(message).not.toContain('seccomp');
+      expect(message).not.toContain('upgrade docker');
+    } finally {
+      docker('rm', '-f', name);
+    }
+  });
+
+  it('LAST rung: no server, no docker, no java -> ONE PlantUmlServerError naming the cause and the localhost remedy', async () => {
     const model = new PlantUmlServerModel();
     model.url = 'http://127.0.0.1:1'; // nothing answers there
-    const server = new PlantUmlServer().init(model);
     const path = process.env['PATH'];
     process.env['PATH'] = ''; // docker and java cannot be resolved: the real missing-tool path, not a mock
     try {
-      await expect(server.ensure()).rejects.toThrow(/^PlantUmlServer\.ensure: no PlantUML server answers at http:\/\/127\.0\.0\.1:1 and none could be provisioned\. Remedies: upgrade docker to >= 20\.10\.10 .*run the server yourself with seccomp=unconfined \(docker run -d --name plantuml-server --security-opt seccomp=unconfined -p 1:8080 plantuml\/plantuml-server:jetty\).*PLANTUML_SERVER.*install java/);
+      const failure = await new PlantUmlServer().init(model).ensure().then(() => undefined, (error: unknown) => error);
+      expect(failure).toBeInstanceOf(PlantUmlServerError);
+      const message = (failure as Error).message;
+      expect(message).toContain('docker is not available; java is not available');
+      expect(message).toContain('start a PlantUML server on localhost:1 yourself (the port comes from PLANTUML_SERVER, default 8089), or install docker or java');
+      expect(message).not.toContain('seccomp');
     } finally {
       process.env['PATH'] = path;
     }
   });
 
-  it('the provisioning facts live in the MODEL: default url, container, pinned image + jar, bounded wait', () => {
+  it('JAVA rung: the pinned jar, cached through the file units, served by picoweb (VISIBLE SKIP "UNMEASURED: no java" — oopTester F4, Tron ruling (b))', { timeout: 300000 }, async (ctx) => {
+    if (Child.spawnSync('java', ['-version']).status !== 0) ctx.skip('UNMEASURED: no java on this host (Tron ruling (b))');
+    const java = `${Child.spawnSync('sh', ['-c', 'command -v java'], { encoding: 'utf8' }).stdout ?? ''}`.trim();
+    const path = process.env['PATH'];
+    process.env['PATH'] = java.slice(0, java.lastIndexOf('/')); // java resolvable, docker not: the java rung is the one that answers
+    try {
+      expect(await scratch(18093, 'plantuml-server-ac24-java', 60).ensure()).toBe('java');
+    } finally {
+      process.env['PATH'] = path;
+      Child.spawnSync('pkill', ['-f', 'picoweb:18093']);
+    }
+  });
+
+  it('the provisioning facts live in the MODEL: default url, container, pinned image + jar, bounded wait — and NO path-valued field', () => {
     const model = new PlantUmlServerModel();
     expect([model.container, model.image, model.wait]).toEqual(['plantuml-server', 'plantuml/plantuml-server:jetty', 60]);
     expect(model.jar).toMatch(/\/v(\d+\.\d+\.\d+)\/plantuml-\1\.jar$/); // PINNED: an exact version, never "latest"
-    expect(model.cache).toMatch(/\/latest\/test\/gen\/plantuml$/); // inside the repo's scratch (AC20/AC22)
+    expect(Object.keys(model)).not.toContain('cache'); // the jar cache is DERIVED, never stored (UcpComponent AC2)
   });
 });

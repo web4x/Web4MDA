@@ -65,6 +65,12 @@ export class NodeJSFile extends DefaultFile {
     return this;
   }
 
+  async writeBytes(bytes) {
+    const fs = await import('node:fs/promises');
+    await fs.writeFile(this.path, bytes);
+    return this;
+  }
+
   async exists() {
     const fs = await import('node:fs/promises');
     try {

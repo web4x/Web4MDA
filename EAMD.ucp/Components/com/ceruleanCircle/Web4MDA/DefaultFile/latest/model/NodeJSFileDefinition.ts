@@ -132,6 +132,26 @@ export class NodeJSFileDefinition {
           isAsync: true,
         }),
         new MethodModel().init({
+          uuid: '0914ea35-fd70-4897-85f6-d96cfff309e4',
+          name: 'writeBytes',
+          parameters: [
+            new ParameterModel().init({
+              uuid: '67045049-b930-4b3e-98d0-0d116281b678',
+              name: 'bytes',
+              type: 'Uint8Array',
+              defaultValue: '',
+            }),
+          ],
+          returnType: 'Promise<this>',
+          body: [
+            "const fs = await import('node:fs/promises');",
+            'await fs.writeFile(this.path, bytes);',
+            'return this;',
+          ],
+          visibility: 'public',
+          isAsync: true,
+        }),
+        new MethodModel().init({
           uuid: 'b6b563b9-c9dc-4b5d-a2dc-9264d90e64c5',
           name: 'exists',
           returnType: 'Promise<boolean>',

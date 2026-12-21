@@ -78,6 +78,13 @@ export class NodeJSFile extends DefaultFile {
     return this;
   }
 
+  /** Writes BYTES — the binary twin of `write` (a cached jar is not text). */
+  async writeBytes(bytes: Uint8Array): Promise<this> {
+    const fs = await import('node:fs/promises');
+    await fs.writeFile(this.path, bytes);
+    return this;
+  }
+
   override async exists(): Promise<boolean> {
     const fs = await import('node:fs/promises');
     try {

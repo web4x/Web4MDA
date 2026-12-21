@@ -13,6 +13,7 @@ classDiagram
     -reachableWithin() Promise<boolean>
     -served() Promise<boolean>
     -command(program, args) Promise<number>
+    -output(program, args) Promise<string>
     -deflate(bytes) Promise<Uint8Array>
     -char(n) string
   }

@@ -1,6 +1,6 @@
 @startuml
 ' DefaultFolder.component — the component diagram of the MODEL (M1ComponentView), generated, never parsed from source
-title DefaultFolder component: 5 units, 9 above, 2 left, 14 right, 4 below
+title DefaultFolder component: 5 units, 9 above, 2 left, 15 right, 4 below
 package "DefaultFolder component" {
 package "layer4" as layer4 {
 class BrowserFolder {
@@ -632,6 +632,28 @@ class NpmPackage <<component>> {
   +{static} dependency(uuid: string, name: string, range: string): NpmDependency
   +{static} start(argv: readonly string[], entry: string): boolean
 }
+class PlantUmlServer <<component>> {
+  == Attributes ==
+  -alphabet: string
+  == Properties ==
+  +url: string
+  +port: string
+  == Relationships ==
+  == Collections ==
+  == Methods ==
+  +constructor()
+  +encode(source: string): Promise<string>
+  +svgUrl(source: string): Promise<string>
+  +isReachable(): Promise<boolean>
+  +svg(source: string): Promise<string>
+  +ensure(): Promise<string>
+  -reachableWithin(): Promise<boolean>
+  -served(): Promise<boolean>
+  -command(program: string, args: string[]): Promise<number>
+  -output(program: string, args: string[]): Promise<string>
+  -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
+  -char(n: number): string
+}
 DefaultFolder -up-|> UcpComponent
 DefaultFolder .up.|> Folder
 UcpComponent -up-|> UcpUnit
@@ -662,6 +684,7 @@ DefaultFolder <-right- M1Sample : usedBy
 DefaultFolder <-right- M2OoshClass : usedBy
 DefaultFolder <-right- M2PlantUmlClass : usedBy
 DefaultFolder <-right- NpmPackage : usedBy
+DefaultFolder <-right- PlantUmlServer : usedBy
 BrowserFolder -[norank]-|> DefaultFolder
 NodeJSFolder -up-|> DefaultFolder
 Namespace -up-|> DefaultFolder

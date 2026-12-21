@@ -5,7 +5,6 @@ export class PlantUmlServerModel extends ItemModel {
   container = 'plantuml-server';
   image = 'plantuml/plantuml-server:jetty';
   jar = 'https://github.com/plantuml/plantuml/releases/download/v1.2024.8/plantuml-1.2024.8.jar';
-  cache = 'EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/latest/test/gen/plantuml';
   wait = 60;
   constructor() {
     super();

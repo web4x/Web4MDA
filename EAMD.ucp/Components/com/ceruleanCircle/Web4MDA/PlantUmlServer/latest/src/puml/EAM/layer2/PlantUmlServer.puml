@@ -18,6 +18,7 @@ class PlantUmlServer extends UcpComponent {
   -reachableWithin(): Promise<boolean>
   -served(): Promise<boolean>
   -command(program: string, args: string[]): Promise<number>
+  -output(program: string, args: string[]): Promise<string>
   -deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array>
   -char(n: number): string
 }

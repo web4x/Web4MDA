@@ -1,0 +1,34 @@
+{
+  "ior": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractMethod.latest/0914ea35-fd70-4897-85f6-d96cfff309e4",
+  "model": {
+    "uuid": "0914ea35-fd70-4897-85f6-d96cfff309e4",
+    "references": [],
+    "name": "writeBytes",
+    "displayName": "write Bytes",
+    "icon": "symbol-misc",
+    "badge": "M1",
+    "description": "a Web4MDA unit",
+    "parameters": [
+      "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractParameter.latest/67045049-b930-4b3e-98d0-0d116281b678"
+    ],
+    "returnType": "Promise<this>",
+    "body": [
+      "const fs = await import('node:fs/promises');",
+      "await fs.writeFile(this.path, bytes);",
+      "return this;"
+    ],
+    "visibility": "public",
+    "isStatic": false,
+    "isOverride": false,
+    "isAbstract": false,
+    "isAsync": true,
+    "isGetter": false,
+    "typeParameters": [],
+    "links": [
+      "EAMD.ucp/Scenario/type/com/ceruleanCircle/Web4MDA/MOF/M2/M2AbstractMethod/latest/writeBytes.0914ea35-fd70-4897-85f6-d96cfff309e4.scenario.json",
+      "EAMD.ucp/Components/com/ceruleanCircle/Web4MDA/DefaultFile/latest/model/scenarios/NodeJSFile/M2AbstractMethod/writeBytes.scenario.json"
+    ],
+    "copies": []
+  },
+  "ownerIor": "ior:instance://localhost:8080/com.ceruleanCircle.Web4MDA.MOF.M2.M2AbstractClass.latest/f32ea01b-e811-466b-a5f4-19264c628c2b"
+}

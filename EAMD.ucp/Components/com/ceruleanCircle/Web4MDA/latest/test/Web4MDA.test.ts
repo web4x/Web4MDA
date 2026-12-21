@@ -96,4 +96,28 @@ describe('Web4MDA · AC24 (spec/bootstrap.md): the PlantUML server is ensured BE
     expect(ensuresFirst(swapped)).toBe(false);
     expect(ensuresFirst(body.filter((l) => !l.includes('this.plantUml()')))).toBe(false);
   });
+
+  it('a failure is ONE named line on stderr, NO stack-frame lines, exit code 1 — asserted on what plantUml() really prints (oopTester F6)', async () => {
+    const lines: string[] = [];
+    const error = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => void lines.push(args.map(String).join(' ')));
+    const path = process.env['PATH'];
+    const server = process.env['PLANTUML_SERVER'];
+    const exitCode = process.exitCode;
+    process.env['PATH'] = ''; // no docker, no java: the real missing-tool path
+    process.env['PLANTUML_SERVER'] = 'http://127.0.0.1:1'; // nothing answers there
+    try {
+      const mda = new Web4MDA().init() as unknown as { plantUml(): Promise<boolean> };
+      expect(await mda.plantUml()).toBe(false);
+      expect(process.exitCode).toBe(1);
+      expect(lines).toHaveLength(1);
+      expect(lines[0]).toContain('PlantUmlServer.ensure: no PlantUML server answers at http://127.0.0.1:1');
+      expect(lines.join('\n')).not.toMatch(/\n\s+at |^\s*at .*:\d+:\d+/m); // no stack frame anywhere
+    } finally {
+      process.env['PATH'] = path;
+      if (server === undefined) delete process.env['PLANTUML_SERVER'];
+      else process.env['PLANTUML_SERVER'] = server;
+      process.exitCode = exitCode;
+      error.mockRestore();
+    }
+  });
 });

@@ -1,0 +1,17 @@
+namespace com.ceruleanCircle.Web4MDA
+
+class PlantUmlServerError extends Error {
+  private attribute model = {}
+  private attribute initialized = false
+
+  property isInitialized: boolean get {
+    return this.initialized;
+  }
+
+  init(message: string = ''): this {
+    this.name = 'PlantUmlServerError';
+    this.message = message;
+    this.initialized = true;
+    return this;
+  }
+}
