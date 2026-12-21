@@ -55,6 +55,19 @@ class StoredPathValues {
   get npmManifest(): string[] {
     return ['NpmPackage.of().main', 'NpmPackage.of().types', 'NpmPackage.of().startCommand', 'NpmPackage.of().testCommand'];
   }
+  /**
+   * EXPLICIT allowances, by owner + field (oopPO ruling 2026-12-21, AC24): a CONTAINER IMAGE reference
+   * (`[registry/]namespace/name:tag` or `@sha256:<digest>`) is resolved by the image registry — an address like a URL's
+   * host, never a location in our tree, so there is no layout to derive it from. Allowed ONLY for these fields AND only
+   * if the value obeys the reference grammar with an explicit tag or digest: a tree path stored here stays RED.
+   */
+  get containerImages(): string[] {
+    return ['PlantUmlServerModel.image'];
+  }
+  isContainerImage(value: string): boolean {
+    const component = '[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*';
+    return new RegExp(`^(?:[a-z0-9.-]+(?::\\d+)?/)?${component}(?:/${component})+(?::[\\w][\\w.-]{0,127}|@sha256:[0-9a-f]{64})$`).test(value);
+  }
   get total(): number {
     return this.checked + this.allowed.length;
   }
@@ -81,6 +94,15 @@ class StoredPathValues {
         }
         if (this.npmManifest.includes(`${u.owner}.${key}`)) {
           this.allowed.push(`${u.owner}.${key} = ${value} [npm manifest]`);
+          return [];
+        }
+        // the same field as the model's value OR as its catalogued initializer (named by the attribute, never its index)
+        const initializerOf = /^attributes\[(\d+)\]\.initializer$/.exec(key);
+        const attributeName = initializerOf === null ? undefined : (u.json['attributes'] as Array<{ name?: string }> | undefined)?.[Number(initializerOf[1])]?.name;
+        const field = attributeName === undefined ? `${u.owner}.${key}` : `${u.owner.replace(/^catalog:/, '')}.${attributeName}`;
+        const literal = attributeName === undefined ? value : /^'([^']*)'$/.exec(value)?.[1];
+        if (this.containerImages.includes(field) && literal !== undefined && this.isContainerImage(literal)) {
+          this.allowed.push(`${u.owner}.${key} = ${value} [container image]`);
           return [];
         }
         const literals = /(^|\.)attributes\[\d+\]\.initializer$/.test(key) ? (value.match(/'[^']*\/[^']*'/g) ?? []) : [];
@@ -170,6 +192,11 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
     expect(scan.allowed.filter((x) => x.endsWith('[npm manifest]'))).toHaveLength(scan.npmManifest.length);
     expect(scan.allowed.filter((x) => x.endsWith('[url]')).length).toBeGreaterThan(0);
     expect(scan.allowed.filter((x) => x.endsWith('[spec ref]')).length).toBeGreaterThan(0); // the RED-5 allowance is exercised by the real catalog
+    // the container-image allowance is exercised by BOTH forms of the one field: the model's value and its catalogued initializer
+    expect(scan.allowed.filter((x) => x.endsWith('[container image]'))).toEqual([
+      'PlantUmlServerModel.image = plantuml/plantuml-server:jetty [container image]',
+      "catalog:PlantUmlServerModel.attributes[2].initializer = 'plantuml/plantuml-server:jetty' [container image]",
+    ]);
     // CHECKED / ALLOWED / TOTAL — asserted, since passing-test console output is hidden here
     expect(scan.checked).toBeGreaterThan(0);
     expect(scan.total).toBe(scan.checked + scan.allowed.length);
@@ -179,6 +206,24 @@ describe('UcpComponent — paths are DERIVED (spec/eamd-ucp.md rule 1, AC2)', ()
   it('AC2 value scan is failable: a path smuggled into `description` is RED, named', () => {
     const smuggled = new DefaultFile().init({ name: 'readme.md', description: 'sample/readme.md' });
     expect(new StoredPathValues().init([{ owner: 'readme.md', json: JSON.parse(JSON.stringify(smuggled.unit)) as Record<string, unknown> }]).violations()).toEqual(['readme.md.description = sample/readme.md']);
+  });
+
+  it('AC2 container-image allowance is failable: a tree path in the allowed field, an untagged ref, or the ref in another field is RED, named', () => {
+    const units = [
+      { owner: 'PlantUmlServerModel', json: { image: 'sample/readme.md' } }, // a tree path smuggled into the allowed field
+      { owner: 'PlantUmlServerModel', json: { container: 'plantuml/plantuml-server:jetty' } }, // the ref in a field NOT on the list
+      { owner: 'OtherModel', json: { image: 'plantuml/plantuml-server:jetty' } }, // the field name on another owner
+      { owner: 'catalog:PlantUmlServerModel', json: { attributes: [{ name: 'image', initializer: "'src/ts/x.ts'" }] } }, // a path as initializer
+    ];
+    const scan = new StoredPathValues().init(units);
+    expect(scan.violations()).toEqual([
+      'PlantUmlServerModel.image = sample/readme.md',
+      'PlantUmlServerModel.container = plantuml/plantuml-server:jetty',
+      'OtherModel.image = plantuml/plantuml-server:jetty',
+      "catalog:PlantUmlServerModel.attributes[0].initializer = 'src/ts/x.ts'",
+    ]);
+    expect(scan.allowed).toEqual([]);
+    expect([scan.isContainerImage('plantuml/plantuml-server'), scan.isContainerImage('plantuml/plantuml-server:jetty')]).toEqual([false, true]); // a tag or digest is REQUIRED
   });
 
   it('path and breadcrumb are derived from the parent chain; a root is its own name', () => {
