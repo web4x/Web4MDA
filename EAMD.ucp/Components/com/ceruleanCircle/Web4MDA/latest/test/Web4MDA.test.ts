@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Model } from '../src/ts/EAM/layer3/Model.js';
 import { Web4MDA } from '../src/ts/EAM/layer2/Web4MDA.js';
 import { Web4MDAModel } from '../src/ts/EAM/layer3/Web4MDAModel.js';
+import { Web4MDADefinition } from '../model/Web4MDADefinition.js';
 
 describe('Web4MDA', () => {
   it('has an empty, parameterless constructor (spec §3)', () => {
@@ -69,5 +70,30 @@ describe('Web4MDA', () => {
     Web4MDA.running = undefined;
     expect(Web4MDA.start(['node', '/x/other.js'], 'file:///x/Web4MDA.js')).toBe(false);
     expect(Web4MDA.running).toBeUndefined();
+  });
+});
+
+describe('Web4MDA · AC24 (spec/bootstrap.md): the PlantUML server is ensured BEFORE generate, by its ONE owner', () => {
+  /** Does `main()` ensure the server (through plantUml -> PlantUmlServer.ensure) strictly before it generates? */
+  const ensuresFirst = (body: readonly string[]): boolean => {
+    const ensure = body.findIndex((l) => l.includes('this.plantUml()'));
+    const generate = body.findIndex((l) => l.includes('this.generate()'));
+    return ensure >= 0 && generate >= 0 && ensure < generate;
+  };
+  const method = (name: string): readonly string[] => new Web4MDADefinition().model.methods.find((m) => m.name === name)?.body ?? [];
+
+  it('main() ensures before it generates, and plantUml() delegates to PlantUmlServer.ensure() (read from the MODEL)', () => {
+    expect(ensuresFirst(method('main'))).toBe(true);
+    expect(method('plantUml').some((l) => l.includes('server.ensure()'))).toBe(true);
+  });
+
+  it('is failable: generate moved before the ensure -> RED; the ensure dropped -> RED', () => {
+    const body = [...method('main')];
+    const e = body.findIndex((l) => l.includes('this.plantUml()'));
+    const g = body.findIndex((l) => l.includes('this.generate()'));
+    const swapped = [...body];
+    [swapped[e], swapped[g]] = [body[g] ?? '', body[e] ?? ''];
+    expect(ensuresFirst(swapped)).toBe(false);
+    expect(ensuresFirst(body.filter((l) => !l.includes('this.plantUml()')))).toBe(false);
   });
 });

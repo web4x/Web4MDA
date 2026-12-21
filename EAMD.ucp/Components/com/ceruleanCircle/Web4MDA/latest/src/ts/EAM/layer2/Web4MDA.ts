@@ -2,6 +2,7 @@ import { DefaultFile } from '../../../../../DefaultFile/latest/src/ts/EAM/layer2
 import { DefaultFolder } from '../../../../../DefaultFolder/latest/src/ts/EAM/layer2/DefaultFolder.js';
 import { NodeShell } from './NodeShell.js';
 import { NpmPackage } from '../../../../../NpmPackage/latest/src/ts/EAM/layer2/NpmPackage.js';
+import { PlantUmlServer } from '../../../../../PlantUmlServer/latest/src/ts/EAM/layer2/PlantUmlServer.js';
 import { UcpComponent } from './UcpComponent.js';
 import { Web4MDAModel } from '../layer3/Web4MDAModel.js';
 
@@ -160,10 +161,28 @@ export class Web4MDA extends UcpComponent<Web4MDAModel> {
   async main(): Promise<boolean> {
     if (this.isNode) console.log(await this.npmPackage().write());
     if (!(await this.install())) return false;
+    if (this.isNode && !(await this.plantUml())) return false;
     const written = await this.generate();
     console.log(this.describe());
     console.log(`${written.length} generated targets`);
     return written.length === this.targets.length;
+  }
+
+  /**
+   * The PlantUML server is a crucial dependency (Tron): ensured BEFORE generate by its ONE owner, `PlantUmlServer.ensure()`.
+   * A failure is ONE named line and a failing exit code, never a stack trace.
+   */
+  private async plantUml(): Promise<boolean> {
+    const server = new PlantUmlServer().init();
+    try {
+      console.log(`PlantUML server: ${await server.ensure()} at ${server.url}`);
+      return true;
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      const node = globalThis.process;
+      if (node !== undefined) node.exitCode = 1;
+      return false;
+    }
   }
 
   /**

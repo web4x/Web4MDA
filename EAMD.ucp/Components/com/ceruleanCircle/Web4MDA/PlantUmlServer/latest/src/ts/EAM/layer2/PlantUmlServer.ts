@@ -1,3 +1,4 @@
+import { NodeShell } from '../../../../../../latest/src/ts/EAM/layer2/NodeShell.js';
 import { PlantUmlServerModel } from '../layer3/PlantUmlServerModel.js';
 import { UcpComponent } from '../../../../../../latest/src/ts/EAM/layer2/UcpComponent.js';
 
@@ -60,6 +61,63 @@ export class PlantUmlServer extends UcpComponent<PlantUmlServerModel> {
     const res = await fetch(await this.svgUrl(source));
     if (!res.ok) throw new Error(`PlantUML server ${this.url} answered ${res.status}`);
     return res.text();
+  }
+
+  /** The local port a provisioned server is published at: the port of `url`. */
+  get port(): string {
+    const at = new URL(this.url);
+    return at.port === '' ? (at.protocol === 'https:' ? '443' : '80') : at.port;
+  }
+
+  /**
+   * Makes sure a PlantUML server answers at `url` BEFORE anything renders (spec/bootstrap.md AC24, Tron): (1) one already
+   * answers -> it is used, never a duplicate; (2) docker works -> the named container is started, or run from the pinned
+   * image, then awaited (bounded); (3) java works -> the pinned jar, cached in the scratch tree, is served locally;
+   * (4) otherwise ONE named error naming the remedies. Answers HOW it is there, so a gate asserts the mechanism.
+   */
+  async ensure(): Promise<string> {
+    if (await this.isReachable()) return 'present';
+    const container = this.model.container ?? 'plantuml-server';
+    if ((await this.command('docker', ['info'])) === 0) {
+      if ((await this.command('docker', ['start', container])) !== 0) await this.command('docker', ['run', '-d', '--name', container, '-p', `${this.port}:8080`, this.model.image ?? '']);
+      if (await this.reachableWithin()) return 'docker';
+    }
+    if ((await this.command('java', ['-version'])) === 0 && (await this.served())) return 'java';
+    throw new Error(`PlantUmlServer.ensure: no PlantUML server answers at ${this.url} and none could be provisioned. Remedies: start one there (docker run -d --name ${container} -p ${this.port}:8080 ${this.model.image ?? ''}), point PLANTUML_SERVER at a running server, or install docker or java (java serves the pinned ${this.model.jar ?? ''}).`);
+  }
+
+  /** Polls `url` until it answers or `wait` seconds pass: a bounded wait, never an endless one. */
+  private async reachableWithin(): Promise<boolean> {
+    const until = Date.now() + (this.model.wait ?? 60) * 1000;
+    while (Date.now() < until) {
+      if (await this.isReachable()) return true;
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+    return this.isReachable();
+  }
+
+  /** The java rung: the pinned jar, downloaded once into the scratch cache, served by PlantUML's own picoweb on `port`. */
+  private async served(): Promise<boolean> {
+    const fs = await import('node:fs');
+    const child = await import('node:child_process');
+    const dir = `${await new NodeShell().init().root()}/${this.model.cache ?? ''}`;
+    const jar = `${dir}/${(this.model.jar ?? '').split('/').pop() ?? 'plantuml.jar'}`;
+    if (!fs.existsSync(jar)) {
+      const res = await fetch(this.model.jar ?? '');
+      if (!res.ok) return false;
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(jar, new Uint8Array(await res.arrayBuffer()));
+    }
+    child.spawn('java', ['-jar', jar, `-picoweb:${this.port}`], { detached: true, stdio: 'ignore' }).unref();
+    this.model.url = `${this.url}/plantuml`;
+    if (globalThis.process !== undefined) globalThis.process.env['PLANTUML_SERVER'] = this.model.url;
+    return this.reachableWithin();
+  }
+
+  /** Runs one program and answers its exit status; a missing program answers 1, never throws. */
+  private async command(program: string, args: string[]): Promise<number> {
+    const child = await import('node:child_process');
+    return child.spawnSync(program, args, { stdio: 'ignore' }).status ?? 1;
   }
 
   private async deflate(bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array> {
