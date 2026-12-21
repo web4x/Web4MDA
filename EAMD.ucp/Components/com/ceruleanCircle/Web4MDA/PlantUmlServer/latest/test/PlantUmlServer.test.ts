@@ -1,8 +1,8 @@
-import { mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { rmSync, symlinkSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { tmpdir } from 'node:os';
 import { describe, expect, it } from 'vitest';
 import { Child } from '../../../latest/test/Child.js';
+import { Scratch } from '../../../latest/test/Scratch.js';
 import { PlantUmlServerError } from '../../../latest/src/ts/EAM/layer2/PlantUmlServerError.js';
 import { PlantUmlServer } from '../src/ts/EAM/layer2/PlantUmlServer.js';
 import { PlantUmlServerModel } from '../src/ts/EAM/layer3/PlantUmlServerModel.js';
@@ -194,7 +194,7 @@ describe('PlantUmlServer · AC24 (spec/bootstrap.md): ensure() PROVISIONS the se
     if (Child.spawnSync('java', ['-version']).status !== 0) ctx.skip('UNMEASURED: no java on this host (Tron ruling (b))');
     const java = `${Child.spawnSync('sh', ['-c', 'command -v java'], { encoding: 'utf8' }).stdout ?? ''}`.trim();
     // a PATH holding ONLY java: java's own directory (e.g. /usr/bin) would also resolve docker, and the docker rung would answer first
-    const only = mkdtempSync(`${tmpdir()}/plantuml-ac24-java-path-`);
+    const only = new Scratch().at(import.meta.url).fixture('java-only-path'); // fixed name, wiped per use (no mkdtemp)
     symlinkSync(java, `${only}/java`);
     const path = process.env['PATH'];
     process.env['PATH'] = only; // java resolvable, docker NOT — by construction: the java rung is the one that answers
